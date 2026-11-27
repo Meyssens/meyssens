@@ -126,3 +126,76 @@ GEMEINDE_STUFEN = [("unter 2'000 Einwohner", "CHF 2'900 pro Jahr"), ("2'000 bis 
                    ("über 5'000 Einwohner", "Preis nach Einwohnerzahl, auf Anfrage")]
 GEMEINDE_AUSBAU = ("Später als Ausbau möglich: Abläufe für die Verwaltung, zum Beispiel Baugesuche oder Raumreservationen. "
                    "Den Umfang besprechen wir mit Ihnen.")
+
+# --- ENTWURF Auftragserfassung (Auftrag Lionel, 27.11.2026) -------------------------------------------------------------
+# Nicht in PAKETE: keine Paketkarte, nicht auf /preise/, nicht unter «Weitere Pakete», nicht in der Sitemap, noindex.
+# Zielgruppe: Grosshandel und Industrie, 20 bis 250 Mitarbeitende, rund 30 und mehr Bestellungen pro Tag.
+# Keine Konkurrenznamen, Kundenzahlen, Referenzen oder Genauigkeitsprozente. Wirtschaftlichkeit: Annahmen, keine Messwerte.
+AUFTRAGSERFASSUNG = {
+    "slug": "auftragserfassung", "pfad": "/auftragserfassung/", "name": "Auftragserfassung", "entwurf": True,
+    "titel": "Auftragserfassung: Bestellungen ins ERP | Meyssens",
+    "beschreibung": "Bestellungen aus E-Mail und PDF als Importdatei für Abacus oder CSV, Freigabe durch Ihr Team. "
+                    "Ab CHF 7'500. Mit Ihren Bestellungen testen.",
+    "h1": "Auftragserfassung: Bestellungen ohne Abtippen",
+    "lead": "Bestellungen kommen per E-Mail und als PDF, und jemand tippt sie Position für Position von Hand ins ERP.",
+    "fuer": "Für Grosshandel und Industrie mit 20 bis 250 Mitarbeitenden und rund 30 oder mehr Bestellungen pro Tag.",
+    "schritte": [
+        {"symbol": "lesen", "titel": "Gelesen", "zeile": "E-Mail mit PDF, 4 Positionen"},
+        {"symbol": "pruefen", "titel": "Geprüft", "zeile": "3 klar, 1 markiert"},
+        {"symbol": "daten", "titel": "Importdatei", "zeile": "Abacus oder CSV"},
+        {"symbol": "freigabe", "titel": "Freigegeben", "zeile": "durch Ihr Team"},
+    ],
+    "ablauf": [
+        {"symbol": "lesen", "titel": "Lesen",
+         "text": "Bestellungen aus Ihrem Postfach werden gelesen, ob im E-Mail-Text oder als PDF-Anhang: Kunde, Lieferadresse, Artikel, Mengen und Termine."},
+        {"symbol": "pruefen", "titel": "Prüfen",
+         "text": "Die Angaben werden mit einem Auszug Ihrer Stammdaten abgeglichen, etwa Kunden- und Artikelnummern. Was unklar ist, wird markiert. Nichts wird geraten."},
+        {"symbol": "daten", "titel": "Importdatei",
+         "text": "Aus den geprüften Angaben entsteht eine Importdatei für Abacus oder eine CSV-Datei für Ihr ERP. Welches Format Ihr System einliest, klären wir vor dem Pilot."},
+        {"symbol": "freigabe", "titel": "Freigabe",
+         "text": "Ein Mensch in Ihrem Team sieht die markierten Stellen, ergänzt sie und gibt frei. Erst dann wird importiert."},
+    ],
+    "vorher": ["E-Mail öffnen, PDF daneben legen", "Jede Position von Hand ins ERP tippen", "Artikelnummern und Einheiten nachschlagen",
+               "Tippfehler fallen erst später auf"],
+    "nachher": ["Bestellung liegt gelesen und abgeglichen vor", "Unklare Angaben sind markiert, nicht geraten",
+                "Importdatei für Abacus oder CSV ist bereit", "Ihr Team prüft, ergänzt und gibt frei"],
+    # Beispiel mit erfundenen Daten für die Importvorschau
+    "vorschau": {
+        "kopf": "Bestellung B-2027-0412 · Beispiel Metallbau AG · Liefertermin 12.02.2027",
+        "zeilen": [("1", "40-1180", "Sechskantschraube M8 × 40, verzinkt", "500 Stk.", ""),
+                   ("2", "40-1210", "Sechskantmutter M8, verzinkt", "500 Stk.", ""),
+                   ("3", "?", "«Unterlagsscheiben M10»", "200 Stk.", "Artikelnummer fehlt, zwei Artikel passen"),
+                   ("4", "77-0032", "Kabelbinder 200 mm, schwarz", "10 Pkg.", "")],
+        "fuss": "3 Positionen klar, 1 markiert. Import erst nach Freigabe.",
+    },
+    "pilot": [
+        "Sie wählen 50 bis 100 echte Bestellungen aus Ihrem Alltag aus, gerne auch schwierige.",
+        "Wir verarbeiten sie mit dem Paket. Ihr Team vergleicht das Ergebnis mit der eigenen Erfassung.",
+        "Gemessen wird gemeinsam: wie viele Positionen stimmen, wie viele markiert sind, wie viele korrigiert werden mussten und wie lange die Prüfung dauert.",
+        "Eine Erkennungsquote versprechen wir vorab nicht. Mit den Zahlen aus dem Pilot entscheiden Sie, ob Sie einen Vertrag abschliessen.",
+    ],
+    "datenschutz": [
+        "Damit die Bestellungen gelesen werden können, werden die Bestelldaten an einen Anbieter von KI-Modellen übermittelt. "
+        "Darin können Namen, Adressen und Konditionen Ihrer Kunden stehen.",
+        "Wir bearbeiten die Daten in Ihrem Auftrag. Vor dem Pilot schliessen wir einen Vertrag zur Auftragsbearbeitung ab. "
+        "Darin steht, welcher Modellanbieter die Daten erhält, wo sie bearbeitet und wie lange sie gespeichert werden.",
+        "Nichts wird ohne Freigabe importiert. Das Paket erstellt eine Importdatei; ob und wann sie ins ERP geht, entscheidet Ihr Team.",
+    ],
+    "quellen": [{"titel": "Bundesgesetz über den Datenschutz (DSG), Art. 9: Bearbeitung durch Auftragsbearbeiter (fedlex.admin.ch)",
+                 "url": "https://www.fedlex.admin.ch/eli/cc/2022/491/de#art_9"}],
+    "einrichtung": "CHF 7'500",
+    "stufen": [(20, 490), (40, 890), (60, 1290)],  # bis so viele Aufträge pro Tag: ab CHF pro Monat
+    # Wirtschaftlichkeit: alles Annahmen (keine Messwerte, keine Kundenergebnisse); build.py rechnet daraus die Tabelle
+    "rechnung": {"tage": 21, "von_hand": 4, "pruefen": 1.5, "stundensatz": 60, "verteilt": 12, "mengen": [10, 20, 30, 40, 60]},
+    "faq": [
+        {"frage": "Was kostet die Auftragserfassung?",
+         "antwort": "Einrichtung ab CHF 7'500. Betrieb ab CHF 490 pro Monat bis 20 Aufträge pro Tag, ab CHF 890 bis 40 und ab CHF 1'290 bis 60 Aufträge pro Tag. Den verbindlichen Preis nennen wir vor dem Vertrag, je nach Aufwand."},
+        {"frage": "Werden Bestellungen ohne Prüfung importiert?",
+         "antwort": "Nein. Das Paket erstellt eine Importdatei. Ein Mensch in Ihrem Team prüft die markierten Stellen und gibt frei, erst dann wird importiert."},
+        {"frage": "Funktioniert das mit unserem ERP?",
+         "antwort": "Für Abacus erstellen wir eine Importdatei, für andere Systeme eine CSV-Datei. Welches Format Ihr System einliest, klären wir vor dem Pilot."},
+        {"frage": "Wie genau ist die Erkennung?",
+         "antwort": "Das versprechen wir nicht vorab. Im Pilot messen wir es gemeinsam an 50 bis 100 Ihrer eigenen Bestellungen."},
+    ],
+    "thema": "Auftragserfassung: Pilot besprechen",
+}

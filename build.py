@@ -126,7 +126,7 @@ def beschreibend(inhalt):
 # Der mailto-Rückfall des Formulars «Pilot anfragen» steht in assets/anfrage.js (gleiche Regel).
 KONTAKT_UNTERNEHMEN = "info@meyssens.ch"
 UNTERNEHMEN_ORDNER = ("unternehmen/", "branchen/", "produkte/", "ratgeber/", "automatisierung/", "mahnwesen/", "anfragen/",
-                      "garage/", "preise/", "werkzeuge/", "treuhand/")
+                      "garage/", "preise/", "werkzeuge/", "treuhand/", "auftragserfassung/")
 KONTAKT_STELLEN = ('<a href="mailto:%s" class="nav-btn nav-kontakt">Kontakt</a>',
                    '<div class="cval"><a href="mailto:%s">%s</a></div>',
                    'margin-top:.5rem">%s</p>',
@@ -1960,6 +1960,110 @@ def paket_seiten(gemeinsam, vorlage_loesung):
         seite = fuelle(vorlage_loesung, werte)
         schreibe(p["pfad"].strip("/") + "/index.html", seite)
 
+
+# --- ENTWURF Auftragserfassung (pakete.py AUFTRAGSERFASSUNG): noindex, nicht in der Sitemap, nirgends verlinkt -----------
+def chf(betrag):
+    return "CHF " + "{:,}".format(int(round(betrag))).replace(",", "'")
+
+
+def ae_vorschau(v):
+    zeilen = "\n".join(
+        '        <tr%s><td data-l="Pos.">%s</td><td data-l="Artikel-Nr.">%s</td><td data-l="Bezeichnung">%s</td><td data-l="Menge">%s</td><td data-l="Prüfung">%s</td></tr>'
+        % (' class="ae-unklar"' if hinweis else "", nr, html.escape(art), html.escape(text), html.escape(menge),
+           '<span><span class="ae-marke">Unklar</span> %s</span>' % html.escape(hinweis) if hinweis else '<span class="ae-ok">Klar</span>')
+        for nr, art, text, menge, hinweis in v["zeilen"])
+    inhalt = ('    <p class="ae-kopf">%s</p>\n    <div class="ae-tab-wrap"><table class="ae-tab ae-stapel">\n'
+              '      <thead><tr><th scope="col">Pos.</th><th scope="col">Artikel-Nr.</th><th scope="col">Bezeichnung</th>'
+              '<th scope="col">Menge</th><th scope="col">Prüfung</th></tr></thead>\n      <tbody>\n%s\n      </tbody>\n    </table></div>\n'
+              '    <p class="ae-fuss">%s</p>' % (html.escape(v["kopf"]), zeilen, html.escape(v["fuss"])))
+    return geraet("Importvorschau", inhalt, "Beispiel mit erfundenen Daten")
+
+
+def ae_rechnung(a):
+    r = a["rechnung"]
+    gespart_min = r["von_hand"] - r["pruefen"]
+    einrichtung = int(a["einrichtung"].replace("CHF ", "").replace("'", ""))
+    anteil = einrichtung / r["verteilt"]
+    zeilen = []
+    for n in r["mengen"]:
+        tarif = next(chf_ for bis, chf_ in a["stufen"] if n <= bis)
+        minuten = n * r["tage"] * gespart_min
+        wert = minuten / 60 * r["stundensatz"]
+        kosten = tarif + anteil
+        diff = wert - kosten
+        zeilen.append('      <tr%s><th scope="row">%d pro Tag</th><td data-l="Zeit gespart pro Monat">%s</td><td data-l="Wert der Zeit">%s</td>'
+                      '<td data-l="Kosten pro Monat">%s</td><td data-l="Ergebnis pro Monat">%s%s</td></tr>'
+                      % (' class="ae-lohnt"' if diff > 0 else "", n, hm(int(round(minuten))), chf(wert), chf(kosten),
+                         "+" if diff > 0 else "−", chf(abs(diff))))
+    zahl = lambda x: ("%g" % x).replace(".", ",")
+    annahmen = ("Annahmen, keine Messwerte: %d Arbeitstage pro Monat, %s Minuten pro Bestellung von Hand, %s Minuten für die Prüfung mit dem Paket, "
+                "Arbeitskosten CHF %d pro Stunde, Einrichtung auf %d Monate verteilt (%s pro Monat)."
+                % (r["tage"], zahl(r["von_hand"]), zahl(r["pruefen"]), r["stundensatz"], r["verteilt"], chf(anteil)))
+    return (kopf_mitte("wirtschaftlichkeit", "Wirtschaftlichkeit", "Ab wann es sich lohnt",
+                       "Eine ehrliche Rechnung: Bei wenigen Bestellungen lohnt sich das Paket nicht. Ab etwa 30 Aufträgen pro Tag deckt die gesparte Zeit die Kosten, darüber deutlich.") +
+            '  <div class="ae-rechnung r">\n    <p class="pk-br-schild"><span class="beispiel">Beispielrechnung</span> %s</p>\n'
+            '    <div class="ae-tab-wrap"><table class="ae-tab ae-zahlen ae-stapel">\n      <thead><tr><th scope="col">Aufträge</th><th scope="col">Zeit gespart pro Monat</th>'
+            '<th scope="col">Wert der Zeit</th><th scope="col">Kosten pro Monat</th><th scope="col">Ergebnis pro Monat</th></tr></thead>\n'
+            '      <tbody>\n%s\n      </tbody>\n    </table></div>\n'
+            '    <p class="u-hinweis">Unter etwa 30 Aufträgen pro Tag bleibt im ersten Jahr wenig oder nichts übrig. Ab dem zweiten Jahr fällt der Anteil der Einrichtung weg. '
+            'Bestellungen mit vielen Positionen dauern von Hand länger; dann liegt die Schwelle tiefer, bei kurzen Bestellungen höher. '
+            'Ihre eigenen Zahlen messen wir im Pilot.</p>\n  </div>\n</section>\n' % (html.escape(annahmen), "\n".join(zeilen)))
+
+
+def ae_preis(a):
+    stufen = "\n".join('      <tr><th scope="row">bis %d Aufträge pro Tag</th><td>ab %s <small>pro Monat</small></td></tr>' % (bis, chf(betrag))
+                       for bis, betrag in a["stufen"])
+    return (kopf_mitte("preis", "Preis", "Preise ab", klasse="flaeche") +
+            '  <div class="pz-gemeinde ae-preis r">\n    <p class="pz-preis">ab %s <small>Einrichtung</small></p>\n'
+            '    <table class="pz-stufen"><tbody>\n%s\n    </tbody></table>\n'
+            '    <ul>\n      <li>Zuerst der Pilot mit 50 bis 100 Ihrer Bestellungen, danach erst ein Vertrag.</li>\n'
+            '      <li>Den verbindlichen Preis nennen wir vor dem Vertrag, je nach Aufwand.</li>\n      <li>%s</li>\n      <li>%s</li>\n    </ul>\n'
+            '    <a class="btn-p" href="#kontakt" data-thema="%s">Pilot besprechen %s</a>\n  </div>\n</section>\n'
+            % (a["einrichtung"], stufen, html.escape(PK.ANBINDUNG), html.escape(PK.MWST), html.escape(a["thema"]), PFEIL))
+
+
+def ae_inhalt(a):
+    liste = lambda punkte: "".join("      <li>%s</li>\n" % html.escape(x) for x in punkte)
+    return ('<section id="fuer-wen">\n  <div class="kopf-mitte r">\n    <span class="s-label">Für wen</span>\n    <h2>Grosshandel und Industrie</h2>\n'
+            '    <p class="s-lead">%s</p>\n  </div>\n</section>\n' % html.escape(a["fuer"]) +
+            vorher_nachher({"vorher": a["vorher"], "nachher": a["nachher"]}) +
+            kopf_mitte("beispiel", "Beispiel", "So sieht eine gelesene Bestellung aus",
+                       "Die Kette zeigt den Weg einer Bestellung, die Vorschau das Ergebnis vor der Freigabe.") +
+            '  <div class="pk-buehne r">\n%s  </div>\n  <div class="ae-mock r">\n%s\n  </div>\n</section>\n' % (paket_ablauf(a), ae_vorschau(a["vorschau"])) +
+            kopf_mitte("ablauf", "Ablauf", "In vier Schritten", klasse="") + lz_ablauf(a["ablauf"]) + '</section>\n' +
+            '<section id="pilot-test" class="flaeche">\n  <div class="artikel-text r">\n    <span class="s-label">Pilot</span>\n'
+            '    <h2>Zuerst ein Test mit Ihren Bestellungen, dann der Vertrag</h2>\n    <ul>\n%s    </ul>\n'
+            '    <p>Die Bedingungen des Pilots halten wir vorher schriftlich fest.</p>\n  </div>\n</section>\n' % liste(a["pilot"]) +
+            '<section id="datenschutz-sicherheit">\n  <div class="artikel-text r">\n    <span class="s-label">Datenschutz und Sicherheit</span>\n'
+            '    <h2>Was mit den Bestelldaten geschieht</h2>\n%s    <p class="u-hinweis">Quelle: %s</p>\n  </div>\n</section>\n'
+            % ("".join("    <p>%s</p>\n" % html.escape(x) for x in a["datenschutz"]),
+               " · ".join('<a href="%s" rel="noopener" target="_blank">%s</a>' % (html.escape(q["url"]), html.escape(q["titel"])) for q in a["quellen"])) +
+            ae_preis(a) + ae_rechnung(a) +
+            '<section id="fragen" class="flaeche">\n  <div class="r">\n    <span class="s-label">Fragen</span>\n    <h2>Häufige Fragen</h2>\n'
+            '  </div>\n  <div class="qa-list r">\n%s\n  </div>\n</section>\n' % qa_liste(a["faq"]))
+
+
+def entwurf_auftragserfassung(gemeinsam, vorlage_loesung):
+    a = PK.AUFTRAGSERFASSUNG
+    if len(a["titel"]) > 60 or len(a["beschreibung"]) > 155 or "ß" in json.dumps(a, ensure_ascii=False):
+        raise SystemExit("pakete.py AUFTRAGSERFASSUNG: Titel/Beschreibung zu lang oder ß")
+    url = DOMAIN + a["pfad"]
+    kopf, seitenld = seitenkopf((START, UNTERNEHMEN, STUFE_AUTO, (a["name"], a["pfad"])), a["titel"])
+    dienst_ = paket_dienst(a, url)
+    dienst_["name"] = a["name"]
+    dienst_["audience"] = {"@type": "BusinessAudience", "audienceType": "Grosshandel und Industrie in der Schweiz"}
+    werte = dict(gemeinsam, **kopf, **{
+        "titel": html.escape(a["titel"]), "beschreibung": html.escape(a["beschreibung"]), "url": url,
+        "seo_kopf": '<meta name="robots" content="noindex, nofollow">\n' + seo_kopf(url),
+        "chip": "Entwurf · Auftragserfassung", "h1": h1_html(a["h1"]), "lead": html.escape(a["lead"]), "thema": html.escape(a["thema"]),
+        "haupt_knopf": "Pilot besprechen", "zweit_url": "#vorher-nachher", "zweit_text": "Vorher und nachher",
+        "inhalt": ae_inhalt(a), "ablauf_kopf": PAKET_KOPF, "kontakt_titel": "Auftragserfassung: Pilot besprechen",
+        "anfrage": anfrage_formular("Auftragserfassung", "Unternehmen", False, "Bitte geben Sie Ihr Unternehmen an."),
+        "ld": ld(*seitenld, dienst_, faq_ld(a["faq"])),
+    })
+    schreibe(a["pfad"].strip("/") + "/index.html", fuelle(vorlage_loesung, werte))
+
+
 def main():
     produkte = json.loads(lies("produkte.json"))
     slugs = set()
@@ -2440,6 +2544,7 @@ def main():
     })
     schreibe("preise/index.html", fuelle(vorlage_loesung, werte))
     paket_seiten(gemeinsam, vorlage_loesung)
+    entwurf_auftragserfassung(gemeinsam, vorlage_loesung)
     # Rückverweise: Branchen- und Ratgeberseiten, die eine Kaufseite empfiehlt, verlinken diese zurück (vor «Das könnte Sie auch interessieren»)
     rueck = {}
     for x in loesungen:

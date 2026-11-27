@@ -97,3 +97,35 @@
   .pk-br td{white-space:normal;padding-left:.5rem}
   .pk-br td:last-child{white-space:nowrap}
 }
+
+/* ENTWURF /auftragserfassung/: Importvorschau, Preisstufen, Wirtschaftlichkeit */
+.ae-mock{max-width:960px;margin:0 auto}
+.ae-kopf{margin:0 0 .75rem;font-size:.9rem;color:var(--ink2)}
+.ae-tab-wrap{max-width:100%;overflow-x:auto}
+.ae-tab{width:100%;border-collapse:collapse;font-size:.9rem}
+.ae-tab th,.ae-tab td{padding:.5rem .6rem;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;color:var(--ink2);font-weight:400}
+.ae-tab thead th{font-size:.78rem;color:var(--ink3);font-weight:600}
+.ae-tab tr.ae-unklar td{background:#fff4d6;color:#4a3200}
+.ae-marke{display:inline-block;font-size:.75rem;font-weight:700;padding:.1rem .45rem;border-radius:6px;background:#7a4f00;color:#fff;margin-right:.3rem}
+.ae-ok{font-size:.8rem;font-weight:600;color:#1f6b42}
+.ae-fuss{margin:.75rem 0 0;font-size:.85rem;color:var(--ink2)}
+.ae-preis .pz-stufen small{font-weight:400;color:var(--ink3);font-size:.8rem}
+.ae-rechnung{max-width:1000px;margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:18px;padding:1.25rem 1.4rem}
+.ae-rechnung .pk-br-schild{margin-bottom:.9rem}
+.ae-zahlen td{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ae-zahlen thead th:not(:first-child){text-align:right}
+.ae-zahlen tr.ae-lohnt td:last-child{color:#1f6b42;font-weight:700}
+.ae-rechnung .u-hinweis{text-align:left;margin:1rem 0 0}
+@media(max-width:640px){
+  .ae-tab{font-size:.8rem}
+  .ae-tab th,.ae-tab td{padding:.45rem .35rem}
+  .ae-rechnung{padding:1rem .8rem}
+  .ae-stapel thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .ae-stapel,.ae-stapel tbody,.ae-stapel tr,.ae-stapel th,.ae-stapel td{display:block;width:auto}
+  .ae-stapel tr{border-bottom:1px solid var(--line);padding:.5rem 0}
+  .ae-stapel th,.ae-stapel td{border:0;padding:.15rem .4rem;text-align:left;white-space:normal}
+  .ae-stapel th[scope="row"]{font-weight:700;color:var(--ink)}
+  .ae-stapel td[data-l]{display:grid;grid-template-columns:8.5rem minmax(0,1fr);gap:.5rem}
+  .ae-stapel td[data-l]::before{content:attr(data-l);color:var(--ink3);font-size:.75rem}
+  .ae-zahlen td{text-align:left}
+}
