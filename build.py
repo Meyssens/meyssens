@@ -2012,11 +2012,13 @@ def ae_rechnung(a):
 
 def ae_preis(a):
     stufen = "\n".join('      <tr><th scope="row">bis %d Aufträge pro Tag</th><td>ab %s <small>pro Monat</small></td></tr>' % (bis, chf(betrag))
-                       for bis, betrag in a["stufen"])
+                       for bis, betrag in a["stufen"]) + \
+             '\n      <tr><th scope="row">mehr als %d Aufträge pro Tag</th><td>Preis auf Anfrage</td></tr>' % a["stufen"][-1][0]
     return (kopf_mitte("preis", "Preis", "Preise ab", klasse="flaeche") +
             '  <div class="pz-gemeinde ae-preis r">\n    <p class="pz-preis">ab %s <small>Einrichtung</small></p>\n'
             '    <table class="pz-stufen"><tbody>\n%s\n    </tbody></table>\n'
             '    <ul>\n      <li>Zuerst der Pilot mit 50 bis 100 Ihrer Bestellungen, danach erst ein Vertrag.</li>\n'
+            '      <li>Monatlich kündbar, keine Mindestlaufzeit nach dem Pilot.</li>\n'
             '      <li>Den verbindlichen Preis nennen wir vor dem Vertrag, je nach Aufwand.</li>\n      <li>%s</li>\n      <li>%s</li>\n    </ul>\n'
             '    <a class="btn-p" href="#kontakt" data-thema="%s">Pilot besprechen %s</a>\n  </div>\n</section>\n'
             % (a["einrichtung"], stufen, html.escape(PK.ANBINDUNG), html.escape(PK.MWST), html.escape(a["thema"]), PFEIL))
@@ -2033,7 +2035,8 @@ def ae_inhalt(a):
             kopf_mitte("ablauf", "Ablauf", "In vier Schritten", klasse="") + lz_ablauf(a["ablauf"]) + '</section>\n' +
             '<section id="pilot-test" class="flaeche">\n  <div class="artikel-text r">\n    <span class="s-label">Pilot</span>\n'
             '    <h2>Zuerst ein Test mit Ihren Bestellungen, dann der Vertrag</h2>\n    <ul>\n%s    </ul>\n'
-            '    <p>Die Bedingungen des Pilots halten wir vorher schriftlich fest.</p>\n  </div>\n</section>\n' % liste(a["pilot"]) +
+            '    <p><strong>Der Pilot mit 50–100 Ihrer Bestellungen ist kostenlos. Einrichtung und Monatspreis gelten erst ab Vertrag.</strong></p>\n'
+            '    <p class="u-hinweis">Hinweis: Die Bedingungen des Pilots halten wir vorher schriftlich fest.</p>\n  </div>\n</section>\n' % liste(a["pilot"]) +
             '<section id="datenschutz-sicherheit">\n  <div class="artikel-text r">\n    <span class="s-label">Datenschutz und Sicherheit</span>\n'
             '    <h2>Was mit den Bestelldaten geschieht</h2>\n%s    <p class="u-hinweis">Quelle: %s</p>\n  </div>\n</section>\n'
             % ("".join("    <p>%s</p>\n" % html.escape(x) for x in a["datenschutz"]),
