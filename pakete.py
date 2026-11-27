@@ -216,8 +216,45 @@ AUFTRAGSERFASSUNG = {
          "antwort": "Abacus beschreibt für Verkaufsaufträge eine XML-Schnittstelle (AbaConnect, «Verkaufsauftrag»). Ob Ihre Installation für den Import eine Lizenzoption braucht, klären Sie mit Ihrem Abacus-Partner. Für andere ERP erstellen wir eine CSV-Datei."},
         {"frage": "Was kostet die automatische Auftragserfassung?",
          "antwort": "Der Pilot ist kostenlos. Danach Einrichtung ab CHF 7'500 und Betrieb ab CHF 490 pro Monat bis 20 Aufträge pro Tag, ab CHF 890 bis 40 und ab CHF 1'290 bis 60 Aufträge pro Tag; darüber Preis auf Anfrage. Monatlich kündbar."},
+        {"frage": "Gibt es weitere Module, etwa für Reklamationen?",
+         "antwort": "Geplant sind Reklamationen und Retouren (Zuordnung zum Lieferschein, Prüfung von Artikel, Menge und Frist, Gutschrift als Entwurf zur Freigabe) "
+                    "und als nächstes Modul der Abgleich von Auftragsbestätigungen Ihrer Lieferanten mit der eigenen Bestellung. Diese Module bauen wir mit dem "
+                    "ersten Pilotkunden gemeinsam auf; sie sind noch kein fertiges Produkt."},
     ],
     "thema": "Auftragserfassung: Pilot besprechen",
+}
+
+# Abschnitt «Weitere Module» auf /auftragserfassung/ (Auftrag Lionel, 27.11.2026): build.py ae_module()
+# Keine Preise für die Module, keine Konkurrenten, keine Prozentzahlen. Beispieldaten erfunden (Prototyp ~/ms/unternehmen/reklamation_prototyp/).
+AE_MODULE = {
+    "lead": "Die Auftragserfassung ist der Anfang. Dieselben Schritte (lesen, prüfen, freigeben) lassen sich auf weitere Abläufe im Innendienst übertragen.",
+    "reklamation": {
+        "titel": "Reklamationen und Retouren",
+        "text": "Reklamationen aus dem Postfach werden gelesen und dem richtigen Lieferschein zugeordnet. Artikel, Menge und Meldefrist werden geprüft, "
+                "und eine Gutschrift oder Ersatzlieferung liegt als Entwurf bereit.",
+        "regel": "Nichts wird ohne Freigabe gebucht. Ob ein Fall aus Kulanz übernommen wird, entscheidet ein Mensch in Ihrem Team.",
+        "schritte": [
+            {"symbol": "eingang", "titel": "Reklamation", "zeile": "E-Mail mit PDF"},
+            {"symbol": "lesen", "titel": "Gelesen", "zeile": "Artikel, Menge, Wunsch"},
+            {"symbol": "vorschlag", "titel": "Lieferschein", "zeile": "gefunden"},
+            {"symbol": "pruefen", "titel": "Geprüft", "zeile": "Artikel, Menge, Frist"},
+            {"symbol": "freigabe", "titel": "Gutschrift", "zeile": "Entwurf zur Freigabe"},
+        ],
+        "mail": ["Von: einkauf@beispiel-sanitaer.example", "Betreff: Lieferung LS-27-0318 beschädigt", "Anhang: Schadensprotokoll.pdf", "",
+                 "Guten Tag", "Bei Ihrer Lieferung vom Montag waren zwei Kartuschen Silikon transparent im Karton kaputt. "
+                 "Das Schadensprotokoll liegt bei. Bitte schreiben Sie uns die zwei Stück gut.", "", "Freundliche Grüsse, Beispiel Sanitär AG"],
+        "pruefung": [("Lieferschein", "LS-27-0318 vom 08.02.2027", "gefunden"),
+                     ("Artikel", "30-1002 Silikon sanitär transparent, 310 ml", "geliefert: 24 Stk."),
+                     ("Menge", "2 Stk.", "nicht mehr als geliefert"),
+                     ("Grund", "Transportschaden, Schadensprotokoll liegt bei", "innert Meldefrist")],
+        "entwurf": "Gutschrift-Entwurf: 2 Stk. × CHF 7.50 = CHF 15.00",
+        "fuss": "Entwurf, nicht gebucht. Wartet auf Freigabe.",
+    },
+    "lieferanten": {
+        "titel": "Bestätigungen von Lieferanten",
+        "text": "Als nächstes Modul: Auftragsbestätigungen Ihrer Lieferanten mit der eigenen Bestellung abgleichen und Abweichungen bei Termin, Menge und Preis melden.",
+    },
+    "hinweis": "Diese Module bauen wir mit dem ersten Pilotkunden gemeinsam auf. Sie sind noch kein fertiges Produkt und werden noch nicht einzeln angeboten.",
 }
 
 # Unterseiten zur Auftragserfassung (Entwurf, 600 bis 900 Wörter): build.py entwurf_auftragserfassung()

@@ -116,6 +116,23 @@
 .ae-zahlen thead th:not(:first-child){text-align:right}
 .ae-zahlen tr.ae-lohnt td:last-child{color:#1f6b42;font-weight:700}
 .ae-rechnung .u-hinweis{text-align:left;margin:1rem 0 0}
+.pk-fuenf ol{grid-template-columns:repeat(5,minmax(0,1fr))}
+.pk-fuenf .pk-spur{left:10%;right:10%}
+.ae-modul-vn{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1.2fr);gap:1rem;align-items:center;max-width:1100px;margin:1.5rem auto}
+.ae-modul-spalte h4{margin:0 0 .6rem;font-size:.8rem;text-transform:uppercase;letter-spacing:.06em;color:var(--ink3)}
+.ae-modul-vn .vn-pfeil{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--blue-hell);color:var(--blue)}
+.ae-modul-vn .vn-pfeil svg{width:20px;height:20px}
+.ae-mail{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;font-size:.86rem;line-height:1.55;color:var(--ink2)}
+.ae-entwurf{margin:.85rem 0 0;padding:.6rem .8rem;border-radius:10px;background:#e7f5ec;color:#164f31;font-weight:700;font-size:.92rem;font-variant-numeric:tabular-nums}
+.ae-modul-hinweis{text-align:left;margin:1.25rem 0 0;max-width:none}
+@media(max-width:820px){
+  .ae-modul-vn{grid-template-columns:minmax(0,1fr)}
+  .ae-modul-vn .vn-pfeil{transform:rotate(90deg);justify-self:center}
+}
+@media(max-width:640px){
+  .pk-fuenf ol{grid-template-columns:minmax(0,1fr)}
+  .pk-fuenf .pk-spur{left:27px;right:auto}
+}
 @media(max-width:640px){
   .ae-tab{font-size:.8rem}
   .ae-tab th,.ae-tab td{padding:.45rem .35rem}

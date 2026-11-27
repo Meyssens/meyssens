@@ -1880,7 +1880,7 @@ def paket_ablauf(p, kompakt=False):
     aria = "Ablauf: " + ", dann ".join(x["titel"] for x in p["schritte"]) + "."
     return ('    <figure class="pk-ablauf%s" data-anim="paket" role="img" aria-label="%s">\n      <ol aria-hidden="true">\n'
             '      <li class="pk-spur"><i></i></li>\n%s\n      </ol>\n%s    </figure>\n'
-            % (" pk-kompakt" if kompakt else "", html.escape(aria), knoten,
+            % ((" pk-kompakt" if kompakt else "") + (" pk-fuenf" if len(p["schritte"]) == 5 else ""), html.escape(aria), knoten,
                "" if kompakt else '      <figcaption class="anim-fuss"><span>Beispiel mit erfundenen Daten</span> %s</figcaption>\n' % ANIM_NOCHMAL))
 
 
@@ -2047,9 +2047,34 @@ def ae_inhalt(a):
             '    <h2>Was mit den Bestelldaten geschieht</h2>\n%s    <p class="u-hinweis">Quelle: %s</p>\n  </div>\n</section>\n'
             % ("".join("    <p>%s</p>\n" % html.escape(x) for x in a["datenschutz"]),
                " · ".join('<a href="%s" rel="noopener" target="_blank">%s</a>' % (html.escape(q["url"]), html.escape(q["titel"])) for q in a["quellen"])) +
-            ae_preis(a) + ae_rechnung(a) + ae_weiterlesen() +
+            ae_preis(a) + ae_rechnung(a) + ae_module() + ae_weiterlesen() +
             '<section id="fragen" class="flaeche">\n  <div class="r">\n    <span class="s-label">Fragen</span>\n    <h2>Häufige Fragen</h2>\n'
             '  </div>\n  <div class="qa-list r">\n%s\n  </div>\n</section>\n' % qa_liste(a["faq"]))
+
+
+def ae_module():
+    # Abschnitt «Weitere Module» (pakete.py AE_MODULE): Kette wie bei den Paketen, Vorher (E-Mail) und Nachher (geprüfter Gutschrift-Entwurf)
+    m = PK.AE_MODULE
+    r = m["reklamation"]
+    if "%" in json.dumps(m, ensure_ascii=False) or "ß" in json.dumps(m, ensure_ascii=False):
+        raise SystemExit("pakete.py AE_MODULE: Prozentzahl oder ß im Text")
+    mail = '    <pre class="ae-mail">%s</pre>' % html.escape("\n".join(r["mail"]))
+    pruefung = "\n".join('        <tr><th scope="row">%s</th><td data-l="Gelesen">%s</td><td data-l="Prüfung"><span class="ae-ok">%s</span></td></tr>'
+                         % (html.escape(t), html.escape(w), html.escape(p)) for t, w, p in r["pruefung"])
+    nachher = ('    <div class="ae-tab-wrap"><table class="ae-tab ae-stapel">\n      <thead><tr><th scope="col">Feld</th><th scope="col">Gelesen</th>'
+               '<th scope="col">Prüfung</th></tr></thead>\n      <tbody>\n%s\n      </tbody>\n    </table></div>\n'
+               '    <p class="ae-entwurf">%s</p>\n    <p class="ae-fuss">%s</p>' % (pruefung, html.escape(r["entwurf"]), html.escape(r["fuss"])))
+    alt = ("Beispiel mit erfundenen Daten: Reklamation per E-Mail zu Lieferschein LS-27-0318, zwei beschädigte Kartuschen. "
+           "Lieferschein gefunden, Artikel, Menge und Meldefrist geprüft, Gutschrift über CHF 15.00 als Entwurf; gebucht wird erst nach Freigabe.")
+    vn = ('  <div class="ae-modul-vn r" role="group" aria-label="%s">\n    <div class="ae-modul-spalte">\n      <h4>Vorher: die E-Mail</h4>\n%s\n    </div>\n'
+          '    <span class="vn-pfeil" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none"><path d="M4 10h12M11 5l5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>\n'
+          '    <div class="ae-modul-spalte">\n      <h4>Nachher: geprüfter Entwurf</h4>\n%s\n    </div>\n  </div>\n'
+          % (html.escape(alt), geraet("Reklamation", mail, "Beispiel"), geraet("Gutschrift-Entwurf", nachher, "Beispiel")))
+    return (kopf_mitte("weitere-module", "Weitere Module", "Weitere Module für Bestellwesen und Kundendienst", m["lead"], klasse="") +
+            '  <div class="artikel-text r">\n    <h3>%s</h3>\n    <p>%s</p>\n  </div>\n  <div class="pk-buehne r">\n%s  </div>\n%s'
+            '  <div class="artikel-text r">\n    <p><strong>%s</strong></p>\n    <h3>%s</h3>\n    <p>%s</p>\n    <p class="u-hinweis ae-modul-hinweis">%s</p>\n  </div>\n</section>\n'
+            % (html.escape(r["titel"]), html.escape(r["text"]), paket_ablauf(r), vn, html.escape(r["regel"]),
+               html.escape(m["lieferanten"]["titel"]), html.escape(m["lieferanten"]["text"]), html.escape(m["hinweis"])))
 
 
 def ae_robots():
