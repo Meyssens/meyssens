@@ -466,6 +466,57 @@ animBoxen.forEach(function(box){
   io.observe(box);
 });
 
+// --- Weitere Module (/auftragserfassung/): Kette als Endlosschleife. Stufe für Stufe, Punkt wandert mit, Pause am Ende.
+//     Läuft nur, solange die Kette im Bild ist. Bei reduzierter Bewegung oder ohne IntersectionObserver bleibt der Endzustand. ---
+alle('[data-schleife]').forEach(function(f){
+  if(ruhig || !hatIO) return;
+  var knoten = alle('.pk-knoten', f), n = knoten.length, k = -1, uhr = 0, sichtbar = false;
+  function setze(i){
+    k = i;
+    knoten.forEach(function(x, j){ x.classList.toggle('an', j <= i); x.classList.toggle('jetzt', j === i); });
+    f.style.setProperty('--f', (Math.max(0, i) / (n - 1)).toFixed(3));
+  }
+  function takt(){
+    uhr = 0;
+    if(!sichtbar) return;
+    if(k >= n - 1){
+      f.classList.add('zurueck'); setze(-1); void f.offsetWidth;
+      uhr = setTimeout(function(){ f.classList.remove('zurueck'); setze(0); uhr = setTimeout(takt, 1200); }, 450);
+      return;
+    }
+    setze(k + 1);
+    uhr = setTimeout(takt, k >= n - 1 ? 2800 : 1200);
+  }
+  f.classList.add('laeuft');
+  setze(-1);
+  new IntersectionObserver(function(es){
+    sichtbar = es[0].isIntersecting;
+    if(sichtbar && !uhr) uhr = setTimeout(takt, 300);
+  }, {threshold:.3}).observe(f);
+});
+
+// --- Weitere Module: Vorher/Nachher läuft einmal beim Eintritt ins Bild ([data-t] = Startzeit in ms), danach per Knopf.
+//     Zuletzt wird «Freigabe durch Mensch» angeklickt, erst dann wechselt der Stempel. Ohne Animation: Endzustand. ---
+alle('[data-modul-vn]').forEach(function(v){
+  if(ruhig || !hatIO) return;
+  var teile = alle('[data-t]', v), knopf = v.querySelector('[data-vn-nochmal]'), frei = v.querySelector('.ae-frei-knopf'), uhren = [];
+  function spiele(){
+    uhren.forEach(clearTimeout); uhren = [];
+    v.classList.add('kalt');
+    v.classList.remove('frei'); if(frei) frei.classList.remove('klick');
+    teile.forEach(function(x){ x.classList.remove('an'); });
+    v.classList.add('spielt'); void v.offsetWidth;
+    v.classList.remove('kalt');
+    teile.forEach(function(x){ uhren.push(setTimeout(function(){ x.classList.add('an'); }, +x.getAttribute('data-t'))); });
+    uhren.push(setTimeout(function(){ if(frei) frei.classList.add('klick'); }, 8700));
+    uhren.push(setTimeout(function(){ v.classList.add('frei'); }, 8850));
+  }
+  v.classList.add('kalt', 'spielt'); void v.offsetWidth; v.classList.remove('kalt');
+  if(knopf){ knopf.hidden = false; knopf.addEventListener('click', spiele); }
+  var io = new IntersectionObserver(function(es){ if(es[0].isIntersecting){ io.disconnect(); spiele(); } }, {threshold:.25});
+  io.observe(v);
+});
+
 })();
 
 // --- Formularfeld «Wie haben Sie von uns erfahren?» (freiwillig): Vorbelegung aus utm_source, das versteckte Feld

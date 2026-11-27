@@ -1870,7 +1870,7 @@ def hm(minuten):
     return "%d h %02d Min." % divmod(minuten, 60) if minuten >= 60 else "%d Min." % minuten
 
 
-def paket_ablauf(p, kompakt=False):
+def paket_ablauf(p, kompakt=False, schleife=False):
     # Ablauf als animierte Kette (CSS, data-anim="paket" über demos.js): Schritte leuchten nacheinander auf, Linie wächst
     knoten = "\n".join(
         '      <li class="pk-knoten%s" style="--i:%d"><span class="pk-ic">%s</span><span class="pk-t"><b>%s</b>%s</span></li>'
@@ -1878,6 +1878,12 @@ def paket_ablauf(p, kompakt=False):
            "" if kompakt else '<small>%s</small>' % html.escape(x["zeile"]))
         for i, x in enumerate(p["schritte"]))
     aria = "Ablauf: " + ", dann ".join(x["titel"] for x in p["schritte"]) + "."
+    if schleife:
+        # Endlosschleife (demos.js, data-schleife): Stufe für Stufe, Punkt wandert mit, Pause am Ende. Ohne JS oder bei reduzierter Bewegung: Endzustand
+        return ('    <figure class="pk-ablauf pk-schleife%s" data-schleife role="img" aria-label="%s">\n      <ol aria-hidden="true">\n'
+                '      <li class="pk-spur"><i></i></li>\n      <li class="pk-puls"><span><i></i></span></li>\n%s\n      </ol>\n'
+                '      <figcaption class="anim-fuss"><span>Beispiel mit erfundenen Daten</span></figcaption>\n    </figure>\n'
+                % (" pk-fuenf" if len(p["schritte"]) == 5 else "", html.escape(aria), knoten))
     return ('    <figure class="pk-ablauf%s" data-anim="paket" role="img" aria-label="%s">\n      <ol aria-hidden="true">\n'
             '      <li class="pk-spur"><i></i></li>\n%s\n      </ol>\n%s    </figure>\n'
             % ((" pk-kompakt" if kompakt else "") + (" pk-fuenf" if len(p["schritte"]) == 5 else ""), html.escape(aria), knoten,
@@ -2058,22 +2064,48 @@ def ae_module():
     r = m["reklamation"]
     if "%" in json.dumps(m, ensure_ascii=False) or "ß" in json.dumps(m, ensure_ascii=False):
         raise SystemExit("pakete.py AE_MODULE: Prozentzahl oder ß im Text")
-    mail = '    <pre class="ae-mail">%s</pre>' % html.escape("\n".join(r["mail"]))
-    pruefung = "\n".join('        <tr><th scope="row">%s</th><td data-l="Gelesen">%s</td><td data-l="Prüfung"><span class="ae-ok">%s</span></td></tr>'
-                         % (html.escape(t), html.escape(w), html.escape(p)) for t, w, p in r["pruefung"])
+    # Vorher/Nachher als Ablauf (demos.js, data-modul-vn): data-t = Startzeit in ms. Ohne JS oder bei reduzierter Bewegung: Endzustand (freigegeben)
+    t = 0
+    zeilen, marken = [], {}
+    for z in r["mail"]:
+        def marke(mo):
+            name, text = mo.group(1), mo.group(2)
+            marken[name] = True
+            n = r["marken"].index(name)
+            return ('<mark class="ae-mk" data-t="%d">%s<small class="ae-chip">%s</small></mark>'
+                    % (1700 + n * 600, text, html.escape(name)))
+        inhalt = re.sub(r"\[\[([^|\]]+)\|([^\]]+)\]\]", marke, html.escape(z)) if z else "&#8203;"
+        zeilen.append('      <span class="ae-z" data-t="%d">%s</span>' % (t, inhalt))
+        t += 170
+    if sorted(marken) != sorted(r["marken"]):
+        raise SystemExit("pakete.py AE_MODULE: Marken in der Mail passen nicht zu «marken»")
+    mail = '    <div class="ae-mail">\n%s\n    </div>' % "\n".join(zeilen)
+    pruefung = "\n".join('        <tr data-t="%d"><th scope="row">%s</th><td data-l="Gelesen">%s</td><td data-l="Prüfung"><span class="ae-ok">%s</span></td></tr>'
+                         % (3700 + i * 350, html.escape(t_), html.escape(w), html.escape(p)) for i, (t_, w, p) in enumerate(r["pruefung"]))
+    haken = '<svg viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false"><path d="M5 10.5l3.2 3.2L15 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+    zeiger = ('<span class="ae-zeiger" data-t="7700" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M5 3l14 8-6 1.6L10 19z" '
+              'fill="#0b1b33" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg></span>')
     nachher = ('    <div class="ae-tab-wrap"><table class="ae-tab ae-stapel">\n      <thead><tr><th scope="col">Feld</th><th scope="col">Gelesen</th>'
                '<th scope="col">Prüfung</th></tr></thead>\n      <tbody>\n%s\n      </tbody>\n    </table></div>\n'
-               '    <p class="ae-entwurf">%s</p>\n    <p class="ae-fuss">%s</p>' % (pruefung, html.escape(r["entwurf"]), html.escape(r["fuss"])))
+               '    <p class="ae-entwurf" data-t="5200"><span>%s</span></p>\n'
+               '    <div class="ae-aktion">\n      <p class="ae-stempel" data-t="6900"><span class="ae-st-e">%s</span><span class="ae-st-f">%s %s</span></p>\n'
+               '      <span class="ae-frei-knopf" aria-hidden="true"><span class="ae-frei-haken">%s</span>%s%s</span>\n    </div>\n'
+               '    <p class="ae-fuss ae-fuss-wechsel"><span class="ae-fu-e">%s</span><span class="ae-fu-f">%s</span></p>'
+               % (pruefung, html.escape(r["entwurf"]), html.escape(r["stempel"]), haken, html.escape(r["stempel_frei"]),
+                  haken, html.escape(r["knopf"]), zeiger, html.escape(r["fuss"]), html.escape(r["fuss_frei"])))
     alt = ("Beispiel mit erfundenen Daten: Reklamation per E-Mail zu Lieferschein LS-27-0318, zwei beschädigte Kartuschen. "
-           "Lieferschein gefunden, Artikel, Menge und Meldefrist geprüft, Gutschrift über CHF 15.00 als Entwurf; gebucht wird erst nach Freigabe.")
-    vn = ('  <div class="ae-modul-vn r" role="group" aria-label="%s">\n    <div class="ae-modul-spalte">\n      <h4>Vorher: die E-Mail</h4>\n%s\n    </div>\n'
-          '    <span class="vn-pfeil" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none"><path d="M4 10h12M11 5l5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>\n'
-          '    <div class="ae-modul-spalte">\n      <h4>Nachher: geprüfter Entwurf</h4>\n%s\n    </div>\n  </div>\n'
-          % (html.escape(alt), geraet("Reklamation", mail, "Beispiel"), geraet("Gutschrift-Entwurf", nachher, "Beispiel")))
+           "Erkannt werden Artikel, Menge und Frist. Lieferschein gefunden und geprüft, Gutschrift über CHF 15.00 als Entwurf, nicht gebucht. "
+           "Erst nach der Freigabe durch einen Menschen gilt sie als freigegeben.")
+    vn = ('  <div class="ae-modul-vn r" data-modul-vn role="group" aria-label="%s">\n    <div class="ae-modul-spalte">\n      <h4>Vorher: die E-Mail</h4>\n%s\n    </div>\n'
+          '    <span class="vn-pfeil" data-t="3400" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none"><path d="M4 10h12M11 5l5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>\n'
+          '    <div class="ae-modul-spalte">\n      <h4>Nachher: geprüfter Entwurf</h4>\n%s\n    </div>\n'
+          '    <p class="anim-fuss ae-vn-fuss"><span>Beispiel mit erfundenen Daten</span> %s</p>\n  </div>\n'
+          % (html.escape(alt), geraet("Reklamation", mail, "Beispiel"), geraet("Gutschrift-Entwurf", nachher, "Beispiel"),
+             ANIM_NOCHMAL.replace("data-anim-nochmal", "data-vn-nochmal").replace("Nochmal abspielen", "Nochmals abspielen")))
     return (kopf_mitte("weitere-module", "Weitere Module", "Weitere Module für Bestellwesen und Kundendienst", m["lead"], klasse="") +
             '  <div class="artikel-text r">\n    <h3>%s</h3>\n    <p>%s</p>\n  </div>\n  <div class="pk-buehne r">\n%s  </div>\n%s'
             '  <div class="artikel-text r">\n    <p><strong>%s</strong></p>\n    <h3>%s</h3>\n    <p>%s</p>\n    <p class="u-hinweis ae-modul-hinweis">%s</p>\n  </div>\n</section>\n'
-            % (html.escape(r["titel"]), html.escape(r["text"]), paket_ablauf(r), vn, html.escape(r["regel"]),
+            % (html.escape(r["titel"]), html.escape(r["text"]), paket_ablauf(r, schleife=True), vn, html.escape(r["regel"]),
                html.escape(m["lieferanten"]["titel"]), html.escape(m["lieferanten"]["text"]), html.escape(m["hinweis"])))
 
 

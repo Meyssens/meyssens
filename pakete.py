@@ -241,14 +241,20 @@ AE_MODULE = {
             {"symbol": "freigabe", "titel": "Gutschrift", "zeile": "Entwurf zur Freigabe"},
         ],
         "mail": ["Von: einkauf@beispiel-sanitaer.example", "Betreff: Lieferung LS-27-0318 beschädigt", "Anhang: Schadensprotokoll.pdf", "",
-                 "Guten Tag", "Bei Ihrer Lieferung vom Montag waren zwei Kartuschen Silikon transparent im Karton kaputt. "
+                 "Guten Tag", "Bei Ihrer Lieferung [[Frist|vom Montag]] waren [[Menge|zwei]] [[Artikel|Kartuschen Silikon transparent]] im Karton kaputt. "
                  "Das Schadensprotokoll liegt bei. Bitte schreiben Sie uns die zwei Stück gut.", "", "Freundliche Grüsse, Beispiel Sanitär AG"],
+        # [[Marke|Text]]: erkannte Stelle, wird in der Animation in dieser Reihenfolge markiert
+        "marken": ["Artikel", "Menge", "Frist"],
         "pruefung": [("Lieferschein", "LS-27-0318 vom 08.02.2027", "gefunden"),
                      ("Artikel", "30-1002 Silikon sanitär transparent, 310 ml", "geliefert: 24 Stk."),
                      ("Menge", "2 Stk.", "nicht mehr als geliefert"),
                      ("Grund", "Transportschaden, Schadensprotokoll liegt bei", "innert Meldefrist")],
         "entwurf": "Gutschrift-Entwurf: 2 Stk. × CHF 7.50 = CHF 15.00",
         "fuss": "Entwurf, nicht gebucht. Wartet auf Freigabe.",
+        "stempel": "Entwurf, nicht gebucht",
+        "stempel_frei": "Freigegeben",
+        "knopf": "Freigabe durch Mensch",
+        "fuss_frei": "Von einem Menschen im Team freigegeben. Erst jetzt wird gebucht.",
     },
     "lieferanten": {
         "titel": "Bestätigungen von Lieferanten",
