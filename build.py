@@ -1825,7 +1825,7 @@ def loesung_dienst(x, url):
 def preise_inhalt():
     # Unternehmen: drei Pakete mit «ab»-Preisen (pakete.py). Gemeinden: Pilot gratis, danach gestaffelt nach Einwohnern.
     stufen = "\n".join('      <tr><th scope="row">%s</th><td>%s</td></tr>' % (html.escape(a), html.escape(b)) for a, b in PK.GEMEINDE_STUFEN)
-    return (pakete_karten("Unternehmen: drei Pakete") +
+    return (pakete_karten("Unternehmen: drei Pakete").replace("</section>\n", ae_streifen() + "</section>\n", 1) +
             kopf_mitte("weg", "Ablauf", "So kommen Sie zu Ihrem Preis") + lz_ablauf(PK.START_WEG) +
             '  <p class="u-hinweis r">%s %s %s %s %s</p>\n'
             '  <p class="u-hinweis r">Andere Abläufe sowie Apps und Web-Anwendungen nach Mass: verbindlicher Preis nach Aufwand. '
@@ -1976,7 +1976,12 @@ def ae_vorschau(v):
               '      <thead><tr><th scope="col">Pos.</th><th scope="col">Artikel-Nr.</th><th scope="col">Bezeichnung</th>'
               '<th scope="col">Menge</th><th scope="col">Prüfung</th></tr></thead>\n      <tbody>\n%s\n      </tbody>\n    </table></div>\n'
               '    <p class="ae-fuss">%s</p>' % (html.escape(v["kopf"]), zeilen, html.escape(v["fuss"])))
-    return geraet("Importvorschau", inhalt, "Beispiel mit erfundenen Daten")
+    alt_text = ("Beispiel mit erfundenen Daten: Importvorschau einer per E-Mail eingegangenen Bestellung mit %d Positionen. "
+                "%d Positionen sind mit den Stammdaten abgeglichen, %d ist als unklar markiert (%s). Importiert wird erst nach Freigabe."
+                % (len(v["zeilen"]), sum(1 for z in v["zeilen"] if not z[4]), sum(1 for z in v["zeilen"] if z[4]),
+                   "; ".join(z[4] for z in v["zeilen"] if z[4])))
+    return geraet("Importvorschau", inhalt, "Beispiel mit erfundenen Daten").replace(
+        '<figure class="geraet">', '<figure class="geraet" aria-label="%s">' % html.escape(alt_text), 1)
 
 
 def ae_rechnung(a):
@@ -1999,7 +2004,7 @@ def ae_rechnung(a):
     annahmen = ("Annahmen, keine Messwerte: %d Arbeitstage pro Monat, %s Minuten pro Bestellung von Hand, %s Minuten für die Prüfung mit dem Paket, "
                 "Arbeitskosten CHF %d pro Stunde, Einrichtung auf %d Monate verteilt (%s pro Monat)."
                 % (r["tage"], zahl(r["von_hand"]), zahl(r["pruefen"]), r["stundensatz"], r["verteilt"], chf(anteil)))
-    return (kopf_mitte("wirtschaftlichkeit", "Wirtschaftlichkeit", "Ab wann es sich lohnt",
+    return (kopf_mitte("wirtschaftlichkeit", "Wirtschaftlichkeit", "Ab wie vielen Bestellungen sich die Automatisierung lohnt",
                        "Eine ehrliche Rechnung: Bei wenigen Bestellungen lohnt sich das Paket nicht. Ab etwa 30 Aufträgen pro Tag deckt die gesparte Zeit die Kosten, darüber deutlich.") +
             '  <div class="ae-rechnung r">\n    <p class="pk-br-schild"><span class="beispiel">Beispielrechnung</span> %s</p>\n'
             '    <div class="ae-tab-wrap"><table class="ae-tab ae-zahlen ae-stapel">\n      <thead><tr><th scope="col">Aufträge</th><th scope="col">Zeit gespart pro Monat</th>'
@@ -2014,7 +2019,7 @@ def ae_preis(a):
     stufen = "\n".join('      <tr><th scope="row">bis %d Aufträge pro Tag</th><td>ab %s <small>pro Monat</small></td></tr>' % (bis, chf(betrag))
                        for bis, betrag in a["stufen"]) + \
              '\n      <tr><th scope="row">mehr als %d Aufträge pro Tag</th><td>Preis auf Anfrage</td></tr>' % a["stufen"][-1][0]
-    return (kopf_mitte("preis", "Preis", "Preise ab", klasse="flaeche") +
+    return (kopf_mitte("preis", "Preis", "Was die automatische Auftragserfassung kostet", klasse="flaeche") +
             '  <div class="pz-gemeinde ae-preis r">\n    <p class="pz-preis">ab %s <small>Einrichtung</small></p>\n'
             '    <table class="pz-stufen"><tbody>\n%s\n    </tbody></table>\n'
             '    <ul>\n      <li>Zuerst der Pilot mit 50 bis 100 Ihrer Bestellungen, danach erst ein Vertrag.</li>\n'
@@ -2026,13 +2031,14 @@ def ae_preis(a):
 
 def ae_inhalt(a):
     liste = lambda punkte: "".join("      <li>%s</li>\n" % html.escape(x) for x in punkte)
-    return ('<section id="fuer-wen">\n  <div class="kopf-mitte r">\n    <span class="s-label">Für wen</span>\n    <h2>Grosshandel und Industrie</h2>\n'
-            '    <p class="s-lead">%s</p>\n  </div>\n</section>\n' % html.escape(a["fuer"]) +
+    return ('<section id="fuer-wen">\n  <div class="kopf-mitte r">\n    <span class="s-label">Für wen</span>\n    <h2>Bestellungen automatisch erfassen, für Grosshandel und Industrie</h2>\n'
+            '    <p class="s-lead">%s</p>\n  </div>\n  <div class="artikel-text r">\n    <p>%s</p>\n  </div>\n</section>\n'
+            % (html.escape(a["fuer"]), html.escape(a["einleitung"])) +
             vorher_nachher({"vorher": a["vorher"], "nachher": a["nachher"]}) +
-            kopf_mitte("beispiel", "Beispiel", "So sieht eine gelesene Bestellung aus",
+            kopf_mitte("beispiel", "Beispiel", "So sieht eine automatisch erfasste Bestellung aus",
                        "Die Kette zeigt den Weg einer Bestellung, die Vorschau das Ergebnis vor der Freigabe.") +
             '  <div class="pk-buehne r">\n%s  </div>\n  <div class="ae-mock r">\n%s\n  </div>\n</section>\n' % (paket_ablauf(a), ae_vorschau(a["vorschau"])) +
-            kopf_mitte("ablauf", "Ablauf", "In vier Schritten", klasse="") + lz_ablauf(a["ablauf"]) + '</section>\n' +
+            kopf_mitte("ablauf", "Ablauf", "Von der E-Mail zum Import ins ERP in vier Schritten", klasse="") + lz_ablauf(a["ablauf"]) + '</section>\n' +
             '<section id="pilot-test" class="flaeche">\n  <div class="artikel-text r">\n    <span class="s-label">Pilot</span>\n'
             '    <h2>Zuerst ein Test mit Ihren Bestellungen, dann der Vertrag</h2>\n    <ul>\n%s    </ul>\n'
             '    <p><strong>Der Pilot mit 50–100 Ihrer Bestellungen ist kostenlos. Einrichtung und Monatspreis gelten erst ab Vertrag.</strong></p>\n'
@@ -2041,9 +2047,78 @@ def ae_inhalt(a):
             '    <h2>Was mit den Bestelldaten geschieht</h2>\n%s    <p class="u-hinweis">Quelle: %s</p>\n  </div>\n</section>\n'
             % ("".join("    <p>%s</p>\n" % html.escape(x) for x in a["datenschutz"]),
                " · ".join('<a href="%s" rel="noopener" target="_blank">%s</a>' % (html.escape(q["url"]), html.escape(q["titel"])) for q in a["quellen"])) +
-            ae_preis(a) + ae_rechnung(a) +
+            ae_preis(a) + ae_rechnung(a) + ae_weiterlesen() +
             '<section id="fragen" class="flaeche">\n  <div class="r">\n    <span class="s-label">Fragen</span>\n    <h2>Häufige Fragen</h2>\n'
             '  </div>\n  <div class="qa-list r">\n%s\n  </div>\n</section>\n' % qa_liste(a["faq"]))
+
+
+def ae_robots():
+    return "" if PK.AE_SCHALTER["index"] else '<meta name="robots" content="noindex, nofollow">\n'
+
+
+def ae_streifen():
+    # Hinweisstreifen auf /unternehmen/, /automatisierung/ und /preise/ (Schalter «verlinkt»)
+    if not PK.AE_SCHALTER["verlinkt"]:
+        return ""
+    fett, text, knopf = PK.AE_STREIFEN
+    return ('  <p class="u-streifen r"><span><b>%s</b> %s</span> <a href="%s">%s %s</a></p>\n'
+            % (html.escape(fett), html.escape(text), PK.AUFTRAGSERFASSUNG["pfad"], html.escape(knopf), PFEIL))
+
+
+def ae_weiterlesen(aktuell=None):
+    kacheln = [link_kachel(x["pfad"], "Ratgeber", x["kurztitel"], x["kurz"], "Weiterlesen") for x in PK.AE_ARTIKEL if x is not aktuell]
+    if aktuell is not None:
+        a = PK.AUFTRAGSERFASSUNG
+        kacheln.insert(0, link_kachel(a["pfad"], "Angebot", a["name"], "Ablauf, Pilot, Preise und Wirtschaftlichkeit auf einer Seite.", "Zum Angebot"))
+    if not kacheln:
+        return ""
+    return ('<section id="weiterlesen">\n  <div class="kopf-mitte r">\n    <span class="s-label">Weiterlesen</span>\n    <h2>%s</h2>\n  </div>\n'
+            '  <div class="feat-grid r">\n%s\n  </div>\n</section>\n' % ("Mehr zum Thema" if aktuell else "Ratgeber zur Auftragserfassung", "\n".join(kacheln)))
+
+
+def ae_artikel_seite(gemeinsam, vorlage_loesung, a, x):
+    if len(x["titel"]) > 60 or len(x["beschreibung"]) > 155 or "ß" in json.dumps(x, ensure_ascii=False):
+        raise SystemExit("pakete.py AE_ARTIKEL %s: Titel/Beschreibung zu lang oder ß" % x["pfad"])
+    url = DOMAIN + x["pfad"]
+    teile = []
+    for i, s in enumerate(x["abschnitte"]):
+        rumpf = "".join("    <p>%s</p>\n" % html.escape(p) for p in s.get("absaetze", []))
+        if s.get("liste"):
+            rumpf += "    <ul>\n%s    </ul>\n" % "".join("      <li>%s</li>\n" % html.escape(l) for l in s["liste"])
+        if s.get("nach_liste"):
+            rumpf += "".join("    <p>%s</p>\n" % html.escape(p) for p in s["nach_liste"])
+        if s.get("beispiel"):
+            rumpf += '    <div class="ae-mock ae-mock-artikel">\n%s\n    </div>\n' % ae_vorschau(a["vorschau"])
+        teile.append('<section id="%s"%s>\n  <div class="artikel-text r">\n    <span class="s-label">%s</span>\n    <h2>%s</h2>\n%s  </div>\n</section>\n'
+                     % (s["id"], ' class="flaeche"' if i % 2 else "", html.escape(s["label"]), html.escape(s["h2"]), rumpf))
+    text = "".join(teile)
+    n = worte('<p>%s</p>' % html.escape(x["lead"]) + text)
+    if not 600 <= n <= 900:
+        raise SystemExit("AE_ARTIKEL %s: %d Wörter (600 bis 900)" % (x["pfad"], n))
+    print("Wörter %s: %d" % (x["pfad"], n))
+    if x.get("quellen"):
+        text += ('<section id="quellen">\n  <div class="artikel-text r">\n    <span class="s-label">Quellen</span>\n    <h2>Quellen</h2>\n'
+                 '    <div class="note">Zuletzt geprüft am %s. Allgemeine Information, keine Beratung.</div>\n    <ul class="quellen">\n%s\n    </ul>\n  </div>\n</section>\n'
+                 % (datum_ch(x["geprueft"]), "\n".join('      <li><a href="%s" rel="noopener" target="_blank">%s</a></li>' % (html.escape(q["url"]), html.escape(q["titel"]))
+                                                       for q in x["quellen"])))
+    text += ('<section id="angebot" class="flaeche">\n  <div class="kopf-mitte r">\n    <span class="s-label">Angebot</span>\n    <h2>Mit Ihren eigenen Bestellungen testen</h2>\n'
+             '    <p class="s-lead">%s</p>\n  </div>\n  <p class="u-hinweis r"><a class="btn-p" href="%s">Zur Auftragserfassung %s</a></p>\n</section>\n'
+             % (html.escape("Der Pilot mit 50–100 Ihrer Bestellungen ist kostenlos. Danach entscheiden Sie mit gemessenen Zahlen."), a["pfad"], PFEIL))
+    text += ae_weiterlesen(x)
+    kopf, seitenld = seitenkopf((START, UNTERNEHMEN, STUFE_AUTO, (a["name"], a["pfad"]), (x["kurztitel"], x["pfad"])), x["titel"])
+    werte = dict(gemeinsam, **kopf, **{
+        "titel": html.escape(x["titel"]), "beschreibung": html.escape(x["beschreibung"]), "url": url,
+        "seo_kopf": ae_robots() + seo_kopf(url),
+        "chip": "Ratgeber Auftragserfassung", "h1": h1_html(x["h1"]), "lead": html.escape(x["lead"]), "thema": html.escape(x["thema"]),
+        "haupt_knopf": "Pilot besprechen", "zweit_url": a["pfad"], "zweit_text": "Zur Auftragserfassung",
+        "inhalt": text, "ablauf_kopf": PAKET_KOPF, "kontakt_titel": "Auftragserfassung: Pilot besprechen",
+        "anfrage": anfrage_formular("Auftragserfassung", "Unternehmen", False, "Bitte geben Sie Ihr Unternehmen an."),
+        "ld": ld(*seitenld, {"@type": "Article", "headline": x["h1"], "description": x["beschreibung"], "inLanguage": "de-CH",
+                             "datePublished": x["geprueft"], "dateModified": x["geprueft"], "mainEntityOfPage": {"@id": url},
+                             "author": {"@id": DOMAIN + "/ueber-uns/#person"}, "publisher": {"@id": DOMAIN + "/#org"},
+                             "image": bild_objekt(OG_STANDARD)}),
+    })
+    schreibe(x["pfad"].strip("/") + "/index.html", fuelle(vorlage_loesung, werte))
 
 
 def entwurf_auftragserfassung(gemeinsam, vorlage_loesung):
@@ -2057,14 +2132,16 @@ def entwurf_auftragserfassung(gemeinsam, vorlage_loesung):
     dienst_["audience"] = {"@type": "BusinessAudience", "audienceType": "Grosshandel und Industrie in der Schweiz"}
     werte = dict(gemeinsam, **kopf, **{
         "titel": html.escape(a["titel"]), "beschreibung": html.escape(a["beschreibung"]), "url": url,
-        "seo_kopf": '<meta name="robots" content="noindex, nofollow">\n' + seo_kopf(url),
-        "chip": "Entwurf · Auftragserfassung", "h1": h1_html(a["h1"]), "lead": html.escape(a["lead"]), "thema": html.escape(a["thema"]),
+        "seo_kopf": ae_robots() + seo_kopf(url),
+        "chip": "Entwurf · Auftragserfassung" if not PK.AE_SCHALTER["index"] else "Grosshandel und Industrie", "h1": h1_html(a["h1"]), "lead": html.escape(a["lead"]), "thema": html.escape(a["thema"]),
         "haupt_knopf": "Pilot besprechen", "zweit_url": "#vorher-nachher", "zweit_text": "Vorher und nachher",
         "inhalt": ae_inhalt(a), "ablauf_kopf": PAKET_KOPF, "kontakt_titel": "Auftragserfassung: Pilot besprechen",
         "anfrage": anfrage_formular("Auftragserfassung", "Unternehmen", False, "Bitte geben Sie Ihr Unternehmen an."),
         "ld": ld(*seitenld, dienst_, faq_ld(a["faq"])),
     })
     schreibe(a["pfad"].strip("/") + "/index.html", fuelle(vorlage_loesung, werte))
+    for x in PK.AE_ARTIKEL:
+        ae_artikel_seite(gemeinsam, vorlage_loesung, a, x)
 
 
 def main():
@@ -2488,6 +2565,7 @@ def main():
         "vereine": start_vereine(allgemein, vereins_links),
         "ablauf_kopf": ABLAUF_KOPF,
         "ablaeufe": ablaeufe_abschnitt(ablaeufe, schnipsel_ablaeufe),
+        "auftrag_streifen": ae_streifen(),
         "anfrage": anfrage_formular("Unternehmen", "Unternehmen / Organisation", False,
                                     "Bitte geben Sie Ihr Unternehmen oder Ihre Organisation an."),
         "ld": ld(*seitenld, ablaeufe_ld(ablaeufe, DOMAIN + "/unternehmen/")),
@@ -2523,7 +2601,7 @@ def main():
             "titel": html.escape(x["titel"]), "beschreibung": html.escape(x["beschreibung"]), "url": url, "seo_kopf": seo_kopf(url),
             "chip": html.escape(x["chip"]), "h1": h1_html(x["h1"]), "lead": html.escape(x["lead"]), "thema": html.escape(x["thema"]),
             "haupt_knopf": "Gespräch vereinbaren", "zweit_url": "#pakete" if leit else "#beispiel", "zweit_text": "Pakete ansehen" if leit else "Beispiel ansehen",
-            "inhalt": (pakete_karten() if leit else "") + loesung_inhalt(x, schnipsel_ablaeufe, info), "ablauf_kopf": PAKET_KOPF if leit else ABLAUF_KOPF,
+            "inhalt": (pakete_karten().replace("</section>\n", ae_streifen() + "</section>\n", 1) if leit else "") + loesung_inhalt(x, schnipsel_ablaeufe, info), "ablauf_kopf": PAKET_KOPF if leit else ABLAUF_KOPF,
             "kontakt_titel": "Kostenloses Gespräch anfragen" if leit else "%s: Gespräch vereinbaren" % x["name"],
             "anfrage": anfrage_formular("Unternehmen", "Unternehmen / Organisation", False, "Bitte geben Sie Ihr Unternehmen oder Ihre Organisation an."),
             "ld": ld(*seitenld, loesung_dienst(x, url), faq_ld(x["faq"])),
@@ -2736,6 +2814,8 @@ def main():
     seiten += [(x["pfad"], "0.8" if x["pfad"] == STUFE_AUTO[1] else "0.7", LOESUNGEN_STAND) for x in loesungen]
     seiten.append(("/preise/", "0.6", LOESUNGEN_STAND))
     seiten += [(q["pfad"], "0.7", PK.PAKETE_STAND) for q in PK.PAKETE if q["sitemap"]]
+    if PK.AE_SCHALTER["index"]:
+        seiten += [(PK.AUFTRAGSERFASSUNG["pfad"], "0.7", PK.AE_STAND)] + [(x["pfad"], "0.6", x["geprueft"]) for x in PK.AE_ARTIKEL]
     zeilen = ["  <url><loc>%s%s</loc><lastmod>%s</lastmod><changefreq>monthly</changefreq><priority>%s</priority></url>"
               % (DOMAIN, pfad, stand, prio) for pfad, prio, stand in seiten]
     schreibe("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n'

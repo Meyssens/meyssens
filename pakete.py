@@ -131,14 +131,25 @@ GEMEINDE_AUSBAU = ("Später als Ausbau möglich: Abläufe für die Verwaltung, z
 # Nicht in PAKETE: keine Paketkarte, nicht auf /preise/, nicht unter «Weitere Pakete», nicht in der Sitemap, noindex.
 # Zielgruppe: Grosshandel und Industrie, 20 bis 250 Mitarbeitende, rund 30 und mehr Bestellungen pro Tag.
 # Keine Konkurrenznamen, Kundenzahlen, Referenzen oder Genauigkeitsprozente. Wirtschaftlichkeit: Annahmen, keine Messwerte.
+# Schalter: «verlinkt» zeigt Hinweisstreifen auf /unternehmen/, /automatisierung/ und /preise/ (nur im Entwurfs-Branch an);
+# «index» hebt noindex auf und nimmt Seite und Unterseiten in die Sitemap auf. Erst auf Lionels Wort auf True setzen,
+# und den Branch nur zusammen mit «index»: True veröffentlichen, sonst verlinken Live-Seiten auf noindex-Seiten.
+AE_SCHALTER = {"verlinkt": True, "index": False}
+AE_STAND = "2026-11-27"
+AE_STREIFEN = ("Grosshandel und Industrie:", "Bestellungen aus E-Mail und PDF automatisch erfassen, als Importdatei für Abacus oder CSV.",
+               "Zur Auftragserfassung")
+
 AUFTRAGSERFASSUNG = {
     "slug": "auftragserfassung", "pfad": "/auftragserfassung/", "name": "Auftragserfassung", "entwurf": True,
-    "titel": "Auftragserfassung: Bestellungen ins ERP | Meyssens",
-    "beschreibung": "Bestellungen aus E-Mail und PDF als Importdatei für Abacus oder CSV, Freigabe durch Ihr Team. "
-                    "Ab CHF 7'500. Mit Ihren Bestellungen testen.",
-    "h1": "Auftragserfassung: Bestellungen ohne Abtippen",
+    "titel": "Auftragserfassung automatisieren: E-Mail und PDF | Meyssens",
+    "beschreibung": "Bestellungen aus E-Mail und PDF automatisch erfassen: geprüft, Unklares markiert, Importdatei für Abacus "
+                    "oder CSV. Pilot kostenlos. Ablauf ansehen.",
+    "h1": "Auftragserfassung automatisieren: Bestellungen ohne Abtippen",
     "lead": "Bestellungen kommen per E-Mail und als PDF, und jemand tippt sie Position für Position von Hand ins ERP.",
     "fuer": "Für Grosshandel und Industrie mit 20 bis 250 Mitarbeitenden und rund 30 oder mehr Bestellungen pro Tag.",
+    "einleitung": "Die Auftragserfassung liest Bestellungen, die per E-Mail oder als PDF eintreffen, gleicht sie mit Ihren Stammdaten ab "
+                  "und erstellt eine Importdatei für Abacus oder eine CSV-Datei für Ihr ERP. Unklares wird markiert, nichts wird geraten, "
+                  "und importiert wird erst nach Freigabe durch Ihr Team. Ihre Kunden bestellen weiter wie bisher; einen EDI-Anschluss brauchen sie dafür nicht.",
     "schritte": [
         {"symbol": "lesen", "titel": "Gelesen", "zeile": "E-Mail mit PDF, 4 Positionen"},
         {"symbol": "pruefen", "titel": "Geprüft", "zeile": "3 klar, 1 markiert"},
@@ -187,15 +198,190 @@ AUFTRAGSERFASSUNG = {
     "stufen": [(20, 490), (40, 890), (60, 1290)],  # bis so viele Aufträge pro Tag: ab CHF pro Monat
     # Wirtschaftlichkeit: alles Annahmen (keine Messwerte, keine Kundenergebnisse); build.py rechnet daraus die Tabelle
     "rechnung": {"tage": 21, "von_hand": 4, "pruefen": 1.5, "stundensatz": 60, "verteilt": 12, "mengen": [10, 20, 30, 40, 60]},
+    # Fragen aus der Keyword-Recherche 27.11.2026 (~/ms/unternehmen/seo_auftragserfassung/keywords_serp.md)
     "faq": [
-        {"frage": "Was kostet die Auftragserfassung?",
-         "antwort": "Einrichtung ab CHF 7'500. Betrieb ab CHF 490 pro Monat bis 20 Aufträge pro Tag, ab CHF 890 bis 40 und ab CHF 1'290 bis 60 Aufträge pro Tag. Den verbindlichen Preis nennen wir vor dem Vertrag, je nach Aufwand."},
-        {"frage": "Werden Bestellungen ohne Prüfung importiert?",
-         "antwort": "Nein. Das Paket erstellt eine Importdatei. Ein Mensch in Ihrem Team prüft die markierten Stellen und gibt frei, erst dann wird importiert."},
-        {"frage": "Funktioniert das mit unserem ERP?",
-         "antwort": "Für Abacus erstellen wir eine Importdatei, für andere Systeme eine CSV-Datei. Welches Format Ihr System einliest, klären wir vor dem Pilot."},
-        {"frage": "Wie genau ist die Erkennung?",
-         "antwort": "Das versprechen wir nicht vorab. Im Pilot messen wir es gemeinsam an 50 bis 100 Ihrer eigenen Bestellungen."},
+        {"frage": "Wie lassen sich Bestellungen automatisch erfassen?",
+         "antwort": "Die Bestellung wird aus der E-Mail oder dem PDF gelesen, mit einem Auszug Ihrer Stammdaten abgeglichen und als Importdatei für Ihr ERP bereitgestellt. Was nicht eindeutig ist, wird markiert. Ein Mensch in Ihrem Team prüft und gibt frei."},
+        {"frage": "Muss jeder Auftrag von einem Menschen freigegeben werden?",
+         "antwort": "Ja. Das Paket erstellt eine Importdatei. Ihr Team sieht die markierten Stellen, ergänzt sie und gibt frei; erst dann wird importiert."},
+        {"frage": "Wie genau werden Bestellungen gelesen?",
+         "antwort": "Das versprechen wir nicht vorab. Im kostenlosen Pilot messen wir es gemeinsam an 50 bis 100 Ihrer eigenen Bestellungen."},
+        {"frage": "Verlassen unsere Bestellungen dabei das Unternehmen?",
+         "antwort": "Ja. Zum Lesen werden die Bestelldaten an einen Anbieter von KI-Modellen übermittelt. Vor dem Pilot schliessen wir einen Vertrag zur Auftragsbearbeitung ab, der Anbieter, Ort der Bearbeitung und Speicherdauer regelt."},
+        {"frage": "Lassen sich Bestellungen verschiedener Kunden in unterschiedlichen Formaten verarbeiten?",
+         "antwort": "Ja, Bestellungen im E-Mail-Text und als PDF-Anhang, auch unterschiedlich aufgebaut. Wie gut das mit den Bestellungen Ihrer Kunden klappt, zeigt der Pilot; was nicht sicher gelesen werden kann, wird markiert."},
+        {"frage": "Ersetzt das EDI oder einen B2B-Shop?",
+         "antwort": "Nein. Wo Kunden über EDI oder einen Shop bestellen, bleibt das so. Die Auftragserfassung ist für die Bestellungen, die weiterhin per E-Mail oder PDF kommen."},
+        {"frage": "Wie kommt die Bestellung in Abacus?",
+         "antwort": "Abacus beschreibt für Verkaufsaufträge eine XML-Schnittstelle (AbaConnect, «Verkaufsauftrag»). Ob Ihre Installation für den Import eine Lizenzoption braucht, klären Sie mit Ihrem Abacus-Partner. Für andere ERP erstellen wir eine CSV-Datei."},
+        {"frage": "Was kostet die automatische Auftragserfassung?",
+         "antwort": "Der Pilot ist kostenlos. Danach Einrichtung ab CHF 7'500 und Betrieb ab CHF 490 pro Monat bis 20 Aufträge pro Tag, ab CHF 890 bis 40 und ab CHF 1'290 bis 60 Aufträge pro Tag; darüber Preis auf Anfrage. Monatlich kündbar."},
     ],
     "thema": "Auftragserfassung: Pilot besprechen",
 }
+
+# Unterseiten zur Auftragserfassung (Entwurf, 600 bis 900 Wörter): build.py entwurf_auftragserfassung()
+AE_ARTIKEL = [
+    {
+        "slug": "bestellungen-automatisch-erfassen", "pfad": "/auftragserfassung/bestellungen-automatisch-erfassen/", "geprueft": "2026-11-27",
+        "kurztitel": "Bestellungen automatisch erfassen",
+        "kurz": "Ablauf von der E-Mail bis zur Freigabe und die typischen Fehlerquellen.",
+        "titel": "Bestellungen automatisch erfassen: Ablauf | Meyssens",
+        "beschreibung": "Bestellungen per E-Mail und PDF automatisch erfassen: Ablauf in vier Schritten, typische Fehlerquellen und ein Beispiel. Jetzt lesen.",
+        "h1": "Bestellungen per E-Mail und PDF automatisch erfassen",
+        "lead": "Nicht jede Bestellung kommt über EDI oder einen Shop. Trifft sie als E-Mail oder PDF ein, muss jemand sie ins ERP übertragen. "
+                "Hier steht, wie das automatisch geht und wo die Fehler entstehen.",
+        "thema": "Bestellungen automatisch erfassen",
+        "abschnitte": [
+            {"id": "warum", "label": "Ausgangslage", "h2": "Warum Bestellungen per E-Mail und PDF bleiben", "absaetze": [
+                "Kunden bestellen so, wie es für sie einfach ist: als Text in der E-Mail, als PDF aus ihrem eigenen ERP oder als Scan eines ausgefüllten Formulars. "
+                "Jeder Kunde hat dabei seinen eigenen Aufbau, seine eigenen Artikelnummern und seine eigene Art, Mengen und Termine anzugeben.",
+                "Der strukturierte Weg wäre EDI. Dafür müssen beide Seiten ein Format vereinbaren, etwa EDIFACT oder openTRANS, und sich gegenseitig eindeutig "
+                "identifizieren, zum Beispiel mit einer GLN von GS1. Das lohnt sich nicht für jeden Kunden. Deshalb bleibt ein Teil der Bestellungen "
+                "unstrukturiert, und jemand tippt sie Position für Position ab."]},
+            {"id": "ablauf", "label": "Ablauf", "h2": "Der Ablauf in vier Schritten", "absaetze": [
+                "Eine automatische Auftragserfassung ersetzt das Abtippen, nicht die Kontrolle. Sie arbeitet in vier Schritten:"],
+             "liste": [
+                "Lesen: Die Bestellung wird aus dem E-Mail-Text oder dem PDF-Anhang gelesen. Kunde, Lieferadresse, Bestellnummer, Positionen, Mengen, Einheiten und Termine werden in Felder übertragen.",
+                "Prüfen: Die Felder werden mit einem Auszug Ihrer Stammdaten abgeglichen, also mit Kundennummern, Artikelnummern, Einheiten und Lieferadressen. Was nicht eindeutig passt, wird markiert.",
+                "Importdatei: Aus den geprüften Angaben entsteht eine Datei, die Ihr ERP einlesen kann, zum Beispiel für Abacus oder als CSV.",
+                "Freigabe: Ein Mensch in Ihrem Team sieht die markierten Stellen, ergänzt sie und gibt frei. Erst dann wird importiert."],
+             "nach_liste": [
+                "Entscheidend ist der zweite Schritt. Ein Programm, das bei Unklarheiten rät, spart beim Erfassen Zeit und kostet sie später bei Lieferung, Rechnung und Gutschrift wieder."]},
+            {"id": "fehlerquellen", "label": "Fehlerquellen", "h2": "Typische Fehlerquellen, von Hand und automatisch", "absaetze": [
+                "Die meisten Fehler entstehen an denselben Stellen, egal ob von Hand oder automatisch erfasst wird. Darauf muss die Prüfung achten:"],
+             "liste": [
+                "Artikelnummern: Viele Kunden bestellen mit ihren eigenen Nummern. ERP-Systeme führen dafür eigene Felder für die Artikelnummer des Kunden, und auch openTRANS trennt die Nummer des Käufers von der des Lieferanten. Fehlt die Zuordnung, ist die Position unklar.",
+                "Einheiten: «10» kann zehn Stück oder zehn Kartons bedeuten. Die bestellte Einheit muss zur Verkaufseinheit im ERP passen.",
+                "Termine: «Lieferung bis Freitag» kann den gewünschten oder den spätesten Termin meinen. Der Standard eORDERS kennt dafür mehrere Datumsarten; im freien Text fehlt diese Unterscheidung.",
+                "Gescannte Bestellungen: Bei Scans und Faxen hängt die Texterkennung stark von der Bildqualität ab. Schlecht lesbare Stellen müssen markiert werden, nicht geschätzt.",
+                "Freitext: Hinweise wie «wie letztes Mal, aber doppelt» oder eine abweichende Lieferadresse stehen oft nur im E-Mail-Text und nicht im PDF.",
+                "Doppelte Bestellungen: Wird eine Bestellung erneut gesendet, darf sie nicht zweimal im ERP landen. Die Bestellnummer des Kunden hilft beim Abgleich."]},
+            {"id": "beispiel", "label": "Beispiel", "h2": "Beispiel aus unserem Prototyp", "beispiel": True, "absaetze": [
+                "Die Vorschau zeigt eine Bestellung mit vier Positionen, mit erfundenen Daten. Drei Positionen passen eindeutig zu den Stammdaten. "
+                "Bei der dritten steht nur «Unterlagsscheiben M10», ohne Artikelnummer, und zwei Artikel kommen in Frage. "
+                "Diese Position wird markiert und nicht geraten. Die Mitarbeiterin im Verkaufsinnendienst wählt den richtigen Artikel, dann gibt sie die Bestellung frei."]},
+            {"id": "einfuehrung", "label": "Einführung", "h2": "Worauf es bei der Einführung ankommt", "liste": [
+                "Stammdaten: Ohne aktuellen Auszug mit Kunden, Artikeln und Einheiten gibt es keinen verlässlichen Abgleich.",
+                "Regeln: Sie legen fest, was als unklar gilt, etwa fehlende Artikelnummern, ungewöhnliche Mengen oder neue Lieferadressen.",
+                "Messung: Gemessen wird mit echten Bestellungen, wie viele Positionen stimmen, wie viele markiert sind und wie lange die Prüfung dauert.",
+                "Datenschutz: Werden Bestelldaten an einen Anbieter von KI-Modellen übermittelt, braucht es einen Vertrag zur Auftragsbearbeitung."]},
+        ],
+        "quellen": [
+            {"titel": "SAP Help: Customer-Material Information (Kundenmaterialnummer)", "url": "https://help.sap.com/saphelp_46c/helpdata/EN/dd/55f940545a11d1a7020000e829fd11/content.htm"},
+            {"titel": "Microsoft Learn: Artikelreferenzen in Business Central", "url": "https://learn.microsoft.com/de-de/dynamics365/business-central/inventory-how-use-item-cross-refs"},
+            {"titel": "Fraunhofer IAO: openTRANS", "url": "https://www.digital.iao.fraunhofer.de/de/publikationen/OpenTRANS21.html"},
+            {"titel": "GS1: eORDERS, Einführung", "url": "https://www.publikationen.gs1-germany.de/Complete/eEurope_english/orders/english/introduction/introduction.htm"},
+            {"titel": "GS1 Switzerland: GLN", "url": "https://www.gs1.ch/de/produkte-dienstleistungen/gln"},
+            {"titel": "Tesseract OCR: Improving the quality of the output", "url": "https://tesseract-ocr.github.io/tessdoc/ImproveQuality.html"},
+        ],
+    },
+    {
+        "slug": "abacus-auftraege-importieren", "pfad": "/auftragserfassung/abacus-auftraege-importieren/", "geprueft": "2026-11-27",
+        "kurztitel": "Aufträge in Abacus importieren",
+        "kurz": "XML über AbaConnect, Webservices, REST-API und EDI: was belegt ist und was offen bleibt.",
+        "titel": "Aufträge in Abacus importieren: Wege | Meyssens",
+        "beschreibung": "Verkaufsaufträge in Abacus importieren: AbaConnect-XML, Webservices, REST-API und EDI, mit Grenzen und Fragen an den Partner. Jetzt lesen.",
+        "h1": "Aufträge in Abacus importieren: Wege und Grenzen",
+        "lead": "Wer Bestellungen automatisch erfasst, muss sie am Ende in die Abacus-Auftragsbearbeitung bringen. "
+                "Abacus dokumentiert dafür mehrere Wege. Hier steht, was öffentlich belegt ist, und was Sie mit Ihrem Abacus-Partner klären sollten.",
+        "thema": "Aufträge in Abacus importieren",
+        "abschnitte": [
+            {"id": "abaconnect", "label": "AbaConnect", "h2": "AbaConnect: der Verkaufsauftrag als XML-Datei", "absaetze": [
+                "Für Verkaufsaufträge beschreibt Abacus in der AbaConnect-Dokumentation die Schnittstelle «Verkaufsauftrag». Import und Export laufen über XML. "
+                "Die Datei enthält im Kopf unter anderem Kundennummer, Auftragsdatum und Lieferdatum, in den Positionen unter anderem Produktnummer, EAN, Menge und Einheit.",
+                "Bedient wird AbaConnect im Programm 625 oder über die Kommandozeile. Die Kommandozeilen-Programme laufen laut Dokumentation direkt auf dem Abacus-Server. "
+                "Laut den häufigen Fragen zu AbaConnect braucht das Framework selbst keine eigene Lizenz; einzelne Schnittstellen verlangen aber für den Import eine Lizenzoption. "
+                "Ob das für den Verkaufsauftrag in Ihrer Installation gilt, ist öffentlich nicht beschrieben: mit Ihrem Abacus-Partner klären."]},
+            {"id": "webservices", "label": "Schnittstellen", "h2": "Webservices und REST-API", "absaetze": [
+                "Dieselben AbaConnect-Schnittstellen lassen sich auch als Webservices ansprechen; die Daten werden dabei per SOAP übertragen. "
+                "Die Lizenzoption für den Import gilt laut Abacus auch für diesen Weg.",
+                "Daneben gibt es eine REST-API. Der Zugriff läuft über einen Service-User mit Client-ID und Client-Secret, eingerichtet in den Programmen Q981 und Q910. "
+                "Ob Verkaufsaufträge über die REST-API angelegt werden können und in welcher Version, ist öffentlich nicht belegt: mit Ihrem Abacus-Partner klären."]},
+            {"id": "edi", "label": "EDI", "h2": "EDI: wenn Kunden strukturiert bestellen", "absaetze": [
+                "Abacus nennt für Bestellungen den elektronischen Datenaustausch mit Formaten wie EDIFACT, openTRANS und cXML. Für die Einführung braucht es unter anderem "
+                "eine GLN von GS1 und die Einrichtung durch den Vertriebspartner. Das passt für Kunden, die selbst EDI senden können. "
+                "Für Bestellungen, die weiterhin als E-Mail oder PDF kommen, braucht es einen Schritt davor, der sie liest und prüft."]},
+            {"id": "csv", "label": "CSV", "h2": "Und was ist mit CSV?", "absaetze": [
+                "In den häufigen Fragen zu AbaConnect steht, dass neuere Schnittstellen meist im XML-Format vorliegen und ASCII-Formate nur flache Strukturen abbilden. "
+                "CSV wird dort nicht erwähnt. Für Abacus erstellen wir die Importdatei deshalb im Format, das Ihr Abacus-Partner für die Schnittstelle bestätigt. "
+                "Eine CSV-Datei ist für andere ERP gedacht, die CSV einlesen."]},
+            {"id": "pdf", "label": "PDF", "h2": "Liest Abacus PDF-Bestellungen selbst?", "absaetze": [
+                "Im Abacus-Umfeld gibt es eine Belegerkennung, vor allem für Lieferantenrechnungen. Ihre öffentliche Liste der erkannten Dokumenttypen "
+                "enthält zum Beispiel die Auftragsbestätigung, aber keinen eigenen Typ für die Kundenbestellung (siehe Quellen). "
+                "Ob und wie Kundenbestellungen auf diesem Weg direkt in der Auftragsbearbeitung landen, ist öffentlich nicht beschrieben: mit Ihrem Abacus-Partner klären."]},
+            {"id": "beispiel", "label": "Beispiel", "h2": "Beispiel aus unserem Prototyp", "beispiel": True, "absaetze": [
+                "Die Vorschau zeigt eine Bestellung mit erfundenen Daten. Im Prototyp wird die Kundennummer der Beispiel Metallbau AG dem Kopf zugeordnet, "
+                "der Liefertermin dem Lieferdatum, Artikelnummer, Menge und Einheit den Positionen. Die dritte Position ohne Artikelnummer kommt erst in die Datei, "
+                "wenn Ihr Team den Artikel gewählt hat.",
+                "Diese Zuordnung ist ein Entwurf nach der öffentlichen Dokumentation. Vor dem Pilot prüfen wir sie zusammen mit Ihrem Abacus-Partner an Ihrer Installation."]},
+            {"id": "partner", "label": "Checkliste", "h2": "Fragen an Ihren Abacus-Partner", "liste": [
+                "Ist die Schnittstelle «Verkaufsauftrag» in unserer Version verfügbar, und braucht der Import eine Lizenzoption?",
+                "Soll der Import über Programm 625, die Kommandozeile auf dem Server oder einen Webservice laufen?",
+                "Welche Pflichtfelder und Auftragsarten verwenden wir, und wie sind Einheiten und Kundenartikelnummern hinterlegt?",
+                "Wer darf Importe auslösen, und wie werden fehlerhafte Importe gemeldet?",
+                "Welche Testumgebung oder welcher Testmandant steht für den Pilot zur Verfügung?"],
+             "nach_liste": ["Mit diesen Antworten ist klar, in welcher Form die Importdatei entstehen muss und wer sie einspielt. "
+                            "Die Lizenz- und Versionsfragen beantwortet nur Ihr Abacus-Partner verbindlich; wir richten uns nach seinen Vorgaben."]},
+        ],
+        "quellen": [
+            {"titel": "Abacus AbaConnect: ORDE Verkaufsauftrag (Version 2025.10)", "url": "https://downloads.abacus.ch/fileadmin/ablage/abaconnect/htmlfiles/orde/ORDE__Verkaufsauftrag_2025.10_AbaDefault_EN.html"},
+            {"titel": "Abacus AbaConnect: Frequently Asked Questions", "url": "https://downloads.abacus.ch/fileadmin/ablage/abaconnect/htmlfiles/cmdline/FrequentlyAskedQuestions.html"},
+            {"titel": "Abacus REST-API", "url": "https://downloads.abacus.ch/fileadmin/ablage/abaconnect/htmlfiles/docs/restapi/abacus_rest_api.html"},
+            {"titel": "Abacus REST-API: Autorisierung", "url": "https://downloads.abacus.ch/fileadmin/ablage/abaconnect/htmlfiles/docs/restapi/abacus_authorization_rest_api.html"},
+            {"titel": "Abacus: Electronic Data Interchange", "url": "https://www.abacus.ch/en/electronic-data-interchange"},
+            {"titel": "DeepCloud: Which documents does DeepO recognize?", "url": "https://support.deepcloud.swiss/en/article/which-documents-does-deepo-recognize/"},
+        ],
+    },
+    {
+        "slug": "kosten-manuelle-auftragserfassung", "pfad": "/auftragserfassung/kosten-manuelle-auftragserfassung/", "geprueft": "2026-11-27",
+        "kurztitel": "Kosten der manuellen Erfassung",
+        "kurz": "Rechenweg mit Ihren eigenen Zahlen, ohne Durchschnittswerte aus der Werbung.",
+        "titel": "Kosten der manuellen Auftragserfassung | Meyssens",
+        "beschreibung": "Was kostet die manuelle Auftragserfassung? Rechenweg mit Ihren eigenen Zahlen, versteckte Kosten und wie Sie messen. Jetzt lesen.",
+        "h1": "Was kostet die manuelle Auftragserfassung wirklich?",
+        "lead": "Wie viel das Abtippen von Bestellungen kostet, lässt sich nicht pauschal sagen. Mit wenigen Angaben aus Ihrem Betrieb können Sie es aber selbst ausrechnen.",
+        "thema": "Kosten der Auftragserfassung",
+        "abschnitte": [
+            {"id": "zahlen", "label": "Ausgangslage", "h2": "Warum es keine verlässliche Durchschnittszahl gibt", "absaetze": [
+                "Im Internet finden sich Angaben zu Minuten und Kosten pro Bestellung. Sie stammen meist von Anbietern, die selbst Software für die Auftragserfassung verkaufen, "
+                "und sie messen Unterschiedliches: nur das Tippen, oder auch Rückfragen und Korrekturen. Eine neutrale, öffentlich zugängliche Zahl für Schweizer Betriebe haben wir nicht gefunden.",
+                "Wir nennen deshalb keine Durchschnittswerte. Die Rechnung ist einfach genug, um sie mit Ihren eigenen Zahlen zu machen."]},
+            {"id": "rechenweg", "label": "Rechenweg", "h2": "Der Rechenweg mit vier Angaben", "absaetze": [
+                "Sie brauchen vier Werte aus Ihrem Betrieb:"],
+             "liste": [
+                "A: Bestellungen pro Arbeitstag, die per E-Mail oder PDF kommen.",
+                "B: Minuten pro Bestellung, vom Öffnen der E-Mail bis zur fertigen Erfassung im ERP, mit Nachschlagen und Rückfragen.",
+                "C: Arbeitstage pro Monat.",
+                "D: Arbeitskosten pro Stunde, also Lohn mit Lohnnebenkosten und einem Anteil für Arbeitsplatz und Software."],
+             "nach_liste": [
+                "Zeit pro Monat in Stunden = A × B × C ÷ 60. Kosten pro Monat = Zeit pro Monat × D.",
+                "Die Formel ist bewusst schlicht. Wichtiger als die Rechnung sind gute Werte für B und D."]},
+            {"id": "versteckt", "label": "Versteckte Kosten", "h2": "Was in der Rechnung oft fehlt", "absaetze": [
+                "Die Minuten für das Erfassen sind nur ein Teil. Folgende Kosten tauchen in keiner Stoppuhr auf und lassen sich als eigener Posten E in Stunden pro Monat schätzen:"],
+             "liste": [
+                "Korrekturen: falsche Artikel, falsche Mengen oder Einheiten führen zu Rücksendungen, Nachlieferungen und Gutschriften.",
+                "Spitzen: In der Saison, bei Ferien oder Krankheit staut sich die Erfassung, und Bestellungen bleiben liegen.",
+                "Einarbeitung: Neue Mitarbeitende brauchen Zeit, bis sie die Eigenheiten der Kunden und Artikel kennen.",
+                "Rückfragen: Unklare Bestellungen führen zu Telefonaten und E-Mails, die oft nicht der Bestellung zugerechnet werden."],
+             "nach_liste": ["Die Gesamtrechnung lautet dann: Kosten pro Monat = (A × B × C ÷ 60 + E) × D."]},
+            {"id": "messen", "label": "Messen", "h2": "So messen Sie Ihre eigenen Minuten", "liste": [
+                "Nehmen Sie während zwei Wochen eine Stichprobe von Bestellungen aus verschiedenen Kunden, kurze und lange.",
+                "Messen Sie die Zeit vom Öffnen bis zur fertigen Erfassung, bei mehreren Personen im Team.",
+                "Notieren Sie pro Bestellung die Anzahl Positionen und ob eine Rückfrage nötig war.",
+                "Zählen Sie im gleichen Zeitraum die Korrekturen, die auf Erfassungsfehler zurückgehen."],
+             "nach_liste": ["So erhalten Sie Werte für B und E, die zu Ihren Kunden und Artikeln passen, statt einer Zahl aus der Werbung. "
+                            "Rechnen Sie lange und kurze Bestellungen getrennt, wenn sie sich stark unterscheiden; ein einzelner Mittelwert verdeckt sonst, wo die Zeit wirklich bleibt."]},
+            {"id": "vergleich", "label": "Vergleich", "h2": "Vergleich mit einer Automatisierung", "absaetze": [
+                "Auch mit Automatisierung bleibt Arbeit: Ihr Team prüft die markierten Stellen und gibt frei. Diese Prüfzeit F pro Bestellung ersetzt B. "
+                "Die Ersparnis pro Monat ist dann A × (B − F) × C ÷ 60 × D, dazu ein Teil von E.",
+                "Dem stehen die Kosten gegenüber: der Monatsbetrag und die Einrichtung, verteilt auf die Monate, in denen Sie die Lösung nutzen. "
+                "Bei wenigen Bestellungen pro Tag reicht die Ersparnis oft nicht. Wie gross F bei Ihren Bestellungen ist, lässt sich nur messen, zum Beispiel in einem Pilot."]},
+            {"id": "beispiel", "label": "Beispiel", "h2": "Beispiel aus unserem Prototyp", "beispiel": True, "absaetze": [
+                "Die Vorschau zeigt eine Bestellung mit vier Positionen, mit erfundenen Daten. Von Hand müssen Kunde, Liefertermin und vier Positionen übertragen "
+                "und eine fehlende Artikelnummer nachgeschlagen werden. Mit der Automatisierung bleibt die markierte dritte Position zu klären, der Rest ist abgeglichen. "
+                "Wie viele Minuten das in Ihrem Betrieb ausmacht, zeigt nur eine Messung mit Ihren eigenen Bestellungen."]},
+        ],
+        "quellen": [],
+    },
+]
