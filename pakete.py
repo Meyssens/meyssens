@@ -209,7 +209,7 @@ AUFTRAGSERFASSUNG = {
         {"frage": "Verlassen unsere Bestellungen dabei das Unternehmen?",
          "antwort": "Ja. Zum Lesen werden die Bestelldaten an einen Anbieter von KI-Modellen übermittelt. Vor dem Pilot schliessen wir einen Vertrag zur Auftragsbearbeitung ab, der Anbieter, Ort der Bearbeitung und Speicherdauer regelt."},
         {"frage": "Lassen sich Bestellungen verschiedener Kunden in unterschiedlichen Formaten verarbeiten?",
-         "antwort": "Ja, Bestellungen im E-Mail-Text und als PDF-Anhang, auch unterschiedlich aufgebaut. Wie gut das mit den Bestellungen Ihrer Kunden klappt, zeigt der Pilot; was nicht sicher gelesen werden kann, wird markiert."},
+         "antwort": "Wir lesen die gängigen Formate (E-Mail, PDF). Wie gut es bei Ihren Formaten funktioniert, messen wir im Pilot."},
         {"frage": "Ersetzt das EDI oder einen B2B-Shop?",
          "antwort": "Nein. Wo Kunden über EDI oder einen Shop bestellen, bleibt das so. Die Auftragserfassung ist für die Bestellungen, die weiterhin per E-Mail oder PDF kommen."},
         {"frage": "Wie kommt die Bestellung in Abacus?",
@@ -308,7 +308,7 @@ AE_ARTIKEL = [
                 "Eine CSV-Datei ist für andere ERP gedacht, die CSV einlesen."]},
             {"id": "pdf", "label": "PDF", "h2": "Liest Abacus PDF-Bestellungen selbst?", "absaetze": [
                 "Im Abacus-Umfeld gibt es eine Belegerkennung, vor allem für Lieferantenrechnungen. Ihre öffentliche Liste der erkannten Dokumenttypen "
-                "enthält zum Beispiel die Auftragsbestätigung, aber keinen eigenen Typ für die Kundenbestellung (siehe Quellen). "
+                "enthält zum Beispiel die Auftragsbestätigung, aber keinen eigenen Typ für die Kundenbestellung. "
                 "Ob und wie Kundenbestellungen auf diesem Weg direkt in der Auftragsbearbeitung landen, ist öffentlich nicht beschrieben: mit Ihrem Abacus-Partner klären."]},
             {"id": "beispiel", "label": "Beispiel", "h2": "Beispiel aus unserem Prototyp", "beispiel": True, "absaetze": [
                 "Die Vorschau zeigt eine Bestellung mit erfundenen Daten. Im Prototyp wird die Kundennummer der Beispiel Metallbau AG dem Kopf zugeordnet, "
@@ -330,7 +330,6 @@ AE_ARTIKEL = [
             {"titel": "Abacus REST-API", "url": "https://downloads.abacus.ch/fileadmin/ablage/abaconnect/htmlfiles/docs/restapi/abacus_rest_api.html"},
             {"titel": "Abacus REST-API: Autorisierung", "url": "https://downloads.abacus.ch/fileadmin/ablage/abaconnect/htmlfiles/docs/restapi/abacus_authorization_rest_api.html"},
             {"titel": "Abacus: Electronic Data Interchange", "url": "https://www.abacus.ch/en/electronic-data-interchange"},
-            {"titel": "DeepCloud: Which documents does DeepO recognize?", "url": "https://support.deepcloud.swiss/en/article/which-documents-does-deepo-recognize/"},
         ],
     },
     {
