@@ -134,7 +134,7 @@ GEMEINDE_AUSBAU = ("Später als Ausbau möglich: Abläufe für die Verwaltung, z
 # Schalter: «verlinkt» zeigt Hinweisstreifen auf /unternehmen/, /automatisierung/ und /preise/ (nur im Entwurfs-Branch an);
 # «index» hebt noindex auf und nimmt Seite und Unterseiten in die Sitemap auf. Erst auf Lionels Wort auf True setzen,
 # und den Branch nur zusammen mit «index»: True veröffentlichen, sonst verlinken Live-Seiten auf noindex-Seiten.
-AE_SCHALTER = {"verlinkt": True, "index": False}
+AE_SCHALTER = {"verlinkt": True, "index": True}
 AE_STAND = "2026-11-27"
 AE_STREIFEN = ("Grosshandel und Industrie:", "Bestellungen aus E-Mail und PDF automatisch erfassen, als Importdatei für Abacus oder CSV.",
                "Zur Auftragserfassung")
@@ -181,7 +181,7 @@ AUFTRAGSERFASSUNG = {
     },
     "pilot": [
         "Sie wählen 50 bis 100 echte Bestellungen aus Ihrem Alltag aus, gerne auch schwierige.",
-        "Wir verarbeiten sie mit dem Paket. Ihr Team vergleicht das Ergebnis mit der eigenen Erfassung.",
+        "Wir verarbeiten sie mit unserem Prototyp, den wir dafür auf Ihre Formate und Stammdaten einrichten. Ihr Team vergleicht das Ergebnis mit der eigenen Erfassung.",
         "Gemessen wird gemeinsam: wie viele Positionen stimmen, wie viele markiert sind, wie viele korrigiert werden mussten und wie lange die Prüfung dauert.",
         "Eine Erkennungsquote versprechen wir vorab nicht. Mit den Zahlen aus dem Pilot entscheiden Sie, ob Sie einen Vertrag abschliessen.",
     ],
@@ -387,7 +387,7 @@ AE_ARTIKEL = [
         "abschnitte": [
             {"id": "zahlen", "label": "Ausgangslage", "h2": "Warum es keine verlässliche Durchschnittszahl gibt", "absaetze": [
                 "Im Internet finden sich Angaben zu Minuten und Kosten pro Bestellung. Sie stammen meist von Anbietern, die selbst Software für die Auftragserfassung verkaufen, "
-                "und sie messen Unterschiedliches: nur das Tippen, oder auch Rückfragen und Korrekturen. Eine neutrale, öffentlich zugängliche Zahl für Schweizer Betriebe haben wir nicht gefunden.",
+                "und sie messen Unterschiedliches: nur das Tippen, oder auch Rückfragen und Korrekturen. Eine neutrale, öffentlich zugängliche Zahl für Betriebe in der Schweiz haben wir nicht gefunden.",
                 "Wir nennen deshalb keine Durchschnittswerte. Die Rechnung ist einfach genug, um sie mit Ihren eigenen Zahlen zu machen."]},
             {"id": "rechenweg", "label": "Rechenweg", "h2": "Der Rechenweg mit vier Angaben", "absaetze": [
                 "Sie brauchen vier Werte aus Ihrem Betrieb:"],

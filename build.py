@@ -2011,12 +2011,12 @@ def ae_rechnung(a):
                 "Arbeitskosten CHF %d pro Stunde, Einrichtung auf %d Monate verteilt (%s pro Monat)."
                 % (r["tage"], zahl(r["von_hand"]), zahl(r["pruefen"]), r["stundensatz"], r["verteilt"], chf(anteil)))
     return (kopf_mitte("wirtschaftlichkeit", "Wirtschaftlichkeit", "Ab wie vielen Bestellungen sich die Automatisierung lohnt",
-                       "Eine ehrliche Rechnung: Bei wenigen Bestellungen lohnt sich das Paket nicht. Ab etwa 30 Aufträgen pro Tag deckt die gesparte Zeit die Kosten, darüber deutlich.") +
+                       "Eine ehrliche Rechnung mit Annahmen: Bei wenigen Bestellungen lohnt sich das Paket nicht. In der Beispielrechnung deckt die gesparte Zeit die Kosten ab etwa 30 Aufträgen pro Tag.") +
             '  <div class="ae-rechnung r">\n    <p class="pk-br-schild"><span class="beispiel">Beispielrechnung</span> %s</p>\n'
             '    <div class="ae-tab-wrap"><table class="ae-tab ae-zahlen ae-stapel">\n      <thead><tr><th scope="col">Aufträge</th><th scope="col">Zeit gespart pro Monat</th>'
             '<th scope="col">Wert der Zeit</th><th scope="col">Kosten pro Monat</th><th scope="col">Ergebnis pro Monat</th></tr></thead>\n'
             '      <tbody>\n%s\n      </tbody>\n    </table></div>\n'
-            '    <p class="u-hinweis">Unter etwa 30 Aufträgen pro Tag bleibt im ersten Jahr wenig oder nichts übrig. Ab dem zweiten Jahr fällt der Anteil der Einrichtung weg. '
+            '    <p class="u-hinweis">In der Beispielrechnung bleibt unter etwa 30 Aufträgen pro Tag im ersten Jahr wenig oder nichts übrig. Ab dem zweiten Jahr fällt der Anteil der Einrichtung weg. '
             'Bestellungen mit vielen Positionen dauern von Hand länger; dann liegt die Schwelle tiefer, bei kurzen Bestellungen höher. '
             'Ihre eigenen Zahlen messen wir im Pilot.</p>\n  </div>\n</section>\n' % (html.escape(annahmen), "\n".join(zeilen)))
 
@@ -2952,7 +2952,70 @@ def quelle_felder():
             datei.write_text(neu, encoding="utf-8")
 
 
+# Inhaltsprüfung Auftragserfassung (Auftrag Lionel, 28.11.2026): bricht den Build ab, wenn eine Regel verletzt ist.
+# Geprüft werden die vier Seiten unter /auftragserfassung/ (sichtbarer Text und JSON-LD) und der Hinweisstreifen.
+AE_VERBOTEN = [
+    # Konkurrenz (aus den internen Berichten), nie auf Kundenseiten
+    "Hoshii", "DeepO", "DeepBox", "DeepCloud", "Rossum", "Parashift", "Workist", "Esker", "Conexiom", "Hypatos", "Comena", "Algonaut",
+    "Parseur", "Nanonets", "Mindee", "Textract", "Klippa", "ABBYY", "UiPath", "Docparser", "Sales Order Agent", "Pfeffersack", "Accounto",
+    # Versprechen, die heute nicht stimmen
+    "Schweizer", "EU-Hosting", "Hosting in der EU", "Server in der Schweiz", "Daten bleiben in der Schweiz",
+    "getestet mit Abacus", "mit Abacus getestet", "Abacus-zertifiziert", "zertifiziert", "Referenzkunde", "zufriedene Kunden",
+    "Lohnmutation",
+]
+AE_PFLICHT = ["ab CHF 7'500", "ab CHF 490", "ab CHF 890", "ab CHF 1'290", "Monatlich kündbar", "50 bis 100", "kostenlos",
+              "noch kein fertiges Produkt", "erfundenen Daten", "Annahmen, keine Messwerte"]
+
+
+def ae_text(roh):
+    roh = re.sub(r"(?is)<style.*?</style>|<script(?![^>]*application/ld\+json).*?</script>", " ", roh)
+    return html.unescape(re.sub(r"<[^>]+>", " ", roh))
+
+
+def ae_inhaltspruefung():
+    pfade = [PK.AUFTRAGSERFASSUNG["pfad"]] + [x["pfad"] for x in PK.AE_ARTIKEL]
+    fehler = []
+    texte = {}
+    for pfad in pfade:
+        roh = (ROOT / pfad.strip("/") / "index.html").read_text(encoding="utf-8")
+        text = ae_text(roh)
+        texte[pfad] = text
+        for w in AE_VERBOTEN:
+            if w.lower() in text.lower():
+                fehler.append("%s: verbotenes Wort «%s»" % (pfad, w))
+        if re.search(r"\d\s*(%|Prozent)", text):
+            fehler.append("%s: Prozentzahl" % pfad)
+        for src in re.findall(r'<img[^>]+src="([^"]+)"', roh):
+            if src not in ("/logo-nav.png",):
+                fehler.append("%s: Bild/Logo %s" % (pfad, src))
+        if PK.AE_SCHALTER["index"]:
+            if 'name="robots"' in roh:
+                fehler.append("%s: noch robots-Meta (noindex)" % pfad)
+            if '<link rel="canonical" href="%s%s">' % (DOMAIN, pfad) not in roh:
+                fehler.append("%s: canonical fehlt" % pfad)
+            if "<loc>%s%s</loc>" % (DOMAIN, pfad) not in (ROOT / "sitemap.xml").read_text(encoding="utf-8"):
+                fehler.append("%s: fehlt in der Sitemap" % pfad)
+            if "Entwurf · Auftragserfassung" in text:
+                fehler.append("%s: Entwurf-Chip" % pfad)
+    haupt = texte[PK.AUFTRAGSERFASSUNG["pfad"]]
+    for w in AE_PFLICHT:
+        if w.lower() not in haupt.lower():
+            fehler.append("%s: Pflichtangabe fehlt «%s»" % (PK.AUFTRAGSERFASSUNG["pfad"], w))
+    if '"FAQPage"' not in (ROOT / "auftragserfassung" / "index.html").read_text(encoding="utf-8"):
+        fehler.append("/auftragserfassung/: FAQPage fehlt")
+    if PK.AUFTRAGSERFASSUNG["einrichtung"] != "CHF 7'500" or PK.AUFTRAGSERFASSUNG["stufen"] != [(20, 490), (40, 890), (60, 1290)]:
+        fehler.append("pakete.py: Preise geändert (Einrichtung ab CHF 7'500; 490/890/1'290)")
+    streifen = ae_text(ae_streifen())
+    for w in AE_VERBOTEN:
+        if w.lower() in streifen.lower():
+            fehler.append("Hinweisstreifen: verbotenes Wort «%s»" % w)
+    if fehler:
+        raise SystemExit("Inhaltsprüfung Auftragserfassung:\n  " + "\n  ".join(fehler))
+    print("Inhaltsprüfung Auftragserfassung: %d Seiten in Ordnung" % len(pfade))
+
+
 if __name__ == "__main__":
     main()
     quelle_felder()
     versioniere_assets()
+    ae_inhaltspruefung()

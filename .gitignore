@@ -1,1 +1,7 @@
 __pycache__/
+
+# Zugangsdaten (nie einchecken), siehe ~/ms/secrets/
+secrets/
+ms/secrets/
+abacus_test.env
+*.env
