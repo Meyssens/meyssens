@@ -76,7 +76,7 @@ const I18N = {
     "s.v3.titel": "Protection des données selon les exigences du RGPD", "s.v3.text": "L'UE reconnaît la protection des données suisse comme équivalente.",
     "s.v4.titel": "Contrat de sous-traitance sur demande", "s.v4.text": "Nous réglons par écrit la manière dont nous traitons vos données.",
     "s.v5.titel": "Pilote gratuit pendant trois mois", "s.v5.text": "Pour les communes : gratuit et sans engagement. Vous décidez ensuite.",
-    "s.ende.titel": "Parlons de votre projet.", "s.ende.text": "Appelez-nous ou écrivez-nous. Vous recevez une réponse personnelle de Lionel Nickelsen."
+    "s.ende.titel": "Parlons de votre projet.", "s.ende.text": "Écrivez-nous. Vous recevrez une réponse par e-mail dans un délai de trois jours ouvrables. Des entretiens par vidéo ou par téléphone sont possibles à partir du 5 janvier 2027."
   },
   it: {
     "nav.gemeinden": "Per i comuni", "nav.unternehmen": "Per le aziende", "nav.ueberuns": "Chi siamo", "nav.pakete": "Pacchetti", "s.u.pakete": "Tre pacchetti con prezzi",
@@ -144,7 +144,7 @@ const I18N = {
     "s.v3.titel": "Protezione dei dati secondo i requisiti del RGPD", "s.v3.text": "L'UE riconosce la protezione dei dati svizzera come equivalente.",
     "s.v4.titel": "Contratto per il trattamento dei dati su richiesta", "s.v4.text": "Regoliamo per iscritto come trattiamo i vostri dati.",
     "s.v5.titel": "Progetto pilota gratuito per tre mesi", "s.v5.text": "Per i comuni: gratuito e senza impegno. Decidete solo dopo.",
-    "s.ende.titel": "Parliamo del vostro progetto.", "s.ende.text": "Chiamateci o scriveteci. Riceverete una risposta personale da Lionel Nickelsen."
+    "s.ende.titel": "Parliamo del vostro progetto.", "s.ende.text": "Scriveteci. Riceverete una risposta per e-mail entro tre giorni lavorativi. I colloqui in video o per telefono sono possibili dal 5 gennaio 2027."
   },
   en: {
     "nav.gemeinden": "For municipalities", "nav.unternehmen": "For businesses", "nav.ueberuns": "About us", "nav.pakete": "Packages", "s.u.pakete": "Three packages with prices",
@@ -212,7 +212,7 @@ const I18N = {
     "s.v3.titel": "Data protection in line with GDPR requirements", "s.v3.text": "The EU recognises Swiss data protection as equivalent.",
     "s.v4.titel": "Data processing agreement on request", "s.v4.text": "We set out in writing how we process your data.",
     "s.v5.titel": "Three-month pilot free of charge", "s.v5.text": "For municipalities: free of charge and without obligation. You decide afterwards.",
-    "s.ende.titel": "Let's talk about your project.", "s.ende.text": "Call or write to us. You will receive a personal reply from Lionel Nickelsen."
+    "s.ende.titel": "Let's talk about your project.", "s.ende.text": "Write to us. You will receive a reply by e-mail within three working days. Video or phone calls are possible from 5 January 2027."
   }
 };
 

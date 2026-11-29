@@ -2072,7 +2072,7 @@ def ae_module():
             name, text = mo.group(1), mo.group(2)
             marken[name] = True
             n = r["marken"].index(name)
-            return ('<mark class="ae-mk" data-t="%d">%s<small class="ae-chip">%s</small></mark>'
+            return ('<mark class="ae-mk" data-t="%d">%s<small class="ae-chip" aria-hidden="true">%s</small></mark>'
                     % (1700 + n * 600, text, html.escape(name)))
         inhalt = re.sub(r"\[\[([^|\]]+)\|([^\]]+)\]\]", marke, html.escape(z)) if z else "&#8203;"
         zeilen.append('      <span class="ae-z" data-t="%d">%s</span>' % (t, inhalt))

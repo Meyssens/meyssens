@@ -148,7 +148,7 @@ AUFTRAGSERFASSUNG = {
     "lead": "Bestellungen kommen per E-Mail und als PDF, und jemand tippt sie Position für Position von Hand ins ERP.",
     "fuer": "Für Grosshandel und Industrie mit 20 bis 250 Mitarbeitenden und rund 30 oder mehr Bestellungen pro Tag.",
     "einleitung": "Die Auftragserfassung liest Bestellungen, die per E-Mail oder als PDF eintreffen, gleicht sie mit Ihren Stammdaten ab "
-                  "und erstellt eine Importdatei für Abacus oder eine CSV-Datei für Ihr ERP. Unklares wird markiert, nichts wird geraten, "
+                  "und erstellt eine Importdatei für Abacus oder eine CSV-Datei für Ihr ERP. Heute ist sie ein Prototyp, erprobt mit erfundenen Bestellungen. Unklares wird markiert, nichts wird geraten, "
                   "und importiert wird erst nach Freigabe durch Ihr Team. Ihre Kunden bestellen weiter wie bisher; einen EDI-Anschluss brauchen sie dafür nicht.",
     "schritte": [
         {"symbol": "lesen", "titel": "Gelesen", "zeile": "E-Mail mit PDF, 4 Positionen"},
