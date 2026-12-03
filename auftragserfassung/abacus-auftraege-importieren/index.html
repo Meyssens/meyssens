@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Aufträge in Abacus importieren: Wege | Meyssens</title>
-<meta name="description" content="Verkaufsaufträge in Abacus importieren: AbaConnect-XML, Webservices, REST-API und EDI, mit Grenzen und Fragen an den Partner. Jetzt lesen.">
-<meta property="og:title" content="Aufträge in Abacus importieren: Wege | Meyssens">
-<meta property="og:description" content="Verkaufsaufträge in Abacus importieren: AbaConnect-XML, Webservices, REST-API und EDI, mit Grenzen und Fragen an den Partner. Jetzt lesen.">
+<title>Aufträge in Abacus importieren: REST-API | Meyssens</title>
+<meta name="description" content="Verkaufsaufträge über die Abacus-Schnittstelle (REST) anlegen: Lizenz «Abacus API», Freigabe, Einheiten, Doppelversand. Jetzt lesen.">
+<meta property="og:title" content="Aufträge in Abacus importieren: REST-API | Meyssens">
+<meta property="og:description" content="Verkaufsaufträge über die Abacus-Schnittstelle (REST) anlegen: Lizenz «Abacus API», Freigabe, Einheiten, Doppelversand. Jetzt lesen.">
 <meta property="og:url" content="https://meyssens.ch/auftragserfassung/abacus-auftraege-importieren/">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://meyssens.ch/og-image.png">
@@ -54,7 +54,7 @@
 <link rel="stylesheet" href="/assets/ablaeufe.css?v=d22c8253de">
 <link rel="stylesheet" href="/assets/pakete.css?v=8cddf9b707">
 <link rel="stylesheet" href="/assets/loesungen.css?v=000f3667d1">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://meyssens.ch/#org", "name": "Meyssens", "url": "https://meyssens.ch/", "logo": "https://meyssens.ch/logo.png", "email": "lionel@meyssens.ch", "founder": {"@id": "https://meyssens.ch/ueber-uns/#person"}, "address": {"@type": "PostalAddress", "addressLocality": "Lausen", "addressRegion": "BL", "addressCountry": "CH"}, "areaServed": {"@type": "Country", "name": "Schweiz"}, "knowsLanguage": "de-CH", "contactPoint": {"@type": "ContactPoint", "contactType": "customer support", "email": "lionel@meyssens.ch", "availableLanguage": "de"}}, {"@type": "WebSite", "@id": "https://meyssens.ch/#website", "name": "Meyssens", "url": "https://meyssens.ch/", "inLanguage": "de-CH", "publisher": {"@id": "https://meyssens.ch/#org"}}, {"@type": "Person", "@id": "https://meyssens.ch/ueber-uns/#person", "name": "Lionel Nickelsen", "url": "https://meyssens.ch/ueber-uns/", "worksFor": {"@id": "https://meyssens.ch/#org"}}, {"@type": "BreadcrumbList", "@id": "https://meyssens.ch/auftragserfassung/abacus-auftraege-importieren/#brotkrumen", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Startseite", "item": "https://meyssens.ch/"}, {"@type": "ListItem", "position": 2, "name": "Unternehmen", "item": "https://meyssens.ch/unternehmen/"}, {"@type": "ListItem", "position": 3, "name": "KI-Automatisierung", "item": "https://meyssens.ch/automatisierung/"}, {"@type": "ListItem", "position": 4, "name": "Auftragserfassung", "item": "https://meyssens.ch/auftragserfassung/"}, {"@type": "ListItem", "position": 5, "name": "Aufträge in Abacus importieren", "item": "https://meyssens.ch/auftragserfassung/abacus-auftraege-importieren/"}]}, {"@type": "WebPage", "@id": "https://meyssens.ch/auftragserfassung/abacus-auftraege-importieren/", "url": "https://meyssens.ch/auftragserfassung/abacus-auftraege-importieren/", "name": "Aufträge in Abacus importieren: Wege | Meyssens", "inLanguage": "de-CH", "isPartOf": {"@id": "https://meyssens.ch/#website"}, "breadcrumb": {"@id": "https://meyssens.ch/auftragserfassung/abacus-auftraege-importieren/#brotkrumen"}, "primaryImageOfPage": {"@type": "ImageObject", "url": "https://meyssens.ch/og-image.png", "width": 1200, "height": 630, "caption": "Meyssens – Digitale Infrastruktur für Organisationen"}}, {"@type": "Article", "headline": "Aufträge in Abacus importieren: Wege und Grenzen", "description": "Verkaufsaufträge in Abacus importieren: AbaConnect-XML, Webservices, REST-API und EDI, mit Grenzen und Fragen an den Partner. Jetzt lesen.", "inLanguage": "de-CH", "datePublished": "2026-11-27", "dateModified": "2026-11-27", "mainEntityOfPage": {"@id": "https://meyssens.ch/auftragserfassung/abacus-auftraege-importieren/"}, "author": {"@id": "https://meyssens.ch/ueber-uns/#person"}, "publisher": {"@id": "https://meyssens.ch/#org"}, "image": {"@type": "ImageObject", "url": "https://meyssens.ch/og-image.png", "width": 1200, "height": 630, "caption": "Meyssens – Digitale Infrastruktur für Organisationen"}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://meyssens.ch/#org", "name": "Meyssens", "url": "https://meyssens.ch/", "logo": "https://meyssens.ch/logo.png", "email": "lionel@meyssens.ch", "founder": {"@id": "https://meyssens.ch/ueber-uns/#person"}, "address": {"@type": "PostalAddress", "addressLocality": "Lausen", "addressRegion": "BL", "addressCountry": "CH"}, "areaServed": {"@type": "Country", "name": "Schweiz"}, "knowsLanguage": "de-CH", "contactPoint": {"@type": "ContactPoint", "contactType": "customer support", "email": "lionel@meyssens.ch", "availableLanguage": "de"}}, {"@type": "WebSite", "@id": "https://meyssens.ch/#website", "name": "Meyssens", "url": "https://meyssens.ch/", "inLanguage": "de-CH", "publisher": {"@id": "https://meyssens.ch/#org"}}, {"@type": "Person", "@id": "https://meyssens.ch/ueber-uns/#person", "name": "Lionel Nickelsen", "url": "https://meyssens.ch/ueber-uns/", "worksFor": {"@id": "https://meyssens.ch/#org"}}, {"@type": "BreadcrumbList", "@id": "https://meyssens.ch/auftragserfassung/abacus-auftraege-importieren/#brotkrumen", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Startseite", "item": "https://meyssens.ch/"}, {"@type": "ListItem", "position": 2, "name": "Unternehmen", "item": "https://meyssens.ch/unternehmen/"}, {"@type": "ListItem", "position": 3, "name": "KI-Automatisierung", "item": "https://meyssens.ch/automatisierung/"}, {"@type": "ListItem", "position": 4, "name": "Auftragserfassung", "item": "https://meyssens.ch/auftragserfassung/"}, {"@type": "ListItem", "position": 5, "name": "Aufträge an Abacus übergeben", "item": "https://meyssens.ch/auftragserfassung/abacus-auftraege-importieren/"}]}, {"@type": "WebPage", "@id": "https://meyssens.ch/auftragserfassung/abacus-auftraege-importieren/", "url": "https://meyssens.ch/auftragserfassung/abacus-auftraege-importieren/", "name": "Aufträge in Abacus importieren: REST-API | Meyssens", "inLanguage": "de-CH", "isPartOf": {"@id": "https://meyssens.ch/#website"}, "breadcrumb": {"@id": "https://meyssens.ch/auftragserfassung/abacus-auftraege-importieren/#brotkrumen"}, "primaryImageOfPage": {"@type": "ImageObject", "url": "https://meyssens.ch/og-image.png", "width": 1200, "height": 630, "caption": "Meyssens – Digitale Infrastruktur für Organisationen"}}, {"@type": "Article", "headline": "Aufträge in Abacus importieren: über die REST-Schnittstelle", "description": "Verkaufsaufträge über die Abacus-Schnittstelle (REST) anlegen: Lizenz «Abacus API», Freigabe, Einheiten, Doppelversand. Jetzt lesen.", "inLanguage": "de-CH", "datePublished": "2026-12-02", "dateModified": "2026-12-02", "mainEntityOfPage": {"@id": "https://meyssens.ch/auftragserfassung/abacus-auftraege-importieren/"}, "author": {"@id": "https://meyssens.ch/ueber-uns/#person"}, "publisher": {"@id": "https://meyssens.ch/#org"}, "image": {"@type": "ImageObject", "url": "https://meyssens.ch/og-image.png", "width": 1200, "height": 630, "caption": "Meyssens – Digitale Infrastruktur für Organisationen"}}]}</script>
 </head>
 <body class="stil">
 <a class="skip-link" href="#main">Zum Inhalt springen</a>
@@ -78,30 +78,53 @@
 
 <main id="main" class="lz-seite">
 <section class="page-hero">
-  <nav class="brotkrumen" aria-label="Brotkrumen"><ol><li><a href="/">Startseite</a></li><li><a href="/unternehmen/">Unternehmen</a></li><li><a href="/automatisierung/">KI-Automatisierung</a></li><li><a href="/auftragserfassung/">Auftragserfassung</a></li><li aria-current="page">Aufträge in Abacus importieren</li></ol></nav>
+  <nav class="brotkrumen" aria-label="Brotkrumen"><ol><li><a href="/">Startseite</a></li><li><a href="/unternehmen/">Unternehmen</a></li><li><a href="/automatisierung/">KI-Automatisierung</a></li><li><a href="/auftragserfassung/">Auftragserfassung</a></li><li aria-current="page">Aufträge an Abacus übergeben</li></ol></nav>
   <div class="chip"><span class="chip-dot"></span><span>Ratgeber Auftragserfassung</span></div>
-  <h1>Aufträge in Abacus importieren: <span class="hl">Wege und Grenzen</span></h1>
-  <p class="lead u-hero-lead">Wer Bestellungen automatisch erfasst, muss sie am Ende in die Abacus-Auftragsbearbeitung bringen. Abacus dokumentiert dafür mehrere Wege. Hier steht, was öffentlich belegt ist, und was Sie mit Ihrem Abacus-Partner klären sollten.</p>
+  <h1>Aufträge in Abacus importieren: <span class="hl">über die REST-Schnittstelle</span></h1>
+  <p class="lead u-hero-lead">Wer Bestellungen automatisch erfasst, muss sie am Ende in die Abacus-Auftragsbearbeitung bringen. Wir setzen dafür auf die REST-Schnittstelle von Abacus. Hier steht, wie die Anbindung funktioniert, was sie voraussetzt und worauf wir achten.</p>
   <div class="held-knoepfe">
-    <a href="#kontakt" class="btn-p" data-thema="Aufträge in Abacus importieren">Pilot besprechen <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <a href="#kontakt" class="btn-p" data-thema="Aufträge an Abacus übergeben">Pilot besprechen <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
     <a href="/auftragserfassung/" class="btn-s">Zur Auftragserfassung</a>
   </div>
 </section>
 
-<section id="abaconnect">
+<section id="rest">
   <div class="artikel-text r">
-    <span class="s-label">AbaConnect</span>
-    <h2>AbaConnect: der Verkaufsauftrag als XML-Datei</h2>
-    <p>Für Verkaufsaufträge beschreibt Abacus in der AbaConnect-Dokumentation die Schnittstelle «Verkaufsauftrag». Import und Export laufen über XML. Die Datei enthält im Kopf unter anderem Kundennummer, Auftragsdatum und Lieferdatum, in den Positionen unter anderem Produktnummer, EAN, Menge und Einheit.</p>
-    <p>Bedient wird AbaConnect im Programm 625 oder über die Kommandozeile. Die Kommandozeilen-Programme laufen laut Dokumentation direkt auf dem Abacus-Server. Laut den häufigen Fragen zu AbaConnect braucht das Framework selbst keine eigene Lizenz; einzelne Schnittstellen verlangen aber für den Import eine Lizenzoption. Ob das für den Verkaufsauftrag in Ihrer Installation gilt, ist öffentlich nicht beschrieben: mit Ihrem Abacus-Partner klären.</p>
+    <span class="s-label">REST-Schnittstelle</span>
+    <h2>Der Weg: Verkaufsaufträge über die Abacus-Schnittstelle (REST)</h2>
+    <p>Abacus bietet eine REST-Schnittstelle an, die «Abacus API». Für die Auftragsbearbeitung gibt es darin einen eigenen Bereich für Verkaufsaufträge. Darüber wird ein Auftrag mit Kopf und Positionen direkt angelegt: Kundennummer, Auftragsdatum, Liefertermin, Bestellnummer des Kunden, Artikelnummern und Mengen.</p>
+    <p>Wir bauen die Anbindung über diese Schnittstelle: Jeder Auftrag wird einzeln und erst nach Ihrer Freigabe angelegt, nicht als Sammeldatei eingelesen.</p>
+    <p>Der Zugriff läuft über einen Service-User mit Client-ID und Client-Secret. Ihn richtet Ihr Abacus-Vertriebspartner in Ihrer Installation ein, mit Rechten nur für das, was die Anbindung braucht.</p>
   </div>
 </section>
-<section id="webservices" class="flaeche">
+<section id="lizenz" class="flaeche">
   <div class="artikel-text r">
-    <span class="s-label">Schnittstellen</span>
-    <h2>Webservices und REST-API</h2>
-    <p>Dieselben AbaConnect-Schnittstellen lassen sich auch als Webservices ansprechen; die Daten werden dabei per SOAP übertragen. Die Lizenzoption für den Import gilt laut Abacus auch für diesen Weg.</p>
-    <p>Daneben gibt es eine REST-API. Der Zugriff läuft über einen Service-User mit Client-ID und Client-Secret, eingerichtet in den Programmen Q981 und Q910. Ob Verkaufsaufträge über die REST-API angelegt werden können und in welcher Version, ist öffentlich nicht belegt: mit Ihrem Abacus-Partner klären.</p>
+    <span class="s-label">Lizenz</span>
+    <h2>Voraussetzung: die Lizenz «Abacus API»</h2>
+    <p>Für die Anbindung braucht Ihr Unternehmen die Lizenz «Abacus API». Sie kaufen sie über Ihren Abacus-Vertriebspartner, der die Schnittstelle auch aktiviert. Die Lizenzkosten nennt Abacus, nicht wir; sie sind in unserem Preis nicht enthalten.</p>
+    <p>Ohne diese Lizenz schreiben wir keinen Auftrag in Ihr Abacus. Was sie für Ihre Installation kostet und ab wann sie aktiviert werden kann, erfahren Sie von Ihrem Vertriebspartner. Diese Kosten kommen zu unserer Einrichtung und dem Monatsbetrag hinzu.</p>
+  </div>
+</section>
+<section id="pilot">
+  <div class="artikel-text r">
+    <span class="s-label">Pilot</span>
+    <h2>Der Pilot braucht noch keine Abacus-Lizenz</h2>
+    <p>Der Pilot läuft ohne Abacus-Lizenz: Das Ergebnis erhalten Sie als geprüfte Liste (Excel oder CSV) und vergleichen es mit Ihrer eigenen Erfassung. Den Abacus-Anschluss richten wir erst ein, wenn Sie sich nach dem Pilot dafür entschieden haben.</p>
+    <p>So sehen Sie zuerst, wie gut die Erfassung bei Ihren Bestellungen funktioniert, bevor Kosten bei Abacus oder Ihrem Vertriebspartner entstehen.</p>
+  </div>
+</section>
+<section id="regeln" class="flaeche">
+  <div class="artikel-text r">
+    <span class="s-label">Regeln</span>
+    <h2>Vier Regeln für die Übergabe an Abacus</h2>
+    <p>Über die Schnittstelle entsteht sofort ein Auftrag in Ihrer Auftragsbearbeitung. Deshalb gelten für die Übergabe feste Regeln:</p>
+    <ul>
+      <li>Freigabe vor dem Senden: Ein Mensch in Ihrem Team prüft jede Bestellung und gibt sie frei. Ohne Freigabe wird nichts an Abacus gesendet.</li>
+      <li>Einheiten aus dem Artikelstamm: Die Einheit jeder Position kommt aus Ihrem Artikelstamm, nie aus einer Vermutung. Passt eine bestellte Einheit, etwa «Pak» oder «Paar», zu keiner Verkaufseinheit, wird die Position markiert. Eine falsche Einheit würde die Menge um ein Vielfaches verfälschen.</li>
+      <li>Schutz vor Doppelversand: Jede Bestellung erhält eine eindeutige Referenz, die mit dem Auftrag an Abacus geht. Was schon übergeben wurde, wird kein zweites Mal gesendet, auch wenn der Kunde dieselbe Bestellung erneut schickt.</li>
+      <li>Preise aus Abacus: Wir übergeben Artikel und Mengen, keine Preise. Preise und Rabatte ermittelt Abacus selbst aus Ihren Stammdaten und Konditionen.</li>
+    </ul>
+    <p>Dazu kommen die Grenzen der Felder: Hinweise zur Bestellung werden auf die Länge gekürzt, die Abacus zulässt, und der vollständige Text bleibt bei uns nachvollziehbar.</p>
   </div>
 </section>
 <section id="edi">
@@ -115,25 +138,25 @@
   <div class="artikel-text r">
     <span class="s-label">CSV</span>
     <h2>Und was ist mit CSV?</h2>
-    <p>In den häufigen Fragen zu AbaConnect steht, dass neuere Schnittstellen meist im XML-Format vorliegen und ASCII-Formate nur flache Strukturen abbilden. CSV wird dort nicht erwähnt. Für Abacus erstellen wir die Importdatei deshalb im Format, das Ihr Abacus-Partner für die Schnittstelle bestätigt. Eine CSV-Datei ist für andere ERP gedacht, die CSV einlesen.</p>
+    <p>Für Abacus brauchen Sie keine Importdatei: Der Auftrag geht nach der Freigabe über die Schnittstelle. Eine CSV-Datei erstellen wir für andere ERP, die CSV einlesen, und im Pilot als geprüfte Liste zum Vergleich mit Ihrer eigenen Erfassung.</p>
   </div>
 </section>
 <section id="pdf">
   <div class="artikel-text r">
     <span class="s-label">PDF</span>
     <h2>Liest Abacus PDF-Bestellungen selbst?</h2>
-    <p>Im Abacus-Umfeld gibt es eine Belegerkennung, vor allem für Lieferantenrechnungen. Ihre öffentliche Liste der erkannten Dokumenttypen enthält zum Beispiel die Auftragsbestätigung, aber keinen eigenen Typ für die Kundenbestellung. Ob und wie Kundenbestellungen auf diesem Weg direkt in der Auftragsbearbeitung landen, ist öffentlich nicht beschrieben: mit Ihrem Abacus-Partner klären.</p>
+    <p>Im Abacus-Umfeld gibt es eine Belegerkennung, vor allem für Lieferantenrechnungen. Ihre öffentliche Liste der erkannten Dokumenttypen enthält zum Beispiel die Auftragsbestätigung, aber keinen eigenen Typ für die Kundenbestellung. Ob und wie Kundenbestellungen auf diesem Weg direkt in der Auftragsbearbeitung landen, ist öffentlich nicht beschrieben: mit Ihrem Abacus-Vertriebspartner klären.</p>
   </div>
 </section>
 <section id="beispiel" class="flaeche">
   <div class="artikel-text r">
     <span class="s-label">Beispiel</span>
     <h2>Beispiel aus unserem Prototyp</h2>
-    <p>Die Vorschau zeigt eine Bestellung mit erfundenen Daten. Im Prototyp wird die Kundennummer der Beispiel Metallbau AG dem Kopf zugeordnet, der Liefertermin dem Lieferdatum, Artikelnummer, Menge und Einheit den Positionen. Die dritte Position ohne Artikelnummer kommt erst in die Datei, wenn Ihr Team den Artikel gewählt hat.</p>
-    <p>Diese Zuordnung ist ein Entwurf nach der öffentlichen Dokumentation. Vor dem Pilot prüfen wir sie zusammen mit Ihrem Abacus-Partner an Ihrer Installation.</p>
+    <p>Die Vorschau zeigt eine Bestellung mit erfundenen Daten. Im Prototyp wird die Kundennummer der Beispiel Metallbau AG dem Auftragskopf zugeordnet, der Liefertermin dem Lieferdatum und die Bestellnummer des Kunden der Referenz; Artikelnummer und Menge gehen in die Positionen, die Einheit kommt aus dem Artikelstamm. Die dritte Position ohne Artikelnummer wird erst übergeben, wenn Ihr Team den Artikel gewählt hat.</p>
+    <p>Diese Zuordnung prüfen wir vor dem Anschluss zusammen mit Ihrem Abacus-Vertriebspartner an Ihrer Installation.</p>
     <div class="ae-mock ae-mock-artikel">
-<figure class="geraet" aria-label="Beispiel mit erfundenen Daten: Importvorschau einer per E-Mail eingegangenen Bestellung mit 4 Positionen. 3 Positionen sind mit den Stammdaten abgeglichen, 1 ist als unklar markiert (Artikelnummer fehlt, zwei Artikel passen). Importiert wird erst nach Freigabe.">
-  <div class="geraet-leiste"><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><span class="geraet-titel">Importvorschau</span><span class="beispiel">Beispiel mit erfundenen Daten</span></div>
+<figure class="geraet" aria-label="Beispiel mit erfundenen Daten: Vorschau vor der Freigabe einer per E-Mail eingegangenen Bestellung mit 4 Positionen. 3 Positionen sind mit den Stammdaten abgeglichen, 1 ist als unklar markiert (Artikelnummer fehlt, zwei Artikel passen). Übergeben wird erst nach Freigabe.">
+  <div class="geraet-leiste"><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><span class="geraet-titel">Vorschau vor der Freigabe</span><span class="beispiel">Beispiel mit erfundenen Daten</span></div>
   <div class="geraet-inhalt">
     <p class="ae-kopf">Bestellung B-2027-0412 · Beispiel Metallbau AG · Liefertermin 12.02.2027</p>
     <div class="ae-tab-wrap"><table class="ae-tab ae-stapel">
@@ -145,7 +168,7 @@
         <tr><td data-l="Pos.">4</td><td data-l="Artikel-Nr.">77-0032</td><td data-l="Bezeichnung">Kabelbinder 200 mm, schwarz</td><td data-l="Menge">10 Pkg.</td><td data-l="Prüfung"><span class="ae-ok">Klar</span></td></tr>
       </tbody>
     </table></div>
-    <p class="ae-fuss">3 Positionen klar, 1 markiert. Import erst nach Freigabe.</p>
+    <p class="ae-fuss">3 Positionen klar, 1 markiert. Übergabe erst nach Freigabe.</p>
   </div>
 </figure>
     </div>
@@ -154,25 +177,24 @@
 <section id="partner">
   <div class="artikel-text r">
     <span class="s-label">Checkliste</span>
-    <h2>Fragen an Ihren Abacus-Partner</h2>
+    <h2>Fragen an Ihren Abacus-Vertriebspartner</h2>
     <ul>
-      <li>Ist die Schnittstelle «Verkaufsauftrag» in unserer Version verfügbar, und braucht der Import eine Lizenzoption?</li>
-      <li>Soll der Import über Programm 625, die Kommandozeile auf dem Server oder einen Webservice laufen?</li>
-      <li>Welche Pflichtfelder und Auftragsarten verwenden wir, und wie sind Einheiten und Kundenartikelnummern hinterlegt?</li>
-      <li>Wer darf Importe auslösen, und wie werden fehlerhafte Importe gemeldet?</li>
-      <li>Welche Testumgebung oder welcher Testmandant steht für den Pilot zur Verfügung?</li>
+      <li>Was kostet die Lizenz «Abacus API» für unsere Installation, und ab wann kann die Schnittstelle aktiviert werden?</li>
+      <li>Welche Abacus-Version setzen wir ein, und ist der Bereich für Verkaufsaufträge darin verfügbar?</li>
+      <li>Wer richtet den Service-User mit den nötigen Rechten ein, und welche Auftragsart verwenden wir?</li>
+      <li>Wie sind Verkaufseinheiten und Kundenartikelnummern in unserem Artikelstamm hinterlegt?</li>
+      <li>Steht ein Testmandant zur Verfügung, damit der Anschluss zuerst dort geprüft wird?</li>
     </ul>
-    <p>Mit diesen Antworten ist klar, in welcher Form die Importdatei entstehen muss und wer sie einspielt. Die Lizenz- und Versionsfragen beantwortet nur Ihr Abacus-Partner verbindlich; wir richten uns nach seinen Vorgaben.</p>
+    <p>Die Lizenz- und Versionsfragen beantwortet verbindlich nur Ihr Abacus-Vertriebspartner; wir richten uns nach seinen Vorgaben.</p>
   </div>
 </section>
 <section id="quellen">
   <div class="artikel-text r">
     <span class="s-label">Quellen</span>
     <h2>Quellen</h2>
-    <div class="note">Zuletzt geprüft am 27.11.2026. Allgemeine Information, keine Beratung.</div>
+    <div class="note">Zuletzt geprüft am 02.12.2026. Allgemeine Information, keine Beratung.</div>
     <ul class="quellen">
-      <li><a href="https://downloads.abacus.ch/fileadmin/ablage/abaconnect/htmlfiles/orde/ORDE__Verkaufsauftrag_2025.10_AbaDefault_EN.html" rel="noopener" target="_blank">Abacus AbaConnect: ORDE Verkaufsauftrag (Version 2025.10)</a></li>
-      <li><a href="https://downloads.abacus.ch/fileadmin/ablage/abaconnect/htmlfiles/cmdline/FrequentlyAskedQuestions.html" rel="noopener" target="_blank">Abacus AbaConnect: Frequently Asked Questions</a></li>
+      <li><a href="https://apihub.abacus.ch/apis/2026/entity/sales-orders.api" rel="noopener" target="_blank">Abacus API Hub: Sales Orders (Version 2026)</a></li>
       <li><a href="https://downloads.abacus.ch/fileadmin/ablage/abaconnect/htmlfiles/docs/restapi/abacus_rest_api.html" rel="noopener" target="_blank">Abacus REST-API</a></li>
       <li><a href="https://downloads.abacus.ch/fileadmin/ablage/abaconnect/htmlfiles/docs/restapi/abacus_authorization_rest_api.html" rel="noopener" target="_blank">Abacus REST-API: Autorisierung</a></li>
       <li><a href="https://www.abacus.ch/en/electronic-data-interchange" rel="noopener" target="_blank">Abacus: Electronic Data Interchange</a></li>
@@ -183,7 +205,7 @@
   <div class="kopf-mitte r">
     <span class="s-label">Angebot</span>
     <h2>Mit Ihren eigenen Bestellungen testen</h2>
-    <p class="s-lead">Der Pilot mit 50–100 Ihrer Bestellungen ist kostenlos. Danach entscheiden Sie mit gemessenen Zahlen.</p>
+    <p class="s-lead">Der Pilot mit 50–100 Ihrer Bestellungen ist kostenlos und läuft ohne Abacus-Lizenz; das Ergebnis erhalten Sie als geprüfte Liste (Excel oder CSV). Danach entscheiden Sie.</p>
   </div>
   <p class="u-hinweis r"><a class="btn-p" href="/auftragserfassung/">Zur Auftragserfassung <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
 </section>
@@ -321,7 +343,7 @@
     <p style="font-size:.875rem;color:#344053;line-height:1.8;margin-bottom:.75rem"><strong>Anfrageformulare zu Branchen, Produkten und Ratgebern</strong><br>Wenn Sie eines dieser Formulare nutzen, verarbeiten wir Ihre Angaben (Vorname, Nachname, Organisation, E-Mail-Adresse, je nach Formular Branche, Produkt, Baustein oder Thema und, falls angegeben, Ihre Nachricht), um Ihre Anfrage zu beantworten. Beim Formular zu einem Ablauf sind es Name, E-Mail-Adresse, der gewählte Ablauf und, falls angegeben, Ihre Nachricht. In diesen Formularen und im Formular «Pilot anfragen» auf den Seiten für Unternehmen können Sie freiwillig angeben, wie Sie von uns erfahren haben; kommen Sie über einen Link mit Kampagnenangabe (zum Beispiel aus einem Brief oder einer Anzeige), wird diese Angabe aus der Adresse mitgesendet. Wir nutzen das nur, um zu sehen, welche Wege zu Anfragen führen. Die Formulare werden über Formspree (Formspree, Inc., USA) als E-Mail an uns weitergeleitet. Rechtsgrundlage ist die Anbahnung eines Vertrags und unser berechtigtes Interesse (Art. 6 Abs. 1 lit. b und f DSGVO). Wir speichern die Angaben, solange es für die Bearbeitung nötig ist.</p>
     <p style="font-size:.875rem;color:#344053;line-height:1.8;margin-bottom:.75rem"><strong>Anfrageformular «Pilot anfragen»</strong><br>Wenn Sie das Formular «Pilot anfragen» auf den Seiten für Gemeinden und für Unternehmen nutzen, verarbeiten wir Ihre Angaben (Gemeinde oder Organisation, Name, E-Mail-Adresse und, falls angegeben, Ihr Thema oder Anliegen), um Ihre Anfrage zu beantworten. Auf den Seiten für Unternehmen enthält das Formular zusätzlich das freiwillige Feld «Wie haben Sie von uns erfahren?»; kommen Sie über einen Link mit Kampagnenangabe (zum Beispiel über den QR-Code eines Briefs), wird diese Angabe aus der Adresse mitgesendet. Zum Versand des Formulars nutzen wir den Dienst Formspree der Formspree, Inc., USA. Ihre Angaben werden über die Server von Formspree an uns weitergeleitet und dabei in den USA verarbeitet. Formspree handelt dabei in unserem Auftrag. Wir verwenden die Angaben nur, um Ihre Anfrage zu beantworten. Wer keine Daten über Formspree senden möchte, schreibt uns direkt an lionel@meyssens.ch. Rechtsgrundlage ist Ihre Einwilligung und die Anbahnung eines Vertrags (Art. 6 Abs. 1 lit. a und b DSGVO). Sie können Ihre Einwilligung jederzeit per E-Mail an lionel@meyssens.ch widerrufen. Wir speichern die Angaben, solange es für die Bearbeitung nötig ist.</p>
     <p style="font-size:.875rem;color:#344053;line-height:1.8;margin-bottom:.75rem"><strong>Gratis-Werkzeuge (QR-Rechnung, Arbeitstage, Mahnung, Rechnung, Offerte, MWST-Rechner, Arbeitszeit, Ferien, Lohnfortzahlung)</strong><br>Die Werkzeugseiten unter /werkzeuge/ verwenden keine Cookies und übertragen keine Eingaben. Berechnungen und PDF-Dateien entstehen vollständig in Ihrem Browser; Google Analytics und das Cookie-Banner sind auf diesen Seiten nicht eingebunden.</p>
-    <p style="font-size:.875rem;color:#344053;line-height:1.8;margin-bottom:.75rem"><strong>Bestellungen im Pilot der Auftragserfassung</strong><br>Vereinbart ein Unternehmen mit uns einen Pilot der Auftragserfassung, bearbeiten wir die Bestellungen, die es uns dafür übergibt (zum Beispiel Namen, Adressen, Artikel, Mengen und Konditionen seiner Kunden), nur in seinem Auftrag und nur, um daraus eine Importdatei für sein ERP zu erstellen. Verantwortlich für diese Daten bleibt das Unternehmen; wir sind Auftragsbearbeiter (Art. 9 DSG, Art. 28 DSGVO). Vor dem Pilot schliessen wir mit dem Unternehmen einen Vertrag zur Auftragsbearbeitung ab. Darin stehen der Anbieter des KI-Modells, der die Bestelldaten zum Lesen erhält, der Ort der Bearbeitung und, falls dieser ausserhalb der Schweiz und des EWR liegt, die Garantien für die Übermittlung. Eingangsdokumente und Ergebnisse löschen wir spätestens 30 Tage nach Abschluss der jeweiligen Verarbeitung, sofern im Vertrag nichts anderes vereinbart ist. Über die Formulare dieser Website werden keine Bestellungen übermittelt.</p>
+    <p style="font-size:.875rem;color:#344053;line-height:1.8;margin-bottom:.75rem"><strong>Bestellungen im Pilot der Auftragserfassung</strong><br>Vereinbart ein Unternehmen mit uns einen Pilot der Auftragserfassung, bearbeiten wir die Bestellungen, die es uns dafür übergibt (zum Beispiel Namen, Adressen, Artikel, Mengen und Konditionen seiner Kunden), nur in seinem Auftrag und nur, um daraus eine geprüfte Liste (Excel oder CSV) zum Vergleich mit seiner eigenen Erfassung zu erstellen. Verantwortlich für diese Daten bleibt das Unternehmen; wir sind Auftragsbearbeiter (Art. 9 DSG, Art. 28 DSGVO). Vor dem Pilot schliessen wir mit dem Unternehmen einen Vertrag zur Auftragsbearbeitung ab. Darin stehen der Anbieter des KI-Modells, der die Bestelldaten zum Lesen erhält, der Ort der Bearbeitung und, falls dieser ausserhalb der Schweiz und des EWR liegt, die Garantien für die Übermittlung. Eingangsdokumente und Ergebnisse löschen wir spätestens 30 Tage nach Abschluss der jeweiligen Verarbeitung, sofern im Vertrag nichts anderes vereinbart ist. Über die Formulare dieser Website werden keine Bestellungen übermittelt.</p>
     <p style="font-size:.875rem;color:#344053;line-height:1.8;margin-bottom:.75rem"><strong>Ihre Rechte</strong><br>Sie haben das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch. Schreiben Sie uns dazu an lionel@meyssens.ch. Sie können sich ausserdem bei der zuständigen Datenschutzbehörde beschweren (in der Schweiz der EDÖB, in Deutschland die Aufsichtsbehörde Ihres Bundeslandes).</p>
     <p style="font-size:.875rem;color:#344053;line-height:1.8"><strong>Kontakt</strong><br>Bei Fragen zum Datenschutz: lionel@meyssens.ch</p>
   </div>

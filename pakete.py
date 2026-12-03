@@ -135,62 +135,73 @@ GEMEINDE_AUSBAU = ("Später als Ausbau möglich: Abläufe für die Verwaltung, z
 # «index» hebt noindex auf und nimmt Seite und Unterseiten in die Sitemap auf. Erst auf Lionels Wort auf True setzen,
 # und den Branch nur zusammen mit «index»: True veröffentlichen, sonst verlinken Live-Seiten auf noindex-Seiten.
 AE_SCHALTER = {"verlinkt": True, "index": True}
-AE_STAND = "2026-11-27"
-AE_STREIFEN = ("Grosshandel und Industrie:", "Bestellungen aus E-Mail und PDF automatisch erfassen, als Importdatei für Abacus oder CSV.",
+AE_STAND = "2026-12-02"
+AE_STREIFEN = ("Grosshandel und Industrie:", "Bestellungen aus E-Mail und PDF automatisch erfassen und nach Freigabe an Abacus (REST-Schnittstelle) oder als CSV übergeben.",
                "Zur Auftragserfassung")
+# Abacus-Anbindung (Auftrag Lionel, 02.12.2026): REST statt AbaConnect/SOAP. Lizenz «Abacus API» kauft der Kunde über seinen
+# Vertriebspartner, der die Schnittstelle aktiviert; die Lizenzkosten nennt Abacus, nicht wir. Pilot ohne Abacus-Lizenz.
+AE_ANBINDUNG = "Anbindung über die Abacus-Schnittstelle (REST)"
+AE_LIZENZ = ("Für die Anbindung braucht Ihr Unternehmen die Lizenz «Abacus API». Sie kaufen sie über Ihren Abacus-Vertriebspartner, "
+             "der die Schnittstelle auch aktiviert. Die Lizenzkosten nennt Abacus, nicht wir; sie sind in unserem Preis nicht enthalten.")
+AE_PILOT_ABACUS = ("Der Pilot läuft ohne Abacus-Lizenz: Das Ergebnis erhalten Sie als geprüfte Liste (Excel oder CSV) und vergleichen es mit Ihrer "
+                   "eigenen Erfassung. Den Abacus-Anschluss richten wir erst ein, wenn Sie sich nach dem Pilot dafür entschieden haben.")
 
 AUFTRAGSERFASSUNG = {
     "slug": "auftragserfassung", "pfad": "/auftragserfassung/", "name": "Auftragserfassung", "entwurf": True,
     "titel": "Auftragserfassung automatisieren: E-Mail und PDF | Meyssens",
-    "beschreibung": "Bestellungen aus E-Mail und PDF automatisch erfassen: geprüft, Unklares markiert, Importdatei für Abacus "
-                    "oder CSV. Pilot kostenlos. Ablauf ansehen.",
+    "beschreibung": "Bestellungen aus E-Mail und PDF automatisch erfassen: geprüft, Unklares markiert, nach Freigabe an Abacus "
+                    "(REST) oder CSV. Ablauf ansehen.",
     "h1": "Auftragserfassung automatisieren: Bestellungen ohne Abtippen",
     "lead": "Bestellungen kommen per E-Mail und als PDF, und jemand tippt sie Position für Position von Hand ins ERP.",
     "fuer": "Für Grosshandel und Industrie mit 20 bis 250 Mitarbeitenden und rund 30 oder mehr Bestellungen pro Tag.",
     "einleitung": "Die Auftragserfassung liest Bestellungen, die per E-Mail oder als PDF eintreffen, gleicht sie mit Ihren Stammdaten ab "
-                  "und erstellt eine Importdatei für Abacus oder eine CSV-Datei für Ihr ERP. Heute ist sie ein Prototyp, erprobt mit erfundenen Bestellungen. Unklares wird markiert, nichts wird geraten, "
-                  "und importiert wird erst nach Freigabe durch Ihr Team. Ihre Kunden bestellen weiter wie bisher; einen EDI-Anschluss brauchen sie dafür nicht.",
+                  "und übergibt sie nach Freigabe durch Ihr Team als Verkaufsauftrag an Abacus, über die Abacus-Schnittstelle (REST), oder als CSV-Datei an Ihr ERP. "
+                  "Heute ist sie ein Prototyp, erprobt mit erfundenen Bestellungen; an der Abacus-Installation eines Kunden ist sie noch nicht erprobt. "
+                  "Unklares wird markiert, nichts wird geraten, und ohne Freigabe durch Ihr Team geht nichts an Abacus. Ihre Kunden bestellen weiter wie bisher; einen EDI-Anschluss brauchen sie dafür nicht.",
     "schritte": [
         {"symbol": "lesen", "titel": "Gelesen", "zeile": "E-Mail mit PDF, 4 Positionen"},
         {"symbol": "pruefen", "titel": "Geprüft", "zeile": "3 klar, 1 markiert"},
-        {"symbol": "daten", "titel": "Importdatei", "zeile": "Abacus oder CSV"},
         {"symbol": "freigabe", "titel": "Freigegeben", "zeile": "durch Ihr Team"},
+        {"symbol": "daten", "titel": "Übergeben", "zeile": "Abacus (REST) oder CSV"},
     ],
     "ablauf": [
         {"symbol": "lesen", "titel": "Lesen",
          "text": "Bestellungen aus Ihrem Postfach werden gelesen, ob im E-Mail-Text oder als PDF-Anhang: Kunde, Lieferadresse, Artikel, Mengen und Termine."},
         {"symbol": "pruefen", "titel": "Prüfen",
          "text": "Die Angaben werden mit einem Auszug Ihrer Stammdaten abgeglichen, etwa Kunden- und Artikelnummern. Was unklar ist, wird markiert. Nichts wird geraten."},
-        {"symbol": "daten", "titel": "Importdatei",
-         "text": "Aus den geprüften Angaben entsteht eine Importdatei für Abacus oder eine CSV-Datei für Ihr ERP. Welches Format Ihr System einliest, klären wir vor dem Pilot."},
         {"symbol": "freigabe", "titel": "Freigabe",
-         "text": "Ein Mensch in Ihrem Team sieht die markierten Stellen, ergänzt sie und gibt frei. Erst dann wird importiert."},
+         "text": "Ein Mensch in Ihrem Team sieht die markierten Stellen, ergänzt sie und gibt frei. Ohne Freigabe wird nichts übergeben."},
+        {"symbol": "daten", "titel": "Übergabe",
+         "text": "Nach der Freigabe geht der Auftrag über die Abacus-Schnittstelle (REST) als Verkaufsauftrag an Abacus, für andere ERP als CSV-Datei. "
+                 "Die Einheiten stammen aus Ihrem Artikelstamm, die Preise ermittelt Abacus selbst, und jede Bestellung wird nur einmal übergeben."},
     ],
     "vorher": ["E-Mail öffnen, PDF daneben legen", "Jede Position von Hand ins ERP tippen", "Artikelnummern und Einheiten nachschlagen",
                "Tippfehler fallen erst später auf"],
     "nachher": ["Bestellung liegt gelesen und abgeglichen vor", "Unklare Angaben sind markiert, nicht geraten",
-                "Importdatei für Abacus oder CSV ist bereit", "Ihr Team prüft, ergänzt und gibt frei"],
-    # Beispiel mit erfundenen Daten für die Importvorschau
+                "Ihr Team prüft, ergänzt und gibt frei", "Erst dann geht der Auftrag an Abacus (REST) oder als CSV"],
+    # Beispiel mit erfundenen Daten für die Vorschau vor der Freigabe
     "vorschau": {
         "kopf": "Bestellung B-2027-0412 · Beispiel Metallbau AG · Liefertermin 12.02.2027",
         "zeilen": [("1", "40-1180", "Sechskantschraube M8 × 40, verzinkt", "500 Stk.", ""),
                    ("2", "40-1210", "Sechskantmutter M8, verzinkt", "500 Stk.", ""),
                    ("3", "?", "«Unterlagsscheiben M10»", "200 Stk.", "Artikelnummer fehlt, zwei Artikel passen"),
                    ("4", "77-0032", "Kabelbinder 200 mm, schwarz", "10 Pkg.", "")],
-        "fuss": "3 Positionen klar, 1 markiert. Import erst nach Freigabe.",
+        "fuss": "3 Positionen klar, 1 markiert. Übergabe erst nach Freigabe.",
     },
     "pilot": [
         "Sie wählen 50 bis 100 echte Bestellungen aus Ihrem Alltag aus, gerne auch schwierige.",
-        "Wir verarbeiten sie mit unserem Prototyp, den wir dafür auf Ihre Formate und Stammdaten einrichten. Ihr Team vergleicht das Ergebnis mit der eigenen Erfassung.",
+        "Wir verarbeiten sie mit unserem Prototyp, den wir dafür auf Ihre Formate und einen Auszug Ihrer Stammdaten einrichten.",
+        "Der Pilot läuft ohne Abacus-Lizenz und ohne Zugriff auf Ihr Abacus. Das Ergebnis erhalten Sie als geprüfte Liste (Excel oder CSV); Ihr Team vergleicht sie mit der eigenen Erfassung.",
         "Gemessen wird gemeinsam: wie viele Positionen stimmen, wie viele markiert sind, wie viele korrigiert werden mussten und wie lange die Prüfung dauert.",
-        "Eine Erkennungsquote versprechen wir vorab nicht. Mit den Zahlen aus dem Pilot entscheiden Sie, ob Sie einen Vertrag abschliessen.",
+        "Eine Erkennungsquote versprechen wir vorab nicht. Mit den Zahlen aus dem Pilot entscheiden Sie, ob Sie einen Vertrag abschliessen. "
+        "Den Abacus-Anschluss richten wir erst nach Ihrer Entscheidung ein.",
     ],
     "datenschutz": [
         "Damit die Bestellungen gelesen werden können, werden die Bestelldaten an einen Anbieter von KI-Modellen übermittelt. "
         "Darin können Namen, Adressen und Konditionen Ihrer Kunden stehen.",
         "Wir bearbeiten die Daten in Ihrem Auftrag. Vor dem Pilot schliessen wir einen Vertrag zur Auftragsbearbeitung ab. "
         "Darin steht, welcher Modellanbieter die Daten erhält, wo sie bearbeitet und wie lange sie gespeichert werden.",
-        "Nichts wird ohne Freigabe importiert. Das Paket erstellt eine Importdatei; ob und wann sie ins ERP geht, entscheidet Ihr Team.",
+        "Nichts geht ohne Freigabe an Abacus. Ihr Team prüft jede Bestellung und gibt sie frei; erst dann wird sie übergeben. Im Pilot schreiben wir nichts in Ihr Abacus.",
     ],
     "quellen": [{"titel": "Bundesgesetz über den Datenschutz (DSG), Art. 9: Bearbeitung durch Auftragsbearbeiter (fedlex.admin.ch)",
                  "url": "https://www.fedlex.admin.ch/eli/cc/2022/491/de#art_9"}],
@@ -201,9 +212,9 @@ AUFTRAGSERFASSUNG = {
     # Fragen aus der Keyword-Recherche 27.11.2026 (~/ms/unternehmen/seo_auftragserfassung/keywords_serp.md)
     "faq": [
         {"frage": "Wie lassen sich Bestellungen automatisch erfassen?",
-         "antwort": "Die Bestellung wird aus der E-Mail oder dem PDF gelesen, mit einem Auszug Ihrer Stammdaten abgeglichen und als Importdatei für Ihr ERP bereitgestellt. Was nicht eindeutig ist, wird markiert. Ein Mensch in Ihrem Team prüft und gibt frei."},
+         "antwort": "Die Bestellung wird aus der E-Mail oder dem PDF gelesen und mit einem Auszug Ihrer Stammdaten abgeglichen. Was nicht eindeutig ist, wird markiert. Ein Mensch in Ihrem Team prüft und gibt frei; erst dann geht der Auftrag an Ihr ERP, bei Abacus über die Abacus-Schnittstelle (REST), sonst als CSV-Datei."},
         {"frage": "Muss jeder Auftrag von einem Menschen freigegeben werden?",
-         "antwort": "Ja. Das Paket erstellt eine Importdatei. Ihr Team sieht die markierten Stellen, ergänzt sie und gibt frei; erst dann wird importiert."},
+         "antwort": "Ja. Ihr Team sieht die markierten Stellen, ergänzt sie und gibt frei; erst dann wird der Auftrag übergeben. Jede Bestellung erhält eine eindeutige Referenz, damit sie nicht zweimal in Abacus landet."},
         {"frage": "Wie genau werden Bestellungen gelesen?",
          "antwort": "Das versprechen wir nicht vorab. Im kostenlosen Pilot messen wir es gemeinsam an 50 bis 100 Ihrer eigenen Bestellungen."},
         {"frage": "Verlassen unsere Bestellungen dabei das Unternehmen?",
@@ -213,9 +224,11 @@ AUFTRAGSERFASSUNG = {
         {"frage": "Ersetzt das EDI oder einen B2B-Shop?",
          "antwort": "Nein. Wo Kunden über EDI oder einen Shop bestellen, bleibt das so. Die Auftragserfassung ist für die Bestellungen, die weiterhin per E-Mail oder PDF kommen."},
         {"frage": "Wie kommt die Bestellung in Abacus?",
-         "antwort": "Abacus beschreibt für Verkaufsaufträge eine XML-Schnittstelle (AbaConnect, «Verkaufsauftrag»). Ob Ihre Installation für den Import eine Lizenzoption braucht, klären Sie mit Ihrem Abacus-Partner. Für andere ERP erstellen wir eine CSV-Datei."},
+         "antwort": "Über die Abacus-Schnittstelle (REST): Nach der Freigabe wird der Verkaufsauftrag in Ihrer Abacus-Auftragsbearbeitung angelegt. " + AE_LIZENZ +
+                   " Für andere ERP erstellen wir eine CSV-Datei."},
         {"frage": "Was kostet die automatische Auftragserfassung?",
-         "antwort": "Der Pilot ist kostenlos. Danach Einrichtung ab CHF 7'500 und Betrieb ab CHF 490 pro Monat bis 20 Aufträge pro Tag, ab CHF 890 bis 40 und ab CHF 1'290 bis 60 Aufträge pro Tag; darüber Preis auf Anfrage. Monatlich kündbar."},
+         "antwort": "Der Pilot ist kostenlos und läuft ohne Abacus-Lizenz. Danach Einrichtung ab CHF 7'500 und Betrieb ab CHF 490 pro Monat bis 20 Aufträge pro Tag, ab CHF 890 bis 40 und ab CHF 1'290 bis 60 Aufträge pro Tag; darüber Preis auf Anfrage. Monatlich kündbar. "
+                   "Nicht enthalten sind die Lizenz «Abacus API» und der Aufwand Ihres Abacus-Vertriebspartners; die Lizenzkosten nennt Abacus, nicht wir."},
         {"frage": "Gibt es weitere Module, etwa für Reklamationen?",
          "antwort": "Geplant sind Reklamationen und Retouren (Zuordnung zum Lieferschein, Prüfung von Artikel, Menge und Frist, Gutschrift als Entwurf zur Freigabe) "
                     "und als nächstes Modul der Abgleich von Auftragsbestätigungen Ihrer Lieferanten mit der eigenen Bestellung. Diese Module bauen wir mit dem "
@@ -286,9 +299,9 @@ AE_ARTIKEL = [
                 "Eine automatische Auftragserfassung ersetzt das Abtippen, nicht die Kontrolle. Sie arbeitet in vier Schritten:"],
              "liste": [
                 "Lesen: Die Bestellung wird aus dem E-Mail-Text oder dem PDF-Anhang gelesen. Kunde, Lieferadresse, Bestellnummer, Positionen, Mengen, Einheiten und Termine werden in Felder übertragen.",
-                "Prüfen: Die Felder werden mit einem Auszug Ihrer Stammdaten abgeglichen, also mit Kundennummern, Artikelnummern, Einheiten und Lieferadressen. Was nicht eindeutig passt, wird markiert.",
-                "Importdatei: Aus den geprüften Angaben entsteht eine Datei, die Ihr ERP einlesen kann, zum Beispiel für Abacus oder als CSV.",
-                "Freigabe: Ein Mensch in Ihrem Team sieht die markierten Stellen, ergänzt sie und gibt frei. Erst dann wird importiert."],
+                "Prüfen: Die Felder werden mit einem Auszug Ihrer Stammdaten abgeglichen, also mit Kundennummern, Artikelnummern und Einheiten. Was nicht eindeutig passt, wird markiert, ebenso eine Lieferadresse, die von der Kundenadresse abweicht.",
+                "Freigabe: Ein Mensch in Ihrem Team sieht die markierten Stellen, ergänzt sie und gibt frei. Ohne Freigabe wird nichts übergeben.",
+                "Übergabe: Erst nach der Freigabe geht der Auftrag an Ihr ERP, bei Abacus über die Abacus-Schnittstelle (REST; dafür braucht Ihr Unternehmen die Lizenz «Abacus API» von Ihrem Vertriebspartner), bei anderen Systemen zum Beispiel als CSV-Datei."],
              "nach_liste": [
                 "Entscheidend ist der zweite Schritt. Ein Programm, das bei Unklarheiten rät, spart beim Erfassen Zeit und kostet sie später bei Lieferung, Rechnung und Gutschrift wieder."]},
             {"id": "fehlerquellen", "label": "Fehlerquellen", "h2": "Typische Fehlerquellen, von Hand und automatisch", "absaetze": [
@@ -320,56 +333,66 @@ AE_ARTIKEL = [
         ],
     },
     {
-        "slug": "abacus-auftraege-importieren", "pfad": "/auftragserfassung/abacus-auftraege-importieren/", "geprueft": "2026-11-27",
-        "kurztitel": "Aufträge in Abacus importieren",
-        "kurz": "XML über AbaConnect, Webservices, REST-API und EDI: was belegt ist und was offen bleibt.",
-        "titel": "Aufträge in Abacus importieren: Wege | Meyssens",
-        "beschreibung": "Verkaufsaufträge in Abacus importieren: AbaConnect-XML, Webservices, REST-API und EDI, mit Grenzen und Fragen an den Partner. Jetzt lesen.",
-        "h1": "Aufträge in Abacus importieren: Wege und Grenzen",
+        "slug": "abacus-auftraege-importieren", "pfad": "/auftragserfassung/abacus-auftraege-importieren/", "geprueft": "2026-12-02",
+        "kurztitel": "Aufträge an Abacus übergeben",
+        "kurz": "Anbindung über die Abacus-Schnittstelle (REST): Lizenz, Vertriebspartner, Freigabe und Schutz vor Doppelversand.",
+        "titel": "Aufträge in Abacus importieren: REST-API | Meyssens",
+        "beschreibung": "Verkaufsaufträge über die Abacus-Schnittstelle (REST) anlegen: Lizenz «Abacus API», Freigabe, Einheiten, Doppelversand. Jetzt lesen.",
+        "h1": "Aufträge in Abacus importieren: über die REST-Schnittstelle",
         "lead": "Wer Bestellungen automatisch erfasst, muss sie am Ende in die Abacus-Auftragsbearbeitung bringen. "
-                "Abacus dokumentiert dafür mehrere Wege. Hier steht, was öffentlich belegt ist, und was Sie mit Ihrem Abacus-Partner klären sollten.",
-        "thema": "Aufträge in Abacus importieren",
+                "Wir setzen dafür auf die REST-Schnittstelle von Abacus. Hier steht, wie die Anbindung funktioniert, was sie voraussetzt und worauf wir achten.",
+        "thema": "Aufträge an Abacus übergeben",
         "abschnitte": [
-            {"id": "abaconnect", "label": "AbaConnect", "h2": "AbaConnect: der Verkaufsauftrag als XML-Datei", "absaetze": [
-                "Für Verkaufsaufträge beschreibt Abacus in der AbaConnect-Dokumentation die Schnittstelle «Verkaufsauftrag». Import und Export laufen über XML. "
-                "Die Datei enthält im Kopf unter anderem Kundennummer, Auftragsdatum und Lieferdatum, in den Positionen unter anderem Produktnummer, EAN, Menge und Einheit.",
-                "Bedient wird AbaConnect im Programm 625 oder über die Kommandozeile. Die Kommandozeilen-Programme laufen laut Dokumentation direkt auf dem Abacus-Server. "
-                "Laut den häufigen Fragen zu AbaConnect braucht das Framework selbst keine eigene Lizenz; einzelne Schnittstellen verlangen aber für den Import eine Lizenzoption. "
-                "Ob das für den Verkaufsauftrag in Ihrer Installation gilt, ist öffentlich nicht beschrieben: mit Ihrem Abacus-Partner klären."]},
-            {"id": "webservices", "label": "Schnittstellen", "h2": "Webservices und REST-API", "absaetze": [
-                "Dieselben AbaConnect-Schnittstellen lassen sich auch als Webservices ansprechen; die Daten werden dabei per SOAP übertragen. "
-                "Die Lizenzoption für den Import gilt laut Abacus auch für diesen Weg.",
-                "Daneben gibt es eine REST-API. Der Zugriff läuft über einen Service-User mit Client-ID und Client-Secret, eingerichtet in den Programmen Q981 und Q910. "
-                "Ob Verkaufsaufträge über die REST-API angelegt werden können und in welcher Version, ist öffentlich nicht belegt: mit Ihrem Abacus-Partner klären."]},
+            {"id": "rest", "label": "REST-Schnittstelle", "h2": "Der Weg: Verkaufsaufträge über die Abacus-Schnittstelle (REST)", "absaetze": [
+                "Abacus bietet eine REST-Schnittstelle an, die «Abacus API». Für die Auftragsbearbeitung gibt es darin einen eigenen Bereich für Verkaufsaufträge. "
+                "Darüber wird ein Auftrag mit Kopf und Positionen direkt angelegt: Kundennummer, Auftragsdatum, Liefertermin, Bestellnummer des Kunden, Artikelnummern und Mengen.",
+                "Wir bauen die Anbindung über diese Schnittstelle: Jeder Auftrag wird einzeln und erst nach Ihrer Freigabe angelegt, "
+                "nicht als Sammeldatei eingelesen.",
+                "Der Zugriff läuft über einen Service-User mit Client-ID und Client-Secret. Ihn richtet Ihr Abacus-Vertriebspartner in Ihrer Installation ein, "
+                "mit Rechten nur für das, was die Anbindung braucht."]},
+            {"id": "lizenz", "label": "Lizenz", "h2": "Voraussetzung: die Lizenz «Abacus API»", "absaetze": [
+                AE_LIZENZ,
+                "Ohne diese Lizenz schreiben wir keinen Auftrag in Ihr Abacus. Was sie für Ihre Installation kostet und ab wann sie aktiviert werden kann, "
+                "erfahren Sie von Ihrem Vertriebspartner. Diese Kosten kommen zu unserer Einrichtung und dem Monatsbetrag hinzu."]},
+            {"id": "pilot", "label": "Pilot", "h2": "Der Pilot braucht noch keine Abacus-Lizenz", "absaetze": [
+                AE_PILOT_ABACUS,
+                "So sehen Sie zuerst, wie gut die Erfassung bei Ihren Bestellungen funktioniert, bevor Kosten bei Abacus oder Ihrem Vertriebspartner entstehen."]},
+            {"id": "regeln", "label": "Regeln", "h2": "Vier Regeln für die Übergabe an Abacus", "absaetze": [
+                "Über die Schnittstelle entsteht sofort ein Auftrag in Ihrer Auftragsbearbeitung. Deshalb gelten für die Übergabe feste Regeln:"],
+             "liste": [
+                "Freigabe vor dem Senden: Ein Mensch in Ihrem Team prüft jede Bestellung und gibt sie frei. Ohne Freigabe wird nichts an Abacus gesendet.",
+                "Einheiten aus dem Artikelstamm: Die Einheit jeder Position kommt aus Ihrem Artikelstamm, nie aus einer Vermutung. Passt eine bestellte Einheit, "
+                "etwa «Pak» oder «Paar», zu keiner Verkaufseinheit, wird die Position markiert. Eine falsche Einheit würde die Menge um ein Vielfaches verfälschen.",
+                "Schutz vor Doppelversand: Jede Bestellung erhält eine eindeutige Referenz, die mit dem Auftrag an Abacus geht. Was schon übergeben wurde, "
+                "wird kein zweites Mal gesendet, auch wenn der Kunde dieselbe Bestellung erneut schickt.",
+                "Preise aus Abacus: Wir übergeben Artikel und Mengen, keine Preise. Preise und Rabatte ermittelt Abacus selbst aus Ihren Stammdaten und Konditionen."],
+             "nach_liste": ["Dazu kommen die Grenzen der Felder: Hinweise zur Bestellung werden auf die Länge gekürzt, die Abacus zulässt, und der vollständige Text bleibt bei uns nachvollziehbar."]},
             {"id": "edi", "label": "EDI", "h2": "EDI: wenn Kunden strukturiert bestellen", "absaetze": [
                 "Abacus nennt für Bestellungen den elektronischen Datenaustausch mit Formaten wie EDIFACT, openTRANS und cXML. Für die Einführung braucht es unter anderem "
                 "eine GLN von GS1 und die Einrichtung durch den Vertriebspartner. Das passt für Kunden, die selbst EDI senden können. "
                 "Für Bestellungen, die weiterhin als E-Mail oder PDF kommen, braucht es einen Schritt davor, der sie liest und prüft."]},
             {"id": "csv", "label": "CSV", "h2": "Und was ist mit CSV?", "absaetze": [
-                "In den häufigen Fragen zu AbaConnect steht, dass neuere Schnittstellen meist im XML-Format vorliegen und ASCII-Formate nur flache Strukturen abbilden. "
-                "CSV wird dort nicht erwähnt. Für Abacus erstellen wir die Importdatei deshalb im Format, das Ihr Abacus-Partner für die Schnittstelle bestätigt. "
-                "Eine CSV-Datei ist für andere ERP gedacht, die CSV einlesen."]},
+                "Für Abacus brauchen Sie keine Importdatei: Der Auftrag geht nach der Freigabe über die Schnittstelle. "
+                "Eine CSV-Datei erstellen wir für andere ERP, die CSV einlesen, und im Pilot als geprüfte Liste zum Vergleich mit Ihrer eigenen Erfassung."]},
             {"id": "pdf", "label": "PDF", "h2": "Liest Abacus PDF-Bestellungen selbst?", "absaetze": [
                 "Im Abacus-Umfeld gibt es eine Belegerkennung, vor allem für Lieferantenrechnungen. Ihre öffentliche Liste der erkannten Dokumenttypen "
                 "enthält zum Beispiel die Auftragsbestätigung, aber keinen eigenen Typ für die Kundenbestellung. "
-                "Ob und wie Kundenbestellungen auf diesem Weg direkt in der Auftragsbearbeitung landen, ist öffentlich nicht beschrieben: mit Ihrem Abacus-Partner klären."]},
+                "Ob und wie Kundenbestellungen auf diesem Weg direkt in der Auftragsbearbeitung landen, ist öffentlich nicht beschrieben: mit Ihrem Abacus-Vertriebspartner klären."]},
             {"id": "beispiel", "label": "Beispiel", "h2": "Beispiel aus unserem Prototyp", "beispiel": True, "absaetze": [
-                "Die Vorschau zeigt eine Bestellung mit erfundenen Daten. Im Prototyp wird die Kundennummer der Beispiel Metallbau AG dem Kopf zugeordnet, "
-                "der Liefertermin dem Lieferdatum, Artikelnummer, Menge und Einheit den Positionen. Die dritte Position ohne Artikelnummer kommt erst in die Datei, "
-                "wenn Ihr Team den Artikel gewählt hat.",
-                "Diese Zuordnung ist ein Entwurf nach der öffentlichen Dokumentation. Vor dem Pilot prüfen wir sie zusammen mit Ihrem Abacus-Partner an Ihrer Installation."]},
-            {"id": "partner", "label": "Checkliste", "h2": "Fragen an Ihren Abacus-Partner", "liste": [
-                "Ist die Schnittstelle «Verkaufsauftrag» in unserer Version verfügbar, und braucht der Import eine Lizenzoption?",
-                "Soll der Import über Programm 625, die Kommandozeile auf dem Server oder einen Webservice laufen?",
-                "Welche Pflichtfelder und Auftragsarten verwenden wir, und wie sind Einheiten und Kundenartikelnummern hinterlegt?",
-                "Wer darf Importe auslösen, und wie werden fehlerhafte Importe gemeldet?",
-                "Welche Testumgebung oder welcher Testmandant steht für den Pilot zur Verfügung?"],
-             "nach_liste": ["Mit diesen Antworten ist klar, in welcher Form die Importdatei entstehen muss und wer sie einspielt. "
-                            "Die Lizenz- und Versionsfragen beantwortet nur Ihr Abacus-Partner verbindlich; wir richten uns nach seinen Vorgaben."]},
+                "Die Vorschau zeigt eine Bestellung mit erfundenen Daten. Im Prototyp wird die Kundennummer der Beispiel Metallbau AG dem Auftragskopf zugeordnet, "
+                "der Liefertermin dem Lieferdatum und die Bestellnummer des Kunden der Referenz; Artikelnummer und Menge gehen in die Positionen, die Einheit kommt aus dem Artikelstamm. "
+                "Die dritte Position ohne Artikelnummer wird erst übergeben, wenn Ihr Team den Artikel gewählt hat.",
+                "Diese Zuordnung prüfen wir vor dem Anschluss zusammen mit Ihrem Abacus-Vertriebspartner an Ihrer Installation."]},
+            {"id": "partner", "label": "Checkliste", "h2": "Fragen an Ihren Abacus-Vertriebspartner", "liste": [
+                "Was kostet die Lizenz «Abacus API» für unsere Installation, und ab wann kann die Schnittstelle aktiviert werden?",
+                "Welche Abacus-Version setzen wir ein, und ist der Bereich für Verkaufsaufträge darin verfügbar?",
+                "Wer richtet den Service-User mit den nötigen Rechten ein, und welche Auftragsart verwenden wir?",
+                "Wie sind Verkaufseinheiten und Kundenartikelnummern in unserem Artikelstamm hinterlegt?",
+                "Steht ein Testmandant zur Verfügung, damit der Anschluss zuerst dort geprüft wird?"],
+             "nach_liste": ["Die Lizenz- und Versionsfragen beantwortet verbindlich nur Ihr Abacus-Vertriebspartner; wir richten uns nach seinen Vorgaben."]},
         ],
         "quellen": [
-            {"titel": "Abacus AbaConnect: ORDE Verkaufsauftrag (Version 2025.10)", "url": "https://downloads.abacus.ch/fileadmin/ablage/abaconnect/htmlfiles/orde/ORDE__Verkaufsauftrag_2025.10_AbaDefault_EN.html"},
-            {"titel": "Abacus AbaConnect: Frequently Asked Questions", "url": "https://downloads.abacus.ch/fileadmin/ablage/abaconnect/htmlfiles/cmdline/FrequentlyAskedQuestions.html"},
+            {"titel": "Abacus API Hub: Sales Orders (Version 2026)", "url": "https://apihub.abacus.ch/apis/2026/entity/sales-orders.api"},
             {"titel": "Abacus REST-API", "url": "https://downloads.abacus.ch/fileadmin/ablage/abaconnect/htmlfiles/docs/restapi/abacus_rest_api.html"},
             {"titel": "Abacus REST-API: Autorisierung", "url": "https://downloads.abacus.ch/fileadmin/ablage/abaconnect/htmlfiles/docs/restapi/abacus_authorization_rest_api.html"},
             {"titel": "Abacus: Electronic Data Interchange", "url": "https://www.abacus.ch/en/electronic-data-interchange"},

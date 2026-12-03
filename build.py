@@ -1982,11 +1982,11 @@ def ae_vorschau(v):
               '      <thead><tr><th scope="col">Pos.</th><th scope="col">Artikel-Nr.</th><th scope="col">Bezeichnung</th>'
               '<th scope="col">Menge</th><th scope="col">Prüfung</th></tr></thead>\n      <tbody>\n%s\n      </tbody>\n    </table></div>\n'
               '    <p class="ae-fuss">%s</p>' % (html.escape(v["kopf"]), zeilen, html.escape(v["fuss"])))
-    alt_text = ("Beispiel mit erfundenen Daten: Importvorschau einer per E-Mail eingegangenen Bestellung mit %d Positionen. "
-                "%d Positionen sind mit den Stammdaten abgeglichen, %d ist als unklar markiert (%s). Importiert wird erst nach Freigabe."
+    alt_text = ("Beispiel mit erfundenen Daten: Vorschau vor der Freigabe einer per E-Mail eingegangenen Bestellung mit %d Positionen. "
+                "%d Positionen sind mit den Stammdaten abgeglichen, %d ist als unklar markiert (%s). Übergeben wird erst nach Freigabe."
                 % (len(v["zeilen"]), sum(1 for z in v["zeilen"] if not z[4]), sum(1 for z in v["zeilen"] if z[4]),
                    "; ".join(z[4] for z in v["zeilen"] if z[4])))
-    return geraet("Importvorschau", inhalt, "Beispiel mit erfundenen Daten").replace(
+    return geraet("Vorschau vor der Freigabe", inhalt, "Beispiel mit erfundenen Daten").replace(
         '<figure class="geraet">', '<figure class="geraet" aria-label="%s">' % html.escape(alt_text), 1)
 
 
@@ -2028,9 +2028,11 @@ def ae_preis(a):
     return (kopf_mitte("preis", "Preis", "Was die automatische Auftragserfassung kostet", klasse="flaeche") +
             '  <div class="pz-gemeinde ae-preis r">\n    <p class="pz-preis">ab %s <small>Einrichtung</small></p>\n'
             '    <table class="pz-stufen"><tbody>\n%s\n    </tbody></table>\n'
-            '    <ul>\n      <li>Zuerst der Pilot mit 50 bis 100 Ihrer Bestellungen, danach erst ein Vertrag.</li>\n'
+            '    <ul>\n      <li>Zuerst der Pilot mit 50 bis 100 Ihrer Bestellungen, ohne Abacus-Lizenz, danach erst ein Vertrag.</li>\n'
             '      <li>Monatlich kündbar, keine Mindestlaufzeit nach dem Pilot.</li>\n'
-            '      <li>Den verbindlichen Preis nennen wir vor dem Vertrag, je nach Aufwand.</li>\n      <li>%s</li>\n      <li>%s</li>\n    </ul>\n'
+            '      <li>Den verbindlichen Preis nennen wir vor dem Vertrag, je nach Aufwand.</li>\n      <li>%s</li>\n'
+            '      <li>Nicht enthalten: die Lizenz «Abacus API» und der Aufwand Ihres Abacus-Vertriebspartners. Die Lizenzkosten nennt Abacus, nicht wir.</li>\n'
+            '      <li>%s</li>\n    </ul>\n'
             '    <a class="btn-p" href="#kontakt" data-thema="%s">Pilot besprechen %s</a>\n  </div>\n</section>\n'
             % (a["einrichtung"], stufen, html.escape(PK.ANBINDUNG), html.escape(PK.MWST), html.escape(a["thema"]), PFEIL))
 
@@ -2038,16 +2040,16 @@ def ae_preis(a):
 def ae_inhalt(a):
     liste = lambda punkte: "".join("      <li>%s</li>\n" % html.escape(x) for x in punkte)
     return ('<section id="fuer-wen">\n  <div class="kopf-mitte r">\n    <span class="s-label">Für wen</span>\n    <h2>Bestellungen automatisch erfassen, für Grosshandel und Industrie</h2>\n'
-            '    <p class="s-lead">%s</p>\n  </div>\n  <div class="artikel-text r">\n    <p>%s</p>\n  </div>\n</section>\n'
-            % (html.escape(a["fuer"]), html.escape(a["einleitung"])) +
+            '    <p class="s-lead">%s</p>\n  </div>\n  <div class="artikel-text r">\n    <p>%s</p>\n    <p><strong>%s:</strong> %s</p>\n  </div>\n</section>\n'
+            % (html.escape(a["fuer"]), html.escape(a["einleitung"]), html.escape(PK.AE_ANBINDUNG), html.escape(PK.AE_LIZENZ)) +
             vorher_nachher({"vorher": a["vorher"], "nachher": a["nachher"]}) +
             kopf_mitte("beispiel", "Beispiel", "So sieht eine automatisch erfasste Bestellung aus",
                        "Die Kette zeigt den Weg einer Bestellung, die Vorschau das Ergebnis vor der Freigabe.") +
             '  <div class="pk-buehne r">\n%s  </div>\n  <div class="ae-mock r">\n%s\n  </div>\n</section>\n' % (paket_ablauf(a), ae_vorschau(a["vorschau"])) +
-            kopf_mitte("ablauf", "Ablauf", "Von der E-Mail zum Import ins ERP in vier Schritten", klasse="") + lz_ablauf(a["ablauf"]) + '</section>\n' +
+            kopf_mitte("ablauf", "Ablauf", "Von der E-Mail zum Auftrag im ERP in vier Schritten", klasse="") + lz_ablauf(a["ablauf"]) + '</section>\n' +
             '<section id="pilot-test" class="flaeche">\n  <div class="artikel-text r">\n    <span class="s-label">Pilot</span>\n'
             '    <h2>Zuerst ein Test mit Ihren Bestellungen, dann der Vertrag</h2>\n    <ul>\n%s    </ul>\n'
-            '    <p><strong>Der Pilot mit 50–100 Ihrer Bestellungen ist kostenlos. Einrichtung und Monatspreis gelten erst ab Vertrag.</strong></p>\n'
+            '    <p><strong>Der Pilot mit 50–100 Ihrer Bestellungen ist kostenlos und braucht keine Abacus-Lizenz. Einrichtung und Monatspreis gelten erst ab Vertrag.</strong></p>\n'
             '    <p class="u-hinweis">Hinweis: Die Bedingungen des Pilots halten wir vorher schriftlich fest.</p>\n  </div>\n</section>\n' % liste(a["pilot"]) +
             '<section id="datenschutz-sicherheit">\n  <div class="artikel-text r">\n    <span class="s-label">Datenschutz und Sicherheit</span>\n'
             '    <h2>Was mit den Bestelldaten geschieht</h2>\n%s    <p class="u-hinweis">Quelle: %s</p>\n  </div>\n</section>\n'
@@ -2160,7 +2162,7 @@ def ae_artikel_seite(gemeinsam, vorlage_loesung, a, x):
                                                        for q in x["quellen"])))
     text += ('<section id="angebot" class="flaeche">\n  <div class="kopf-mitte r">\n    <span class="s-label">Angebot</span>\n    <h2>Mit Ihren eigenen Bestellungen testen</h2>\n'
              '    <p class="s-lead">%s</p>\n  </div>\n  <p class="u-hinweis r"><a class="btn-p" href="%s">Zur Auftragserfassung %s</a></p>\n</section>\n'
-             % (html.escape("Der Pilot mit 50–100 Ihrer Bestellungen ist kostenlos. Danach entscheiden Sie mit gemessenen Zahlen."), a["pfad"], PFEIL))
+             % (html.escape("Der Pilot mit 50–100 Ihrer Bestellungen ist kostenlos und läuft ohne Abacus-Lizenz; das Ergebnis erhalten Sie als geprüfte Liste (Excel oder CSV). Danach entscheiden Sie."), a["pfad"], PFEIL))
     text += ae_weiterlesen(x)
     kopf, seitenld = seitenkopf((START, UNTERNEHMEN, STUFE_AUTO, (a["name"], a["pfad"]), (x["kurztitel"], x["pfad"])), x["titel"])
     werte = dict(gemeinsam, **kopf, **{
@@ -2962,9 +2964,13 @@ AE_VERBOTEN = [
     "Schweizer", "EU-Hosting", "Hosting in der EU", "Server in der Schweiz", "Daten bleiben in der Schweiz",
     "getestet mit Abacus", "mit Abacus getestet", "Abacus-zertifiziert", "zertifiziert", "Referenzkunde", "zufriedene Kunden",
     "Lohnmutation",
+    # alter Weg (bis 01.12.2026), nach Umstellung auf REST nicht mehr anbieten
+    "Importdatei für Abacus", "Importdatei für Ihr ERP", "AbaConnect-XML", "Programm 625", "Lizenzoption",
 ]
 AE_PFLICHT = ["ab CHF 7'500", "ab CHF 490", "ab CHF 890", "ab CHF 1'290", "Monatlich kündbar", "50 bis 100", "kostenlos",
-              "noch kein fertiges Produkt", "erfundenen Daten", "Annahmen, keine Messwerte"]
+              "noch kein fertiges Produkt", "erfundenen Daten", "Annahmen, keine Messwerte",
+              # Abacus-Anbindung (02.12.2026): Lizenz beim Kunden, Pilot ohne Lizenz, kein AbaConnect/SOAP mehr als Weg
+              "Abacus API", "Vertriebspartner", "die Lizenzkosten nennt Abacus, nicht wir", "ohne Abacus-Lizenz", "Excel oder CSV"]
 
 
 def ae_text(roh):
