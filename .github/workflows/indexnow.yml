@@ -1,0 +1,20 @@
+# Meldet nach jedem GitHub-Pages-Deploy die geänderten Seiten per IndexNow an Bing (und weitere IndexNow-Suchmaschinen).
+# Schlüsseldatei: /1d8dd0cd44a7c0ac762ff4039982645d.txt im Wurzelverzeichnis der Website.
+name: IndexNow
+on: page_build
+permissions:
+  contents: read
+  pages: read
+jobs:
+  ping:
+    if: github.event.build.status == 'built'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Geänderte Seiten melden
+        env:
+          GH_TOKEN: ${{ github.token }}
+          COMMIT: ${{ github.event.build.commit }}
+        run: python3 .github/indexnow.py

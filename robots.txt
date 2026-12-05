@@ -1,4 +1,22 @@
+# Alle Suchmaschinen und KI-Suchdienste dürfen die ganze Website lesen.
 User-agent: *
+Allow: /
+
+# KI-Suchdienste ausdrücklich zugelassen (Namen laut Anbieter-Dokumentation, geprüft 05.12.2026)
+# OpenAI: Suche in ChatGPT und Abrufe auf Wunsch von Nutzern
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+# Perplexity: Suchindex und Abrufe auf Wunsch von Nutzern
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+# Anthropic: Claude-Suche, Abrufe auf Wunsch von Nutzern, Crawler
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: ClaudeBot
+# Google: Nutzung für Gemini und KI-Antworten
+User-agent: Google-Extended
+# Microsoft Bing (auch Grundlage für Copilot)
+User-agent: Bingbot
 Allow: /
 
 Sitemap: https://meyssens.ch/sitemap.xml
