@@ -1,4 +1,4 @@
-/* Anfrageformular "Pilot anfragen" (Gemeinden- und Unternehmen-Seite).
+/* Anfrageformular "Anfrage senden" / "Angebot anfragen" (Gemeinden- und Unternehmen-Seite).
 
    ANFRAGE_ZIEL ist die einzige Einstellung: die Adresse, an die das Formular sendet,
    zum Beispiel ein Formspree-Endpoint wie "https://formspree.io/f/XXXXXXXX".
@@ -23,7 +23,7 @@ var ANFRAGE_ZIEL = "https://formspree.io/f/xlgpzzew";
       mailNochmal: "E-Mail erneut öffnen",
       fehlerSenden: "Das Senden hat leider nicht geklappt.",
       perMail: "Anfrage stattdessen per E-Mail senden",
-      betreff: "Pilot anfragen",
+      betreff: "Anfrage über meyssens.ch",
       L: {organisation: "Gemeinde / Organisation", name: "Name", email: "E-Mail", thema: "Thema oder Anliegen", seite: "Gesendet von"}
     },
     fr: {
@@ -39,7 +39,7 @@ var ANFRAGE_ZIEL = "https://formspree.io/f/xlgpzzew";
       mailNochmal: "Rouvrir l'e-mail",
       fehlerSenden: "L'envoi n'a malheureusement pas fonctionné.",
       perMail: "Envoyer la demande par e-mail",
-      betreff: "Demande de pilote",
+      betreff: "Demande via meyssens.ch",
       L: {organisation: "Commune / organisation", name: "Nom", email: "E-mail", thema: "Sujet ou demande", seite: "Envoyé depuis"}
     },
     it: {
@@ -55,7 +55,7 @@ var ANFRAGE_ZIEL = "https://formspree.io/f/xlgpzzew";
       mailNochmal: "Riaprire l'e-mail",
       fehlerSenden: "Purtroppo l'invio non è riuscito.",
       perMail: "Inviare la richiesta per e-mail",
-      betreff: "Richiesta progetto pilota",
+      betreff: "Richiesta tramite meyssens.ch",
       L: {organisation: "Comune / organizzazione", name: "Nome", email: "E-mail", thema: "Tema o richiesta", seite: "Inviato da"}
     },
     en: {
@@ -71,7 +71,7 @@ var ANFRAGE_ZIEL = "https://formspree.io/f/xlgpzzew";
       mailNochmal: "Open the email again",
       fehlerSenden: "Unfortunately, sending did not work.",
       perMail: "Send the request by email instead",
-      betreff: "Pilot request",
+      betreff: "Request via meyssens.ch",
       L: {organisation: "Municipality / organisation", name: "Name", email: "Email", thema: "Topic or request", seite: "Sent from"}
     }
   };
