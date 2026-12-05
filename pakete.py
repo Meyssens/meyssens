@@ -136,13 +136,13 @@ GEMEINDE_AUSBAU = ("Später als Ausbau möglich: Abläufe für die Verwaltung, z
 # und den Branch nur zusammen mit «index»: True veröffentlichen, sonst verlinken Live-Seiten auf noindex-Seiten.
 AE_SCHALTER = {"verlinkt": True, "index": True}
 AE_STAND = "2026-12-02"
-AE_STREIFEN = ("Grosshandel und Industrie:", "Bestellungen aus E-Mail und PDF automatisch erfassen und nach Freigabe an Abacus (REST-Schnittstelle) oder als CSV übergeben.",
+AE_STREIFEN = ("Grosshandel und Industrie:", "Bestellungen aus E-Mail und PDF automatisch erfassen und nach Freigabe an Abacus (REST-Schnittstelle; die Lizenz «Abacus API» mit laufenden Kosten kaufen Sie über Ihren Vertriebspartner) oder als CSV übergeben.",
                "Zur Auftragserfassung")
 # Abacus-Anbindung (Auftrag Lionel, 02.12.2026): REST statt AbaConnect/SOAP. Lizenz «Abacus API» kauft der Kunde über seinen
 # Vertriebspartner, der die Schnittstelle aktiviert; die Lizenzkosten nennt Abacus, nicht wir. Pilot ohne Abacus-Lizenz.
 AE_ANBINDUNG = "Anbindung über die Abacus-Schnittstelle (REST)"
 AE_LIZENZ = ("Für die Anbindung braucht Ihr Unternehmen die Lizenz «Abacus API». Sie kaufen sie über Ihren Abacus-Vertriebspartner, "
-             "der die Schnittstelle auch aktiviert. Die Lizenzkosten nennt Abacus, nicht wir; sie sind in unserem Preis nicht enthalten.")
+             "der die Schnittstelle auch aktiviert. Die Lizenz verursacht laufende Kosten; die Lizenzkosten nennt Abacus, nicht wir. Sie sind in unserem Preis nicht enthalten.")
 AE_PILOT_ABACUS = ("Der Pilot läuft ohne Abacus-Lizenz: Das Ergebnis erhalten Sie als geprüfte Liste (Excel oder CSV) und vergleichen es mit Ihrer "
                    "eigenen Erfassung. Den Abacus-Anschluss richten wir erst ein, wenn Sie sich nach dem Pilot dafür entschieden haben.")
 
@@ -228,7 +228,7 @@ AUFTRAGSERFASSUNG = {
                    " Für andere ERP erstellen wir eine CSV-Datei."},
         {"frage": "Was kostet die automatische Auftragserfassung?",
          "antwort": "Der Pilot ist kostenlos und läuft ohne Abacus-Lizenz. Danach Einrichtung ab CHF 7'500 und Betrieb ab CHF 490 pro Monat bis 20 Aufträge pro Tag, ab CHF 890 bis 40 und ab CHF 1'290 bis 60 Aufträge pro Tag; darüber Preis auf Anfrage. Monatlich kündbar. "
-                   "Nicht enthalten sind die Lizenz «Abacus API» und der Aufwand Ihres Abacus-Vertriebspartners; die Lizenzkosten nennt Abacus, nicht wir."},
+                   "Nicht enthalten sind die Lizenz «Abacus API» mit ihren laufenden Kosten und der Aufwand Ihres Abacus-Vertriebspartners; die Lizenzkosten nennt Abacus, nicht wir."},
         {"frage": "Gibt es weitere Module, etwa für Reklamationen?",
          "antwort": "Geplant sind Reklamationen und Retouren (Zuordnung zum Lieferschein, Prüfung von Artikel, Menge und Frist, Gutschrift als Entwurf zur Freigabe) "
                     "und als nächstes Modul der Abgleich von Auftragsbestätigungen Ihrer Lieferanten mit der eigenen Bestellung. Diese Module bauen wir mit dem "
@@ -301,7 +301,7 @@ AE_ARTIKEL = [
                 "Lesen: Die Bestellung wird aus dem E-Mail-Text oder dem PDF-Anhang gelesen. Kunde, Lieferadresse, Bestellnummer, Positionen, Mengen, Einheiten und Termine werden in Felder übertragen.",
                 "Prüfen: Die Felder werden mit einem Auszug Ihrer Stammdaten abgeglichen, also mit Kundennummern, Artikelnummern und Einheiten. Was nicht eindeutig passt, wird markiert, ebenso eine Lieferadresse, die von der Kundenadresse abweicht.",
                 "Freigabe: Ein Mensch in Ihrem Team sieht die markierten Stellen, ergänzt sie und gibt frei. Ohne Freigabe wird nichts übergeben.",
-                "Übergabe: Erst nach der Freigabe geht der Auftrag an Ihr ERP, bei Abacus über die Abacus-Schnittstelle (REST; dafür braucht Ihr Unternehmen die Lizenz «Abacus API» von Ihrem Vertriebspartner), bei anderen Systemen zum Beispiel als CSV-Datei."],
+                "Übergabe: Erst nach der Freigabe geht der Auftrag an Ihr ERP, bei Abacus über die Abacus-Schnittstelle (REST; dafür braucht Ihr Unternehmen die Lizenz «Abacus API» von Ihrem Vertriebspartner; sie verursacht laufende Kosten, die Lizenzkosten nennt Abacus, nicht wir), bei anderen Systemen zum Beispiel als CSV-Datei."],
              "nach_liste": [
                 "Entscheidend ist der zweite Schritt. Ein Programm, das bei Unklarheiten rät, spart beim Erfassen Zeit und kostet sie später bei Lieferung, Rechnung und Gutschrift wieder."]},
             {"id": "fehlerquellen", "label": "Fehlerquellen", "h2": "Typische Fehlerquellen, von Hand und automatisch", "absaetze": [
@@ -364,7 +364,8 @@ AE_ARTIKEL = [
                 "Einheiten aus dem Artikelstamm: Die Einheit jeder Position kommt aus Ihrem Artikelstamm, nie aus einer Vermutung. Passt eine bestellte Einheit, "
                 "etwa «Pak» oder «Paar», zu keiner Verkaufseinheit, wird die Position markiert. Eine falsche Einheit würde die Menge um ein Vielfaches verfälschen.",
                 "Schutz vor Doppelversand: Jede Bestellung erhält eine eindeutige Referenz, die mit dem Auftrag an Abacus geht. Was schon übergeben wurde, "
-                "wird kein zweites Mal gesendet, auch wenn der Kunde dieselbe Bestellung erneut schickt.",
+                "wird kein zweites Mal gesendet, auch wenn der Kunde dieselbe Bestellung erneut schickt. Fehlt die Bestellnummer, vergleichen wir Absender, "
+                "Artikel und Mengen der letzten 14 Tage; bei gleichem Inhalt geht nichts an Abacus, bis Ihr Team entschieden hat.",
                 "Preise aus Abacus: Wir übergeben Artikel und Mengen, keine Preise. Preise und Rabatte ermittelt Abacus selbst aus Ihren Stammdaten und Konditionen."],
              "nach_liste": ["Dazu kommen die Grenzen der Felder: Hinweise zur Bestellung werden auf die Länge gekürzt, die Abacus zulässt, und der vollständige Text bleibt bei uns nachvollziehbar."]},
             {"id": "edi", "label": "EDI", "h2": "EDI: wenn Kunden strukturiert bestellen", "absaetze": [
@@ -384,7 +385,7 @@ AE_ARTIKEL = [
                 "Die dritte Position ohne Artikelnummer wird erst übergeben, wenn Ihr Team den Artikel gewählt hat.",
                 "Diese Zuordnung prüfen wir vor dem Anschluss zusammen mit Ihrem Abacus-Vertriebspartner an Ihrer Installation."]},
             {"id": "partner", "label": "Checkliste", "h2": "Fragen an Ihren Abacus-Vertriebspartner", "liste": [
-                "Was kostet die Lizenz «Abacus API» für unsere Installation, und ab wann kann die Schnittstelle aktiviert werden?",
+                "Was kostet die Lizenz «Abacus API» laufend für unsere Installation, und ab wann kann die Schnittstelle aktiviert werden?",
                 "Welche Abacus-Version setzen wir ein, und ist der Bereich für Verkaufsaufträge darin verfügbar?",
                 "Wer richtet den Service-User mit den nötigen Rechten ein, und welche Auftragsart verwenden wir?",
                 "Wie sind Verkaufseinheiten und Kundenartikelnummern in unserem Artikelstamm hinterlegt?",

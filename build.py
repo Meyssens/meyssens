@@ -2031,7 +2031,7 @@ def ae_preis(a):
             '    <ul>\n      <li>Zuerst der Pilot mit 50 bis 100 Ihrer Bestellungen, ohne Abacus-Lizenz, danach erst ein Vertrag.</li>\n'
             '      <li>Monatlich kündbar, keine Mindestlaufzeit nach dem Pilot.</li>\n'
             '      <li>Den verbindlichen Preis nennen wir vor dem Vertrag, je nach Aufwand.</li>\n      <li>%s</li>\n'
-            '      <li>Nicht enthalten: die Lizenz «Abacus API» und der Aufwand Ihres Abacus-Vertriebspartners. Die Lizenzkosten nennt Abacus, nicht wir.</li>\n'
+            '      <li>Nicht enthalten: die Lizenz «Abacus API» mit ihren laufenden Kosten und der Aufwand Ihres Abacus-Vertriebspartners. Die Lizenzkosten nennt Abacus, nicht wir.</li>\n'
             '      <li>%s</li>\n    </ul>\n'
             '    <a class="btn-p" href="#kontakt" data-thema="%s">Pilot besprechen %s</a>\n  </div>\n</section>\n'
             % (a["einrichtung"], stufen, html.escape(PK.ANBINDUNG), html.escape(PK.MWST), html.escape(a["thema"]), PFEIL))
@@ -2970,7 +2970,7 @@ AE_VERBOTEN = [
 AE_PFLICHT = ["ab CHF 7'500", "ab CHF 490", "ab CHF 890", "ab CHF 1'290", "Monatlich kündbar", "50 bis 100", "kostenlos",
               "noch kein fertiges Produkt", "erfundenen Daten", "Annahmen, keine Messwerte",
               # Abacus-Anbindung (02.12.2026): Lizenz beim Kunden, Pilot ohne Lizenz, kein AbaConnect/SOAP mehr als Weg
-              "Abacus API", "Vertriebspartner", "die Lizenzkosten nennt Abacus, nicht wir", "ohne Abacus-Lizenz", "Excel oder CSV"]
+              "Abacus API", "Vertriebspartner", "die Lizenzkosten nennt Abacus, nicht wir", "laufende Kosten", "ohne Abacus-Lizenz", "Excel oder CSV"]
 
 
 def ae_text(roh):
@@ -2991,6 +2991,9 @@ def ae_inhaltspruefung():
                 fehler.append("%s: verbotenes Wort «%s»" % (pfad, w))
         if re.search(r"\d\s*(%|Prozent)", text):
             fehler.append("%s: Prozentzahl" % pfad)
+        # Lizenzhinweis (05.12.2026): wo «Abacus API» steht, auch «laufende Kosten» und dass Abacus die Kosten nennt
+        if "Abacus API" in text and not ("laufende" in text and "Lizenzkosten nennt Abacus" in text):
+            fehler.append("%s: Lizenzhinweis ohne laufende Kosten" % pfad)
         for src in re.findall(r'<img[^>]+src="([^"]+)"', roh):
             if src not in ("/logo-nav.png",):
                 fehler.append("%s: Bild/Logo %s" % (pfad, src))
