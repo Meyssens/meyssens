@@ -2981,6 +2981,11 @@ def ae_text(roh):
 def ae_inhaltspruefung():
     pfade = [PK.AUFTRAGSERFASSUNG["pfad"]] + [x["pfad"] for x in PK.AE_ARTIKEL]
     fehler = []
+    # Seiten mit Hinweisstreifen: Lizenzhinweis vollständig (05.12.2026)
+    for pfad in ("/preise/", "/unternehmen/", "/automatisierung/"):
+        text = ae_text((ROOT / pfad.strip("/") / "index.html").read_text(encoding="utf-8"))
+        if "Abacus API" in text and not ("laufende" in text and "Lizenzkosten nennt Abacus" in text):
+            fehler.append("%s: Lizenzhinweis ohne laufende Kosten" % pfad)
     texte = {}
     for pfad in pfade:
         roh = (ROOT / pfad.strip("/") / "index.html").read_text(encoding="utf-8")
