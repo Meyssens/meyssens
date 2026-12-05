@@ -1,12 +1,13 @@
 [
   {
     "slug": "bauunternehmen",
-    "aktualisiert": "2026-11-24",
+    "aktualisiert": "2026-12-05",
     "name": "Bauunternehmen",
     "fuer": "Bauunternehmen",
     "kurz": "Ausschreibungen im Blick behalten und Anfragen von Bauherrschaften schneller beantworten.",
     "beschreibung": "Digitale Werkzeuge für Bauunternehmen: öffentliche Ausschreibungen finden und Anfragen geordnet beantworten. Mit Beispielszenarien und Fragen.",
     "intro": "Im Bauunternehmen entscheidet sich viel auf der Baustelle, die Büroarbeit läuft oft nebenher. Ausschreibungen suchen, Offertanfragen beantworten und Rückfragen von Bauherrschaften klären kostet Zeit, die im Tagesgeschäft fehlt. Digitale Werkzeuge können hier entlasten, wenn sie einfach bleiben und in bestehende Abläufe passen. Entscheidend ist, dass am Ende immer ein Mensch prüft und entscheidet, ob eine Ausschreibung passt oder eine Antwort hinausgeht.",
+    "kurzantwort": "Ein Bauunternehmen kann mit Meyssens passende öffentliche Ausschreibungen finden lassen, Antwortentwürfe auf Anfragen von Bauherrschaften vorbereiten und Büroarbeit wie Leistungsverzeichnis-Import, Materialbestellung, Subunternehmer-Dossier und Mängelliste mit Fristen automatisieren. Die Bausteine erstellen Entwürfe, freigeben und versenden tut immer ein Mensch im Betrieb. Seit dem 1. Januar 2026 gilt für Werkverträge über Bauten eine Mängelrügefrist von mindestens 60 Tagen.",
     "probleme": [
       {
         "titel": "Ausschreibungen gehen unter",
@@ -51,6 +52,14 @@
       {
         "frage": "Müssen wir unsere bestehende Software ersetzen?",
         "antwort": "Nein. Die Werkzeuge sind als Ergänzung gedacht. Welche Anbindung an bestehende Programme sinnvoll ist, klären wir gern im Gespräch."
+      },
+      {
+        "frage": "Was kostet die Automatisierung für ein Bauunternehmen?",
+        "antwort": "Jeder Baustein hat einen Preis nach Aufwand, den Richtwert nennen wir auf Anfrage. Für häufige Abläufe gibt es Pakete mit festen Einstiegspreisen, zum Beispiel Mahnwesen ab CHF 3'500 Einrichtung und ab CHF 290 pro Monat (Mindestlaufzeit 12 Monate)."
+      },
+      {
+        "frage": "Mit welchen Bausteinen fangen wir am besten an?",
+        "antwort": "Wir empfehlen den Leistungsverzeichnis-Import, die Materialbestellung und das Subunternehmer-Dossier, weil die ersten beiden ohne Personendaten arbeiten. Das Dossier hilft bei der dokumentierten Sorgfalt, die die Solidarhaftung für Subunternehmer verlangt."
       }
     ],
     "produkte": [
@@ -343,12 +352,13 @@
   },
   {
     "slug": "elektro-handwerk",
-    "aktualisiert": "2026-11-24",
+    "aktualisiert": "2026-12-05",
     "name": "Elektro-Handwerk",
     "fuer": "das Elektro-Handwerk",
     "kurz": "Aufträge finden, Kundenanfragen ordnen und Offerten vorbereiten.",
     "beschreibung": "Digitale Werkzeuge für Elektro-Handwerksbetriebe: Anfragen ordnen, Ausschreibungen finden, Fragen auf der Website beantworten. Mit Beispielszenarien.",
     "intro": "Aufträge für Elektroinstallationen kommen auf zwei Wegen in den Betrieb: als Anfragen von Privaten, Hausverwaltungen und Firmen per Telefon, E-Mail oder Website und als öffentliche Ausschreibungen von Gemeinden und Kantonen auf simap.ch. Elektroinstallateure sind dabei meist bei der Kundschaft vor Ort unterwegs. Wer Anfragen schnell einordnet, passende Ausschreibungen rechtzeitig sieht und Offerten nicht jedes Mal neu zusammensucht, kann besser planen und verliert weniger Aufträge. Es geht nicht darum, den persönlichen Kontakt zu ersetzen, sondern Routinearbeit im Büro zu verringern, ob die Offerte heute in Excel oder in einer Branchensoftware entsteht.",
+    "kurzantwort": "Ein Elektrobetrieb kann mit Meyssens öffentliche Ausschreibungen auf simap.ch im Blick behalten, Anfragen per Website-Chatbot und Mail-Assistent schneller beantworten und Büroarbeit automatisieren: eine Fälligkeitsliste für Kontrollen und Wartungen, Materiallisten aus Offerte oder Auftrag und den Zeitabgleich zwischen Rapporten und Arbeitszeit. Alles entsteht als Entwurf, Preise, Bestellungen und Versand gibt der Betrieb selbst frei.",
     "probleme": [
       {
         "titel": "Alles im selben Postfach",
@@ -393,6 +403,14 @@
       {
         "frage": "Kann ich meine Offerten weiter in Excel schreiben?",
         "antwort": "Ja, das bleibt Ihre Entscheidung. Der Baustein «Offert-Entwurf aus der Kundenanfrage» ist geplant und soll Positionen und Textbausteine aus Ihren eigenen früheren Offerten vorschlagen; Preise, Umfang und Versand bestimmt der Betrieb. Ob die Vorlagen in Excel, Word oder einer Branchensoftware liegen und wie sie eingelesen werden, klären wir im Einzelfall. Interessierte Betriebe können sich über das Anfrageformular melden."
+      },
+      {
+        "frage": "Was kostet die Automatisierung für einen Elektrobetrieb?",
+        "antwort": "Jeder Baustein hat einen Preis nach Aufwand, den Richtwert nennen wir auf Anfrage. Für häufige Abläufe gibt es Pakete mit festen Einstiegspreisen, zum Beispiel Mahnwesen ab CHF 3'500 Einrichtung und ab CHF 290 pro Monat (Mindestlaufzeit 12 Monate)."
+      },
+      {
+        "frage": "Was macht der Chatbot, wenn jemand eine Störung oder einen Notfall meldet?",
+        "antwort": "Bei Störungen oder Gefahren wie Stromausfall oder Brandgeruch verweist der Chatbot klar auf Ihre Notfallnummer, statt selbst zu antworten. Welche Fälle als dringend gelten, legen Sie selbst fest."
       }
     ],
     "produkte": [
@@ -703,12 +721,13 @@
   },
   {
     "slug": "kindergaerten-schulen",
-    "aktualisiert": "2026-11-14",
+    "aktualisiert": "2026-12-05",
     "name": "Kindergärten und Schulen",
     "fuer": "Kindergärten und Schulen",
     "kurz": "Eltern befragen und informieren, mit besonderer Sorgfalt beim Datenschutz.",
     "beschreibung": "Digitale Werkzeuge für Kindergärten und Schulen: Eltern befragen und informieren, mit Sorgfalt beim Datenschutz von Kindern. Mit Beispielszenarien.",
     "intro": "Kindergärten und Schulen stehen in ständigem Austausch mit Eltern: Elternabende, Ausflüge, Anlässe, Rückmeldungen. Dafür werden oft Zettel, Rundmails und verschiedene Apps gleichzeitig genutzt. Gerade hier ist Sorgfalt gefragt, denn es geht um Daten von Kindern. Digitale Werkzeuge können den Aufwand verringern, wenn sie wenige Daten benötigen und für Eltern einfach zu bedienen sind.",
+    "kurzantwort": "Kindergärten und Schulen können mit Meyssens Terminabfragen und Elternbefragungen online durchführen, die Antworten automatisch auswerten lassen und Eltern per Newsletter informieren. Aus einer Elternumfrage entsteht zum Beispiel ein Elternbrief als Entwurf, den die Lehrperson prüft und selbst versendet. Für öffentliche Schulen gilt das kantonale Datenschutzrecht, für private Kitas das nDSG.",
     "probleme": [
       {
         "titel": "Rücklaufzettel und Nachfragen",
@@ -753,6 +772,14 @@
       {
         "frage": "Dürfen wir das ohne Rücksprache mit dem Schulträger einsetzen?",
         "antwort": "Das hängt von Ihren Vorgaben ab. Häufig ist vor dem Einsatz neuer digitaler Werkzeuge eine Abklärung mit dem Schulträger oder der zuständigen Stelle nötig. Wir unterstützen Sie gern mit Informationen für diese Abklärung."
+      },
+      {
+        "frage": "Was kostet die Automatisierung für Kindergärten und Schulen?",
+        "antwort": "Jeder Baustein hat einen Preis nach Aufwand, den Richtwert nennen wir auf Anfrage. Den verbindlichen Preis nennen wir vor dem Start."
+      },
+      {
+        "frage": "Brauchen wir für eine Terminabfrage die Namen der Kinder?",
+        "antwort": "Nein, für eine Terminabfrage zum Elternabend werden die Namen der Kinder nicht benötigt. Grundsätzlich erheben wir nur die nötigen Angaben, und Namen oder Fotos von Kindern gehören nicht ohne Einwilligung der Eltern in digitale Werkzeuge."
       }
     ],
     "produkte": [
@@ -766,7 +793,7 @@
   },
   {
     "slug": "vereine",
-    "aktualisiert": "2026-11-14",
+    "aktualisiert": "2026-12-05",
     "demo": {
       "titel": "Beispielplattform ansehen",
       "text": "Wie digitale Mitwirkung im Verein aussehen kann, zeigt unsere Beispielplattform des erfundenen FC Rheinstadt Basel: eine Ideenkarte für Anliegen rund um Platz und Clubhaus, eine Abstimmung zum Vereinsausflug, eine Übersicht der Anlässe und Helfereinsätze, für die sich Mitglieder eintragen können. Die Plattform ist eine Vorschau der Möglichkeiten, kein fertiges Produkt.",
@@ -778,6 +805,7 @@
     "kurz": "Website, Mitgliederinformation und Umfragen für den Vereinsalltag.",
     "beschreibung": "Digitale Werkzeuge für Vereine: Vereinswebsite, Newsletter für Mitglieder und Online-Umfragen. Mit Hinweisen zum Vereinsrecht und Beispielszenarien.",
     "intro": "Eine Website für Vereine zeigt Interessierten, was der Verein macht, wann der nächste Anlass stattfindet und wie man Mitglied wird. Gepflegt wird sie meist ehrenamtlich, abends und am Wochenende. Die Vereinshomepage muss deshalb einfach zu bedienen sein, einen Vorstandswechsel überstehen und für Mitglieder jeden Alters ohne Hürden funktionieren. Auf dieser Seite finden Sie, was auf eine Vereinswebsite gehört, was Datenschutz und Vereinsrecht dafür bedeuten und welche Werkzeuge wir auf Anfrage einrichten.",
+    "kurzantwort": "Ein Verein kann mit Meyssens eine Vereinswebsite betreiben, die der Vorstand ohne Vorkenntnisse pflegt, Umfragen und Abstimmungen online durchführen und Mitglieder per Newsletter informieren. Anmeldungen zu Anlässen landen direkt in der Teilnehmerliste, J+S-Anwesenheiten werden ohne Doppelerfassung vorbereitet. Erinnerungen entstehen als Entwurf, die der Vorstand prüft und versendet; verbindliche Beschlüsse regeln Statuten und Vereinsrecht.",
     "probleme": [
       {
         "titel": "Die Website ist veraltet",
@@ -822,6 +850,14 @@
       {
         "frage": "Ersetzt eine Online-Abstimmung die Mitgliederversammlung?",
         "antwort": "Nicht automatisch. Vereinsbeschlüsse fasst nach Art. 66 ZGB die Vereinsversammlung; gleichgestellt ist die schriftliche Zustimmung aller Mitglieder zu einem Antrag. Ob die Statuten weitere Formen wie eine elektronische Abstimmung zulassen, sollten Sie vor einem verbindlichen Beschluss prüfen. Für Meinungsbilder und organisatorische Fragen eignet sich eine Online-Umfrage gut."
+      },
+      {
+        "frage": "Was kostet die Automatisierung für einen Verein?",
+        "antwort": "Jeder Baustein hat einen Preis nach Aufwand, den Richtwert nennen wir auf Anfrage. Den verbindlichen Preis nennen wir vor dem Start."
+      },
+      {
+        "frage": "Können wir J+S-Anwesenheiten ohne Doppelerfassung melden?",
+        "antwort": "Ja, der Ablauf erstellt aus Präsenzlisten und Trainingsplan Importdateien für die NDS und überwacht die Fristen für Anmeldung und Abschluss. Den Abschluss in der NDS macht der J+S-Coach selbst."
       }
     ],
     "produkte": [
@@ -850,12 +886,13 @@
   },
   {
     "slug": "arztpraxen",
-    "aktualisiert": "2026-11-24",
+    "aktualisiert": "2026-12-05",
     "name": "Arztpraxen",
     "fuer": "Arztpraxen",
     "kurz": "Allgemeine Fragen beantworten und das Praxisteam entlasten, ohne Patientendaten preiszugeben.",
     "beschreibung": "Digitale Werkzeuge für Arztpraxen: allgemeine Fragen auf der Website beantworten und das Praxisteam entlasten, mit Rücksicht auf die Schweigepflicht.",
     "intro": "In Arztpraxen ist das Telefon oft der Engpass. Das Praxisteam beantwortet zwischen Empfang, Terminen und Administration laufend dieselben allgemeinen Fragen. Digitale Werkzeuge können hier entlasten, aber nur dort, wo keine Gesundheitsdaten im Spiel sind. Wer digitale Helfer in der Praxis einsetzt, muss die Grenze zwischen allgemeiner Auskunft und medizinischer Beratung klar ziehen.",
+    "kurzantwort": "Eine Arztpraxis kann mit Meyssens allgemeine Fragen per Website-Chatbot beantworten, organisatorische E-Mails vorsortieren und Abläufe ohne Krankengeschichte automatisieren: Online-Terminanfragen ohne medizinische Details, Dienstplan und Materialbestellung sowie Mahnentwürfe. Termine, Mahnungen und Bestellungen gibt immer das Praxisteam frei. Weil das Berufsgeheimnis nach Art. 321 StGB gilt, gelangen möglichst keine Patientendaten in die Werkzeuge.",
     "probleme": [
       {
         "titel": "Das Telefon steht nicht still",
@@ -900,6 +937,14 @@
       {
         "frage": "Können Patientinnen und Patienten über den Chatbot Termine buchen?",
         "antwort": "Das ist nicht vorgesehen. Der Chatbot kann auf Ihr bestehendes Terminangebot oder Ihre Telefonnummer verweisen."
+      },
+      {
+        "frage": "Was kostet die Automatisierung für eine Arztpraxis?",
+        "antwort": "Jeder Baustein hat einen Preis nach Aufwand, den Richtwert nennen wir auf Anfrage. Für häufige Abläufe gibt es Pakete mit festen Einstiegspreisen, zum Beispiel Mahnwesen ab CHF 3'500 Einrichtung und ab CHF 290 pro Monat (Mindestlaufzeit 12 Monate)."
+      },
+      {
+        "frage": "Brauchen die Bausteine Zugriff auf die Krankengeschichte?",
+        "antwort": "Die empfohlenen Startbausteine nicht: Die Online-Terminanfrage erfasst Terminwunsch und Dringlichkeit ohne medizinische Details, Dienstplan und Material betreffen kaum Patientendaten. Der Mahnentwurf arbeitet mit Rechnungsdaten ohne Angaben zur Behandlung und ist erst zu empfehlen, wenn die Rechtslage zum Berufsgeheimnis geklärt ist."
       }
     ],
     "produkte": [
@@ -1195,12 +1240,13 @@
   },
   {
     "slug": "treuhaender",
-    "aktualisiert": "2026-11-24",
+    "aktualisiert": "2026-12-05",
     "name": "Treuhandbüros",
     "fuer": "Treuhandbüros",
     "kurz": "Mandantenanfragen schneller beantworten und Mandanten regelmässig informieren.",
     "beschreibung": "Digitale Werkzeuge für Treuhandbüros: Mandantenanfragen ordnen, wiederkehrende Fragen beantworten und Mandanten informieren, mit Blick auf Vertraulichkeit.",
     "intro": "Treuhandbüros arbeiten mit Fristen, Unterlagen und vielen Rückfragen. Besonders in intensiven Phasen, etwa rund um Steuererklärungen und Jahresabschlüsse, wächst das Postfach schneller, als es abgearbeitet werden kann. Gleichzeitig ist Vertraulichkeit selbstverständlich. Digitale Helfer können Routinearbeit verringern, solange die fachliche Verantwortung beim Büro bleibt.",
+    "kurzantwort": "Ein Treuhandbüro kann mit Meyssens das Postfach mit einem Mail-Assistenten ordnen, Mandanten per Chatbot und Newsletter informieren und Fristenarbeit automatisieren: einen Fristenkalender pro Mandat, Erinnerungen an fehlende Unterlagen und ein Register für Aufbewahrungs- und Löschfristen. Alle Mails entstehen als Entwurf, nichts geht ohne Freigabe hinaus, und die fachliche Verantwortung bleibt beim Büro.",
     "probleme": [
       {
         "titel": "Wiederkehrende Rückfragen",
@@ -1245,6 +1291,14 @@
       {
         "frage": "Sehen wir, wer den Newsletter erhält?",
         "antwort": "Vorgesehen ist, dass sich Empfängerinnen und Empfänger über einen Bestätigungslink anmelden und Sie jederzeit sehen, wer den Newsletter erhält. Den Newsletter richten wir individuell auf Anfrage ein."
+      },
+      {
+        "frage": "Was kostet die Automatisierung für ein Treuhandbüro?",
+        "antwort": "Jeder Baustein hat einen Preis nach Aufwand, den Richtwert nennen wir auf Anfrage. Für häufige Abläufe gibt es Pakete mit festen Einstiegspreisen, zum Beispiel Mahnwesen ab CHF 3'500 Einrichtung und ab CHF 290 pro Monat (Mindestlaufzeit 12 Monate)."
+      },
+      {
+        "frage": "Welche Angaben braucht der Fristenkalender?",
+        "antwort": "Nur Kanton, Rechtsform und Mandatsart pro Mandat. Daraus entsteht ein Kalender mit Fristen wie der MWST innert 60 Tagen nach Periodenende."
       }
     ],
     "produkte": [
@@ -1532,12 +1586,13 @@
   },
   {
     "slug": "hotels-gastronomie",
-    "aktualisiert": "2026-11-24",
+    "aktualisiert": "2026-12-05",
     "name": "Hotels und Gastronomie",
     "fuer": "Hotels und Gastronomiebetriebe",
     "kurz": "Gästefragen auf der Website beantworten, Anfragen ordnen und Stammgäste informieren.",
     "beschreibung": "Digitale Werkzeuge für Hotels und Gastronomie: Gästefragen beantworten, Anfragen per E-Mail ordnen und Stammgäste per Newsletter informieren.",
     "intro": "In Hotels und Restaurants kommen Fragen zu jeder Tageszeit: zu Öffnungszeiten, Parkplätzen, Allergien, Gruppenreservationen oder Anlässen. Das Team ist dann meist mit den Gästen vor Ort beschäftigt. Digitale Werkzeuge können einen Teil dieser Kommunikation abfangen, ohne den persönlichen Kontakt zu ersetzen. Gerade kleinere Betriebe ohne eigene Reservationsabteilung spüren diesen Aufwand im Alltag deutlich.",
+    "kurzantwort": "Hotels und Restaurants können mit Meyssens Gästefragen per Website-Chatbot beantworten, Antwortentwürfe für E-Mails vorbereiten und Büroarbeit automatisieren: Meldescheine und Kurtaxe aus den Buchungen, Trinkgeldverteilung, Arbeitsplan und Monatsabschluss, Allergenlisten aus den Rezepten sowie Reservationen mit Warteliste. Alles entsteht als Entwurf, Ihr Team prüft und gibt frei. Verbindliche Reservationen bleiben in Ihrem bestehenden System.",
     "probleme": [
       {
         "titel": "Fragen zur Unzeit",
@@ -1582,6 +1637,14 @@
       {
         "frage": "Wer verschickt die Antworten auf E-Mails?",
         "antwort": "Immer Sie selbst. Der Mail-Assistent ist so gedacht, dass er Entwürfe vorbereitet, die Ihr Team prüft und versendet. Wir richten das Produkt individuell auf Anfrage ein."
+      },
+      {
+        "frage": "Was kostet die Automatisierung für Hotels und Restaurants?",
+        "antwort": "Jeder Baustein hat einen Preis nach Aufwand, den Richtwert nennen wir auf Anfrage. Für häufige Abläufe gibt es Pakete mit festen Einstiegspreisen, zum Beispiel Mahnwesen ab CHF 3'500 Einrichtung und ab CHF 290 pro Monat (Mindestlaufzeit 12 Monate)."
+      },
+      {
+        "frage": "Werden die Daten aus den Meldescheinen für Werbung verwendet?",
+        "antwort": "Nein. Meldescheindaten dienen der Identifikation und werden nach der Aufbewahrungsfrist gelöscht; die Ausweise prüft Ihr Team."
       }
     ],
     "produkte": [
@@ -1596,12 +1659,13 @@
   },
   {
     "slug": "garagen",
-    "aktualisiert": "2026-11-24",
+    "aktualisiert": "2026-12-05",
     "name": "Garagen",
     "fuer": "Garagen und Autowerkstätten",
     "kurz": "Werkstattaufträge mit Freigabegrenzen, MFK-Termine und Reifenwechsel vorbereiten.",
     "beschreibung": "Digitale Abläufe für Garagen: Zusatzarbeiten freigeben lassen, MFK-Termine koordinieren und den Reifenwechsel planen.",
     "intro": "In der Garage hängt viel Büroarbeit am Werkstattauftrag: Zusatzarbeiten müssen je nach Betrag vom Kunden freigegeben werden, Kostenvoranschläge sind verbindlich, und bei Verzögerungen soll der Kunde rasch Bescheid erhalten. Dazu kommen MFK-Termine, die per Brief beim Halter eintreffen, und der Saisonwechsel im Reifenhotel. Eine Studie im Auftrag des AGVS beschreibt viele dieser Abläufe als manuell und papierbasiert.",
+    "kurzantwort": "Eine Garage kann mit Meyssens Zusatzarbeiten per Freigabe-Link vom Kunden bestätigen lassen, MFK-Aufgebote auslesen und Werkstatttermine vorschlagen sowie das Reifenhotel mit Erinnerungen und Rüstlisten organisieren. Ob eine Arbeit nötig ist, beurteilt Ihr Fachpersonal, Preise, Rechnungen und Offerten geben Sie frei. Halterdaten gibt das ASTRA nicht heraus, deshalb arbeiten die Abläufe nur mit Daten Ihrer Kunden.",
     "probleme": [
       {
         "titel": "Zusatzarbeiten brauchen eine Freigabe",
@@ -1646,6 +1710,14 @@
       {
         "frage": "Dürfen wir Kunden an den Reifenwechsel erinnern?",
         "antwort": "Erinnerungen zu einem vereinbarten Service wie der Einlagerung sind üblich. Für Werbung braucht es eine passende Einwilligung. Wir richten die Nachrichten so ein, wie es mit Ihren Kunden vereinbart ist."
+      },
+      {
+        "frage": "Was kostet die Automatisierung für eine Garage?",
+        "antwort": "Jeder Baustein hat einen Preis nach Aufwand, den Richtwert nennen wir auf Anfrage. Für häufige Abläufe gibt es Pakete mit festen Einstiegspreisen, zum Beispiel Mahnwesen ab CHF 3'500 Einrichtung und ab CHF 290 pro Monat (Mindestlaufzeit 12 Monate)."
+      },
+      {
+        "frage": "Muss ich mein Garagenprogramm ersetzen?",
+        "antwort": "Nein, die Abläufe ergänzen Ihr Programm für Aufträge, Kunden und Teile. Ob eine Anbindung möglich ist, hängt vom Programm ab, und wir prüfen das, bevor wir etwas zusagen."
       }
     ],
     "produkte": [
@@ -1660,12 +1732,13 @@
   },
   {
     "slug": "transport-logistik",
-    "aktualisiert": "2026-11-24",
+    "aktualisiert": "2026-12-05",
     "name": "Transport und Logistik",
     "fuer": "Transport- und Logistikbetriebe",
     "kurz": "Fahrtschreiber-Daten auslesen, Fristen überwachen und die Aufstellung der Arbeits- und Ruhezeiten vorbereiten.",
     "beschreibung": "Digitale Abläufe für Transportbetriebe: Downloads der Fahrtschreiber überwachen und die Aufstellung nach ARV vorbereiten.",
     "intro": "Im Transportgewerbe entsteht viel Büroarbeit aus Pflichten rund um Fahrtschreiber und Arbeitszeiten. Fahrerkarten sind regelmässig auszulesen, Massenspeicher mindestens alle drei Monate, und die Aufzeichnungen sind drei Jahre aufzubewahren. Bei Betriebskontrollen stellt die Polizei laut einem Merkblatt des Kantons Zug immer wieder fest, dass die Aufstellung der Arbeits- und Ruhezeiten nur teilweise geführt wird.",
+    "kurzantwort": "Ein Transport- oder Logistikbetrieb kann mit Meyssens aus Fahrtschreiber-Rohdaten die Aufstellung der Lenk-, Arbeits- und Ruhezeiten erstellen, Download-Fristen überwachen, Ablaufdaten von Fähigkeitsausweisen und Fahrerkarten verfolgen und Palettenkonten saldieren. Ob eine Abweichung ein Verstoss ist, beurteilt die verantwortliche Person, Auszüge und Rechnungen geben Sie frei. Ausgewertet wird nur für den gesetzlichen Zweck, nicht zur Überwachung des Verhaltens.",
     "probleme": [
       {
         "titel": "Downloads mit festen Fristen",
@@ -1710,6 +1783,14 @@
       {
         "frage": "Was ist mit LSVA und Zoll?",
         "antwort": "Die LSVA-Deklaration läuft heute über die zugelassenen Anbieter, die Zollanmeldung über eine Verzollungssoftware mit Zugang zu Passar. Beides bieten wir nicht an. Wir besprechen gern, ob ein vorgelagerter Schritt sinnvoll vorbereitet werden kann."
+      },
+      {
+        "frage": "Was kostet die Automatisierung für einen Transportbetrieb?",
+        "antwort": "Jeder Baustein hat einen Preis nach Aufwand, den Richtwert nennen wir auf Anfrage. Für häufige Abläufe gibt es Pakete mit festen Einstiegspreisen, zum Beispiel Mahnwesen ab CHF 3'500 Einrichtung und ab CHF 290 pro Monat (Mindestlaufzeit 12 Monate)."
+      },
+      {
+        "frage": "Dürfen wir die Fahrtschreiber-Daten für Leistungsvergleiche der Fahrer nutzen?",
+        "antwort": "Nein. Systeme, die das Verhalten von Mitarbeitenden überwachen, sind nach Art. 26 ArGV 3 grundsätzlich nicht zulässig, deshalb werten die Abläufe die Daten nur für die vorgeschriebene Aufstellung aus, nicht für Ranglisten."
       }
     ],
     "produkte": [
@@ -1723,12 +1804,13 @@
   },
   {
     "slug": "detailhandel",
-    "aktualisiert": "2026-11-24",
+    "aktualisiert": "2026-12-05",
     "name": "Detailhandel",
     "fuer": "Läden und Onlineshops",
     "kurz": "Tagesabschluss mit Kasse, TWINT und Karten abgleichen und Retouren im Onlineshop abwickeln.",
     "beschreibung": "Digitale Abläufe für Läden und Onlineshops: Tagesabschluss über alle Zahlungsarten abgleichen und Retouren vorbereiten.",
     "intro": "Im Laden kommt das Geld auf vielen Wegen: bar, mit Karte, mit TWINT oder über den Onlineshop. Jeder Weg hat eigene Abrechnungen, Perioden und Gebühren, und die Bank schreibt oft Sammelbeträge gut. Wer daneben einen Onlineshop betreibt, kennt zudem die Arbeit mit Retouren, die laut einer Befragung der Hochschule Luzern für viele Shops ein Kostenfaktor sind.",
+    "kurzantwort": "Ein Laden oder Onlineshop kann mit Meyssens den Tagesabschluss automatisieren: Kasse, TWINT, Kartenzahlungen und Bankgutschriften werden abgeglichen, Buchungsvorschläge und eine Differenzliste entstehen. Dazu kommen Retouren mit vorbereiteter Gutschrift sowie Chatbot, Newsletter und Mail-Assistent. Buchungen und Rückzahlungen geben Sie oder Ihre Treuhänderin frei, Bargeld und Kassensturz bleiben bei Ihnen.",
     "probleme": [
       {
         "titel": "Zahlungen auf vielen Wegen",
@@ -1773,6 +1855,14 @@
       {
         "frage": "Gleicht der Ablauf auch Bestände zwischen Laden und Shop ab?",
         "antwort": "Bei Retouren wird der Bestand nachgeführt. Einen laufenden Abgleich von Beständen und Preisen zwischen Kasse und Shop prüfen wir im Einzelfall, weil es dafür keinen gemeinsamen Standard gibt."
+      },
+      {
+        "frage": "Was kostet die Automatisierung für einen Laden oder Onlineshop?",
+        "antwort": "Jeder Baustein hat einen Preis nach Aufwand, den Richtwert nennen wir auf Anfrage. Für häufige Abläufe gibt es Pakete mit festen Einstiegspreisen, zum Beispiel Mahnwesen ab CHF 3'500 Einrichtung und ab CHF 290 pro Monat (Mindestlaufzeit 12 Monate)."
+      },
+      {
+        "frage": "Gibt es eine direkte Schnittstelle zu TWINT?",
+        "antwort": "Eine offizielle Schnittstelle für Händler haben wir bei TWINT nicht gefunden. Die Abläufe arbeiten deshalb mit den Exporten des TWINT-Händlerportals, Ihrer Kasse und Ihres Kartenanbieters."
       }
     ],
     "produkte": [
@@ -1787,12 +1877,13 @@
   },
   {
     "slug": "gartenbau",
-    "aktualisiert": "2026-11-24",
+    "aktualisiert": "2026-12-05",
     "name": "Gartenbau",
     "fuer": "Gartenbau- und Landschaftsbaubetriebe",
     "kurz": "Schlechtwetterentschädigung mit Fristen vorbereiten und Nachweise im Team im Blick behalten.",
     "beschreibung": "Digitale Abläufe für Gartenbau und Landschaftsbau: Schlechtwetterentschädigung vorbereiten, Fristen und Nachweise im Blick.",
     "intro": "Im Garten- und Landschaftsbau hängt viel am Wetter, und damit auch die Büroarbeit. Fällt Arbeit wetterbedingt aus, kann der Betrieb Schlechtwetterentschädigung beantragen, mit Meldung bis zum 5. des Folgemonats und einem unterschriebenen Rapport je Arbeitsort. Dazu kommen Nachweise wie die Fachbewilligung für Pflanzenschutzmittel, die ab 2027 für Kauf und Anwendung nötig ist.",
+    "kurzantwort": "Ein Gartenbaubetrieb kann mit Meyssens die Schlechtwetterentschädigung Monat für Monat vorbereiten: Meldung und Rapport je Arbeitsort werden aus Zeiterfassung oder Rapporten vorausgefüllt, die Frist bis zum 5. des Folgemonats wird überwacht. Dazu kommen Mail-Assistent und Website-Chatbot. Welche Tage wetterbedingt sind, entscheiden Sie, unterschreiben und einreichen tun Sie und Ihre Mitarbeitenden selbst.",
     "probleme": [
       {
         "titel": "Schlechtwetter ist Papierarbeit",
@@ -1837,6 +1928,14 @@
       {
         "frage": "Welche Daten braucht der Ablauf?",
         "antwort": "Die Ausfallstunden je Baustelle und Mitarbeitenden aus Ihrer Zeiterfassung oder Ihren Rapporten, dazu die Lohnangaben, die das Formular verlangt."
+      },
+      {
+        "frage": "Was kostet die Automatisierung für einen Gartenbaubetrieb?",
+        "antwort": "Jeder Baustein hat einen Preis nach Aufwand, den Richtwert nennen wir auf Anfrage. Für häufige Abläufe gibt es Pakete mit festen Einstiegspreisen, zum Beispiel Mahnwesen ab CHF 3'500 Einrichtung und ab CHF 290 pro Monat (Mindestlaufzeit 12 Monate)."
+      },
+      {
+        "frage": "Wer entscheidet, ob ein Ausfall wetterbedingt ist?",
+        "antwort": "Welche Tage Sie als wetterbedingt melden, entscheiden Sie. Ob ein Anspruch besteht, prüft die Arbeitslosenkasse, der Ablauf bereitet nur die Unterlagen vor."
       }
     ],
     "produkte": [
@@ -1850,12 +1949,13 @@
   },
   {
     "slug": "reinigung-hauswartung",
-    "aktualisiert": "2026-11-24",
+    "aktualisiert": "2026-12-05",
     "name": "Reinigung und Hauswartung",
     "fuer": "Reinigungsfirmen und Hauswartungen",
     "kurz": "Arbeitszeiten je Objekt nach GAV prüfen, Zeitkonten monatlich ausweisen und Lohnstunden vorbereiten.",
     "beschreibung": "Digitale Abläufe für Reinigung und Hauswartung: Arbeitszeit je Objekt nach GAV prüfen und den Monatsabschluss vorbereiten.",
     "intro": "In der Reinigung arbeiten viele Mitarbeitende im Stundenlohn an wechselnden Objekten. Der Gesamtarbeitsvertrag 2026 bis 2029 verlangt eine genaue Erfassung der Arbeitszeit je Tag und Person, mit Einsatzort, Beginn, Ende und Pausen, und eine monatliche Bekanntgabe des Zeitkontos. Bei Verstössen drohen Konventionalstrafen.",
+    "kurzantwort": "Eine Reinigungsfirma oder Hauswartung kann mit Meyssens den Monatsabschluss der Arbeitszeit automatisieren: Zeiten je Objekt werden nach den Regeln des GAV geprüft, jede Person erhält ihren Zeitkonto-Auszug, und die Lohnstunden liegen für die Lohnbuchhaltung bereit. Dazu kommen Mail-Assistent und Website-Chatbot. Korrekturen und den Monatsabschluss geben Sie vor der Lohnzahlung frei.",
     "probleme": [
       {
         "titel": "Erfassung nach GAV",
@@ -1900,6 +2000,14 @@
       {
         "frage": "Wer sieht die Zeitkonten?",
         "antwort": "Jede Person ihren eigenen Auszug, die Leitung alle. Die Aufbewahrung richtet sich nach den Fristen des GAV."
+      },
+      {
+        "frage": "Was kostet die Automatisierung für eine Reinigungsfirma?",
+        "antwort": "Jeder Baustein hat einen Preis nach Aufwand, den Richtwert nennen wir auf Anfrage. Für häufige Abläufe gibt es Pakete mit festen Einstiegspreisen, zum Beispiel Mahnwesen ab CHF 3'500 Einrichtung und ab CHF 290 pro Monat (Mindestlaufzeit 12 Monate)."
+      },
+      {
+        "frage": "Wie kommen die Stunden in die Lohnbuchhaltung?",
+        "antwort": "Der Ablauf bereitet die Lohnstunden vor und übergibt sie an Ihre Lohnbuchhaltung, zum Beispiel bexio. Ob eine Anbindung an Ihre Programme möglich ist, prüfen wir vor einer Zusage."
       }
     ],
     "produkte": [
@@ -1913,12 +2021,13 @@
   },
   {
     "slug": "schreinerei-holzbau",
-    "aktualisiert": "2026-11-24",
+    "aktualisiert": "2026-12-05",
     "name": "Schreinerei und Holzbau",
     "fuer": "Schreinereien, Zimmereien und Holzbaubetriebe",
     "kurz": "Holzdeklaration in jeder Offerte sicherstellen und Schlechtwetterentschädigung im Holzbau vorbereiten.",
     "beschreibung": "Digitale Abläufe für Schreinerei und Holzbau: Holzdeklaration in Offerten und Schlechtwetterentschädigung vorbereiten.",
     "intro": "Wer Holzprodukte an Privatkunden verkauft, muss Holzart und Herkunft spätestens beim Kaufentscheid schriftlich angeben. Bei den Kontrollen 2024 hatte nur rund ein Viertel der kontrollierten Firmen alles korrekt deklariert, und Schreinereien und Zimmereien schnitten schlechter ab als im Vorjahr. Zimmereien haben zudem Anspruch auf Schlechtwetterentschädigung, mit Fristen und Formularen.",
+    "kurzantwort": "Eine Schreinerei oder ein Holzbaubetrieb kann mit Meyssens die Holzdeklaration automatisieren: Aus den Einkäufen entsteht ein Beiblatt mit Holzart und Herkunft, und Offerten werden vor dem Versand geprüft. Herkunftsangaben bestätigen und Offerten versenden Sie selbst, Zimmereien können zudem die Schlechtwetterentschädigung vorbereiten lassen. Wer Holzprodukte an Privatkunden verkauft, muss Holzart und Herkunft schriftlich angeben.",
     "probleme": [
       {
         "titel": "Holzdeklaration in der Offerte",
@@ -1963,6 +2072,14 @@
       {
         "frage": "Reicht Meyssens die Schlechtwetterentschädigung ein?",
         "antwort": "Nein. Der Ablauf füllt Meldung und Rapport vor und erinnert an die Fristen. Unterschreiben und einreichen tun Sie, die Mitarbeitenden unterschreiben den Rapport im Original."
+      },
+      {
+        "frage": "Was kostet die Automatisierung für eine Schreinerei oder einen Holzbaubetrieb?",
+        "antwort": "Jeder Baustein hat einen Preis nach Aufwand, den Richtwert nennen wir auf Anfrage. Für häufige Abläufe gibt es Pakete mit festen Einstiegspreisen, zum Beispiel Mahnwesen ab CHF 3'500 Einrichtung und ab CHF 290 pro Monat (Mindestlaufzeit 12 Monate)."
+      },
+      {
+        "frage": "Mit welcher Software funktioniert die Holzdeklaration?",
+        "antwort": "Der Ablauf nutzt Einkaufsdaten und Offerten aus Ihrer Software oder aus bexio. Ob eine Anbindung möglich ist, prüfen wir vor einer Zusage."
       }
     ],
     "produkte": [
@@ -1977,12 +2094,13 @@
   },
   {
     "slug": "physiotherapie",
-    "aktualisiert": "2026-11-24",
+    "aktualisiert": "2026-12-05",
     "name": "Physiotherapie",
     "fuer": "Physiotherapiepraxen",
     "kurz": "Krankenkassenbelege nach Tarif 595 vorbereiten und Fristen für Verordnungen und Kostengutsprachen überwachen.",
     "beschreibung": "Digitale Abläufe für Physiotherapiepraxen: Belege nach Tarif 595 und Fristen für Verordnungen und Kostengutsprachen vorbereiten.",
     "intro": "In der Physiotherapie entsteht viel Arbeit, die nicht abgerechnet werden kann: Kostengutsprachen, Rechnungskontrolle, Kommunikation mit Versicherern und Terminplanung. Eine Leistungsdatenerhebung zeigt, dass Physiotherapeutinnen und Physiotherapeuten für rund 15 Prozent ihrer Arbeitszeit mit dem heutigen Tarif nicht entschädigt werden. Ab 2027 kommt für Präventions- und Trainingsangebote der neue Tarif 595 dazu.",
+    "kurzantwort": "Eine Physiotherapiepraxis kann mit Meyssens Krankenkassenbelege nach Tarif 595 im Format XML 5.0 erstellen, Fristen für Verordnungen und Kostengutsprachen überwachen und Anfragen als Entwurf vorbereiten lassen, ergänzt durch Website-Chatbot und Mail-Assistent. Tarifcodes, Belege und jede Anfrage gibt die Praxis frei. Gesundheitsdaten sind besonders schützenswert und unterstehen dem Berufsgeheimnis.",
     "probleme": [
       {
         "titel": "Viel Arbeit ohne Vergütung",
@@ -2027,6 +2145,14 @@
       {
         "frage": "Wer stellt das Gesuch um Kostengutsprache?",
         "antwort": "Die verordnende Ärztin oder der verordnende Arzt. Der Ablauf erinnert Ihre Praxis rechtzeitig daran, das Gesuch anzufragen."
+      },
+      {
+        "frage": "Was kostet die Automatisierung für eine Physiotherapiepraxis?",
+        "antwort": "Jeder Baustein hat einen Preis nach Aufwand, den Richtwert nennen wir auf Anfrage. Für häufige Abläufe gibt es Pakete mit festen Einstiegspreisen, zum Beispiel Mahnwesen ab CHF 3'500 Einrichtung und ab CHF 290 pro Monat (Mindestlaufzeit 12 Monate)."
+      },
+      {
+        "frage": "Wo werden die Patientendaten gespeichert?",
+        "antwort": "Die Abläufe arbeiten nur mit Vertrag zur Auftragsbearbeitung, den Speicherort nennen wir Ihnen vor dem Start. Für Personendaten gelten bei uns zudem Hosting in der Schweiz und Datenminimierung."
       }
     ],
     "produkte": [
@@ -2040,12 +2166,13 @@
   },
   {
     "slug": "fitness-sport",
-    "aktualisiert": "2026-11-24",
+    "aktualisiert": "2026-12-05",
     "name": "Fitness und Sport",
     "fuer": "Fitnesscenter, Kurs- und Sportschulen",
     "kurz": "Krankenkassenbelege nach Tarif 595 aus der bestehenden Mitgliederverwaltung erstellen.",
     "beschreibung": "Digitale Abläufe für Fitnesscenter und Sportschulen: Krankenkassenbelege nach Tarif 595 aus Ihrer Verwaltung vorbereiten.",
     "intro": "Viele Mitglieder lassen sich einen Teil ihres Abos von der Zusatzversicherung vergüten. Bisher genügte dafür eine Abonnementsbestätigung auf Papier. Ab 1. Januar 2027 ist sie nicht mehr zulässig, verlangt wird ein Beleg nach Tarif 595 im Format XML 5.0. Wer dafür nicht gleich die ganze Software wechseln will, braucht eine Brücke von der bestehenden Verwaltung zum neuen Beleg.",
+    "kurzantwort": "Fitnesscenter, Kurs- und Sportschulen können mit Meyssens Krankenkassenbelege nach Tarif 595 im Format XML 5.0 direkt aus der bestehenden Mitgliederverwaltung oder bexio erstellen, fehlende Angaben per Link einholen und Mitglieder per Newsletter, Umfragen und Chatbot erreichen. Die Zuordnung der Tarifcodes und den Versand der Belege geben Sie frei. Ab 1. Januar 2027 ist die Abonnementsbestätigung auf Papier nicht mehr zulässig.",
     "probleme": [
       {
         "titel": "Neuer Beleg ab 2027",
@@ -2090,6 +2217,14 @@
       {
         "frage": "Was passiert mit den Daten der Mitglieder?",
         "antwort": "Versichertennummer und Geburtsdatum werden nur für den Beleg verwendet. Für den elektronischen Versand an die Kasse braucht es die Einwilligung des Mitglieds."
+      },
+      {
+        "frage": "Was kostet die Automatisierung für ein Fitnesscenter oder eine Sportschule?",
+        "antwort": "Jeder Baustein hat einen Preis nach Aufwand, den Richtwert nennen wir auf Anfrage. Für häufige Abläufe gibt es Pakete mit festen Einstiegspreisen, zum Beispiel Mahnwesen ab CHF 3'500 Einrichtung und ab CHF 290 pro Monat (Mindestlaufzeit 12 Monate)."
+      },
+      {
+        "frage": "Ab wann gilt die neue Pflicht für Krankenkassenbelege?",
+        "antwort": "Ab 1. Januar 2027 ist die Abonnementsbestätigung auf Papier nicht mehr zulässig. Verlangt wird dann ein Beleg nach Tarif 595 im Format XML 5.0."
       }
     ],
     "produkte": [

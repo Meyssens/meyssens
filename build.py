@@ -64,6 +64,54 @@ def preis_angebot(p):
                else "Beispielansicht mit erfundenen Daten oben ansehen")
     return ('<div class="note r pilot-angebot"><p>%s</p><p><a href="#ansicht">%s</a></p><p class="geprueft">Angebot zuletzt geprüft am %s.</p></div>'
             % (html.escape(PREIS_ANGEBOT), hinweis, datetime.date.fromisoformat(ANGEBOT_GEPRUEFT).strftime("%d.%m.%Y")))
+# GEO (Auftrag Lionel, 05.12.2026): oben eine direkte Antwort in zwei bis drei Sätzen, Preis als Text und sichtbares
+# Datum «zuletzt aktualisiert» auf jeder Branchen-, Ratgeber- und Paketseite; dazu 4 bis 6 FAQ (geo_pruefung)
+GEO_STAND = "2026-12-05"
+GEO_FAQ = (4, 6)
+
+
+def chf_zahl(text):
+    return int(re.sub(r"\D", "", text))
+
+
+def geo_preis(art, p=None):
+    # Preise als Text, aus pakete.py abgeleitet (keine zweite Preisquelle)
+    if art == "paket":
+        return ("Einrichtung ab %s, Betrieb ab %s pro Monat. %s %s"
+                % (p["einrichtung"], p["monat"], PK.LAUFZEIT, PK.MWST))
+    if art == "auftragserfassung":
+        bis, monat = PK.AUFTRAGSERFASSUNG["stufen"][0]
+        return ("Einrichtung ab %s, Betrieb ab CHF %s pro Monat (bis %d Aufträge pro Tag). Testlauf mit Ihren echten Bestellungen "
+                "für %s, bei Auftrag an die Einrichtung angerechnet." % (PK.AUFTRAGSERFASSUNG["einrichtung"],
+                "{:,}".format(monat).replace(",", "'"), bis, PK.AE_TESTLAUF_PREIS))
+    if art == "verein":
+        return "Preis nach Aufwand, Richtwert auf Anfrage; den verbindlichen Preis nennen wir vor dem Start."
+    einr = min(PK.PAKETE, key=lambda q: chf_zahl(q["einrichtung"]))["einrichtung"]
+    monat = min(PK.PAKETE, key=lambda q: chf_zahl(q["monat"]))["monat"]
+    return ("Bausteine: Preis nach Aufwand, Richtwert auf Anfrage. Pakete (%s) ab %s Einrichtung und ab %s pro Monat, "
+            "Mindestlaufzeit 12 Monate." % (", ".join(q["name"] for q in PK.PAKETE), einr, monat))
+
+
+def geo_kasten(text, preis, datum):
+    return ('  <div class="kurzantwort" id="kurz-gesagt">\n    <p class="ka-titel">Kurz gesagt</p>\n    <p class="ka-text">%s</p>\n'
+            '    <p class="ka-preis"><strong>Was es mit Meyssens kostet:</strong> %s <a href="/preise/">Alle Preise ansehen</a></p>\n'
+            '    <p class="ka-stand">Zuletzt aktualisiert am <time datetime="%s">%s</time></p>\n  </div>'
+            % (html.escape(text), html.escape(preis), datum, datum_ch(datum)))
+
+
+def geo_pruefung(name, eintrag, faq):
+    # Abbruch, wenn eine Seite die GEO-Vorgaben nicht erfüllt
+    text = eintrag.get("kurzantwort", "")
+    # Satzende: Punkt usw. vor Grossbuchstabe oder Textende; nicht bei Datum («1. Januar») und Abkürzungen («Art. 321»)
+    saetze = len(re.findall(r"(?<!\bArt)(?<!\bAbs)(?<!\blit)(?<!\bNr)(?<!\bZiff)(?<!\bz\. B)(?<!\bbzw)(?<!\bca)(?<!\binkl)(?<!\bSt)"
+                            r"[.!?](?!\s+(?:Januar|Februar|März|April|Mai|Juni|Juli|August|September|Oktober|November|Dezember|Quartal|Semester|Halbjahr|Stufe|Klasse|Mahnung)\b)"
+                            r"(?=\s+[A-ZÄÖÜ«]|\s*$)", text.strip()))
+    if not text or not 2 <= saetze <= 3:
+        raise SystemExit("%s: Kurzantwort fehlt oder hat nicht 2 bis 3 Sätze (%d)" % (name, saetze))
+    if not GEO_FAQ[0] <= len(faq) <= GEO_FAQ[1]:
+        raise SystemExit("%s: %d FAQ (verlangt %d bis %d)" % (name, len(faq), *GEO_FAQ))
+
+
 PFEIL = ('<svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" '
          'stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>')
 
@@ -1142,7 +1190,7 @@ def titel_branche(b):
 # Organisation und Website: auf jeder erzeugten Seite, nur belegte Angaben (Impressum), keine Bewertungen
 ORG = {"@type": "Organization", "@id": DOMAIN + "/#org", "name": "Meyssens", "url": DOMAIN + "/", "logo": DOMAIN + "/logo.png",
        "email": "lionel@meyssens.ch", "founder": {"@id": DOMAIN + "/ueber-uns/#person"},
-       "address": {"@type": "PostalAddress", "addressLocality": "Lausen", "addressRegion": "BL", "addressCountry": "CH"},
+       "address": {"@type": "PostalAddress", "addressRegion": "BL", "addressCountry": "CH"},
        "areaServed": {"@type": "Country", "name": "Schweiz"}, "knowsLanguage": "de-CH",
        "contactPoint": {"@type": "ContactPoint", "contactType": "customer support", "email": "lionel@meyssens.ch",
                         "availableLanguage": "de"}}
@@ -1229,12 +1277,14 @@ def bild_objekt(bild):
     return {"@type": "ImageObject", "url": DOMAIN + pfad, "width": 1200, "height": 630, "caption": alt}
 
 
-def seitenkopf(stufen, titel, bild=OG_STANDARD):
+def seitenkopf(stufen, titel, bild=OG_STANDARD, datum=None):
     # Kopfwerte (Brotkrumen, Open-Graph-Bild) und JSON-LD (BreadcrumbList, WebPage mit Bild) einer Seite
     url = DOMAIN + stufen[-1][1]
     webseite = {"@type": "WebPage", "@id": url, "url": url, "name": titel, "inLanguage": "de-CH",
                 "isPartOf": {"@id": DOMAIN + "/#website"}, "breadcrumb": {"@id": url + "#brotkrumen"},
                 "primaryImageOfPage": bild_objekt(bild)}
+    if datum:
+        webseite["dateModified"] = datum
     return ({"krumen": krumen(*stufen), "og_bild": DOMAIN + bild[0], "og_alt": html.escape(bild[1])},
             [brotkrumen(*stufen), webseite])
 
@@ -1506,6 +1556,7 @@ UNTERNEHMEN = ("Unternehmen", "/unternehmen/")
 # Vereine nur im Abschnitt "Auch für Vereine" (Startseite) und auf diesen eigenen Seiten; Übersichten und
 # automatische Verweise im Bereich Unternehmen lassen sie weg (Seiten und URLs bleiben bestehen)
 VEREINS_RATGEBER = {"online-abstimmung-verein", "website-verein-erstellen", "generalversammlung-verein", "newsletter-verein-datenschutz"}
+SCHUL_RATGEBER = {"elternkommunikation-datenschutz", "fotos-kinder-schule-einwilligung", "elternumfrage-durchfuehren"}
 VEREINS_PRODUKTE = {"website-fuer-vereine", "umfragen-abstimmungen", "newsletter"}
 VEREINS_SEITEN = ({"/branchen/vereine/", "/produkte/website-fuer-vereine/"} |
                   {"/ratgeber/%s/" % s for s in VEREINS_RATGEBER})
@@ -1955,10 +2006,12 @@ def paket_seiten(gemeinsam, vorlage_loesung):
         if len(p["titel"]) > 60 or len(p["beschreibung"]) > 155 or "ß" in json.dumps(p, ensure_ascii=False):
             raise SystemExit("pakete.py %s: Titel/Beschreibung zu lang oder ß" % p["pfad"])
         url = DOMAIN + p["pfad"]
-        kopf, seitenld = seitenkopf((START, UNTERNEHMEN, STUFE_AUTO, ("Paket " + p["name"], p["pfad"])), p["titel"])
+        geo_pruefung(p["pfad"], p, p["faq"])
+        kopf, seitenld = seitenkopf((START, UNTERNEHMEN, STUFE_AUTO, ("Paket " + p["name"], p["pfad"])), p["titel"], datum=PK.PAKETE_STAND)
         werte = dict(gemeinsam, **kopf, **{
             "titel": html.escape(p["titel"]), "beschreibung": html.escape(p["beschreibung"]), "url": url,
             "seo_kopf": (seo_kopf(url) if p["sitemap"] else '<meta name="robots" content="noindex, follow">\n' + seo_kopf(url)),
+            "kurzantwort": geo_kasten(p["kurzantwort"], geo_preis("paket", p), PK.PAKETE_STAND),
             "chip": "Paket " + html.escape(p["name"]), "h1": h1_html(p["h1"]), "lead": html.escape(p["lead"]), "thema": html.escape(p["thema"]),
             "haupt_knopf": "Verbindlichen Preis anfragen", "zweit_url": "#ablauf", "zweit_text": "Ablauf ansehen",
             "inhalt": paket_inhalt(p), "ablauf_kopf": PAKET_KOPF, "kontakt_titel": "Paket %s: verbindlichen Preis anfragen" % p["name"],
@@ -2165,19 +2218,25 @@ def ae_artikel_seite(gemeinsam, vorlage_loesung, a, x):
     text += ('<section id="angebot" class="flaeche">\n  <div class="kopf-mitte r">\n    <span class="s-label">Angebot</span>\n    <h2>Mit Ihren eigenen Bestellungen testen</h2>\n'
              '    <p class="s-lead">%s</p>\n  </div>\n  <p class="u-hinweis r"><a class="btn-p" href="%s">Zur Auftragserfassung %s</a></p>\n</section>\n'
              % (html.escape("Testlauf mit 50–100 Ihrer Bestellungen für CHF 1'900, bei Auftrag an die Einrichtung angerechnet; ohne Abacus-Lizenz, das Ergebnis erhalten Sie als geprüfte Liste (Excel oder CSV). Danach entscheiden Sie."), a["pfad"], PFEIL))
+    geo_pruefung(x["pfad"], x, x.get("faq", []))
+    text += ('<section id="fragen">\n  <div class="artikel-text r">\n    <span class="s-label">Fragen</span>\n    <h2>Häufige Fragen</h2>\n%s\n  </div>\n</section>\n'
+             % qa_liste(x["faq"]))
     text += ae_weiterlesen(x)
-    kopf, seitenld = seitenkopf((START, UNTERNEHMEN, STUFE_AUTO, (a["name"], a["pfad"]), (x["kurztitel"], x["pfad"])), x["titel"])
+    x_stand = stand(x, x["geprueft"])
+    kopf, seitenld = seitenkopf((START, UNTERNEHMEN, STUFE_AUTO, (a["name"], a["pfad"]), (x["kurztitel"], x["pfad"])), x["titel"],
+                                datum=x_stand)
     werte = dict(gemeinsam, **kopf, **{
         "titel": html.escape(x["titel"]), "beschreibung": html.escape(x["beschreibung"]), "url": url,
         "seo_kopf": ae_robots() + seo_kopf(url),
+        "kurzantwort": geo_kasten(x["kurzantwort"], geo_preis("auftragserfassung"), x_stand),
         "chip": "Ratgeber Auftragserfassung", "h1": h1_html(x["h1"]), "lead": html.escape(x["lead"]), "thema": html.escape(x["thema"]),
         "haupt_knopf": "Testlauf besprechen", "zweit_url": a["pfad"], "zweit_text": "Zur Auftragserfassung",
         "inhalt": text, "ablauf_kopf": PAKET_KOPF, "kontakt_titel": "Auftragserfassung: Testlauf besprechen",
         "anfrage": anfrage_formular("Auftragserfassung", "Unternehmen", False, "Bitte geben Sie Ihr Unternehmen an."),
         "ld": ld(*seitenld, {"@type": "Article", "headline": x["h1"], "description": x["beschreibung"], "inLanguage": "de-CH",
-                             "datePublished": x["geprueft"], "dateModified": x["geprueft"], "mainEntityOfPage": {"@id": url},
+                             "datePublished": x["geprueft"], "dateModified": x_stand, "mainEntityOfPage": {"@id": url},
                              "author": {"@id": DOMAIN + "/ueber-uns/#person"}, "publisher": {"@id": DOMAIN + "/#org"},
-                             "image": bild_objekt(OG_STANDARD)}),
+                             "image": bild_objekt(OG_STANDARD)}, faq_ld(x["faq"])),
     })
     schreibe(x["pfad"].strip("/") + "/index.html", fuelle(vorlage_loesung, werte))
 
@@ -2187,7 +2246,8 @@ def entwurf_auftragserfassung(gemeinsam, vorlage_loesung):
     if len(a["titel"]) > 60 or len(a["beschreibung"]) > 155 or "ß" in json.dumps(a, ensure_ascii=False):
         raise SystemExit("pakete.py AUFTRAGSERFASSUNG: Titel/Beschreibung zu lang oder ß")
     url = DOMAIN + a["pfad"]
-    kopf, seitenld = seitenkopf((START, UNTERNEHMEN, STUFE_AUTO, (a["name"], a["pfad"])), a["titel"])
+    geo_pruefung(a["pfad"], a, a["faq"][:GEO_FAQ[1]])  # Hauptseite hat mehr FAQ (Grosshandel-Fragen), nur Kurzantwort geprüft
+    kopf, seitenld = seitenkopf((START, UNTERNEHMEN, STUFE_AUTO, (a["name"], a["pfad"])), a["titel"], datum=PK.AE_STAND)
     dienst_ = paket_dienst(a, url)
     dienst_["name"] = a["name"]
     dienst_["audience"] = {"@type": "BusinessAudience", "audienceType": "Grosshandel und Industrie in der Schweiz"}
@@ -2196,6 +2256,7 @@ def entwurf_auftragserfassung(gemeinsam, vorlage_loesung):
         "seo_kopf": ae_robots() + seo_kopf(url),
         "chip": "Entwurf · Auftragserfassung" if not PK.AE_SCHALTER["index"] else "Grosshandel und Industrie", "h1": h1_html(a["h1"]), "lead": html.escape(a["lead"]), "thema": html.escape(a["thema"]),
         "haupt_knopf": "Testlauf besprechen", "zweit_url": "#vorher-nachher", "zweit_text": "Vorher und nachher",
+        "kurzantwort": geo_kasten(a["kurzantwort"], geo_preis("auftragserfassung"), PK.AE_STAND),
         "inhalt": ae_inhalt(a), "ablauf_kopf": PAKET_KOPF, "kontakt_titel": "Auftragserfassung: Testlauf besprechen",
         "anfrage": anfrage_formular("Auftragserfassung", "Unternehmen", False, "Bitte geben Sie Ihr Unternehmen an."),
         "ld": ld(*seitenld, dienst_, faq_ld(a["faq"])),
@@ -2203,6 +2264,38 @@ def entwurf_auftragserfassung(gemeinsam, vorlage_loesung):
     schreibe(a["pfad"].strip("/") + "/index.html", fuelle(vorlage_loesung, werte))
     for x in PK.AE_ARTIKEL:
         ae_artikel_seite(gemeinsam, vorlage_loesung, a, x)
+
+
+def llms_txt(branchen, artikel):
+    # Kurze Übersicht der wichtigsten Seiten für KI-Systeme (llmstxt.org), aus denselben Daten wie die Seiten
+    def zeile(titel, pfad, text):
+        return "- [%s](%s%s): %s" % (titel, DOMAIN, pfad, text)
+    preise = geo_preis("betrieb")
+    gemeinde = "; ".join("%s: %s" % s for s in PK.GEMEINDE_STUFEN)
+    teile = ["# Meyssens", "",
+             "> Digitale Lösungen aus der Schweiz: eine Plattform für Bürgerbeteiligung für Gemeinden und Büroautomatisierung "
+             "für KMU (Entwürfe ja, automatischer Versand nein: Was den Betrieb verlässt, gibt ein Mensch frei). "
+             "Sprache der Website: Deutsch (Schweiz).", "",
+             "Preise (Stand %s): Gemeinden %s. Unternehmen: %s Auftragserfassung: %s" % (datum_ch(GEO_STAND), gemeinde, preise,
+                                                                                    geo_preis("auftragserfassung")), "",
+             "## Hauptseiten", "",
+             zeile("Startseite", "/", "Überblick über beide Angebote."),
+             zeile("Gemeinden", "/gemeinden/", "Plattform für Umfragen, Abstimmungen und Mitwirkung; Festpreis nach Grösse."),
+             zeile("Unternehmen", "/unternehmen/", "Büroautomatisierung für Schweizer KMU."),
+             zeile("Preise", "/preise/", "Alle Preise und Bedingungen."),
+             zeile("Über uns", "/ueber-uns/", "Wer hinter Meyssens steht."), "",
+             "## Pakete für Unternehmen", ""]
+    teile += [zeile("Paket " + q["name"], q["pfad"], q["kurz"]) for q in PK.PAKETE]
+    if PK.AE_SCHALTER["index"]:
+        teile.append(zeile("Auftragserfassung", PK.AUFTRAGSERFASSUNG["pfad"], PK.AUFTRAGSERFASSUNG["kurzantwort"]))
+    teile += ["", "## Branchen", ""]
+    teile += [zeile(b["name"], "/branchen/%s/" % b["slug"], b["beschreibung"]) for b in branchen]
+    teile += [zeile(a["name"], "/branchen/%s/" % a["slug"], a["beschreibung"]) for a in artikel if a["art"] == "branche"]
+    teile += ["", "## Ratgeber", "", zeile("Alle Ratgeber", "/ratgeber/", "Schweizer Recht und Praxis für KMU, Praxen, Verwaltungen und Vereine, mit Quellen.")]
+    teile += [zeile(a["name"], "/ratgeber/%s/" % a["slug"], a["beschreibung"]) for a in artikel if a["art"] == "ratgeber"]
+    teile += ["", "## Optional", "", zeile("Werkzeuge", WERKZEUGE_UEBERSICHT["pfad"], "Rechner und Vorlagen zum direkten Gebrauch im Browser."),
+              zeile("Sitemap", "/sitemap.xml", "Alle Seiten mit Änderungsdatum.")]
+    schreibe("llms.txt", "\n".join(teile) + "\n")
 
 
 def main():
@@ -2234,7 +2327,7 @@ def main():
     bslugs = set()
     for b in branchen:
         fehlt = [f for f in ("slug", "name", "fuer", "kurz", "beschreibung", "intro", "besonderheit") if not b.get(f)]
-        for f, n in (("probleme", 3), ("szenarien", 3), ("faq", 3)):
+        for f, n in (("probleme", 3), ("szenarien", 3)):
             if len(b.get(f, [])) != n:
                 fehlt.append("%s (genau %d)" % (f, n))
         if not 2 <= len(b.get("produkte", [])) <= 3:
@@ -2334,6 +2427,7 @@ def main():
     gemeinden = lies("gemeinden/index.html")
     gemeinsam = {name: abschnitt(start, name) for name in ("head", "kopf", "fuss", "rechtliches", "skripte")}
     gemeinsam["kopf"] = kopf_allgemein(gemeinsam["kopf"])
+    gemeinsam["kurzantwort"] = ""  # nur Branchen-, Ratgeber- und Paketseiten füllen den Kasten «Kurz gesagt»
 
     # Produkt-, Baustein- und Branchenformulare: Ziel und Einwilligung (FORMULAR_ZIEL, EINWILLIGUNG), Absende-Skript aus der Gemeinden-Seite
     formular_ziel = FORMULAR_ZIEL
@@ -2382,13 +2476,16 @@ def main():
     for b in branchen:
         fuer = b["fuer"]
         burl = "/branchen/%s/" % b["slug"]
+        geo_pruefung(burl, b, b["faq"])
         kopf, seitenld = seitenkopf((START, STUFE_BRANCHEN, (b["name"], burl)), b.get("seo_titel") or titel_branche(b),
-                               og_branche(b["slug"], b["name"]))
+                               og_branche(b["slug"], b["name"]), stand(b, b["aktualisiert"]))
         werte = dict(gemeinsam, **kopf, **{
             "verwandt": branchen_ratgeber(b, ratgeber) + branchen_quellen(b) + verwandt_abschnitt(verwandte(netz, info, burl)),
             "ablauf_kopf": ABLAUF_KOPF,
             "ablauf_beispiel": ablauf_beispiel(b["slug"], ablaeufe, nach_slug),
             "branchen_ablaeufe": branchen_ablaeufe_html(b["slug"], branchen_ablaeufe),
+            "kurzantwort": geo_kasten(b["kurzantwort"], geo_preis("verein" if burl in VEREINS_SEITEN or b["slug"] == "kindergaerten-schulen"
+                                                                  else "betrieb"), b["aktualisiert"]),
             "titel": html.escape(b.get("seo_titel") or titel_branche(b)),
             "beschreibung": html.escape(b.get("seo_beschreibung") or b["beschreibung"]),
             "url": "%s/branchen/%s/" % (DOMAIN, b["slug"]),
@@ -2456,7 +2553,8 @@ def main():
         stufe_a = STUFE_BRANCHEN if a["art"] == "branche" else STUFE_RATGEBER
         bild_a = (og_branche(a["slug"], a["name"]) if a["art"] == "branche"
                   else og_eigen("ratgeber", a["slug"], "Ratgeber von Meyssens: %s" % a["name"], OG_STANDARD))
-        kopf, seitenld = seitenkopf((START, stufe_a, (a["name"], pfad)), a["titel"], bild_a)
+        geo_pruefung(pfad, a, a["faq"])
+        kopf, seitenld = seitenkopf((START, stufe_a, (a["name"], pfad)), a["titel"], bild_a, stand(a, a["geprueft"]))
         werte = dict(gemeinsam, **kopf, **{
             "verwandt": verwandt_abschnitt(verwandte(netz, info, pfad)),
             "ablauf_kopf": ABLAUF_KOPF if a["art"] == "branche" else "",
@@ -2468,6 +2566,8 @@ def main():
             "seo_kopf": seo_kopf(DOMAIN + pfad),
             "name": html.escape(a["name"]),
             "chip": html.escape(a["name"] if a["art"] == "branche" else "Ratgeber"),
+            "kurzantwort": geo_kasten(a["kurzantwort"], geo_preis("verein" if pfad in VEREINS_SEITEN or a["slug"] in SCHUL_RATGEBER
+                                                                  else "betrieb"), stand(a, a["geprueft"])),
             "h1": html.escape(a["h1"]),
             "lead": html.escape(a["lead"]),
             "autor": AUTOR,
@@ -2504,7 +2604,8 @@ def main():
             "formular_skript": formular_skript,
         })
         seite = fuelle(vorlage_artikel, werte)
-        n = worte(ohne_automatisierung(zwischen(seite, '<main id="main"', '<section id="quellen"')))
+        # Wortzahl ohne den Kasten «Kurz gesagt» (Zusammenfassung, kein Fliesstext)
+        n = worte(ohne_automatisierung(re.sub(r'<div class="kurzantwort".*?</div>', "", zwischen(seite, '<main id="main"', '<section id="quellen"'), flags=re.S)))
         hinweis = "" if WORTE[0] <= n <= WORTE[1] else "  ACHTUNG: ausserhalb %d bis %d" % WORTE
         print("Wörter %s: %d%s" % (pfad, n, hinweis))
         if a.get("automatisierung"):
@@ -2876,11 +2977,12 @@ def main():
     seiten.append(("/preise/", "0.6", LOESUNGEN_STAND))
     seiten += [(q["pfad"], "0.7", PK.PAKETE_STAND) for q in PK.PAKETE if q["sitemap"]]
     if PK.AE_SCHALTER["index"]:
-        seiten += [(PK.AUFTRAGSERFASSUNG["pfad"], "0.7", PK.AE_STAND)] + [(x["pfad"], "0.6", x["geprueft"]) for x in PK.AE_ARTIKEL]
+        seiten += [(PK.AUFTRAGSERFASSUNG["pfad"], "0.7", PK.AE_STAND)] + [(x["pfad"], "0.6", stand(x, x["geprueft"])) for x in PK.AE_ARTIKEL]
     zeilen = ["  <url><loc>%s%s</loc><lastmod>%s</lastmod><changefreq>monthly</changefreq><priority>%s</priority></url>"
               % (DOMAIN, pfad, stand, prio) for pfad, prio, stand in seiten]
     schreibe("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n'
              '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "\n".join(zeilen) + "\n</urlset>\n")
+    llms_txt(branchen, artikel)
 
 
 # Zwischenspeicher: CSS- und JS-Dateien aus /assets/ mit Inhaltsprüfsumme verlinken (?v=…),

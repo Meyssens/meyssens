@@ -8,6 +8,7 @@
   "beschreibung": "Terminanfragen, Recall und Laboraufträge vorbereiten, nach nDSG und Berufsgeheimnis: Abläufe für Zahnarztpraxen in der Schweiz. Jetzt ansehen.",
   "h1": "Zahnarztpraxis automatisieren: Terminanfrage, Recall und Laborauftrag",
   "lead": "Das Telefon klingelt, während am Stuhl behandelt wird. Im Postfach liegen Rechnungsfragen neben Laborpost und Werbung. Ein Chatbot oder ein Mail-Assistent klingt nach Entlastung, doch in der Zahnarztpraxis gelten Berufsgeheimnis und strenger Datenschutz. Dieser Text zeigt, was rechtlich gilt, wo digitale Bausteine sinnvoll sein könnten und wo ihre Grenzen liegen.",
+  "kurzantwort": "Eine Zahnarztpraxis kann mit Meyssens die Online-Terminanfrage, Labor- und Materialbestellungen und Textbausteine für Telefon und E-Mail vorbereiten lassen, später auch Terminerinnerung und Recall mit Einwilligung; jede Nachricht gibt die MPA frei, nichts wird automatisch versendet. Die wichtigste Grenze ist das Berufsgeheimnis nach Art. 321 StGB, das auch Hilfspersonen bindet: Externe Dienstleister sind nach Art. 9 DSG nur zulässig, wenn keine Geheimhaltungspflicht entgegensteht.",
   "geprueft": "2026-10-25",
   "veroeffentlicht": "2026-10-25",
   "produkte": [
@@ -169,7 +170,7 @@
    "demo": "online-terminanfrage-zahnarztpraxis",
    "geprueft": "2026-10-26"
   },
-  "aktualisiert": "2026-11-24"
+  "aktualisiert": "2026-12-05"
  },
  {
   "slug": "immobilienverwaltungen",
@@ -180,6 +181,7 @@
   "beschreibung": "Schadenmeldungen sortieren, Besichtigungen buchen, Übergabeprotokolle digital: Abläufe für Immobilienverwaltungen in der Schweiz. Jetzt ansehen.",
   "h1": "Immobilienverwaltung automatisieren: Schadenmeldung, Besichtigung, Übergabe",
   "lead": "Ein Wasserschaden im dritten Stock, drei Anfragen zur Nebenkostenabrechnung, zwölf Bewerbungen für eine Wohnung und die Einladung zur Stockwerkeigentümerversammlung, alles in derselben Woche. In der Verwaltung kommt vieles gleichzeitig, und manches davon ist rechtlich streng geregelt. Dieser Text zeigt den rechtlichen Rahmen und wo digitale Bausteine entlasten könnten.",
+  "kurzantwort": "Eine Immobilienverwaltung kann mit Meyssens Schadenmeldungen mit Triage, Besichtigungstermine und ein digitales Übergabeprotokoll digitalisieren und Mails als Antwortentwürfe vorbereiten lassen; wer eine Wohnung erhält und wer einen Auftrag bekommt, entscheidet die Verwaltung. Kündigungen sind ausdrücklich kein Fall für Automatisierung: Sie brauchen das amtliche Formular und eine eigenhändige Unterschrift, sonst sind sie nichtig (Art. 266l und 266o OR).",
   "geprueft": "2026-10-25",
   "veroeffentlicht": "2026-10-25",
   "produkte": [
@@ -330,7 +332,7 @@
    "demo": "schadenmeldung-triage",
    "geprueft": "2026-10-26"
   },
-  "aktualisiert": "2026-11-24"
+  "aktualisiert": "2026-12-05"
  },
  {
   "slug": "architekturbueros",
@@ -341,6 +343,7 @@
   "beschreibung": "Stunden nach SIA-Phasen erfassen, Akontorechnungen vorbereiten, simap-Ausschreibungen finden: Abläufe für Architekturbüros. Jetzt ansehen.",
   "h1": "Architekturbüro automatisieren: SIA-Stunden, Akonto und Ausschreibungen",
   "lead": "Eine Ausschreibung für ein Schulhaus erscheint auf simap, die Eingabefrist läuft, und gleichzeitig will die Bauherrschaft eines laufenden Projekts wissen, ob sich die Küche noch verschieben lässt. Im Architekturbüro konkurrieren Akquisition und Projektarbeit um dieselbe Zeit. Dieser Text zeigt den rechtlichen Rahmen bei öffentlichen Aufträgen und wo digitale Bausteine helfen könnten.",
+  "kurzantwort": "Ein Architekturbüro kann mit Meyssens Stunden nach SIA-Phasen erfassen, daraus Akontorechnungen entwerfen und Honorarofferten, Sitzungsprotokolle sowie ein Ausschreibungs-Radar vorbereiten lassen; die Projektleitung prüft und gibt frei, versendet wird vom Büro selbst. Bei öffentlichen Aufträgen zählt immer die Frist in der Originalausschreibung, und gegen einen Zuschlag des Bundes ist Beschwerde nur innert 20 Tagen ohne Fristenstillstand möglich (Art. 56 BöB).",
   "geprueft": "2026-10-25",
   "veroeffentlicht": "2026-10-25",
   "produkte": [
@@ -474,7 +477,7 @@
    "demo": "zeiterfassung-sia-phasen",
    "geprueft": "2026-10-26"
   },
-  "aktualisiert": "2026-11-24"
+  "aktualisiert": "2026-12-05"
  },
  {
   "slug": "pflegeheime-spitex",
@@ -485,6 +488,7 @@
   "beschreibung": "Elektronische Abrechnung vorprüfen, Arbeitszeit erfassen, Besichtigungen buchen, nach nDSG: Abläufe für Pflegeheime und Spitex. Jetzt ansehen.",
   "h1": "Pflegeheim und Spitex digitalisieren: Abrechnung, Zeiterfassung, Recht",
   "lead": "Eine Tochter ruft an und möchte wissen, wie es ihrer Mutter nach dem Sturz geht. Gleichzeitig fragt jemand per E-Mail nach freien Plätzen, und die Spitex-Tour beginnt in zehn Minuten. In der Langzeitpflege ist Kommunikation Alltag, und fast jede Auskunft berührt das Berufsgeheimnis. Dieser Text zeigt, was gilt und wo digitale Bausteine entlasten könnten, ohne Grenzen zu überschreiten.",
+  "kurzantwort": "Pflegeheime und Spitex-Organisationen können mit Meyssens die Arbeitszeiterfassung, die Buchung von Besichtigungen und Informationsgesprächen und die Vorprüfung der Leistungsabrechnung digitalisieren; pflegerische Entscheide bleiben ausserhalb, und freigeben muss immer ein Mensch. Die wichtigste Grenze ist das Berufsgeheimnis nach Art. 321 StGB: Angehörige erhalten Auskunft nur mit ausdrücklicher Einwilligung, und kein Baustein gibt Auskunft zu einzelnen Personen.",
   "geprueft": "2026-10-25",
   "veroeffentlicht": "2026-10-25",
   "produkte": [
@@ -625,7 +629,7 @@
    "demo": "arbeitszeit-pflege",
    "geprueft": "2026-10-26"
   },
-  "aktualisiert": "2026-11-24"
+  "aktualisiert": "2026-12-05"
  },
  {
   "slug": "ndsg-kmu-checkliste",
@@ -635,6 +639,7 @@
   "beschreibung": "Was KMU nach dem Schweizer Datenschutzgesetz tun müssen: Datenschutzerklärung, Verzeichnis, Auftragsbearbeiter, Pannen. Checkliste jetzt lesen.",
   "h1": "nDSG für KMU: Die Checkliste für den Alltag",
   "lead": "Ein Kontaktformular auf der Website, eine Kundenliste in der Buchhaltung, ein Newsletter an Stammkunden: Fast jedes KMU bearbeitet Personendaten. Seit September 2023 gilt dafür das revidierte Datenschutzgesetz. Dieser Ratgeber erklärt die wichtigsten Pflichten in verständlicher Sprache und schliesst mit einer Checkliste in 18 Punkten.",
+  "kurzantwort": "Das revidierte Datenschutzgesetz gilt seit dem 1. September 2023 für jedes Unternehmen, das Personendaten natürlicher Personen bearbeitet, unabhängig von Grösse und Rechtsform. Zu den Kernpflichten gehören eine Datenschutzerklärung (Art. 19 DSG), Verträge mit Auftragsbearbeitern (Art. 9 DSG), Auskünfte in der Regel innert 30 Tagen und die Meldung von Datenpannen mit hohem Risiko an den EDÖB. Ein Bearbeitungsverzeichnis brauchen Unternehmen unter 250 Mitarbeitenden bei geringem Risiko nicht (Art. 24 DSV).",
   "geprueft": "2026-10-25",
   "veroeffentlicht": "2026-10-25",
   "produkte": [
@@ -730,7 +735,8 @@
     "titel": "Parlament, Schlussabstimmungstext DSG (2020)",
     "url": "https://www.parlament.ch/centers/eparl/curia/2017/20170059/Schluzssabstimmungstext%203%20NS%20D.pdf"
    }
-  ]
+  ],
+  "aktualisiert": "2026-12-05"
  },
  {
   "slug": "offertanfragen-beantworten",
@@ -740,6 +746,7 @@
   "beschreibung": "Offertanfrage beantworten: Muster für Antwort und Absage, was Richtofferte und Gegenofferte bedeuten, wann eine Offerte nach OR bindet. Jetzt lesen.",
   "h1": "Offertanfragen beantworten: Muster, Richtofferte und Bindung nach OR",
   "lead": "Die Offertanfrage kam am Montag, die Offerte ist am Freitag noch nicht geschrieben, und am Telefon haben Sie schon einen Preis genannt. Gilt der jetzt? Dieser Leitfaden erklärt Offertanfrage, Richtofferte und Gegenofferte, wann eine Offerte nach Schweizer Recht bindet und wie Sie Anfragen mit Mustertexten schneller beantworten oder absagen.",
+  "kurzantwort": "Eine Offerte ist nach Schweizer Recht in der Regel ein bindender Antrag: Mit Frist sind Sie bis zu deren Ablauf gebunden (Art. 3 OR), ohne Frist am Telefon nur bei sofortiger Annahme (Art. 4 OR), per E-Mail oder Brief bis zum Eingang einer rechtzeitig abgesandten Antwort (Art. 5 OR). Eine Richtofferte ist in aller Regel nicht bindend, und ein Vorbehalt wie «unverbindlich» schliesst die Bindung aus (Art. 7 OR).",
   "geprueft": "2026-11-13",
   "veroeffentlicht": "2026-10-25",
   "produkte": [
@@ -830,7 +837,8 @@
     "titel": "UBS, Sind Handwerkerofferten verbindlich? (13.06.2024)",
     "url": "https://www.ubs.com/ch/de/services/guide/mortgages-and-financing/articles/are-craftmens-offers-binding.html"
    }
-  ]
+  ],
+  "aktualisiert": "2026-12-05"
  },
  {
   "slug": "online-abstimmung-verein",
@@ -840,6 +848,7 @@
   "beschreibung": "Wann ist eine Online-Abstimmung im Schweizer Verein verbindlich? Statuten, Art. 66 ZGB, Datenschutz und Checkliste. Jetzt lesen und umsetzen.",
   "h1": "Online-Abstimmungen im Verein rechtssicher durchführen",
   "lead": "Die Generalversammlung ist schlecht besucht, der Vorstand möchte über das neue Jahresprogramm lieber online abstimmen lassen. Geht das, und ist das Ergebnis dann verbindlich? Die Antwort steht zum grössten Teil in Ihren Statuten. Dieser Ratgeber erklärt, was das ZGB verlangt, warum eine einzige Gegenstimme reichen kann und wie eine Statutenklausel aussehen könnte.",
+  "kurzantwort": "Ein Verein kann online verbindlich abstimmen, wenn seine Statuten elektronische Abstimmungen vorsehen. Ohne statutarische Grundlage ersetzt eine schriftliche Abstimmung den Versammlungsbeschluss nur, wenn alle Mitglieder zustimmen (Art. 66 Abs. 2 ZGB, BGE 132 III 503), sodass schon eine Nein-Stimme, Enthaltung oder ungültige Stimme den Beschluss scheitern lässt. Die Corona-Erleichterung galt längstens bis 31. Dezember 2023.",
   "geprueft": "2026-11-08",
   "veroeffentlicht": "2026-10-25",
   "produkte": [
@@ -923,7 +932,8 @@
     "titel": "Frauenbund, nDSG-Checkliste für Vereine (Archivkopie)",
     "url": "https://web.archive.org/web/20240910065738/https://www.frauenbund.ch/frauenbund-dachverband/seiteninhalte/verbandsdienstleistungen/Vereinswissen/2023-05-17-nDSG-Checkliste.pdf"
    }
-  ]
+  ],
+  "aktualisiert": "2026-12-05"
  },
  {
   "slug": "website-chatbot-recht",
@@ -933,6 +943,7 @@
   "beschreibung": "KI-Chatbot auf der Firmenwebsite: Kennzeichnung, nDSG, US-Anbieter, Haftung und Grenzen. Mit Checkliste für den Start. Jetzt lesen.",
   "h1": "KI-Chatbot auf der Firmenwebsite: Was er rechtlich darf und was nicht",
   "lead": "Ein Chatbot auf der Website beantwortet Fragen auch am Sonntagabend und entlastet das Telefon. Doch was muss er offenlegen, was passiert mit den Eingaben, und wer haftet, wenn er Unsinn erzählt? Dieser Ratgeber fasst zusammen, was nach Schweizer Recht gilt, wo die Rechtslage offen ist und was Sie vor dem Start prüfen sollten.",
+  "kurzantwort": "Ein KI-Chatbot auf der Firmenwebsite ist in der Schweiz erlaubt, untersteht aber dem Datenschutzgesetz. Er muss sich nach Auffassung des EDÖB als Maschine zu erkennen geben, die Datenschutzerklärung muss ihn nennen (Art. 19 DSG), und mit dem KI-Anbieter braucht es einen Vertrag zur Auftragsbearbeitung (Art. 9 DSG), bei Anbietern im Ausland zusätzlich eine Grundlage nach Art. 16 DSG. Für falsche Antworten haftet nach Fachmeinung in der Regel das einsetzende Unternehmen.",
   "geprueft": "2026-10-25",
   "veroeffentlicht": "2026-10-25",
   "produkte": [
@@ -1016,7 +1027,7 @@
     "url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-2"
    }
   ],
-  "aktualisiert": "2026-11-24"
+  "aktualisiert": "2026-12-05"
  },
  {
   "slug": "anmeldeformular-mietwohnung",
@@ -1026,6 +1037,7 @@
   "beschreibung": "Welche Fragen ein Anmeldeformular für Mietwohnungen stellen darf, nach dem Merkblatt des EDÖB 2025: Einkommen, Betreibungen, Löschung. Checkliste lesen.",
   "h1": "Anmeldeformular für Mietwohnungen: was zulässig ist",
   "lead": "Zivilstand, Nationalität, bisheriger Mietzins: Viele Anmeldeformulare fragen mehr, als sie dürfen. Der EDÖB hat 2025 präzisiert, welche Angaben Vermieter und Verwaltungen in der Schweiz verlangen dürfen, welche erst beim Vertragsabschluss und welche gar nicht.",
+  "kurzantwort": "Im Anmeldeformular für eine Mietwohnung dürfen nur Angaben verlangt werden, die für eine objektive Auswahl der Mieterschaft geeignet sind, etwa Identität, Kontakt, Staatsangehörigkeit mit Aufenthaltsbewilligung und Beruf; Fragen nach Zivilstand oder bisherigem Mietzins sind unzulässig. Belege wie Ausweiskopie oder Einkommensnachweis gehören laut EDÖB-Merkblatt vom 15. Juli 2025 erst in den zweiten Schritt, eine Kopie des Betreibungsregisterauszugs darf aber von allen verlangt werden.",
   "geprueft": "2026-11-08",
   "veroeffentlicht": "2026-10-27",
   "produkte": [
@@ -1090,7 +1102,8 @@
     "titel": "SVIT Schweiz, Branchenempfehlung Datenschutz, Anhang E (Übersichtsseite)",
     "url": "https://www.svit.ch/de/datenschutzgesetz"
    }
-  ]
+  ],
+  "aktualisiert": "2026-12-05"
  },
  {
   "slug": "spitex-abrechnung-2026",
@@ -1100,6 +1113,7 @@
   "beschreibung": "Restfinanzierung elektronisch: was Basel-Stadt, Solothurn und Nidwalden ab 2026 verlangen, XML, MediData, H-Net. Überblick und Checkliste lesen.",
   "h1": "Elektronische Spitex-Abrechnung ab 2026: was in welchem Kanton gilt",
   "lead": "Mehrere Kantone stellen die Abrechnung der Restfinanzierung auf elektronische XML-Rechnungen um, mit unterschiedlichen Stichtagen und Regeln. Dieser Überblick zeigt, was die Merkblätter von Basel-Stadt, Solothurn und Nidwalden verlangen und was der Bund beschlossen hat.",
+  "kurzantwort": "Eine einheitliche Pflicht zur elektronischen Spitex-Abrechnung für die ganze Schweiz gibt es ab 2026 nicht, denn die Restfinanzierung regelt jeder Kanton selbst, massgebend ist der Standortkanton der Spitex. Basel-Stadt verlangt die elektronische Abrechnung bereits, Solothurn hat auf ein digitales Verfahren umgestellt, und Nidwalden verlangt sie für Leistungen ab 1. Januar 2027, jeweils im XML-Standard des Forums Datenaustausch.",
   "geprueft": "2026-11-08",
   "veroeffentlicht": "2026-10-27",
   "produkte": [
@@ -1183,7 +1197,8 @@
     "titel": "EDÖB, Schlussbericht vom 16.03.2023 zu Covid-Testzentren (Einzelfall)",
     "url": "https://www.newsd.admin.ch/newsd/message/attachments/77556.pdf"
    }
-  ]
+  ],
+  "aktualisiert": "2026-12-05"
  },
  {
   "slug": "aufbewahrungsfristen-buchhaltung",
@@ -1193,8 +1208,9 @@
   "beschreibung": "Zehn Jahre nach Art. 958f OR, 20 Jahre für MWST-Unterlagen zu Immobilien, digitale Ablage nach GeBüV: Überblick mit Quellen und Checkliste. Jetzt lesen.",
   "h1": "Aufbewahrungsfristen für Buchhaltung und Belege: was in der Schweiz gilt",
   "lead": "Wie lange müssen Buchhaltung, Geschäftsbücher, Belege und MWST-Unterlagen in der Schweiz aufbewahrt werden, und was gilt für die digitale Ablage? Dieser Überblick fasst zusammen, was das Obligationenrecht, die Geschäftsbücherverordnung und Fachbeiträge sagen, und zeigt, wo die Angaben noch zu prüfen sind.",
+  "kurzantwort": "Geschäftsbücher, Buchungsbelege, Geschäftsbericht und Revisionsbericht sind in der Schweiz zehn Jahre aufzubewahren, gerechnet ab Ablauf des Geschäftsjahres (Art. 958f Abs. 1 OR). MWST-Unterlagen gelten laut WEKA bis zur absoluten Verjährung zehn Jahre nach Ablauf der Steuerperiode, Unterlagen zur Einlageentsteuerung und zum Eigenverbrauch bei Liegenschaften 20 Jahre (Art. 70 Abs. 3 MWSTG). Digitale Aufbewahrung ist zulässig, Geschäfts- und Revisionsbericht sind aber schriftlich und unterzeichnet aufzubewahren.",
   "geprueft": "2026-11-08",
-  "aktualisiert": "2026-11-08",
+  "aktualisiert": "2026-12-05",
   "veroeffentlicht": "2026-10-28",
   "produkte": [
    "aufbewahrungsregister-treuhand",
@@ -1264,8 +1280,9 @@
   "beschreibung": "Information, Einwilligung, sichere Übermittlung und nur nötige Felder: was der EDÖB von Patientenformularen in Arztpraxen erwartet. Überblick lesen.",
   "h1": "Patientenformulare und Datenschutz: Was darf die Praxis fragen?",
   "lead": "Viele Arztpraxen verwenden Patientenformulare, die mehr abfragen als nötig oder pauschale Einwilligungen enthalten. Der Eidgenössische Datenschutz- und Öffentlichkeitsbeauftragte (EDÖB) hat in einem Merkblatt erklärt, was er erwartet. Dieser Ratgeber fasst es zusammen, mit Hinweisen der FMH zur Krankengeschichte und zum Berufsgeheimnis.",
+  "kurzantwort": "Eine Praxis muss ihre Patientinnen und Patienten nach Art. 19 DSG informieren, darf dafür aber keine Unterschrift als Voraussetzung verlangen, und sie soll im Formular nur erfragen, was nötig ist. Für die Behandlung selbst braucht es keine Einwilligung, wohl aber für eine Bekanntgabe an Dritte ohne gesetzliche Grundlage, und diese muss aufgeklärt, spezifisch und frei sein. Pauschale Vorab-Einwilligungen, etwa zur Weitergabe des Dossiers an Fachärzte, sind laut EDÖB ungültig.",
   "geprueft": "2026-11-08",
-  "aktualisiert": "2026-11-08",
+  "aktualisiert": "2026-12-05",
   "veroeffentlicht": "2026-10-28",
   "produkte": [
    "online-terminanfrage-arztpraxis",
@@ -1358,8 +1375,9 @@
   "beschreibung": "Seit 1.1.2026 gilt bei Bauten eine Rügefrist von 60 Tagen. Was das für Abnahme, SIA-Norm 118 und ältere Verträge heisst, mit Checkliste. Jetzt lesen.",
   "h1": "Mängelrüge am Bau: 60 Tage Frist und Abnahme nach der OR-Revision 2026",
   "lead": "Seit dem 1. Januar 2026 haben Bauherrschaften für Mängel an Bauten mindestens 60 Tage Zeit für die Mängelrüge. Für Bauunternehmen ändert sich damit, wie Abnahme, Mängelliste und Garantiearbeiten dokumentiert werden sollten. Dieser Ratgeber fasst die Änderungen, das Verhältnis zur SIA-Norm 118 und das Übergangsrecht zusammen.",
+  "kurzantwort": "Für Werkverträge über unbewegliche Werke, die ab dem 1. Januar 2026 abgeschlossen werden, beträgt die Rügefrist für Mängel 60 Tage, bei versteckten Mängeln ab Entdeckung; eine kürzere Frist kann nicht vereinbart werden (Art. 367 Abs. 1bis nOR). Zudem ist das Recht auf Nachbesserung bei Bauten zwingend, und die fünfjährige Verjährung darf nicht mehr zum Nachteil des Bestellers verkürzt werden. Für ältere Verträge gilt grundsätzlich das bisherige Recht mit sofortiger Rüge.",
   "geprueft": "2026-10-28",
-  "aktualisiert": "2026-11-01",
+  "aktualisiert": "2026-12-05",
   "veroeffentlicht": "2026-10-28",
   "produkte": [
    "maengelliste-bau",
@@ -1432,8 +1450,9 @@
   "beschreibung": "Sicherheitsnachweis und periodische Kontrolle der Elektroinstallation: Liste der Kontrollperioden nach NIV, Fristen, Pflichten. Jetzt lesen.",
   "h1": "Sicherheitsnachweis und periodische Kontrolle der Elektroinstallation: Liste, Fristen, Pflichten",
   "lead": "Mit dem Sicherheitsnachweis belegt die Eigentümerschaft, dass eine Elektroinstallation den Vorschriften entspricht und kontrolliert wurde. Wann die periodische Kontrolle fällig ist, hängt von der Art der Installation ab: Der Anhang der Verordnung über elektrische Niederspannungsinstallationen (NIV) nennt Kontrollperioden von 1, 3, 5, 10 und 20 Jahren. Dieser Ratgeber zeigt die Liste, wer den Sicherheitsnachweis ausstellt, welche Fristen gelten und was bei fehlendem Nachweis geschieht.",
+  "kurzantwort": "Der Sicherheitsnachweis nach Art. 37 NIV bestätigt, dass eine Elektroinstallation kontrolliert wurde und mängelfrei ist; bei Neuinstallationen stellt ihn der Installationsbetrieb nach der Schlusskontrolle aus, bei periodischen Kontrollen ein unabhängiges Kontrollorgan oder eine akkreditierte Inspektionsstelle. Die Kontrollperiode beträgt je nach Installation 1, 3, 5, 10 oder 20 Jahre. Für die Einhaltung der Fristen ist laut ESTI allein die Eigentümerschaft verantwortlich.",
   "geprueft": "2026-11-13",
-  "aktualisiert": "2026-11-13",
+  "aktualisiert": "2026-12-05",
   "veroeffentlicht": "2026-10-28",
   "produkte": [
    "faelligkeitsliste-kontrollen-elektro"
@@ -1525,8 +1544,9 @@
   "beschreibung": "Wann ist die Elektrokontrolle beim Verkauf einer Liegenschaft nach NIV fällig, welche Fälle zählen, wer beauftragt und wer zahlt? Jetzt lesen.",
   "h1": "Elektrokontrolle bei Handänderung: wann ist sie fällig und wer bezahlt sie?",
   "lead": "Wird eine Liegenschaft verkauft, verschenkt oder in einer Erbteilung zugeteilt, kann eine Elektrokontrolle nach der Niederspannungs-Installationsverordnung (NIV) fällig werden. Dieser Ratgeber zeigt nach den Publikationen des ESTI, wann die Kontrolle bei Handänderung nötig ist, welche Vorgänge zählen und wer sie veranlasst und bezahlt.",
+  "kurzantwort": "Bei einer Handänderung ist eine Elektrokontrolle fällig, wenn die Installation eine Kontrollperiode von 10 oder 20 Jahren hat und die letzte Kontrolle mehr als fünf Jahre zurückliegt (Ziffer 3 Anhang NIV). Als Handänderung gelten etwa Verkauf, Schenkung, Erbvorbezug und Erbteilung, nicht aber der Erbgang. Verantwortlich ist die Eigentümerschaft, wer die Kosten zwischen Verkäufer und Käufer trägt, wird im Kaufvertrag vereinbart.",
   "geprueft": "2026-11-13",
-  "aktualisiert": "2026-11-13",
+  "aktualisiert": "2026-12-05",
   "veroeffentlicht": "2026-11-13",
   "produkte": [
    "faelligkeitsliste-kontrollen-elektro",
@@ -1619,8 +1639,9 @@
   "beschreibung": "Mängelbericht nach der Elektrokontrolle: wer die Mängel beheben darf, welche Fristen gelten und wie der Sicherheitsnachweis folgt. Checkliste lesen.",
   "h1": "Kontrollbericht nach der Elektrokontrolle: wie behebe ich die Mängel fristgerecht?",
   "lead": "Findet das Kontrollorgan bei der Elektrokontrolle Mängel, erhält die Eigentümerschaft statt des Sicherheitsnachweises einen Kontrollbericht mit Mängelliste. Dieser Ratgeber zeigt nach den Publikationen des ESTI, wer die Mängel beheben darf, welche Fristen gelten und wie danach der Sicherheitsnachweis zustande kommt.",
+  "kurzantwort": "Mängel aus dem Kontrollbericht lässt die Eigentümerschaft durch einen unabhängigen Betrieb mit Installationsbewilligung beheben, nicht durch das Kontrollorgan, das sie festgestellt hat (Art. 31 NIV). Massgebend ist die Frist der Netzbetreiberin für den Sicherheitsnachweis, die bis längstens ein Jahr nach Ablauf der Kontrollperiode verlängert werden kann; gefährliche Mängel sind unverzüglich zu beheben. Danach bestätigt der Installateur die Behebung, und das Kontrollorgan erstellt den Sicherheitsnachweis.",
   "geprueft": "2026-11-13",
-  "aktualisiert": "2026-11-13",
+  "aktualisiert": "2026-12-05",
   "veroeffentlicht": "2026-11-13",
   "produkte": [
    "faelligkeitsliste-kontrollen-elektro",
@@ -1709,8 +1730,9 @@
   "beschreibung": "Offerte für Elektroinstallationen erstellen: Aufbau, Positionen nach NPK, Sicherheitsnachweis, Regie, MWST und Excel-Tipps. Checkliste lesen.",
   "h1": "Offerte für Elektroinstallationen erstellen: Aufbau, Positionen und Checkliste",
   "lead": "Eine Offerte für Elektroinstallationen beschreibt Leistung, Preis und Annahmen und sollte auch die Pflichten aus der NIV abbilden, von der Erstprüfung bis zum Sicherheitsnachweis. Dieser Ratgeber zeigt einen praktischen Aufbau, typische Positionen, den Umgang mit Excel und öffentlichen Aufträgen sowie eine Checkliste vor dem Versand.",
+  "kurzantwort": "Eine Offerte für Elektroinstallationen enthält Kopf, Ausgangslage, Positionen mit Menge, Einheit, Einheitspreis und Total, Kontrollen und Dokumentation, Regiearbeiten, nicht enthaltene Leistungen, Annahmen, Total mit Mehrwertsteuer sowie Konditionen. Schlusskontrolle und Sicherheitsnachweis nach NIV gehören als Leistung hinein. Liegt der Anfrage ein Leistungsverzeichnis nach NPK bei, füllen Sie dieses aus, für private Offerten ohne Vorgabe ist keine gesetzliche Form ersichtlich.",
   "geprueft": "2026-11-13",
-  "aktualisiert": "2026-11-13",
+  "aktualisiert": "2026-12-05",
   "veroeffentlicht": "2026-11-13",
   "produkte": [
    "materialliste-elektro",
@@ -1804,8 +1826,9 @@
   "beschreibung": "SIA 102 Phasen von der strategischen Planung bis zum Abschluss: Teilphasen 11 bis 62, Grundleistungen, Leistungstabelle und Revision. Jetzt lesen.",
   "h1": "SIA-Phasen nach SIA 102: welche Leistungen gehören in welche Phase?",
   "lead": "Die SIA-Phasen gliedern ein Bauvorhaben von der strategischen Planung bis zur Bewirtschaftung in sechs Phasen und zwölf Teilphasen. Dieser Überblick zeigt nach SIA 102, SIA 112 und dem KBOB-Planervertrag, was in welche Teilphase gehört, was Grundleistungen sind und was die laufende Revision ändern soll.",
+  "kurzantwort": "Nach SIA 112 und SIA 102/2020 gliedert sich ein Bauvorhaben in sechs Phasen: 1 Strategische Planung, 2 Vorstudien, 3 Projektierung (Vorprojekt, Bauprojekt, Bewilligungsverfahren), 4 Ausschreibung, 5 Realisierung (Ausführungsprojekt, Ausführung, Inbetriebnahme) und 6 Bewirtschaftung, mit den Teilphasen 11 bis 62. Die Phasen 3 bis 5 beschreibt die SIA 102 mit Grundleistungen, Leistungen der Phasen 1, 2 und 6 sind besonders zu vereinbaren.",
   "geprueft": "2026-11-13",
-  "aktualisiert": "2026-11-13",
+  "aktualisiert": "2026-12-05",
   "veroeffentlicht": "2026-11-13",
   "produkte": [
    "zeiterfassung-sia-phasen",
@@ -1891,8 +1914,9 @@
   "beschreibung": "Honorarberechnung nach SIA 102: Zeitaufwand, Pauschale, altes Baukostenmodell, Nebenkosten, MWST und Teuerung, mit Anleitung zur Offerte. Jetzt lesen.",
   "h1": "Architektenhonorar nach SIA 102 berechnen: wie funktioniert die Honorarermittlung?",
   "lead": "Eine verbindliche Honorarformel des SIA gibt es seit dem Rückzug der Berechnung nach Baukosten nicht mehr. Dieser Ratgeber zeigt nach den Empfehlungen der KBOB und den Unterlagen des SIA, welche Honorierungsarten üblich sind, wie das alte Modell funktionierte und wie Sie eine Honorarofferte Schritt für Schritt aufbauen.",
+  "kurzantwort": "Eine verbindliche Honorarformel nach SIA 102 gibt es nicht mehr, denn die Berechnung nach aufwandbestimmenden Baukosten (Art. 7 der Ausgabe 2014) musste nach einer Intervention der WEKO zurückgezogen werden. Das Honorar wird heute vereinbart, laut KBOB nach effektivem Zeitaufwand mit Kostendach, als Festpreis (Pauschale oder Globale) oder nach einem individuell vereinbarten Modell. Nebenkosten werden in der Regel gesondert vergütet.",
   "geprueft": "2026-11-13",
-  "aktualisiert": "2026-11-13",
+  "aktualisiert": "2026-12-05",
   "veroeffentlicht": "2026-11-13",
   "produkte": [
    "honorarofferte-sia-102",
@@ -1978,8 +2002,9 @@
   "beschreibung": "KBOB-Stundenansätze 2026: warum es keine festen Beträge gibt, Kategorien A bis G, Nebenkosten, Teuerung SIA 126 und Planervertrag. Überblick lesen.",
   "h1": "KBOB-Stundenansätze und Honorarempfehlungen: was gilt bei Aufträgen der öffentlichen Hand?",
   "lead": "Die KBOB veröffentlicht jedes Jahr Empfehlungen zur Honorierung von Planerinnen und Planern. Dieser Ratgeber zeigt nach der Ausgabe 2026, was zu Stundenansätzen, Kategorien, Nebenkosten und Teuerung darin steht, was der KBOB-Planervertrag regelt und worauf Architekturbüros bei Angeboten an die öffentliche Hand achten.",
+  "kurzantwort": "Feste KBOB-Stundenansätze gibt es 2026 nicht: Laut den Empfehlungen 2026 werden die Ansätze im freihändigen Verfahren auftragsbezogen verhandelt, und die einzelnen Beschaffungsstellen können eigene Höchstansätze vorgeben. Im offenen, selektiven und im Einladungsverfahren ergeben sich die Honorare aus dem Wettbewerb unter den Anbietenden. Abgerechnet wird nach den Kategorien A bis G mit je drei Stufen, massgebend ist die Funktion im Auftrag.",
   "geprueft": "2026-11-13",
-  "aktualisiert": "2026-11-13",
+  "aktualisiert": "2026-12-05",
   "veroeffentlicht": "2026-11-13",
   "produkte": [
    "honorarofferte-sia-102",
@@ -2061,8 +2086,9 @@
   "beschreibung": "Bausitzung leiten, Bausitzungsprotokoll schreiben, offene Pendenzen nachführen: Traktanden, Inhalte und Verbindlichkeit nach OR. Anleitung lesen.",
   "h1": "Bausitzung und Bausitzungsprotokoll: wie führen Sie Protokoll und Pendenzenliste verbindlich?",
   "lead": "Eine gute Bausitzung endet mit einem Bausitzungsprotokoll, das Beschlüsse festhält, und einer Pendenzenliste, in der jede offene Pendenz eine verantwortliche Person und einen Termin hat. Diese Anleitung zeigt Traktanden und Inhalte nach den Vorgaben öffentlicher Bauherren und erklärt, was das Obligationenrecht zur Verbindlichkeit von Bauprotokollen sagt.",
+  "kurzantwort": "Ein verbindliches Bausitzungsprotokoll hält Datum, Teilnehmende, klar gekennzeichnete Beschlüsse und eine Pendenzenliste fest, in der jede Pendenz eine verantwortliche Person oder Firma und einen Termin hat. Ein Gesetz zu Ablauf oder Inhalt gibt es nicht, massgebend sind Werkvertrag und Vorgaben der Bauherrschaft. Haben die Parteien Schriftlichkeit vorbehalten, wird vermutet, dass sie vorher nicht gebunden sein wollen (Art. 16 OR).",
   "geprueft": "2026-11-13",
-  "aktualisiert": "2026-11-24",
+  "aktualisiert": "2026-12-05",
   "veroeffentlicht": "2026-11-13",
   "produkte": [
    "protokoll-pendenzen",
@@ -2139,8 +2165,9 @@
   "beschreibung": "Subunternehmer beauftragen: wann der Erstunternehmer nach Entsendegesetz haftet und welche Dokumente den Sorgfaltsnachweis stützen. Checkliste lesen.",
   "h1": "Subunternehmer beauftragen: wie weisen Sie die Sorgfalt bei der Solidarhaftung nach?",
   "lead": "Wer im Bauhaupt- oder Baunebengewerbe einen Subunternehmer beauftragt, kann als Erstunternehmer solidarisch haften, wenn dieser die minimalen Lohn- und Arbeitsbedingungen nicht einhält. Befreien kann er sich mit dem Nachweis der gebotenen Sorgfalt. Dieser Ratgeber zeigt nach Entsendegesetz, Entsendeverordnung und SECO, welche Dokumente und Vorkehrungen dazugehören.",
+  "kurzantwort": "Der Erstunternehmer im Bauhaupt- und Baunebengewerbe befreit sich von der Solidarhaftung, wenn er nachweist, dass er bei jeder Weitervergabe die gebotene Sorgfalt angewendet hat, namentlich indem er sich die Einhaltung der Lohn- und Arbeitsbedingungen mit Dokumenten und Belegen glaubhaft darlegen lässt (Art. 5 Abs. 3 EntsG). Laut SECO gehören dazu auch vertragliche Vorkehrungen und organisatorische Massnahmen, denn Dokumente allein genügen nicht in jedem Fall.",
   "geprueft": "2026-11-13",
-  "aktualisiert": "2026-11-24",
+  "aktualisiert": "2026-12-05",
   "veroeffentlicht": "2026-11-13",
   "produkte": [
    "subunternehmer-dossier-bau"
@@ -2220,8 +2247,9 @@
   "beschreibung": "Leistungsverzeichnis nach NPK lesen und offerieren: Aufbau, Version, R-Positionen, Mauerwerk nach NPK 314, Regeln der SIA 118 und des BöB. Anleitung lesen.",
   "h1": "Leistungsverzeichnis nach NPK: wie lesen und offerieren Bauunternehmen richtig?",
   "lead": "Ein Leistungsverzeichnis nach NPK folgt einer festen Systematik mit Kapiteln, Bedingungen und Normpositionen. Wer sie kennt, kalkuliert schneller und vermeidet Angebote, die nicht vergleichbar sind. Diese Anleitung zeigt nach den Unterlagen von CRB und KBOB, wie Sie ein Leistungsverzeichnis lesen, am Beispiel Mauerwerk prüfen und regelkonform offerieren.",
+  "kurzantwort": "Ein Leistungsverzeichnis nach NPK besteht aus Kostengrundlagen (Kapitel 103), Regiearbeiten (Kapitel 111) und den Kapiteln der Arbeitsgattungen mit Positionen, Menge, Einheit, Preis und Betrag; eine Kennzeichnung wie «314 D/13 (V’25)» nennt Kapitel, Ausgabe und Versionsjahr. Reservepositionen sollten Sie besonders genau lesen. Gilt die Norm SIA 118, ändern Sie das Leistungsverzeichnis nicht, sondern reichen Bemerkungen und Unternehmervarianten gesondert ein (Art. 15 Abs. 3 SIA 118).",
   "geprueft": "2026-11-13",
-  "aktualisiert": "2026-11-13",
+  "aktualisiert": "2026-12-05",
   "veroeffentlicht": "2026-11-13",
   "produkte": [
    "leistungsverzeichnis-import-bau",
@@ -2302,8 +2330,9 @@
   "beschreibung": "Was Pflegeheime und Spitex nach Arbeitsgesetz erfassen müssen: Pausen, Sonderregeln, Wegzeit, mobile Erfassung, 5 Jahre Aufbewahrung. Jetzt lesen.",
   "h1": "Arbeitszeiterfassung in Pflegeheim und Spitex: was verlangt das Arbeitsgesetz?",
   "lead": "Pflegeheime und Spitex-Organisationen müssen die Arbeitszeit ihrer Mitarbeitenden so erfassen, dass Beginn, Pausen und Ende für jede Person nachvollziehbar sind. Dieser Ratgeber zeigt nach Arbeitsgesetz und den Wegleitungen des SECO, welche Angaben nötig sind, welche Sonderregeln für Heime und Spitex gelten und welche Formen der Zeiterfassung zulässig sind, auch mobil unterwegs.",
+  "kurzantwort": "Pflegeheime und Spitex-Organisationen, die dem Arbeitsgesetz unterstehen, müssen für jede Person die tägliche und wöchentliche Arbeitszeit mit ihrer Lage, Pausen ab einer halben Stunde, Ruhetage und Zuschläge erfassen (Art. 46 ArG, Art. 73 ArGV 1). Zulässig sind Papier, Tabellen, ein Schichtplan mit dokumentierten Abweichungen oder das Smartphone. Die Unterlagen sind mindestens fünf Jahre nach Ablauf ihrer Gültigkeit aufzubewahren.",
   "geprueft": "2026-11-13",
-  "aktualisiert": "2026-11-24",
+  "aktualisiert": "2026-12-05",
   "veroeffentlicht": "2026-11-13",
   "produkte": [
    "arbeitszeit-pflege",
@@ -2416,8 +2445,9 @@
   "beschreibung": "Was Heim und Spitex bei Pflegedokumentation, Auskunft an Angehörige und Dokumentenversand nach DSG und Berufsgeheimnis beachten. Checkliste lesen.",
   "h1": "Datenschutz in der Pflege: was gilt für Pflegedokumentation und die Weitergabe von Gesundheitsdaten?",
   "lead": "Pflegeheime und Spitex-Organisationen bearbeiten Gesundheitsdaten, die das Datenschutzgesetz besonders schützt und die unter das Berufsgeheimnis fallen. Dieser Ratgeber zeigt nach DSG, Strafgesetzbuch, ZGB und Stellungnahmen von EDÖB und kantonalen Stellen, wer Einsicht erhält, was an Angehörige, Ärzte und Versicherer gehen darf und wie Dokumente sicher versendet werden.",
+  "kurzantwort": "Gesundheitsdaten in Pflegeheim und Spitex sind besonders schützenswert (Art. 5 Bst. c DSG) und unterstehen dem Berufsgeheimnis, das seit dem 1. Februar 2020 ausdrücklich auch Pflegefachpersonen erfasst (Art. 321 StGB). Eine Weitergabe an Angehörige, Ärzte oder Versicherer braucht einen Rechtfertigungsgrund, in der Regel die Einwilligung der betroffenen Person. Pflegeberichte per E-Mail verlangen laut EDÖB Sicherheitsvorkehrungen wie eine Verschlüsselung.",
   "geprueft": "2026-11-13",
-  "aktualisiert": "2026-11-13",
+  "aktualisiert": "2026-12-05",
   "veroeffentlicht": "2026-11-13",
   "produkte": [
    "besichtigung-pflegeheim",
@@ -2510,8 +2540,9 @@
   "beschreibung": "Pflegebedarf, Heimwahl, Patientenverfügung, Heimvertrag, Kosten, Ergänzungsleistungen: was vor dem Eintritt ins Pflegeheim zu klären ist. Checkliste lesen.",
   "h1": "Eintritt ins Pflegeheim: welche Unterlagen, Abklärungen und Kosten sind zu klären?",
   "lead": "Vor dem Eintritt ins Pflegeheim sind Pflegebedarf, Vertretung, Heimvertrag und Finanzierung zu klären, oft unter Zeitdruck. Dieser Ratgeber zeigt nach Bundesrecht und den Merkblättern von AHV/IV, BAG und den Kantonen Basel-Stadt und Zürich, wie der Ablauf aussieht, wer welche Kosten trägt und welche Unterlagen bereitliegen sollten.",
+  "kurzantwort": "Vor dem Eintritt ins Pflegeheim sind Pflegebedarf, Vertretung, Heimvertrag und Finanzierung zu klären. Die Krankenversicherung zahlt je nach Pflegestufe 9.60 bis 115.20 Franken pro Tag (Art. 7a Abs. 3 KLV), die Bewohnerin oder der Bewohner höchstens 20 Prozent des höchsten Beitrags und die öffentliche Hand den Rest der Pflegekosten, während Pension und Betreuung in der Regel selbst zu tragen sind. Ergänzungsleistungen sollten Sie früh anmelden.",
   "geprueft": "2026-11-13",
-  "aktualisiert": "2026-11-13",
+  "aktualisiert": "2026-12-05",
   "veroeffentlicht": "2026-11-13",
   "produkte": [
    "besichtigung-pflegeheim"
@@ -2607,8 +2638,9 @@
   "beschreibung": "Welche Anrufe die Arztpraxis anders lösen kann und was für Telefonservice und Callcenter gilt: Berufsgeheimnis, nDSG. Checkliste lesen.",
   "h1": "Praxistelefon entlasten: Welche Anliegen lassen sich anders lösen?",
   "lead": "Das Praxistelefon entlasten, ohne Patientinnen und Patienten zu verlieren: Das gelingt, wenn allgemeine Fragen und Terminwünsche einen anderen Weg finden und dringende Anliegen sicher beim Praxisteam ankommen. Dieser Ratgeber zeigt, was sich verlagern lässt und was bei einem externen Telefonservice oder Callcenter für Arztpraxen nach Berufsgeheimnis und Datenschutzgesetz gilt.",
+  "kurzantwort": "Allgemeine Fragen zu Öffnungszeiten, Ferien und Anfahrt sowie Terminwünsche ohne Dringlichkeit lassen sich auf Website, Ansage und ein verschlüsselt übermitteltes Formular verlagern; dringende Anliegen und medizinische Fragen bleiben beim Praxisteam. Ansage und Website nennen immer den Notfalldienst und wann 144 zu wählen ist. Ein externer Telefonservice ist nur zulässig, wenn keine Geheimhaltungspflicht entgegensteht (Art. 9 DSG).",
   "geprueft": "2026-11-13",
-  "aktualisiert": "2026-11-13",
+  "aktualisiert": "2026-12-05",
   "veroeffentlicht": "2026-11-13",
   "produkte": [
    "online-terminanfrage-arztpraxis",
@@ -2705,8 +2737,9 @@
   "beschreibung": "Tiers garant, Verzug, Verzugszins, Verjährung und Betreibung: wie eine Arztpraxis korrekt mahnt und wann das Berufsgeheimnis zählt. Jetzt lesen.",
   "h1": "Unbezahlte Arztrechnung: Wie mahnt eine Praxis korrekt?",
   "lead": "Bleibt eine Arztrechnung unbezahlt, gelten zuerst die Regeln des Obligationenrechts zu Mahnung, Verzug und Verjährung. Vor einer Betreibung kommt in der Arztpraxis ein Schritt dazu, den die meisten anderen Betriebe nicht kennen: das Berufsgeheimnis. Dieser Ratgeber zeigt den Weg von der Zahlungserinnerung bis zum Zahlungsbefehl.",
+  "kurzantwort": "Eine Praxis mahnt eine unbezahlte Arztrechnung mit Rechnungsnummer, Betrag und neuer Frist, aber ohne Angaben zur Behandlung; die Mahnung setzt in Verzug, der Verzugszins beträgt fünf Prozent pro Jahr (Art. 102 und 104 OR). Vor einer Betreibung braucht es wegen des Berufsgeheimnisses in der Regel die Einwilligung der Person oder eine Entbindung durch die kantonale Aufsichtsbehörde. Die Forderung verjährt nach fünf Jahren.",
   "geprueft": "2026-11-13",
-  "aktualisiert": "2026-11-13",
+  "aktualisiert": "2026-12-05",
   "veroeffentlicht": "2026-11-13",
   "produkte": [
    "mahnentwurf-arztpraxis"
@@ -2806,8 +2839,9 @@
   "beschreibung": "SMS oder E-Mail zur Terminerinnerung, Recall-Verfahren und Self Check-in: was EDÖB, DSG und FMH für Arztpraxen verlangen. Checkliste lesen.",
   "h1": "Terminerinnerung per SMS oder E-Mail: Was erlaubt der Datenschutz?",
   "lead": "Eine Terminerinnerung per SMS oder E-Mail scheint harmlos, doch in der Arztpraxis kann schon ein Termin auf die Gesundheit schliessen lassen. Dieser Ratgeber zeigt, was der EDÖB, das Datenschutzgesetz und die FMH für Erinnerungen, das Recall-Verfahren in der Arztpraxis, den Self Check-in und die papierlose Praxis verlangen.",
+  "kurzantwort": "Eine Arztpraxis darf per SMS oder E-Mail an Termine erinnern, wenn der Kanal gesichert ist oder die Patientin über die Risiken informiert wurde und freiwillig zugestimmt hat, etwa mit einem eigenen Kästchen pro Kanal. Die Nachricht enthält nur Datum, Uhrzeit und einen Kontakt zum Verschieben, keine Diagnose oder Behandlung (Art. 6 Abs. 2 DSG). Die Einwilligung ist jederzeit ohne Begründung widerrufbar.",
   "geprueft": "2026-11-13",
-  "aktualisiert": "2026-11-13",
+  "aktualisiert": "2026-12-05",
   "veroeffentlicht": "2026-11-13",
   "produkte": [
    "online-terminanfrage-arztpraxis",
@@ -2908,8 +2942,9 @@
   "beschreibung": "Was gehört in den Laborauftrag, wer verantwortet was bei der Sonderanfertigung, und wie erfassen Sie ihn digital und sicher? Checkliste lesen.",
   "h1": "Laborauftrag in der Zahnarztpraxis: was gehört hinein und wie erfassen Sie ihn digital?",
   "lead": "Der Laborauftrag ist die schriftliche Verordnung, nach der das Dentallabor eine Sonderanfertigung herstellt. Dieser Ratgeber zeigt nach der Medizinprodukteverordnung und den Merkblättern von Swissmedic, welche Angaben in den Laborauftrag gehören, wer wofür verantwortlich ist und worauf Sie beim digitalen Laborauftrag achten.",
+  "kurzantwort": "In den Laborauftrag gehören verordnende Person und Praxis, ein eindeutiger Bezug zur Patientin oder zum Patienten wie eine Fall-Nummer, Art der Arbeit mit Zahnnummern, Material, Farbe, Beilagen, Termine und die Freigabe. Er ist die schriftliche Verordnung der Sonderanfertigung: Die Praxis verantwortet Auslegung und Zweckbestimmung, das Labor die Sicherheits- und Leistungsanforderungen. Digital übermitteln Sie ihn nur gesichert, etwa verschlüsselt.",
   "geprueft": "2026-11-13",
-  "aktualisiert": "2026-11-13",
+  "aktualisiert": "2026-12-05",
   "veroeffentlicht": "2026-11-13",
   "produkte": [
    "laborauftrag-zahnarztpraxis"
@@ -3001,8 +3036,9 @@
   "beschreibung": "Wie oft erinnern, welcher Kanal ist erlaubt und wann braucht es eine Einwilligung? Recall-Verfahren nach SSO, EDÖB und DSG Schritt für Schritt lesen.",
   "h1": "Recall in der Zahnarztpraxis: wie oft erinnern und was gilt beim Datenschutz?",
   "lead": "Ein gutes Recall-Verfahren holt Patientinnen und Patienten rechtzeitig zur Kontrolle zurück, ohne mehr über sie zu verraten als nötig. Dieser Ratgeber zeigt, welche Intervalle die Qualitätsleitlinien der SSO nennen, welche Kanäle der EDÖB zulässt und wann eine Einwilligung nötig ist.",
+  "kurzantwort": "Einen einheitlichen Rhythmus gibt es nicht: Die Qualitätsleitlinien der SSO nennen in der Parodontologie je nach Risiko Recall-Sitzungen alle drei bis zwölf Monate und bei Implantaten mindestens eine jährliche Kontrolle; das Intervall legt die behandelnde Person fest. Per gewöhnlicher SMS oder unverschlüsselter E-Mail geht der Recall nach dem EDÖB nur nach Information über die Risiken und mit freiwilliger Zustimmung. Diagnose und Behandlung gehören nicht in die Nachricht.",
   "geprueft": "2026-11-13",
-  "aktualisiert": "2026-11-13",
+  "aktualisiert": "2026-12-05",
   "veroeffentlicht": "2026-11-13",
   "produkte": [
    "terminerinnerung-recall-zahnarztpraxis",
@@ -3103,8 +3139,9 @@
   "beschreibung": "Was gehört in einen Kostenvoranschlag beim Zahnarzt, wann verlangen Krankenkasse, IV oder Sozialhilfe ihn vorher und was gilt bei Mehrkosten? Jetzt lesen.",
   "h1": "Kostenvoranschlag beim Zahnarzt: was muss er enthalten und wann ist er nötig?",
   "lead": "Ein Kostenvoranschlag zeigt vor der Behandlung, was sie voraussichtlich kostet, und ist für manche Kostenträger Voraussetzung für die Zahlung. Dieser Ratgeber zeigt nach Standesordnung und Tarif der SSO, dem Krankenversicherungsrecht und dem Beispiel des Kantons Zürich, was hineingehört und wann er vorher eingereicht werden muss.",
+  "kurzantwort": "Eine allgemeine gesetzliche Pflicht nennen die geprüften Quellen nicht, doch SSO-Mitglieder müssen über Befund, Behandlung und Kosten informieren und bei absehbar mehr als 15 Prozent Mehrkosten umgehend orientieren (Art. 7 Standesordnung). Vorher nötig ist ein Kostenvoranschlag je nach Fall bei Krankenkasse, IV, Ergänzungsleistungen oder Sozialhilfe. Hinein gehören Behandlungsplan, Tarifpositionen mit Taxpunkten und Taxpunktwert, Laborkosten als eigener Posten und Alternativen.",
   "geprueft": "2026-11-13",
-  "aktualisiert": "2026-11-13",
+  "aktualisiert": "2026-12-05",
   "veroeffentlicht": "2026-11-13",
   "produkte": [
    "praxis-textbausteine",
@@ -3193,8 +3230,9 @@
   "beschreibung": "Meldepflicht, kleiner Unterhalt, Mietzinsminderung und Fristen nach OR: was Mieterschaft und Verwaltung bei einem Schaden tun müssen. Anleitung lesen.",
   "h1": "Schaden in der Mietwohnung: wer muss was wann melden und beheben?",
   "lead": "Die Mieterschaft muss Mängel melden, kleine Reparaturen selbst erledigen und den Rest der Vermieterschaft überlassen. So regelt es das Obligationenrecht. Dieser Ratgeber zeigt, was nach Gesetz und nach den Gerichten des Kantons Zürich gilt, und wie eine Verwaltung eine Schadenmeldung Schritt für Schritt bearbeitet.",
+  "kurzantwort": "Die Mieterschaft muss alle Mängel melden, die sie nicht selbst zu beseitigen hat (Art. 257g OR), und kleine Reinigungen und Ausbesserungen selbst bezahlen (Art. 259 OR); Schlichtungsbehörden und Mietgerichte im Kanton Zürich orientieren sich an etwa 150 Franken pro Reparatur. Mittlere und schwere Mängel behebt die Vermieterschaft innert angemessener Frist (Art. 259a OR). Hat die Mieterschaft den Schaden verursacht, muss sie dafür aufkommen.",
   "geprueft": "2026-11-13",
-  "aktualisiert": "2026-11-13",
+  "aktualisiert": "2026-12-05",
   "veroeffentlicht": "2026-11-13",
   "produkte": [
    "schadenmeldung-triage",
@@ -3291,8 +3329,9 @@
   "beschreibung": "Wohnungsabnahme nach Art. 267a OR: Übergabeprotokoll, normale Abnützung, Mängelrüge innert Tagen, digital und per E-Mail, Kaution. Checkliste lesen.",
   "h1": "Wohnungsabnahme und Übergabeprotokoll: wie laufen Ablauf, Mängelrüge und Fristen?",
   "lead": "Bei der Rückgabe einer Mietwohnung muss die Verwaltung den Zustand prüfen und Mängel sofort rügen, sonst verliert sie ihre Ansprüche. Dieser Ratgeber zeigt nach Obligationenrecht, den Gerichten des Kantons Zürich und dem Mieterverband, was ins Übergabeprotokoll gehört, was «sofort» heisst und ob ein digitales Protokoll genügt.",
+  "kurzantwort": "Bei der Rückgabe prüft die Verwaltung den Zustand und muss Mängel, für die die Mieterschaft einzustehen hat, sofort und konkret rügen, sonst verliert sie ihre Ansprüche (Art. 267a OR). Das Mietgericht Zürich geht in einem nicht rechtskräftigen Urteil vom 5. März 2026 in der Regel von zwei bis drei Werktagen aus. Das Übergabeprotokoll ist nicht vorgeschrieben und darf digital sein, die Rüge auch per E-Mail mit nachgewiesenem Zugang.",
   "geprueft": "2026-11-13",
-  "aktualisiert": "2026-11-13",
+  "aktualisiert": "2026-12-05",
   "veroeffentlicht": "2026-11-13",
   "produkte": [
    "uebergabeprotokoll",
@@ -3377,8 +3416,9 @@
   "beschreibung": "Welche Nachweise eine Verwaltung verlangen darf und wie lange die Mieterakte aufbewahrt wird, nach DSG, OR und EDÖB. Mit Checkliste. Jetzt lesen.",
   "h1": "Mieterakte: welche Unterlagen darf die Verwaltung erheben und wie lange aufbewahren?",
   "lead": "Ausweiskopie, Lohnausweis, Kaution, Protokolle: Eine Mieterakte sammelt viele Personendaten. Dieser Ratgeber zeigt nach Datenschutzgesetz, Obligationenrecht und dem Merkblatt des EDÖB, welche Nachweise eine Verwaltung wann verlangen darf und woran sie die Aufbewahrungsfristen festmacht.",
+  "kurzantwort": "Von allen Bewerbenden darf die Verwaltung eine Kopie des Betreibungsregisterauszugs verlangen, weitere Nachweise wie Ausweiskopie, Einkommensbelege oder Bankverbindung nach dem EDÖB erst von der ausgewählten Person. Eine einheitliche Aufbewahrungsfrist gibt es nicht: Daten sind zu vernichten oder zu anonymisieren, sobald sie für den Zweck nicht mehr nötig sind (Art. 6 DSG). Anhaltspunkte sind fünf Jahre Verjährung für Mietzinsforderungen und zehn Jahre für Buchungsbelege.",
   "geprueft": "2026-11-13",
-  "aktualisiert": "2026-11-13",
+  "aktualisiert": "2026-12-05",
   "veroeffentlicht": "2026-11-13",
   "produkte": [
    "besichtigungstermine-mietobjekt",
@@ -3460,8 +3500,9 @@
   "beschreibung": "Website für einen Verein erstellen: welche Inhalte, wer sie pflegt, wann Impressum und Datenschutzerklärung nötig sind. Anleitung lesen.",
   "h1": "Website für einen Verein erstellen: was braucht es praktisch und rechtlich?",
   "lead": "Eine Website für Vereine soll Mitgliedern und Interessierten die wichtigsten Fragen beantworten und auch nach einem Vorstandswechsel aktuell bleiben. Dieser Ratgeber zeigt, welche Inhalte auf die Homepage eines Vereins gehören, wann ein Impressum nötig ist und was die Datenschutzerklärung nach Art. 19 DSG enthalten muss.",
+  "kurzantwort": "Eine Vereinswebsite braucht praktisch wenige feste Bereiche: Startseite, Anlässe, Mitglied werden, Vorstand und Kontakt, Dokumente wie die Statuten sowie Rechtliches, gepflegt von mindestens zwei Personen. Rechtlich ist eine Datenschutzerklärung nach Art. 19 DSG nötig, sobald die Website Personendaten beschafft, etwa über ein Formular. Ein Impressum verlangt Art. 3 Abs. 1 lit. s UWG, wenn der Verein online Waren, Werke oder Leistungen anbietet.",
   "geprueft": "2026-11-13",
-  "aktualisiert": "2026-11-13",
+  "aktualisiert": "2026-12-05",
   "veroeffentlicht": "2026-11-13",
   "produkte": [
    "website-fuer-vereine",
@@ -3546,8 +3587,9 @@
   "beschreibung": "Generalversammlung im Verein nach ZGB: wer einberuft, welche Frist gilt, Traktanden, Mehrheiten, Protokoll und Anfechtung. Checkliste lesen.",
   "h1": "Generalversammlung im Verein: wie laden Sie richtig ein und fassen gültige Beschlüsse?",
   "lead": "Die Generalversammlung ist das oberste Organ des Vereins. Das ZGB regelt nur wenige Punkte fest, vieles bestimmen die Statuten. Dieser Ratgeber zeigt, wer einberuft, welche Einladungsfrist gilt, warum jedes Traktandum angekündigt sein muss und worauf es bei Beschlüssen und Protokoll ankommt.",
+  "kurzantwort": "Der Vorstand beruft die Generalversammlung nach den Statuten ein (Art. 64 Abs. 2 ZGB); eine feste Einladungsfrist nennt das ZGB nicht, und verlangt ein Fünftel der Mitglieder eine Versammlung, muss sie stattfinden. Beschlossen werden darf nur über gehörig angekündigte Traktanden, ausser die Statuten gestatten es ausdrücklich (Art. 67 Abs. 3 ZGB). Es gilt die Mehrheit der Stimmen der anwesenden Mitglieder, sofern die Statuten nichts anderes bestimmen.",
   "geprueft": "2026-11-13",
-  "aktualisiert": "2026-11-13",
+  "aktualisiert": "2026-12-05",
   "veroeffentlicht": "2026-11-13",
   "produkte": [
    "umfragen-abstimmungen",
@@ -3625,8 +3667,9 @@
   "beschreibung": "Newsletter im Verein versenden: wann es eine Einwilligung braucht, wie die Abmeldung funktioniert und was UWG und DSG verlangen. Checkliste lesen.",
   "h1": "Newsletter im Verein versenden: wie regeln Sie Einwilligung, Abmeldung und Datenschutz?",
   "lead": "Ein Newsletter hält Mitglieder, Gönner und Interessierte auf dem Laufenden. Damit er rechtlich sauber ist, müssen Einwilligung, Absender und Abmeldung stimmen. Dieser Ratgeber erklärt, was das UWG und das Datenschutzgesetz für den Vereinsnewsletter verlangen, und endet mit einer Checkliste für den ersten Versand.",
+  "kurzantwort": "Für einen werbenden Vereinsnewsletter per E-Mail verlangt Art. 3 Abs. 1 lit. o UWG eine vorherige Einwilligung, einen korrekten Absender und in jeder Nachricht einen Hinweis auf eine problemlose Abmeldemöglichkeit. Ob ein Newsletter Werbung ist, hängt vom Inhalt ab; am einfachsten holen Sie immer eine Einwilligung ein. Ein Versanddienst ist in der Regel Auftragsbearbeiter nach Art. 9 DSG, für die USA gilt Art. 16 DSG.",
   "geprueft": "2026-11-13",
-  "aktualisiert": "2026-11-13",
+  "aktualisiert": "2026-12-05",
   "veroeffentlicht": "2026-11-13",
   "produkte": [
    "newsletter",
@@ -3711,8 +3754,9 @@
   "beschreibung": "60 Tage nach der Abrechnungsperiode, Quartal, Semester oder Jahr, Fristverlängerung und 4 Prozent Verzugszins: Überblick und Checkliste lesen.",
   "h1": "MWST-Abrechnung: welche Fristen gelten und wie überwacht man sie?",
   "lead": "Wann ist die MWST-Abrechnung fällig, welche Abrechnungsperiode gilt und was kostet eine verspätete Zahlung? Dieser Überblick fasst zusammen, was das Mehrwertsteuergesetz und die ESTV zu Perioden, Fristen, Fristverlängerung und Verzugszins sagen, mit einer Checkliste für die Fristenüberwachung im Treuhandbüro.",
+  "kurzantwort": "Die MWST-Abrechnung ist innert 60 Tagen nach Ablauf der Abrechnungsperiode unaufgefordert einzureichen und die Steuer in derselben Frist zu bezahlen (Art. 71 und 86 MWSTG), für das 1. Quartal also bis 31. Mai. Abgerechnet wird grundsätzlich vierteljährlich, mit Saldosteuersätzen halbjährlich. Bei verspäteter Zahlung ist ohne Mahnung ein Verzugszins geschuldet, laut ESTV für 2027 weiterhin 4.00 Prozent.",
   "geprueft": "2026-11-13",
-  "aktualisiert": "2026-11-13",
+  "aktualisiert": "2026-12-05",
   "veroeffentlicht": "2026-11-13",
   "produkte": [
    "fristenkalender-belegeingang-treuhand",
@@ -3793,8 +3837,9 @@
   "beschreibung": "Fristerstreckung für Mandanten in Basel-Landschaft, Zürich und Bern: Fristen, Gebühren, Sammelgesuche und Online-Wege. Überblick und Ablauf lesen.",
   "h1": "Fristerstreckung für die Steuererklärung: wie läuft sie für Treuhandbüros?",
   "lead": "Wie beantragt ein Treuhandbüro die Fristerstreckung für die Steuererklärung seiner Mandantinnen und Mandanten? Die Regeln sind kantonal. Dieser Überblick zeigt, was Basel-Landschaft, Zürich und Bern zu Fristen, Gebühren und Sammelgesuchen festhalten, mit einem Ablauf für das Büro.",
+  "kurzantwort": "Die Regeln sind kantonal, doch in Basel-Landschaft, Zürich und Bern kann ein Treuhandbüro die Frist für mehrere Mandate auf einmal verlängern: mit der CSV-Vorlage «Massenfristen», als Sammelgesuch über das Treuhand-Register oder mit der Sammel-Fristverlängerung im BE-Login. In Basel-Landschaft sind zwei Monate über die aufgedruckte Frist gebührenfrei, darüber kostet es 40 Franken. In Zürich muss das Gesuch vor Fristablauf eingehen.",
   "geprueft": "2026-11-13",
-  "aktualisiert": "2026-11-13",
+  "aktualisiert": "2026-12-05",
   "veroeffentlicht": "2026-11-13",
   "produkte": [
    "fristenkalender-belegeingang-treuhand",
@@ -3879,8 +3924,9 @@
   "beschreibung": "Bank, Debitoren, Inventar, Löhne, MWST: welche Unterlagen das Treuhandbüro für den Jahresabschluss braucht, mit Bezug zum OR. Checkliste lesen.",
   "h1": "Jahresabschluss: welche Unterlagen braucht das Treuhandbüro vom Kunden?",
   "lead": "Welche Unterlagen braucht das Treuhandbüro, um den Jahresabschluss zu erstellen? Diese Checkliste ordnet Bank, offene Rechnungen, Inventar, Löhne und Mehrwertsteuer und zeigt, auf welche Vorgaben des Obligationenrechts sie zurückgehen. Dazu ein Ablauf, wie das Büro die Unterlagen einholt.",
+  "kurzantwort": "Für den Jahresabschluss braucht das Treuhandbüro Kontoauszüge und Saldobestätigungen per Stichtag, Listen der offenen Debitoren und Kreditoren, das gezählte und bewertete Inventar, Belege zu Anschaffungen, die Lohnunterlagen und die MWST-Abrechnungen. Die Jahresrechnung besteht aus Bilanz, Erfolgsrechnung und Anhang (Art. 958 Abs. 2 OR), der Bestand jeder Position ist durch Inventar oder anders nachzuweisen (Art. 958c Abs. 2 OR).",
   "geprueft": "2026-11-13",
-  "aktualisiert": "2026-11-13",
+  "aktualisiert": "2026-12-05",
   "veroeffentlicht": "2026-11-13",
   "produkte": [
    "unterlagen-erinnerung-treuhand",
@@ -3962,8 +4008,9 @@
   "beschreibung": "Schriftlich oder mündlich mit Hinweis? Die 14 Allergene, der korrekte Hinweis auf der Karte und eine Checkliste nach LIV und LGV. Jetzt lesen.",
   "h1": "Allergene im Restaurant: wie informieren Betriebe ihre Gäste korrekt?",
   "lead": "Restaurants, Hotels und Take-aways müssen ihre Gäste über 14 Allergene informieren, schriftlich oder mündlich mit einem gut sichtbaren schriftlichen Hinweis. Dieser Ratgeber zeigt nach LGV, LIV und den Unterlagen von BLV und Kantonalem Laboratorium Basel-Stadt, was gilt und wie Sie die Kommunikation mit den Gästen einrichten.",
+  "kurzantwort": "Restaurants, Hotels und Take-aways müssen ihre Gäste über die 14 Allergene nach Anhang 6 LIV informieren, schriftlich etwa in der Speisekarte oder mündlich. Für die mündliche Auskunft braucht es einen gut sichtbaren schriftlichen Hinweis, und die Informationen müssen dem Personal schriftlich vorliegen oder von einer fachkundigen Person unmittelbar erteilt werden können (Art. 5 Abs. 1 Bst. d LIV). Auf Spuren muss nicht hingewiesen werden.",
   "geprueft": "2026-11-13",
-  "aktualisiert": "2026-11-13",
+  "aktualisiert": "2026-12-05",
   "veroeffentlicht": "2026-11-13",
   "produkte": [
    "website-chatbot",
@@ -4052,8 +4099,9 @@
   "beschreibung": "Welche Daten der Meldeschein braucht und wohin er geht: Bundesrecht, Reform 2026 und die Regeln in Basel-Stadt, Schaffhausen und Zürich. Jetzt lesen.",
   "h1": "Gästemeldung im Hotel: welche Daten sind zu erfassen und wohin gehen sie?",
   "lead": "Beherbergungsbetriebe müssen ihre Gäste melden: ausländische Gäste nach Bundesrecht, je nach Kanton auch alle übrigen Gäste. Dieser Ratgeber zeigt, was AIG und VZAE verlangen, was der Bundesrat 2026 vorschlägt und wie Basel-Stadt, Schaffhausen und Zürich die Gästekontrolle regeln.",
+  "kurzantwort": "Ein Hotel meldet ausländische Gäste nach Art. 16 AIG der zuständigen kantonalen Behörde, je nach Kanton, etwa in Basel-Stadt oder Zürich, auch alle übrigen Gäste. Welche Daten der Meldeschein enthält, bestimmt der Kanton; Schaffhausen nennt unter anderem Ankunft, Abreise, Name, Geburtsdatum, Nationalität, Adresse und Ausweisnummer. Für andere Zwecke wie einen Newsletter sind die Voraussetzungen nach Art. 6 DSG separat zu klären.",
   "geprueft": "2026-11-13",
-  "aktualisiert": "2026-11-13",
+  "aktualisiert": "2026-12-05",
   "veroeffentlicht": "2026-11-13",
   "produkte": [
    "website-chatbot",
@@ -4142,8 +4190,9 @@
   "beschreibung": "Darf ein Restaurant oder Hotel eine No-Show-Gebühr verlangen? Was das OR zu Schadenersatz und Konventionalstrafe sagt, mit Checkliste. Jetzt lesen.",
   "h1": "No-Show und Stornierung bei Reservationen: was dürfen Restaurants und Hotels verlangen?",
   "lead": "Eine Reservation ist ein Vertrag, auch wenn sie am Telefon gemacht wurde. Ob ein Restaurant oder Hotel bei Nichterscheinen oder kurzfristiger Absage Geld verlangen darf, hängt vor allem davon ab, was vorher vereinbart wurde. Dieser Ratgeber erklärt die Regeln des Obligationenrechts und zeigt, wie Sie Annullationsbedingungen klar mitteilen.",
+  "kurzantwort": "Eine No-Show- oder Stornogebühr kann geschuldet sein, wenn sie vorher vereinbart wurde; als Konventionalstrafe kann ein Gericht übermässig hohe Beträge herabsetzen (Art. 163 Abs. 3 OR). Ohne Vereinbarung kommt Schadenersatz nach Art. 97 OR in Frage, und der Betrieb muss den Schaden belegen. Auch eine telefonische Reservation ist ein Vertrag, die Annullationsbedingungen sollten aber schriftlich mitgeteilt werden.",
   "geprueft": "2026-11-13",
-  "aktualisiert": "2026-11-13",
+  "aktualisiert": "2026-12-05",
   "veroeffentlicht": "2026-11-13",
   "produkte": [
    "mail-assistent",
@@ -4224,8 +4273,9 @@
   "beschreibung": "E-Mail, WhatsApp, Schul-App oder Brief? Welche Kanäle Schule und Kita für Elterninformation nutzen dürfen, nach kantonalen Leitfäden. Checkliste lesen.",
   "h1": "Elternkommunikation in Schule und Kita: Welche Kanäle sind datenschutzkonform?",
   "lead": "Schulen und Kitas informieren Eltern per Brief, E-Mail, Messenger oder Plattform. Welcher Kanal sich eignet, hängt davon ab, welche Daten fliessen und welches Datenschutzrecht gilt. Dieser Ratgeber fasst zusammen, was die Leitfäden der Kantone Basel-Landschaft und Thurgau und das Dossier von educa.ch dazu sagen.",
+  "kurzantwort": "Für Sachinformationen ohne Personendaten ist E-Mail an Eltern grundsätzlich unproblematisch, besondere Personendaten wie Angaben zur Gesundheit eines Kindes sollen aber nicht an private Adressen gehen. WhatsApp empfehlen Thurgau und Basel-Landschaft im Schulbereich ausdrücklich nicht, und Schul-Apps sind in Basel-Landschaft nur freiwillig mit Einwilligung zulässig. Massgebend ist die Vorgabe Ihres Kantons, für private Kitas in der Regel das Datenschutzgesetz des Bundes.",
   "geprueft": "2026-11-13",
-  "aktualisiert": "2026-11-13",
+  "aktualisiert": "2026-12-05",
   "veroeffentlicht": "2026-11-13",
   "produkte": [
    "umfragen-abstimmungen"
@@ -4301,8 +4351,9 @@
   "beschreibung": "Wann Schule und Kita Fotos von Kindern online zeigen dürfen, wer einwilligt, Widerruf und Formular nach kantonalen Merkblättern. Jetzt lesen.",
   "h1": "Fotos von Kindern auf der Schulwebsite: Wann braucht es eine Einwilligung?",
   "lead": "Fotos vom Sporttag oder vom Ausflug machen eine Schulwebsite lebendig. Sobald Kinder darauf erkennbar sind, braucht es in aller Regel eine Einwilligung. Dieser Ratgeber zeigt nach den Merkblättern der Kantone Solothurn, St. Gallen und Basel-Landschaft, wer einwilligen muss, was eine gültige Einwilligung ausmacht und wann es ohne geht.",
+  "kurzantwort": "Für Fotos, auf denen Kinder erkennbar sind, braucht eine Schule in aller Regel eine Einwilligung, weil es laut Solothurn und St. Gallen keine Rechtsgrundlage für die Publikation gibt. Einwilligen müssen die Eltern und, wenn das Kind urteilsfähig ist, auch das Kind selbst; St. Gallen geht von etwa 12 Jahren aus. Ohne Einwilligung zulässig sind nach St. Gallen Bilder von Menschenansammlungen oder Personen als Beiwerk.",
   "geprueft": "2026-11-13",
-  "aktualisiert": "2026-11-13",
+  "aktualisiert": "2026-12-05",
   "veroeffentlicht": "2026-11-13",
   "produkte": [
    "umfragen-abstimmungen"
@@ -4378,8 +4429,9 @@
   "beschreibung": "Elternumfrage planen, anonym durchführen und auswerten: Zweck, Rechtsgrundlage, Fragen, Information der Eltern und Ergebnisse. Anleitung lesen.",
   "h1": "Elternumfrage in Schule oder Kita durchführen: Anleitung von der Frage bis zur Auswertung",
   "lead": "Eine Elternumfrage zeigt, wie Familien zu Betreuungszeiten, Anlässen oder Angeboten stehen. Damit sie verwertbare Antworten liefert und den Datenschutz einhält, braucht sie eine klare Zuständigkeit, wenige gute Fragen und eine anonyme Auswertung. Diese Anleitung führt in sieben Schritten durch den Ablauf.",
+  "kurzantwort": "Eine Elternumfrage führen Sie in sieben Schritten durch: Zuständigkeit und Zweck klären, Rechtsgrundlage oder Einwilligung prüfen, möglichst anonym planen, wenige Fragen mit Auswahl statt Freitext formulieren, Eltern informieren, durchführen und auswerten. Anonym ist sie erst, wenn keinerlei Rückschlüsse auf Personen möglich sind. Umfragen des Elternrats oder einzelner Lehrpersonen stimmen Sie sinnvollerweise mit der Schulleitung ab.",
   "geprueft": "2026-11-13",
-  "aktualisiert": "2026-11-13",
+  "aktualisiert": "2026-12-05",
   "veroeffentlicht": "2026-11-13",
   "produkte": [
    "umfragen-abstimmungen"
@@ -4455,8 +4507,9 @@
   "beschreibung": "Regierapport-Vorlage gratis als PDF und Excel: was hineingehört, was die Unterschrift bewirkt, SIA 118 und häufige Fehler. Vorlage jetzt ansehen.",
   "h1": "Regierapport-Vorlage: gratis als PDF und Excel, mit Beispiel",
   "lead": "Ein Regierapport hält fest, welche Arbeit nach Aufwand geleistet und welches Material verbaut wurde. Hier finden Sie eine kostenlose Vorlage als PDF und Excel, ein ausgefülltes Beispiel und die wichtigsten Regeln zur Unterschrift, zu SIA 118 und zu den Ansätzen.",
+  "kurzantwort": "In einen Regierapport gehören Bezug zum Auftrag, wer die Arbeit angeordnet hat, Datum, Personen, Tätigkeit und Stunden, Material mit Menge, Ansätze aus Offerte oder Werkvertrag, Beilagen und beide Unterschriften; die Vorlage zum Herunterladen gibt es als PDF und Excel. Ein gegengezeichneter Rapport begründet laut Bundesgericht eine tatsächliche Vermutung für den ausgewiesenen Aufwand (4A_377/2021). Als Buchungsbeleg ist er zehn Jahre aufzubewahren.",
   "geprueft": "2026-11-16",
-  "aktualisiert": "2026-11-16",
+  "aktualisiert": "2026-12-05",
   "veroeffentlicht": "2026-11-16",
   "produkte": [
    "zeitabgleich-rapporte-handwerk",
@@ -4537,8 +4590,9 @@
   "beschreibung": "Steuerunterlagen 2026 einsammeln: Ablauf in 5 Schritten, Checkliste als PDF und Word, Fristen BL und ZH, Datenschutz. Checkliste jetzt ansehen.",
   "h1": "Steuerunterlagen einsammeln: Checkliste und Ablauf für Treuhandbüros",
   "lead": "Die Saison der Steuererklärungen scheitert selten am Ausfüllen, sondern an fehlenden Belegen. Dieser Ratgeber zeigt einen Ablauf in fünf Schritten, eine Checkliste für Mandantinnen und Mandanten zum Herunterladen und einen sicheren Weg für die Übermittlung.",
+  "kurzantwort": "Fordern Sie die Steuerunterlagen Anfang Januar persönlich mit Checkliste, konkretem Abgabedatum und Upload-Link an, prüfen Sie den Eingang pro Mandat und erinnern Sie nach 14 und 28 Tagen mit der Liste der fehlenden Belege. Für unvollständige Mandate sichern Sie Anfang März die Fristerstreckung. Ein Upload-Link oder Portal mit Zugriffsschutz ist für Steuerauszüge und Ausweise sicherer als E-Mail.",
   "geprueft": "2026-11-16",
-  "aktualisiert": "2026-11-16",
+  "aktualisiert": "2026-12-05",
   "veroeffentlicht": "2026-11-16",
   "produkte": [
    "unterlagen-erinnerung-treuhand",

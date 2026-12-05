@@ -5,7 +5,7 @@
 - Kein Platzhalter "[Status" und kein ß auf den Langtext-Seiten
 - Wortzahl der Langtext-Seiten zwischen 1500 und 2200
 - JSON-LD gültig, Article und FAQPage vorhanden, FAQPage entspricht den sichtbaren Fragen
-- Hinweis "keine Rechtsberatung" und "zuletzt geprüft am" vorhanden, genau 4 Weiterlesen-Links
+- Hinweis "keine Rechtsberatung" und "geprüft am" vorhanden, genau 4 Weiterlesen-Links
 - Jede Langtext-Seite steht in der sitemap.xml
 - Abschnitt "Was sich automatisieren lässt" (Branchenseiten mit Feld "automatisierung"): 3 bis 4 Bausteinkarten
   mit je einem Formular, Ablauf-Kette, Demo mit "Beispiel", Regel, Hinweise, Wortzahl
@@ -92,6 +92,11 @@ for datei in sorted(ROOT.rglob("index.html")):
     parser.feed(text)
     seiten[url] = (text, parser)
 
+def ohne_kasten(t):
+    # Kasten «Kurz gesagt» (GEO) zählt nicht als Fliesstext und nicht als erster Absatz
+    return re.sub(r'<div class="kurzantwort".*?</div>', "", t, flags=re.S)
+
+
 # noindex-Seiten (z. B. Brief-Zielseite /treuhand/): nicht in der Sitemap, absichtlich nicht verlinkt
 NOINDEX = {u for u, (t, _) in seiten.items() if '<meta name="robots" content="noindex' in t}
 
@@ -119,7 +124,7 @@ for a in artikel:
         continue
     text, parser = seiten[url]
     sichtbar = html.unescape(re.sub(r"<script.*?</script>|<[^>]+>", " ", text, flags=re.S))
-    for muss in ("Allgemeine Information, keine Rechtsberatung", "zuletzt geprüft am " + datum(a["geprueft"])):
+    for muss in ("Allgemeine Information, keine Rechtsberatung", "geprüft am " + datum(a["geprueft"])):
         if muss not in sichtbar:
             fehler.append("%s: Hinweis fehlt: %s" % (url, muss))
     if "[Status" in sichtbar or "ß" in sichtbar:
@@ -127,7 +132,7 @@ for a in artikel:
     weiter = zwischen(text, '<section id="weiterlesen">', "</section>")
     if len(re.findall(r'<a href="/', weiter)) != 4:
         fehler.append("%s: nicht genau 4 Weiterlesen-Links" % url)
-    n = worte(ohne_automatisierung(zwischen(text, '<main id="main"', '<section id="quellen"')))
+    n = worte(ohne_automatisierung(ohne_kasten(zwischen(text, '<main id="main"', '<section id="quellen"'))))
     if not WORTE[0] <= n <= WORTE[1]:
         fehler.append("%s: %d Wörter" % (url, n))
     ld = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', text, re.S).group(1))
@@ -649,7 +654,7 @@ for url in ["/branchen/"] + ["/branchen/%s/" % b["slug"] for b in welle2] + w2_b
         fehler.append("%s: von /branchen/ nicht direkt verlinkt (ausserhalb der Vorschau-Vorlagen)" % url)
     if url in SUCHBEGRIFF:
         h1 = re.sub(r"<[^>]+>", "", re.search(r"<h1[^>]*>(.*?)</h1>", text, flags=re.S).group(1))
-        p1 = re.sub(r"<[^>]+>", "", re.search(r"</h1>.*?<p[^>]*>(.*?)</p>", text, flags=re.S).group(1))
+        p1 = re.sub(r"<[^>]+>", "", re.search(r"</h1>.*?<p[^>]*>(.*?)</p>", ohne_kasten(text), flags=re.S).group(1))
         for wort in SUCHBEGRIFF[url]:
             for wo, inhalt in (("Title", t), ("H1", h1), ("ersten Absatz", p1)):
                 if wort.lower() not in html.unescape(inhalt).lower():
@@ -750,6 +755,48 @@ for url in seiten:
     elif tiefe[url] > 3:
         fehler.append("%s: %d Klicks von der Startseite entfernt" % (url, tiefe[url]))
 print("Klicktiefe ab Startseite:", dict(sorted(__import__("collections").Counter(tiefe.values()).items())))
+
+# GEO (05.12.2026): Branchen-, Ratgeber- und Paketseiten mit Kurzantwort, Preis als Text, Datum und 4 bis 6 FAQ
+import pakete as PK
+geo_seiten = ([u for u in seiten if re.fullmatch(r"/(branchen|ratgeber)/[^/]+/", u)] + [q["pfad"] for q in PK.PAKETE]
+              + [x["pfad"] for x in PK.AE_ARTIKEL])
+for url in geo_seiten:
+    text = seiten[url][0]
+    kasten = re.search(r'<div class="kurzantwort".*?</div>', text, flags=re.S)
+    if not kasten:
+        fehler.append("%s: Kasten «Kurz gesagt» fehlt" % url)
+        continue
+    k = kasten.group(0)
+    if text.find(k) > text.find("</h1>") + 40 or text.find("</h1>") < 0:
+        fehler.append("%s: Kurzantwort nicht direkt unter dem H1" % url)
+    if not re.search(r"(CHF \d|Preis nach Aufwand)", k):
+        fehler.append("%s: Preis als Text fehlt im Kasten" % url)
+    if not re.search(r'Zuletzt aktualisiert am <time datetime="\d{4}-\d\d-\d\d">\d\d\.\d\d\.\d{4}</time>', k):
+        fehler.append("%s: sichtbares Datum «zuletzt aktualisiert» fehlt" % url)
+    graph = [x for m in re.findall(r'<script type="application/ld\+json">(.*?)</script>', text, flags=re.S)
+             for x in json.loads(m).get("@graph", [])]
+    typen = {x.get("@type") for x in graph}
+    faq = [x for x in graph if x.get("@type") == "FAQPage"]
+    if "Organization" not in typen or not faq:
+        fehler.append("%s: Organization oder FAQPage fehlt im JSON-LD" % url)
+    elif not 4 <= len(faq[0]["mainEntity"]) <= 6:
+        fehler.append("%s: %d FAQ (4 bis 6)" % (url, len(faq[0]["mainEntity"])))
+    datum = re.search(r'datetime="([\d-]+)"', k).group(1) if 'datetime="' in k else None
+    if datum and not any(x.get("dateModified") == datum for x in graph):
+        fehler.append("%s: dateModified im JSON-LD passt nicht zum sichtbaren Datum" % url)
+    if any("Lausen" in json.dumps(x.get("address", {}), ensure_ascii=False) for x in graph):
+        fehler.append("%s: Lausen als Adresse im JSON-LD" % url)
+robots = (ROOT / "robots.txt").read_text(encoding="utf-8")
+for bot in ("OAI-SearchBot", "ChatGPT-User", "PerplexityBot", "ClaudeBot", "Claude-SearchBot", "Google-Extended"):
+    if "User-agent: %s" % bot not in robots:
+        fehler.append("robots.txt: %s fehlt" % bot)
+if "Sitemap: https://meyssens.ch/sitemap.xml" not in robots or re.search(r"(?m)^Disallow: /\s*$", robots):
+    fehler.append("robots.txt: Sitemap fehlt oder Disallow: /")
+if not (ROOT / "llms.txt").is_file():
+    fehler.append("llms.txt fehlt")
+if not list(ROOT.glob("[0-9a-f]" * 32 + ".txt")):
+    fehler.append("IndexNow-Schlüsseldatei fehlt")
+print("GEO geprüft: %d Seiten" % len(geo_seiten))
 
 print("\n%d Seiten, %d interne Links geprüft" % (len(seiten), geprueft))
 if fehler:

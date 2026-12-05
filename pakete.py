@@ -5,7 +5,7 @@ Monatsbetrag. Anbindung an andere Software: Einrichtung nach Aufwand. Vorher/Nac
 angenommenen Werten, keine Kundenergebnisse. Seiten baut build.py (paket_seite) mit vorlage_loesung.html.
 """
 
-PAKETE_STAND = "2026-11-24"
+PAKETE_STAND = "2026-12-05"
 PREIS_HINWEIS = "Verbindlicher Preis nach einem kostenlosen Mail- oder Chat-Gespräch (20 Minuten), je nach Aufwand."
 START_HINWEIS = "Start nach Auftrag: Einrichtung einmalig, danach Monatsbetrag; den verbindlichen Preis erhalten Sie vorab."
 MWST = "Alle Preise in CHF, Endpreise, nicht MWST-pflichtig."
@@ -26,6 +26,7 @@ PAKETE = [
         "beschreibung": "QR-Rechnung, Zahlungserinnerung, Mahnstufen und Zahlungsabgleich als Paket. Einrichtung ab CHF 3'500. Jetzt Preis anfragen.",
         "h1": "Mahnwesen: offene Rechnungen im Griff",
         "lead": "QR-Rechnung, Erinnerung, Mahnstufen und Zahlungsabgleich in einem Ablauf. Was Ihren Betrieb verlässt, geben Sie frei.",
+        "kurzantwort": "Das Paket Mahnwesen erstellt QR-Rechnungen, bereitet nach Ablauf der Frist Erinnerungen und Mahnungen nach Ihren Stufen vor und ordnet Zahlungen aus dem E-Banking den offenen Rechnungen zu. Erinnerungen und Mahnungen entstehen als Entwurf, Sie geben sie frei. Bezahlte Rechnungen fallen aus dem Mahnlauf.",
         "einrichtung": "CHF 3'500", "monat": "CHF 290",
         "schritte": [
             {"symbol": "qr", "titel": "Rechnung", "zeile": "2027-018 · CHF 2 400.00", "text": "QR-Rechnung nach SIX-Standard, aus Ihrer Software oder neu erstellt."},
@@ -60,6 +61,7 @@ PAKETE = [
         "beschreibung": "Anfragen in Minuten beantworten, nachfassen und Termine buchen lassen, als Paket. Einrichtung ab CHF 4'500. Jetzt Preis anfragen.",
         "h1": "Anfragen: Antwort in Minuten",
         "lead": "Jede Anfrage erhält rasch eine passende Antwort, offene Anfragen werden nachgefasst, und Interessenten buchen selbst einen Termin. Sie geben frei.",
+        "kurzantwort": "Das Paket Anfragen sammelt Anfragen aus Kontaktformular und Postfach, bereitet in Minuten eine Antwort mit Ihren Angaben und Preisen vor und fasst offene Anfragen nach. Interessenten buchen selbst einen freien Termin aus Ihrem Kalender. Antworten und Nachfassen entstehen als Entwurf, Sie geben frei.",
         "einrichtung": "CHF 4'500", "monat": "CHF 390",
         "schritte": [
             {"symbol": "eingang", "titel": "Anfrage", "zeile": "Website, 14:02", "text": "Anfragen aus Formular und E-Mail landen an einem Ort."},
@@ -93,6 +95,7 @@ PAKETE = [
         "beschreibung": "Erinnerungen an Service, Reifenwechsel und MFK für Garagen, mit Terminvorschlag. Einrichtung ab CHF 3'900. Jetzt Preis anfragen.",
         "h1": "Service-Erinnerungen: Service, Reifen, MFK",
         "lead": "Ihre Kundinnen und Kunden werden an Service, Reifenwechsel und MFK erinnert und erhalten einen Terminvorschlag. Sie geben frei.",
+        "kurzantwort": "Das Paket Service-Erinnerungen erinnert die Kundschaft Ihrer Garage an Service, Reifenwechsel und MFK, nach Datum oder Kilometerstand aus Ihrem Garagenprogramm. Kundinnen und Kunden wählen selbst einen freien Termin, der Werkstattplan bleibt bei Ihnen. Den Versand prüfen und geben Sie frei.",
         "einrichtung": "CHF 3'900", "monat": "CHF 290",
         "schritte": [
             {"symbol": "daten", "titel": "Fällig", "zeile": "Service, 12 Monate", "text": "Fällige Fahrzeuge aus Ihrem Garagenprogramm: Service, Reifen, MFK."},
@@ -139,7 +142,7 @@ GEMEINDE_AUSBAU = ("Später als Ausbau möglich: Abläufe für die Verwaltung, z
 # «index» hebt noindex auf und nimmt Seite und Unterseiten in die Sitemap auf. Erst auf Lionels Wort auf True setzen,
 # und den Branch nur zusammen mit «index»: True veröffentlichen, sonst verlinken Live-Seiten auf noindex-Seiten.
 AE_SCHALTER = {"verlinkt": True, "index": True}
-AE_STAND = "2026-12-02"
+AE_STAND = "2026-12-05"
 AE_STREIFEN = ("Grosshandel und Industrie:", "Bestellungen aus E-Mail und PDF automatisch erfassen und nach Freigabe an Abacus (REST-Schnittstelle; die Lizenz «Abacus API» mit laufenden Kosten kaufen Sie über Ihren Vertriebspartner, die Lizenzkosten nennt Abacus, nicht wir) oder als CSV übergeben.",
                "Zur Auftragserfassung")
 # Abacus-Anbindung (Auftrag Lionel, 02.12.2026): REST statt AbaConnect/SOAP. Lizenz «Abacus API» kauft der Kunde über seinen
@@ -161,6 +164,7 @@ AUFTRAGSERFASSUNG = {
                     "(REST) oder CSV. Ablauf ansehen.",
     "h1": "Auftragserfassung automatisieren: Bestellungen ohne Abtippen",
     "lead": "Bestellungen kommen per E-Mail und als PDF, und jemand tippt sie Position für Position von Hand ins ERP.",
+    "kurzantwort": "Die Auftragserfassung liest Bestellungen aus E-Mails und PDF, gleicht sie mit Ihren Stammdaten ab und übergibt sie nach Freigabe durch Ihr Team als Verkaufsauftrag an Abacus (REST-Schnittstelle) oder als CSV an Ihr ERP. Unklares wird markiert, nichts wird geraten. Heute ist sie ein Prototyp, erprobt mit erfundenen Bestellungen.",
     "fuer": "Für Grosshandel und Industrie mit 20 bis 250 Mitarbeitenden und rund 30 oder mehr Bestellungen pro Tag.",
     "einleitung": "Die Auftragserfassung liest Bestellungen, die per E-Mail oder als PDF eintreffen, gleicht sie mit Ihren Stammdaten ab "
                   "und übergibt sie nach Freigabe durch Ihr Team als Verkaufsauftrag an Abacus, über die Abacus-Schnittstelle (REST), oder als CSV-Datei an Ihr ERP. "
@@ -289,6 +293,14 @@ AE_MODULE = {
 AE_ARTIKEL = [
     {
         "slug": "bestellungen-automatisch-erfassen", "pfad": "/auftragserfassung/bestellungen-automatisch-erfassen/", "geprueft": "2026-11-27",
+        "aktualisiert": "2026-12-05", "kurzantwort": "Bestellungen per E-Mail und PDF erfassen Sie automatisch, indem sie gelesen, mit einem Auszug Ihrer Stammdaten abgeglichen und unklare Angaben markiert statt geraten werden. Ein Mensch in Ihrem Team prüft die markierten Stellen und gibt frei. Erst dann geht der Auftrag an Ihr ERP, bei Abacus über die Abacus-Schnittstelle (REST), bei anderen Systemen als CSV-Datei.",
+        "faq": [
+            {"frage": "Müssen unsere Kunden anders bestellen als heute?", "antwort": "Nein. Ihre Kunden bestellen weiter wie bisher per E-Mail oder PDF; einen EDI-Anschluss brauchen sie dafür nicht."},
+            {"frage": "Kann ein Auftrag ohne unsere Kontrolle ins ERP gelangen?", "antwort": "Nein. Ohne Freigabe durch Ihr Team wird nichts übergeben, und jede Bestellung erhält eine eindeutige Referenz, damit sie nicht zweimal im ERP landet."},
+            {"frage": "Funktioniert das auch, wenn wir nicht mit Abacus arbeiten?", "antwort": "Ja. Für andere ERP, die CSV einlesen, erstellen wir nach der Freigabe eine CSV-Datei."},
+            {"frage": "Wie zuverlässig werden unsere Bestellungen gelesen?", "antwort": "Eine Erkennungsquote versprechen wir vorab nicht. Im Testlauf für CHF 1'900 messen wir es gemeinsam an 50 bis 100 Ihrer echten Bestellungen; erteilen Sie danach den Auftrag, rechnen wir den Betrag an die Einrichtung (ab CHF 7'500) an."},
+            {"frage": "Wie weit ist die Lösung heute?", "antwort": "Sie ist ein Prototyp, erprobt mit erfundenen Bestellungen. Für den Testlauf richten wir ihn auf Ihre Formate und einen Auszug Ihrer Stammdaten ein."},
+        ],
         "kurztitel": "Bestellungen automatisch erfassen",
         "kurz": "Ablauf von der E-Mail bis zur Freigabe und die typischen Fehlerquellen.",
         "titel": "Bestellungen automatisch erfassen: Ablauf | Meyssens",
@@ -343,6 +355,14 @@ AE_ARTIKEL = [
     },
     {
         "slug": "abacus-auftraege-importieren", "pfad": "/auftragserfassung/abacus-auftraege-importieren/", "geprueft": "2026-12-02",
+        "aktualisiert": "2026-12-05", "kurzantwort": "Aufträge importieren Sie in Abacus über dessen REST-Schnittstelle, die «Abacus API»: Jeder Verkaufsauftrag wird mit Kopf und Positionen einzeln angelegt, erst nach Freigabe durch Ihr Team. Voraussetzung ist die Lizenz «Abacus API» mit laufenden Kosten, die Sie über Ihren Abacus-Vertriebspartner kaufen; die Lizenzkosten nennt Abacus, nicht wir.",
+        "faq": [
+            {"frage": "Was kostet die Anbindung an Abacus insgesamt?", "antwort": "Bei uns: Einrichtung ab CHF 7'500 und Betrieb ab CHF 490 pro Monat bis 20 Aufträge pro Tag, ab CHF 890 bis 40 und ab CHF 1'290 bis 60 Aufträge pro Tag, darüber Preis auf Anfrage, monatlich kündbar. Dazu kommen die Lizenz «Abacus API» mit ihren laufenden Kosten und der Aufwand Ihres Abacus-Vertriebspartners; die Lizenzkosten nennt Abacus, nicht wir."},
+            {"frage": "Läuft die Anbindung bereits bei einer Abacus-Installation?", "antwort": "Nein. Die Lösung ist heute ein Prototyp, erprobt mit erfundenen Bestellungen; die Zuordnung der Felder prüfen wir vor dem Anschluss zusammen mit Ihrem Abacus-Vertriebspartner an Ihrer Installation."},
+            {"frage": "Wer richtet den Zugang zu unserem Abacus ein?", "antwort": "Ihr Abacus-Vertriebspartner aktiviert die Schnittstelle und richtet einen Service-User mit Client-ID und Client-Secret ein, mit Rechten nur für das, was die Anbindung braucht."},
+            {"frage": "Kann etwas ohne unser Zutun in Abacus landen?", "antwort": "Nein. Ihr Team prüft jede Bestellung und gibt sie frei, erst dann wird sie übergeben; im Testlauf schreiben wir nichts in Ihr Abacus."},
+            {"frage": "Verlassen unsere Bestelldaten dabei das Unternehmen?", "antwort": "Ja. Zum Lesen werden die Bestelldaten an einen Anbieter von KI-Modellen übermittelt; vor dem Testlauf schliessen wir einen Vertrag zur Auftragsbearbeitung ab, der Anbieter, Ort der Bearbeitung und Speicherdauer regelt."},
+        ],
         "kurztitel": "Aufträge an Abacus übergeben",
         "kurz": "Anbindung über die Abacus-Schnittstelle (REST): Lizenz, Vertriebspartner, Freigabe und Schutz vor Doppelversand.",
         "titel": "Aufträge in Abacus importieren: REST-API | Meyssens",
@@ -410,6 +430,13 @@ AE_ARTIKEL = [
     },
     {
         "slug": "kosten-manuelle-auftragserfassung", "pfad": "/auftragserfassung/kosten-manuelle-auftragserfassung/", "geprueft": "2026-11-27",
+        "aktualisiert": "2026-12-05", "kurzantwort": "Die manuelle Auftragserfassung kostet Sie pro Monat: Bestellungen pro Tag × Minuten pro Bestellung × Arbeitstage ÷ 60 × Arbeitskosten pro Stunde. Eine verlässliche Durchschnittszahl gibt es nicht, deshalb rechnen Sie am besten mit Ihren eigenen Werten. Dazu kommen Stunden für Korrekturen, Rückfragen, Spitzen und Einarbeitung, die in keiner Stoppuhr auftauchen.",
+        "faq": [
+            {"frage": "Welchen Stundensatz sollen wir einsetzen?", "antwort": "Rechnen Sie mit den Arbeitskosten pro Stunde, also Lohn mit Lohnnebenkosten und einem Anteil für Arbeitsplatz und Software."},
+            {"frage": "Ab wie vielen Bestellungen lohnt sich eine Automatisierung?", "antwort": "Bei wenigen Bestellungen pro Tag reicht die Ersparnis oft nicht. Gedacht ist unsere Auftragserfassung für Grosshandel und Industrie mit rund 30 oder mehr Bestellungen pro Tag."},
+            {"frage": "Was kostet die automatische Auftragserfassung im Vergleich?", "antwort": "Einrichtung ab CHF 7'500 und Betrieb ab CHF 490 pro Monat bis 20 Aufträge pro Tag, ab CHF 890 bis 40 und ab CHF 1'290 bis 60 Aufträge pro Tag, darüber Preis auf Anfrage, monatlich kündbar. Bei Abacus kommt die Lizenz «Abacus API» mit laufenden Kosten hinzu, die Sie über Ihren Vertriebspartner kaufen; die Lizenzkosten nennt Abacus, nicht wir."},
+            {"frage": "Wie erfahren wir, wie viel Zeit mit Automatisierung noch bleibt?", "antwort": "Im Testlauf mit 50 bis 100 Ihrer echten Bestellungen für CHF 1'900 messen wir gemeinsam, wie viele Positionen stimmen, wie viele markiert sind und wie lange die Prüfung dauert. Erteilen Sie danach den Auftrag, rechnen wir die CHF 1'900 an die Einrichtung an."},
+        ],
         "kurztitel": "Kosten der manuellen Erfassung",
         "kurz": "Rechenweg mit Ihren eigenen Zahlen, ohne Durchschnittswerte aus der Werbung.",
         "titel": "Kosten der manuellen Auftragserfassung | Meyssens",
