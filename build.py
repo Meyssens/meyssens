@@ -19,7 +19,7 @@ Quellen:
                            (Abschnitte zwischen <!-- name:start --> und <!-- name:ende -->).
                            Die Bereiche <!-- auto:name:start --> bis <!-- auto:name:ende --> der Startseite
                            (Produktansicht, Demos, In Planung, Zahlen) schreibt build.py selbst neu.
-  ansichten.html           Demos (Pilotphase) und Beispielansichten (In Planung) im Gerätefenster
+  ansichten.html           Demos (Stufe «Demo verfügbar») und Beispielansichten (In Planung) im Gerätefenster
   gemeinden/index.html     Formspree-Ziel, Einwilligung und Formular-Skript des bestehenden Kontaktformulars.
                            build.py schreibt dort die Bereiche auto:buehne und auto:ablauf-1 bis -3 neu
                            (Beispielansichten aus ansichten.html), alles andere bleibt von Hand gepflegt.
@@ -39,27 +39,31 @@ DOMAIN = "https://meyssens.ch"
 FELDER = ("slug", "name", "kurzbeschreibung", "problem", "loesung", "fuer_wen", "status")
 # Status-Stufen: Badge, Hinweistext und Formularknopf
 STUFEN = {
-    "Pilotphase": {
-        "badge": "Pilotphase, Pilotpartner gesucht",
-        "text": "Wir starten jetzt mit der Umsetzung und suchen drei Pilotpartner. "
-                "Sie erhalten die Einrichtung kostenlos und gestalten das Produkt mit.",
-        "knopf": "Pilotpartner werden",
+    # Geschäftsregel ab 05.12.2026: kein Gratis-Pilot, keine Pilotpartner; jede Stufe nennt den Preis nach Aufwand
+    "Demo verfügbar": {
+        "badge": "Demo verfügbar",
+        "text": "Eine erste Version läuft als Demo mit erfundenen Daten. Für Ihren Betrieb richten wir sie ein: "
+                "Preis nach Aufwand, Richtwert auf Anfrage.",
+        "knopf": "Richtwert anfragen",
     },
     "Individuell auf Anfrage": {
         "badge": "Individuell auf Anfrage",
-        "text": "Diesen Ablauf richten wir individuell für Ihren Betrieb ein. Ihre Anfrage ist unverbindlich.",
+        "text": "Diesen Ablauf richten wir individuell für Ihren Betrieb ein: Preis nach Aufwand, Richtwert auf Anfrage. Ihre Anfrage ist unverbindlich.",
         "knopf": "Unverbindlich anfragen",
     },
 }
-# Pilot-Angebot auf jeder Produktseite. Der Preis steht nur hier und ausdrücklich als "ab".
-PILOT_ANGEBOT = ("Pilotbetrieb: die ersten 3 Monate ohne Monatsbetrag, Einrichtung nach Angebot. Danach als Paket oder nach Aufwand, "
-                 "verbindlich nach 20 Minuten kostenlosem Gespräch.")
-ANGEBOT_GEPRUEFT = "2026-11-24"
+# Preisangabe auf jeder Produkt- und Bausteinseite (Geschäftsregel 05.12.2026: kein Gratis-Pilot).
+PREIS_ANGEBOT = ("Preis nach Aufwand, Richtwert auf Anfrage. Als Paket oder nach Aufwand, "
+                 "verbindlich nach einem kostenlosen Mail- oder Chat-Gespräch (20 Minuten).")
+ANGEBOT_GEPRUEFT = "2026-12-05"
 
 
-def pilot_angebot():
-    return ('<div class="note r pilot-angebot"><p>%s</p><p class="geprueft">Angebot zuletzt geprüft am %s.</p></div>'
-            % (html.escape(PILOT_ANGEBOT), datetime.date.fromisoformat(ANGEBOT_GEPRUEFT).strftime("%d.%m.%Y")))
+def preis_angebot(p):
+    # Jedes Angebot zeigt sichtbar, wo die Demo oder das Beispiel steht (Auftrag Lionel, 05.12.2026)
+    hinweis = ("Demo mit erfundenen Daten oben ausprobieren" if p["status"] == "Demo verfügbar"
+               else "Beispielansicht mit erfundenen Daten oben ansehen")
+    return ('<div class="note r pilot-angebot"><p>%s</p><p><a href="#ansicht">%s</a></p><p class="geprueft">Angebot zuletzt geprüft am %s.</p></div>'
+            % (html.escape(PREIS_ANGEBOT), hinweis, datetime.date.fromisoformat(ANGEBOT_GEPRUEFT).strftime("%d.%m.%Y")))
 PFEIL = ('<svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" '
          'stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>')
 
@@ -123,7 +127,7 @@ def beschreibend(inhalt):
 
 # Kontaktadresse für Unternehmen (Entscheid Lionel 26.11.2026): info@ statt lionel@ in Navigation, Kontaktkasten und Fusszeile.
 # Nicht betroffen: Startseite, /gemeinden/, /ueber-uns/, 404, Impressum, Datenschutz, JSON-LD und Formspree.
-# Der mailto-Rückfall des Formulars «Pilot anfragen» steht in assets/anfrage.js (gleiche Regel).
+# Der mailto-Rückfall des Formulars «Anfrage senden» steht in assets/anfrage.js (gleiche Regel).
 KONTAKT_UNTERNEHMEN = "info@meyssens.ch"
 UNTERNEHMEN_ORDNER = ("unternehmen/", "branchen/", "produkte/", "ratgeber/", "automatisierung/", "mahnwesen/", "anfragen/",
                       "garage/", "preise/", "werkzeuge/", "treuhand/", "auftragserfassung/")
@@ -211,9 +215,8 @@ def geraet(titel, inhalt, marke="Beispiel"):
 ABLAUF_KOPF = '\n<link rel="stylesheet" href="/assets/ablaeufe.css">'
 ABLAUF_SKRIPT = '<script src="/assets/ablaeufe.js" defer></script>'
 ERFUNDEN = "Beispiel mit erfundenen Daten"
-PILOT_BETRIEB = "Pilotbetrieb: die ersten 3 Monate ohne Monatsbetrag, Einrichtung nach Angebot."
-PILOT_ABLAUF = PILOT_BETRIEB
-PROZESS_CHECK = "20 Minuten kostenloses Gespräch"
+PREIS_ABLAUF = "Preis nach Aufwand, Richtwert auf Anfrage; den verbindlichen Preis nennen wir vor dem Start."
+PROZESS_CHECK = "Kostenloses Mail- oder Chat-Gespräch (20 Minuten)"
 
 
 def ablauf_geraet(titel, buehne, klasse, beschreibung):
@@ -249,9 +252,9 @@ def ablaeufe_abschnitt(daten, schnipsel):
             '  <div class="abl-liste">\n%s\n  </div>\n'
             '  <div class="abl-start r">\n    <div>\n      <h3>So starten Sie</h3>\n      <ol class="abl-schritte">\n'
             '        <li><strong>%s.</strong> Sie zeigen uns einen Ablauf, wir sagen Ihnen offen, was sich automatisieren lässt und was nicht.</li>\n'
-            '        <li><strong>Pilotbetrieb.</strong> Die ersten 3 Monate ohne Monatsbetrag, Einrichtung nach Angebot.</li>\n'
-            '        <li><strong>Entscheid.</strong> Nach dem Pilot entscheiden Sie, ob der Ablauf bleibt.</li>\n      </ol>\n'
-            '      <a class="btn-p" href="#anfrage" data-thema="%s">Kostenloses Gespräch anfragen %s</a>\n    </div>\n'
+            '        <li><strong>Vorschlag.</strong> Sie erhalten einen verbindlichen Preis nach Aufwand und sehen den Ablauf vorher als Beispiel.</li>\n'
+            '        <li><strong>Start.</strong> Wir richten den Ablauf ein und prüfen ihn mit Ihnen an echten Fällen; erst dann läuft er.</li>\n      </ol>\n'
+            '      <a class="btn-p" href="#anfrage" data-thema="%s">Kostenloses Mail- oder Chat-Gespräch anfragen %s</a>\n    </div>\n'
             '    <div class="abl-datenschutz">\n      <h3>Datenschutz und Programme</h3>\n'
             '      <p>Personendaten bearbeiten wir nur mit einem Vertrag zur Auftragsbearbeitung (Auftragsverarbeitungsvertrag). '
             'Wo die Daten gespeichert werden, nennen wir Ihnen vor dem Start.</p>\n'
@@ -469,11 +472,11 @@ def ablauf_beispiel(slug, daten, nach_slug):
     return ('<section id="ablauf-beispiel" class="abl-mini-abschnitt">\n  <div class="abl-block">\n    <div class="abl-text r">\n'
             '      <span class="s-label">Automatisierung</span>\n      <h2>Beispiel: %s</h2>\n      <p>%s</p>\n'
             '      <p class="abl-mensch"><strong>Sie entscheiden:</strong> %s.</p>\n'
-            '      <p class="abl-aktion"><a class="btn-p" href="#anfrage" data-thema="%s: %s">Kostenloses Gespräch anfragen %s</a></p>\n'
+            '      <p class="abl-aktion"><a class="btn-p" href="#anfrage" data-thema="%s: %s">Kostenloses Mail- oder Chat-Gespräch anfragen %s</a></p>\n'
             '      <p class="abl-klein-text">%s</p>\n      <ul class="abl-links">\n        %s\n      </ul>\n    </div>\n'
             '    %s\n  </div>\n</section>\n%s\n'
             % (html.escape(x["titel"]), html.escape(x["text"]), html.escape(x["mensch"]), PROZESS_CHECK, html.escape(x["titel"]),
-               PFEIL, PILOT_ABLAUF, "\n        ".join(links), mini_geraet(x), ABLAUF_SKRIPT))
+               PFEIL, PREIS_ABLAUF, "\n        ".join(links), mini_geraet(x), ABLAUF_SKRIPT))
 
 
 def mini_geraet(x):
@@ -494,7 +497,7 @@ def mini_geraet(x):
 
 
 def ansicht(ansichten, p):
-    # Pilotphase: interaktive Demo, sonst statische Beispielansicht
+    # Demo verfügbar: interaktive Demo, sonst statische Beispielansicht
     demo_teil = teil(ansichten, "demo-" + p["slug"])
     inhalt = demo_teil or teil(ansichten, "ansicht-" + p["slug"])
     if not inhalt:
@@ -572,7 +575,7 @@ def vorschau(ansichten, p):
 
 
 def anfrage_formular(seite, org_label, i18n, org_leer=None):
-    # Anfrageformular "Pilot anfragen" (Gemeinden- und Unternehmen-Seite). Mit JavaScript sendet assets/anfrage.js an
+    # Anfrageformular "Anfrage senden" (Gemeinden- und Unternehmen-Seite). Mit JavaScript sendet assets/anfrage.js an
     # ANFRAGE_ZIEL und öffnet nur bei einem Fehler ein E-Mail (mailto-Rückfall nur im Skript, nicht im action:
     # Chrome wertet ein mailto-action als unsichere Anfrage). Ohne JavaScript geht das Formular direkt an FORMULAR_ZIEL.
     # i18n: data-i18n-Schlüssel für die Gemeinden-Seite
@@ -590,9 +593,9 @@ def anfrage_formular(seite, org_label, i18n, org_leer=None):
             '<a href="#datenschutz" onclick="document.getElementById(\'datenschutz-modal\').style.display=\'flex\'">Datenschutzerklärung</a>.')
     return ('<div class="anfrage" id="anfrage">\n'
             '  <form class="anfrage-form" data-anfrage action="%s" method="post" novalidate aria-labelledby="anfrage-titel">\n'
-            '    <h3 class="anfrage-titel" id="anfrage-titel"%s>Pilot anfragen</h3>\n'
+            '    <h3 class="anfrage-titel" id="anfrage-titel"%s>Anfrage senden</h3>\n'
             '    <p class="anfrage-hinweis"%s>Felder mit * sind Pflichtfelder.</p>\n'
-            '    <input type="hidden" name="_subject" value="Pilot anfragen über meyssens.ch (%s)">\n'
+            '    <input type="hidden" name="_subject" value="Anfrage über meyssens.ch (%s)">\n'
             '    <input type="hidden" name="seite" value="%s">\n'
             '%s%s%s'
             '    <div class="fgrp"><label class="flabel" for="anf-thema"><span%s>Thema oder Anliegen (optional)</span></label>'
@@ -632,13 +635,13 @@ def angebot(p, ansichten=None):
             '      </div>\n'
             '    </article>' % (html.escape(p["name"]), html.escape(stufe["badge"]), p["slug"], html.escape(p["name"]),
                                html.escape(p["kurzbeschreibung"]), p["slug"], PFEIL, p["slug"],
-                               "Beispiel ausprobieren" if p["status"] == "Pilotphase" and not ist_baustein(p) else "Beispielansicht", PFEIL,
+                               "Beispiel ausprobieren" if p["status"] == "Demo verfügbar" and not ist_baustein(p) else "Beispielansicht", PFEIL,
                                p["slug"], stufe["knopf"], PFEIL))
     if ansichten:
         bild = vorschau(ansichten, p)
         if bild:
             karte = karte.replace('</span></div>\n', '</span><span class="beispiel">%s</span></div>\n'
-                                  % ("Beispiel" if p["status"] == "Pilotphase" else "Beispielansicht"), 1)
+                                  % ("Beispiel" if p["status"] == "Demo verfügbar" else "Beispielansicht"), 1)
             karte = karte.replace('      <div class="angebot-inhalt">', bild + '      <div class="angebot-inhalt">', 1)
     return karte
 
@@ -662,7 +665,7 @@ def inhaltsverzeichnis(inhalt, mit_automatisierung=False):
 def produkt_ansicht(ansichten, p):
     bild, interaktiv = ansicht(ansichten, p)
     stand = ("Wir richten es individuell auf Anfrage ein." if p["status"] == "Individuell auf Anfrage"
-             else "Das Produkt ist in der Pilotphase.")
+             else "Für das Produkt gibt es eine Demo mit erfundenen Daten.")
     hinweis = ("Interaktives Beispiel mit erfundenen Inhalten. %s" % stand if interaktiv else
                "Beispielansicht, wie das Produkt aussehen könnte. %s" % stand)
     return '<div class="r">\n%s\n</div>\n<p class="ansicht-hinweis">%s</p>' % (bild, hinweis)
@@ -900,12 +903,12 @@ def kette(k, nach_slug, branche, formular_ziel, einwilligung, slug=None):
 
 
 def stand_bausteine(slugs, nach_slug, alle):
-    # Satz zum Stand der Bausteine einer Seite, aus produkte.json: Pilotphase namentlich, die übrigen auf Anfrage
-    pilot = [nach_slug[s]["name"] for s in slugs if s in nach_slug and nach_slug[s]["status"] == "Pilotphase"]
+    # Satz zum Stand der Bausteine einer Seite, aus produkte.json: mit Demo namentlich, die übrigen auf Anfrage
+    pilot = [nach_slug[s]["name"] for s in slugs if s in nach_slug and nach_slug[s]["status"] == "Demo verfügbar"]
     if not pilot:
         return "%s richten wir individuell auf Anfrage ein" % alle
-    return "%s %s in der Pilotphase, die übrigen Bausteine auf dieser Seite richten wir individuell auf Anfrage ein" % (
-        " und ".join("«%s»" % html.escape(n) for n in pilot), "ist" if len(pilot) == 1 else "sind")
+    return "Für %s gibt es eine Demo, die übrigen Bausteine auf dieser Seite richten wir individuell auf Anfrage ein" % (
+        " und ".join("«%s»" % html.escape(n) for n in pilot))
 
 
 def automatisierung(a, nach_slug, ansichten, formular_ziel, einwilligung):
@@ -1488,7 +1491,7 @@ def ehrlich(produkte):
     def liste(namen):
         return " und ".join([", ".join(namen[:-1]), namen[-1]] if len(namen) > 1 else namen)
     teile = []
-    for stufe, text in (("Pilotphase", "in der Pilotphase"), ("Individuell auf Anfrage", "individuell auf Anfrage")):
+    for stufe, text in (("Demo verfügbar", "mit Demo"), ("Individuell auf Anfrage", "individuell auf Anfrage")):
         namen = [p["name"] for p in produkte if p["status"] == stufe]
         if namen:
             teile.append("%s %s" % (liste(namen), text))
@@ -1595,7 +1598,7 @@ def werkzeug_gespraech(w):
     ziel = "/unternehmen/?utm_source=werkzeug&utm_medium=werkzeug&utm_campaign=%s#anfrage" % w["slug"]
     return ('<section id="naechster-schritt">\n  <div class="artikel-text wz-gespraech">\n    <span class="s-label">Weiter</span>\n'
             '    <h2>%s</h2>\n    <p>%s</p>\n    <p>%s</p>\n    <p><a class="btn-p" href="%s">%s %s</a></p>\n  </div>\n</section>'
-            % (html.escape(g["titel"]), html.escape(g["text"]), html.escape(PILOT_BETRIEB), html.escape(ziel), html.escape(g.get("knopf", "Gespräch vereinbaren")), PFEIL))
+            % (html.escape(g["titel"]), html.escape(g["text"]), html.escape(PREIS_ABLAUF), html.escape(ziel), html.escape(g.get("knopf", "Gespräch vereinbaren")), PFEIL))
 
 
 def werkzeug_seite(w, inhalt, skripte, gemeinsam, bekannte_seiten):
@@ -1649,7 +1652,7 @@ BRIEF_SEITEN = [
      "titel": "Für Treuhandbüros: Unterlagen früher | Meyssens",
      "beschreibung": "Gratis-Hilfen und ein Beispiel für Treuhandbüros: Belege automatisch erfassen, Checkliste Steuerunterlagen. Jetzt ansehen.",
      "h1": 'Für Treuhandbüros: <span class="hl">weniger nachfassen.</span>',
-     "lead": "Sie haben unseren Brief erhalten. Hier finden Sie die kostenlosen Hilfen und ein Beispiel, wie ein Ablauf für Ihre "
+     "lead": "Sie haben unseren Brief erhalten. Hier finden Sie die Gratis-Werkzeuge und ein Beispiel, wie ein Ablauf für Ihre "
              "KMU-Mandanten aussieht.",
      "hilfen": [("/ratgeber/steuerunterlagen-einsammeln/", "Checkliste Steuerunterlagen", "Zwei Seiten für Ihre Mandanten, als Word-Datei; auf Wunsch mit Ihrem Logo."),
                 ("/werkzeuge/arbeitstage/", "Arbeitstage 2027", "Arbeitstage und Feiertage für BS, BL, SO, AG, BE und ZH, pro Monat."),
@@ -1660,9 +1663,9 @@ BRIEF_SEITEN = [
                 '    <p>Viele Ihrer KMU-Mandanten verlieren Zeit mit Belegen, Rapporten und Rechnungen. Meyssens richtet für diese Betriebe '
                 'schlanke Abläufe ein. Sie empfehlen, wir setzen um, die Mandantenbeziehung bleibt bei Ihnen. Wir machen keine Buchhaltung, '
                 'keine Steuerberatung und keine Revision.</p>\n'
-                '    <p>Wir zahlen keine Provision, damit Ihre Empfehlung unabhängig bleibt. Pilotbetrieb für Mandanten, die über Ihr Büro '
-                'kommen: 4 statt 3 Monate ohne Monatsbetrag, Einrichtung nach Angebot; das halten wir vor dem Pilot schriftlich fest. Ihr Büro erhält Material mit Ihrem Logo und einen '
-                'Ablauf für das eigene Büro im Pilot.</p>\n  </div>\n</section>\n')},
+                '    <p>Wir zahlen keine Provision, damit Ihre Empfehlung unabhängig bleibt. Mandanten, die über Ihr Büro kommen, '
+                'erhalten wie im Brief zugesagt die ersten 4 Monate ohne Monatsbetrag (Pilotbetrieb), Einrichtung nach Angebot; das halten wir vorher schriftlich fest. '
+                'Ihr Büro erhält Material mit Ihrem Logo.</p>\n  </div>\n</section>\n')},
 ]
 
 
@@ -1676,16 +1679,16 @@ def brief_zielseiten(gemeinsam, vorlage_seite, ablaeufe, bekannte_seiten):
                 raise SystemExit("Briefseite %s: unbekannter Link %s" % (b["pfad"], u))
         inhalt = (
             '<link rel="stylesheet" href="/assets/werkzeug.css">\n<link rel="stylesheet" href="/assets/ablaeufe.css">\n'
-            '<section id="hilfen">\n  <div class="kopf-mitte r">\n    <span class="s-label">Gratis</span>\n'
+            '<section id="hilfen">\n  <div class="kopf-mitte r">\n    <span class="s-label">Werkzeuge</span>\n'
             '    <h2>Sofort nutzbar, ohne Anmeldung</h2>\n  </div>\n  <div class="wz-raster r">\n%s\n  </div>\n</section>\n'
             '<section id="beispiel" class="flaeche">\n  <div class="abl-block st-beispiel">\n    <div class="abl-text r">\n'
             '      <span class="s-label">Beispiel</span>\n      <h2>%s</h2>\n      <p>%s</p>\n'
             '      <p class="abl-mensch"><strong>Sie entscheiden:</strong> %s.</p>\n    </div>\n    %s\n  </div>\n%s\n</section>\n'
             '%s'
             '<section id="anfrage-bereich">\n  <div class="kopf-mitte r">\n    <span class="s-label">Gespräch</span>\n'
-            '    <h2>20 Minuten kostenloses Gespräch</h2>\n'
+            '    <h2>Kostenloses Mail- oder Chat-Gespräch (20 Minuten)</h2>\n'
             '    <p class="s-lead">Sie zeigen uns einen Ablauf, wir sagen Ihnen offen, was sich automatisieren lässt und was nicht. '
-            'Pilotbetrieb: die ersten 3 Monate ohne Monatsbetrag, Einrichtung nach Angebot.</p>\n  </div>\n%s\n</section>\n'
+            'Preis nach Aufwand, Richtwert auf Anfrage. Video oder Telefon ab 5. Januar 2027.</p>\n  </div>\n%s\n</section>\n'
             '<script src="/assets/anfrage.js" defer></script>'
             % (hilfen, html.escape(x["titel"]), html.escape(x["text"]), html.escape(x["mensch"]), mini_geraet(x), ABLAUF_SKRIPT,
                b["zusatz"], anfrage_formular(b["seite"], "Betrieb", False)))
@@ -1748,7 +1751,7 @@ def vorher_nachher(vn):
                 % (art, titel, "\n".join('        <li style="--i:%d"><span class="vn-sym">%s</span><span class="vn-t">%s</span></li>' % (i, sym, html.escape(t))
                                          for i, t in enumerate(punkte))))
     return (kopf_mitte("vorher-nachher", "Vorher und nachher", "Was sich im Alltag ändert",
-                       "Ein typischer Ablauf, als Beispiel ohne Zahlenversprechen. Wie viel Zeit Sie sparen, zeigt erst der Pilot.", klasse="") +
+                       "Ein typischer Ablauf, als Beispiel ohne Zahlenversprechen. Wie viel Zeit Sie sparen, zeigt erst der Einsatz mit Ihren eigenen Fällen.", klasse="") +
             '  <div class="vn r" data-vn>\n%s\n    <span class="vn-pfeil" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none"><path d="M4 10h12M11 5l5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>\n%s\n  </div>\n</section>\n'
             % (spalte("vorher", "Vorher", vn["vorher"], VN_KREUZ), spalte("nachher", "Nachher", vn["nachher"], VN_HAKEN)))
 
@@ -1770,7 +1773,7 @@ def loesung_inhalt(x, schnipsel, info):
         raise SystemExit("ablaeufe.html: buehne-%s fehlt (%s)" % (b["buehne"], x["pfad"]))
     teile.append(kopf_mitte("beispiel", "Beispiel", b["h2"], b["lead"]) +
                  '  <div class="u-beispiel">\n%s\n  </div>\n  <p class="u-hinweis r"><a href="#kontakt" data-thema="%s">'
-                 'Kostenloses Gespräch anfragen %s</a></p>\n</section>\n%s\n'
+                 'Kostenloses Mail- oder Chat-Gespräch anfragen %s</a></p>\n</section>\n%s\n'
                  % (ablauf_geraet(b["geraet"], buehne, b.get("klasse", "abl-" + b["buehne"]), b["beschreibung"]),
                     html.escape(x["thema"]), PFEIL, ABLAUF_SKRIPT))
     # Vorher und nachher
@@ -1823,7 +1826,7 @@ def loesung_dienst(x, url):
 
 
 def preise_inhalt():
-    # Unternehmen: drei Pakete mit «ab»-Preisen (pakete.py). Gemeinden: Pilot gratis, danach gestaffelt nach Einwohnern.
+    # Unternehmen: drei Pakete mit «ab»-Preisen (pakete.py). Gemeinden: Festpreis nach Grösse (05.12.2026).
     stufen = "\n".join('      <tr><th scope="row">%s</th><td>%s</td></tr>' % (html.escape(a), html.escape(b)) for a, b in PK.GEMEINDE_STUFEN)
     return (pakete_karten("Unternehmen: drei Pakete").replace("</section>\n", ae_streifen() + "</section>\n", 1) +
             kopf_mitte("weg", "Ablauf", "So kommen Sie zu Ihrem Preis") + lz_ablauf(PK.START_WEG) +
@@ -1832,16 +1835,13 @@ def preise_inhalt():
             '<a href="/unternehmen/#apps">Mehr zu Apps nach Mass</a></p>\n'
             '  <p class="u-hinweis r"><a class="btn-p" href="#kontakt" data-thema="Preise: verbindlicher Preis">Verbindlichen Preis anfragen %s</a></p>\n'
             '  <p class="u-hinweis r">Preise zuletzt geprüft am %s.</p>\n</section>\n'
-            % (html.escape(PK.PILOT), html.escape(PK.PREIS_HINWEIS), html.escape(PK.LAUFZEIT), html.escape(PK.ANBINDUNG), html.escape(PK.MWST), PFEIL, datum_ch(PK.PAKETE_STAND)) +
-            kopf_mitte("gemeinden", "Gemeinden", "Bürgerbeteiligung für Gemeinden: Pilot gratis, danach nach Grösse", klasse="") +
+            % (html.escape(PK.START_HINWEIS), html.escape(PK.PREIS_HINWEIS), html.escape(PK.LAUFZEIT), html.escape(PK.ANBINDUNG), html.escape(PK.MWST), PFEIL, datum_ch(PK.PAKETE_STAND)) +
+            kopf_mitte("gemeinden", "Gemeinden", "Bürgerbeteiligung für Gemeinden: Festpreis nach Grösse", klasse="") +
             '  <div class="pz-gemeinde r">\n    <table class="pz-stufen"><tbody>\n%s\n    </tbody></table>\n'
-            '    <ul>\n      <li>Pilot drei Monate kostenlos, ohne Vertrag, jederzeit kündbar</li>\n      <li>Einrichtung kostenlos, ohne Aufbaukosten</li>\n'
-            '      <li>Festpreis, nicht MWST-pflichtig</li>\n'
-            '      <li>Laufzeit 12 Monate, danach automatische Verlängerung, Kündigung 3 Monate vor Ablauf</li>\n'
-            '    </ul>\n    <p class="pz-ausbau">%s</p>\n'
-            '    <a class="btn-s" href="/gemeinden/">Mehr zur Plattform für Gemeinden %s</a>\n  </div>\n</section>\n'
-            % (stufen, html.escape(PK.GEMEINDE_AUSBAU), PFEIL) +
-            kopf_mitte("gratis", "Gratis", "Gratis-Werkzeug und Vorlagen") +
+            '    <ul>\n%s\n    </ul>\n    <p class="pz-ausbau">%s</p>\n'
+            '    <a class="btn-s" href="/gemeinden/#plattform">Demo-Plattform und Beispiele ansehen %s</a>\n  </div>\n</section>\n'
+            % (stufen, "\n".join("      <li>%s</li>" % html.escape(x) for x in PK.GEMEINDE_BEDINGUNGEN), html.escape(PK.GEMEINDE_AUSBAU), PFEIL) +
+            kopf_mitte("gratis", "Werkzeuge", "Gratis-Werkzeug und Vorlagen") +
             '  <div class="feat-grid r">\n%s\n  </div>\n</section>\n' % "\n".join((
                 link_kachel("/werkzeuge/qr-rechnung/", "", "QR-Rechnung erstellen", "Gratis-Werkzeug im Browser, Ihre Angaben bleiben auf Ihrem Gerät.", "Werkzeug öffnen"),
                 link_kachel("/ratgeber/regierapport-vorlage/", "", "Regierapport-Vorlage", "Für Handwerk und Elektro, als PDF und Excel.", "Zur Vorlage"),
@@ -1849,11 +1849,11 @@ def preise_inhalt():
 
 
 PREISE_FAQ = [
-    {"frage": "Was kosten die Pakete für Unternehmen?", "antwort": "Mahnwesen: Einrichtung ab CHF 3'500, ab CHF 290 pro Monat. Anfragen: Einrichtung ab CHF 4'500, ab CHF 390 pro Monat. Service-Erinnerungen für Garagen: Einrichtung ab CHF 3'900, ab CHF 290 pro Monat. Alle Preise in CHF, Endpreise, nicht MWST-pflichtig. Den verbindlichen Preis nennen wir nach 20 Minuten kostenlosem Gespräch, je nach Aufwand."},
+    {"frage": "Was kosten die Pakete für Unternehmen?", "antwort": "Mahnwesen: Einrichtung ab CHF 3'500, ab CHF 290 pro Monat. Anfragen: Einrichtung ab CHF 4'500, ab CHF 390 pro Monat. Service-Erinnerungen für Garagen: Einrichtung ab CHF 3'900, ab CHF 290 pro Monat. Alle Preise in CHF, Endpreise, nicht MWST-pflichtig. Den verbindlichen Preis nennen wir nach einem kostenlosen Mail- oder Chat-Gespräch (20 Minuten), je nach Aufwand."},
     {"frage": "Wie lange läuft der Vertrag?", "antwort": "Für den Monatsbetrag gilt eine Mindestlaufzeit von 12 Monaten. Die Einrichtung bezahlen Sie einmal."},
     {"frage": "Was kostet die Anbindung an meine Software?", "antwort": "Die Anbindung an andere Software richten wir nach Aufwand ein. Der Preis steht im Vorschlag, bevor etwas läuft."},
-    {"frage": "Was kostet das erste Gespräch?", "antwort": "Nichts. Das Gespräch dauert 20 Minuten, ist kostenlos und unverbindlich."},
-    {"frage": "Was kostet die Beteiligungsplattform für Gemeinden?", "antwort": "Der Pilot ist drei Monate kostenlos. Danach CHF 2'900 pro Jahr für Gemeinden unter 2'000 Einwohnern und CHF 4'900 pro Jahr bis 5'000 Einwohner. Für grössere Gemeinden richtet sich der Preis nach der Einwohnerzahl, auf Anfrage. Laufzeit 12 Monate, danach automatische Verlängerung, Kündigung 3 Monate vor Ablauf."},
+    {"frage": "Was kostet das erste Gespräch?", "antwort": "Nichts. Das Mail- oder Chat-Gespräch dauert rund 20 Minuten, ist kostenlos und unverbindlich. Video oder Telefon ab 5. Januar 2027."},
+    {"frage": "Was kostet die Beteiligungsplattform für Gemeinden?", "antwort": "Festpreis nach Grösse: 4'900 Euro pro Jahr bis 5'000 Einwohner, 6'900 Euro pro Jahr von 5'001 bis 15'000 Einwohnern, darüber auf Anfrage. Rechnung bei Start, 30 Tage Rückerstattung bei Nichtgefallen, Laufzeit 12 Monate, danach automatische Verlängerung, Kündigung 3 Monate vor Ablauf."},
 ]
 
 
@@ -1893,8 +1893,10 @@ def paket_ablauf(p, kompakt=False, schleife=False):
 def paket_preis(p, knopf=True):
     return ('    <div class="pk-preis">\n      <p class="pkt-zahl"><span>Einrichtung</span><b>ab %s</b></p>\n'
             '      <p class="pkt-zahl"><span>Betrieb</span><b>ab %s <small>pro Monat</small></b></p>\n'
-            '      <ul class="pk-bedingungen"><li>%s</li><li>%s</li><li>%s</li><li>%s</li><li>%s</li></ul>\n%s    </div>\n'
-            % (p["einrichtung"], p["monat"], html.escape(PK.PILOT), html.escape(PK.PREIS_HINWEIS), html.escape(PK.LAUFZEIT), html.escape(PK.ANBINDUNG), html.escape(PK.MWST),
+            '      <ul class="pk-bedingungen"><li>%s</li><li>%s</li><li>%s</li><li>%s</li><li>%s</li></ul>\n'
+            '      <p class="pk-beispiel"><a href="%s#ablauf">Beispiel mit erfundenen Daten ansehen</a></p>\n%s    </div>\n'
+            % (p["einrichtung"], p["monat"], html.escape(PK.START_HINWEIS), html.escape(PK.PREIS_HINWEIS), html.escape(PK.LAUFZEIT), html.escape(PK.ANBINDUNG), html.escape(PK.MWST),
+               p["pfad"] if not knopf else "",
                '      <a class="btn-p" href="#kontakt" data-thema="%s">Verbindlichen Preis anfragen %s</a>\n' % (html.escape(p["thema"]), PFEIL) if knopf else ""))
 
 
@@ -2018,7 +2020,7 @@ def ae_rechnung(a):
             '      <tbody>\n%s\n      </tbody>\n    </table></div>\n'
             '    <p class="u-hinweis">In der Beispielrechnung bleibt unter etwa 30 Aufträgen pro Tag im ersten Jahr wenig oder nichts übrig. Ab dem zweiten Jahr fällt der Anteil der Einrichtung weg. '
             'Bestellungen mit vielen Positionen dauern von Hand länger; dann liegt die Schwelle tiefer, bei kurzen Bestellungen höher. '
-            'Ihre eigenen Zahlen messen wir im Pilot.</p>\n  </div>\n</section>\n' % (html.escape(annahmen), "\n".join(zeilen)))
+            'Ihre eigenen Zahlen messen wir im Testlauf.</p>\n  </div>\n</section>\n' % (html.escape(annahmen), "\n".join(zeilen)))
 
 
 def ae_preis(a):
@@ -2028,13 +2030,13 @@ def ae_preis(a):
     return (kopf_mitte("preis", "Preis", "Was die automatische Auftragserfassung kostet", klasse="flaeche") +
             '  <div class="pz-gemeinde ae-preis r">\n    <p class="pz-preis">ab %s <small>Einrichtung</small></p>\n'
             '    <table class="pz-stufen"><tbody>\n%s\n    </tbody></table>\n'
-            '    <ul>\n      <li>Zuerst der Pilot mit 50 bis 100 Ihrer Bestellungen, ohne Abacus-Lizenz, danach erst ein Vertrag.</li>\n'
-            '      <li>Monatlich kündbar, keine Mindestlaufzeit nach dem Pilot.</li>\n'
+            '    <ul>\n      <li>%s Er läuft ohne Abacus-Lizenz; den Vertrag schliessen Sie erst danach.</li>\n'
+            '      <li>Monatlich kündbar, keine Mindestlaufzeit.</li>\n'
             '      <li>Den verbindlichen Preis nennen wir vor dem Vertrag, je nach Aufwand.</li>\n      <li>%s</li>\n'
             '      <li>Nicht enthalten: die Lizenz «Abacus API» mit ihren laufenden Kosten und der Aufwand Ihres Abacus-Vertriebspartners. Die Lizenzkosten nennt Abacus, nicht wir.</li>\n'
             '      <li>%s</li>\n    </ul>\n'
-            '    <a class="btn-p" href="#kontakt" data-thema="%s">Pilot besprechen %s</a>\n  </div>\n</section>\n'
-            % (a["einrichtung"], stufen, html.escape(PK.ANBINDUNG), html.escape(PK.MWST), html.escape(a["thema"]), PFEIL))
+            '    <a class="btn-p" href="#kontakt" data-thema="%s">Testlauf besprechen %s</a>\n  </div>\n</section>\n'
+            % (a["einrichtung"], stufen, html.escape(PK.AE_TESTLAUF), html.escape(PK.ANBINDUNG), html.escape(PK.MWST), html.escape(a["thema"]), PFEIL))
 
 
 def ae_inhalt(a):
@@ -2047,10 +2049,10 @@ def ae_inhalt(a):
                        "Die Kette zeigt den Weg einer Bestellung, die Vorschau das Ergebnis vor der Freigabe.") +
             '  <div class="pk-buehne r">\n%s  </div>\n  <div class="ae-mock r">\n%s\n  </div>\n</section>\n' % (paket_ablauf(a), ae_vorschau(a["vorschau"])) +
             kopf_mitte("ablauf", "Ablauf", "Von der E-Mail zum Auftrag im ERP in vier Schritten", klasse="") + lz_ablauf(a["ablauf"]) + '</section>\n' +
-            '<section id="pilot-test" class="flaeche">\n  <div class="artikel-text r">\n    <span class="s-label">Pilot</span>\n'
-            '    <h2>Zuerst ein Test mit Ihren Bestellungen, dann der Vertrag</h2>\n    <ul>\n%s    </ul>\n'
-            '    <p><strong>Der Pilot mit 50–100 Ihrer Bestellungen ist kostenlos und braucht keine Abacus-Lizenz. Einrichtung und Monatspreis gelten erst ab Vertrag.</strong></p>\n'
-            '    <p class="u-hinweis">Hinweis: Die Bedingungen des Pilots halten wir vorher schriftlich fest.</p>\n  </div>\n</section>\n' % liste(a["pilot"]) +
+            '<section id="pilot-test" class="flaeche">\n  <div class="artikel-text r">\n    <span class="s-label">Testlauf</span>\n'
+            '    <h2>Zuerst ein bezahlter Testlauf mit Ihren Bestellungen, dann der Vertrag</h2>\n    <ul>\n%s    </ul>\n'
+            '    <p><strong>Der Testlauf mit 50–100 Ihrer Bestellungen kostet CHF 1\'900 und braucht keine Abacus-Lizenz. Erteilen Sie danach den Auftrag, rechnen wir die CHF 1\'900 an die Einrichtung (ab CHF 7\'500) an.</strong></p>\n'
+            '    <p class="u-hinweis">Hinweis: Die Bedingungen des Testlaufs halten wir vorher schriftlich fest. Vorher können Sie die <a href="#beispiel">Beispiel-Vorschau</a> ansehen.</p>\n  </div>\n</section>\n' % liste(a["testlauf"]) +
             '<section id="datenschutz-sicherheit">\n  <div class="artikel-text r">\n    <span class="s-label">Datenschutz und Sicherheit</span>\n'
             '    <h2>Was mit den Bestelldaten geschieht</h2>\n%s    <p class="u-hinweis">Quelle: %s</p>\n  </div>\n</section>\n'
             % ("".join("    <p>%s</p>\n" % html.escape(x) for x in a["datenschutz"]),
@@ -2128,7 +2130,7 @@ def ae_weiterlesen(aktuell=None):
     kacheln = [link_kachel(x["pfad"], "Ratgeber", x["kurztitel"], x["kurz"], "Weiterlesen") for x in PK.AE_ARTIKEL if x is not aktuell]
     if aktuell is not None:
         a = PK.AUFTRAGSERFASSUNG
-        kacheln.insert(0, link_kachel(a["pfad"], "Angebot", a["name"], "Ablauf, Pilot, Preise und Wirtschaftlichkeit auf einer Seite.", "Zum Angebot"))
+        kacheln.insert(0, link_kachel(a["pfad"], "Angebot", a["name"], "Ablauf, Testlauf, Preise und Wirtschaftlichkeit auf einer Seite.", "Zum Angebot"))
     if not kacheln:
         return ""
     return ('<section id="weiterlesen">\n  <div class="kopf-mitte r">\n    <span class="s-label">Weiterlesen</span>\n    <h2>%s</h2>\n  </div>\n'
@@ -2162,15 +2164,15 @@ def ae_artikel_seite(gemeinsam, vorlage_loesung, a, x):
                                                        for q in x["quellen"])))
     text += ('<section id="angebot" class="flaeche">\n  <div class="kopf-mitte r">\n    <span class="s-label">Angebot</span>\n    <h2>Mit Ihren eigenen Bestellungen testen</h2>\n'
              '    <p class="s-lead">%s</p>\n  </div>\n  <p class="u-hinweis r"><a class="btn-p" href="%s">Zur Auftragserfassung %s</a></p>\n</section>\n'
-             % (html.escape("Der Pilot mit 50–100 Ihrer Bestellungen ist kostenlos und läuft ohne Abacus-Lizenz; das Ergebnis erhalten Sie als geprüfte Liste (Excel oder CSV). Danach entscheiden Sie."), a["pfad"], PFEIL))
+             % (html.escape("Testlauf mit 50–100 Ihrer Bestellungen für CHF 1'900, bei Auftrag an die Einrichtung angerechnet; ohne Abacus-Lizenz, das Ergebnis erhalten Sie als geprüfte Liste (Excel oder CSV). Danach entscheiden Sie."), a["pfad"], PFEIL))
     text += ae_weiterlesen(x)
     kopf, seitenld = seitenkopf((START, UNTERNEHMEN, STUFE_AUTO, (a["name"], a["pfad"]), (x["kurztitel"], x["pfad"])), x["titel"])
     werte = dict(gemeinsam, **kopf, **{
         "titel": html.escape(x["titel"]), "beschreibung": html.escape(x["beschreibung"]), "url": url,
         "seo_kopf": ae_robots() + seo_kopf(url),
         "chip": "Ratgeber Auftragserfassung", "h1": h1_html(x["h1"]), "lead": html.escape(x["lead"]), "thema": html.escape(x["thema"]),
-        "haupt_knopf": "Pilot besprechen", "zweit_url": a["pfad"], "zweit_text": "Zur Auftragserfassung",
-        "inhalt": text, "ablauf_kopf": PAKET_KOPF, "kontakt_titel": "Auftragserfassung: Pilot besprechen",
+        "haupt_knopf": "Testlauf besprechen", "zweit_url": a["pfad"], "zweit_text": "Zur Auftragserfassung",
+        "inhalt": text, "ablauf_kopf": PAKET_KOPF, "kontakt_titel": "Auftragserfassung: Testlauf besprechen",
         "anfrage": anfrage_formular("Auftragserfassung", "Unternehmen", False, "Bitte geben Sie Ihr Unternehmen an."),
         "ld": ld(*seitenld, {"@type": "Article", "headline": x["h1"], "description": x["beschreibung"], "inLanguage": "de-CH",
                              "datePublished": x["geprueft"], "dateModified": x["geprueft"], "mainEntityOfPage": {"@id": url},
@@ -2193,8 +2195,8 @@ def entwurf_auftragserfassung(gemeinsam, vorlage_loesung):
         "titel": html.escape(a["titel"]), "beschreibung": html.escape(a["beschreibung"]), "url": url,
         "seo_kopf": ae_robots() + seo_kopf(url),
         "chip": "Entwurf · Auftragserfassung" if not PK.AE_SCHALTER["index"] else "Grosshandel und Industrie", "h1": h1_html(a["h1"]), "lead": html.escape(a["lead"]), "thema": html.escape(a["thema"]),
-        "haupt_knopf": "Pilot besprechen", "zweit_url": "#vorher-nachher", "zweit_text": "Vorher und nachher",
-        "inhalt": ae_inhalt(a), "ablauf_kopf": PAKET_KOPF, "kontakt_titel": "Auftragserfassung: Pilot besprechen",
+        "haupt_knopf": "Testlauf besprechen", "zweit_url": "#vorher-nachher", "zweit_text": "Vorher und nachher",
+        "inhalt": ae_inhalt(a), "ablauf_kopf": PAKET_KOPF, "kontakt_titel": "Auftragserfassung: Testlauf besprechen",
         "anfrage": anfrage_formular("Auftragserfassung", "Unternehmen", False, "Bitte geben Sie Ihr Unternehmen an."),
         "ld": ld(*seitenld, dienst_, faq_ld(a["faq"])),
     })
@@ -2358,7 +2360,7 @@ def main():
             "h1": html.escape(p.get("h1") or p["name"]),
             "status_badge": stufe["badge"],
             "status_text": stufe["text"],
-            "pilot_angebot": pilot_angebot(),
+            "pilot_angebot": preis_angebot(p),
             "knopf": stufe["knopf"],
             "kurzbeschreibung": e["kurzbeschreibung"],
             "problem": e["problem"],
@@ -2542,7 +2544,7 @@ def main():
             "branche_anker": "#automatisierung" if langtext or b.get("automatisierungen") else "#bausteine",
             "status_badge": stufe["badge"],
             "status_text": stufe["text"],
-            "pilot_angebot": pilot_angebot(),
+            "pilot_angebot": preis_angebot(p),
             "knopf": stufe["knopf"],
             "kurzbeschreibung": e["kurzbeschreibung"],
             "problem": e["problem"],
@@ -2661,7 +2663,7 @@ def main():
             "chip": html.escape(x["chip"]), "h1": h1_html(x["h1"]), "lead": html.escape(x["lead"]), "thema": html.escape(x["thema"]),
             "haupt_knopf": "Gespräch vereinbaren", "zweit_url": "#pakete" if leit else "#beispiel", "zweit_text": "Pakete ansehen" if leit else "Beispiel ansehen",
             "inhalt": (pakete_karten().replace("</section>\n", ae_streifen() + "</section>\n", 1) if leit else "") + loesung_inhalt(x, schnipsel_ablaeufe, info), "ablauf_kopf": PAKET_KOPF if leit else ABLAUF_KOPF,
-            "kontakt_titel": "Kostenloses Gespräch anfragen" if leit else "%s: Gespräch vereinbaren" % x["name"],
+            "kontakt_titel": "Kostenloses Mail- oder Chat-Gespräch anfragen" if leit else "%s: Gespräch vereinbaren" % x["name"],
             "anfrage": anfrage_formular("Unternehmen", "Unternehmen / Organisation", False, "Bitte geben Sie Ihr Unternehmen oder Ihre Organisation an."),
             "ld": ld(*seitenld, loesung_dienst(x, url), faq_ld(x["faq"])),
         })
@@ -2669,12 +2671,12 @@ def main():
     kopf, seitenld = seitenkopf((START, ("Preise", "/preise/")), "Preise: Pakete für KMU und Gemeinden | Meyssens")
     werte = dict(gemeinsam, **kopf, **{
         "titel": "Preise: Pakete für KMU und Gemeinden | Meyssens",
-        "beschreibung": html.escape("Drei Pakete für KMU ab CHF 3'500 Einrichtung, verbindlich nach 20 Minuten kostenlosem Gespräch. "
-                                    "Gemeinden ab CHF 2'900 pro Jahr. Preise ansehen."),
+        "beschreibung": html.escape("Drei Pakete für KMU ab CHF 3'500 Einrichtung, verbindlicher Preis vorab. "
+                                    "Gemeinden: Festpreis ab 4'900 Euro pro Jahr. Preise ansehen."),
         "url": DOMAIN + "/preise/", "seo_kopf": seo_kopf(DOMAIN + "/preise/"), "chip": "Preise",
         "h1": h1_html("Preise: drei Pakete, verbindlich nach dem Gespräch"),
         "lead": "Für Unternehmen gibt es drei Pakete mit Einrichtung und Monatsbetrag, als «ab»-Preise. Den verbindlichen Preis nennen wir nach "
-                "20 Minuten Gespräch, je nach Aufwand. Für Gemeinden: Pilot gratis, danach nach Grösse.",
+                "20 Minuten Gespräch, je nach Aufwand. Für Gemeinden: Festpreis nach Grösse.",
         "thema": "Preise: verbindlicher Preis", "haupt_knopf": "Verbindlichen Preis anfragen", "zweit_url": "#pakete", "zweit_text": "Pakete ansehen",
         "inhalt": preise_inhalt() + '<section id="fragen" class="flaeche">\n  <div class="r">\n    <span class="s-label">Fragen</span>\n    <h2>Häufige Fragen</h2>\n'
                   '  </div>\n  <div class="qa-list r">\n%s\n  </div>\n</section>\n' % qa_liste(PREISE_FAQ),
@@ -2711,8 +2713,8 @@ def main():
                 % (anker, ' class="%s"' % klasse if klasse else "", label, titel, inhalt))
     def eintrag(u):
         return (u, info[u]["art"], info[u]["name"], info[u]["text"])
-    pilot = sum(p["status"] == "Pilotphase" for p in allgemein)
-    pilot_b = sum(p["status"] == "Pilotphase" for p in produkte if ist_baustein(p))
+    pilot = sum(p["status"] == "Demo verfügbar" for p in allgemein)
+    pilot_b = sum(p["status"] == "Demo verfügbar" for p in produkte if ist_baustein(p))
     uebersichten = [
         ((START, STUFE_BRANCHEN), "Branchen: digitale Werkzeuge für Schweizer KMU | Meyssens",
          "Zahnarztpraxen, Immobilienverwaltungen, Architekturbüros, Pflege, Bau, Treuhand und mehr: Werkzeuge "
@@ -2737,8 +2739,8 @@ def main():
          "Umfragen, Newsletter, Website-Chatbot und Bausteine für Praxen, Verwaltungen, Büros und Spitex. Status ehrlich "
          "angegeben. Jetzt ansehen und anfragen.",
          "Produkte", "Produkte und <span class=\"hl\">Bausteine.</span>",
-         "%d Produkte und Bausteine sind in der Pilotphase, alle weiteren richten wir individuell auf Anfrage ein. Den Stand "
-         "nennen wir auf jeder Seite." % (pilot + pilot_b),
+         "Für %d Produkte und Bausteine gibt es eine Demo, alle weiteren richten wir individuell auf Anfrage ein. Preis nach "
+         "Aufwand, Richtwert auf Anfrage; den Stand nennen wir auf jeder Seite." % (pilot + pilot_b),
          abschnitt_html("produkte", "Produkte", "Werkzeuge für Unternehmen",
                         raster([eintrag("/produkte/%s/" % p["slug"]) for p in allgemein
                                 if "/produkte/%s/" % p["slug"] not in VEREINS_SEITEN])) + "\n" +
@@ -2758,7 +2760,7 @@ def main():
             'verwalteten Dienst mit Hosting, Updates, Backups und Sicherheit. Mehr dazu auf der Seite '
             '<a href="/gemeinden/">Für Gemeinden</a>.</p>\n'
             '    <p>Für Unternehmen entwickeln wir schlanke Werkzeuge. Stand heute sind %d von %d Produkten und %d von %d '
-            'Bausteinen in der Pilotphase, die übrigen richten wir individuell auf Anfrage ein. Die Übersicht steht unter '
+            'Bausteinen mit Demo verfügbar, die übrigen richten wir individuell auf Anfrage ein. Die Übersicht steht unter '
             '<a href="/produkte/">Produkte und Bausteine</a>, die Branchen unter <a href="/branchen/">Branchen</a>.</p>\n'
             '  </div>' % (pilot, len(allgemein), pilot_b, len(bausteine_alle)), "flaeche") + "\n" +
         abschnitt_html("arbeitsweise", "Arbeitsweise", "Wie wir arbeiten",
@@ -2766,8 +2768,8 @@ def main():
             '      <li><strong>Persönlich:</strong> Sie erreichen uns direkt, ohne Ticketsystem.</li>\n'
             '      <li><strong>Entwürfe ja, automatischer Versand nein:</strong> Unsere Bausteine bereiten vor. Was Ihren '
             'Betrieb verlässt, gibt ein Mensch frei.</li>\n'
-            '      <li><strong>Pilotpartner gestalten mit:</strong> Pilotpartner erhalten die Einrichtung kostenlos und '
-            'gestalten das Produkt mit.</li>\n'
+            '      <li><strong>Erst ansehen, dann entscheiden:</strong> Wo es eine Demo oder ein Beispiel gibt, zeigen wir es '
+            'auf der Seite. Den verbindlichen Preis nennen wir vor dem Start.</li>\n'
             '      <li><strong>Ehrliche Angaben:</strong> Jede Produktseite nennt den Status. Angaben zum Aufwand sind als '
             'Einschätzung gekennzeichnet, Ratgeber nennen Quellen und das Datum der letzten Prüfung.</li>\n'
             '    </ul>\n  </div>') + "\n" +
@@ -2967,9 +2969,9 @@ AE_VERBOTEN = [
     # alter Weg (bis 01.12.2026), nach Umstellung auf REST nicht mehr anbieten
     "Importdatei für Abacus", "Importdatei für Ihr ERP", "AbaConnect-XML", "Programm 625", "Lizenzoption",
 ]
-AE_PFLICHT = ["ab CHF 7'500", "ab CHF 490", "ab CHF 890", "ab CHF 1'290", "Monatlich kündbar", "50 bis 100", "kostenlos",
+AE_PFLICHT = ["ab CHF 7'500", "ab CHF 490", "ab CHF 890", "ab CHF 1'290", "Monatlich kündbar", "50 bis 100", "CHF 1'900", "angerechnet",
               "noch kein fertiges Produkt", "erfundenen Daten", "Annahmen, keine Messwerte",
-              # Abacus-Anbindung (02.12.2026): Lizenz beim Kunden, Pilot ohne Lizenz, kein AbaConnect/SOAP mehr als Weg
+              # Abacus-Anbindung (02.12.2026): Lizenz beim Kunden, Testlauf ohne Lizenz, kein AbaConnect/SOAP mehr als Weg
               "Abacus API", "Vertriebspartner", "die Lizenzkosten nennt Abacus, nicht wir", "laufende Kosten", "ohne Abacus-Lizenz", "Excel oder CSV"]
 
 
@@ -3067,9 +3069,64 @@ def statistik_einbinden():
     print("Statistik eingebunden: %d Seiten" % n)
 
 
+# Geschäftsregel ab 05.12.2026 (Auftrag Lionel): kein kostenloser Pilot mehr. Der Wächter beanstandet «kostenlos», «gratis»
+# und «Pilot» in Angebotstexten aller Seiten. Ausgenommen: die Datenschutzerklärung (Modal), die Gratis-Werkzeuge (eigene,
+# dauerhaft kostenlose Werkzeuge, kein Angebot) und bestehende Zusagen, die hier einzeln und wörtlich freigegeben sind.
+ANGEBOT_WORT = re.compile(r"kostenlos|gratis|pilot", re.I)
+ANGEBOT_ERLAUBT = [
+    # bestehende Zusage an Gemeinden (Lionel 05.12.2026, genau ein Satz auf /gemeinden/)
+    "Gemeinden, denen wir vor dem 5.12.2026 einen kostenlosen Pilot angeboten haben, erhalten ihn wie zugesagt",
+    # bestehende Zusage an Treuhandbüros, die unseren Brief erhalten haben (/treuhand/, noindex)
+    "Mandanten, die über Ihr Büro kommen, erhalten wie im Brief zugesagt die ersten 4 Monate ohne Monatsbetrag (Pilotbetrieb)",
+    # Erstgespräch: bleibt kostenlos, per Mail oder Chat, Video oder Telefon ab 5. Januar 2027
+    "kostenloses Mail- oder Chat-Gespräch", "kostenlosen Mail- oder Chat-Gespräch", "kostenlosem Mail- oder Chat-Gespräch",
+    "Kostenloses Mail- oder Chat-Gespräch", "Das erste Gespräch per Mail oder Chat ist kostenlos",
+    "ist kostenlos und unverbindlich",
+    # Gratis-Werkzeuge und Gratis-Vorlagen (eigene, dauerhaft kostenlose Hilfen; Navigation, Verweise, Herkunftsfrage)
+    "Gratis-Werkzeuge", "Gratis-Werkzeug",
+    # Mail-Gespräch mit Hinweis auf Video/Telefon
+    "Das erste Gespräch per Mail oder Chat ist kostenlos", "Le premier entretien par e-mail ou chat est gratuit",
+]
+# Sachaussagen Dritter in Ratgebern (Gesetz, Behörden, Gäste, Offerten anderer) und die Gratis-Vorlagen: kein Angebot von uns
+ANGEBOT_ERLAUBT_MUSTER = [re.compile(x) for x in (
+    r"Auskunft[^.]{0,60}kostenlos", r"kostenlose (Ablehnungsmöglichkeit|Möglichkeit)", r"kostenlose Absage",
+    r"stillschweigend und kostenlos", r"kostenlos und stillschweigend", r"ist sie kostenlos und wird stillschweigend",
+    r"Fristverlängerung beantragt man kostenlos", r"Rechnung kostenlos auf Papier", r"Dienste von simap sind kostenlos",
+    r"Ausschreibungen und kostenlos", r"Offerte kostenlos", r"Kostenvoranschlag gratis", r"ob sie für uns kostenlos ist",
+    r"Abmeldelink testen: Kostenlos",
+    r"Vorlage[^.]{0,30}(gratis|kostenlos)", r"(gratis|kostenlos)\w*[^.]{0,12}Vorlage", r"Vorlage gibt es kostenlos",
+)]
+ANGEBOT_AUSGENOMMEN = ("/werkzeuge/",)
+
+
+def angebot_woerter_pruefung():
+    fehler = []
+    nicht_veroeffentlicht = set(re.findall(r"^\s*-\s*(\S+)", (ROOT / "_config.yml").read_text(encoding="utf-8"), re.M))
+    for datei in sorted(ROOT.rglob("*.html")):
+        rel = "/" + str(datei.relative_to(ROOT)).replace("index.html", "")
+        if rel.startswith(("/.git", "/assets/", "/__")) or rel.startswith(ANGEBOT_AUSGENOMMEN) or rel.split("/")[1] in nicht_veroeffentlicht:
+            continue
+        roh = datei.read_text(encoding="utf-8")
+        if "<html" not in roh[:400].lower() and "<!doctype" not in roh[:200].lower():
+            continue  # Schnipsel und Vorlagen, keine Seite
+        roh = re.sub(r'(?is)<div id="datenschutz-modal".*?<!-- /datenschutz-modal -->', " ", roh)
+        roh = re.sub(r'(?is)<div id="datenschutz-modal".*', " ", roh) if "<!-- /datenschutz-modal -->" not in roh else roh
+        text = re.sub(r"\s+", " ", ae_text(roh))
+        for w in ANGEBOT_ERLAUBT:
+            text = text.replace(w, " ")
+        for muster in ANGEBOT_ERLAUBT_MUSTER:
+            text = muster.sub(" ", text)
+        for m in ANGEBOT_WORT.finditer(text):
+            fehler.append("%s: «%s»" % (rel, text[max(0, m.start() - 60):m.end() + 60].strip()))
+    if fehler:
+        raise SystemExit("Angebotswörter (kostenlos/gratis/Pilot), %d Stellen:\n  " % len(fehler) + "\n  ".join(fehler))
+    print("Angebotswörter: keine Beanstandung")
+
+
 if __name__ == "__main__":
     main()
     quelle_felder()
     statistik_einbinden()
     versioniere_assets()
     ae_inhaltspruefung()
+    angebot_woerter_pruefung()

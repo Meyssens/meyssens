@@ -1,19 +1,19 @@
 """Pakete für Unternehmen (Entscheid Lionel, 24.11.2026): Mahnwesen, Anfragen, Service-Erinnerungen (Garage).
 
-Preise nur als «ab»; verbindlicher Preis nach 20 Minuten kostenlosem Gespräch, je nach Aufwand. Mindestlaufzeit 12 Monate für den
+Preise nur als «ab»; verbindlicher Preis nach einem kostenlosen Mail- oder Chat-Gespräch (20 Minuten), je nach Aufwand. Mindestlaufzeit 12 Monate für den
 Monatsbetrag. Anbindung an andere Software: Einrichtung nach Aufwand. Vorher/Nachher sind Beispielrechnungen mit
 angenommenen Werten, keine Kundenergebnisse. Seiten baut build.py (paket_seite) mit vorlage_loesung.html.
 """
 
 PAKETE_STAND = "2026-11-24"
-PREIS_HINWEIS = "Verbindlicher Preis nach 20 Minuten kostenlosem Gespräch, je nach Aufwand."
-PILOT = "Pilotbetrieb: die ersten 3 Monate ohne Monatsbetrag, Einrichtung nach Angebot."
+PREIS_HINWEIS = "Verbindlicher Preis nach einem kostenlosen Mail- oder Chat-Gespräch (20 Minuten), je nach Aufwand."
+START_HINWEIS = "Start nach Auftrag: Einrichtung einmalig, danach Monatsbetrag; den verbindlichen Preis erhalten Sie vorab."
 MWST = "Alle Preise in CHF, Endpreise, nicht MWST-pflichtig."
 LAUFZEIT = "Mindestlaufzeit 12 Monate für den Monatsbetrag."
 ANBINDUNG = "Anbindung an andere Software: Einrichtung nach Aufwand."
 
 START_WEG = [
-    {"symbol": "gespraech", "titel": "Gespräch", "text": "20 Minuten, kostenlos: Sie zeigen uns, wie es heute läuft und welche Software Sie nutzen."},
+    {"symbol": "gespraech", "titel": "Gespräch", "text": "Kostenloses Mail- oder Chat-Gespräch (20 Minuten): Sie zeigen uns, wie es heute läuft und welche Software Sie nutzen. Video oder Telefon ab 5. Januar 2027."},
     {"symbol": "angebot", "titel": "Vorschlag", "text": "Sie erhalten einen verbindlichen Preis für Einrichtung und Monatsbetrag, je nach Aufwand."},
     {"symbol": "betrieb", "titel": "Start", "text": "Wir richten das Paket ein und prüfen es mit Ihnen an echten Fällen. Danach läuft es, Sie geben frei."},
 ]
@@ -46,7 +46,7 @@ PAKETE = [
             "nachher": [("Entwürfe prüfen und freigeben", "21 × 1 Min.", 21), ("Ausnahmen beim Abgleich klären", "8 × 3 Min.", 24)],
         },
         "faq": [
-            {"frage": "Was kostet das Paket Mahnwesen?", "antwort": "Einrichtung ab CHF 3'500, Betrieb ab CHF 290 pro Monat, Mindestlaufzeit 12 Monate für den Monatsbetrag. Den verbindlichen Preis nennen wir nach 20 Minuten kostenlosem Gespräch, je nach Aufwand."},
+            {"frage": "Was kostet das Paket Mahnwesen?", "antwort": "Einrichtung ab CHF 3'500, Betrieb ab CHF 290 pro Monat, Mindestlaufzeit 12 Monate für den Monatsbetrag. Den verbindlichen Preis nennen wir nach einem kostenlosen Mail- oder Chat-Gespräch (20 Minuten), je nach Aufwand."},
             {"frage": "Werden Mahnungen ohne mich verschickt?", "antwort": "Nein, ausser Sie wünschen es ausdrücklich. Erinnerungen und Mahnungen entstehen als Entwurf, Sie geben frei."},
             {"frage": "Funktioniert das mit meiner Buchhaltungssoftware?", "antwort": "Das prüfen wir im Gespräch. Die Anbindung an andere Software richten wir nach Aufwand ein; der Preis steht im Vorschlag."},
             {"frage": "Wie hoch ist der Verzugszins?", "antwort": "Fünf Prozent pro Jahr nach Art. 104 OR, ausser vertraglich ist mehr vereinbart. Ob und ab welcher Stufe er erscheint, legen Sie fest."},
@@ -79,7 +79,7 @@ PAKETE = [
             "nachher": [("Antwortentwürfe prüfen und senden", "40 × 3 Min.", 120), ("Nachfassen freigeben", "20 × 1 Min.", 20), ("Gebuchte Termine bestätigen", "15 × 1 Min.", 15)],
         },
         "faq": [
-            {"frage": "Was kostet das Paket Anfragen?", "antwort": "Einrichtung ab CHF 4'500, Betrieb ab CHF 390 pro Monat, Mindestlaufzeit 12 Monate für den Monatsbetrag. Den verbindlichen Preis nennen wir nach 20 Minuten kostenlosem Gespräch, je nach Aufwand."},
+            {"frage": "Was kostet das Paket Anfragen?", "antwort": "Einrichtung ab CHF 4'500, Betrieb ab CHF 390 pro Monat, Mindestlaufzeit 12 Monate für den Monatsbetrag. Den verbindlichen Preis nennen wir nach einem kostenlosen Mail- oder Chat-Gespräch (20 Minuten), je nach Aufwand."},
             {"frage": "Antwortet ein Programm an meiner Stelle?", "antwort": "Nein. Es bereitet die Antwort vor, Sie oder Ihr Team geben frei. Auf Wunsch können einfache Eingangsbestätigungen direkt gehen."},
             {"frage": "Welcher Kalender lässt sich anbinden?", "antwort": "Das prüfen wir im Gespräch. Die Anbindung an andere Software richten wir nach Aufwand ein; der Preis steht im Vorschlag."},
             {"frage": "Was passiert mit den Daten der Interessenten?", "antwort": "Wir bearbeiten sie in Ihrem Auftrag. Vor dem Start schliessen wir einen Vertrag zur Auftragsbearbeitung ab."},
@@ -112,7 +112,7 @@ PAKETE = [
             "nachher": [("Versand prüfen und freigeben", "4 × 10 Min.", 40), ("Rückfragen beantworten", "30 × 3 Min.", 90)],
         },
         "faq": [
-            {"frage": "Was kostet das Paket Service-Erinnerungen?", "antwort": "Einrichtung ab CHF 3'900, Betrieb ab CHF 290 pro Monat, Mindestlaufzeit 12 Monate für den Monatsbetrag. Den verbindlichen Preis nennen wir nach 20 Minuten kostenlosem Gespräch, je nach Aufwand."},
+            {"frage": "Was kostet das Paket Service-Erinnerungen?", "antwort": "Einrichtung ab CHF 3'900, Betrieb ab CHF 290 pro Monat, Mindestlaufzeit 12 Monate für den Monatsbetrag. Den verbindlichen Preis nennen wir nach einem kostenlosen Mail- oder Chat-Gespräch (20 Minuten), je nach Aufwand."},
             {"frage": "Dürfen wir Kunden per SMS oder E-Mail erinnern?", "antwort": "An Kundinnen und Kunden, mit denen Sie in Kontakt stehen, mit Angabe des Absenders und einer einfachen Abmeldung. Wer sich abmeldet, erhält keine Erinnerungen mehr."},
             {"frage": "Funktioniert das mit unserem Garagenprogramm?", "antwort": "Das prüfen wir im Gespräch. Die Anbindung an andere Software richten wir nach Aufwand ein; der Preis steht im Vorschlag."},
             {"frage": "Bucht das System MFK-Termine beim Strassenverkehrsamt?", "antwort": "Nein. Das Aufgebot kommt vom Strassenverkehrsamt. Das Paket erinnert Ihre Kundschaft und bietet die Vorbereitung bei Ihnen an."},
@@ -121,9 +121,13 @@ PAKETE = [
     },
 ]
 
-# Gemeinden (Entscheid Lionel, 24.11.2026): Pilot gratis; danach gestaffelt nach Einwohnern
-GEMEINDE_STUFEN = [("unter 2'000 Einwohner", "CHF 2'900 pro Jahr"), ("2'000 bis 5'000 Einwohner", "CHF 4'900 pro Jahr"),
-                   ("über 5'000 Einwohner", "Preis nach Einwohnerzahl, auf Anfrage")]
+# Gemeinden (Entscheid Lionel, 05.12.2026): Festpreis nach Grösse, Rechnung bei Start, 30 Tage Rückerstattung bei
+# Nichtgefallen, Laufzeit 12 Monate. Kein Gratis-Pilot mehr (bestehende Zusagen nur auf /gemeinden/, ein Satz).
+GEMEINDE_STUFEN = [("bis 5'000 Einwohner", "4'900 Euro pro Jahr"), ("5'001 bis 15'000 Einwohner", "6'900 Euro pro Jahr"),
+                   ("über 15'000 Einwohner", "Preis auf Anfrage")]
+GEMEINDE_BEDINGUNGEN = ["Festpreis nach Grösse, Rechnung bei Start",
+                        "30 Tage Rückerstattung bei Nichtgefallen",
+                        "Laufzeit 12 Monate, danach automatische Verlängerung, Kündigung 3 Monate vor Ablauf"]
 GEMEINDE_AUSBAU = ("Später als Ausbau möglich: Abläufe für die Verwaltung, zum Beispiel Baugesuche oder Raumreservationen. "
                    "Den Umfang besprechen wir mit Ihnen.")
 
@@ -139,12 +143,16 @@ AE_STAND = "2026-12-02"
 AE_STREIFEN = ("Grosshandel und Industrie:", "Bestellungen aus E-Mail und PDF automatisch erfassen und nach Freigabe an Abacus (REST-Schnittstelle; die Lizenz «Abacus API» mit laufenden Kosten kaufen Sie über Ihren Vertriebspartner, die Lizenzkosten nennt Abacus, nicht wir) oder als CSV übergeben.",
                "Zur Auftragserfassung")
 # Abacus-Anbindung (Auftrag Lionel, 02.12.2026): REST statt AbaConnect/SOAP. Lizenz «Abacus API» kauft der Kunde über seinen
-# Vertriebspartner, der die Schnittstelle aktiviert; die Lizenzkosten nennt Abacus, nicht wir. Pilot ohne Abacus-Lizenz.
+# Vertriebspartner, der die Schnittstelle aktiviert; die Lizenzkosten nennt Abacus, nicht wir. Testlauf ohne Abacus-Lizenz.
+# Kein kostenloser Pilot mehr (05.12.2026): bezahlter Testlauf CHF 1'900, bei Auftrag an die Einrichtung angerechnet.
+AE_TESTLAUF_PREIS = "CHF 1'900"
+AE_TESTLAUF = ("Testlauf mit 50 bis 100 Ihrer echten Bestellungen für CHF 1'900. Erteilen Sie danach den Auftrag, "
+               "rechnen wir die CHF 1'900 an die Einrichtung (ab CHF 7'500) an.")
 AE_ANBINDUNG = "Anbindung über die Abacus-Schnittstelle (REST)"
 AE_LIZENZ = ("Für die Anbindung braucht Ihr Unternehmen die Lizenz «Abacus API». Sie kaufen sie über Ihren Abacus-Vertriebspartner, "
              "der die Schnittstelle auch aktiviert. Die Lizenz verursacht laufende Kosten; die Lizenzkosten nennt Abacus, nicht wir. Sie sind in unserem Preis nicht enthalten.")
-AE_PILOT_ABACUS = ("Der Pilot läuft ohne Abacus-Lizenz: Das Ergebnis erhalten Sie als geprüfte Liste (Excel oder CSV) und vergleichen es mit Ihrer "
-                   "eigenen Erfassung. Den Abacus-Anschluss richten wir erst ein, wenn Sie sich nach dem Pilot dafür entschieden haben.")
+AE_TESTLAUF_ABACUS = ("Der Testlauf läuft ohne Abacus-Lizenz: Das Ergebnis erhalten Sie als geprüfte Liste (Excel oder CSV) und vergleichen es mit Ihrer "
+                      "eigenen Erfassung. Den Abacus-Anschluss richten wir erst ein, wenn Sie sich nach dem Testlauf dafür entschieden haben.")
 
 AUFTRAGSERFASSUNG = {
     "slug": "auftragserfassung", "pfad": "/auftragserfassung/", "name": "Auftragserfassung", "entwurf": True,
@@ -188,20 +196,21 @@ AUFTRAGSERFASSUNG = {
                    ("4", "77-0032", "Kabelbinder 200 mm, schwarz", "10 Pkg.", "")],
         "fuss": "3 Positionen klar, 1 markiert. Übergabe erst nach Freigabe.",
     },
-    "pilot": [
-        "Sie wählen 50 bis 100 echte Bestellungen aus Ihrem Alltag aus, gerne auch schwierige.",
+    "testlauf": [
+        "Sie wählen 50 bis 100 echte Bestellungen aus Ihrem Alltag aus, gerne auch schwierige. Der Testlauf kostet CHF 1'900; "
+        "erteilen Sie danach den Auftrag, rechnen wir den Betrag an die Einrichtung (ab CHF 7'500) an.",
         "Wir verarbeiten sie mit unserem Prototyp, den wir dafür auf Ihre Formate und einen Auszug Ihrer Stammdaten einrichten.",
-        "Der Pilot läuft ohne Abacus-Lizenz und ohne Zugriff auf Ihr Abacus. Das Ergebnis erhalten Sie als geprüfte Liste (Excel oder CSV); Ihr Team vergleicht sie mit der eigenen Erfassung.",
+        "Der Testlauf läuft ohne Abacus-Lizenz und ohne Zugriff auf Ihr Abacus. Das Ergebnis erhalten Sie als geprüfte Liste (Excel oder CSV); Ihr Team vergleicht sie mit der eigenen Erfassung.",
         "Gemessen wird gemeinsam: wie viele Positionen stimmen, wie viele markiert sind, wie viele korrigiert werden mussten und wie lange die Prüfung dauert.",
-        "Eine Erkennungsquote versprechen wir vorab nicht. Mit den Zahlen aus dem Pilot entscheiden Sie, ob Sie einen Vertrag abschliessen. "
+        "Eine Erkennungsquote versprechen wir vorab nicht. Mit den Zahlen aus dem Testlauf entscheiden Sie, ob Sie einen Vertrag abschliessen. "
         "Den Abacus-Anschluss richten wir erst nach Ihrer Entscheidung ein.",
     ],
     "datenschutz": [
         "Damit die Bestellungen gelesen werden können, werden die Bestelldaten an einen Anbieter von KI-Modellen übermittelt. "
         "Darin können Namen, Adressen und Konditionen Ihrer Kunden stehen.",
-        "Wir bearbeiten die Daten in Ihrem Auftrag. Vor dem Pilot schliessen wir einen Vertrag zur Auftragsbearbeitung ab. "
+        "Wir bearbeiten die Daten in Ihrem Auftrag. Vor dem Testlauf schliessen wir einen Vertrag zur Auftragsbearbeitung ab. "
         "Darin steht, welcher Modellanbieter die Daten erhält, wo sie bearbeitet und wie lange sie gespeichert werden.",
-        "Nichts geht ohne Freigabe an Abacus. Ihr Team prüft jede Bestellung und gibt sie frei; erst dann wird sie übergeben. Im Pilot schreiben wir nichts in Ihr Abacus.",
+        "Nichts geht ohne Freigabe an Abacus. Ihr Team prüft jede Bestellung und gibt sie frei; erst dann wird sie übergeben. Im Testlauf schreiben wir nichts in Ihr Abacus.",
     ],
     "quellen": [{"titel": "Bundesgesetz über den Datenschutz (DSG), Art. 9: Bearbeitung durch Auftragsbearbeiter (fedlex.admin.ch)",
                  "url": "https://www.fedlex.admin.ch/eli/cc/2022/491/de#art_9"}],
@@ -216,25 +225,25 @@ AUFTRAGSERFASSUNG = {
         {"frage": "Muss jeder Auftrag von einem Menschen freigegeben werden?",
          "antwort": "Ja. Ihr Team sieht die markierten Stellen, ergänzt sie und gibt frei; erst dann wird der Auftrag übergeben. Jede Bestellung erhält eine eindeutige Referenz, damit sie nicht zweimal in Abacus landet."},
         {"frage": "Wie genau werden Bestellungen gelesen?",
-         "antwort": "Das versprechen wir nicht vorab. Im kostenlosen Pilot messen wir es gemeinsam an 50 bis 100 Ihrer eigenen Bestellungen."},
+         "antwort": "Das versprechen wir nicht vorab. Im Testlauf (CHF 1'900, bei Auftrag an die Einrichtung angerechnet) messen wir es gemeinsam an 50 bis 100 Ihrer eigenen Bestellungen."},
         {"frage": "Verlassen unsere Bestellungen dabei das Unternehmen?",
-         "antwort": "Ja. Zum Lesen werden die Bestelldaten an einen Anbieter von KI-Modellen übermittelt. Vor dem Pilot schliessen wir einen Vertrag zur Auftragsbearbeitung ab, der Anbieter, Ort der Bearbeitung und Speicherdauer regelt."},
+         "antwort": "Ja. Zum Lesen werden die Bestelldaten an einen Anbieter von KI-Modellen übermittelt. Vor dem Testlauf schliessen wir einen Vertrag zur Auftragsbearbeitung ab, der Anbieter, Ort der Bearbeitung und Speicherdauer regelt."},
         {"frage": "Lassen sich Bestellungen verschiedener Kunden in unterschiedlichen Formaten verarbeiten?",
-         "antwort": "Wir lesen die gängigen Formate (E-Mail, PDF). Wie gut es bei Ihren Formaten funktioniert, messen wir im Pilot."},
+         "antwort": "Wir lesen die gängigen Formate (E-Mail, PDF). Wie gut es bei Ihren Formaten funktioniert, messen wir im Testlauf."},
         {"frage": "Ersetzt das EDI oder einen B2B-Shop?",
          "antwort": "Nein. Wo Kunden über EDI oder einen Shop bestellen, bleibt das so. Die Auftragserfassung ist für die Bestellungen, die weiterhin per E-Mail oder PDF kommen."},
         {"frage": "Wie kommt die Bestellung in Abacus?",
          "antwort": "Über die Abacus-Schnittstelle (REST): Nach der Freigabe wird der Verkaufsauftrag in Ihrer Abacus-Auftragsbearbeitung angelegt. " + AE_LIZENZ +
                    " Für andere ERP erstellen wir eine CSV-Datei."},
         {"frage": "Was kostet die automatische Auftragserfassung?",
-         "antwort": "Der Pilot ist kostenlos und läuft ohne Abacus-Lizenz. Danach Einrichtung ab CHF 7'500 und Betrieb ab CHF 490 pro Monat bis 20 Aufträge pro Tag, ab CHF 890 bis 40 und ab CHF 1'290 bis 60 Aufträge pro Tag; darüber Preis auf Anfrage. Monatlich kündbar. "
+         "antwort": "Der Testlauf kostet CHF 1'900 und läuft ohne Abacus-Lizenz; bei Auftrag rechnen wir ihn an die Einrichtung an. Einrichtung ab CHF 7'500 und Betrieb ab CHF 490 pro Monat bis 20 Aufträge pro Tag, ab CHF 890 bis 40 und ab CHF 1'290 bis 60 Aufträge pro Tag; darüber Preis auf Anfrage. Monatlich kündbar. "
                    "Nicht enthalten sind die Lizenz «Abacus API» mit ihren laufenden Kosten und der Aufwand Ihres Abacus-Vertriebspartners; die Lizenzkosten nennt Abacus, nicht wir."},
         {"frage": "Gibt es weitere Module, etwa für Reklamationen?",
          "antwort": "Geplant sind Reklamationen und Retouren (Zuordnung zum Lieferschein, Prüfung von Artikel, Menge und Frist, Gutschrift als Entwurf zur Freigabe) "
                     "und als nächstes Modul der Abgleich von Auftragsbestätigungen Ihrer Lieferanten mit der eigenen Bestellung. Diese Module bauen wir mit dem "
-                    "ersten Pilotkunden gemeinsam auf; sie sind noch kein fertiges Produkt."},
+                    "ersten Kunden gemeinsam auf; sie sind noch kein fertiges Produkt."},
     ],
-    "thema": "Auftragserfassung: Pilot besprechen",
+    "thema": "Auftragserfassung: Testlauf besprechen",
 }
 
 # Abschnitt «Weitere Module» auf /auftragserfassung/ (Auftrag Lionel, 27.11.2026): build.py ae_module()
@@ -273,7 +282,7 @@ AE_MODULE = {
         "titel": "Bestätigungen von Lieferanten",
         "text": "Als nächstes Modul: Auftragsbestätigungen Ihrer Lieferanten mit der eigenen Bestellung abgleichen und Abweichungen bei Termin, Menge und Preis melden.",
     },
-    "hinweis": "Diese Module bauen wir mit dem ersten Pilotkunden gemeinsam auf. Sie sind noch kein fertiges Produkt und werden noch nicht einzeln angeboten.",
+    "hinweis": "Diese Module bauen wir mit dem ersten Kunden gemeinsam auf. Sie sind noch kein fertiges Produkt und werden noch nicht einzeln angeboten.",
 }
 
 # Unterseiten zur Auftragserfassung (Entwurf, 600 bis 900 Wörter): build.py entwurf_auftragserfassung()
@@ -354,8 +363,8 @@ AE_ARTIKEL = [
                 AE_LIZENZ,
                 "Ohne diese Lizenz schreiben wir keinen Auftrag in Ihr Abacus. Was sie für Ihre Installation kostet und ab wann sie aktiviert werden kann, "
                 "erfahren Sie von Ihrem Vertriebspartner. Diese Kosten kommen zu unserer Einrichtung und dem Monatsbetrag hinzu."]},
-            {"id": "pilot", "label": "Pilot", "h2": "Der Pilot braucht noch keine Abacus-Lizenz", "absaetze": [
-                AE_PILOT_ABACUS,
+            {"id": "pilot", "label": "Testlauf", "h2": "Der Testlauf braucht noch keine Abacus-Lizenz", "absaetze": [
+                AE_TESTLAUF_ABACUS + " " + AE_TESTLAUF,
                 "So sehen Sie zuerst, wie gut die Erfassung bei Ihren Bestellungen funktioniert, bevor Kosten bei Abacus oder Ihrem Vertriebspartner entstehen."]},
             {"id": "regeln", "label": "Regeln", "h2": "Vier Regeln für die Übergabe an Abacus", "absaetze": [
                 "Über die Schnittstelle entsteht sofort ein Auftrag in Ihrer Auftragsbearbeitung. Deshalb gelten für die Übergabe feste Regeln:"],
@@ -374,7 +383,7 @@ AE_ARTIKEL = [
                 "Für Bestellungen, die weiterhin als E-Mail oder PDF kommen, braucht es einen Schritt davor, der sie liest und prüft."]},
             {"id": "csv", "label": "CSV", "h2": "Und was ist mit CSV?", "absaetze": [
                 "Für Abacus brauchen Sie keine Importdatei: Der Auftrag geht nach der Freigabe über die Schnittstelle. "
-                "Eine CSV-Datei erstellen wir für andere ERP, die CSV einlesen, und im Pilot als geprüfte Liste zum Vergleich mit Ihrer eigenen Erfassung."]},
+                "Eine CSV-Datei erstellen wir für andere ERP, die CSV einlesen, und im Testlauf als geprüfte Liste zum Vergleich mit Ihrer eigenen Erfassung."]},
             {"id": "pdf", "label": "PDF", "h2": "Liest Abacus PDF-Bestellungen selbst?", "absaetze": [
                 "Im Abacus-Umfeld gibt es eine Belegerkennung, vor allem für Lieferantenrechnungen. Ihre öffentliche Liste der erkannten Dokumenttypen "
                 "enthält zum Beispiel die Auftragsbestätigung, aber keinen eigenen Typ für die Kundenbestellung. "
@@ -442,7 +451,7 @@ AE_ARTIKEL = [
                 "Auch mit Automatisierung bleibt Arbeit: Ihr Team prüft die markierten Stellen und gibt frei. Diese Prüfzeit F pro Bestellung ersetzt B. "
                 "Die Ersparnis pro Monat ist dann A × (B − F) × C ÷ 60 × D, dazu ein Teil von E.",
                 "Dem stehen die Kosten gegenüber: der Monatsbetrag und die Einrichtung, verteilt auf die Monate, in denen Sie die Lösung nutzen. "
-                "Bei wenigen Bestellungen pro Tag reicht die Ersparnis oft nicht. Wie gross F bei Ihren Bestellungen ist, lässt sich nur messen, zum Beispiel in einem Pilot."]},
+                "Bei wenigen Bestellungen pro Tag reicht die Ersparnis oft nicht. Wie gross F bei Ihren Bestellungen ist, lässt sich nur messen, zum Beispiel in einem Testlauf mit Ihren eigenen Bestellungen."]},
             {"id": "beispiel", "label": "Beispiel", "h2": "Beispiel aus unserem Prototyp", "beispiel": True, "absaetze": [
                 "Die Vorschau zeigt eine Bestellung mit vier Positionen, mit erfundenen Daten. Von Hand müssen Kunde, Liefertermin und vier Positionen übertragen "
                 "und eine fehlende Artikelnummer nachgeschlagen werden. Mit der Automatisierung bleibt die markierte dritte Position zu klären, der Rest ist abgeglichen. "

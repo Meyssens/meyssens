@@ -6,9 +6,9 @@
     "problem": "Viele Entscheidungen in Vereinen und Teams werden per Rundmail, auf Papier oder per Handzeichen eingeholt. Rückmeldungen gehen verloren, Antworten müssen von Hand gezählt werden, und wer nicht anwesend ist, kann nicht mitreden. Allgemeine Umfragewerkzeuge sind für einfache Abstimmungen oft unübersichtlich oder überdimensioniert.",
     "loesung": "Sie erstellen eine Umfrage oder Abstimmung in wenigen Schritten und verschicken den Link an Ihre Mitglieder oder Mitarbeitenden. Die Antworten werden automatisch gezählt und übersichtlich dargestellt. Sie legen fest, ob die Teilnahme anonym oder namentlich erfolgt und bis wann abgestimmt werden kann. Die Ergebnisse lassen sich exportieren und im Protokoll festhalten.",
     "fuer_wen": "Für Vereine, Verbände und Genossenschaften, die ihre Mitglieder einfach befragen möchten. Für kleine und mittlere Unternehmen, die Meinungen im Team einholen. Für Vorstände, die zwischen Versammlungen Entscheidungen vorbereiten. Ob eine Online-Abstimmung für verbindliche Beschlüsse zulässig ist, richtet sich nach Ihren Statuten.",
-    "status": "Pilotphase",
+    "status": "Demo verfügbar",
     "seo_titel": "Online-Umfragen für Schweizer Vereine und KMU | Meyssens",
-    "seo_beschreibung": "Mitglieder und Kundschaft per Link befragen, Ergebnisse sofort sehen, Daten in der Schweiz. Beispiel ausprobieren und Pilotpartner werden.",
+    "seo_beschreibung": "Mitglieder und Kundschaft per Link befragen, Ergebnisse sofort sehen, Daten in der Schweiz. Beispiel ausprobieren und Richtwert anfragen.",
     "h1": "Online-Umfragen und Abstimmungen für Vereine und KMU",
     "schweiz": "Für Vereine und KMU in der ganzen Schweiz. Ob eine Abstimmung verbindlich ist, regeln Statuten und Art. 66 ZGB. Für Personendaten gelten bei uns drei Bedingungen: Vertrag zur Auftragsbearbeitung, Hosting in der Schweiz und Datenminimierung."
   },
@@ -63,9 +63,9 @@
     "problem": "Besucherinnen und Besucher finden die gesuchte Information auf einer Website oft nicht und rufen deshalb an oder schreiben eine E-Mail. Viele dieser Fragen sind auf der Website beantwortet, nur schwer auffindbar. Ausserhalb der Bürozeiten bleiben sie ganz unbeantwortet.",
     "loesung": "Der Chatbot greift auf die Inhalte Ihrer Website und auf Dokumente zurück, die Sie freigeben. Er beantwortet Fragen in natürlicher Sprache und nennt die Seite, auf der die Information steht. Kann er eine Frage nicht beantworten, sagt er das offen und verweist auf Ihre Kontaktmöglichkeiten.",
     "fuer_wen": "Für Unternehmen mit umfangreichen Websites und vielen wiederkehrenden Fragen. Für Organisationen, die auch ausserhalb der Bürozeiten Auskunft geben möchten. Für Teams, die Telefon und Postfach entlasten wollen.",
-    "status": "Pilotphase",
+    "status": "Demo verfügbar",
     "seo_titel": "Website-Chatbot für KMU einrichten lassen | Meyssens",
-    "seo_beschreibung": "Beantwortet Fragen aus Ihren eigenen Website-Inhalten, gekennzeichnet und mit Blick aufs nDSG. Beispiel ausprobieren und Pilotpartner werden.",
+    "seo_beschreibung": "Beantwortet Fragen aus Ihren eigenen Website-Inhalten, gekennzeichnet und mit Blick aufs nDSG. Beispiel ausprobieren und Richtwert anfragen.",
     "h1": "Website-Chatbot für Ihre Firmenwebsite einrichten lassen",
     "schweiz": "Der Chatbot gibt sich als automatisches System zu erkennen, Eingaben fallen unter das nDSG. Für Personendaten gelten bei uns drei Bedingungen: Vertrag zur Auftragsbearbeitung, Hosting in der Schweiz und Datenminimierung."
   },
@@ -90,7 +90,7 @@
     "problem": "Ob sich ein Wärmeverbund lohnt, hängt stark davon ab, wie viele Gebäude sich anschliessen möchten. Diese Information wird bisher oft mit Papierfragebögen, Infoabenden oder Telefonaktionen gesammelt. Die Auswertung ist aufwendig, und der Überblick über einzelne Strassenzüge fehlt.",
     "loesung": "Interessierte markieren ihr Gebäude auf einer Karte und machen einige Angaben, etwa zur heutigen Heizung und zum gewünschten Zeitpunkt. Die Rückmeldungen erscheinen übersichtlich auf der Karte und lassen sich nach Gebieten auswerten. So erkennen Sie früh, wo sich weitere Planungsschritte lohnen.",
     "fuer_wen": "Für Energieversorger und Stadtwerke, die einen Wärmeverbund planen oder erweitern. Für Energiegenossenschaften und Bürgerinitiativen, die Interesse in ihrem Quartier sammeln. Für Planungsbüros, die eine Grundlage für Machbarkeitsabklärungen benötigen.",
-    "status": "Pilotphase",
+    "status": "Demo verfügbar",
     "seo_titel": "Wärmeverbund planen: Interessenkarte online | Meyssens",
     "seo_beschreibung": "Eigentümer tragen ihr Interesse am Wärmeverbund auf einer Karte ein, Sie sehen die dichtesten Quartiere. Für Energieversorger. Beispiel ansehen.",
     "h1": "Wärme-Interessenkarte für Wärmeverbünde",
@@ -889,7 +889,7 @@
         "url": "https://www.kmu.admin.ch/de/elektronische-aufbewahrung-der-geschaeftsbuecher"
       }
     ],
-    "status": "Pilotphase",
+    "status": "Demo verfügbar",
     "geprueft": "2026-11-08",
     "aktualisiert": "2026-11-08",
     "seo_titel": "Fristenkalender und Belegeingang Treuhand | Meyssens",
@@ -1187,7 +1187,7 @@
     "faq": [
       {
         "frage": "Welche Formate liest der Baustein?",
-        "antwort": "Das klären wir mit den ersten Pilotbetrieben. Geplant sind PDF und Tabellen; ob weitere Austauschformate nötig sind, ist offen."
+        "antwort": "Das klären wir mit den ersten Betrieben. Geplant sind PDF und Tabellen; ob weitere Austauschformate nötig sind, ist offen."
       },
       {
         "frage": "Setzt der Baustein Preise ein?",
@@ -1229,7 +1229,7 @@
         "url": "https://www.abacus.ch/en/industry-solutions/construction-industry/primary-construction-industry"
       }
     ],
-    "status": "Pilotphase",
+    "status": "Demo verfügbar",
     "geprueft": "2026-11-08",
     "aktualisiert": "2026-11-08",
     "seo_titel": "Materialbestellung für Baustellen als Entwurf | Meyssens",
@@ -1245,7 +1245,7 @@
       },
       {
         "frage": "Braucht der Baustein eine bestimmte Software?",
-        "antwort": "Nein. Welche Exporte aus Bauzeitplan und Rapport-Software wir einlesen können, klären wir mit den ersten Pilotbetrieben."
+        "antwort": "Nein. Welche Exporte aus Bauzeitplan und Rapport-Software wir einlesen können, klären wir mit den ersten Betrieben."
       }
     ]
   },
@@ -1313,7 +1313,7 @@
         "url": "https://www.esti.admin.ch/inhalte/pdf/NIV_I/Deutsch/Publikationen/2017_2018/Infoblatt_Periodische_Kontrolle_de.pdf"
       }
     ],
-    "status": "Pilotphase",
+    "status": "Demo verfügbar",
     "geprueft": "2026-11-08",
     "aktualisiert": "2026-11-08",
     "seo_titel": "Fälligkeitsliste für periodische Kontrollen | Meyssens",
@@ -1420,7 +1420,7 @@
       },
       {
         "frage": "Brauchen wir eine bestimmte Zeiterfassung?",
-        "antwort": "Eine bestehende digitale Zeiterfassung mit Export. Welche Programme passen, klären wir mit den ersten Pilotbetrieben."
+        "antwort": "Eine bestehende digitale Zeiterfassung mit Export. Welche Programme passen, klären wir mit den ersten Betrieben."
       }
     ],
     "weiterlesen": [

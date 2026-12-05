@@ -292,7 +292,7 @@ for p in (p for p in produkte if ist_baustein(p)):
     for m in muss:
         if m.lower() not in s:
             fehler.append("%s: fehlt: %s" % (url, m))
-    if p["status"] not in ("Pilotphase", "Individuell auf Anfrage"):
+    if p["status"] not in ("Demo verfügbar", "Individuell auf Anfrage"):
         fehler.append("%s: Status %s" % (url, p["status"]))
     if "ß" in s:
         fehler.append("%s: ß" % url)
@@ -312,7 +312,8 @@ for p in (p for p in produkte if ist_baustein(p)):
 # --- SEO ---
 CTA = re.compile(r"\b(anfragen|vormerken|lesen|ansehen|ausprobieren|entdecken|werden|umsetzen|testen)\b", re.I)
 DE_BEZUG = re.compile(r"Deutschland|Bundesland|Bundesländer|DSGVO|\bEuro\b|€|Landkreis")
-DE_ERLAUBT = {"/ratgeber/offertanfragen-beantworten/": 1}  # zitierte Studie aus Deutschland, als Quelle gekennzeichnet
+DE_ERLAUBT = {"/ratgeber/offertanfragen-beantworten/": 1,  # zitierte Studie aus Deutschland, als Quelle gekennzeichnet
+              "/preise/": 4}  # Gemeindepreise in Euro (Entscheid Lionel 05.12.2026)
 titel_gesehen, beschr_gesehen = {}, {}
 
 
@@ -669,8 +670,8 @@ def pruefe_beispiele(url, abschnitt, anzahl):
         fehler.append("%s: Beschreibung der Beispiele für Screenreader fehlt" % url)
     if abschnitt.count('class="abl-knopf"') != anzahl:
         fehler.append("%s: Knopf zum Anhalten/Abspielen fehlt" % url)
-    if 'href="#anfrage" data-thema="20 Minuten kostenloses Gespräch' not in abschnitt:
-        fehler.append("%s: Knopf «20 Minuten kostenloses Gespräch» zum Anfrageformular fehlt" % url)
+    if 'href="#anfrage" data-thema="Kostenloses Mail- oder Chat-Gespräch (20 Minuten)' not in abschnitt:
+        fehler.append("%s: Knopf «Kostenloses Mail- oder Chat-Gespräch (20 Minuten)» zum Anfrageformular fehlt" % url)
     if PROGRAMME.search(abschnitt):
         fehler.append("%s: konkretes Programm genannt (%s)" % (url, PROGRAMME.search(abschnitt).group(0)))
     if "ß" in abschnitt:
@@ -688,7 +689,7 @@ else:
     for x in ablaeufe["unternehmen"]:
         if '<a class="auto-karte r" href="#ablauf-%s">' % x["id"] not in seiten["/unternehmen/"][0]:
             fehler.append("/unternehmen/: Karte für Ablauf %s fehlt" % x["id"])
-    for muss in ("Die ersten 3 Monate ohne Monatsbetrag, Einrichtung nach Angebot.", "Vertrag zur Auftragsbearbeitung",
+    for muss in ("Sie erhalten einen verbindlichen Preis nach Aufwand", "Vertrag zur Auftragsbearbeitung",
                  "Wo die Daten gespeichert werden, nennen wir Ihnen vor dem Start.", "nach Absprache an, wenn eine Schnittstelle besteht",
                  "keine Rechtsberatung", "Sie entscheiden:"):
         if muss not in u_ab:
@@ -729,8 +730,8 @@ for slug in ablaeufe["branchen"]:
     pruefe_beispiele(url, ab, 1)
     if 'href="/unternehmen/#ablaeufe"' not in ab:
         fehler.append("%s: Link auf /unternehmen/#ablaeufe fehlt" % url)
-    if "Pilotbetrieb: die ersten 3 Monate ohne Monatsbetrag, Einrichtung nach Angebot." not in ab:
-        fehler.append("%s: Pilot-Hinweis im Mini-Beispiel fehlt" % url)
+    if "Preis nach Aufwand, Richtwert auf Anfrage; den verbindlichen Preis nennen wir vor dem Start." not in ab:
+        fehler.append("%s: Preis-Hinweis im Mini-Beispiel fehlt" % url)
 
 # Erreichbarkeit: Breitensuche ab der Startseite über interne Links, höchstens 3 Klicks, keine verwaiste Seite
 tiefe, offen = {"/": 0}, ["/"]

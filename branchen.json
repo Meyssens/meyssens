@@ -411,7 +411,7 @@
     ],
     "automatisierungen": {
       "intro": "Im Elektro-Handwerk hängen viele Abläufe an Rapporten, Sicherheitsnachweisen und Kontrollterminen. Die Kontrollperioden legt die Verordnung über elektrische Niederspannungsinstallationen (NIV) fest, verantwortlich für die Fristen bleibt die Eigentümerschaft. Wir haben zehn Bausteine geplant und beginnen mit einer Fälligkeitsliste, bei der nichts automatisch versendet wird.",
-      "start": "Startempfehlung, Einschätzung: zuerst Baustein 4 (Fälligkeitsliste), dann 5 (Materialliste) und 9 (Zeitabgleich). Die Fälligkeitsliste beruht auf belegten Fristen und hat wenig Aufwand, die Materialliste arbeitet ohne Personendaten, und der Zeitabgleich bezieht sich auf die gesetzliche Pflicht zur Arbeitszeiterfassung, braucht aber eine bestehende Zeiterfassung. Rapport-Erfassung (2) und Entwurf des Sicherheitsnachweises (3) folgen mit Pilotbetrieben und nach rechtlicher Klärung der Unterschrift.",
+      "start": "Startempfehlung, Einschätzung: zuerst Baustein 4 (Fälligkeitsliste), dann 5 (Materialliste) und 9 (Zeitabgleich). Die Fälligkeitsliste beruht auf belegten Fristen und hat wenig Aufwand, die Materialliste arbeitet ohne Personendaten, und der Zeitabgleich bezieht sich auf die gesetzliche Pflicht zur Arbeitszeiterfassung, braucht aber eine bestehende Zeiterfassung. Rapport-Erfassung (2) und Entwurf des Sicherheitsnachweises (3) folgen mit den ersten Betrieben und nach rechtlicher Klärung der Unterschrift.",
       "ketten_intro": "Die Ketten zeigen, wo ein Baustein vorbereitet und wo ein Mensch entscheidet. Bausteine mit eigener Seite sind verlinkt, die übrigen führen zu ihrer Karte oben.",
       "geprueft": "2026-10-28",
       "ratgeber": "sicherheitsnachweis-periodische-kontrolle",
@@ -433,7 +433,7 @@
           "mensch": "Der Monteur prüft, holt die Unterschrift der Kundschaft und gibt frei.",
           "daten": "Personendaten.",
           "aufwand": "mittel",
-          "offen": "die rechtliche Klärung der Unterschrift und der Test mit Pilotbetrieben."
+          "offen": "die rechtliche Klärung der Unterschrift und der Test mit den ersten Betrieben."
         },
         {
           "nr": 3,
@@ -744,7 +744,7 @@
     "faq": [
       {
         "frage": "Können Befragungen anonym durchgeführt werden?",
-        "antwort": "Das ist so vorgesehen: Bei Umfragen & Abstimmungen soll sich festlegen lassen, ob die Teilnahme anonym oder namentlich erfolgt. Das Produkt befindet sich in der Pilotphase."
+        "antwort": "Das ist so vorgesehen: Bei Umfragen & Abstimmungen soll sich festlegen lassen, ob die Teilnahme anonym oder namentlich erfolgt. Für das Produkt gibt es eine Demo mit erfundenen Daten."
       },
       {
         "frage": "Brauchen Kinder einen eigenen Zugang?",
