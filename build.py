@@ -3028,8 +3028,48 @@ def ae_inhaltspruefung():
     print("Inhaltsprüfung Auftragserfassung: %d Seiten in Ordnung" % len(pfade))
 
 
+# Besucherstatistik (Umami, selbst gehostet unter stats.meyssens.ch, ohne Cookies; Auftrag Lionel 05.12.2026).
+# Läuft nach dem Bau über alle veröffentlichten Seiten und setzt den Block zwischen den Markern neu vor </head>.
+# assets/statistik.js kommt zuerst (eigene Besuche ausschliessen über ?statistik=aus, Ereignisse), danach das Umami-Skript
+# (defer, nur auf meyssens.ch, respektiert «Do Not Track»). Nicht auf Seiten mit eigener CSP (Gratis-Werkzeuge: dort gilt
+# «keine Statistik, keine Verbindungen nach aussen»), nicht in Quelldateien, die _config.yml von der Veröffentlichung ausnimmt.
+STATISTIK_URL = "https://stats.meyssens.ch/script.js"
+STATISTIK_ID = "e69aec4e-b2ad-44fa-8d90-60411696ad18"
+STATISTIK_MARKER = re.compile(r"<!-- statistik -->.*?<!-- /statistik -->\n?", re.S)
+STATISTIK_BLOCK = ('<!-- statistik --><script src="/assets/statistik.js" defer></script>'
+                   '<script defer src="%s" data-website-id="%s" data-domains="meyssens.ch" data-do-not-track="true"></script>'
+                   '<!-- /statistik -->\n' % (STATISTIK_URL, STATISTIK_ID))
+
+
+def statistik_ausnahmen():
+    aus = set()
+    for z in (ROOT / "_config.yml").read_text(encoding="utf-8").splitlines():
+        m = re.match(r"\s+-\s+(\S+)\s*$", z)
+        if m:
+            aus.add(m.group(1).strip("/"))
+    return aus
+
+
+def statistik_einbinden():
+    aus = statistik_ausnahmen()
+    n = 0
+    for datei in sorted(ROOT.rglob("*.html")):
+        rel = datei.relative_to(ROOT).as_posix()
+        if rel.startswith((".git/", "node_modules/")) or rel.split("/")[0] in aus or rel in aus:
+            continue
+        alt = datei.read_text(encoding="utf-8")
+        text = STATISTIK_MARKER.sub("", alt)
+        if "Content-Security-Policy" not in text and "</head>" in text:
+            text = text.replace("</head>", STATISTIK_BLOCK + "</head>", 1)
+            n += 1
+        if text != alt:
+            datei.write_text(text, encoding="utf-8")
+    print("Statistik eingebunden: %d Seiten" % n)
+
+
 if __name__ == "__main__":
     main()
     quelle_felder()
+    statistik_einbinden()
     versioniere_assets()
     ae_inhaltspruefung()
