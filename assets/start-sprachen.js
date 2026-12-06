@@ -221,11 +221,10 @@ function applyLang(lang){
   const dict = I18N[lang] || {};
   document.documentElement.lang = lang === 'de' ? 'de-CH' : lang;
   document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('active', b.dataset.lang === lang));
-  // Texte (Cookie-Banner ausgenommen, den setzt updateCookieBannerLang)
+  // Texte
   document.querySelectorAll('[data-i18n],[data-i18n-html]').forEach(el => {
     const html = el.hasAttribute('data-i18n-html');
     const key = el.getAttribute(html ? 'data-i18n-html' : 'data-i18n');
-    if(key.indexOf('cookie.') === 0) return;
     if(!el.hasAttribute('data-i18n-original')) el.setAttribute('data-i18n-original', html ? el.innerHTML : el.textContent);
     const wert = dict[key] || el.getAttribute('data-i18n-original');
     if(html) el.innerHTML = wert; else el.textContent = wert;
@@ -247,6 +246,5 @@ function applyLang(lang){
   document.title = m ? m.title : document.documentElement.getAttribute('data-titel-original');
   if(meta) meta.content = m ? m.desc : document.documentElement.getAttribute('data-desc-original');
   try { localStorage.setItem('meyssens_lang', lang); } catch(e) {}
-  if(typeof updateCookieBannerLang === 'function') updateCookieBannerLang(lang);
 }
 window.applyLang = applyLang;

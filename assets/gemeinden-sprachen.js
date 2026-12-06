@@ -241,7 +241,6 @@ function applyLang(lang){
     document.querySelectorAll('[data-i18n-alt-original]').forEach(el=>{ el.alt = el.getAttribute('data-i18n-alt-original'); });
     document.querySelectorAll('[data-i18n-aria-original]').forEach(el=>{ el.setAttribute('aria-label', el.getAttribute('data-i18n-aria-original')); });
     localStorage.setItem('meyssens_lang','de');
-    updateCookieBannerLang('de');
     return;
   }
   const dict = I18N[lang];
@@ -273,7 +272,6 @@ function applyLang(lang){
     if(dict[key]) el.setAttribute('aria-label', dict[key]);
   });
   localStorage.setItem('meyssens_lang', lang);
-  updateCookieBannerLang(lang);
 }
 
 // Knöpfe und gespeicherte Sprache verbindet das kleine Ladeskript in gemeinden/index.html

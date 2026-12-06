@@ -32,20 +32,6 @@
 <link rel="manifest" href="/site.webmanifest?v=2">
 <meta name="theme-color" content="#0054d1">
 <script>document.documentElement.classList.add("js")</script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  window.meyssensEnableAnalytics = function(){
-    if(window.meyssensGaLoaded) return;
-    window.meyssensGaLoaded = true;
-    var s = document.createElement('script');
-    s.async = true;
-    s.src = 'https://www.googletagmanager.com/gtag/js?id=G-JNHXZ1TZ4K';
-    document.head.appendChild(s);
-    gtag('js', new Date());
-    gtag('config', 'G-JNHXZ1TZ4K');
-  };
-</script>
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=2">
 <link rel="preload" href="/assets/schriften/inter-800-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/schriften/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -218,16 +204,6 @@
   </div>
 </footer>
 
-<div class="cookie-banner hidden" id="cookie-banner">
-  <div class="cookie-icon"><svg width="17" height="17" viewBox="0 0 17 17" fill="none" stroke="var(--blue)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="8.5" cy="8.5" r="7"/><circle cx="6" cy="6.5" r=".6" fill="var(--blue)" stroke="none"/><circle cx="10.5" cy="6" r=".6" fill="var(--blue)" stroke="none"/><circle cx="6.5" cy="10.5" r=".6" fill="var(--blue)" stroke="none"/><circle cx="10" cy="10.5" r=".6" fill="var(--blue)" stroke="none"/></svg></div>
-  <div class="cookie-title" data-i18n="cookie.title">Ihre Privatsphäre ist uns wichtig</div>
-  <div class="cookie-text" data-i18n="cookie.text">Diese Website verwendet Google Analytics zur anonymisierten Analyse des Nutzerverhaltens. <a href="#datenschutz" onclick="document.getElementById('datenschutz-modal').style.display='flex'">Mehr erfahren<span class="sr-only"> zur Datenschutzerklärung</span></a></div>
-  <div class="cookie-actions">
-    <button class="cookie-btn cookie-decline" id="cookie-decline" data-i18n="cookie.decline">Ablehnen</button>
-    <button class="cookie-btn cookie-accept" id="cookie-accept" data-i18n="cookie.accept">Akzeptieren</button>
-  </div>
-</div>
-
 <div id="impressum-modal" role="dialog" aria-modal="true" aria-label="Impressum" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:200;align-items:center;justify-content:center;padding:1rem">
   <div style="background:white;border-radius:16px;padding:2.5rem;max-width:520px;width:100%;max-height:80vh;overflow-y:auto;position:relative">
     <button onclick="document.getElementById('impressum-modal').style.display='none'" aria-label="Schliessen" style="position:absolute;top:1rem;right:1rem;background:none;border:none;font-size:1.5rem;cursor:pointer;color:#888">×</button>
@@ -246,11 +222,11 @@
     <p style="font-size:.875rem;color:#344053;line-height:1.8;margin-bottom:.75rem"><strong>Verantwortliche Stelle</strong><br>Meyssens, Lausen, Schweiz<br>E-Mail: lionel@meyssens.ch</p>
     <p style="font-size:.875rem;color:#344053;line-height:1.8;margin-bottom:.75rem"><strong>Datenerhebung</strong><br>Wir erheben nur die Daten, die für den Betrieb der Website notwendig sind. Die Website wird über GitHub Pages (GitHub, Inc., USA) ausgeliefert. Dabei wird Ihre IP-Adresse übermittelt.</p>
     <p style="font-size:.875rem;color:#344053;line-height:1.8;margin-bottom:.75rem"><strong>Schriftarten</strong><br>Die Website verwendet die Schriftart Inter. Sie wird zusammen mit der Website ausgeliefert; eine Verbindung zu Google Fonts oder anderen Drittanbietern findet dabei nicht statt.</p>
-    <p style="font-size:.875rem;color:#344053;line-height:1.8;margin-bottom:.75rem"><strong>Google Analytics</strong><br>Wir setzen Google Analytics (Google Ireland Limited, ggf. Google LLC, USA) nur mit Ihrer Einwilligung über das Cookie-Banner ein. Verarbeitet werden pseudonymisierte Nutzungsdaten wie besuchte Seiten, ungefähre Herkunft und Gerätetyp. Rechtsgrundlage ist Ihre Einwilligung (Art. 6 Abs. 1 lit. a DSGVO). Sie können sie jederzeit widerrufen, indem Sie die Website-Daten Ihres Browsers löschen und das Banner erneut mit «Ablehnen» beantworten.</p>
-    <p style="font-size:.875rem;color:#344053;line-height:1.8;margin-bottom:.75rem"><strong>Besucherstatistik (Umami, ohne Cookies)</strong><br>Um zu sehen, welche Seiten gelesen werden und welche Wege zu Anfragen führen, nutzen wir die quelloffene Statistiksoftware Umami. Sie läuft auf unserem eigenen Server unter stats.meyssens.ch (eine von uns gemietete virtuelle Maschine bei Google Cloud im Rechenzentrum Zürich, Schweiz). Die Daten werden nicht an Dritte weitergegeben und nicht für Werbung genutzt. Umami setzt keine Cookies und speichert nichts auf Ihrem Gerät. Erfasst werden die aufgerufene Seite, die verweisende Seite, Kampagnenangaben aus der Adresse, Browser, Betriebssystem, Gerätetyp, Bildschirmgrösse und Sprache, das ungefähre Land, die Region und der Ort sowie Klicks auf einzelne Knöpfe und Links (zum Beispiel «Gespräch vereinbaren», E-Mail- und Telefonlinks und das Absenden eines Formulars, ohne dessen Inhalt). Ihre IP-Adresse wird nur verwendet, um den ungefähren Standort und eine pseudonyme Besuchskennung zu bilden, und nicht gespeichert. Ist in Ihrem Browser «Do Not Track» eingeschaltet, wird nichts erfasst. Rechtsgrundlage ist unser berechtigtes Interesse an einer verständlichen und nützlichen Website (Art. 6 Abs. 1 lit. f DSGVO). Die Daten werden nach 12 Monaten automatisch gelöscht.</p>
+    <p style="font-size:.875rem;color:#344053;line-height:1.8;margin-bottom:.75rem"><strong>Besucherstatistik (Umami, ohne Cookies)</strong><br>Um zu sehen, welche Seiten gelesen werden und welche Wege zu Anfragen führen, nutzen wir die quelloffene Statistiksoftware Umami. Sie läuft auf unserem eigenen Server unter stats.meyssens.ch (eine von uns gemietete virtuelle Maschine bei Google Cloud im Rechenzentrum Zürich, Schweiz). Die Daten werden nicht an Dritte weitergegeben und nicht für Werbung genutzt. Umami setzt keine Cookies und speichert nichts auf Ihrem Gerät. Erfasst werden die aufgerufene Seite, die verweisende Seite, Kampagnenangaben aus der Adresse, Browser, Betriebssystem, Gerätetyp, Bildschirmgrösse und Sprache, das ungefähre Land, die Region und der Ort sowie Klicks auf einzelne Knöpfe und Links (zum Beispiel «Gespräch vereinbaren», E-Mail- und Telefonlinks und das Absenden eines Formulars, ohne dessen Inhalt). Ihre IP-Adresse wird nur verwendet, um den ungefähren Standort und eine pseudonyme Besuchskennung zu bilden, und nicht gespeichert. Ist in Ihrem Browser «Do Not Track» eingeschaltet, wird nichts erfasst. Rechtsgrundlage ist unser berechtigtes Interesse an einer verständlichen und nützlichen Website (Art. 6 Abs. 1 lit. f DSGVO). Die Daten werden nach 12 Monaten automatisch gelöscht. Weil Umami keine Cookies setzt und nichts auf Ihrem Gerät speichert, braucht es dafür keine Einwilligung und kein Cookie-Banner.</p>
+    <p style="font-size:.875rem;color:#344053;line-height:1.8;margin-bottom:.75rem"><strong>Cookies</strong><br>Diese Website setzt keine Cookies und bindet keine Analyse- oder Werbedienste von Dritten ein. Wählen Sie oben eine andere Sprache, merkt sich Ihr Browser diese Wahl lokal; sie wird nicht an uns übertragen.</p>
     <p style="font-size:.875rem;color:#344053;line-height:1.8;margin-bottom:.75rem"><strong>Anfrageformulare zu Branchen, Produkten und Ratgebern</strong><br>Wenn Sie eines dieser Formulare nutzen, verarbeiten wir Ihre Angaben (Vorname, Nachname, Organisation, E-Mail-Adresse, je nach Formular Branche, Produkt, Baustein oder Thema und, falls angegeben, Ihre Nachricht), um Ihre Anfrage zu beantworten. Beim Formular zu einem Ablauf sind es Name, E-Mail-Adresse, der gewählte Ablauf und, falls angegeben, Ihre Nachricht. In diesen Formularen und im Formular «Anfrage senden» auf den Seiten für Unternehmen können Sie freiwillig angeben, wie Sie von uns erfahren haben; kommen Sie über einen Link mit Kampagnenangabe (zum Beispiel aus einem Brief oder einer Anzeige), wird diese Angabe aus der Adresse mitgesendet. Wir nutzen das nur, um zu sehen, welche Wege zu Anfragen führen. Die Formulare werden über Formspree (Formspree, Inc., USA) als E-Mail an uns weitergeleitet. Rechtsgrundlage ist die Anbahnung eines Vertrags und unser berechtigtes Interesse (Art. 6 Abs. 1 lit. b und f DSGVO). Wir speichern die Angaben, solange es für die Bearbeitung nötig ist.</p>
     <p style="font-size:.875rem;color:#344053;line-height:1.8;margin-bottom:.75rem"><strong>Anfrageformulare «Anfrage senden» und «Angebot anfragen»</strong><br>Wenn Sie das Formular «Angebot anfragen» auf der Seite für Gemeinden oder «Anfrage senden» auf den Seiten für Unternehmen nutzen, verarbeiten wir Ihre Angaben (Gemeinde oder Organisation, Name, E-Mail-Adresse und, falls angegeben, Ihr Thema oder Anliegen), um Ihre Anfrage zu beantworten. Auf den Seiten für Unternehmen enthält das Formular zusätzlich das freiwillige Feld «Wie haben Sie von uns erfahren?»; kommen Sie über einen Link mit Kampagnenangabe (zum Beispiel über den QR-Code eines Briefs), wird diese Angabe aus der Adresse mitgesendet. Zum Versand des Formulars nutzen wir den Dienst Formspree der Formspree, Inc., USA. Ihre Angaben werden über die Server von Formspree an uns weitergeleitet und dabei in den USA verarbeitet. Formspree handelt dabei in unserem Auftrag. Wir verwenden die Angaben nur, um Ihre Anfrage zu beantworten. Wer keine Daten über Formspree senden möchte, schreibt uns direkt an lionel@meyssens.ch. Rechtsgrundlage ist Ihre Einwilligung und die Anbahnung eines Vertrags (Art. 6 Abs. 1 lit. a und b DSGVO). Sie können Ihre Einwilligung jederzeit per E-Mail an lionel@meyssens.ch widerrufen. Wir speichern die Angaben, solange es für die Bearbeitung nötig ist.</p>
-    <p style="font-size:.875rem;color:#344053;line-height:1.8;margin-bottom:.75rem"><strong>Gratis-Werkzeuge (QR-Rechnung, Arbeitstage, Mahnung, Rechnung, Offerte, MWST-Rechner, Arbeitszeit, Ferien, Lohnfortzahlung)</strong><br>Die Werkzeugseiten unter /werkzeuge/ verwenden keine Cookies und übertragen keine Eingaben. Berechnungen und PDF-Dateien entstehen vollständig in Ihrem Browser; Google Analytics, die Besucherstatistik und das Cookie-Banner sind auf diesen Seiten nicht eingebunden.</p>
+    <p style="font-size:.875rem;color:#344053;line-height:1.8;margin-bottom:.75rem"><strong>Gratis-Werkzeuge (QR-Rechnung, Arbeitstage, Mahnung, Rechnung, Offerte, MWST-Rechner, Arbeitszeit, Ferien, Lohnfortzahlung)</strong><br>Die Werkzeugseiten unter /werkzeuge/ verwenden keine Cookies und übertragen keine Eingaben. Berechnungen und PDF-Dateien entstehen vollständig in Ihrem Browser; Die Besucherstatistik ist auf diesen Seiten nicht eingebunden.</p>
     <p style="font-size:.875rem;color:#344053;line-height:1.8;margin-bottom:.75rem"><strong>Bestellungen im Testlauf der Auftragserfassung</strong><br>Vereinbart ein Unternehmen mit uns einen Testlauf der Auftragserfassung, bearbeiten wir die Bestellungen, die es uns dafür übergibt (zum Beispiel Namen, Adressen, Artikel, Mengen und Konditionen seiner Kunden), nur in seinem Auftrag und nur, um daraus eine geprüfte Liste (Excel oder CSV) zum Vergleich mit seiner eigenen Erfassung zu erstellen. Verantwortlich für diese Daten bleibt das Unternehmen; wir sind Auftragsbearbeiter (Art. 9 DSG, Art. 28 DSGVO). Vor dem Testlauf schliessen wir mit dem Unternehmen einen Vertrag zur Auftragsbearbeitung ab. Darin stehen der Anbieter des KI-Modells, der die Bestelldaten zum Lesen erhält, der Ort der Bearbeitung und, falls dieser ausserhalb der Schweiz und des EWR liegt, die Garantien für die Übermittlung. Eingangsdokumente und Ergebnisse löschen wir spätestens 30 Tage nach Abschluss der jeweiligen Verarbeitung, sofern im Vertrag nichts anderes vereinbart ist. Über die Formulare dieser Website werden keine Bestellungen übermittelt.</p>
     <p style="font-size:.875rem;color:#344053;line-height:1.8;margin-bottom:.75rem"><strong>Ihre Rechte</strong><br>Sie haben das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch. Schreiben Sie uns dazu an lionel@meyssens.ch. Sie können sich ausserdem bei der zuständigen Datenschutzbehörde beschweren (in der Schweiz der EDÖB, in Deutschland die Aufsichtsbehörde Ihres Bundeslandes).</p>
     <p style="font-size:.875rem;color:#344053;line-height:1.8"><strong>Kontakt</strong><br>Bei Fragen zum Datenschutz: lionel@meyssens.ch</p>
@@ -274,45 +250,6 @@ document.querySelectorAll('#nav .nav-items a,#mobile-nav a').forEach(a=>{const h
 // Zähler: nur echte Zahlen aus dem HTML, ohne reduzierte Bewegung von 0 hochzählen
 if(window.matchMedia&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver' in window){const zio=new IntersectionObserver(e=>e.forEach(x=>{if(!x.isIntersecting)return;zio.unobserve(x.target);const el=x.target,ziel=+el.getAttribute('data-zaehler'),t0=performance.now(),d=900;(function f(t){const k=Math.min(1,(t-t0)/d);el.textContent=Math.round(ziel*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f)})(t0)}),{threshold:.6});document.querySelectorAll('[data-zaehler]').forEach(el=>zio.observe(el))}
 
-// --- Cookie consent for Google Analytics ---
-const COOKIE_I18N = {
-  de: {title:"Ihre Privatsphäre ist uns wichtig", accept:"Akzeptieren", decline:"Ablehnen", text:'Diese Website verwendet Google Analytics zur anonymisierten Analyse des Nutzerverhaltens. <a href="#datenschutz" onclick="document.getElementById(\'datenschutz-modal\').style.display=\'flex\'">Mehr erfahren<span class="sr-only"> zur Datenschutzerklärung</span></a>'},
-  fr: {title:"Votre vie privée compte pour nous", accept:"Accepter", decline:"Refuser", text:'Ce site utilise Google Analytics pour analyser de manière anonyme le comportement des utilisateurs. <a href="#datenschutz" onclick="document.getElementById(\'datenschutz-modal\').style.display=\'flex\'">En savoir plus</a>'},
-  it: {title:"La vostra privacy è importante per noi", accept:"Accetta", decline:"Rifiuta", text:'Questo sito utilizza Google Analytics per analizzare in forma anonima il comportamento degli utenti. <a href="#datenschutz" onclick="document.getElementById(\'datenschutz-modal\').style.display=\'flex\'">Maggiori informazioni</a>'},
-  en: {title:"Your privacy matters to us", accept:"Accept", decline:"Decline", text:'This website uses Google Analytics to anonymously analyse visitor behaviour. <a href="#datenschutz" onclick="document.getElementById(\'datenschutz-modal\').style.display=\'flex\'">Learn more</a>'}
-};
-
-function updateCookieBannerLang(lang){
-  const t = COOKIE_I18N[lang] || COOKIE_I18N.de;
-  const banner = document.getElementById('cookie-banner');
-  if(!banner) return;
-  document.getElementById('cookie-accept').textContent = t.accept;
-  document.getElementById('cookie-decline').textContent = t.decline;
-  banner.querySelector('.cookie-title').textContent = t.title;
-  banner.querySelector('.cookie-text').innerHTML = t.text;
-}
-
-const cookieChoice = localStorage.getItem('meyssens_cookie_consent');
-if(cookieChoice === 'accepted' && typeof window.meyssensEnableAnalytics === 'function'){
-  window.meyssensEnableAnalytics();
-} else if(!cookieChoice){
-  const b = document.getElementById('cookie-banner');
-  if(b) b.classList.remove('hidden');
-}
-updateCookieBannerLang('de');
-
-const acceptBtn = document.getElementById('cookie-accept');
-const declineBtn = document.getElementById('cookie-decline');
-if(acceptBtn) acceptBtn.addEventListener('click', ()=>{
-  localStorage.setItem('meyssens_cookie_consent','accepted');
-  document.getElementById('cookie-banner').classList.add('hidden');
-  if(typeof window.meyssensEnableAnalytics === 'function') window.meyssensEnableAnalytics();
-});
-if(declineBtn) declineBtn.addEventListener('click', ()=>{
-  localStorage.setItem('meyssens_cookie_consent','declined');
-  document.getElementById('cookie-banner').classList.add('hidden');
-});
-
 // --- Dialoge mit Escape schliessen ---
 document.addEventListener('keydown', function(e){
   if(e.key === 'Escape'){
@@ -324,7 +261,7 @@ document.addEventListener('keydown', function(e){
 });
 
 </script>
-<script src="/assets/demos.js?v=fe009f0ca8" defer></script>
+<script src="/assets/demos.js?v=4c37d91889" defer></script>
 <script>
 // --- Kontaktformular ohne Seitenwechsel absenden ---
 const FORM_MSG = {

@@ -303,9 +303,8 @@ if(fest && ablaufForm){
   function imBild(el){ var r = el.getBoundingClientRect(); return r.top < innerHeight && r.bottom > 0; }
   function setze(){
     raf2 = 0;
-    var cookie = document.querySelector('.cookie-banner:not(.hidden)');
     var zeigen = scrollY > innerHeight * .9 && !imBild(ablaufForm) &&
-      !(schluss && schluss.getBoundingClientRect().top < innerHeight) && !(cookie && cookie.offsetParent);
+      !(schluss && schluss.getBoundingClientRect().top < innerHeight);
     fest.classList.toggle('zeigen', zeigen);
   }
   window.addEventListener('scroll', function(){ if(!raf2) raf2 = requestAnimationFrame(setze); }, {passive:true});

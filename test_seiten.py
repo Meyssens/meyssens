@@ -723,7 +723,7 @@ if seiten["/"][0].count("Gespräch vereinbaren</") < 3:
     fehler.append("/: Knopf «Gespräch vereinbaren» nicht in Kopf, Hero und Seitenende")
 sprachen = (ROOT / "assets" / "start-sprachen.js").read_text(encoding="utf-8")
 for key in set(re.findall(r'data-i18n(?:-html|-alt|-aria)?="([^"]+)"', seiten["/"][0])):
-    if not key.startswith("cookie.") and sprachen.count('"%s":' % key) != 3:
+    if sprachen.count('"%s":' % key) != 3:
         fehler.append("/: Übersetzung für %s nicht in allen drei Sprachen (FR/IT/EN)" % key)
 for slug in ablaeufe["branchen"]:
     url = "/branchen/%s/" % slug
@@ -797,6 +797,14 @@ if not (ROOT / "llms.txt").is_file():
 if not list(ROOT.glob("[0-9a-f]" * 32 + ".txt")):
     fehler.append("IndexNow-Schlüsseldatei fehlt")
 print("GEO geprüft: %d Seiten" % len(geo_seiten))
+# Kein Google Analytics, kein Cookie-Banner (06.12.2026: nur Umami, cookielos)
+for url, (text, _) in seiten.items():
+    for merkmal in ("googletagmanager", "gtag(", "dataLayer", "cookie-banner", "meyssens_cookie_consent"):
+        if merkmal in text:
+            fehler.append("%s: «%s» (Google Analytics oder Cookie-Banner) noch vorhanden" % (url, merkmal))
+ds = seiten["/"][0]
+if "keine Einwilligung" not in ds or "Google Analytics" in ds:
+    fehler.append("/: Datenschutzerklärung nicht auf Umami ohne Einwilligung angepasst")
 
 print("\n%d Seiten, %d interne Links geprüft" % (len(seiten), geprueft))
 if fehler:

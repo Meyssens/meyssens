@@ -86,10 +86,37 @@ def geo_preis(art, p=None):
                 "{:,}".format(monat).replace(",", "'"), bis, PK.AE_TESTLAUF_PREIS))
     if art == "verein":
         return "Preis nach Aufwand, Richtwert auf Anfrage; den verbindlichen Preis nennen wir vor dem Start."
+    if art == "branche":
+        q = PAKET_NACH_SLUG[p]
+        return ("Passendes Paket «%s»: Einrichtung ab %s, Betrieb ab %s pro Monat, Mindestlaufzeit 12 Monate. "
+                "Weitere Bausteine nach Aufwand, Richtwert auf Anfrage." % (q["name"], q["einrichtung"], q["monat"]))
     einr = min(PK.PAKETE, key=lambda q: chf_zahl(q["einrichtung"]))["einrichtung"]
     monat = min(PK.PAKETE, key=lambda q: chf_zahl(q["monat"]))["monat"]
     return ("Bausteine: Preis nach Aufwand, Richtwert auf Anfrage. Pakete (%s) ab %s Einrichtung und ab %s pro Monat, "
             "Mindestlaufzeit 12 Monate." % (", ".join(q["name"] for q in PK.PAKETE), einr, monat))
+
+
+PAKET_NACH_SLUG = {q["slug"]: q for q in PK.PAKETE}
+# Je Branche nur das passende Paket (Auftrag Lionel 06.12.2026): Mahnwesen für Betriebe mit Rechnungsstellung, Anfragen für
+# Praxen, Verwaltungen und Büros mit Terminen oder Offerten, Service-Erinnerungen für Garagen. Vereine und Schulen: kein Paket.
+BRANCHEN_PAKET = {
+    "bauunternehmen": "mahnwesen", "elektro-handwerk": "mahnwesen", "transport-logistik": "mahnwesen",
+    "detailhandel": "mahnwesen", "gartenbau": "mahnwesen", "reinigung-hauswartung": "mahnwesen",
+    "schreinerei-holzbau": "mahnwesen", "fitness-sport": "mahnwesen", "pflegeheime-spitex": "mahnwesen",
+    "arztpraxen": "anfragen", "zahnarztpraxen": "anfragen", "physiotherapie": "anfragen", "treuhaender": "anfragen",
+    "immobilienverwaltungen": "anfragen", "architekturbueros": "anfragen", "hotels-gastronomie": "anfragen",
+    "garagen": "garage",
+}
+
+
+def branchen_preis_pruefung(slug, faq):
+    # Preisfrage der Branche nennt genau das zugeordnete Paket mit seinen Preisen, kein anderes
+    q = PAKET_NACH_SLUG[BRANCHEN_PAKET[slug]]
+    antworten = [f["antwort"] for f in faq if "CHF" in f["antwort"] and "kostet" in f["frage"]]
+    for a in antworten:
+        andere = [o["name"] for o in PK.PAKETE if o is not q and "«%s»" % o["name"] in a]
+        if q["einrichtung"] not in a or q["monat"] not in a or andere:
+            raise SystemExit("%s: Preisfrage nennt nicht nur das Paket «%s» mit seinen Preisen" % (slug, q["name"]))
 
 
 def geo_kasten(text, preis, datum):
@@ -1625,15 +1652,16 @@ def werkzeug_quellen(quellen, geprueft):
 
 
 def ohne_cookie_teile(gemeinsam):
-    # Werkzeugseiten ohne Cookie-Banner, Einwilligungs-Skript und Google-Analytics-Lader (keine Cookies, keine Übertragung)
-    ohne = dict(gemeinsam)
-    ohne["head"] = re.sub(r"<script>\s*window\.dataLayer.*?</script>\n", "", gemeinsam["head"], count=1, flags=re.S)
-    ohne["rechtliches"] = re.sub(r'<div class="cookie-banner[^"]*" id="cookie-banner">.*?\n</div>\n\n', "", gemeinsam["rechtliches"], count=1, flags=re.S)
-    ohne["skripte"] = re.sub(r"// --- Cookie consent.*?(?=// --- Dialoge)", "", gemeinsam["skripte"], count=1, flags=re.S)
-    for name, merkmal in (("head", "googletagmanager"), ("rechtliches", "cookie-banner"), ("skripte", "meyssens_cookie_consent")):
-        if merkmal in ohne[name] or ohne[name] == gemeinsam[name]:
-            raise SystemExit("Werkzeugseite: Cookie-Teil %s nicht entfernt" % name)
-    return ohne
+    # Google Analytics, Cookie-Banner und Einwilligungs-Skript sind entfernt (Auftrag Lionel 06.12.2026: nur Umami, cookielos).
+    # Wächter: taucht davon wieder etwas in index.html auf, bricht der Bau ab.
+    for name in ("head", "rechtliches", "skripte"):
+        for merkmal in GA_MERKMALE:
+            if merkmal in gemeinsam[name]:
+                raise SystemExit("index.html (%s): «%s» wieder eingebaut; Google Analytics und Cookie-Banner sind entfernt" % (name, merkmal))
+    return gemeinsam
+
+
+GA_MERKMALE = ("googletagmanager", "gtag(", "dataLayer", "cookie-banner", "meyssens_cookie_consent", "Google Analytics")
 
 
 WERKZEUG_HINWEIS = ('<div class="wz-hinweis" role="note"><strong>Keine Rechts- oder Steuerberatung.</strong> '
@@ -2477,6 +2505,8 @@ def main():
         fuer = b["fuer"]
         burl = "/branchen/%s/" % b["slug"]
         geo_pruefung(burl, b, b["faq"])
+        if b["slug"] in BRANCHEN_PAKET:
+            branchen_preis_pruefung(b["slug"], b["faq"])
         kopf, seitenld = seitenkopf((START, STUFE_BRANCHEN, (b["name"], burl)), b.get("seo_titel") or titel_branche(b),
                                og_branche(b["slug"], b["name"]), stand(b, b["aktualisiert"]))
         werte = dict(gemeinsam, **kopf, **{
@@ -2484,8 +2514,8 @@ def main():
             "ablauf_kopf": ABLAUF_KOPF,
             "ablauf_beispiel": ablauf_beispiel(b["slug"], ablaeufe, nach_slug),
             "branchen_ablaeufe": branchen_ablaeufe_html(b["slug"], branchen_ablaeufe),
-            "kurzantwort": geo_kasten(b["kurzantwort"], geo_preis("verein" if burl in VEREINS_SEITEN or b["slug"] == "kindergaerten-schulen"
-                                                                  else "betrieb"), b["aktualisiert"]),
+            "kurzantwort": geo_kasten(b["kurzantwort"], geo_preis("verein") if burl in VEREINS_SEITEN or b["slug"] == "kindergaerten-schulen"
+                                       else geo_preis("branche", BRANCHEN_PAKET[b["slug"]]), b["aktualisiert"]),
             "titel": html.escape(b.get("seo_titel") or titel_branche(b)),
             "beschreibung": html.escape(b.get("seo_beschreibung") or b["beschreibung"]),
             "url": "%s/branchen/%s/" % (DOMAIN, b["slug"]),
@@ -2566,8 +2596,9 @@ def main():
             "seo_kopf": seo_kopf(DOMAIN + pfad),
             "name": html.escape(a["name"]),
             "chip": html.escape(a["name"] if a["art"] == "branche" else "Ratgeber"),
-            "kurzantwort": geo_kasten(a["kurzantwort"], geo_preis("verein" if pfad in VEREINS_SEITEN or a["slug"] in SCHUL_RATGEBER
-                                                                  else "betrieb"), stand(a, a["geprueft"])),
+            "kurzantwort": geo_kasten(a["kurzantwort"], geo_preis("verein") if pfad in VEREINS_SEITEN or a["slug"] in SCHUL_RATGEBER
+                                       else geo_preis("branche", BRANCHEN_PAKET[a["slug"]]) if a["art"] == "branche"
+                                       else geo_preis("betrieb"), stand(a, a["geprueft"])),
             "h1": html.escape(a["h1"]),
             "lead": html.escape(a["lead"]),
             "autor": AUTOR,
