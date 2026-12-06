@@ -1,0 +1,475 @@
+{
+ "aufbau": 2,
+ "allgemein": {
+  "b.anfrage.lead": {
+   "de": "Schreiben Sie uns, mit welcher Zeiterfassung und welcher Buchhaltungssoftware Sie arbeiten und was Sie heute von Hand machen. Wir antworten per E-Mail mit einem Vorschlag und dem verbindlichen Preis. Die Anfrage ist unverbindlich.",
+   "fr": "Indiquez-nous avec quelle saisie du temps et quel logiciel de comptabilité vous travaillez et ce que vous faites aujourd'hui à la main. Nous répondons par e-mail avec une proposition et le prix ferme. La demande est sans engagement.",
+   "it": "Ci scriva con quale registrazione del tempo e quale software di contabilità lavora e cosa fa oggi a mano. Rispondiamo per e-mail con una proposta e il prezzo vincolante. La richiesta è senza impegno.",
+   "en": "Tell us which time recording and accounting software you use and what you do by hand today. We reply by e-mail with a proposal and the binding price. The enquiry is non-binding."
+  },
+  "anf.org": {
+   "de": "Reinigungsfirma / Hauswartung",
+   "fr": "Entreprise de nettoyage / conciergerie",
+   "it": "Impresa di pulizia / custodia",
+   "en": "Cleaning or caretaking company"
+  }
+ },
+ "meta": {
+  "fr": {
+   "title": "Rappels de paiement pour entreprises de nettoyage et conciergerie | Meyssens",
+   "desc": "Rappels et relances pour le nettoyage et la conciergerie, préparés comme brouillons. Vous validez, les paiements sont attribués aux factures. Mise en place dès CHF 3'500."
+  },
+  "it": {
+   "title": "Solleciti per imprese di pulizia e custodia | Meyssens",
+   "desc": "Promemoria e solleciti per imprese di pulizia e custodia, preparati come bozza. Lei approva, i pagamenti vengono abbinati alle fatture. Configurazione da CHF 3'500."
+  },
+  "en": {
+   "title": "Payment reminders for cleaning and caretaking companies | Meyssens",
+   "desc": "Reminders and dunning letters for cleaning and caretaking companies, prepared as drafts. You approve, payments are matched to invoices. Setup from CHF 3,500."
+  }
+ },
+ "name": {
+  "de": "Reinigung und Hauswartung",
+  "fr": "Nettoyage et conciergerie",
+  "it": "Pulizia e custodia",
+  "en": "Cleaning and caretaking"
+ },
+ "chip": {
+  "de": "Für Reinigungsfirmen und Hauswartungen",
+  "fr": "Pour entreprises de nettoyage et conciergeries",
+  "it": "Per imprese di pulizia e servizi di custodia",
+  "en": "For cleaning and caretaking companies"
+ },
+ "h1": {
+  "de": "Ihre Rechnungen werden bezahlt, ohne dass Sie hinterhertelefonieren.",
+  "fr": "Vos factures sont payées sans que vous ayez à relancer par téléphone.",
+  "it": "Le sue fatture vengono pagate senza che Lei debba telefonare per sollecitare.",
+  "en": "Your invoices get paid without you chasing them by phone."
+ },
+ "nutzen": {
+  "de": "Wird eine Rechnung nicht bezahlt, liegt eine freundliche Erinnerung als Entwurf bereit, Sie geben sie frei. Eingegangene Zahlungen werden zugeordnet, und wer bezahlt hat, erhält keine Mahnung.",
+  "fr": "Si une facture n'est pas payée, un rappel aimable est prêt sous forme de brouillon, vous le validez. Les paiements reçus sont attribués, et qui a payé ne reçoit pas de relance.",
+  "it": "Se una fattura non viene pagata, è pronto un promemoria cortese come bozza, Lei lo approva. I pagamenti ricevuti vengono abbinati e chi ha pagato non riceve solleciti.",
+  "en": "If an invoice is not paid, a friendly reminder is ready as a draft and you approve it. Incoming payments are matched, and anyone who has paid gets no reminder."
+ },
+ "fluss": {
+  "aria": {
+   "de": "Beispiel mit erfundenen Daten: Eine Rechnung für die Unterhaltsreinigung ist seit 10 Tagen fällig, die Erinnerung wird als Entwurf vorbereitet, Sie geben sie am Montag frei, und am Freitag ist die Zahlung abgeglichen.",
+   "fr": "Exemple avec des données fictives : une facture de nettoyage d'entretien est échue depuis 10 jours, le rappel est préparé comme brouillon, vous le validez lundi et vendredi le paiement est rapproché.",
+   "it": "Esempio con dati inventati: una fattura per la pulizia ordinaria è scaduta da 10 giorni, il promemoria viene preparato come bozza, Lei lo approva lunedì e venerdì il pagamento è abbinato.",
+   "en": "Example with made-up data: an invoice for regular cleaning has been due for 10 days, the reminder is prepared as a draft, you approve it on Monday, and on Friday the payment is matched."
+  },
+  "schritte": [
+   {
+    "titel": {
+     "de": "Rechnung offen",
+     "fr": "Facture ouverte",
+     "it": "Fattura aperta",
+     "en": "Invoice open"
+    },
+    "text": {
+     "de": "Beispiel AG, Unterhaltsreinigung, Nr. 2027-052, CHF 1 280.00",
+     "fr": "Exemple SA, nettoyage d'entretien, n° 2027-052, CHF 1 280.00",
+     "it": "Esempio SA, pulizia ordinaria, n. 2027-052, CHF 1 280.00",
+     "en": "Example Ltd, regular cleaning, no. 2027-052, CHF 1,280.00"
+    }
+   },
+   {
+    "titel": {
+     "de": "Erinnerung vorbereitet",
+     "fr": "Rappel préparé",
+     "it": "Promemoria preparato",
+     "en": "Reminder prepared"
+    },
+    "text": {
+     "de": "Fällig seit 10 Tagen: freundliche Erinnerung als Entwurf",
+     "fr": "Échue depuis 10 jours : rappel aimable en brouillon",
+     "it": "Scaduta da 10 giorni: promemoria cortese come bozza",
+     "en": "Due for 10 days: friendly reminder as a draft"
+    }
+   },
+   {
+    "titel": {
+     "de": "Sie lesen und geben frei",
+     "fr": "Vous relisez et validez",
+     "it": "Lei legge e approva",
+     "en": "You read and approve"
+    },
+    "text": {
+     "de": "Montag, 08.15 Uhr: kurz gelesen, ein Klick",
+     "fr": "Lundi, 8 h 15 : lu rapidement, un clic",
+     "it": "Lunedì, ore 8.15: una rapida lettura, un clic",
+     "en": "Monday, 8.15: a quick read, one click"
+    }
+   },
+   {
+    "titel": {
+     "de": "Zahlung eingegangen",
+     "fr": "Paiement reçu",
+     "it": "Pagamento ricevuto",
+     "en": "Payment received"
+    },
+    "text": {
+     "de": "Freitag abgeglichen, keine Mahnung mehr",
+     "fr": "Rapproché vendredi, plus de relance",
+     "it": "Abbinato venerdì, nessun altro sollecito",
+     "en": "Matched on Friday, no further reminders"
+    }
+   }
+  ]
+ },
+ "karten": [
+  {
+   "titel": {
+    "de": "Kein Nachtelefonieren mehr",
+    "fr": "Fini les relances par téléphone",
+    "it": "Basta telefonate di sollecito",
+    "en": "No more chasing by phone"
+   },
+   "text": {
+    "de": "Sobald die Zahlungsfrist abläuft, liegt eine freundliche Erinnerung bereit. Sie müssen nicht mehr selbst nachsehen, welche Verwaltung oder welcher Kunde noch nicht bezahlt hat.",
+    "fr": "Dès que le délai de paiement expire, un rappel aimable est prêt. Vous n'avez plus à vérifier vous-même quelle gérance ou quel client n'a pas encore payé.",
+    "it": "Appena scade il termine di pagamento, è pronto un promemoria cortese. Non deve più controllare Lei quale amministrazione o quale cliente non ha ancora pagato.",
+    "en": "As soon as the payment deadline passes, a friendly reminder is ready. You no longer have to check yourself which property manager or customer has not paid yet."
+   }
+  },
+  {
+   "titel": {
+    "de": "Sie behalten das letzte Wort",
+    "fr": "Vous gardez le dernier mot",
+    "it": "L'ultima parola resta sua",
+    "en": "You keep the final say"
+   },
+   "text": {
+    "de": "Jede Erinnerung und Mahnung liegt zuerst als Entwurf vor. Bei einem langjährigen Auftraggeber passen Sie den Text an, erst nach Ihrer Freigabe geht er hinaus.",
+    "fr": "Chaque rappel et chaque relance sont d'abord prêts sous forme de brouillon. Pour un mandant de longue date, vous adaptez le texte ; il ne part qu'après votre validation.",
+    "it": "Ogni promemoria e sollecito è prima pronto come bozza. Per un committente di lunga data adatta il testo; parte solo dopo la sua approvazione.",
+    "en": "Every reminder and dunning letter is a draft first. For a long-standing client you adjust the wording; it only goes out once you approve it."
+   }
+  },
+  {
+   "titel": {
+    "de": "Arbeitszeit nach GAV im Griff",
+    "fr": "Temps de travail conforme à la CCT",
+    "it": "Orario di lavoro secondo il CCL",
+    "en": "Working time in line with the CLA"
+   },
+   "text": {
+    "de": "Auf Wunsch prüft ein weiterer Ablauf die Zeiten je Objekt vor dem Lohnlauf. Jede Person erhält ihren Zeitkonto-Auszug, Ihre Zeiterfassung bleibt.",
+    "fr": "Sur demande, un autre déroulement vérifie les heures par objet avant le calcul des salaires. Chaque personne reçoit son relevé de compte d'heures, votre saisie du temps reste en place.",
+    "it": "Su richiesta, un altro flusso verifica le ore per oggetto prima del calcolo dei salari. Ogni persona riceve il suo estratto del conto ore, la sua registrazione del tempo resta.",
+    "en": "If you wish, another workflow checks the hours per site before payroll. Each person receives their time account statement, and your time recording stays as it is."
+   },
+   "fachwort": {
+    "de": "GAV: der Gesamtarbeitsvertrag der Reinigungsbranche, der unter anderem die Erfassung der Arbeitszeit regelt.",
+    "fr": "CCT : la convention collective de travail du nettoyage, qui règle notamment la saisie du temps de travail.",
+    "it": "CCL: il contratto collettivo di lavoro del settore delle pulizie, che regola tra l'altro la registrazione dell'orario di lavoro.",
+    "en": "CLA: the collective labour agreement for the cleaning industry, which among other things governs how working time is recorded."
+   }
+  }
+ ],
+ "ablaeufe": [
+  {
+   "id": "mahnwesen",
+   "paket": true,
+   "titel": {
+    "de": "Offene Rechnungen: Erinnerung, Mahnung, Abgleich",
+    "fr": "Factures ouvertes : rappel, relance, rapprochement",
+    "it": "Fatture aperte: promemoria, sollecito, abbinamento",
+    "en": "Open invoices: reminder, dunning, matching"
+   },
+   "schritte": [
+    {
+     "de": "QR-Rechnung für Reinigung oder Hauswartung, aus Ihrer Software",
+     "fr": "Facture QR pour le nettoyage ou la conciergerie, depuis votre logiciel",
+     "it": "Fattura QR per pulizia o custodia, dal suo software",
+     "en": "QR-bill for cleaning or caretaking, from your software"
+    },
+    {
+     "de": "Nach Fristablauf Erinnerung, später Mahnung nach Ihren Stufen",
+     "fr": "Après l'échéance, rappel, puis relance selon vos niveaux",
+     "it": "Dopo la scadenza promemoria, poi sollecito secondo i suoi livelli",
+     "en": "After the deadline a reminder, later dunning by your stages"
+    },
+    {
+     "de": "Sie prüfen jeden Entwurf, passen ihn an und geben frei",
+     "fr": "Vous relisez chaque brouillon, l'adaptez et le validez",
+     "it": "Lei controlla ogni bozza, la adatta e la approva",
+     "en": "You check each draft, adjust it and approve it"
+    },
+    {
+     "de": "Zahlung aus dem E-Banking zugeordnet, Mahnlauf gestoppt",
+     "fr": "Paiement de l'e-banking attribué, relances arrêtées",
+     "it": "Pagamento dall'e-banking abbinato, solleciti fermati",
+     "en": "Payment from e-banking matched, reminders stopped"
+    }
+   ],
+   "beispiel": {
+    "de": "Rechnung 2027-064 an die Muster Verwaltung GmbH für die Treppenhausreinigung, CHF 740.00: Erinnerung am 12. Tag freigegeben, Zahlung vier Tage später abgeglichen.",
+    "fr": "Facture 2027-064 à Muster Gérance Sàrl pour le nettoyage de la cage d'escalier, CHF 740.00 : rappel validé le 12e jour, paiement rapproché quatre jours plus tard.",
+    "it": "Fattura 2027-064 a Muster Amministrazioni Sagl per la pulizia delle scale, CHF 740.00: promemoria approvato il 12° giorno, pagamento abbinato quattro giorni dopo.",
+    "en": "Invoice 2027-064 to Muster Property Management Ltd for stairwell cleaning, CHF 740.00: reminder approved on day 12, payment matched four days later."
+   }
+  },
+  {
+   "id": "gav-monat",
+   "de_quelle": "Monatsabschluss der Arbeitszeit nach GAV",
+   "titel": {
+    "de": "Monatsabschluss: Stunden prüfen, Lohn vorbereiten",
+    "fr": "Clôture du mois : vérifier les heures, préparer les salaires",
+    "it": "Chiusura del mese: verificare le ore, preparare i salari",
+    "en": "Month-end: check the hours, prepare payroll"
+   },
+   "schritte": [
+    {
+     "de": "Zeiten je Objekt aus Ihrer App oder Liste",
+     "fr": "Heures par objet depuis votre application ou votre liste",
+     "it": "Ore per oggetto dalla sua app o dalla sua lista",
+     "en": "Hours per site from your app or list"
+    },
+    {
+     "de": "Prüfung nach GAV: Pausen, Zeitkonto, Stichtag für Überstunden",
+     "fr": "Contrôle selon la CCT : pauses, compte d'heures, échéance des heures sup.",
+     "it": "Verifica secondo il CCL: pause, conto ore, termine per gli straordinari",
+     "en": "Check against the CLA: breaks, time account, overtime deadline"
+    },
+    {
+     "de": "Sie geben Korrekturen und den Monatsabschluss vor dem Lohn frei",
+     "fr": "Vous validez les corrections et la clôture avant le paiement des salaires",
+     "it": "Lei approva correzioni e chiusura del mese prima del pagamento dei salari",
+     "en": "You approve corrections and the month-end before wages are paid"
+    },
+    {
+     "de": "Auszug je Person, Lohnstunden für die Lohnbuchhaltung bereit",
+     "fr": "Relevé par personne, heures prêtes pour la comptabilité salariale",
+     "it": "Estratto per persona, ore pronte per la contabilità salariale",
+     "en": "Statement per person, hours ready for payroll accounting"
+    }
+   ],
+   "beispiel": {
+    "de": "Mitarbeiterin 11: 168 Stunden auf 6 Objekten, Pause am 14.11. fehlt, Saldo plus 4 Stunden.",
+    "fr": "Collaboratrice 11 : 168 heures sur 6 objets, pause du 14.11 manquante, solde plus 4 heures.",
+    "it": "Collaboratrice 11: 168 ore su 6 oggetti, pausa del 14.11 mancante, saldo più 4 ore.",
+    "en": "Employee 11: 168 hours across 6 sites, break on 14 Nov missing, balance plus 4 hours."
+   }
+  },
+  {
+   "id": "ueberstunden-stichtag",
+   "titel": {
+    "de": "Überstunden rechtzeitig vor dem 30. April klären",
+    "fr": "Régler les heures sup. avant le 30 avril",
+    "it": "Chiarire gli straordinari prima del 30 aprile",
+    "en": "Sort out overtime before 30 April"
+   },
+   "schritte": [
+    {
+     "de": "Zeitkonten aller Mitarbeitenden aus dem Monatsabschluss",
+     "fr": "Comptes d'heures de tout le personnel issus de la clôture mensuelle",
+     "it": "Conti ore di tutto il personale dalla chiusura mensile",
+     "en": "Time accounts of all staff from the month-end"
+    },
+    {
+     "de": "Im März: Übersicht, wer noch Überstunden offen hat",
+     "fr": "En mars : aperçu de qui a encore des heures sup. ouvertes",
+     "it": "A marzo: panoramica di chi ha ancora straordinari aperti",
+     "en": "In March: overview of who still has overtime open"
+    },
+    {
+     "de": "Teamleitung entscheidet: kompensieren oder auszahlen",
+     "fr": "La responsable d'équipe décide : compenser ou payer",
+     "it": "La responsabile del team decide: compensare o pagare",
+     "en": "The team leader decides: time off or payout"
+    },
+    {
+     "de": "Nicht kompensierte Stunden für den Lohn vorbereitet",
+     "fr": "Heures non compensées préparées pour le salaire",
+     "it": "Ore non compensate preparate per il salario",
+     "en": "Hours not taken as time off prepared for payroll"
+    }
+   ],
+   "beispiel": {
+    "de": "Ende März: Andrea Muster hat noch 12 Überstunden, die Teamleitung plant zwei freie Nachmittage im April ein.",
+    "fr": "Fin mars : Andrea Muster a encore 12 heures sup., la responsable d'équipe planifie deux après-midi libres en avril.",
+    "it": "Fine marzo: Andrea Muster ha ancora 12 ore di straordinario, la responsabile del team pianifica due pomeriggi liberi ad aprile.",
+    "en": "End of March: Andrea Muster still has 12 hours of overtime, and the team leader schedules two afternoons off in April."
+   }
+  }
+ ],
+ "paket_leistungen": [
+  {
+   "titel": {
+    "de": "QR-Rechnung",
+    "fr": "Facture QR",
+    "it": "Fattura QR",
+    "en": "QR-bill"
+   },
+   "text": {
+    "de": "Rechnungen für Reinigung und Hauswartung mit QR-Zahlteil, bereit für den Abgleich.",
+    "fr": "Factures de nettoyage et de conciergerie avec section paiement QR, prêtes pour le rapprochement.",
+    "it": "Fatture per pulizia e custodia con sezione di pagamento QR, pronte per l'abbinamento.",
+    "en": "Invoices for cleaning and caretaking with a QR payment part, ready for matching."
+   }
+  },
+  {
+   "titel": {
+    "de": "Erinnerung",
+    "fr": "Rappel",
+    "it": "Promemoria",
+    "en": "Reminder"
+   },
+   "text": {
+    "de": "Freundliche Erinnerung kurz nach Fristablauf, als Entwurf zur Freigabe.",
+    "fr": "Rappel aimable peu après l'échéance, en brouillon à valider.",
+    "it": "Promemoria cortese poco dopo la scadenza, come bozza da approvare.",
+    "en": "Friendly reminder shortly after the deadline, as a draft to approve."
+   }
+  },
+  {
+   "titel": {
+    "de": "Mahnstufen",
+    "fr": "Niveaux de relance",
+    "it": "Livelli di sollecito",
+    "en": "Dunning stages"
+   },
+   "text": {
+    "de": "Mahnung und letzte Mahnung nach Ihren Fristen, Verzugszins auf Wunsch.",
+    "fr": "Relance et dernière relance selon vos délais, intérêts moratoires sur demande.",
+    "it": "Sollecito e ultimo sollecito secondo i suoi termini, interessi di mora su richiesta.",
+    "en": "Reminder and final reminder by your deadlines, late-payment interest if you wish."
+   }
+  },
+  {
+   "titel": {
+    "de": "Zahlungsabgleich",
+    "fr": "Rapprochement des paiements",
+    "it": "Abbinamento dei pagamenti",
+    "en": "Payment matching"
+   },
+   "text": {
+    "de": "Zahlungen aus dem E-Banking werden zugeordnet, Bezahltes fällt aus dem Mahnlauf.",
+    "fr": "Les paiements de l'e-banking sont attribués, ce qui est payé sort des relances.",
+    "it": "I pagamenti dall'e-banking vengono abbinati, ciò che è pagato esce dai solleciti.",
+    "en": "Payments from e-banking are matched; paid invoices leave the reminder run."
+   }
+  }
+ ],
+ "paket_titel": {
+  "de": "Das Paket für Ihre Reinigungsfirma oder Hauswartung",
+  "fr": "Le forfait pour votre entreprise de nettoyage ou de conciergerie",
+  "it": "Il pacchetto per la sua impresa di pulizia o di custodia",
+  "en": "The package for your cleaning or caretaking company"
+ },
+ "paket_name": {
+  "de": "Mahnwesen",
+  "fr": "Gestion des rappels",
+  "it": "Gestione dei solleciti",
+  "en": "Payment reminders"
+ },
+ "paket_link": {
+  "de": "Paket im Detail ansehen",
+  "fr": "Voir le forfait en détail (en allemand)",
+  "it": "Vedere il pacchetto in dettaglio (in tedesco)",
+  "en": "See the package in detail (in German)"
+ },
+ "kurzantwort": {
+  "de_quelle": "Eine Reinigungsfirma oder Hauswartung kann mit Meyssens den Monatsabschluss der Arbeitszeit automatisieren: Zeiten je Objekt werden nach den Regeln des GAV geprüft, jede Person erhält ihren Zeitkonto-Auszug, und die Lohnstunden liegen für die Lohnbuchhaltung bereit. Dazu kommen Mail-Assistent und Website-Chatbot. Korrekturen und den Monatsabschluss geben Sie vor der Lohnzahlung frei.",
+  "fr": "Avec Meyssens, une entreprise de nettoyage ou de conciergerie peut automatiser la clôture mensuelle du temps de travail : les heures par objet sont vérifiées selon les règles de la CCT, chaque personne reçoit son relevé de compte d'heures et les heures de salaire sont prêtes pour la comptabilité salariale. S'y ajoutent l'assistant e-mail et le chatbot pour site web. Vous validez les corrections et la clôture mensuelle avant le paiement des salaires.",
+  "it": "Con Meyssens un'impresa di pulizia o di custodia può automatizzare la chiusura mensile dell'orario di lavoro: le ore per oggetto vengono verificate secondo le regole del CCL, ogni persona riceve il suo estratto del conto ore e le ore salariali sono pronte per la contabilità salariale. Si aggiungono l'assistente e-mail e il chatbot per il sito. Correzioni e chiusura mensile le approva Lei prima del pagamento dei salari.",
+  "en": "With Meyssens, a cleaning or caretaking company can automate the monthly close of working time: hours per site are checked against the rules of the CLA, each person receives their time account statement, and the payroll hours are ready for payroll accounting. The e-mail assistant and website chatbot come on top. You approve corrections and the month-end close before wages are paid."
+ },
+ "preis_text": {
+  "de_quelle": "Passendes Paket «Mahnwesen». Einrichtung ab CHF 3'500, Betrieb ab CHF 290 pro Monat, Mindestlaufzeit 3 Monate, danach monatlich kündbar. Weitere Bausteine nach Aufwand, Richtwert auf Anfrage.",
+  "fr": "Forfait adapté « Gestion des rappels ». Mise en place dès %(einr)s, exploitation dès %(monat)s par mois, durée minimale de 3 mois, puis résiliable chaque mois. Autres modules selon l'effort, estimation sur demande.",
+  "it": "Pacchetto adatto «Gestione dei solleciti». Configurazione da %(einr)s, esercizio da %(monat)s al mese, durata minima 3 mesi, poi disdicibile ogni mese. Altri moduli secondo l'impegno, valore indicativo su richiesta.",
+  "en": "Suitable package “Payment reminders”. Setup from %(einr)s, running costs from %(monat)s per month, minimum term 3 months, then cancellable monthly. Other building blocks priced by effort, guide price on request."
+ },
+ "schweiz": {
+  "de_quelle": "Arbeitszeiten sind Personendaten von Mitarbeitenden nach dem Datenschutzgesetz (DSG). Für Personendaten gelten bei uns drei Bedingungen: Vertrag zur Auftragsbearbeitung, Hosting in der Schweiz und Datenminimierung.",
+  "fr": "Les heures de travail sont des données personnelles des collaborateurs au sens de la loi sur la protection des données (LPD). Pour les données personnelles, trois conditions s'appliquent chez nous : contrat de sous-traitance, hébergement en Suisse et minimisation des données.",
+  "it": "Gli orari di lavoro sono dati personali dei collaboratori ai sensi della legge sulla protezione dei dati (LPD). Per i dati personali da noi valgono tre condizioni: contratto di elaborazione su mandato, hosting in Svizzera e minimizzazione dei dati.",
+  "en": "Working hours are personal data of employees under the Data Protection Act (FADP). For personal data we apply three conditions: a data processing agreement, hosting in Switzerland and data minimisation."
+ },
+ "faq": [
+  {
+   "de_quelle": "Ersetzt der Ablauf meine Zeiterfassung?",
+   "frage": {
+    "fr": "Le déroulement remplace-t-il ma saisie du temps ?",
+    "it": "Il flusso sostituisce la mia registrazione del tempo?",
+    "en": "Does the workflow replace my time recording?"
+   },
+   "antwort": {
+    "fr": "Non. Il travaille avec les données de votre saisie du temps existante et les vérifie selon les règles que vous fixez avec nous.",
+    "it": "No. Lavora con i dati della sua registrazione del tempo esistente e li verifica secondo le regole che stabilisce con noi.",
+    "en": "No. It works with the data from your existing time recording and checks it against the rules you set with us."
+   }
+  },
+  {
+   "de_quelle": "Ist das eine Rechtsauskunft zum GAV?",
+   "frage": {
+    "fr": "S'agit-il d'un conseil juridique sur la CCT ?",
+    "it": "Si tratta di una consulenza legale sul CCL?",
+    "en": "Is this legal advice on the CLA?"
+   },
+   "antwort": {
+    "fr": "Non. Nous définissons les règles avec vous. C'est la CCT dans sa version en vigueur qui fait foi.",
+    "it": "No. Le regole le definiamo con Lei. Fa stato il CCL nella versione di volta in volta in vigore.",
+    "en": "No. We set up the rules with you. The CLA in its currently valid version is authoritative."
+   }
+  },
+  {
+   "de_quelle": "Wer sieht die Zeitkonten?",
+   "frage": {
+    "fr": "Qui voit les comptes d'heures ?",
+    "it": "Chi vede i conti ore?",
+    "en": "Who sees the time accounts?"
+   },
+   "antwort": {
+    "fr": "Chaque personne voit son propre relevé, la direction voit tous les relevés. La conservation suit les délais de la CCT.",
+    "it": "Ogni persona vede il proprio estratto, la direzione tutti. La conservazione segue i termini del CCL.",
+    "en": "Each person sees their own statement, management sees all of them. Retention follows the periods set in the CLA."
+   }
+  },
+  {
+   "de_quelle": "Was kostet die Automatisierung für eine Reinigungsfirma?",
+   "frage": {
+    "fr": "Combien coûte l'automatisation pour une entreprise de nettoyage ?",
+    "it": "Quanto costa l'automazione per un'impresa di pulizia?",
+    "en": "What does automation cost for a cleaning company?"
+   },
+   "antwort": {
+    "fr": "Pour ce secteur, le forfait « Gestion des rappels » convient : mise en place dès %(einr)s, exploitation dès %(monat)s par mois (durée minimale de 3 mois, puis résiliable chaque mois). Les autres modules ont un prix selon l'effort ; nous indiquons une estimation sur demande.",
+    "it": "Per questo settore è adatto il pacchetto «Gestione dei solleciti»: configurazione da %(einr)s, esercizio da %(monat)s al mese (durata minima 3 mesi, poi disdicibile ogni mese). Gli altri moduli hanno un prezzo secondo l'impegno; indichiamo un valore indicativo su richiesta.",
+    "en": "For this industry the “Payment reminders” package fits: setup from %(einr)s, running costs from %(monat)s per month (minimum term 3 months, then cancellable monthly). Other building blocks are priced by effort; we give a guide price on request."
+   }
+  },
+  {
+   "de_quelle": "Wie kommen die Stunden in die Lohnbuchhaltung?",
+   "frage": {
+    "fr": "Comment les heures arrivent-elles dans la comptabilité salariale ?",
+    "it": "Come arrivano le ore nella contabilità salariale?",
+    "en": "How do the hours get into payroll accounting?"
+   },
+   "antwort": {
+    "fr": "Le déroulement prépare les heures de salaire et les transmet à votre comptabilité salariale, par exemple bexio. Nous vérifions avant de nous engager si une connexion à vos programmes est possible.",
+    "it": "Il flusso prepara le ore salariali e le trasmette alla sua contabilità salariale, per esempio bexio. Se è possibile un collegamento ai suoi programmi lo verifichiamo prima di impegnarci.",
+    "en": "The workflow prepares the payroll hours and passes them to your payroll accounting, for example bexio. We check whether a connection to your software is possible before making any commitment."
+   }
+  }
+ ],
+ "weitere": [
+  "mail-assistent",
+  "website-chatbot"
+ ],
+ "weitere_namen": {
+  "mail-assistent": {
+   "fr": "Assistant e-mail",
+   "it": "Assistente e-mail",
+   "en": "E-mail assistant"
+  },
+  "website-chatbot": {
+   "fr": "Chatbot pour site web",
+   "it": "Chatbot per il sito",
+   "en": "Website chatbot"
+  }
+ }
+}

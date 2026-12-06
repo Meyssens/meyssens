@@ -13,12 +13,16 @@ Breiten: 1280 px (Desktop) und 390 px (Handy), jeweils hell und mit prefers-colo
 Textfarbe: jede Textstelle im Element (auch in <span>), Hintergrund: Farben der Vorfahren übereinander
 gelegt; bei Verläufen zählt die ungünstigste Verlaufsfarbe. Abgeblendete Vorfahren (opacity) werden eingerechnet,
 fast unsichtbare (unter 5 %) übersprungen; Einblende-Elemente (.r) gelten als eingeblendet. Grenze 4.5:1 (Text), 3:1 für Buttons nur mit Symbol.
+Schneller: --seiten /branchen/a/ /branchen/b/ (nur diese Seiten), --sprachen de,fr,it,en (Sprache per
+localStorage wie beim Umschalten, gewartet wird bis <html lang> wechselt), --parallel 2..3 (so viele Browser
+gleichzeitig; ist die Last über --maxlast, wartet jeder Browser vor der nächsten Seite). Mit nice starten.
 Ausgabe: alles unter der Grenze, gruppiert. Exitcode 1, wenn etwas unter der Grenze liegt.
 Nur sichtbare Elemente; geschlossene Dialoge und das zugeklappte Handy-Menü werden nicht geprüft.
 """
 import argparse
 import asyncio
 import json
+import os
 import re
 import sys
 from pathlib import Path
@@ -181,9 +185,11 @@ def eltern_karte(knoten, eltern=None, karte=None):
     return karte
 
 
-async def pruefe_seite(context, basis, pfad):
+async def pruefe_seite(context, basis, pfad, sprache="de"):
     page = await context.new_page()
     await page.goto(basis + pfad, wait_until="load")
+    if sprache != "de":
+        await page.wait_for_function("document.documentElement.lang.slice(0,2) === %r" % sprache, timeout=10000)
     await page.add_style_tag(content="*,*::before,*::after{transition:none!important;animation:none!important}")
     # Einblende-Elemente (.r) als eingeblendet behandeln, sonst wären sie beim Messen noch unsichtbar
     await page.evaluate("document.querySelectorAll('.r').forEach(e => e.classList.add('on'))")
@@ -222,26 +228,49 @@ async def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--basis", default="http://127.0.0.1:8766")
     ap.add_argument("--json")
+    ap.add_argument("--seiten", nargs="+", help="nur diese Pfade statt sitemap.xml")
+    ap.add_argument("--sprachen", default="de", help="z. B. de,fr,it,en")
+    ap.add_argument("--parallel", type=int, default=1, help="Browser gleichzeitig (höchstens 3)")
+    ap.add_argument("--maxlast", type=float, default=6.0, help="über dieser Last (1 Min.) warten")
     args = ap.parse_args()
-    alle, anzahl = [], 0
-    async with async_playwright() as pw:
-        browser = await pw.chromium.launch()
+    pfade = args.seiten or seiten()
+    sprachen = [x.strip() for x in args.sprachen.split(",") if x.strip()]
+    auftraege = asyncio.Queue()
+    for sprache in sprachen:
         for schema in SCHEMAS:
-            for ansicht, vp in ANSICHTEN.items():
-                context = await browser.new_context(viewport=vp, color_scheme=schema,
+            for ansicht in ANSICHTEN:
+                for pfad in pfade:
+                    auftraege.put_nowait((sprache, schema, ansicht, pfad))
+    alle, anzahl = [], 0
+
+    async def arbeiter(pw):
+        nonlocal anzahl
+        browser = await pw.chromium.launch()
+        try:
+            while not auftraege.empty():
+                sprache, schema, ansicht, pfad = auftraege.get_nowait()
+                while os.getloadavg()[0] > args.maxlast:
+                    await asyncio.sleep(5)
+                context = await browser.new_context(viewport=ANSICHTEN[ansicht], color_scheme=schema,
                                                     is_mobile=ansicht == "handy", has_touch=ansicht == "handy")
-                for pfad in seiten():
-                    for r in await pruefe_seite(context, args.basis, pfad):
-                        anzahl += 1
-                        alle.append(dict(r, seite=pfad, ansicht=ansicht, schema=schema))
+                if sprache != "de":
+                    await context.add_init_script("try{localStorage.setItem('meyssens_lang',%r)}catch(e){}" % sprache)
+                for r in await pruefe_seite(context, args.basis, pfad, sprache):
+                    anzahl += 1
+                    alle.append(dict(r, seite=pfad if sprache == "de" else "%s [%s]" % (pfad, sprache),
+                                     ansicht=ansicht, schema=schema))
                 await context.close()
-        await browser.close()
+        finally:
+            await browser.close()
+
+    async with async_playwright() as pw:
+        await asyncio.gather(*(arbeiter(pw) for _ in range(max(1, min(3, args.parallel)))))
     schlecht = [r for r in alle if r["k"] < r["grenze"]]
     if args.json:
         Path(args.json).write_text(json.dumps(schlecht, ensure_ascii=False, indent=1), encoding="utf-8")
     elemente = len({(r["seite"], r["ansicht"], r["schema"], r["i"]) for r in alle})
-    print("%d Seiten, %d Button-Vorkommen (alle Breiten/Schemas), %d Messungen mit 4 Zuständen"
-          % (len(seiten()), elemente, anzahl))
+    print("%d Seiten x %d Sprache(n), %d Button-Vorkommen (alle Breiten/Schemas), %d Messungen mit 4 Zuständen"
+          % (len(pfade), len(sprachen), elemente, anzahl))
     # gruppieren: gleiches Element, gleicher Zustand, gleiche Farben
     gruppen = {}
     for r in schlecht:

@@ -1,0 +1,498 @@
+{
+ "aufbau": 2,
+ "allgemein": {
+  "b.ablaeufe.preis": {
+   "de": "Alle Abläufe richten wir nach Aufwand ein; den Richtwert nennen wir auf Anfrage.",
+   "fr": "Nous mettons en place tous les processus selon l'effort ; nous indiquons la valeur indicative sur demande.",
+   "it": "Configuriamo tutti i processi secondo l'impegno; il valore indicativo lo comunichiamo su richiesta.",
+   "en": "We set up every workflow based on effort; we give the guide price on request."
+  },
+  "b.paket": {
+   "de": "Angebot",
+   "fr": "Offre",
+   "it": "Offerta",
+   "en": "Offer"
+  },
+  "b.sprung.paket": {
+   "de": "Angebot und Preis",
+   "fr": "Offre et prix",
+   "it": "Offerta e prezzo",
+   "en": "Offer and price"
+  },
+  "b.produkte.label": {
+   "de": "Angebot und Preis",
+   "fr": "Offre et prix",
+   "it": "Offerta e prezzo",
+   "en": "Offer and price"
+  },
+  "b.paket.mehr": {
+   "de": "Was dazugehört",
+   "fr": "Ce qui est inclus",
+   "it": "Cosa comprende",
+   "en": "What is included"
+  },
+  "anf.org": {
+   "de": "Schule / Kindergarten",
+   "fr": "École / école enfantine",
+   "it": "Scuola / scuola dell'infanzia",
+   "en": "School / kindergarten"
+  },
+  "b.anfrage.lead": {
+   "de": "Schreiben Sie uns, wie Sie Eltern heute befragen und informieren und welche Vorgaben Ihr Schulträger macht. Wir antworten per E-Mail mit einem Vorschlag und dem verbindlichen Preis. Die Anfrage ist unverbindlich.",
+   "fr": "Indiquez-nous comment vous consultez et informez les parents aujourd'hui et quelles règles fixe votre autorité scolaire. Nous répondons par e-mail avec une proposition et le prix ferme. La demande est sans engagement.",
+   "it": "Ci scriva come oggi interpella e informa i genitori e quali regole pone l'ente scolastico. Rispondiamo per e-mail con una proposta e il prezzo vincolante. La richiesta è senza impegno.",
+   "en": "Tell us how you survey and inform parents today and what rules your school authority sets. We reply by e-mail with a proposal and the binding price. The enquiry is non-binding."
+  }
+ },
+ "meta": {
+  "fr": {
+   "title": "Écoles et écoles enfantines : consulter et informer les parents | Meyssens",
+   "desc": "Sondages de dates et enquêtes auprès des parents en ligne, évaluation automatique, lettres aux parents en brouillon. Avec soin pour la protection des données des enfants. Prix selon l'effort."
+  },
+  "it": {
+   "title": "Scuole e scuole dell'infanzia: interpellare e informare i genitori | Meyssens",
+   "desc": "Sondaggi sulle date e inchieste tra i genitori online, valutazione automatica, lettere ai genitori in bozza. Con cura per la protezione dei dati dei bambini. Prezzo secondo l'impegno."
+  },
+  "en": {
+   "title": "Schools and kindergartens: survey and inform parents | Meyssens",
+   "desc": "Date polls and parent surveys online, counted automatically, parent letters as drafts. With care for children's data protection. Price based on effort."
+  }
+ },
+ "name": {
+  "de": "Kindergärten und Schulen",
+  "fr": "Écoles enfantines et écoles",
+  "it": "Scuole dell'infanzia e scuole",
+  "en": "Kindergartens and schools"
+ },
+ "chip": {
+  "de": "Für Kindergärten, Kitas und Schulen",
+  "fr": "Pour écoles enfantines, crèches et écoles",
+  "it": "Per scuole dell'infanzia, asili nido e scuole",
+  "en": "For kindergartens, day-care centres and schools"
+ },
+ "h1": {
+  "de": "Eltern geben online Rückmeldung, und Elternbriefe kommen ohne Zettelchaos an.",
+  "fr": "Les parents répondent en ligne, et les lettres aux parents arrivent sans chaos de papier.",
+  "it": "I genitori rispondono online e le lettere ai genitori arrivano senza caos di foglietti.",
+  "en": "Parents reply online, and parent letters arrive without the paper chaos."
+ },
+ "nutzen": {
+  "de": "Terminabfragen und Elternbefragungen laufen über einen Link und werden automatisch ausgewertet. Den Elternbrief dazu prüft die Lehrperson als Entwurf und versendet ihn selbst.",
+  "fr": "Les sondages de dates et les enquêtes auprès des parents passent par un lien et sont évalués automatiquement. L'enseignant vérifie la lettre aux parents en brouillon et l'envoie lui-même.",
+  "it": "I sondaggi sulle date e le inchieste tra i genitori passano da un link e vengono valutati automaticamente. Il docente controlla la lettera ai genitori in bozza e la invia di persona.",
+  "en": "Date polls and parent surveys run through a link and are counted automatically. The teacher checks the parent letter as a draft and sends it personally."
+ },
+ "fluss": {
+  "aria": {
+   "de": "Beispiel mit erfundenen Daten: 18 von 22 Familien wählen online einen Termin für den Elternabend, die Auswertung und ein Elternbrief entstehen als Entwurf, Lehrerin Andrea Muster prüft und ergänzt, und die Einladung für Dienstag, 19.30 Uhr, geht an alle Eltern.",
+   "fr": "Exemple avec des données fictives : 18 familles sur 22 choisissent en ligne une date pour la soirée de parents, l'évaluation et une lettre aux parents sont préparées en brouillon, l'enseignante Andrea Muster vérifie et complète, et l'invitation pour mardi à 19 h 30 part à tous les parents.",
+   "it": "Esempio con dati inventati: 18 famiglie su 22 scelgono online una data per la serata dei genitori, la valutazione e una lettera ai genitori vengono preparate in bozza, la docente Andrea Muster controlla e completa, e l'invito per martedì alle 19.30 parte a tutti i genitori.",
+   "en": "Example with made-up data: 18 of 22 families choose a date for the parents' evening online, the results and a parent letter are prepared as a draft, teacher Andrea Muster checks and adds to it, and the invitation for Tuesday at 19.30 goes to all parents."
+  },
+  "schritte": [
+   {
+    "titel": {
+     "de": "Rückmeldungen",
+     "fr": "Réponses",
+     "it": "Risposte",
+     "en": "Replies"
+    },
+    "text": {
+     "de": "Elternabend: 18 von 22 Familien haben gewählt",
+     "fr": "Soirée de parents : 18 familles sur 22 ont choisi",
+     "it": "Serata dei genitori: 18 famiglie su 22 hanno scelto",
+     "en": "Parents' evening: 18 of 22 families have chosen"
+    }
+   },
+   {
+    "titel": {
+     "de": "Auswertung",
+     "fr": "Évaluation",
+     "it": "Valutazione",
+     "en": "Results"
+    },
+    "text": {
+     "de": "Dienstag, 19.30 Uhr, passt am besten; Elternbrief als Entwurf",
+     "fr": "Mardi à 19 h 30 convient le mieux ; lettre en brouillon",
+     "it": "Martedì alle 19.30 va meglio; lettera in bozza",
+     "en": "Tuesday at 19.30 suits best; letter as a draft"
+    }
+   },
+   {
+    "titel": {
+     "de": "Lehrperson prüft",
+     "fr": "L'enseignant vérifie",
+     "it": "Il docente controlla",
+     "en": "Teacher checks"
+    },
+    "text": {
+     "de": "Andrea Muster ergänzt das Schulzimmer und gibt frei",
+     "fr": "Andrea Muster ajoute la salle de classe et valide",
+     "it": "Andrea Muster aggiunge l'aula e approva",
+     "en": "Andrea Muster adds the classroom and approves"
+    }
+   },
+   {
+    "titel": {
+     "de": "Ergebnis",
+     "fr": "Résultat",
+     "it": "Risultato",
+     "en": "Result"
+    },
+    "text": {
+     "de": "Einladung bei allen Eltern, kein Zettel eingesammelt",
+     "fr": "Invitation chez tous les parents, aucun papier ramassé",
+     "it": "Invito a tutti i genitori, nessun foglietto raccolto",
+     "en": "Invitation with all parents, no slips collected"
+    }
+   }
+  ]
+ },
+ "karten": [
+  {
+   "titel": {
+    "de": "Keine Rücklaufzettel mehr",
+    "fr": "Plus de talons-réponses",
+    "it": "Niente più tagliandi di risposta",
+    "en": "No more reply slips"
+   },
+   "text": {
+    "de": "Eltern wählen per Link aus, die Auswertung entsteht automatisch. Niemand muss Zettel einsammeln oder fehlenden Antworten einzeln nachgehen.",
+    "fr": "Les parents choisissent via un lien, l'évaluation se fait automatiquement. Personne ne doit ramasser de papiers ni relancer un à un les réponses manquantes.",
+    "it": "I genitori scelgono tramite un link, la valutazione avviene automaticamente. Nessuno deve raccogliere foglietti né sollecitare una per una le risposte mancanti.",
+    "en": "Parents choose via a link and the results are counted automatically. Nobody has to collect slips or chase missing replies one by one."
+   }
+  },
+  {
+   "titel": {
+    "de": "Meinungen einfach einholen",
+    "fr": "Recueillir les avis simplement",
+    "it": "Raccogliere opinioni con facilità",
+    "en": "Opinions made easy to gather"
+   },
+   "text": {
+    "de": "Schulleitung oder Elternrat befragen die Eltern anonym, etwa zu Betreuungszeiten. Das Ergebnis ist übersichtlich, ohne dass einzelne Familien erkennbar sind.",
+    "fr": "La direction ou le conseil des parents consultent les parents de façon anonyme, par exemple sur les horaires d'accueil. Le résultat est clair, sans que des familles soient reconnaissables.",
+    "it": "La direzione o il consiglio dei genitori interpellano i genitori in forma anonima, per esempio sugli orari di accudimento. Il risultato è chiaro, senza che singole famiglie siano riconoscibili.",
+    "en": "The head of school or the parents' council survey parents anonymously, for example on childcare hours. The result is clear, without individual families being identifiable."
+   }
+  },
+  {
+   "titel": {
+    "de": "Sorgfalt bei Kinderdaten",
+    "fr": "Soin pour les données des enfants",
+    "it": "Cura per i dati dei bambini",
+    "en": "Care with children's data"
+   },
+   "text": {
+    "de": "Erhoben wird nur, was nötig ist. Für eine Terminabfrage braucht es keine Namen der Kinder, und Kinder müssen keine Daten eingeben.",
+    "fr": "Seul le nécessaire est collecté. Un sondage de dates ne requiert pas le nom des enfants, et les enfants n'ont aucune donnée à saisir.",
+    "it": "Si raccoglie solo il necessario. Per un sondaggio sulle date non servono i nomi dei bambini, e i bambini non devono inserire dati.",
+    "en": "Only what is needed is collected. A date poll needs no children's names, and children do not have to enter any data."
+   },
+   "fachwort": {
+    "de": "nDSG: das Schweizer Datenschutzgesetz; es gilt für private Kitas, für öffentliche Schulen gilt das kantonale Datenschutzrecht.",
+    "fr": "nLPD : la loi suisse sur la protection des données ; elle s'applique aux crèches privées, les écoles publiques relèvent du droit cantonal de la protection des données.",
+    "it": "nLPD: la legge svizzera sulla protezione dei dati; vale per gli asili nido privati, per le scuole pubbliche vale il diritto cantonale sulla protezione dei dati.",
+    "en": "nDSG: the Swiss Data Protection Act; it applies to private day-care centres, while public schools fall under cantonal data protection law."
+   }
+  }
+ ],
+ "ablaeufe": [
+  {
+   "id": "terminabfrage-elternabend",
+   "titel": {
+    "de": "Terminabfrage für den Elternabend",
+    "fr": "Sondage de dates pour la soirée de parents",
+    "it": "Sondaggio sulle date per la serata dei genitori",
+    "en": "Date poll for the parents' evening"
+   },
+   "schritte": [
+    {
+     "de": "Link mit mehreren möglichen Terminen geht an die Eltern",
+     "fr": "Un lien avec plusieurs dates possibles part aux parents",
+     "it": "Un link con più date possibili va ai genitori",
+     "en": "A link with several possible dates goes to the parents"
+    },
+    {
+     "de": "Antworten werden gezählt, dazu ein Elternbrief als Entwurf",
+     "fr": "Les réponses sont comptées, avec une lettre aux parents en brouillon",
+     "it": "Le risposte vengono contate, con una lettera ai genitori in bozza",
+     "en": "Replies are counted, with a parent letter as a draft"
+    },
+    {
+     "de": "Die Lehrperson wählt den Termin und prüft den Brief",
+     "fr": "L'enseignant choisit la date et vérifie la lettre",
+     "it": "Il docente sceglie la data e controlla la lettera",
+     "en": "The teacher picks the date and checks the letter"
+    },
+    {
+     "de": "Sie versendet den Brief selbst; Namen der Kinder braucht es nicht",
+     "fr": "Il envoie la lettre lui-même ; le nom des enfants n'est pas nécessaire",
+     "it": "La invia di persona; i nomi dei bambini non servono",
+     "en": "The teacher sends it personally; no children's names are needed"
+    }
+   ],
+   "beispiel": {
+    "de": "Drei Termine zur Wahl: 17 von 21 Familien wählen Donnerstag, 19.00 Uhr, und der Elternbrief dazu liegt als Entwurf bereit.",
+    "fr": "Trois dates au choix : 17 familles sur 21 choisissent jeudi à 19 h, et la lettre aux parents correspondante est prête en brouillon.",
+    "it": "Tre date a scelta: 17 famiglie su 21 scelgono giovedì alle 19.00, e la relativa lettera ai genitori è pronta in bozza.",
+    "en": "Three dates to choose from: 17 of 21 families pick Thursday at 19.00, and the matching parent letter is ready as a draft."
+   }
+  },
+  {
+   "id": "befragung-betreuungszeiten",
+   "titel": {
+    "de": "Elternbefragung zu den Betreuungszeiten",
+    "fr": "Enquête auprès des parents sur les horaires d'accueil",
+    "it": "Inchiesta tra i genitori sugli orari di accudimento",
+    "en": "Parent survey on childcare hours"
+   },
+   "schritte": [
+    {
+     "de": "Der Elternrat stellt die Fragen zusammen",
+     "fr": "Le conseil des parents rédige les questions",
+     "it": "Il consiglio dei genitori prepara le domande",
+     "en": "The parents' council drafts the questions"
+    },
+    {
+     "de": "Festgelegt werden anonyme Teilnahme und Frist für Antworten",
+     "fr": "On fixe la participation anonyme et le délai de réponse",
+     "it": "Si stabiliscono la partecipazione anonima e il termine di risposta",
+     "en": "Anonymous participation and a reply deadline are set"
+    },
+    {
+     "de": "Die Schulleitung stimmt die Fragen ab und gibt die Befragung frei",
+     "fr": "La direction valide les questions et lance l'enquête",
+     "it": "La direzione concorda le domande e approva l'inchiesta",
+     "en": "The head of school agrees the questions and approves the survey"
+    },
+    {
+     "de": "Eltern antworten per Link, das Ergebnis erscheint übersichtlich",
+     "fr": "Les parents répondent via un lien, le résultat s'affiche clairement",
+     "it": "I genitori rispondono tramite link, il risultato appare chiaro",
+     "en": "Parents reply via a link and the result is shown clearly"
+    }
+   ],
+   "beispiel": {
+    "de": "Befragung bis Freitag, 30. April: 64 Familien antworten, 23 wünschen Betreuung bis 18.00 Uhr, ohne dass einzelne Familien erkennbar sind.",
+    "fr": "Enquête jusqu'au vendredi 30 avril : 64 familles répondent, 23 souhaitent un accueil jusqu'à 18 h, sans que des familles soient reconnaissables.",
+    "it": "Inchiesta fino a venerdì 30 aprile: 64 famiglie rispondono, 23 desiderano l'accudimento fino alle 18.00, senza che singole famiglie siano riconoscibili.",
+    "en": "Survey until Friday 30 April: 64 families reply, 23 would like childcare until 18.00, without individual families being identifiable."
+   }
+  },
+  {
+   "id": "elterninformation-newsletter",
+   "titel": {
+    "de": "Elterninformation statt Rundmails",
+    "fr": "Information aux parents au lieu d'e-mails groupés",
+    "it": "Informazione ai genitori invece di e-mail collettive",
+    "en": "Parent newsletter instead of group e-mails"
+   },
+   "schritte": [
+    {
+     "de": "Eltern melden sich mit E-Mail an und bestätigen per Link",
+     "fr": "Les parents s'inscrivent avec leur e-mail et confirment via un lien",
+     "it": "I genitori si iscrivono con l'e-mail e confermano tramite link",
+     "en": "Parents sign up with their e-mail and confirm via a link"
+    },
+    {
+     "de": "Termine und Hinweise werden mit einfachen Bausteinen gestaltet",
+     "fr": "Dates et informations sont mises en forme avec des modules simples",
+     "it": "Date e avvisi vengono composti con moduli semplici",
+     "en": "Dates and notices are laid out with simple building blocks"
+    },
+    {
+     "de": "Die Lehrperson prüft den Newsletter und versendet ihn selbst",
+     "fr": "L'enseignant vérifie la newsletter et l'envoie lui-même",
+     "it": "Il docente controlla la newsletter e la invia di persona",
+     "en": "The teacher checks the newsletter and sends it personally"
+    },
+    {
+     "de": "Abmeldungen werden automatisch berücksichtigt",
+     "fr": "Les désinscriptions sont prises en compte automatiquement",
+     "it": "Le disiscrizioni vengono considerate automaticamente",
+     "en": "Unsubscribes are handled automatically"
+    }
+   ],
+   "beispiel": {
+    "de": "Newsletter im März: Elternabend am Dienstag, 19.30 Uhr, und Schulreise am Freitag, 12. Juni, an 48 angemeldete Adressen.",
+    "fr": "Newsletter de mars : soirée de parents mardi à 19 h 30 et course d'école vendredi 12 juin, envoyée à 48 adresses inscrites.",
+    "it": "Newsletter di marzo: serata dei genitori martedì alle 19.30 e gita scolastica venerdì 12 giugno, a 48 indirizzi iscritti.",
+    "en": "March newsletter: parents' evening on Tuesday at 19.30 and school trip on Friday 12 June, to 48 signed-up addresses."
+   }
+  }
+ ],
+ "paket_leistungen": [
+  {
+   "titel": {
+    "de": "Umfrage per Link",
+    "fr": "Sondage par lien",
+    "it": "Sondaggio tramite link",
+    "en": "Survey by link"
+   },
+   "text": {
+    "de": "Terminabfrage oder Befragung in wenigen Schritten erstellen und den Link an die Eltern schicken.",
+    "fr": "Créer un sondage de dates ou une enquête en quelques étapes et envoyer le lien aux parents.",
+    "it": "Creare un sondaggio sulle date o un'inchiesta in pochi passi e inviare il link ai genitori.",
+    "en": "Create a date poll or survey in a few steps and send the link to parents."
+   }
+  },
+  {
+   "titel": {
+    "de": "Anonym oder namentlich",
+    "fr": "Anonyme ou nominatif",
+    "it": "Anonimo o nominativo",
+    "en": "Anonymous or named"
+   },
+   "text": {
+    "de": "Sie legen fest, ob Eltern anonym oder mit Namen antworten und bis wann.",
+    "fr": "Vous décidez si les parents répondent de façon anonyme ou nominative, et jusqu'à quand.",
+    "it": "Lei stabilisce se i genitori rispondono in forma anonima o con il nome, e fino a quando.",
+    "en": "You decide whether parents reply anonymously or by name, and by when."
+   }
+  },
+  {
+   "titel": {
+    "de": "Automatische Auswertung",
+    "fr": "Évaluation automatique",
+    "it": "Valutazione automatica",
+    "en": "Automatic results"
+   },
+   "text": {
+    "de": "Antworten werden gezählt, übersichtlich dargestellt und lassen sich exportieren.",
+    "fr": "Les réponses sont comptées, présentées clairement et peuvent être exportées.",
+    "it": "Le risposte vengono contate, presentate in modo chiaro e si possono esportare.",
+    "en": "Replies are counted, shown clearly and can be exported."
+   }
+  },
+  {
+   "titel": {
+    "de": "Elternbrief und Newsletter",
+    "fr": "Lettre et newsletter aux parents",
+    "it": "Lettera e newsletter ai genitori",
+    "en": "Parent letter and newsletter"
+   },
+   "text": {
+    "de": "Elternbrief als Entwurf, Newsletter mit Anmeldung per Bestätigungslink; versenden tun Sie selbst.",
+    "fr": "Lettre aux parents en brouillon, newsletter avec inscription par lien de confirmation ; c'est vous qui envoyez.",
+    "it": "Lettera ai genitori in bozza, newsletter con iscrizione tramite link di conferma; l'invio lo fa Lei.",
+    "en": "Parent letter as a draft, newsletter with sign-up via a confirmation link; you do the sending."
+   }
+  }
+ ],
+ "paket_titel": {
+  "de": "Das Angebot für Ihre Schule",
+  "fr": "L'offre pour votre école",
+  "it": "L'offerta per la sua scuola",
+  "en": "The offer for your school"
+ },
+ "paket_name": {
+  "de": "Elternumfragen und Elternbriefe",
+  "fr": "Sondages et lettres aux parents",
+  "it": "Sondaggi e lettere ai genitori",
+  "en": "Parent surveys and letters"
+ },
+ "paket_pfad": "/produkte/umfragen-abstimmungen/",
+ "paket_link": {
+  "de": "Angebot im Detail ansehen",
+  "fr": "Voir l'offre en détail (en allemand)",
+  "it": "Vedere l'offerta in dettaglio (in tedesco)",
+  "en": "See the offer in detail (in German)"
+ },
+ "kurzantwort": {
+  "de_quelle": "Kindergärten und Schulen können mit Meyssens Terminabfragen und Elternbefragungen online durchführen, die Antworten automatisch auswerten lassen und Eltern per Newsletter informieren. Aus einer Elternumfrage entsteht zum Beispiel ein Elternbrief als Entwurf, den die Lehrperson prüft und selbst versendet. Für öffentliche Schulen gilt das kantonale Datenschutzrecht, für private Kitas das nDSG.",
+  "fr": "Avec Meyssens, les écoles enfantines et les écoles peuvent mener en ligne des sondages de dates et des enquêtes auprès des parents, faire évaluer les réponses automatiquement et informer les parents par newsletter. Une enquête auprès des parents peut par exemple donner lieu à une lettre aux parents en brouillon, que l'enseignant vérifie et envoie lui-même. Les écoles publiques relèvent du droit cantonal de la protection des données, les crèches privées de la nLPD.",
+  "it": "Con Meyssens, le scuole dell'infanzia e le scuole possono svolgere online sondaggi sulle date e inchieste tra i genitori, far valutare automaticamente le risposte e informare i genitori tramite newsletter. Da un'inchiesta tra i genitori nasce per esempio una lettera ai genitori in bozza, che il docente controlla e invia di persona. Per le scuole pubbliche vale il diritto cantonale sulla protezione dei dati, per gli asili nido privati la nLPD.",
+  "en": "With Meyssens, kindergartens and schools can run date polls and parent surveys online, have the replies evaluated automatically and inform parents by newsletter. A parent survey can, for example, produce a draft parent letter that the teacher checks and sends personally. Public schools are subject to cantonal data protection law, private day-care centres to the nDSG."
+ },
+ "preis_text": {
+  "de_quelle": "Preis nach Aufwand, Richtwert auf Anfrage; den verbindlichen Preis nennen wir vor dem Start.",
+  "fr": "Prix selon l'effort, valeur indicative sur demande ; nous indiquons le prix ferme avant le démarrage.",
+  "it": "Prezzo secondo l'impegno, valore indicativo su richiesta; comunichiamo il prezzo vincolante prima dell'avvio.",
+  "en": "Price based on effort, guide price on request; we give the binding price before we start."
+ },
+ "schweiz": {
+  "de_quelle": "In der Schweiz regeln die Kantone das Schulwesen, und für öffentliche Schulen gilt das kantonale Datenschutzrecht, für private Kitas das nDSG. Für Personendaten gelten bei uns drei Bedingungen: Vertrag zur Auftragsbearbeitung, Hosting in der Schweiz und Datenminimierung.",
+  "fr": "En Suisse, les cantons règlent l'école ; les écoles publiques relèvent du droit cantonal de la protection des données, les crèches privées de la nLPD. Pour les données personnelles, trois conditions s'appliquent chez nous : contrat de sous-traitance, hébergement en Suisse et minimisation des données.",
+  "it": "In Svizzera sono i Cantoni a disciplinare la scuola; per le scuole pubbliche vale il diritto cantonale sulla protezione dei dati, per gli asili nido privati la nLPD. Per i dati personali da noi valgono tre condizioni: contratto per il trattamento su incarico, hosting in Svizzera e minimizzazione dei dati.",
+  "en": "In Switzerland the cantons regulate schooling; public schools are subject to cantonal data protection law, private day-care centres to the nDSG. For personal data we apply three conditions: a data processing agreement, hosting in Switzerland and data minimisation."
+ },
+ "faq": [
+  {
+   "de_quelle": "Können Befragungen anonym durchgeführt werden?",
+   "frage": {
+    "fr": "Les enquêtes peuvent-elles être anonymes ?",
+    "it": "Le inchieste possono essere anonime?",
+    "en": "Can surveys be anonymous?"
+   },
+   "antwort": {
+    "fr": "C'est prévu ainsi : avec Sondages & votes, on doit pouvoir définir si la participation est anonyme ou nominative. Une démo avec des données fictives existe pour ce produit.",
+    "it": "È previsto così: con Sondaggi & votazioni si deve poter stabilire se la partecipazione è anonima o nominativa. Per il prodotto esiste una demo con dati inventati.",
+    "en": "That is the plan: Surveys & Votes is meant to let you decide whether participation is anonymous or by name. There is a demo of the product with made-up data."
+   }
+  },
+  {
+   "de_quelle": "Brauchen Kinder einen eigenen Zugang?",
+   "frage": {
+    "fr": "Les enfants ont-ils besoin de leur propre accès ?",
+    "it": "I bambini hanno bisogno di un proprio accesso?",
+    "en": "Do children need their own access?"
+   },
+   "antwort": {
+    "fr": "Non. Les scénarios décrits s'adressent aux parents, aux enseignants et aux directions d'école. Les enfants n'ont aucune donnée à saisir.",
+    "it": "No. Gli scenari descritti si rivolgono a genitori, docenti e direzioni scolastiche. I bambini non devono inserire dati.",
+    "en": "No. The scenarios described are aimed at parents, teachers and school heads. Children do not have to enter any data."
+   }
+  },
+  {
+   "de_quelle": "Dürfen wir das ohne Rücksprache mit dem Schulträger einsetzen?",
+   "frage": {
+    "fr": "Pouvons-nous l'utiliser sans consulter l'autorité scolaire ?",
+    "it": "Possiamo usarlo senza consultare l'ente scolastico?",
+    "en": "May we use this without consulting the school authority?"
+   },
+   "antwort": {
+    "fr": "Cela dépend de vos règles. Souvent, une clarification avec l'autorité scolaire ou le service compétent est nécessaire avant d'utiliser de nouveaux outils numériques. Nous vous aidons volontiers avec des informations pour cette clarification.",
+    "it": "Dipende dalle vostre regole. Spesso, prima di usare nuovi strumenti digitali, è necessario un chiarimento con l'ente scolastico o l'ufficio competente. La sosteniamo volentieri con informazioni per questo chiarimento.",
+    "en": "That depends on your rules. Before using new digital tools, it is often necessary to check with the school authority or the responsible office. We are happy to support you with information for this check."
+   }
+  },
+  {
+   "de_quelle": "Was kostet die Automatisierung für Kindergärten und Schulen?",
+   "frage": {
+    "fr": "Combien coûte l'automatisation pour les écoles enfantines et les écoles ?",
+    "it": "Quanto costa l'automazione per le scuole dell'infanzia e le scuole?",
+    "en": "What does automation cost for kindergartens and schools?"
+   },
+   "antwort": {
+    "fr": "Chaque module a un prix selon l'effort ; nous indiquons la valeur indicative sur demande. Nous indiquons le prix ferme avant le démarrage.",
+    "it": "Ogni modulo ha un prezzo secondo l'impegno; il valore indicativo lo comunichiamo su richiesta. Il prezzo vincolante lo comunichiamo prima dell'avvio.",
+    "en": "Each building block is priced based on effort; we give the guide price on request. We give the binding price before we start."
+   }
+  },
+  {
+   "de_quelle": "Brauchen wir für eine Terminabfrage die Namen der Kinder?",
+   "frage": {
+    "fr": "Avons-nous besoin du nom des enfants pour un sondage de dates ?",
+    "it": "Per un sondaggio sulle date servono i nomi dei bambini?",
+    "en": "Do we need the children's names for a date poll?"
+   },
+   "antwort": {
+    "fr": "Non, pour un sondage de dates pour la soirée de parents, le nom des enfants n'est pas nécessaire. En principe, nous ne collectons que les informations nécessaires, et les noms ou photos d'enfants n'ont pas leur place dans des outils numériques sans le consentement des parents.",
+    "it": "No, per un sondaggio sulle date per la serata dei genitori i nomi dei bambini non servono. In linea di principio raccogliamo solo le indicazioni necessarie, e nomi o foto di bambini non vanno inseriti in strumenti digitali senza il consenso dei genitori.",
+    "en": "No, a date poll for the parents' evening does not need the children's names. As a rule we collect only the information needed, and children's names or photos do not belong in digital tools without the parents' consent."
+   }
+  }
+ ],
+ "weitere": [
+  "newsletter"
+ ],
+ "weitere_namen": {
+  "newsletter": {
+   "fr": "Newsletter",
+   "it": "Newsletter",
+   "en": "Newsletter"
+  }
+ }
+}

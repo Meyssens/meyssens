@@ -1,0 +1,476 @@
+{
+ "aufbau": 2,
+ "allgemein": {
+  "b.anfrage.lead": {
+   "de": "Schreiben Sie uns, mit welchem Transportprogramm oder welcher Buchhaltungssoftware Sie Ihre Rechnungen schreiben und was Sie heute von Hand machen. Wir antworten per E-Mail mit einem Vorschlag und dem verbindlichen Preis. Die Anfrage ist unverbindlich.",
+   "fr": "Indiquez-nous avec quel logiciel de transport ou de comptabilité vous établissez vos factures et ce que vous faites aujourd'hui à la main. Nous répondons par e-mail avec une proposition et le prix ferme. La demande est sans engagement.",
+   "it": "Ci scriva con quale programma per i trasporti o software di contabilità emette le fatture e cosa fa oggi a mano. Rispondiamo per e-mail con una proposta e il prezzo vincolante. La richiesta è senza impegno.",
+   "en": "Tell us which transport or accounting software you use for your invoices and what you do by hand today. We reply by e-mail with a proposal and the binding price. The enquiry is non-binding."
+  },
+  "anf.org": {
+   "de": "Transportbetrieb",
+   "fr": "Entreprise de transport",
+   "it": "Azienda di trasporti",
+   "en": "Transport company"
+  }
+ },
+ "meta": {
+  "fr": {
+   "title": "Rappels de paiement pour entreprises de transport | Meyssens",
+   "desc": "Rappels et relances pour les entreprises de transport et de logistique, préparés comme brouillons. Vous validez, les paiements sont attribués aux factures. Mise en place dès CHF 3'500."
+  },
+  "it": {
+   "title": "Solleciti per aziende di trasporto e logistica | Meyssens",
+   "desc": "Promemoria e solleciti per aziende di trasporto e logistica, preparati come bozza. Lei approva, i pagamenti vengono abbinati alle fatture. Configurazione da CHF 3'500."
+  },
+  "en": {
+   "title": "Payment reminders for transport and logistics | Meyssens",
+   "desc": "Reminders and dunning letters for transport and logistics companies, prepared as drafts. You approve, payments are matched to invoices. Setup from CHF 3,500."
+  }
+ },
+ "name": {
+  "de": "Transport und Logistik",
+  "fr": "Transport et logistique",
+  "it": "Trasporti e logistica",
+  "en": "Transport and logistics"
+ },
+ "chip": {
+  "de": "Für Transport- und Logistikbetriebe",
+  "fr": "Pour entreprises de transport et de logistique",
+  "it": "Per aziende di trasporto e logistica",
+  "en": "For transport and logistics companies"
+ },
+ "h1": {
+  "de": "Ihre Transportrechnungen werden bezahlt, ohne dass Sie nachtelefonieren.",
+  "fr": "Vos factures de transport sont payées, sans que vous ayez à relancer par téléphone.",
+  "it": "Le sue fatture di trasporto vengono pagate, senza che Lei debba telefonare.",
+  "en": "Your transport invoices get paid without you chasing them by phone."
+ },
+ "nutzen": {
+  "de": "Bleibt eine Rechnung offen, liegt rechtzeitig eine freundliche Erinnerung als Entwurf bereit. Sie geben sie frei, und bezahlte Rechnungen fallen von selbst aus dem Mahnlauf.",
+  "fr": "Si une facture reste ouverte, un rappel aimable est prêt à temps sous forme de brouillon. Vous le validez, et les factures payées sortent d'elles-mêmes du processus de relance.",
+  "it": "Se una fattura resta aperta, un promemoria cortese è pronto per tempo come bozza. Lei lo approva, e le fatture pagate escono da sole dal ciclo dei solleciti.",
+  "en": "If an invoice stays open, a friendly reminder is ready as a draft in good time. You approve it, and paid invoices drop out of the reminder run by themselves."
+ },
+ "fluss": {
+  "aria": {
+   "de": "Beispiel mit erfundenen Daten: Eine Rechnung für Transporte ist seit 10 Tagen fällig, die Erinnerung wird als Entwurf vorbereitet, Sie prüfen und geben sie frei, und am Mittwoch ist die Zahlung abgeglichen.",
+   "fr": "Exemple avec des données fictives : une facture de transports est échue depuis 10 jours, le rappel est préparé comme brouillon, vous le relisez et le validez, et mercredi le paiement est rapproché.",
+   "it": "Esempio con dati inventati: una fattura per trasporti è scaduta da 10 giorni, il promemoria viene preparato come bozza, Lei lo controlla e lo approva, e mercoledì il pagamento è abbinato.",
+   "en": "Example with made-up data: an invoice for transport jobs has been due for 10 days, the reminder is prepared as a draft, you check and approve it, and on Wednesday the payment is matched."
+  },
+  "schritte": [
+   {
+    "titel": {
+     "de": "Rechnung offen",
+     "fr": "Facture ouverte",
+     "it": "Fattura aperta",
+     "en": "Invoice open"
+    },
+    "text": {
+     "de": "Beispiel AG, Fuhren März, Nr. 2027-112, CHF 1 450.00",
+     "fr": "Exemple SA, transports de mars, n° 2027-112, CHF 1 450.00",
+     "it": "Esempio SA, trasporti di marzo, n. 2027-112, CHF 1 450.00",
+     "en": "Example Ltd, March runs, no. 2027-112, CHF 1,450.00"
+    }
+   },
+   {
+    "titel": {
+     "de": "Erinnerung vorbereitet",
+     "fr": "Rappel préparé",
+     "it": "Promemoria preparato",
+     "en": "Reminder prepared"
+    },
+    "text": {
+     "de": "Fällig seit 10 Tagen: freundliche Erinnerung als Entwurf",
+     "fr": "Échue depuis 10 jours : rappel aimable en brouillon",
+     "it": "Scaduta da 10 giorni: promemoria cortese come bozza",
+     "en": "Due for 10 days: friendly reminder as a draft"
+    }
+   },
+   {
+    "titel": {
+     "de": "Sie prüfen",
+     "fr": "Vous relisez",
+     "it": "Lei controlla",
+     "en": "You check"
+    },
+    "text": {
+     "de": "Kurz drüberlesen, dann ein Klick",
+     "fr": "Une relecture rapide, puis un clic",
+     "it": "Una rapida lettura, poi un clic",
+     "en": "A quick read, then one click"
+    }
+   },
+   {
+    "titel": {
+     "de": "Zahlung da",
+     "fr": "Paiement reçu",
+     "it": "Pagamento arrivato",
+     "en": "Payment in"
+    },
+    "text": {
+     "de": "Mittwoch, 08.40 Uhr: abgeglichen, Mahnlauf gestoppt",
+     "fr": "Mercredi, 8 h 40 : rapproché, relances arrêtées",
+     "it": "Mercoledì, ore 8.40: abbinato, solleciti fermati",
+     "en": "Wednesday, 8.40: matched, reminders stopped"
+    }
+   }
+  ]
+ },
+ "karten": [
+  {
+   "titel": {
+    "de": "Kein Nachtelefonieren mehr",
+    "fr": "Fini les relances par téléphone",
+    "it": "Basta telefonate di sollecito",
+    "en": "No more chasing by phone"
+   },
+   "text": {
+    "de": "Sobald die Zahlungsfrist abläuft, liegt eine freundliche Erinnerung bereit. Sie müssen nicht mehr selbst nachsehen, welcher Auftraggeber noch nicht bezahlt hat.",
+    "fr": "Dès que le délai de paiement expire, un rappel aimable est prêt. Vous n'avez plus à vérifier vous-même quel client n'a pas encore payé.",
+    "it": "Appena scade il termine di pagamento, è pronto un promemoria cortese. Non deve più controllare Lei quale committente non ha ancora pagato.",
+    "en": "As soon as the payment deadline passes, a friendly reminder is ready. You no longer have to check yourself which customer has not paid yet."
+   }
+  },
+  {
+   "titel": {
+    "de": "Ihr Ton, Ihre Entscheidung",
+    "fr": "Votre ton, votre décision",
+    "it": "Il suo tono, la sua decisione",
+    "en": "Your tone, your decision"
+   },
+   "text": {
+    "de": "Jede Erinnerung und Mahnung liegt zuerst als Entwurf vor. Bei einem Stammkunden passen Sie den Text an, erst nach Ihrer Freigabe geht er hinaus.",
+    "fr": "Chaque rappel et chaque relance sont d'abord prêts sous forme de brouillon. Pour un client régulier, vous adaptez le texte ; il ne part qu'après votre validation.",
+    "it": "Ogni promemoria e sollecito è prima pronto come bozza. Per un cliente abituale adatta il testo; parte solo dopo la sua approvazione.",
+    "en": "Every reminder and dunning letter is a draft first. For a regular customer you adjust the wording; it only goes out once you approve it."
+   }
+  },
+  {
+   "titel": {
+    "de": "Bezahlt heisst erledigt",
+    "fr": "Payé signifie réglé",
+    "it": "Pagato vuol dire chiuso",
+    "en": "Paid means done"
+   },
+   "text": {
+    "de": "Zahlungen aus dem E-Banking werden den offenen Rechnungen zugeordnet. Wer bezahlt hat, erhält keine Mahnung mehr.",
+    "fr": "Les paiements de l'e-banking sont attribués aux factures ouvertes. Qui a payé ne reçoit plus de relance.",
+    "it": "I pagamenti dall'e-banking vengono abbinati alle fatture aperte. Chi ha pagato non riceve più solleciti.",
+    "en": "Payments from e-banking are matched to open invoices. Anyone who has paid gets no further reminder."
+   },
+   "fachwort": {
+    "de": "camt: die Datei mit Ihren Zahlungseingängen, die Ihr E-Banking bereitstellt.",
+    "fr": "camt : le fichier de vos paiements reçus que fournit votre e-banking.",
+    "it": "camt: il file con i suoi pagamenti in entrata che fornisce il suo e-banking.",
+    "en": "camt: the file of your incoming payments that your e-banking provides."
+   }
+  }
+ ],
+ "ablaeufe": [
+  {
+   "id": "mahnwesen",
+   "paket": true,
+   "titel": {
+    "de": "Offene Rechnungen: Erinnerung, Mahnung, Abgleich",
+    "fr": "Factures ouvertes : rappel, relance, rapprochement",
+    "it": "Fatture aperte: promemoria, sollecito, abbinamento",
+    "en": "Open invoices: reminder, dunning, matching"
+   },
+   "schritte": [
+    {
+     "de": "QR-Rechnung für Ihre Fuhren, aus Ihrer Software oder neu erstellt",
+     "fr": "Facture QR pour vos transports, depuis votre logiciel ou nouvelle",
+     "it": "Fattura QR per i suoi trasporti, dal suo software o creata da zero",
+     "en": "QR-bill for your transport jobs, from your software or newly created"
+    },
+    {
+     "de": "Nach Fristablauf Erinnerung, später Mahnung nach Ihren Stufen",
+     "fr": "Après l'échéance, rappel, puis relance selon vos niveaux",
+     "it": "Dopo la scadenza promemoria, poi sollecito secondo i suoi livelli",
+     "en": "After the deadline a reminder, later dunning by your stages"
+    },
+    {
+     "de": "Sie prüfen jeden Entwurf, passen ihn an und geben frei",
+     "fr": "Vous relisez chaque brouillon, l'adaptez et le validez",
+     "it": "Lei controlla ogni bozza, la adatta e la approva",
+     "en": "You check each draft, adjust it and approve it"
+    },
+    {
+     "de": "Zahlung aus dem E-Banking zugeordnet, Mahnlauf gestoppt",
+     "fr": "Paiement de l'e-banking attribué, relances arrêtées",
+     "it": "Pagamento dall'e-banking abbinato, solleciti fermati",
+     "en": "Payment from e-banking matched, reminders stopped"
+    }
+   ],
+   "beispiel": {
+    "de": "Rechnung 2027-112 an die Muster GmbH für eine Sammelfuhre, CHF 980.00: Erinnerung am 12. Tag freigegeben, Zahlung vier Tage später abgeglichen.",
+    "fr": "Facture 2027-112 à Muster Sàrl pour un transport groupé, CHF 980.00 : rappel validé le 12e jour, paiement rapproché quatre jours plus tard.",
+    "it": "Fattura 2027-112 a Muster Sagl per un trasporto collettivo, CHF 980.00: promemoria approvato il 12° giorno, pagamento abbinato quattro giorni dopo.",
+    "en": "Invoice 2027-112 to Muster Ltd for a groupage run, CHF 980.00: reminder approved on day 12, payment matched four days later."
+   }
+  },
+  {
+   "id": "fahrtschreiber",
+   "de_quelle": "Fahrtschreiber-Daten und ARV-Aufstellung",
+   "titel": {
+    "de": "Fahrtschreiber: Downloads und Arbeitszeiten im Griff",
+    "fr": "Tachygraphe : téléchargements et temps de travail sous contrôle",
+    "it": "Tachigrafo: download e tempi di lavoro sotto controllo",
+    "en": "Tachograph: downloads and working hours under control"
+   },
+   "schritte": [
+    {
+     "de": "Rohdaten von Fahrerkarten und Fahrtschreibern (.ddd oder .xdt)",
+     "fr": "Données brutes des cartes de conducteur et des tachygraphes (.ddd ou .xdt)",
+     "it": "Dati grezzi delle carte del conducente e dei tachigrafi (.ddd o .xdt)",
+     "en": "Raw data from driver cards and tachographs (.ddd or .xdt)"
+    },
+    {
+     "de": "Download-Fristen überwacht, Lenk-, Arbeits- und Ruhezeiten erfasst",
+     "fr": "Délais de téléchargement suivis, temps de conduite, de travail et de repos réunis",
+     "it": "Termini di download sorvegliati, tempi di guida, lavoro e riposo riuniti",
+     "en": "Download deadlines tracked, driving, working and rest times compiled"
+    },
+    {
+     "de": "Die verantwortliche Person beurteilt markierte Abweichungen",
+     "fr": "La personne responsable évalue les écarts signalés",
+     "it": "La persona responsabile valuta gli scostamenti segnalati",
+     "en": "The responsible person assesses the flagged deviations"
+    },
+    {
+     "de": "Aufstellung und Archiv nach Monat, bereit für die Betriebskontrolle",
+     "fr": "Relevé et archive par mois, prêts pour le contrôle en entreprise",
+     "it": "Riepilogo e archivio per mese, pronti per il controllo aziendale",
+     "en": "Record and archive by month, ready for a company inspection"
+    }
+   ],
+   "beispiel": {
+    "de": "Fahrer 04: Fahrerkarte seit 9 Tagen nicht ausgelesen; Fahrzeug ZH 0000: Massenspeicher fällig am 15.12.",
+    "fr": "Chauffeur 04 : carte non téléchargée depuis 9 jours ; véhicule ZH 0000 : mémoire de masse à lire le 15.12.",
+    "it": "Autista 04: carta non scaricata da 9 giorni; veicolo ZH 0000: memoria di massa da leggere entro il 15.12.",
+    "en": "Driver 04: card not downloaded for 9 days; vehicle ZH 0000: mass memory due on 15 Dec."
+   }
+  },
+  {
+   "id": "paletten",
+   "de_quelle": "Palettenkonto mit Saldobestätigung",
+   "titel": {
+    "de": "Palettenkonto, das der Kunde bestätigt",
+    "fr": "Compte palettes confirmé par le client",
+    "it": "Conto pallet confermato dal cliente",
+    "en": "Pallet account confirmed by the customer"
+   },
+   "schritte": [
+    {
+     "de": "Palettenscheine oder Lieferscheine je Kunde",
+     "fr": "Bons de palettes ou bulletins de livraison par client",
+     "it": "Buoni pallet o bollettini di consegna per cliente",
+     "en": "Pallet slips or delivery notes per customer"
+    },
+    {
+     "de": "Ein- und Ausgänge je Kunde und Ort saldiert, Differenzen markiert",
+     "fr": "Entrées et sorties soldées par client et par lieu, écarts signalés",
+     "it": "Entrate e uscite saldate per cliente e luogo, differenze segnalate",
+     "en": "Ins and outs balanced per customer and site, differences flagged"
+    },
+    {
+     "de": "Sie geben den Kontoauszug und jede Ausgleichsrechnung frei",
+     "fr": "Vous validez le relevé de compte et chaque facture de compensation",
+     "it": "Lei approva l'estratto conto e ogni fattura di conguaglio",
+     "en": "You approve the statement and every balancing invoice"
+    },
+    {
+     "de": "Der Kunde bestätigt den Saldo monatlich per Link",
+     "fr": "Le client confirme le solde chaque mois par un lien",
+     "it": "Il cliente conferma il saldo ogni mese tramite un link",
+     "en": "The customer confirms the balance monthly via a link"
+    }
+   ],
+   "beispiel": {
+    "de": "Kunde Beispiel AG: 14 Paletten ausgegeben, 9 zurück, Saldo 5 zur Bestätigung.",
+    "fr": "Client Exemple SA : 14 palettes livrées, 9 retournées, solde de 5 à confirmer.",
+    "it": "Cliente Esempio SA: 14 pallet consegnati, 9 restituiti, saldo di 5 da confermare.",
+    "en": "Customer Example Ltd: 14 pallets issued, 9 returned, balance of 5 to confirm."
+   }
+  }
+ ],
+ "paket_leistungen": [
+  {
+   "titel": {
+    "de": "QR-Rechnung",
+    "fr": "Facture QR",
+    "it": "Fattura QR",
+    "en": "QR-bill"
+   },
+   "text": {
+    "de": "Rechnungen für Ihre Transporte mit QR-Zahlteil, bereit für den Abgleich.",
+    "fr": "Factures de vos transports avec section paiement QR, prêtes pour le rapprochement.",
+    "it": "Fatture per i suoi trasporti con sezione di pagamento QR, pronte per l'abbinamento.",
+    "en": "Invoices for your transport jobs with a QR payment part, ready for matching."
+   }
+  },
+  {
+   "titel": {
+    "de": "Erinnerung",
+    "fr": "Rappel",
+    "it": "Promemoria",
+    "en": "Reminder"
+   },
+   "text": {
+    "de": "Freundliche Erinnerung kurz nach Fristablauf, als Entwurf zur Freigabe.",
+    "fr": "Rappel aimable peu après l'échéance, en brouillon à valider.",
+    "it": "Promemoria cortese poco dopo la scadenza, come bozza da approvare.",
+    "en": "Friendly reminder shortly after the deadline, as a draft to approve."
+   }
+  },
+  {
+   "titel": {
+    "de": "Mahnstufen",
+    "fr": "Niveaux de relance",
+    "it": "Livelli di sollecito",
+    "en": "Dunning stages"
+   },
+   "text": {
+    "de": "Mahnung und letzte Mahnung nach Ihren Fristen, Verzugszins auf Wunsch.",
+    "fr": "Relance et dernière relance selon vos délais, intérêts moratoires sur demande.",
+    "it": "Sollecito e ultimo sollecito secondo i suoi termini, interessi di mora su richiesta.",
+    "en": "Reminder and final reminder by your deadlines, late-payment interest if you wish."
+   }
+  },
+  {
+   "titel": {
+    "de": "Zahlungsabgleich",
+    "fr": "Rapprochement des paiements",
+    "it": "Abbinamento dei pagamenti",
+    "en": "Payment matching"
+   },
+   "text": {
+    "de": "Zahlungen aus dem E-Banking werden zugeordnet, Bezahltes fällt aus dem Mahnlauf.",
+    "fr": "Les paiements de l'e-banking sont attribués, ce qui est payé sort des relances.",
+    "it": "I pagamenti dall'e-banking vengono abbinati, ciò che è pagato esce dai solleciti.",
+    "en": "Payments from e-banking are matched; paid invoices leave the reminder run."
+   }
+  }
+ ],
+ "paket_titel": {
+  "de": "Das Paket für Ihren Transportbetrieb",
+  "fr": "Le forfait pour votre entreprise de transport",
+  "it": "Il pacchetto per la sua azienda di trasporti",
+  "en": "The package for your transport company"
+ },
+ "paket_name": {
+  "de": "Mahnwesen",
+  "fr": "Gestion des rappels",
+  "it": "Gestione dei solleciti",
+  "en": "Payment reminders"
+ },
+ "paket_link": {
+  "de": "Paket im Detail ansehen",
+  "fr": "Voir le forfait en détail (en allemand)",
+  "it": "Vedere il pacchetto in dettaglio (in tedesco)",
+  "en": "See the package in detail (in German)"
+ },
+ "kurzantwort": {
+  "de_quelle": "Ein Transport- oder Logistikbetrieb kann mit Meyssens aus Fahrtschreiber-Rohdaten die Aufstellung der Lenk-, Arbeits- und Ruhezeiten erstellen, Download-Fristen überwachen, Ablaufdaten von Fähigkeitsausweisen und Fahrerkarten verfolgen und Palettenkonten saldieren. Ob eine Abweichung ein Verstoss ist, beurteilt die verantwortliche Person, Auszüge und Rechnungen geben Sie frei. Ausgewertet wird nur für den gesetzlichen Zweck, nicht zur Überwachung des Verhaltens.",
+  "fr": "Avec Meyssens, une entreprise de transport ou de logistique peut établir, à partir des données brutes du tachygraphe, le relevé des temps de conduite, de travail et de repos, surveiller les délais de téléchargement, suivre les dates d'échéance des certificats de capacité et des cartes de conducteur, et solder les comptes palettes. La personne responsable juge si un écart constitue une infraction ; vous validez les relevés et les factures. Les données sont évaluées uniquement dans le but prévu par la loi, pas pour surveiller le comportement.",
+  "it": "Con Meyssens un'azienda di trasporti o logistica può allestire dai dati grezzi del tachigrafo il riepilogo dei tempi di guida, di lavoro e di riposo, sorvegliare i termini di download, seguire le date di scadenza dei certificati di capacità e delle carte del conducente e saldare i conti pallet. Se uno scostamento è un'infrazione lo valuta la persona responsabile; estratti e fatture li approva Lei. I dati vengono analizzati solo per lo scopo previsto dalla legge, non per sorvegliare il comportamento.",
+  "en": "With Meyssens, a transport or logistics company can produce the record of driving, working and rest times from raw tachograph data, monitor download deadlines, track expiry dates of certificates of professional competence and driver cards, and balance pallet accounts. The responsible person judges whether a deviation is a violation; you approve statements and invoices. Data is evaluated only for the legal purpose, not to monitor behaviour."
+ },
+ "preis_text": {
+  "de_quelle": "Passendes Paket «Mahnwesen». Einrichtung ab CHF 3'500, Betrieb ab CHF 290 pro Monat, Mindestlaufzeit 3 Monate, danach monatlich kündbar. Weitere Bausteine nach Aufwand, Richtwert auf Anfrage.",
+  "fr": "Forfait adapté « Gestion des rappels ». Mise en place dès %(einr)s, exploitation dès %(monat)s par mois, durée minimale de 3 mois, puis résiliable chaque mois. Autres modules selon l'effort, estimation sur demande.",
+  "it": "Pacchetto adatto «Gestione dei solleciti». Configurazione da %(einr)s, esercizio da %(monat)s al mese, durata minima 3 mesi, poi disdicibile ogni mese. Altri moduli secondo l'impegno, valore indicativo su richiesta.",
+  "en": "Suitable package “Payment reminders”. Setup from %(einr)s, running costs from %(monat)s per month, minimum term 3 months, then cancellable monthly. Other building blocks priced by effort, guide price on request."
+ },
+ "schweiz": {
+  "de_quelle": "Die Daten der Fahrerinnen und Fahrer sind Personendaten von Mitarbeitenden nach dem Datenschutzgesetz (DSG). Mitarbeitende haben Anspruch, über die Auswertung informiert zu werden. Für Personendaten gelten bei uns drei Bedingungen: Vertrag zur Auftragsbearbeitung, Hosting in der Schweiz und Datenminimierung.",
+  "fr": "Les données des conductrices et conducteurs sont des données personnelles de collaborateurs au sens de la loi sur la protection des données (LPD). Les collaborateurs ont le droit d'être informés de l'évaluation. Pour les données personnelles, trois conditions s'appliquent chez nous : contrat de sous-traitance, hébergement en Suisse et minimisation des données.",
+  "it": "I dati delle conducenti e dei conducenti sono dati personali di collaboratori ai sensi della legge sulla protezione dei dati (LPD). I collaboratori hanno diritto di essere informati sull'analisi. Per i dati personali da noi valgono tre condizioni: contratto di elaborazione su mandato, hosting in Svizzera e minimizzazione dei dati.",
+  "en": "Drivers' data is employee personal data under the Data Protection Act (FADP). Employees have the right to be informed about how it is evaluated. For personal data we apply three conditions: a data processing agreement, hosting in Switzerland and data minimisation."
+ },
+ "faq": [
+  {
+   "de_quelle": "Liest Meyssens die Fahrtschreiber aus?",
+   "frage": {
+    "fr": "Meyssens lit-il les tachygraphes ?",
+    "it": "Meyssens scarica i dati dei tachigrafi?",
+    "en": "Does Meyssens read out the tachographs?"
+   },
+   "antwort": {
+    "fr": "Non. La lecture se fait avec votre lecteur, votre logiciel ou votre télématique. Les déroulements traitent les données brutes au format .ddd ou .xdt qui en résultent.",
+    "it": "No. Lo scaricamento avviene con il suo lettore, il suo software o la sua telematica. I flussi elaborano i dati grezzi in formato .ddd o .xdt che ne risultano.",
+    "en": "No. Reading out is done with your card reader, your software or your telematics. The workflows process the resulting raw data in .ddd or .xdt format."
+   }
+  },
+  {
+   "de_quelle": "Entscheidet die Software über Verstösse?",
+   "frage": {
+    "fr": "Le logiciel décide-t-il des infractions ?",
+    "it": "È il software a decidere sulle infrazioni?",
+    "en": "Does the software decide on violations?"
+   },
+   "antwort": {
+    "fr": "Non. Il signale les écarts possibles. La personne responsable dans l'entreprise juge s'il y a infraction et quelles en sont les suites.",
+    "it": "No. Segnala i possibili scostamenti. Se c'è un'infrazione e quali conseguenze ne derivano lo valuta la persona responsabile in azienda.",
+    "en": "No. It flags possible deviations. Whether there is a violation and what follows from it is judged by the responsible person in the company."
+   }
+  },
+  {
+   "de_quelle": "Was ist mit LSVA und Zoll?",
+   "frage": {
+    "fr": "Qu'en est-il de la RPLP et de la douane ?",
+    "it": "E la TTPCP e la dogana?",
+    "en": "What about the HVF and customs?"
+   },
+   "antwort": {
+    "fr": "La déclaration RPLP passe aujourd'hui par les fournisseurs agréés, la déclaration en douane par un logiciel de dédouanement avec accès à Passar. Nous ne proposons ni l'un ni l'autre. Nous examinons volontiers avec vous si une étape en amont peut être préparée utilement.",
+    "it": "La dichiarazione TTPCP passa oggi attraverso i fornitori autorizzati, la dichiarazione doganale attraverso un software di sdoganamento con accesso a Passar. Non offriamo né l'una né l'altra. Valutiamo volentieri insieme se una fase a monte può essere preparata in modo utile.",
+    "en": "The HVF declaration currently goes through the approved providers, the customs declaration through customs software with access to Passar. We offer neither. We are happy to discuss whether an earlier step can usefully be prepared."
+   }
+  },
+  {
+   "de_quelle": "Was kostet die Automatisierung für einen Transportbetrieb?",
+   "frage": {
+    "fr": "Combien coûte l'automatisation pour une entreprise de transport ?",
+    "it": "Quanto costa l'automazione per un'azienda di trasporti?",
+    "en": "What does automation cost for a transport company?"
+   },
+   "antwort": {
+    "fr": "Pour ce secteur, le forfait « Gestion des rappels » convient : mise en place dès %(einr)s, exploitation dès %(monat)s par mois (durée minimale de 3 mois, puis résiliable chaque mois). Les autres modules ont un prix selon l'effort ; nous indiquons une estimation sur demande.",
+    "it": "Per questo settore è adatto il pacchetto «Gestione dei solleciti»: configurazione da %(einr)s, esercizio da %(monat)s al mese (durata minima 3 mesi, poi disdicibile ogni mese). Gli altri moduli hanno un prezzo secondo l'impegno; indichiamo un valore indicativo su richiesta.",
+    "en": "For this industry the “Payment reminders” package fits: setup from %(einr)s, running costs from %(monat)s per month (minimum term 3 months, then cancellable monthly). Other building blocks are priced by effort; we give a guide price on request."
+   }
+  },
+  {
+   "de_quelle": "Dürfen wir die Fahrtschreiber-Daten für Leistungsvergleiche der Fahrer nutzen?",
+   "frage": {
+    "fr": "Pouvons-nous utiliser les données du tachygraphe pour comparer les performances des chauffeurs ?",
+    "it": "Possiamo usare i dati del tachigrafo per confrontare le prestazioni degli autisti?",
+    "en": "May we use tachograph data to compare drivers' performance?"
+   },
+   "antwort": {
+    "fr": "Non. Les systèmes qui surveillent le comportement des collaborateurs ne sont en principe pas admis selon l'art. 26 OLT 3 ; c'est pourquoi les déroulements évaluent les données uniquement pour le relevé prescrit, pas pour des classements.",
+    "it": "No. I sistemi che sorvegliano il comportamento dei collaboratori non sono di principio ammessi secondo l'art. 26 OLL 3; per questo i flussi analizzano i dati solo per il riepilogo prescritto, non per classifiche.",
+    "en": "No. Systems that monitor employees' behaviour are in principle not permitted under Art. 26 ArGV 3, so the workflows evaluate the data only for the prescribed record, not for rankings."
+   }
+  }
+ ],
+ "weitere": [
+  "mail-assistent",
+  "website-chatbot"
+ ],
+ "weitere_namen": {
+  "mail-assistent": {
+   "fr": "Assistant e-mail",
+   "it": "Assistente e-mail",
+   "en": "E-mail assistant"
+  },
+  "website-chatbot": {
+   "fr": "Chatbot pour site web",
+   "it": "Chatbot per il sito",
+   "en": "Website chatbot"
+  }
+ }
+}

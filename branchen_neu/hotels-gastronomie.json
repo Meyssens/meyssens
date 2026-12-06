@@ -1,0 +1,476 @@
+{
+ "aufbau": 2,
+ "allgemein": {
+  "b.anfrage.lead": {
+   "de": "Schreiben Sie uns, welches Reservations- oder Hotelprogramm Sie nutzen und was Sie heute von Hand machen. Wir antworten per E-Mail mit einem Vorschlag und dem verbindlichen Preis. Die Anfrage ist unverbindlich.",
+   "fr": "Indiquez-nous le logiciel de réservation ou d'hôtel que vous utilisez et ce que vous faites aujourd'hui à la main. Nous répondons par e-mail avec une proposition et le prix ferme. La demande est sans engagement.",
+   "it": "Ci scriva quale programma di prenotazione o per hotel usa e cosa fa oggi a mano. Rispondiamo per e-mail con una proposta e il prezzo vincolante. La richiesta è senza impegno.",
+   "en": "Tell us which reservation or hotel software you use and what you do by hand today. We reply by e-mail with a proposal and the binding price. The enquiry is non-binding."
+  },
+  "anf.org": {
+   "de": "Hotel / Restaurant",
+   "fr": "Hôtel / restaurant",
+   "it": "Hotel / ristorante",
+   "en": "Hotel / restaurant"
+  }
+ },
+ "meta": {
+  "fr": {
+   "title": "Hôtels et restaurants : répondre vite aux demandes | Meyssens",
+   "desc": "Les demandes de groupes, d'événements et de clients reçoivent rapidement un projet de réponse, la relance et le rendez-vous sont préparés. Vous validez. Mise en place dès CHF 4'500."
+  },
+  "it": {
+   "title": "Hotel e ristoranti: rispondere in fretta alle richieste | Meyssens",
+   "desc": "Le richieste di gruppi, eventi e ospiti ricevono subito una bozza di risposta, sollecito e appuntamento sono preparati. Lei approva. Configurazione da CHF 4'500."
+  },
+  "en": {
+   "title": "Hotels and restaurants: answer enquiries quickly | Meyssens",
+   "desc": "Group, event and guest enquiries quickly get a draft reply, with follow-ups and booking prepared. You approve. Setup from CHF 4,500."
+  }
+ },
+ "name": {
+  "de": "Hotels und Gastronomie",
+  "fr": "Hôtellerie et restauration",
+  "it": "Alberghi e ristorazione",
+  "en": "Hotels and restaurants"
+ },
+ "chip": {
+  "de": "Für Hotels, Restaurants und Gastrobetriebe",
+  "fr": "Pour hôtels, restaurants et établissements de restauration",
+  "it": "Per hotel, ristoranti ed esercizi pubblici",
+  "en": "For hotels, restaurants and hospitality businesses"
+ },
+ "h1": {
+  "de": "Gruppen- und Eventanfragen sind rasch beantwortet, auch mitten im Service.",
+  "fr": "Les demandes de groupes et d'événements reçoivent vite une réponse, même en plein service.",
+  "it": "Le richieste di gruppi ed eventi ricevono presto risposta, anche in pieno servizio.",
+  "en": "Group and event enquiries are answered quickly, even in the middle of service."
+ },
+ "nutzen": {
+  "de": "Für jede Anfrage liegt rasch ein Antwortentwurf mit Ihren Angaben zu Räumen und Ablauf bereit. Ihr Team ergänzt Verfügbarkeit und Angebot und versendet die Antwort selbst.",
+  "fr": "Pour chaque demande, un projet de réponse avec vos indications sur les salles et le déroulement est vite prêt. Votre équipe ajoute la disponibilité et l'offre et envoie elle-même la réponse.",
+  "it": "Per ogni richiesta è subito pronta una bozza di risposta con le sue indicazioni su sale e svolgimento. Il suo team aggiunge disponibilità e offerta e invia la risposta personalmente.",
+  "en": "Each enquiry quickly gets a draft reply with your details on rooms and how things run. Your team adds availability and the offer and sends the reply itself."
+ },
+ "fluss": {
+  "aria": {
+   "de": "Beispiel mit erfundenen Daten: Die Muster GmbH fragt nach einem Seminarraum, ein Antwortentwurf mit Ihren Angaben wird vorbereitet, Ihr Team ergänzt Verfügbarkeit und Angebot und sendet, und die Besichtigung ist am Dienstag, 10.30 Uhr, gebucht.",
+   "fr": "Exemple avec des données fictives : Muster GmbH demande une salle de séminaire, un projet de réponse avec vos indications est préparé, votre équipe ajoute la disponibilité et l'offre puis l'envoie, et la visite est réservée mardi à 10 h 30.",
+   "it": "Esempio con dati inventati: la Muster GmbH chiede una sala per un seminario, viene preparata una bozza di risposta con le sue indicazioni, il suo team aggiunge disponibilità e offerta e la invia, e il sopralluogo è prenotato martedì alle 10.30.",
+   "en": "Example with made-up data: Muster GmbH asks about a seminar room, a draft reply with your details is prepared, your team adds availability and the offer and sends it, and the viewing is booked for Tuesday at 10.30."
+  },
+  "schritte": [
+   {
+    "titel": {
+     "de": "Anfrage",
+     "fr": "Demande",
+     "it": "Richiesta",
+     "en": "Enquiry"
+    },
+    "text": {
+     "de": "Muster GmbH: «Seminarraum für 20 Personen am 14. Mai?»",
+     "fr": "Muster GmbH : « Salle de séminaire pour 20 personnes le 14 mai ? »",
+     "it": "Muster GmbH: «Sala seminari per 20 persone il 14 maggio?»",
+     "en": "Muster GmbH: “Seminar room for 20 people on 14 May?”"
+    }
+   },
+   {
+    "titel": {
+     "de": "Antwort vorbereitet",
+     "fr": "Réponse préparée",
+     "it": "Risposta preparata",
+     "en": "Reply prepared"
+    },
+    "text": {
+     "de": "Entwurf mit Raum, Bestuhlung, Ablauf und freien Terminen",
+     "fr": "Projet avec salle, disposition, déroulement et créneaux libres",
+     "it": "Bozza con sala, allestimento, svolgimento e date libere",
+     "en": "Draft with room, seating, schedule and free slots"
+    }
+   },
+   {
+    "titel": {
+     "de": "Ihr Team ergänzt",
+     "fr": "Votre équipe complète",
+     "it": "Il suo team completa",
+     "en": "Your team adds to it"
+    },
+    "text": {
+     "de": "Verfügbarkeit geprüft, Angebot dazu, dann senden",
+     "fr": "Disponibilité vérifiée, offre ajoutée, puis envoi",
+     "it": "Disponibilità verificata, offerta aggiunta, poi invio",
+     "en": "Availability checked, offer added, then sent"
+    }
+   },
+   {
+    "titel": {
+     "de": "Besichtigung gebucht",
+     "fr": "Visite réservée",
+     "it": "Sopralluogo prenotato",
+     "en": "Viewing booked"
+    },
+    "text": {
+     "de": "Dienstag, 10.30 Uhr, steht im Kalender",
+     "fr": "Mardi, 10 h 30, inscrit à l'agenda",
+     "it": "Martedì, ore 10.30, in agenda",
+     "en": "Tuesday, 10.30, in your calendar"
+    }
+   }
+  ]
+ },
+ "karten": [
+  {
+   "titel": {
+    "de": "Antwort auch mitten im Service",
+    "fr": "Réponse même en plein service",
+    "it": "Risposta anche in pieno servizio",
+    "en": "Replies even during service"
+   },
+   "text": {
+    "de": "Anfragen kommen abends, nachts oder wenn alle bei den Gästen sind. Der Antwortentwurf liegt bereit, Ihr Team liest ihn in einer ruhigen Minute und sendet.",
+    "fr": "Les demandes arrivent le soir, la nuit ou quand tout le monde est auprès des clients. Le projet de réponse est prêt, votre équipe le relit dans un moment calme et l'envoie.",
+    "it": "Le richieste arrivano la sera, di notte o quando tutti sono con gli ospiti. La bozza di risposta è pronta, il suo team la legge in un momento tranquillo e la invia.",
+    "en": "Enquiries come in the evening, at night or when everyone is busy with guests. The draft reply is ready; your team reads it in a quiet moment and sends it."
+   }
+  },
+  {
+   "titel": {
+    "de": "Keine Eventanfrage bleibt liegen",
+    "fr": "Aucune demande d'événement en attente",
+    "it": "Nessuna richiesta di evento dimenticata",
+    "en": "No event enquiry left waiting"
+   },
+   "text": {
+    "de": "Feiern, Seminare und Gruppen landen an einem Ort. Bleibt eine Rückmeldung aus, liegt ein freundliches Nachfassen als Entwurf bereit.",
+    "fr": "Fêtes, séminaires et groupes arrivent au même endroit. Sans nouvelles, une relance aimable est prête sous forme de brouillon.",
+    "it": "Feste, seminari e gruppi arrivano in un unico posto. Se manca un riscontro, è pronto un cortese sollecito come bozza.",
+    "en": "Parties, seminars and groups land in one place. If no answer comes, a friendly follow-up is ready as a draft."
+   }
+  },
+  {
+   "titel": {
+    "de": "Reservationen bleiben, wo sie sind",
+    "fr": "Les réservations restent où elles sont",
+    "it": "Le prenotazioni restano dove sono",
+    "en": "Bookings stay where they are"
+   },
+   "text": {
+    "de": "Ob ein Termin frei ist, prüft Ihr Team im eigenen System. Verbindlich bestätigt wird nur dort, und was hinausgeht, geben Sie frei.",
+    "fr": "Votre équipe vérifie dans son propre système si une date est libre. La confirmation ferme se fait uniquement là, et vous validez ce qui part.",
+    "it": "Se una data è libera lo verifica il suo team nel proprio sistema. La conferma vincolante avviene solo lì, e ciò che parte lo approva Lei.",
+    "en": "Your team checks in its own system whether a date is free. Firm confirmations happen only there, and you approve whatever goes out."
+   }
+  }
+ ],
+ "ablaeufe": [
+  {
+   "id": "eventanfrage",
+   "paket": true,
+   "titel": {
+    "de": "Gruppen- und Eventanfragen: Antwort mit Besichtigung",
+    "fr": "Demandes de groupes et d'événements : réponse avec visite",
+    "it": "Richieste di gruppi ed eventi: risposta con sopralluogo",
+    "en": "Group and event enquiries: reply with a viewing"
+   },
+   "schritte": [
+    {
+     "de": "Anfragen aus Formular und Postfach, nach Anlass sortiert",
+     "fr": "Demandes du formulaire et de la boîte mail, triées par occasion",
+     "it": "Richieste dal modulo e dalla casella e-mail, ordinate per occasione",
+     "en": "Enquiries from the form and inbox, sorted by occasion"
+    },
+    {
+     "de": "Antwortentwurf mit Ihren Angaben zu Räumen und Ablauf",
+     "fr": "Projet de réponse avec vos indications sur les salles et le déroulement",
+     "it": "Bozza di risposta con le sue indicazioni su sale e svolgimento",
+     "en": "Draft reply with your details on rooms and schedule"
+    },
+    {
+     "de": "Ihr Team prüft die Verfügbarkeit, ergänzt das Angebot und sendet",
+     "fr": "Votre équipe vérifie la disponibilité, complète l'offre et envoie",
+     "it": "Il suo team verifica la disponibilità, completa l'offerta e invia",
+     "en": "Your team checks availability, adds the offer and sends it"
+    },
+    {
+     "de": "Nachfassen als Entwurf, Besichtigung im Kalender gebucht",
+     "fr": "Relance en brouillon, visite réservée dans l'agenda",
+     "it": "Sollecito come bozza, sopralluogo prenotato in agenda",
+     "en": "Follow-up as a draft, viewing booked in the calendar"
+    }
+   ],
+   "beispiel": {
+    "de": "Hochzeit Familie Beispiel, 60 Gäste: Entwurf mit Saal und Menüvorschlägen, gesendet um 16.10 Uhr, Besichtigung am Samstag, 11 Uhr.",
+    "fr": "Mariage de la famille Exemple, 60 invités : projet avec salle et propositions de menu, envoyé à 16 h 10, visite samedi à 11 h.",
+    "it": "Matrimonio della famiglia Esempio, 60 ospiti: bozza con sala e proposte di menu, inviata alle 16.10, sopralluogo sabato alle 11.",
+    "en": "Example family wedding, 60 guests: draft with hall and menu suggestions, sent at 16.10, viewing on Saturday at 11.00."
+   }
+  },
+  {
+   "id": "trinkgeld",
+   "de_quelle": "Trinkgeld verteilen und nachweisen",
+   "titel": {
+    "de": "Trinkgeld fair verteilen",
+    "fr": "Répartir les pourboires équitablement",
+    "it": "Ripartire le mance in modo equo",
+    "en": "Share out tips fairly"
+   },
+   "schritte": [
+    {
+     "de": "Trinkgeld aus Kasse und Terminal je Schicht, Stunden aus dem Plan",
+     "fr": "Pourboires de la caisse et du terminal par service, heures du planning",
+     "it": "Mance da cassa e terminale per turno, ore dal piano di lavoro",
+     "en": "Tips from till and card terminal per shift, hours from the rota"
+    },
+    {
+     "de": "Verteilung nach Ihrem Schlüssel berechnet",
+     "fr": "Répartition calculée selon votre clé",
+     "it": "Ripartizione calcolata secondo la sua chiave",
+     "en": "Split calculated using your key"
+    },
+    {
+     "de": "Sie geben die Monatsverteilung per Link frei",
+     "fr": "Vous validez la répartition du mois par lien",
+     "it": "Lei approva la ripartizione del mese tramite link",
+     "en": "You approve the monthly split via a link"
+    },
+    {
+     "de": "Lohnart für die Lohnbuchhaltung, Auszug je Person",
+     "fr": "Type de salaire pour la comptabilité salariale, relevé par personne",
+     "it": "Voce salariale per la contabilità salariale, estratto per persona",
+     "en": "Pay code for payroll, statement for each person"
+    }
+   ],
+   "beispiel": {
+    "de": "Oktober: CHF 4 280 Trinkgeld, Schlüssel 70 zu 30 für Service und Küche, Anteil Mitarbeiterin 05: CHF 312.",
+    "fr": "Octobre : CHF 4 280 de pourboires, clé 70 pour 30 entre service et cuisine, part de la collaboratrice 05 : CHF 312.",
+    "it": "Ottobre: CHF 4 280 di mance, chiave 70 a 30 tra servizio e cucina, quota della collaboratrice 05: CHF 312.",
+    "en": "October: CHF 4,280 in tips, key 70 to 30 for service and kitchen, share for employee 05: CHF 312."
+   }
+  },
+  {
+   "id": "reservationen",
+   "de_quelle": "Reservationen mit Rückmeldung und Warteliste",
+   "titel": {
+    "de": "Weniger leere Tische dank Warteliste",
+    "fr": "Moins de tables vides grâce à la liste d'attente",
+    "it": "Meno tavoli vuoti grazie alla lista d'attesa",
+    "en": "Fewer empty tables with a waiting list"
+   },
+   "schritte": [
+    {
+     "de": "Reservation per Telefon, E-Mail oder online",
+     "fr": "Réservation par téléphone, e-mail ou en ligne",
+     "it": "Prenotazione per telefono, e-mail o online",
+     "en": "Booking by phone, e-mail or online"
+    },
+    {
+     "de": "Bestätigung mit Stornobedingungen, Erinnerung zwei Tage vorher",
+     "fr": "Confirmation avec conditions d'annulation, rappel deux jours avant",
+     "it": "Conferma con condizioni di annullamento, promemoria due giorni prima",
+     "en": "Confirmation with cancellation terms, reminder two days before"
+    },
+    {
+     "de": "Sie entscheiden, ob eine Stornogebühr verlangt wird",
+     "fr": "Vous décidez si des frais d'annulation sont demandés",
+     "it": "Lei decide se chiedere una penale di annullamento",
+     "en": "You decide whether to charge a cancellation fee"
+    },
+    {
+     "de": "Freier Tisch für die Warteliste, belastet wird nichts automatisch",
+     "fr": "Table libre pour la liste d'attente, rien n'est débité automatiquement",
+     "it": "Tavolo libero per la lista d'attesa, nulla viene addebitato in automatico",
+     "en": "Free table offered to the waiting list, nothing charged automatically"
+    }
+   ],
+   "beispiel": {
+    "de": "Samstag, 19 Uhr: 4 Personen bestätigt, 1 Absage, der Tisch wird Familie Beispiel angeboten.",
+    "fr": "Samedi, 19 h : 4 personnes confirmées, 1 annulation, la table est proposée à la famille Exemple.",
+    "it": "Sabato, ore 19: 4 persone confermate, 1 disdetta, il tavolo viene offerto alla famiglia Esempio.",
+    "en": "Saturday, 19.00: 4 people confirmed, 1 cancellation, the table is offered to the Example family."
+   }
+  }
+ ],
+ "paket_leistungen": [
+  {
+   "titel": {
+    "de": "Anfragen sammeln",
+    "fr": "Regrouper les demandes",
+    "it": "Raccogliere le richieste",
+    "en": "Collect enquiries"
+   },
+   "text": {
+    "de": "Anfragen aus Kontaktformular und Postfach an einem Ort, nach Anlass sortiert.",
+    "fr": "Les demandes du formulaire et de la boîte mail au même endroit, triées par occasion.",
+    "it": "Le richieste dal modulo e dalla casella e-mail in un unico posto, ordinate per occasione.",
+    "en": "Enquiries from the contact form and inbox in one place, sorted by occasion."
+   }
+  },
+  {
+   "titel": {
+    "de": "Antwort in Minuten",
+    "fr": "Réponse en quelques minutes",
+    "it": "Risposta in pochi minuti",
+    "en": "Reply within minutes"
+   },
+   "text": {
+    "de": "Entwurf mit Ihren Angaben zu Räumen, Menüs und Preisen, bereit zur Freigabe.",
+    "fr": "Brouillon avec vos indications sur les salles, les menus et les prix, prêt à valider.",
+    "it": "Bozza con le sue indicazioni su sale, menu e prezzi, pronta da approvare.",
+    "en": "Draft with your details on rooms, menus and prices, ready for approval."
+   }
+  },
+  {
+   "titel": {
+    "de": "Nachfassen",
+    "fr": "Relance",
+    "it": "Sollecito",
+    "en": "Follow-up"
+   },
+   "text": {
+    "de": "Freundliches Nachfassen nach Tagen, die Sie festlegen, als Entwurf.",
+    "fr": "Relance aimable après le nombre de jours que vous fixez, sous forme de brouillon.",
+    "it": "Cortese sollecito dopo i giorni che stabilisce Lei, come bozza.",
+    "en": "A friendly follow-up after the number of days you set, as a draft."
+   }
+  },
+  {
+   "titel": {
+    "de": "Terminbuchung",
+    "fr": "Prise de rendez-vous",
+    "it": "Prenotazione",
+    "en": "Booking"
+   },
+   "text": {
+    "de": "Interessenten buchen Besichtigung oder Vorbesprechung selbst, aus Ihren freien Terminen.",
+    "fr": "Les intéressés réservent eux-mêmes une visite ou un entretien préalable parmi vos créneaux libres.",
+    "it": "Gli interessati prenotano da soli un sopralluogo o un colloquio preliminare tra i suoi orari liberi.",
+    "en": "Prospects book a viewing or planning meeting themselves from your free slots."
+   }
+  }
+ ],
+ "paket_titel": {
+  "de": "Das Paket für Ihr Hotel oder Restaurant",
+  "fr": "Le forfait pour votre hôtel ou restaurant",
+  "it": "Il pacchetto per il suo hotel o ristorante",
+  "en": "The package for your hotel or restaurant"
+ },
+ "paket_name": {
+  "de": "Anfragen",
+  "fr": "Demandes",
+  "it": "Richieste",
+  "en": "Enquiries"
+ },
+ "paket_link": {
+  "de": "Paket im Detail ansehen",
+  "fr": "Voir le forfait en détail (en allemand)",
+  "it": "Vedere il pacchetto in dettaglio (in tedesco)",
+  "en": "See the package in detail (in German)"
+ },
+ "kurzantwort": {
+  "de_quelle": "Hotels und Restaurants können mit Meyssens Gästefragen per Website-Chatbot beantworten, Antwortentwürfe für E-Mails vorbereiten und Büroarbeit automatisieren: Meldescheine und Kurtaxe aus den Buchungen, Trinkgeldverteilung, Arbeitsplan und Monatsabschluss, Allergenlisten aus den Rezepten sowie Reservationen mit Warteliste. Alles entsteht als Entwurf, Ihr Team prüft und gibt frei. Verbindliche Reservationen bleiben in Ihrem bestehenden System.",
+  "fr": "Avec Meyssens, les hôtels et restaurants peuvent répondre aux questions des clients par un chatbot sur le site web, préparer des projets de réponse aux e-mails et automatiser le travail administratif : bulletins d'arrivée et taxe de séjour à partir des réservations, répartition des pourboires, planning de travail et clôture mensuelle, listes d'allergènes à partir des recettes ainsi que réservations avec liste d'attente. Tout est créé sous forme de brouillon, votre équipe vérifie et valide. Les réservations fermes restent dans votre système actuel.",
+  "it": "Con Meyssens hotel e ristoranti possono rispondere alle domande degli ospiti tramite un chatbot sul sito, preparare bozze di risposta alle e-mail e automatizzare il lavoro d'ufficio: schede di notifica e tassa di soggiorno dalle prenotazioni, ripartizione delle mance, piano di lavoro e chiusura mensile, elenchi degli allergeni dalle ricette e prenotazioni con lista d'attesa. Tutto nasce come bozza, il suo team controlla e approva. Le prenotazioni vincolanti restano nel suo sistema attuale.",
+  "en": "With Meyssens, hotels and restaurants can answer guest questions with a website chatbot, prepare draft replies to e-mails and automate office work: guest registration forms and visitor's tax from the bookings, tip distribution, rota and month-end closing, allergen lists from the recipes, and reservations with a waiting list. Everything is created as a draft; your team checks and approves it. Firm reservations stay in your existing system."
+ },
+ "preis_text": {
+  "de_quelle": "Passendes Paket «Anfragen». Einrichtung ab CHF 4'500, Betrieb ab CHF 390 pro Monat, Mindestlaufzeit 3 Monate, danach monatlich kündbar. Weitere Bausteine nach Aufwand, Richtwert auf Anfrage.",
+  "fr": "Forfait adapté « Demandes ». Mise en place dès %(einr)s, exploitation dès %(monat)s par mois, durée minimale de 3 mois, puis résiliable chaque mois. Autres modules selon l'effort, estimation sur demande.",
+  "it": "Pacchetto adatto «Richieste». Configurazione da %(einr)s, esercizio da %(monat)s al mese, durata minima 3 mesi, poi disdicibile ogni mese. Altri moduli secondo l'impegno, valore indicativo su richiesta.",
+  "en": "Suitable package “Enquiries”. Setup from %(einr)s, running costs from %(monat)s per month, minimum term 3 months, then cancellable monthly. Other building blocks priced by effort, guide price on request."
+ },
+ "schweiz": {
+  "de_quelle": "Hotels und Restaurants in der Schweiz bearbeiten Gästedaten nach dem revidierten Datenschutzgesetz (nDSG). Für Personendaten gelten bei uns drei Bedingungen: Vertrag zur Auftragsbearbeitung, Hosting in der Schweiz und Datenminimierung.",
+  "fr": "En Suisse, les hôtels et restaurants traitent les données des clients selon la loi révisée sur la protection des données (nLPD). Pour les données personnelles, trois conditions s'appliquent chez nous : contrat de sous-traitance, hébergement en Suisse et minimisation des données.",
+  "it": "In Svizzera hotel e ristoranti trattano i dati degli ospiti secondo la legge riveduta sulla protezione dei dati (nLPD). Per i dati personali da noi valgono tre condizioni: contratto di elaborazione su mandato, hosting in Svizzera e minimizzazione dei dati.",
+  "en": "Hotels and restaurants in Switzerland process guest data under the revised Data Protection Act (revFADP). For personal data we apply three conditions: a data processing agreement, hosting in Switzerland and data minimisation."
+ },
+ "faq": [
+  {
+   "de_quelle": "Kann der Chatbot Fragen zu Allergenen beantworten?",
+   "frage": {
+    "fr": "Le chatbot peut-il répondre aux questions sur les allergènes ?",
+    "it": "Il chatbot può rispondere a domande sugli allergeni?",
+    "en": "Can the chatbot answer questions about allergens?"
+   },
+   "antwort": {
+    "fr": "Seulement de manière générale et uniquement avec des contenus que vous validez. Pour des informations fermes sur les allergènes, le chatbot devrait renvoyer à votre équipe, car les recettes et les ingrédients peuvent changer.",
+    "it": "Solo in modo generale e solo con contenuti che Lei approva. Per informazioni vincolanti sugli allergeni il chatbot dovrebbe rimandare al suo team, perché ricette e ingredienti possono cambiare.",
+    "en": "Only in general terms and only with content you approve. For binding information on allergens, the chatbot should refer guests to your team, as recipes and ingredients can change."
+   }
+  },
+  {
+   "de_quelle": "Nimmt der Chatbot Reservationen entgegen?",
+   "frage": {
+    "fr": "Le chatbot prend-il des réservations ?",
+    "it": "Il chatbot accetta prenotazioni?",
+    "en": "Does the chatbot take reservations?"
+   },
+   "antwort": {
+    "fr": "Non, ce n'est pas prévu. Il renvoie à votre possibilité de réservation existante.",
+    "it": "No, non è previsto. Rimanda alla sua possibilità di prenotazione esistente.",
+    "en": "No, that is not intended. It refers guests to your existing booking or reservation option."
+   }
+  },
+  {
+   "de_quelle": "Wer verschickt die Antworten auf E-Mails?",
+   "frage": {
+    "fr": "Qui envoie les réponses aux e-mails ?",
+    "it": "Chi invia le risposte alle e-mail?",
+    "en": "Who sends the replies to e-mails?"
+   },
+   "antwort": {
+    "fr": "Toujours vous-même. L'assistant e-mail est conçu pour préparer des brouillons que votre équipe vérifie et envoie. Nous configurons le produit individuellement sur demande.",
+    "it": "Sempre Lei. L'assistente e-mail è pensato per preparare bozze che il suo team controlla e invia. Configuriamo il prodotto individualmente su richiesta.",
+    "en": "Always you. The e-mail assistant is designed to prepare drafts that your team checks and sends. We set up the product individually on request."
+   }
+  },
+  {
+   "de_quelle": "Was kostet die Automatisierung für Hotels und Restaurants?",
+   "frage": {
+    "fr": "Combien coûte l'automatisation pour les hôtels et restaurants ?",
+    "it": "Quanto costa l'automazione per hotel e ristoranti?",
+    "en": "What does automation cost for hotels and restaurants?"
+   },
+   "antwort": {
+    "fr": "Pour ce secteur, le forfait « Demandes » convient : mise en place dès %(einr)s, exploitation dès %(monat)s par mois (durée minimale de 3 mois, puis résiliable chaque mois). Les autres modules ont un prix selon l'effort ; nous indiquons une estimation sur demande.",
+    "it": "Per questo settore è adatto il pacchetto «Richieste»: configurazione da %(einr)s, esercizio da %(monat)s al mese (durata minima 3 mesi, poi disdicibile ogni mese). Gli altri moduli hanno un prezzo secondo l'impegno; indichiamo un valore indicativo su richiesta.",
+    "en": "For this industry the “Enquiries” package fits: setup from %(einr)s, running costs from %(monat)s per month (minimum term 3 months, then cancellable monthly). Other building blocks are priced by effort; we give a guide price on request."
+   }
+  },
+  {
+   "de_quelle": "Werden die Daten aus den Meldescheinen für Werbung verwendet?",
+   "frage": {
+    "fr": "Les données des bulletins d'arrivée sont-elles utilisées pour de la publicité ?",
+    "it": "I dati delle schede di notifica vengono usati per la pubblicità?",
+    "en": "Is the data from guest registration forms used for advertising?"
+   },
+   "antwort": {
+    "fr": "Non. Les données des bulletins d'arrivée servent à l'identification et sont supprimées après le délai de conservation ; votre équipe vérifie les pièces d'identité.",
+    "it": "No. I dati delle schede di notifica servono all'identificazione e vengono cancellati dopo il termine di conservazione; i documenti d'identità li controlla il suo team.",
+    "en": "No. Registration form data is used for identification and deleted after the retention period; your team checks the ID documents."
+   }
+  }
+ ],
+ "weitere": [
+  "mail-assistent",
+  "website-chatbot",
+  "newsletter"
+ ],
+ "weitere_namen": {
+  "mail-assistent": {
+   "fr": "Assistant e-mail",
+   "it": "Assistente e-mail",
+   "en": "E-mail assistant"
+  },
+  "website-chatbot": {
+   "fr": "Chatbot pour site web",
+   "it": "Chatbot per il sito",
+   "en": "Website chatbot"
+  },
+  "newsletter": {
+   "fr": "Newsletter",
+   "it": "Newsletter",
+   "en": "Newsletter"
+  }
+ }
+}

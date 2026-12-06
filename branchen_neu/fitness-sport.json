@@ -1,0 +1,493 @@
+{
+ "aufbau": 2,
+ "allgemein": {
+  "b.anfrage.lead": {
+   "de": "Schreiben Sie uns, welche Mitgliederverwaltung oder Buchhaltung Sie nutzen, zum Beispiel bexio, und was Sie heute von Hand machen. Wir antworten per E-Mail mit einem Vorschlag und dem verbindlichen Preis. Die Anfrage ist unverbindlich.",
+   "fr": "Indiquez-nous quel logiciel de gestion des membres ou quelle comptabilité vous utilisez, par exemple bexio, et ce que vous faites aujourd'hui à la main. Nous répondons par e-mail avec une proposition et le prix ferme. La demande est sans engagement.",
+   "it": "Ci scriva quale gestione dei soci o quale contabilità usa, per esempio bexio, e cosa fa oggi a mano. Rispondiamo per e-mail con una proposta e il prezzo vincolante. La richiesta è senza impegno.",
+   "en": "Tell us which membership software or accounting software you use, for example bexio, and what you do by hand today. We reply by e-mail with a proposal and the binding price. The enquiry is non-binding."
+  },
+  "anf.org": {
+   "de": "Studio / Sportschule",
+   "fr": "Centre / école de sport",
+   "it": "Centro / scuola di sport",
+   "en": "Gym / sports school"
+  }
+ },
+ "meta": {
+  "fr": {
+   "title": "Cotisations et justificatifs pour caisses-maladie : fitness et sport | Meyssens",
+   "desc": "Les cotisations ouvertes sont suivies : rappels préparés en brouillon, vous validez, les paiements sont rapprochés. Justificatif selon le tarif 595 en complément. Mise en place dès CHF 3'500."
+  },
+  "it": {
+   "title": "Quote dei soci e attestati per le casse malati: fitness e sport | Meyssens",
+   "desc": "Quote aperte sotto controllo: promemoria preparati come bozza, Lei approva, i pagamenti vengono abbinati. In più l'attestato secondo la tariffa 595. Configurazione da CHF 3'500."
+  },
+  "en": {
+   "title": "Membership fees and health insurance receipts: fitness and sport | Meyssens",
+   "desc": "Open membership fees followed up: reminders prepared as drafts, you approve, payments are matched. Tariff 595 receipts as an add-on. Setup from CHF 3,500."
+  }
+ },
+ "name": {
+  "de": "Fitness und Sport",
+  "fr": "Fitness et sport",
+  "it": "Fitness e sport",
+  "en": "Fitness and sport"
+ },
+ "chip": {
+  "de": "Für Fitnesscenter, Kurs- und Sportschulen",
+  "fr": "Pour centres de fitness, écoles de cours et de sport",
+  "it": "Per centri fitness, scuole di corsi e di sport",
+  "en": "For gyms, course providers and sports schools"
+ },
+ "h1": {
+  "de": "Abo-Beiträge werden bezahlt, ohne dass Sie hinterhertelefonieren.",
+  "fr": "Les abonnements sont payés, sans que vous deviez relancer au téléphone.",
+  "it": "Gli abbonamenti vengono pagati, senza che Lei debba telefonare per sollecitare.",
+  "en": "Membership fees get paid without you chasing members by phone."
+ },
+ "nutzen": {
+  "de": "Offene Beiträge erhalten eine freundliche Erinnerung, die Sie vorher sehen und freigeben; Zahlungen werden zugeordnet. Auf Wunsch entsteht nach der Zahlung auch der Krankenkassenbeleg nach Tarif 595.",
+  "fr": "Les cotisations ouvertes reçoivent un rappel aimable que vous voyez et validez avant l'envoi ; les paiements sont rapprochés. Sur demande, le justificatif pour la caisse-maladie selon le tarif 595 est aussi établi après le paiement.",
+  "it": "Le quote aperte ricevono un promemoria cordiale che Lei vede e approva prima; i pagamenti vengono abbinati. Su richiesta, dopo il pagamento viene creato anche l'attestato per la cassa malati secondo la tariffa 595.",
+  "en": "Open fees get a friendly reminder that you see and approve first; payments are matched. If you wish, the health insurance receipt under tariff 595 is also created after payment."
+ },
+ "fluss": {
+  "aria": {
+   "de": "Beispiel mit erfundenen Daten: Ein Jahresabo ist seit 10 Tagen offen, die Erinnerung mit QR-Rechnung wird vorbereitet, Sie geben sie am Montag frei, und die Zahlung wird am Mittwoch zugeordnet.",
+   "fr": "Exemple avec des données fictives : un abonnement annuel est ouvert depuis 10 jours, le rappel avec facture QR est préparé, vous le validez lundi et le paiement est rapproché mercredi.",
+   "it": "Esempio con dati inventati: un abbonamento annuale è aperto da 10 giorni, il promemoria con fattura QR viene preparato, Lei lo approva lunedì e il pagamento viene abbinato mercoledì.",
+   "en": "Example with made-up data: an annual membership has been open for 10 days, the reminder with QR-bill is prepared, you approve it on Monday, and the payment is matched on Wednesday."
+  },
+  "schritte": [
+   {
+    "titel": {
+     "de": "Beitrag offen",
+     "fr": "Cotisation ouverte",
+     "it": "Quota aperta",
+     "en": "Fee open"
+    },
+    "text": {
+     "de": "Rechnung 2027-042, Andrea Muster, Jahresabo CHF 890",
+     "fr": "Facture 2027-042, Andrea Muster, abonnement annuel CHF 890",
+     "it": "Fattura 2027-042, Andrea Muster, abbonamento annuale CHF 890",
+     "en": "Invoice 2027-042, Andrea Muster, annual membership CHF 890"
+    }
+   },
+   {
+    "titel": {
+     "de": "Erinnerung vorbereitet",
+     "fr": "Rappel préparé",
+     "it": "Promemoria preparato",
+     "en": "Reminder prepared"
+    },
+    "text": {
+     "de": "«Ihr Jahresabo ist noch offen. QR-Rechnung anbei.»",
+     "fr": "« Votre abonnement annuel est encore ouvert. Facture QR jointe. »",
+     "it": "«Il suo abbonamento annuale è ancora aperto. Fattura QR allegata.»",
+     "en": "“Your annual membership is still open. QR-bill attached.”"
+    }
+   },
+   {
+    "titel": {
+     "de": "Kurz geprüft",
+     "fr": "Relu rapidement",
+     "it": "Controllato in breve",
+     "en": "Quickly checked"
+    },
+    "text": {
+     "de": "Montag, 08.15 Uhr: Sie lesen drüber und geben frei",
+     "fr": "Lundi, 8 h 15 : vous relisez et validez",
+     "it": "Lunedì, ore 8.15: Lei legge e approva",
+     "en": "Monday, 8.15: you read it and approve"
+    }
+   },
+   {
+    "titel": {
+     "de": "Bezahlt",
+     "fr": "Payé",
+     "it": "Pagato",
+     "en": "Paid"
+    },
+    "text": {
+     "de": "Mittwoch zugeordnet, Mahnlauf gestoppt",
+     "fr": "Rapproché mercredi, relances arrêtées",
+     "it": "Abbinato mercoledì, solleciti fermati",
+     "en": "Matched on Wednesday, reminders stopped"
+    }
+   }
+  ]
+ },
+ "karten": [
+  {
+   "titel": {
+    "de": "Weniger nachfragen",
+    "fr": "Moins de relances",
+    "it": "Meno solleciti",
+    "en": "Less chasing"
+   },
+   "text": {
+    "de": "Wer sein Abo nicht bezahlt hat, erhält eine freundliche Erinnerung mit QR-Rechnung. Sie sehen jede Nachricht vorher, bezahlte Beiträge fallen von selbst heraus.",
+    "fr": "Les membres qui n'ont pas payé leur abonnement reçoivent un rappel aimable avec facture QR. Vous voyez chaque message avant l'envoi, les cotisations payées sortent d'elles-mêmes.",
+    "it": "Chi non ha pagato l'abbonamento riceve un promemoria cordiale con fattura QR. Lei vede ogni messaggio prima, le quote pagate escono da sole.",
+    "en": "Members who have not paid get a friendly reminder with a QR-bill. You see every message first; paid fees drop out on their own."
+   },
+   "fachwort": {
+    "de": "QR-Rechnung: die Schweizer Rechnung mit QR-Code, die Mitglieder im E-Banking einlesen.",
+    "fr": "Facture QR : la facture suisse avec code QR, que les membres scannent dans l'e-banking.",
+    "it": "Fattura QR: la fattura svizzera con codice QR, che i soci leggono nell'e-banking.",
+    "en": "QR-bill: the Swiss invoice with a QR code that members scan in their e-banking."
+   }
+  },
+  {
+   "titel": {
+    "de": "Krankenkassenbeleg ab 2027",
+    "fr": "Justificatif pour la caisse dès 2027",
+    "it": "Attestato per la cassa dal 2027",
+    "en": "Health insurance receipt from 2027"
+   },
+   "text": {
+    "de": "Ab 1. Januar 2027 genügt die Abonnementsbestätigung auf Papier nicht mehr. Der neue Beleg entsteht aus Ihrer bestehenden Verwaltung oder bexio, ohne neue Studio-Software.",
+    "fr": "Dès le 1er janvier 2027, l'attestation d'abonnement sur papier ne suffit plus. Le nouveau justificatif est établi à partir de votre gestion actuelle ou de bexio, sans nouveau logiciel de studio.",
+    "it": "Dal 1° gennaio 2027 la conferma d'abbonamento su carta non basta più. Il nuovo attestato nasce dalla sua gestione attuale o da bexio, senza un nuovo software per lo studio.",
+    "en": "From 1 January 2027, the paper membership confirmation is no longer enough. The new receipt is created from your existing membership software or bexio, without new studio software."
+   },
+   "fachwort": {
+    "de": "Tarif 595: die Vorgabe der Krankenversicherer für Belege zur Gesundheitsförderung, im Format XML 5.0.",
+    "fr": "Tarif 595 : la norme des assureurs-maladie pour les justificatifs de promotion de la santé, au format XML 5.0.",
+    "it": "Tariffa 595: lo standard degli assicuratori malattia per gli attestati di promozione della salute, nel formato XML 5.0.",
+    "en": "Tariff 595: the health insurers' standard for health promotion receipts, in XML 5.0 format."
+   }
+  },
+  {
+   "titel": {
+    "de": "Bereit, wenn die Lastschrift endet",
+    "fr": "Prêt pour la fin du prélèvement",
+    "it": "Pronti per la fine dell'addebito diretto",
+    "en": "Ready when direct debit ends"
+   },
+   "text": {
+    "de": "LSV+ und BDD enden am 30. September 2028. Beiträge, die heute so eingezogen werden, brauchen eine andere Zahlart; die QR-Rechnung mit Zahlungsabgleich ist eine davon.",
+    "fr": "LSV+ et BDD prennent fin le 30 septembre 2028. Les cotisations encaissées ainsi aujourd'hui ont besoin d'un autre mode de paiement ; la facture QR avec rapprochement des paiements en est un.",
+    "it": "LSV+ e BDD terminano il 30 settembre 2028. Le quote incassate oggi in questo modo hanno bisogno di un altro metodo di pagamento; la fattura QR con abbinamento dei pagamenti è uno di questi.",
+    "en": "LSV+ and BDD end on 30 September 2028. Fees collected this way today need another payment method; the QR-bill with payment matching is one of them."
+   },
+   "fachwort": {
+    "de": "LSV+ und BDD: die Lastschriftverfahren, mit denen Beiträge direkt vom Konto eingezogen werden.",
+    "fr": "LSV+ et BDD : les procédures de prélèvement qui débitent les cotisations directement du compte.",
+    "it": "LSV+ e BDD: le procedure di addebito diretto con cui le quote vengono prelevate dal conto.",
+    "en": "LSV+ and BDD: the direct debit schemes that collect fees straight from the account."
+   }
+  }
+ ],
+ "ablaeufe": [
+  {
+   "id": "mahnwesen",
+   "paket": true,
+   "titel": {
+    "de": "Abo-Beiträge: Rechnung, Erinnerung, Abgleich",
+    "fr": "Abonnements : facture, rappel, rapprochement",
+    "it": "Abbonamenti: fattura, promemoria, abbinamento",
+    "en": "Memberships: invoice, reminder, matching"
+   },
+   "schritte": [
+    {
+     "de": "Abo-Rechnung mit QR-Zahlteil, aus Ihrer Software oder neu erstellt",
+     "fr": "Facture d'abonnement avec section QR, de votre logiciel ou nouvelle",
+     "it": "Fattura d'abbonamento con sezione QR, dal suo software o nuova",
+     "en": "Membership invoice with QR payment part, from your software or new"
+    },
+    {
+     "de": "Nach Ablauf der Frist liegt die Erinnerung als Entwurf bereit",
+     "fr": "À l'échéance, le rappel est prêt sous forme de brouillon",
+     "it": "Scaduto il termine, il promemoria è pronto come bozza",
+     "en": "Once the term has passed, the reminder is ready as a draft"
+    },
+    {
+     "de": "Sie passen den Ton an das Mitglied an und geben frei",
+     "fr": "Vous adaptez le ton au membre, puis validez",
+     "it": "Lei adatta il tono al socio e lo approva",
+     "en": "You adapt the tone to the member, then approve it"
+    },
+    {
+     "de": "Zahlung aus dem E-Banking zugeordnet, Mahnlauf gestoppt",
+     "fr": "Paiement de l'e-banking rapproché, relances arrêtées",
+     "it": "Pagamento dall'e-banking abbinato, solleciti fermati",
+     "en": "Payment from e-banking matched, reminders stopped"
+    }
+   ],
+   "beispiel": {
+    "de": "Rechnung 2027-118 an Andrea Muster, 10er-Abo CHF 220: nach 30 Tagen offen, Erinnerung freigegeben, am Donnerstag bezahlt.",
+    "fr": "Facture 2027-118 à Andrea Muster, abonnement 10 entrées CHF 220 : ouverte après 30 jours, rappel validé, payée jeudi.",
+    "it": "Fattura 2027-118 ad Andrea Muster, abbonamento 10 ingressi CHF 220: aperta dopo 30 giorni, promemoria approvato, pagata giovedì.",
+    "en": "Invoice 2027-118 to Andrea Muster, 10-visit pass CHF 220: open after 30 days, reminder approved, paid on Thursday."
+   }
+  },
+  {
+   "id": "tarif595",
+   "de_quelle": "Krankenkassenbelege nach Tarif 595",
+   "titel": {
+    "de": "Krankenkassenbeleg nach der Abo-Zahlung",
+    "fr": "Justificatif pour la caisse après le paiement",
+    "it": "Attestato per la cassa dopo il pagamento",
+    "en": "Health insurance receipt after payment"
+   },
+   "schritte": [
+    {
+     "de": "Bezahlte Abos aus Ihrer Verwaltung oder bexio",
+     "fr": "Abonnements payés tirés de votre gestion ou de bexio",
+     "it": "Abbonamenti pagati dalla sua gestione o da bexio",
+     "en": "Paid memberships from your software or bexio"
+    },
+    {
+     "de": "Tarifcode zugeordnet, Beleg im Format XML 5.0 erstellt",
+     "fr": "Code tarifaire attribué, justificatif établi au format XML 5.0",
+     "it": "Codice tariffale assegnato, attestato creato nel formato XML 5.0",
+     "en": "Tariff code assigned, receipt created in XML 5.0 format"
+    },
+    {
+     "de": "Sie geben die Tarifcodes einmal frei, den Versand ebenso",
+     "fr": "Vous validez les codes tarifaires une fois, l'envoi aussi",
+     "it": "Lei approva i codici tariffali una volta, così come l'invio",
+     "en": "You approve the tariff codes once, and the sending too"
+    },
+    {
+     "de": "Beleg als PDF und XML an das Mitglied",
+     "fr": "Justificatif en PDF et XML au membre",
+     "it": "Attestato in PDF e XML al socio",
+     "en": "Receipt as PDF and XML to the member"
+    }
+   ],
+   "beispiel": {
+    "de": "Jahreskarte CHF 890, Mitglied 1042: am Dienstag bezahlt, Beleg nach Freigabe per E-Mail verschickt.",
+    "fr": "Carte annuelle CHF 890, membre 1042 : payée mardi, justificatif envoyé par e-mail après validation.",
+    "it": "Tessera annuale CHF 890, socio 1042: pagata martedì, attestato inviato per e-mail dopo l'approvazione.",
+    "en": "Annual card CHF 890, member 1042: paid on Tuesday, receipt e-mailed after approval."
+   }
+  },
+  {
+   "id": "fehlende-angaben",
+   "titel": {
+    "de": "Fehlende Versichertennummer per Link einholen",
+    "fr": "Demander le numéro d'assuré manquant par lien",
+    "it": "Chiedere tramite link il numero d'assicurato mancante",
+    "en": "Collect a missing insurance number via a link"
+   },
+   "schritte": [
+    {
+     "de": "Für den Beleg fehlt eine Angabe, etwa die Versichertennummer",
+     "fr": "Il manque une donnée pour le justificatif, par exemple le numéro d'assuré",
+     "it": "Per l'attestato manca un dato, per esempio il numero d'assicurato",
+     "en": "A detail is missing for the receipt, such as the insurance number"
+    },
+    {
+     "de": "Eine kurze Anfrage mit Link liegt als Entwurf bereit",
+     "fr": "Une courte demande avec lien est prête sous forme de brouillon",
+     "it": "Una breve richiesta con link è pronta come bozza",
+     "en": "A short request with a link is ready as a draft"
+    },
+    {
+     "de": "Sie geben die Anfrage frei, statt nachzutelefonieren",
+     "fr": "Vous validez la demande au lieu de téléphoner",
+     "it": "Lei approva la richiesta invece di telefonare",
+     "en": "You approve the request instead of phoning"
+    },
+    {
+     "de": "Das Mitglied ergänzt die Angabe, der Beleg ist vollständig",
+     "fr": "Le membre complète la donnée, le justificatif est complet",
+     "it": "Il socio completa il dato, l'attestato è completo",
+     "en": "The member fills it in and the receipt is complete"
+    }
+   ],
+   "beispiel": {
+    "de": "Mitglied 1077, Jahreskarte: Versichertennummer fehlt, Link am Montag verschickt, am Dienstag ergänzt.",
+    "fr": "Membre 1077, carte annuelle : numéro d'assuré manquant, lien envoyé lundi, complété mardi.",
+    "it": "Socio 1077, tessera annuale: numero d'assicurato mancante, link inviato lunedì, completato martedì.",
+    "en": "Member 1077, annual card: insurance number missing, link sent on Monday, filled in on Tuesday."
+   }
+  }
+ ],
+ "paket_leistungen": [
+  {
+   "titel": {
+    "de": "QR-Rechnung",
+    "fr": "Facture QR",
+    "it": "Fattura QR",
+    "en": "QR-bill"
+   },
+   "text": {
+    "de": "Für Abos und Kurse, mit Referenz für den Abgleich.",
+    "fr": "Pour abonnements et cours, avec référence pour le rapprochement.",
+    "it": "Per abbonamenti e corsi, con riferimento per l'abbinamento.",
+    "en": "For memberships and courses, with a reference for matching."
+   }
+  },
+  {
+   "titel": {
+    "de": "Erinnerung",
+    "fr": "Rappel",
+    "it": "Promemoria",
+    "en": "Reminder"
+   },
+   "text": {
+    "de": "Freundliche Erinnerung kurz nach Ablauf der Frist, als Entwurf.",
+    "fr": "Rappel aimable peu après l'échéance, sous forme de brouillon.",
+    "it": "Promemoria cordiale poco dopo la scadenza, come bozza.",
+    "en": "Friendly reminder shortly after the due date, as a draft."
+   }
+  },
+  {
+   "titel": {
+    "de": "Mahnstufen",
+    "fr": "Niveaux de relance",
+    "it": "Livelli di sollecito",
+    "en": "Dunning levels"
+   },
+   "text": {
+    "de": "Mahnung und letzte Mahnung nach Ihren Fristen, Verzugszins auf Wunsch.",
+    "fr": "Relance et dernière relance selon vos délais, intérêts moratoires sur demande.",
+    "it": "Sollecito e ultimo sollecito secondo le sue scadenze, interessi di mora su richiesta.",
+    "en": "Reminder and final notice on your deadlines, late-payment interest if you wish."
+   }
+  },
+  {
+   "titel": {
+    "de": "Zahlungsabgleich",
+    "fr": "Rapprochement des paiements",
+    "it": "Abbinamento dei pagamenti",
+    "en": "Payment matching"
+   },
+   "text": {
+    "de": "Zahlungen aus dem E-Banking werden zugeordnet, bezahlte Beiträge fallen aus dem Mahnlauf.",
+    "fr": "Les paiements de l'e-banking sont rapprochés, les cotisations payées sortent des relances.",
+    "it": "I pagamenti dall'e-banking vengono abbinati, le quote pagate escono dai solleciti.",
+    "en": "Payments from e-banking are matched; paid fees drop out of the reminder run."
+   }
+  }
+ ],
+ "paket_titel": {
+  "de": "Das Paket für Ihr Studio",
+  "fr": "Le forfait pour votre centre",
+  "it": "Il pacchetto per il suo centro",
+  "en": "The package for your gym"
+ },
+ "paket_name": {
+  "de": "Mahnwesen",
+  "fr": "Gestion des rappels",
+  "it": "Gestione dei solleciti",
+  "en": "Payment reminders"
+ },
+ "paket_link": {
+  "de": "Paket im Detail ansehen",
+  "fr": "Voir le forfait en détail (en allemand)",
+  "it": "Vedere il pacchetto in dettaglio (in tedesco)",
+  "en": "See the package in detail (in German)"
+ },
+ "kurzantwort": {
+  "de_quelle": "Fitnesscenter, Kurs- und Sportschulen können mit Meyssens Krankenkassenbelege nach Tarif 595 im Format XML 5.0 direkt aus der bestehenden Mitgliederverwaltung oder bexio erstellen, fehlende Angaben per Link einholen und Mitglieder per Newsletter, Umfragen und Chatbot erreichen. Die Zuordnung der Tarifcodes und den Versand der Belege geben Sie frei. Ab 1. Januar 2027 ist die Abonnementsbestätigung auf Papier nicht mehr zulässig.",
+  "fr": "Avec Meyssens, les centres de fitness, écoles de cours et de sport peuvent établir des justificatifs pour les caisses-maladie selon le tarif 595 au format XML 5.0 directement à partir de leur gestion des membres existante ou de bexio, demander les données manquantes par lien et atteindre leurs membres par newsletter, sondages et chatbot. Vous validez l'attribution des codes tarifaires et l'envoi des justificatifs. Dès le 1er janvier 2027, l'attestation d'abonnement sur papier n'est plus admise.",
+  "it": "Con Meyssens centri fitness, scuole di corsi e di sport possono creare attestati per le casse malati secondo la tariffa 595 nel formato XML 5.0 direttamente dalla gestione dei soci esistente o da bexio, chiedere i dati mancanti tramite link e raggiungere i soci con newsletter, sondaggi e chatbot. L'assegnazione dei codici tariffali e l'invio degli attestati li approva Lei. Dal 1° gennaio 2027 la conferma d'abbonamento su carta non è più ammessa.",
+  "en": "With Meyssens, gyms, course providers and sports schools can create health insurance receipts under tariff 595 in XML 5.0 format directly from their existing membership software or bexio, request missing details via a link and reach members by newsletter, surveys and chatbot. You approve the assignment of tariff codes and the sending of receipts. From 1 January 2027, the paper membership confirmation is no longer accepted."
+ },
+ "preis_text": {
+  "de_quelle": "Passendes Paket «Mahnwesen». Einrichtung ab CHF 3'500, Betrieb ab CHF 290 pro Monat, Mindestlaufzeit 3 Monate, danach monatlich kündbar. Weitere Bausteine nach Aufwand, Richtwert auf Anfrage.",
+  "fr": "Forfait adapté « Gestion des rappels ». Mise en place dès %(einr)s, exploitation dès %(monat)s par mois, durée minimale de 3 mois, puis résiliable chaque mois. Autres modules selon l'effort, estimation sur demande.",
+  "it": "Pacchetto adatto «Gestione dei solleciti». Configurazione da %(einr)s, esercizio da %(monat)s al mese, durata minima 3 mesi, poi disdicibile ogni mese. Altri moduli secondo l'impegno, valore indicativo su richiesta.",
+  "en": "Suitable package “Payment reminders”. Setup from %(einr)s, running costs from %(monat)s per month, minimum term 3 months, then cancellable monthly. Other building blocks priced by effort, guide price on request."
+ },
+ "schweiz": {
+  "de_quelle": "Mitgliederdaten sind Personendaten nach dem Datenschutzgesetz (DSG); die AHV-Nummer darf nur verwendet werden, wo es das Gesetz erlaubt. Für Personendaten gelten bei uns drei Bedingungen: Vertrag zur Auftragsbearbeitung, Hosting in der Schweiz und Datenminimierung.",
+  "fr": "Les données des membres sont des données personnelles au sens de la loi sur la protection des données (LPD) ; le numéro AVS ne peut être utilisé que là où la loi le permet. Pour les données personnelles, trois conditions s'appliquent chez nous : contrat de sous-traitance, hébergement en Suisse et minimisation des données.",
+  "it": "I dati dei soci sono dati personali secondo la legge sulla protezione dei dati (LPD); il numero AVS può essere utilizzato solo dove la legge lo consente. Per i dati personali da noi valgono tre condizioni: contratto di elaborazione su mandato, hosting in Svizzera e minimizzazione dei dati.",
+  "en": "Member data is personal data under the Data Protection Act (FADP); the AHV number may only be used where the law allows it. For personal data we apply three conditions: a data processing agreement, hosting in Switzerland and data minimisation."
+ },
+ "faq": [
+  {
+   "de_quelle": "Muss ich meine Studio-Software wechseln?",
+   "frage": {
+    "fr": "Dois-je changer de logiciel de studio ?",
+    "it": "Devo cambiare il software dello studio?",
+    "en": "Do I have to change my studio software?"
+   },
+   "antwort": {
+    "fr": "Non. Le déroulement établit les justificatifs à partir de vos données existantes. Il existe aussi des solutions toutes faites ; nous examinons avec vous ce qui est le plus avantageux.",
+    "it": "No. Il flusso crea gli attestati dai suoi dati esistenti. Esistono anche soluzioni già pronte; verifichiamo con Lei che cosa conviene di più.",
+    "en": "No. The workflow creates the receipts from your existing data. There are also ready-made solutions; we check with you which is more economical."
+   }
+  },
+  {
+   "de_quelle": "Wer entscheidet, welcher Tarifcode gilt?",
+   "frage": {
+    "fr": "Qui décide quel code tarifaire s'applique ?",
+    "it": "Chi decide quale codice tariffale vale?",
+    "en": "Who decides which tariff code applies?"
+   },
+   "antwort": {
+    "fr": "Vous. Vous validez une fois l'attribution par type d'abonnement. Les directives des assureurs-maladie font foi.",
+    "it": "Lei. L'assegnazione per tipo di abbonamento la approva una volta. Fanno stato le direttive degli assicuratori malattia.",
+    "en": "You do. You approve the assignment per membership type once. The health insurers' requirements are decisive."
+   }
+  },
+  {
+   "de_quelle": "Was passiert mit den Daten der Mitglieder?",
+   "frage": {
+    "fr": "Que deviennent les données des membres ?",
+    "it": "Che cosa succede ai dati dei soci?",
+    "en": "What happens to members' data?"
+   },
+   "antwort": {
+    "fr": "Le numéro d'assuré et la date de naissance ne sont utilisés que pour le justificatif. Pour l'envoi électronique à la caisse, le consentement du membre est nécessaire.",
+    "it": "Il numero d'assicurato e la data di nascita vengono utilizzati solo per l'attestato. Per l'invio elettronico alla cassa serve il consenso del socio.",
+    "en": "The insurance number and date of birth are only used for the receipt. Electronic sending to the insurer requires the member's consent."
+   }
+  },
+  {
+   "de_quelle": "Was kostet die Automatisierung für ein Fitnesscenter oder eine Sportschule?",
+   "frage": {
+    "fr": "Combien coûte l'automatisation pour un centre de fitness ou une école de sport ?",
+    "it": "Quanto costa l'automazione per un centro fitness o una scuola di sport?",
+    "en": "What does automation cost for a gym or a sports school?"
+   },
+   "antwort": {
+    "fr": "Pour ce secteur, le forfait « Gestion des rappels » convient : mise en place dès %(einr)s, exploitation dès %(monat)s par mois (durée minimale de 3 mois, puis résiliable chaque mois). Les autres modules ont un prix selon l'effort ; nous indiquons l'estimation sur demande.",
+    "it": "Per questo settore è adatto il pacchetto «Gestione dei solleciti»: configurazione da %(einr)s, esercizio da %(monat)s al mese (durata minima 3 mesi, poi disdicibile ogni mese). Gli altri moduli hanno un prezzo secondo l'impegno; il valore indicativo lo indichiamo su richiesta.",
+    "en": "The “Payment reminders” package suits this sector: setup from %(einr)s, running costs from %(monat)s per month (minimum term 3 months, then cancellable monthly). Other building blocks are priced by effort; we give the guide price on request."
+   }
+  },
+  {
+   "de_quelle": "Ab wann gilt die neue Pflicht für Krankenkassenbelege?",
+   "frage": {
+    "fr": "À partir de quand la nouvelle obligation pour les justificatifs des caisses-maladie s'applique-t-elle ?",
+    "it": "Da quando vale il nuovo obbligo per gli attestati per le casse malati?",
+    "en": "From when does the new requirement for health insurance receipts apply?"
+   },
+   "antwort": {
+    "fr": "Dès le 1er janvier 2027, l'attestation d'abonnement sur papier n'est plus admise. Un justificatif selon le tarif 595 au format XML 5.0 est alors exigé.",
+    "it": "Dal 1° gennaio 2027 la conferma d'abbonamento su carta non è più ammessa. Sarà allora richiesto un attestato secondo la tariffa 595 nel formato XML 5.0.",
+    "en": "From 1 January 2027, the paper membership confirmation is no longer accepted. A receipt under tariff 595 in XML 5.0 format is then required."
+   }
+  }
+ ],
+ "weitere": [
+  "newsletter",
+  "umfragen-abstimmungen",
+  "website-chatbot"
+ ],
+ "weitere_namen": {
+  "newsletter": {
+   "fr": "Newsletter",
+   "it": "Newsletter",
+   "en": "Newsletter"
+  },
+  "umfragen-abstimmungen": {
+   "fr": "Sondages et votes",
+   "it": "Sondaggi e votazioni",
+   "en": "Surveys and votes"
+  },
+  "website-chatbot": {
+   "fr": "Chatbot pour site web",
+   "it": "Chatbot per il sito",
+   "en": "Website chatbot"
+  }
+ }
+}

@@ -1,0 +1,482 @@
+{
+ "aufbau": 2,
+ "allgemein": {
+  "b.anfrage.lead": {
+   "de": "Schreiben Sie uns, welche Kasse, welches Shopsystem und welche Buchhaltung Sie nutzen und was Sie heute von Hand machen. Wir antworten per E-Mail mit einem Vorschlag und dem verbindlichen Preis. Die Anfrage ist unverbindlich.",
+   "fr": "Indiquez-nous quelle caisse, quelle boutique en ligne et quelle comptabilité vous utilisez et ce que vous faites aujourd'hui à la main. Nous répondons par e-mail avec une proposition et le prix ferme. La demande est sans engagement.",
+   "it": "Ci scriva quale cassa, quale negozio online e quale contabilità utilizza e cosa fa oggi a mano. Rispondiamo per e-mail con una proposta e il prezzo vincolante. La richiesta è senza impegno.",
+   "en": "Tell us which till system, online shop and accounting software you use and what you do by hand today. We reply by e-mail with a proposal and the binding price. The enquiry is non-binding."
+  },
+  "anf.org": {
+   "de": "Laden / Onlineshop",
+   "fr": "Magasin / boutique en ligne",
+   "it": "Negozio / shop online",
+   "en": "Shop / online shop"
+  }
+ },
+ "meta": {
+  "fr": {
+   "title": "Rappels de paiement pour magasins et boutiques en ligne | Meyssens",
+   "desc": "Factures ouvertes suivies : rappels et relances préparés en brouillon, vous validez, les paiements sont rapprochés. Clôture journalière et retours en complément. Mise en place dès CHF 3'500."
+  },
+  "it": {
+   "title": "Solleciti di pagamento per negozi e shop online | Meyssens",
+   "desc": "Fatture aperte sotto controllo: promemoria e solleciti preparati come bozza, Lei approva, i pagamenti vengono abbinati. In più chiusura giornaliera e resi. Configurazione da CHF 3'500."
+  },
+  "en": {
+   "title": "Payment reminders for shops and online shops | Meyssens",
+   "desc": "Open invoices followed up: reminders and dunning letters prepared as drafts, you approve, payments are matched. Daily closing and returns as add-ons. Setup from CHF 3,500."
+  }
+ },
+ "name": {
+  "de": "Detailhandel",
+  "fr": "Commerce de détail",
+  "it": "Commercio al dettaglio",
+  "en": "Retail"
+ },
+ "chip": {
+  "de": "Für Läden und Onlineshops",
+  "fr": "Pour magasins et boutiques en ligne",
+  "it": "Per negozi e shop online",
+  "en": "For shops and online shops"
+ },
+ "h1": {
+  "de": "Wer auf Rechnung kauft, bezahlt, ohne dass Sie hinterhertelefonieren.",
+  "fr": "Les clients qui achètent sur facture paient, sans que vous deviez les relancer au téléphone.",
+  "it": "Chi compra su fattura paga, senza che Lei debba telefonare per sollecitare.",
+  "en": "Customers who buy on invoice pay up without you chasing them by phone."
+ },
+ "nutzen": {
+  "de": "Ist eine Rechnung nach Ablauf der Frist offen, liegt eine freundliche Erinnerung als Entwurf bereit. Sie geben sie frei, eingegangene Zahlungen werden zugeordnet.",
+  "fr": "Si une facture est encore ouverte à l'échéance, un rappel aimable est prêt sous forme de brouillon. Vous le validez ; les paiements reçus sont rapprochés.",
+  "it": "Se una fattura è ancora aperta alla scadenza, un promemoria cordiale è pronto come bozza. Lei lo approva; i pagamenti ricevuti vengono abbinati.",
+  "en": "If an invoice is still open after the payment term, a friendly reminder is ready as a draft. You approve it; incoming payments are matched."
+ },
+ "fluss": {
+  "aria": {
+   "de": "Beispiel mit erfundenen Daten: Die Rechnung 2026-214 an die Muster GmbH ist seit 10 Tagen offen, die Erinnerung wird als Entwurf vorbereitet, Sie lesen sie und geben sie frei, und am Freitag ist die Zahlung abgeglichen.",
+   "fr": "Exemple avec des données fictives : la facture 2026-214 adressée à Muster Sàrl est ouverte depuis 10 jours, le rappel est préparé sous forme de brouillon, vous le relisez et le validez, et vendredi le paiement est rapproché.",
+   "it": "Esempio con dati inventati: la fattura 2026-214 alla Muster Sagl è aperta da 10 giorni, il promemoria viene preparato come bozza, Lei lo legge e lo approva, e venerdì il pagamento è abbinato.",
+   "en": "Example with made-up data: invoice 2026-214 to Muster GmbH has been open for 10 days, the reminder is prepared as a draft, you read and approve it, and on Friday the payment is matched."
+  },
+  "schritte": [
+   {
+    "titel": {
+     "de": "Rechnung offen",
+     "fr": "Facture ouverte",
+     "it": "Fattura aperta",
+     "en": "Invoice open"
+    },
+    "text": {
+     "de": "Rechnung 2026-214, Muster GmbH, CHF 640.00: 10 Tage offen",
+     "fr": "Facture 2026-214, Muster Sàrl, CHF 640.00 : 10 jours ouverte",
+     "it": "Fattura 2026-214, Muster Sagl, CHF 640.00: aperta da 10 giorni",
+     "en": "Invoice 2026-214, Muster GmbH, CHF 640.00: 10 days open"
+    }
+   },
+   {
+    "titel": {
+     "de": "Erinnerung vorbereitet",
+     "fr": "Rappel préparé",
+     "it": "Promemoria preparato",
+     "en": "Reminder prepared"
+    },
+    "text": {
+     "de": "«Ihre Bestellung vom 12. November ist noch offen.»",
+     "fr": "« Votre commande du 12 novembre est encore ouverte. »",
+     "it": "«Il suo ordine del 12 novembre è ancora aperto.»",
+     "en": "“Your order of 12 November is still unpaid.”"
+    }
+   },
+   {
+    "titel": {
+     "de": "Kurz gelesen",
+     "fr": "Relu rapidement",
+     "it": "Letto in breve",
+     "en": "Quickly read"
+    },
+    "text": {
+     "de": "Sie lesen drüber und klicken auf Freigabe",
+     "fr": "Vous relisez et cliquez sur Valider",
+     "it": "Lo legge e clicca su Approva",
+     "en": "You read it and click Approve"
+    }
+   },
+   {
+    "titel": {
+     "de": "Zahlung eingegangen",
+     "fr": "Paiement reçu",
+     "it": "Pagamento ricevuto",
+     "en": "Payment received"
+    },
+    "text": {
+     "de": "Freitag: abgeglichen, Mahnlauf gestoppt",
+     "fr": "Vendredi : rapproché, relances arrêtées",
+     "it": "Venerdì: abbinato, solleciti fermati",
+     "en": "Friday: matched, reminders stopped"
+    }
+   }
+  ]
+ },
+ "karten": [
+  {
+   "titel": {
+    "de": "Weniger nachfassen",
+    "fr": "Moins de relances",
+    "it": "Meno solleciti a mano",
+    "en": "Less chasing"
+   },
+   "text": {
+    "de": "Wer auf Rechnung gekauft und nicht bezahlt hat, erhält eine freundliche Erinnerung und später eine Mahnung nach Ihren Fristen. Sie müssen nicht neben dem Laden daran denken.",
+    "fr": "Les clients qui ont acheté sur facture sans payer reçoivent un rappel aimable, puis une relance selon vos délais. Vous n'avez pas à y penser en plus du magasin.",
+    "it": "Chi ha comprato su fattura e non ha pagato riceve un promemoria cordiale e più tardi un sollecito secondo le sue scadenze. Non deve pensarci oltre al negozio.",
+    "en": "Customers who bought on invoice and have not paid get a friendly reminder and later a dunning letter on your deadlines. You do not have to keep track alongside running the shop."
+   }
+  },
+  {
+   "titel": {
+    "de": "Kasse und Bank passen zusammen",
+    "fr": "Caisse et banque concordent",
+    "it": "Cassa e banca coincidono",
+    "en": "Till and bank add up"
+   },
+   "text": {
+    "de": "Bar, Karte, TWINT und Onlineshop werden mit dem Kontoauszug abgeglichen. Sammelgutschriften werden zugeordnet statt doppelt gebucht, Differenzen stehen auf einer Liste.",
+    "fr": "Espèces, carte, TWINT et boutique en ligne sont rapprochés avec le relevé de compte. Les crédits groupés sont attribués au lieu d'être comptabilisés deux fois, les écarts figurent sur une liste.",
+    "it": "Contanti, carta, TWINT e shop online vengono confrontati con l'estratto conto. Gli accrediti cumulativi vengono abbinati invece di essere registrati due volte, le differenze sono su una lista.",
+    "en": "Cash, card, TWINT and online shop are reconciled with the bank statement. Bulk credits are matched instead of being booked twice, and differences appear on a list."
+   },
+   "fachwort": {
+    "de": "Sammelgutschrift: eine Bankgutschrift des Zahlungsanbieters, die mehrere Tage umfasst und um Gebühren gekürzt ist.",
+    "fr": "Crédit groupé : un versement du prestataire de paiement qui couvre plusieurs jours et dont les frais sont déjà déduits.",
+    "it": "Accredito cumulativo: un versamento del fornitore di pagamenti che comprende più giorni ed è ridotto delle commissioni.",
+    "en": "Bulk credit: a payout from the payment provider that covers several days and has the fees already deducted."
+   }
+  },
+  {
+   "titel": {
+    "de": "Sie behalten das letzte Wort",
+    "fr": "Vous gardez le dernier mot",
+    "it": "L'ultima parola resta sua",
+    "en": "You keep the final say"
+   },
+   "text": {
+    "de": "Erinnerungen, Mahnungen, Buchungen und Rückzahlungen liegen zuerst als Entwurf bereit. Erst nach Ihrer Freigabe geht etwas hinaus. Bargeld und Kassensturz bleiben bei Ihnen.",
+    "fr": "Rappels, relances, écritures et remboursements sont d'abord prêts sous forme de brouillon. Rien ne part avant votre validation. Les espèces et le contrôle de caisse restent chez vous.",
+    "it": "Promemoria, solleciti, registrazioni e rimborsi sono prima pronti come bozza. Nulla parte senza la sua approvazione. Contanti e controllo di cassa restano a Lei.",
+    "en": "Reminders, dunning letters, bookings and refunds are ready as drafts first. Nothing goes out until you approve it. Cash and the till count stay with you."
+   }
+  }
+ ],
+ "ablaeufe": [
+  {
+   "id": "mahnwesen",
+   "paket": true,
+   "titel": {
+    "de": "Kauf auf Rechnung: Erinnerung, Mahnung, Abgleich",
+    "fr": "Achat sur facture : rappel, relance, rapprochement",
+    "it": "Acquisto su fattura: promemoria, sollecito, abbinamento",
+    "en": "Buying on invoice: reminder, dunning, matching"
+   },
+   "schritte": [
+    {
+     "de": "Rechnung mit QR-Zahlteil, aus Ihrer Software oder neu erstellt",
+     "fr": "Facture avec section de paiement QR, de votre logiciel ou nouvelle",
+     "it": "Fattura con sezione di pagamento QR, dal suo software o nuova",
+     "en": "Invoice with QR payment part, from your software or new"
+    },
+    {
+     "de": "Nach Ablauf der Frist liegt die Erinnerung als Entwurf bereit",
+     "fr": "À l'échéance, le rappel est prêt sous forme de brouillon",
+     "it": "Scaduto il termine, il promemoria è pronto come bozza",
+     "en": "Once the term has passed, the reminder is ready as a draft"
+    },
+    {
+     "de": "Sie passen den Text an die Kundin oder den Kunden an und geben frei",
+     "fr": "Vous adaptez le texte à la cliente ou au client, puis validez",
+     "it": "Lei adatta il testo alla cliente o al cliente e lo approva",
+     "en": "You adapt the text to the customer, then approve it"
+    },
+    {
+     "de": "Zahlung aus dem E-Banking zugeordnet, Mahnlauf gestoppt",
+     "fr": "Paiement de l'e-banking rapproché, relances arrêtées",
+     "it": "Pagamento dall'e-banking abbinato, solleciti fermati",
+     "en": "Payment from e-banking matched, reminders stopped"
+    }
+   ],
+   "beispiel": {
+    "de": "Rechnung 2026-219 an die Beispiel AG, CHF 1 180.00: nach 30 Tagen offen, Erinnerung freigegeben, Zahlung am Dienstag abgeglichen.",
+    "fr": "Facture 2026-219 à Exemple SA, CHF 1 180.00 : ouverte après 30 jours, rappel validé, paiement rapproché mardi.",
+    "it": "Fattura 2026-219 alla Esempio SA, CHF 1 180.00: aperta dopo 30 giorni, promemoria approvato, pagamento abbinato martedì.",
+    "en": "Invoice 2026-219 to Example Ltd, CHF 1,180.00: open after 30 days, reminder approved, payment matched on Tuesday."
+   }
+  },
+  {
+   "id": "tagesabschluss",
+   "de_quelle": "Tagesabschluss mit Kasse, TWINT, Karten und Bank",
+   "titel": {
+    "de": "Tagesabschluss: Kasse, TWINT und Karten mit der Bank abgleichen",
+    "fr": "Clôture journalière : rapprocher caisse, TWINT et cartes avec la banque",
+    "it": "Chiusura giornaliera: confrontare cassa, TWINT e carte con la banca",
+    "en": "Daily closing: reconcile till, TWINT and cards with the bank"
+   },
+   "schritte": [
+    {
+     "de": "Exporte von Kasse, TWINT, Kartenanbieter und der Kontoauszug",
+     "fr": "Exports de la caisse, de TWINT, du prestataire de cartes et relevé",
+     "it": "Export di cassa, TWINT, fornitore delle carte ed estratto conto",
+     "en": "Exports from till, TWINT, card provider and the bank statement"
+    },
+    {
+     "de": "Nach Zahlungsart getrennt, Perioden und Gebühren berücksichtigt",
+     "fr": "Séparés par mode de paiement, périodes et frais pris en compte",
+     "it": "Separati per tipo di pagamento, periodi e commissioni considerati",
+     "en": "Split by payment type, periods and fees taken into account"
+    },
+    {
+     "de": "Sie oder Ihre Treuhänderin prüfen Differenzen und geben Buchungen frei",
+     "fr": "Vous ou votre fiduciaire vérifiez les écarts et validez les écritures",
+     "it": "Lei o la sua fiduciaria verificate le differenze e approvate le registrazioni",
+     "en": "You or your accountant check differences and approve the bookings"
+    },
+    {
+     "de": "Sammelgutschriften zugeordnet, nichts doppelt gebucht",
+     "fr": "Crédits groupés attribués, rien n'est comptabilisé deux fois",
+     "it": "Accrediti cumulativi abbinati, nulla registrato due volte",
+     "en": "Bulk credits matched, nothing booked twice"
+    }
+   ],
+   "beispiel": {
+    "de": "Woche 46: TWINT CHF 2 314.50, Gutschrift CHF 2 296.10, Differenz Gebühren CHF 18.40.",
+    "fr": "Semaine 46 : TWINT CHF 2 314.50, crédit CHF 2 296.10, écart dû aux frais CHF 18.40.",
+    "it": "Settimana 46: TWINT CHF 2 314.50, accredito CHF 2 296.10, differenza commissioni CHF 18.40.",
+    "en": "Week 46: TWINT CHF 2,314.50, credit CHF 2,296.10, difference in fees CHF 18.40."
+   }
+  },
+  {
+   "id": "retouren",
+   "de_quelle": "Retouren im Onlineshop",
+   "titel": {
+    "de": "Retoure im Onlineshop: erfasst und vorbereitet",
+    "fr": "Retour dans la boutique en ligne : saisi et préparé",
+    "it": "Reso nello shop online: registrato e preparato",
+    "en": "Online shop return: recorded and prepared"
+   },
+   "schritte": [
+    {
+     "de": "Retoure angemeldet, im Shop oder per E-Mail",
+     "fr": "Retour annoncé, dans la boutique ou par e-mail",
+     "it": "Reso annunciato, nello shop o via e-mail",
+     "en": "Return registered, in the shop or by e-mail"
+    },
+    {
+     "de": "Zustand erfasst, Gutschrift vorbereitet, Bestand angepasst",
+     "fr": "État saisi, note de crédit préparée, stock ajusté",
+     "it": "Stato registrato, nota di credito preparata, giacenza aggiornata",
+     "en": "Condition recorded, credit note prepared, stock adjusted"
+    },
+    {
+     "de": "Sie geben die Rückzahlung frei",
+     "fr": "Vous validez le remboursement",
+     "it": "Lei approva il rimborso",
+     "en": "You approve the refund"
+    },
+    {
+     "de": "Gebucht, am Monatsende eine Übersicht der Retourengründe",
+     "fr": "Comptabilisé, en fin de mois un aperçu des motifs de retour",
+     "it": "Registrato, a fine mese una panoramica dei motivi di reso",
+     "en": "Booked, with an overview of return reasons at month end"
+    }
+   ],
+   "beispiel": {
+    "de": "Bestellung 10457: Jacke Grösse M, Zustand verkaufbar, Rückzahlung CHF 89.00 freigegeben.",
+    "fr": "Commande 10457 : veste taille M, état vendable, remboursement de CHF 89.00 validé.",
+    "it": "Ordine 10457: giacca taglia M, stato vendibile, rimborso di CHF 89.00 approvato.",
+    "en": "Order 10457: jacket size M, condition saleable, refund of CHF 89.00 approved."
+   }
+  }
+ ],
+ "paket_leistungen": [
+  {
+   "titel": {
+    "de": "QR-Rechnung",
+    "fr": "Facture QR",
+    "it": "Fattura QR",
+    "en": "QR-bill"
+   },
+   "text": {
+    "de": "Für Kunden auf Rechnung, mit Referenz für den Abgleich.",
+    "fr": "Pour les clients sur facture, avec référence pour le rapprochement.",
+    "it": "Per i clienti su fattura, con riferimento per l'abbinamento.",
+    "en": "For customers on invoice, with a reference for matching."
+   }
+  },
+  {
+   "titel": {
+    "de": "Erinnerung",
+    "fr": "Rappel",
+    "it": "Promemoria",
+    "en": "Reminder"
+   },
+   "text": {
+    "de": "Freundliche Erinnerung kurz nach Ablauf der Frist, als Entwurf.",
+    "fr": "Rappel aimable peu après l'échéance, sous forme de brouillon.",
+    "it": "Promemoria cordiale poco dopo la scadenza, come bozza.",
+    "en": "Friendly reminder shortly after the due date, as a draft."
+   }
+  },
+  {
+   "titel": {
+    "de": "Mahnstufen",
+    "fr": "Niveaux de relance",
+    "it": "Livelli di sollecito",
+    "en": "Dunning levels"
+   },
+   "text": {
+    "de": "Mahnung und letzte Mahnung nach Ihren Fristen, Verzugszins auf Wunsch.",
+    "fr": "Relance et dernière relance selon vos délais, intérêts moratoires sur demande.",
+    "it": "Sollecito e ultimo sollecito secondo le sue scadenze, interessi di mora su richiesta.",
+    "en": "Reminder and final notice on your deadlines, late-payment interest if you wish."
+   }
+  },
+  {
+   "titel": {
+    "de": "Zahlungsabgleich",
+    "fr": "Rapprochement des paiements",
+    "it": "Abbinamento dei pagamenti",
+    "en": "Payment matching"
+   },
+   "text": {
+    "de": "Zahlungen aus dem E-Banking werden zugeordnet, bezahlte Rechnungen fallen aus dem Mahnlauf.",
+    "fr": "Les paiements de l'e-banking sont rapprochés, les factures payées sortent des relances.",
+    "it": "I pagamenti dall'e-banking vengono abbinati, le fatture pagate escono dai solleciti.",
+    "en": "Payments from e-banking are matched; paid invoices drop out of the reminder run."
+   }
+  }
+ ],
+ "paket_titel": {
+  "de": "Das Paket für Ihren Laden",
+  "fr": "Le forfait pour votre magasin",
+  "it": "Il pacchetto per il suo negozio",
+  "en": "The package for your shop"
+ },
+ "paket_name": {
+  "de": "Mahnwesen",
+  "fr": "Gestion des rappels",
+  "it": "Gestione dei solleciti",
+  "en": "Payment reminders"
+ },
+ "paket_link": {
+  "de": "Paket im Detail ansehen",
+  "fr": "Voir le forfait en détail (en allemand)",
+  "it": "Vedere il pacchetto in dettaglio (in tedesco)",
+  "en": "See the package in detail (in German)"
+ },
+ "kurzantwort": {
+  "de_quelle": "Ein Laden oder Onlineshop kann mit Meyssens den Tagesabschluss automatisieren: Kasse, TWINT, Kartenzahlungen und Bankgutschriften werden abgeglichen, Buchungsvorschläge und eine Differenzliste entstehen. Dazu kommen Retouren mit vorbereiteter Gutschrift sowie Chatbot, Newsletter und Mail-Assistent. Buchungen und Rückzahlungen geben Sie oder Ihre Treuhänderin frei, Bargeld und Kassensturz bleiben bei Ihnen.",
+  "fr": "Avec Meyssens, un magasin ou une boutique en ligne peut automatiser la clôture journalière : la caisse, TWINT, les paiements par carte et les crédits bancaires sont rapprochés, des propositions d'écritures et une liste des écarts sont établies. S'y ajoutent les retours avec note de crédit préparée ainsi que le chatbot, la newsletter et l'assistant e-mail. Vous ou votre fiduciaire validez les écritures et les remboursements ; les espèces et le contrôle de caisse restent chez vous.",
+  "it": "Con Meyssens un negozio o uno shop online può automatizzare la chiusura giornaliera: cassa, TWINT, pagamenti con carta e accrediti bancari vengono confrontati, nascono proposte di registrazione e una lista delle differenze. In più ci sono i resi con nota di credito preparata, oltre a chatbot, newsletter e assistente e-mail. Registrazioni e rimborsi li approva Lei o la sua fiduciaria; contanti e controllo di cassa restano a Lei.",
+  "en": "With Meyssens, a shop or online shop can automate its daily closing: till, TWINT, card payments and bank credits are reconciled, and booking proposals and a list of differences are produced. On top of that come returns with a prepared credit note, plus chatbot, newsletter and e-mail assistant. You or your accountant approve bookings and refunds; cash and the till count stay with you."
+ },
+ "preis_text": {
+  "de_quelle": "Passendes Paket «Mahnwesen». Einrichtung ab CHF 3'500, Betrieb ab CHF 290 pro Monat, Mindestlaufzeit 3 Monate, danach monatlich kündbar. Weitere Bausteine nach Aufwand, Richtwert auf Anfrage.",
+  "fr": "Forfait adapté « Gestion des rappels ». Mise en place dès %(einr)s, exploitation dès %(monat)s par mois, durée minimale de 3 mois, puis résiliable chaque mois. Autres modules selon l'effort, estimation sur demande.",
+  "it": "Pacchetto adatto «Gestione dei solleciti». Configurazione da %(einr)s, esercizio da %(monat)s al mese, durata minima 3 mesi, poi disdicibile ogni mese. Altri moduli secondo l'impegno, valore indicativo su richiesta.",
+  "en": "Suitable package “Payment reminders”. Setup from %(einr)s, running costs from %(monat)s per month, minimum term 3 months, then cancellable monthly. Other building blocks priced by effort, guide price on request."
+ },
+ "schweiz": {
+  "de_quelle": "Läden und Onlineshops in der Schweiz bearbeiten Kundendaten nach dem Datenschutzgesetz (DSG); für den Onlineshop braucht es eine Datenschutzerklärung. Für Personendaten gelten bei uns drei Bedingungen: Vertrag zur Auftragsbearbeitung, Hosting in der Schweiz und Datenminimierung.",
+  "fr": "En Suisse, les magasins et les boutiques en ligne traitent les données des clients selon la loi sur la protection des données (LPD) ; la boutique en ligne doit avoir une déclaration de protection des données. Pour les données personnelles, trois conditions s'appliquent chez nous : contrat de sous-traitance, hébergement en Suisse et minimisation des données.",
+  "it": "In Svizzera i negozi e gli shop online trattano i dati dei clienti secondo la legge sulla protezione dei dati (LPD); per lo shop online serve una dichiarazione sulla protezione dei dati. Per i dati personali da noi valgono tre condizioni: contratto di elaborazione su mandato, hosting in Svizzera e minimizzazione dei dati.",
+  "en": "Shops and online shops in Switzerland process customer data under the Data Protection Act (FADP); the online shop needs a privacy policy. For personal data we apply three conditions: a data processing agreement, hosting in Switzerland and data minimisation."
+ },
+ "faq": [
+  {
+   "de_quelle": "Bucht der Ablauf direkt in die Buchhaltung?",
+   "frage": {
+    "fr": "Le déroulement comptabilise-t-il directement dans la comptabilité ?",
+    "it": "Il flusso registra direttamente nella contabilità?",
+    "en": "Does the workflow book directly into the accounts?"
+   },
+   "antwort": {
+    "fr": "Il prépare des propositions d'écritures. Vous ou votre fiduciaire les vérifiez et les reprenez. L'appréciation fiscale reste du ressort de la comptabilité.",
+    "it": "Prepara proposte di registrazione. Lei o la sua fiduciaria le verificate e le riprendete. La valutazione fiscale resta alla contabilità.",
+    "en": "It prepares booking proposals. You or your accountant check and adopt them. The tax assessment stays with the bookkeeping."
+   }
+  },
+  {
+   "de_quelle": "Werden Rückzahlungen automatisch ausgelöst?",
+   "frage": {
+    "fr": "Les remboursements sont-ils déclenchés automatiquement ?",
+    "it": "I rimborsi vengono avviati automaticamente?",
+    "en": "Are refunds triggered automatically?"
+   },
+   "antwort": {
+    "fr": "Non. Le remboursement est prêt sous forme de brouillon et n'est déclenché qu'après votre validation.",
+    "it": "No. Il rimborso è pronto come bozza e viene avviato solo dopo la sua approvazione.",
+    "en": "No. The refund is ready as a draft and is only triggered once you approve it."
+   }
+  },
+  {
+   "de_quelle": "Gleicht der Ablauf auch Bestände zwischen Laden und Shop ab?",
+   "frage": {
+    "fr": "Le déroulement synchronise-t-il aussi les stocks entre le magasin et la boutique en ligne ?",
+    "it": "Il flusso allinea anche le giacenze tra negozio e shop online?",
+    "en": "Does the workflow also reconcile stock between the shop and the online shop?"
+   },
+   "antwort": {
+    "fr": "Lors des retours, le stock est mis à jour. Une synchronisation continue des stocks et des prix entre la caisse et la boutique en ligne, nous l'examinons au cas par cas, car il n'existe pas de standard commun pour cela.",
+    "it": "In caso di reso la giacenza viene aggiornata. Un allineamento continuo di giacenze e prezzi tra cassa e shop online lo valutiamo caso per caso, perché non esiste uno standard comune.",
+    "en": "With returns, the stock is updated. A continuous sync of stock and prices between till and online shop is something we check case by case, because there is no common standard for it."
+   }
+  },
+  {
+   "de_quelle": "Was kostet die Automatisierung für einen Laden oder Onlineshop?",
+   "frage": {
+    "fr": "Combien coûte l'automatisation pour un magasin ou une boutique en ligne ?",
+    "it": "Quanto costa l'automazione per un negozio o uno shop online?",
+    "en": "What does automation cost for a shop or online shop?"
+   },
+   "antwort": {
+    "fr": "Pour ce secteur, le forfait « Gestion des rappels » convient : mise en place dès %(einr)s, exploitation dès %(monat)s par mois (durée minimale de 3 mois, puis résiliable chaque mois). Les autres modules ont un prix selon l'effort ; nous indiquons une estimation sur demande.",
+    "it": "Per questo settore è adatto il pacchetto «Gestione dei solleciti»: configurazione da %(einr)s, esercizio da %(monat)s al mese (durata minima 3 mesi, poi disdicibile ogni mese). Gli altri moduli hanno un prezzo secondo l'impegno; indichiamo un valore indicativo su richiesta.",
+    "en": "For this industry the “Payment reminders” package fits: setup from %(einr)s, running costs from %(monat)s per month (minimum term 3 months, then cancellable monthly). Other building blocks are priced by effort; we give a guide price on request."
+   }
+  },
+  {
+   "de_quelle": "Gibt es eine direkte Schnittstelle zu TWINT?",
+   "frage": {
+    "fr": "Existe-t-il une interface directe avec TWINT ?",
+    "it": "Esiste un'interfaccia diretta con TWINT?",
+    "en": "Is there a direct interface to TWINT?"
+   },
+   "antwort": {
+    "fr": "Nous n'avons pas trouvé d'interface officielle pour les commerçants chez TWINT. Les déroulements utilisent donc les exports du portail commerçants TWINT, de votre caisse et de votre prestataire de cartes.",
+    "it": "Presso TWINT non abbiamo trovato un'interfaccia ufficiale per i commercianti. I flussi lavorano quindi con gli export del portale commercianti TWINT, della sua cassa e del suo fornitore delle carte.",
+    "en": "We found no official interface for merchants at TWINT. The workflows therefore use the exports from the TWINT merchant portal, your till and your card provider."
+   }
+  }
+ ],
+ "weitere": [
+  "mail-assistent",
+  "website-chatbot",
+  "newsletter"
+ ],
+ "weitere_namen": {
+  "mail-assistent": {
+   "fr": "Assistant e-mail",
+   "it": "Assistente e-mail",
+   "en": "E-mail assistant"
+  },
+  "website-chatbot": {
+   "fr": "Chatbot pour site web",
+   "it": "Chatbot per il sito",
+   "en": "Website chatbot"
+  },
+  "newsletter": {
+   "fr": "Newsletter",
+   "it": "Newsletter",
+   "en": "Newsletter"
+  }
+ }
+}
