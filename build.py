@@ -2539,6 +2539,43 @@ def main():
     vorlage_branche = lies("vorlage_branche.html")
     vorlage_branche_neu = lies("vorlage_branche_neu.html")
     branchen_neu = BN.lade(ROOT)
+
+    def bn_seite(b, burl, kopf, seitenld, titel_b, beschreibung, quellen_b, preis_text, stand_b, ld_extra, langtext):
+        # Neuer Aufbau (Auftrag Lionel 06.12.2026): branche_neu.py, vorlage_branche_neu.html; Branchen und Langtext-Branchen
+        n = branchen_neu["branchen"][b["slug"]]
+        weiter = [(u, name) for u, _, name, _ in verwandte(netz, info, burl)]
+        ba = branchen_ablaeufe.get(b["slug"], {"ablaeufe": [], "quellen": []})
+        if not all(x["url"].startswith("https://") for x in ba["quellen"] + quellen_b):
+            raise SystemExit("Branche %s: Quellen nur mit https" % b["slug"])
+        allg = dict(branchen_neu["allgemein"])
+        allg.update(branchen_neu["allgemein2"] if n.get("aufbau") == 2 else {})
+        allg.update(n.get("allgemein", {}))
+        werte_bn, sprachen_js, texte_bn = BN.baue(b, n, branchen_neu["allgemein"], {
+            "allgemein2": branchen_neu["allgemein2"],
+            "preis": branchen_preis(b["slug"]) if b["slug"] in BRANCHEN_PAKET else None,
+            "preis_text": preis_text,
+            "stand": stand_b,
+            "ablaeufe": ba,
+            "quellen": ba["quellen"] + quellen_b,
+            "weiterlesen": weiter,
+            "nach_slug": nach_slug,
+            "langtext": langtext,
+            "anfrage": anfrage_formular("Branche " + b["name"], allg["anf.org"]["de"], True, "Bitte geben Sie Ihren Betrieb an."),
+            "werte": dict(gemeinsam, **kopf, **{
+                "kopf": kopf_sprachen(abschnitt(start, "kopf")),
+                "titel": html.escape(titel_b),
+                "beschreibung": html.escape(beschreibung),
+                "url": DOMAIN + burl,
+                "seo_kopf": seo_kopf(DOMAIN + burl),
+                "ld": ld(*seitenld, *ld_extra,
+                         {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q["frage"],
+                          "acceptedAnswer": {"@type": "Answer", "text": q["antwort"]}} for q in b["faq"]]}),
+            }),
+        })
+        seite = fuelle(vorlage_branche_neu, werte_bn)
+        BN.pruefe_seite(seite, texte_bn, b["slug"])
+        schreibe(burl.strip("/") + "/index.html", seite)
+        (ROOT / "assets" / ("branche-%s-sprachen.js" % b["slug"])).write_text(sprachen_js, encoding="utf-8")
     for b in branchen:
         fuer = b["fuer"]
         burl = "/branchen/%s/" % b["slug"]
@@ -2548,36 +2585,9 @@ def main():
         kopf, seitenld = seitenkopf((START, STUFE_BRANCHEN, (b["name"], burl)), b.get("seo_titel") or titel_branche(b),
                                og_branche(b["slug"], b["name"]), stand(b, b["aktualisiert"]))
         if b["slug"] in branchen_neu["branchen"]:
-            # Neuer Aufbau (Auftrag Lionel 06.12.2026): branche_neu.py, vorlage_branche_neu.html
-            titel_b = b.get("seo_titel") or titel_branche(b)
-            weiter = [(u, name) for u, _, name, _ in verwandte(netz, info, burl)]
-            ba = branchen_ablaeufe[b["slug"]]
-            if not all(x["url"].startswith("https://") for x in ba["quellen"] + b.get("quellen", [])):
-                raise SystemExit("Branche %s: Quellen nur mit https" % b["slug"])
-            werte_bn, sprachen_js, texte_bn = BN.baue(b, branchen_neu["branchen"][b["slug"]], branchen_neu["allgemein"], {
-                "preis": branchen_preis(b["slug"]),
-                "preis_text": geo_preis("branche", b["slug"]),
-                "ablaeufe": ba,
-                "quellen": ba["quellen"] + b.get("quellen", []),
-                "weiterlesen": weiter,
-                "nach_slug": nach_slug,
-                "anfrage": anfrage_formular("Branche " + b["name"], "Garage / Betrieb" if b["slug"] == "garagen" else "Betrieb", True,
-                                            "Bitte geben Sie Ihren Betrieb an."),
-                "werte": dict(gemeinsam, **kopf, **{
-                    "kopf": kopf_sprachen(abschnitt(start, "kopf")),
-                    "titel": html.escape(titel_b),
-                    "beschreibung": html.escape(b.get("seo_beschreibung") or b["beschreibung"]),
-                    "url": "%s/branchen/%s/" % (DOMAIN, b["slug"]),
-                    "seo_kopf": seo_kopf("%s/branchen/%s/" % (DOMAIN, b["slug"])),
-                    "ld": ld(*seitenld,
-                             {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q["frage"],
-                              "acceptedAnswer": {"@type": "Answer", "text": q["antwort"]}} for q in b["faq"]]}),
-                }),
-            })
-            seite = fuelle(vorlage_branche_neu, werte_bn)
-            BN.pruefe_seite(seite, texte_bn, b["slug"])
-            schreibe("branchen/%s/index.html" % b["slug"], seite)
-            (ROOT / "assets" / ("branche-%s-sprachen.js" % b["slug"])).write_text(sprachen_js, encoding="utf-8")
+            bn_seite(b, burl, kopf, seitenld, b.get("seo_titel") or titel_branche(b), b.get("seo_beschreibung") or b["beschreibung"],
+                     b.get("quellen", []), geo_preis("verein") if b["slug"] not in BRANCHEN_PAKET else geo_preis("branche", b["slug"]),
+                     b["aktualisiert"], [], "")
             continue
         werte = dict(gemeinsam, **kopf, **{
             "verwandt": branchen_ratgeber(b, ratgeber) + branchen_quellen(b) + verwandt_abschnitt(verwandte(netz, info, burl)),
@@ -2655,6 +2665,15 @@ def main():
                   else og_eigen("ratgeber", a["slug"], "Ratgeber von Meyssens: %s" % a["name"], OG_STANDARD))
         geo_pruefung(pfad, a, a["faq"])
         kopf, seitenld = seitenkopf((START, stufe_a, (a["name"], pfad)), a["titel"], bild_a, stand(a, a["geprueft"]))
+        if a["art"] == "branche" and a["slug"] in branchen_neu["branchen"]:
+            # Langtext-Branche im neuen Aufbau: Langtext (nur Deutsch) als Abschnitt «Hintergrund» unter den Fragen
+            bn_seite(a, pfad, kopf, seitenld, a["titel"], a["beschreibung"], a["quellen"], geo_preis("branche", a["slug"]),
+                     stand(a, a["geprueft"]),
+                     [{"@type": "Article", "headline": a["h1"], "description": a["beschreibung"],
+                       "inLanguage": "de-CH", "datePublished": a["veroeffentlicht"], "dateModified": stand(a, a["geprueft"]),
+                       "mainEntityOfPage": {"@id": DOMAIN + pfad}, "author": {"@id": DOMAIN + "/ueber-uns/#person"},
+                       "publisher": {"@id": DOMAIN + "/#org"}, "image": bild_objekt(bild_a)}], inhalt)
+            continue
         werte = dict(gemeinsam, **kopf, **{
             "verwandt": verwandt_abschnitt(verwandte(netz, info, pfad)),
             "ablauf_kopf": ABLAUF_KOPF if a["art"] == "branche" else "",

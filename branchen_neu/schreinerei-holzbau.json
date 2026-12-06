@@ -1,0 +1,476 @@
+{
+ "aufbau": 2,
+ "allgemein": {
+  "b.anfrage.lead": {
+   "de": "Schreiben Sie uns, welche Software Sie für Offerten und Rechnungen nutzen, zum Beispiel bexio, und was Sie heute von Hand machen. Wir antworten per E-Mail mit einem Vorschlag und dem verbindlichen Preis. Die Anfrage ist unverbindlich.",
+   "fr": "Indiquez-nous le logiciel que vous utilisez pour les offres et les factures, par exemple bexio, et ce que vous faites aujourd'hui à la main. Nous répondons par e-mail avec une proposition et le prix ferme. La demande est sans engagement.",
+   "it": "Ci scriva quale software usa per offerte e fatture, per esempio bexio, e cosa fa oggi a mano. Rispondiamo per e-mail con una proposta e il prezzo vincolante. La richiesta è senza impegno.",
+   "en": "Tell us which software you use for quotes and invoices, for example bexio, and what you do by hand today. We reply by e-mail with a proposal and the binding price. The enquiry is non-binding."
+  },
+  "anf.org": {
+   "de": "Schreinerei / Betrieb",
+   "fr": "Menuiserie / entreprise",
+   "it": "Falegnameria / azienda",
+   "en": "Joinery / business"
+  }
+ },
+ "meta": {
+  "fr": {
+   "title": "Menuiserie et construction bois : rappels de paiement et déclaration du bois | Meyssens",
+   "desc": "Factures QR, rappels et sommations en brouillon, paiements rapprochés automatiquement. Vous validez ce qui part. Mise en place dès CHF 3'500."
+  },
+  "it": {
+   "title": "Falegnameria e costruzioni in legno: solleciti e dichiarazione del legno | Meyssens",
+   "desc": "Fatture QR, promemoria e solleciti come bozza, pagamenti abbinati automaticamente. Lei approva ciò che parte. Configurazione da CHF 3'500."
+  },
+  "en": {
+   "title": "Joinery and timber construction: payment reminders and timber declaration | Meyssens",
+   "desc": "QR-bills, reminders and dunning letters as drafts, payments matched automatically. You approve what goes out. Setup from CHF 3,500."
+  }
+ },
+ "name": {
+  "de": "Schreinerei und Holzbau",
+  "fr": "Menuiserie et construction bois",
+  "it": "Falegnameria e costruzioni in legno",
+  "en": "Joinery and timber construction"
+ },
+ "chip": {
+  "de": "Für Schreinereien, Zimmereien und Holzbaubetriebe",
+  "fr": "Pour menuiseries, charpenteries et entreprises de construction bois",
+  "it": "Per falegnamerie, carpenterie e imprese di costruzioni in legno",
+  "en": "For joiners, carpenters and timber construction firms"
+ },
+ "h1": {
+  "de": "Ihre Rechnungen werden bezahlt, ohne dass Sie nachtelefonieren müssen.",
+  "fr": "Vos factures sont payées, sans que vous ayez à relancer par téléphone.",
+  "it": "Le sue fatture vengono pagate, senza che Lei debba telefonare per sollecitarle.",
+  "en": "Your invoices get paid without you having to chase them by phone."
+ },
+ "nutzen": {
+  "de": "Ist eine Rechnung überfällig, liegt die Erinnerung als Entwurf bereit. Sie passen sie an, geben sie frei, und eingegangene Zahlungen werden der Rechnung zugeordnet.",
+  "fr": "Si une facture est échue, le rappel est prêt sous forme de brouillon. Vous l'adaptez, le validez, et les paiements reçus sont rattachés à la facture.",
+  "it": "Se una fattura è scaduta, il promemoria è pronto come bozza. Lei lo adatta, lo approva, e i pagamenti ricevuti vengono abbinati alla fattura.",
+  "en": "When an invoice is overdue, the reminder is ready as a draft. You adjust it, approve it, and incoming payments are matched to the invoice."
+ },
+ "fluss": {
+  "aria": {
+   "de": "Beispiel mit erfundenen Daten: Eine Rechnung für einen Einbauschrank ist überfällig, die Erinnerung wird als Entwurf vorbereitet, Sie ergänzen einen Satz und geben frei, und am Dienstag ist die Zahlung abgeglichen.",
+   "fr": "Exemple avec des données fictives : une facture pour une armoire encastrée est échue, le rappel est préparé en brouillon, vous ajoutez une phrase et le validez, et mardi le paiement est rapproché.",
+   "it": "Esempio con dati inventati: una fattura per un armadio a muro è scaduta, il promemoria viene preparato come bozza, Lei aggiunge una frase e lo approva, e martedì il pagamento è abbinato.",
+   "en": "Example with made-up data: an invoice for a built-in wardrobe is overdue, the reminder is prepared as a draft, you add a sentence and approve it, and on Tuesday the payment is matched."
+  },
+  "schritte": [
+   {
+    "titel": {
+     "de": "Rechnung überfällig",
+     "fr": "Facture échue",
+     "it": "Fattura scaduta",
+     "en": "Invoice overdue"
+    },
+    "text": {
+     "de": "2026-214, Muster GmbH, Einbauschrank, CHF 8 400",
+     "fr": "2026-214, Muster Sàrl, armoire encastrée, CHF 8 400",
+     "it": "2026-214, Muster Sagl, armadio a muro, CHF 8 400",
+     "en": "2026-214, Muster GmbH, built-in wardrobe, CHF 8,400"
+    }
+   },
+   {
+    "titel": {
+     "de": "Erinnerung vorbereitet",
+     "fr": "Rappel préparé",
+     "it": "Promemoria preparato",
+     "en": "Reminder prepared"
+    },
+    "text": {
+     "de": "«Unsere Rechnung 2026-214 ist seit 10 Tagen fällig.»",
+     "fr": "« Notre facture 2026-214 est échue depuis 10 jours. »",
+     "it": "«La nostra fattura 2026-214 è scaduta da 10 giorni.»",
+     "en": "“Our invoice 2026-214 has been due for 10 days.”"
+    }
+   },
+   {
+    "titel": {
+     "de": "Persönlich ergänzt",
+     "fr": "Touche personnelle",
+     "it": "Tocco personale",
+     "en": "Personal touch"
+    },
+    "text": {
+     "de": "Sie fügen einen Satz zur Montage an und geben frei",
+     "fr": "Vous ajoutez une phrase sur la pose et validez",
+     "it": "Lei aggiunge una frase sul montaggio e approva",
+     "en": "You add a line about the fitting and approve"
+    }
+   },
+   {
+    "titel": {
+     "de": "Zahlung abgeglichen",
+     "fr": "Paiement rapproché",
+     "it": "Pagamento abbinato",
+     "en": "Payment matched"
+    },
+    "text": {
+     "de": "Dienstag eingegangen, Mahnlauf gestoppt",
+     "fr": "Reçu mardi, procédure de rappel arrêtée",
+     "it": "Ricevuto martedì, solleciti fermati",
+     "en": "Received Tuesday, reminders stopped"
+    }
+   }
+  ]
+ },
+ "karten": [
+  {
+   "titel": {
+    "de": "Weniger nachtelefonieren",
+    "fr": "Moins de relances par téléphone",
+    "it": "Meno telefonate di sollecito",
+    "en": "Less chasing by phone"
+   },
+   "text": {
+    "de": "Sobald eine Zahlungsfrist abläuft, liegt die Erinnerung bereit, später die Mahnung nach Ihren Stufen. Sie müssen nicht mehr selbst daran denken.",
+    "fr": "Dès qu'un délai de paiement expire, le rappel est prêt, puis la sommation selon vos niveaux. Vous n'avez plus à y penser vous-même.",
+    "it": "Appena scade un termine di pagamento, il promemoria è pronto, poi il sollecito secondo i suoi livelli. Non deve più pensarci Lei.",
+    "en": "As soon as a payment term runs out, the reminder is ready, followed later by dunning letters according to your stages. You no longer have to keep track yourself."
+   }
+  },
+  {
+   "titel": {
+    "de": "Zahlungen ordnen sich selbst zu",
+    "fr": "Les paiements se rattachent seuls",
+    "it": "I pagamenti si abbinano da soli",
+    "en": "Payments match themselves"
+   },
+   "text": {
+    "de": "Rechnungen gehen mit QR-Zahlteil hinaus. Eingänge aus dem E-Banking werden der richtigen Rechnung zugeordnet, bezahlte fallen aus dem Mahnlauf.",
+    "fr": "Les factures partent avec une section de paiement QR. Les entrées de l'e-banking sont rattachées à la bonne facture ; les factures payées sortent de la procédure de rappel.",
+    "it": "Le fatture partono con la sezione di pagamento QR. Le entrate dall'e-banking vengono abbinate alla fattura giusta; quelle pagate escono dai solleciti.",
+    "en": "Invoices go out with a QR payment part. Incoming payments from e-banking are matched to the right invoice, and paid ones drop out of the dunning run."
+   },
+   "fachwort": {
+    "de": "QR-Rechnung: der Schweizer Einzahlungsschein mit QR-Code, den die Bank des Kunden direkt einliest.",
+    "fr": "Facture QR : le bulletin de versement suisse avec code QR, que la banque du client lit directement.",
+    "it": "Fattura QR: la polizza di versamento svizzera con codice QR, che la banca del cliente legge direttamente.",
+    "en": "QR-bill: the Swiss payment slip with a QR code that the customer's bank reads directly."
+   }
+  },
+  {
+   "titel": {
+    "de": "Persönlich statt Standardbrief",
+    "fr": "Personnel plutôt que lettre type",
+    "it": "Personale invece di lettera standard",
+    "en": "Personal, not a form letter"
+   },
+   "text": {
+    "de": "Jede Erinnerung und Mahnung ist zuerst ein Entwurf. Sie passen sie an Kunde und Auftrag an, erst nach Ihrer Freigabe geht sie hinaus.",
+    "fr": "Chaque rappel et chaque sommation est d'abord un brouillon. Vous l'adaptez au client et à la commande ; il ne part qu'après votre validation.",
+    "it": "Ogni promemoria e sollecito è prima una bozza. Lei lo adatta al cliente e all'ordine; parte solo dopo la sua approvazione.",
+    "en": "Every reminder and dunning letter starts as a draft. You adapt it to the customer and the job; it only goes out once you approve it."
+   }
+  }
+ ],
+ "ablaeufe": [
+  {
+   "id": "mahnwesen",
+   "paket": true,
+   "titel": {
+    "de": "Rechnung, Erinnerung, Mahnung: offene Posten im Griff",
+    "fr": "Facture, rappel, sommation : les postes ouverts sous contrôle",
+    "it": "Fattura, promemoria, sollecito: le partite aperte sotto controllo",
+    "en": "Invoice, reminder, dunning: open items under control"
+   },
+   "schritte": [
+    {
+     "de": "QR-Rechnung zum Auftrag, aus Ihrer Software oder neu erstellt",
+     "fr": "Facture QR pour la commande, tirée de votre logiciel ou créée",
+     "it": "Fattura QR per l'ordine, dal suo software o creata da zero",
+     "en": "QR-bill for the job, from your software or newly created"
+    },
+    {
+     "de": "Nach Ablauf der Frist: Erinnerung, dann Mahnstufen als Entwurf",
+     "fr": "Après le délai : rappel, puis niveaux de sommation en brouillon",
+     "it": "Dopo la scadenza: promemoria, poi livelli di sollecito come bozza",
+     "en": "After the due date: reminder, then dunning stages as drafts"
+    },
+    {
+     "de": "Sie passen den Text an Kunde und Auftrag an und geben frei",
+     "fr": "Vous adaptez le texte au client et à la commande, puis validez",
+     "it": "Lei adatta il testo a cliente e ordine e lo approva",
+     "en": "You adapt the text to customer and job and approve it"
+    },
+    {
+     "de": "Zahlung aus dem E-Banking zugeordnet, Mahnlauf gestoppt",
+     "fr": "Paiement de l'e-banking rattaché, rappels arrêtés",
+     "it": "Pagamento dall'e-banking abbinato, solleciti fermati",
+     "en": "Payment from e-banking matched, dunning stopped"
+    }
+   ],
+   "beispiel": {
+    "de": "Rechnung 2026-231 an die Beispiel AG, Küchenfronten Eiche, CHF 6 800: Die Erinnerung liegt am Montag bereit, die Zahlung ist am Freitag abgeglichen.",
+    "fr": "Facture 2026-231 à Exemple SA, façades de cuisine en chêne, CHF 6 800 : le rappel est prêt lundi, le paiement est rapproché vendredi.",
+    "it": "Fattura 2026-231 a Esempio SA, frontali cucina in rovere, CHF 6 800: il promemoria è pronto lunedì, il pagamento è abbinato venerdì.",
+    "en": "Invoice 2026-231 to Example Ltd, oak kitchen fronts, CHF 6,800: the reminder is ready on Monday, the payment is matched on Friday."
+   }
+  },
+  {
+   "id": "holzdeklaration",
+   "de_quelle": "Holzdeklaration in jeder Offerte",
+   "titel": {
+    "de": "Holzart und Herkunft in jeder Offerte",
+    "fr": "Essence et provenance dans chaque offre",
+    "it": "Specie legnosa e provenienza in ogni offerta",
+    "en": "Wood species and origin in every quote"
+   },
+   "schritte": [
+    {
+     "de": "Lieferantenrechnungen und Artikel mit Holzart und Herkunft",
+     "fr": "Factures fournisseurs et articles avec essence et provenance",
+     "it": "Fatture dei fornitori e articoli con specie legnosa e provenienza",
+     "en": "Supplier invoices and items with wood species and origin"
+    },
+    {
+     "de": "Jährliches Beiblatt aus den Einkäufen, Offerten mit Massivholz geprüft",
+     "fr": "Annexe annuelle tirée des achats, offres en bois massif vérifiées",
+     "it": "Allegato annuale dagli acquisti, offerte in legno massiccio verificate",
+     "en": "Annual supplement from purchases, solid-wood quotes checked"
+    },
+    {
+     "de": "Sie ergänzen fehlende Herkunft und geben das Beiblatt frei",
+     "fr": "Vous complétez la provenance manquante et validez l'annexe",
+     "it": "Lei completa la provenienza mancante e approva l'allegato",
+     "en": "You add any missing origin and approve the supplement"
+    },
+    {
+     "de": "Offerte mit Beiblatt, Ablage bereit für Kontrollen",
+     "fr": "Offre avec annexe, classement prêt pour les contrôles",
+     "it": "Offerta con allegato, archivio pronto per i controlli",
+     "en": "Quote with supplement, filed and ready for inspections"
+    }
+   ],
+   "beispiel": {
+    "de": "Offerte 2026-188, Esstisch Eiche: Beiblatt 2026 angehängt, Herkunft Schweiz und Frankreich.",
+    "fr": "Offre 2026-188, table à manger en chêne : annexe 2026 jointe, provenance Suisse et France.",
+    "it": "Offerta 2026-188, tavolo da pranzo in rovere: allegato 2026 aggiunto, provenienza Svizzera e Francia.",
+    "en": "Quote 2026-188, oak dining table: 2026 supplement attached, origin Switzerland and France."
+   }
+  },
+  {
+   "id": "schlechtwetter",
+   "de_quelle": "Schlechtwetterentschädigung Monat für Monat",
+   "titel": {
+    "de": "Schlechtwetter: Meldung und Abrechnung vorbereitet",
+    "fr": "Intempéries : annonce et décompte préparés",
+    "it": "Intemperie: notifica e conteggio preparati",
+    "en": "Bad weather: notice and claim prepared"
+   },
+   "schritte": [
+    {
+     "de": "Ausfallstunden je Baustelle aus Zeiterfassung oder Rapport",
+     "fr": "Heures perdues par chantier, tirées du relevé d'heures ou du rapport",
+     "it": "Ore perse per cantiere, dalla registrazione ore o dal rapporto",
+     "en": "Lost hours per site, from time records or reports"
+    },
+    {
+     "de": "Meldung bis zum 5. vorbereitet, Rapport je Arbeitsort vorausgefüllt",
+     "fr": "Annonce préparée pour le 5, rapport prérempli par lieu de travail",
+     "it": "Notifica preparata entro il 5, rapporto precompilato per luogo di lavoro",
+     "en": "Notice prepared by the 5th, report pre-filled per work site"
+    },
+    {
+     "de": "Sie entscheiden, welche Tage wetterbedingt sind; das Team unterschreibt",
+     "fr": "Vous décidez quels jours sont dus à la météo ; l'équipe signe",
+     "it": "Lei decide quali giorni sono dovuti al tempo; il team firma",
+     "en": "You decide which days were weather-related; the team signs"
+    },
+    {
+     "de": "Sie reichen ein, die Frist von 3 Monaten bleibt im Blick",
+     "fr": "Vous déposez, le délai de 3 mois reste sous contrôle",
+     "it": "Lei inoltra, il termine di 3 mesi resta sotto controllo",
+     "en": "You submit, and the 3-month deadline stays in view"
+    }
+   ],
+   "beispiel": {
+    "de": "Baustelle Beispielhof, November: 2 Tage Ausfall, Meldung fällig am 5.12., Abrechnung bis Ende Februar.",
+    "fr": "Chantier Beispielhof, novembre : 2 jours perdus, annonce due le 5.12, décompte d'ici fin février.",
+    "it": "Cantiere Beispielhof, novembre: 2 giorni persi, notifica entro il 5.12, conteggio entro fine febbraio.",
+    "en": "Beispielhof site, November: 2 days lost, notice due on 5 Dec, claim by the end of February."
+   }
+  }
+ ],
+ "paket_leistungen": [
+  {
+   "titel": {
+    "de": "QR-Rechnung",
+    "fr": "Facture QR",
+    "it": "Fattura QR",
+    "en": "QR-bill"
+   },
+   "text": {
+    "de": "Rechnung für Möbel, Innenausbau oder Holzbau mit QR-Zahlteil und Referenz.",
+    "fr": "Facture pour meubles, aménagement intérieur ou construction bois, avec section QR et référence.",
+    "it": "Fattura per mobili, finiture interne o costruzioni in legno, con sezione QR e riferimento.",
+    "en": "Invoice for furniture, interior fittings or timber work, with QR payment part and reference."
+   }
+  },
+  {
+   "titel": {
+    "de": "Erinnerung",
+    "fr": "Rappel",
+    "it": "Promemoria",
+    "en": "Reminder"
+   },
+   "text": {
+    "de": "Freundliche Erinnerung kurz nach Ablauf der Frist, als Entwurf zur Freigabe.",
+    "fr": "Rappel aimable peu après l'échéance, en brouillon à valider.",
+    "it": "Promemoria cortese poco dopo la scadenza, come bozza da approvare.",
+    "en": "Friendly reminder shortly after the due date, as a draft for approval."
+   }
+  },
+  {
+   "titel": {
+    "de": "Mahnstufen",
+    "fr": "Niveaux de sommation",
+    "it": "Livelli di sollecito",
+    "en": "Dunning stages"
+   },
+   "text": {
+    "de": "Mahnung und letzte Mahnung nach Ihren Fristen, Verzugszins nach Obligationenrecht auf Wunsch.",
+    "fr": "Sommation et dernière sommation selon vos délais, intérêt moratoire selon le Code des obligations si vous le souhaitez.",
+    "it": "Sollecito e ultimo sollecito secondo i suoi termini, interessi di mora secondo il Codice delle obbligazioni se lo desidera.",
+    "en": "Dunning letter and final notice on your deadlines, with default interest under the Code of Obligations if you wish."
+   }
+  },
+  {
+   "titel": {
+    "de": "Zahlungsabgleich",
+    "fr": "Rapprochement des paiements",
+    "it": "Abbinamento dei pagamenti",
+    "en": "Payment matching"
+   },
+   "text": {
+    "de": "Eingänge aus dem E-Banking werden zugeordnet, bezahlte Rechnungen fallen aus dem Mahnlauf.",
+    "fr": "Les entrées de l'e-banking sont rattachées ; les factures payées sortent de la procédure de rappel.",
+    "it": "Le entrate dall'e-banking vengono abbinate; le fatture pagate escono dai solleciti.",
+    "en": "Payments from e-banking are matched; paid invoices drop out of the dunning run."
+   }
+  }
+ ],
+ "paket_titel": {
+  "de": "Das Paket für Ihre Schreinerei",
+  "fr": "Le forfait pour votre menuiserie",
+  "it": "Il pacchetto per la sua falegnameria",
+  "en": "The package for your joinery"
+ },
+ "paket_name": {
+  "de": "Mahnwesen",
+  "fr": "Gestion des rappels",
+  "it": "Gestione dei solleciti",
+  "en": "Payment reminders"
+ },
+ "paket_link": {
+  "de": "Paket im Detail ansehen",
+  "fr": "Voir le forfait en détail (en allemand)",
+  "it": "Vedere il pacchetto in dettaglio (in tedesco)",
+  "en": "See the package in detail (in German)"
+ },
+ "kurzantwort": {
+  "de_quelle": "Eine Schreinerei oder ein Holzbaubetrieb kann mit Meyssens die Holzdeklaration automatisieren: Aus den Einkäufen entsteht ein Beiblatt mit Holzart und Herkunft, und Offerten werden vor dem Versand geprüft. Herkunftsangaben bestätigen und Offerten versenden Sie selbst, Zimmereien können zudem die Schlechtwetterentschädigung vorbereiten lassen. Wer Holzprodukte an Privatkunden verkauft, muss Holzart und Herkunft schriftlich angeben.",
+  "fr": "Avec Meyssens, une menuiserie ou une entreprise de construction bois peut automatiser la déclaration du bois : à partir des achats est établie une annexe indiquant l'essence et la provenance, et les offres sont vérifiées avant l'envoi. Vous confirmez vous-même les indications de provenance et envoyez vous-même les offres ; les charpenteries peuvent en outre faire préparer l'indemnité en cas d'intempéries. Quiconque vend des produits en bois à des particuliers doit indiquer par écrit l'essence et la provenance.",
+  "it": "Con Meyssens una falegnameria o un'impresa di costruzioni in legno può automatizzare la dichiarazione del legno: dagli acquisti nasce un allegato con specie legnosa e provenienza, e le offerte vengono verificate prima dell'invio. Le indicazioni di provenienza le conferma Lei e le offerte le invia Lei; le carpenterie possono inoltre far preparare l'indennità per intemperie. Chi vende prodotti in legno a privati deve indicare per iscritto specie legnosa e provenienza.",
+  "en": "With Meyssens, a joinery or timber construction firm can automate the timber declaration: a supplement listing wood species and origin is produced from your purchases, and quotes are checked before they are sent. You confirm the origin details and send the quotes yourself; carpentry firms can also have the bad-weather compensation prepared. Anyone selling wood products to private customers must state the wood species and origin in writing."
+ },
+ "preis_text": {
+  "de_quelle": "Passendes Paket «Mahnwesen», persönliches Nachfassen statt nur Automatik: Jede Erinnerung und Mahnung liegt als Entwurf vor, Sie passen sie bei Bedarf an und geben sie frei; bezahlte Rechnungen fallen von selbst aus dem Mahnlauf. Einrichtung ab CHF 3'500, Betrieb ab CHF 290 pro Monat, Mindestlaufzeit 3 Monate, danach monatlich kündbar. Weitere Bausteine nach Aufwand, Richtwert auf Anfrage.",
+  "fr": "Forfait adapté « Gestion des rappels », suivi personnel plutôt que simple automatisme : chaque rappel et chaque sommation est prêt sous forme de brouillon, vous l'adaptez au besoin et le validez ; les factures payées sortent d'elles-mêmes de la procédure de rappel. Mise en place dès %(einr)s, exploitation dès %(monat)s par mois, durée minimale de 3 mois, puis résiliable chaque mois. Autres modules selon l'effort, estimation sur demande.",
+  "it": "Pacchetto adatto «Gestione dei solleciti», seguito personale invece di solo automatismo: ogni promemoria e sollecito è pronto come bozza, Lei lo adatta se necessario e lo approva; le fatture pagate escono da sole dai solleciti. Configurazione da %(einr)s, esercizio da %(monat)s al mese, durata minima 3 mesi, poi disdicibile ogni mese. Altri moduli secondo l'impegno, valore indicativo su richiesta.",
+  "en": "Suitable package “Payment reminders”, personal follow-up rather than automation alone: every reminder and dunning letter is ready as a draft, you adjust it if needed and approve it; paid invoices drop out of the dunning run by themselves. Setup from %(einr)s, running costs from %(monat)s per month, minimum term 3 months, then cancellable monthly. Other building blocks priced by effort, guide price on request."
+ },
+ "schweiz": {
+  "de_quelle": "Offerten und Einkaufsdaten enthalten kaum Personendaten, ausser bei Kundenofferten und Lohndaten nach dem Datenschutzgesetz (DSG). Für Personendaten gelten bei uns drei Bedingungen: Vertrag zur Auftragsbearbeitung, Hosting in der Schweiz und Datenminimierung.",
+  "fr": "Les offres et les données d'achat ne contiennent guère de données personnelles, sauf pour les offres aux clients et les données salariales au sens de la loi sur la protection des données (LPD). Pour les données personnelles, trois conditions s'appliquent chez nous : contrat de sous-traitance, hébergement en Suisse et minimisation des données.",
+  "it": "Offerte e dati d'acquisto contengono pochi dati personali, salvo per le offerte ai clienti e i dati salariali secondo la legge sulla protezione dei dati (LPD). Per i dati personali da noi valgono tre condizioni: contratto di elaborazione su mandato, hosting in Svizzera e minimizzazione dei dati.",
+  "en": "Quotes and purchasing data contain hardly any personal data, except for customer quotes and payroll data under the Data Protection Act (FADP). For personal data we apply three conditions: a data processing agreement, hosting in Switzerland and data minimisation."
+ },
+ "faq": [
+  {
+   "de_quelle": "Muss ich jede Offerte deklarieren?",
+   "frage": {
+    "fr": "Dois-je faire la déclaration dans chaque offre ?",
+    "it": "Devo fare la dichiarazione in ogni offerta?",
+    "en": "Do I have to declare in every quote?"
+   },
+   "antwort": {
+    "fr": "L'obligation s'applique à la vente aux consommatrices et consommateurs. Vous définissez avec nous quelles offres sont concernées ; les prescriptions du Bureau fédéral de la consommation font foi.",
+    "it": "L'obbligo vale per la vendita a consumatrici e consumatori. Quali offerte sono interessate lo stabilisce con noi; fanno stato le prescrizioni dell'Ufficio federale del consumo.",
+    "en": "The obligation applies to sales to consumers. You decide with us which quotes are affected; the requirements of the Federal Consumer Affairs Bureau are authoritative."
+   }
+  },
+  {
+   "de_quelle": "Woher kommen die Herkunftsangaben?",
+   "frage": {
+    "fr": "D'où viennent les indications de provenance ?",
+    "it": "Da dove vengono le indicazioni di provenienza?",
+    "en": "Where does the origin information come from?"
+   },
+   "antwort": {
+    "fr": "De vos données d'achat, si elles y figurent. Si la provenance manque, vous la complétez une fois par article.",
+    "it": "Dai suoi dati d'acquisto, se vi figurano. Se manca la provenienza, la completa una volta per articolo.",
+    "en": "From your purchasing data, where it is recorded there. If the origin is missing, you add it once per item."
+   }
+  },
+  {
+   "de_quelle": "Reicht Meyssens die Schlechtwetterentschädigung ein?",
+   "frage": {
+    "fr": "Meyssens dépose-t-il la demande d'indemnité en cas d'intempéries ?",
+    "it": "Meyssens inoltra l'indennità per intemperie?",
+    "en": "Does Meyssens submit the bad-weather compensation claim?"
+   },
+   "antwort": {
+    "fr": "Non. Le déroulement préremplit l'annonce et le rapport et rappelle les délais. C'est vous qui signez et déposez ; les collaborateurs signent le rapport en original.",
+    "it": "No. Il flusso precompila notifica e rapporto e ricorda i termini. Firmare e inoltrare spetta a Lei; i collaboratori firmano il rapporto in originale.",
+    "en": "No. The workflow pre-fills the notice and the report and reminds you of the deadlines. You sign and submit; the employees sign the original report."
+   }
+  },
+  {
+   "de_quelle": "Was kostet die Automatisierung für eine Schreinerei oder einen Holzbaubetrieb?",
+   "frage": {
+    "fr": "Combien coûte l'automatisation pour une menuiserie ou une entreprise de construction bois ?",
+    "it": "Quanto costa l'automazione per una falegnameria o un'impresa di costruzioni in legno?",
+    "en": "What does automation cost for a joinery or timber construction firm?"
+   },
+   "antwort": {
+    "fr": "Pour ce secteur, le forfait « Gestion des rappels » convient : mise en place dès %(einr)s, exploitation dès %(monat)s par mois (durée minimale de 3 mois, puis résiliable chaque mois). Suivi personnel plutôt que simple automatisme : chaque rappel et chaque sommation est prêt sous forme de brouillon, vous l'adaptez au besoin et le validez. Les autres modules ont un prix selon l'effort ; nous indiquons une estimation sur demande.",
+    "it": "Per questo settore è adatto il pacchetto «Gestione dei solleciti»: configurazione da %(einr)s, esercizio da %(monat)s al mese (durata minima 3 mesi, poi disdicibile ogni mese). Seguito personale invece di solo automatismo: ogni promemoria e sollecito è pronto come bozza, Lei lo adatta se necessario e lo approva. Gli altri moduli hanno un prezzo secondo l'impegno; indichiamo un valore indicativo su richiesta.",
+    "en": "For this industry the “Payment reminders” package fits: setup from %(einr)s, running costs from %(monat)s per month (minimum term 3 months, then cancellable monthly). Personal follow-up rather than automation alone: every reminder and dunning letter is ready as a draft, you adjust it if needed and approve it. Other building blocks are priced by effort; we give a guide price on request."
+   }
+  },
+  {
+   "de_quelle": "Mit welcher Software funktioniert die Holzdeklaration?",
+   "frage": {
+    "fr": "Avec quel logiciel la déclaration du bois fonctionne-t-elle ?",
+    "it": "Con quale software funziona la dichiarazione del legno?",
+    "en": "Which software does the timber declaration work with?"
+   },
+   "antwort": {
+    "fr": "Le déroulement utilise les données d'achat et les offres de votre logiciel ou de bexio. Nous vérifions si une connexion est possible avant de nous engager.",
+    "it": "Il flusso utilizza i dati d'acquisto e le offerte dal suo software o da bexio. Se un collegamento è possibile lo verifichiamo prima di un impegno.",
+    "en": "The workflow uses purchasing data and quotes from your software or from bexio. We check whether a connection is possible before making any commitment."
+   }
+  }
+ ],
+ "weitere": [
+  "mail-assistent",
+  "website-chatbot"
+ ],
+ "weitere_namen": {
+  "mail-assistent": {
+   "fr": "Assistant e-mail",
+   "it": "Assistente e-mail",
+   "en": "E-mail assistant"
+  },
+  "website-chatbot": {
+   "fr": "Chatbot pour site web",
+   "it": "Chatbot per il sito",
+   "en": "Website chatbot"
+  }
+ }
+}

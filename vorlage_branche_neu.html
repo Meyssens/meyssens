@@ -24,7 +24,7 @@
 <script>/* Gespeicherte Sprache FR/IT/EN: Inhalt bis zur Übersetzung verbergen und Übersetzungen sofort vorladen */try{var l=localStorage.getItem('meyssens_lang');if(l==='fr'||l==='it'||l==='en'){document.documentElement.classList.add('sprache-laedt');var p=document.createElement('link');p.rel='preload';p.as='script';p.href='{{sprachen_js}}';document.head.appendChild(p)}}catch(e){}</script>
 {{head}}
 <link rel="stylesheet" href="/assets/stil.css?v=6090f3689b">
-<link rel="stylesheet" href="/assets/branche.css?v=8fb948d2f2">
+<link rel="stylesheet" href="/assets/branche.css?v=8fb948d2f2">{{stil2}}
 {{ld}}
 </head>
 <body class="stil lang bn" data-sprachen="{{sprachen_js}}">
@@ -48,7 +48,7 @@
   </div>
 </section>
 
-<section class="bn-nutzen-abschnitt" aria-labelledby="bn-nutzen-titel">
+{{kurz_oben}}<section class="bn-nutzen-abschnitt" aria-labelledby="bn-nutzen-titel">
   <h2 class="bn-label" id="bn-nutzen-titel" data-i18n="b.nutzen.label">Was Sie davon haben</h2>
   <div class="bn-karten">
 {{karten}}
@@ -71,12 +71,7 @@
 {{weitere}}
 </section>
 
-<section id="gut-zu-wissen" class="bn-flaeche">
-  <h2 data-i18n="b.gut.titel">Gut zu wissen</h2>
-{{kurzantwort}}
-  <p class="bn-schweiz"><strong data-i18n="b.schweiz">In der Schweiz:</strong> <span data-i18n="bn.schweiz">{{schweiz}}</span></p>
-</section>
-
+{{gut}}
 <section id="fragen">
   <span class="bn-label" data-i18n="b.fragen.label">Fragen</span>
   <h2 data-i18n="b.fragen.titel">Fragen und Antworten</h2>
@@ -85,7 +80,7 @@
   </div>
 </section>
 
-<section id="quellen" class="bn-flaeche bn-quellen">
+{{langtext}}<section id="quellen" class="bn-flaeche bn-quellen">
   <h2 data-i18n="b.quellen.titel">Quellen</h2>
   <p class="bn-klein" data-i18n="b.quellen.hinweis">Allgemeine Information, keine Rechtsberatung. Die Quellen sind meist nur auf Deutsch verfügbar.</p>
   <ul>

@@ -253,6 +253,8 @@ for a in artikel:
         continue
     url = "/%s/%s/" % (ARTEN[a["art"]]["ordner"], a["slug"])
     text = seiten[url][0]
+    if "data-branche-neu=" in text:
+        continue  # neuer Aufbau: Abläufe und «Weitere Bausteine» statt Abschnitt Automatisierung
     if '<section id="automatisierung"' not in text:
         fehler.append("%s: Abschnitt automatisierung fehlt" % url)
         continue
@@ -420,6 +422,8 @@ for p in (p for p in produkte if ist_baustein(p) and p.get("faq")):
 for b in (b for b in branchen_daten if b.get("bausteine") and not b.get("automatisierungen")):
     text = seiten.get("/branchen/%s/" % b["slug"], ("",))[0]
     teil = zwischen(text, '<section id="bausteine">', "</section>") if '<section id="bausteine">' in text else ""
+    if "data-branche-neu=" in text:
+        teil = re.search(r'<p class="bn-weitere">.*?</p>', text, flags=re.S).group(0)
     for x in b["bausteine"]:
         if 'href="/produkte/%s/"' % x not in teil:
             fehler.append("/branchen/%s/: Baustein %s fehlt im Abschnitt #bausteine" % (b["slug"], x))
@@ -428,6 +432,8 @@ for b in (b for b in branchen_daten if b.get("bausteine") and not b.get("automat
 for b in (b for b in branchen_daten if b.get("automatisierungen")):
     au, url = b["automatisierungen"], "/branchen/%s/" % b["slug"]
     text = seiten.get(url, ("",))[0]
+    if "data-branche-neu=" in text:
+        continue  # neuer Aufbau: Abläufe und «Weitere Bausteine» statt Abschnitt Automatisierung
     if '<section id="automatisierung"' not in text:
         fehler.append("%s: Abschnitt automatisierung fehlt" % url)
         continue
@@ -821,8 +827,14 @@ for url in neue:
         fehler.append("%s: erster Bildschirm nicht mit genau einem Hauptknopf" % url)
     if held.count('class="bn-s ') != 4 or "Beispiel mit erfundenen Daten" not in held:
         fehler.append("%s: Ablauf im ersten Bildschirm nicht mit 4 Stationen und Beispiel-Hinweis" % url)
-    if "Mindestlaufzeit 3 Monate" not in held or not re.search(r"CHF \d", held):
-        fehler.append("%s: Paket mit Preis und Laufzeit fehlt im ersten Bildschirm" % url)
+    if not ("Mindestlaufzeit 3 Monate" in held and re.search(r"CHF \d", held)) and \
+            not ("Preis nach Aufwand" in held and "kurzantwort" in text and "Preis nach Aufwand" in zwischen(text, '<div class="kurzantwort', "</div>")):
+        fehler.append("%s: Paket mit Preis und Laufzeit (oder Preis nach Aufwand ohne Paket) fehlt im ersten Bildschirm" % url)
+    # Aufbau 2 (Auftrag Lionel 06.12.2026): «Kurz gesagt» direkt unter dem ersten Bildschirm; Garagen passt Lionel selbst an
+    if slug != "garagen":
+        nach_held = text[text.index("</section>", text.index('<section class="bn-held">')) + len("</section>"):].lstrip()
+        if not nach_held.startswith('<section class="bn-kurz-abschnitt"') or 'id="kurz-gesagt"' not in nach_held[:600]:
+            fehler.append("%s: «Kurz gesagt» steht nicht direkt unter dem ersten Bildschirm" % url)
     if len(re.findall(r'<a href="#[a-z-]+"', zwischen(text, '<div class="bn-sprung"', "</div>"))) != 3:
         fehler.append("%s: nicht genau drei Anker" % url)
     if 'id="bn-leiste"' not in text or 'href="#anfrage"' not in zwischen(text, 'id="bn-leiste"', "</div>"):
@@ -831,7 +843,7 @@ for url in neue:
         fehler.append("%s: nicht genau drei Nutzenkarten" % url)
     if text.count('class="angebot') or "Passende Produkte" in text:
         fehler.append("%s: altes Produktraster noch vorhanden" % url)
-    main = re.sub(r"<!-- quelle -->.*?<!-- /quelle -->", "", zwischen(text, "<main", "</main>"), flags=re.S)
+    main = re.sub(r"<!-- (quelle|langtext) -->.*?<!-- /\1 -->", "", zwischen(text, "<main", "</main>"), flags=re.S)
     if BN.VERBOTEN.search(main):
         fehler.append("%s: «%s» im Seiteninhalt" % (url, BN.VERBOTEN.search(main).group(0)))
     if '<section id="quellen"' not in text or text.find('<section id="quellen"') < text.find('<section id="fragen"'):

@@ -1,0 +1,488 @@
+{
+ "aufbau": 2,
+ "allgemein": {
+  "b.anfrage.lead": {
+   "de": "Schreiben Sie uns, mit welcher Branchen- oder Buchhaltungssoftware Sie Rechnungen schreiben und was Sie heute von Hand machen. Wir antworten per E-Mail mit einem Vorschlag und dem verbindlichen Preis. Die Anfrage ist unverbindlich.",
+   "fr": "Indiquez-nous avec quel logiciel de branche ou de comptabilité vous établissez vos factures et ce que vous faites aujourd'hui à la main. Nous répondons par e-mail avec une proposition et le prix ferme. La demande est sans engagement.",
+   "it": "Ci scriva con quale software di settore o di contabilità emette le fatture e cosa fa oggi a mano. Rispondiamo per e-mail con una proposta e il prezzo vincolante. La richiesta è senza impegno.",
+   "en": "Tell us which trade or accounting software you use for invoices and what you do by hand today. We reply by e-mail with a proposal and the binding price. The enquiry is non-binding."
+  },
+  "anf.org": {
+   "de": "Elektrobetrieb",
+   "fr": "Entreprise d'électricité",
+   "it": "Impresa elettrica",
+   "en": "Electrical business"
+  }
+ },
+ "meta": {
+  "fr": {
+   "title": "Rappels de paiement pour électriciens : facture QR, rappel, relance | Meyssens",
+   "desc": "Les factures ouvertes sont relancées sous forme de brouillon, les paiements sont rapprochés automatiquement. Vous validez chaque rappel. Mise en place dès CHF 3'500."
+  },
+  "it": {
+   "title": "Solleciti per elettricisti: fattura QR, promemoria, sollecito | Meyssens",
+   "desc": "Le fatture aperte vengono sollecitate come bozza, i pagamenti vengono abbinati automaticamente. Lei approva ogni sollecito. Configurazione da CHF 3'500."
+  },
+  "en": {
+   "title": "Payment reminders for electricians: QR-bill, reminder, dunning | Meyssens",
+   "desc": "Overdue invoices get a reminder drafted for you and payments are matched automatically. You approve every reminder. Setup from CHF 3,500."
+  }
+ },
+ "name": {
+  "de": "Elektro-Handwerk",
+  "fr": "Électriciens",
+  "it": "Elettricisti",
+  "en": "Electrical trade"
+ },
+ "chip": {
+  "de": "Für Elektroinstallateure und Elektrobetriebe",
+  "fr": "Pour installateurs-électriciens et entreprises d'électricité",
+  "it": "Per installatori elettricisti e imprese elettriche",
+  "en": "For electricians and electrical contractors"
+ },
+ "h1": {
+  "de": "Ihre Rechnungen werden bezahlt, ohne dass Sie zwischen Einsätzen nachfassen.",
+  "fr": "Vos factures sont payées sans que vous deviez relancer entre deux interventions.",
+  "it": "Le sue fatture vengono pagate senza che Lei debba sollecitare tra un intervento e l'altro.",
+  "en": "Your invoices get paid without you chasing them between jobs."
+ },
+ "nutzen": {
+  "de": "Ist eine Rechnung nach Ablauf der Frist offen, liegt eine freundliche Erinnerung als Entwurf bereit. Sie passen sie bei Bedarf an und geben sie frei, eingegangene Zahlungen werden zugeordnet.",
+  "fr": "Si une facture est encore ouverte à l'échéance, un rappel aimable est prêt sous forme de brouillon. Vous l'adaptez au besoin et le validez ; les paiements reçus sont rapprochés.",
+  "it": "Se una fattura è ancora aperta alla scadenza, un promemoria cordiale è pronto come bozza. Lei lo adatta se necessario e lo approva; i pagamenti ricevuti vengono abbinati.",
+  "en": "If an invoice is still open after the payment term, a friendly reminder is ready as a draft. You adjust it if needed and approve it; incoming payments are matched."
+ },
+ "fluss": {
+  "aria": {
+   "de": "Beispiel mit erfundenen Daten: Die Rechnung 2026-118 an die Beispiel AG ist seit 10 Tagen offen, die Erinnerung wird als Entwurf vorbereitet, Sie passen sie an und geben sie frei, und am Montag ist die Zahlung abgeglichen.",
+   "fr": "Exemple avec des données fictives : la facture 2026-118 adressée à Exemple SA est ouverte depuis 10 jours, le rappel est préparé sous forme de brouillon, vous l'adaptez et le validez, et lundi le paiement est rapproché.",
+   "it": "Esempio con dati inventati: la fattura 2026-118 alla Esempio SA è aperta da 10 giorni, il promemoria viene preparato come bozza, Lei lo adatta e lo approva, e lunedì il pagamento è abbinato.",
+   "en": "Example with made-up data: invoice 2026-118 to Example Ltd has been open for 10 days, the reminder is prepared as a draft, you adjust and approve it, and on Monday the payment is matched."
+  },
+  "schritte": [
+   {
+    "titel": {
+     "de": "Rechnung offen",
+     "fr": "Facture ouverte",
+     "it": "Fattura aperta",
+     "en": "Invoice open"
+    },
+    "text": {
+     "de": "Rechnung 2026-118, Beispiel AG, CHF 324.30: 10 Tage offen",
+     "fr": "Facture 2026-118, Exemple SA, CHF 324.30 : 10 jours ouverte",
+     "it": "Fattura 2026-118, Esempio SA, CHF 324.30: aperta da 10 giorni",
+     "en": "Invoice 2026-118, Example Ltd, CHF 324.30: 10 days open"
+    }
+   },
+   {
+    "titel": {
+     "de": "Erinnerung vorbereitet",
+     "fr": "Rappel préparé",
+     "it": "Promemoria preparato",
+     "en": "Reminder prepared"
+    },
+    "text": {
+     "de": "«Unsere Rechnung vom 3. November ist noch offen.»",
+     "fr": "« Notre facture du 3 novembre est encore ouverte. »",
+     "it": "«La nostra fattura del 3 novembre è ancora aperta.»",
+     "en": "“Our invoice of 3 November is still outstanding.”"
+    }
+   },
+   {
+    "titel": {
+     "de": "Kurz angepasst",
+     "fr": "Brièvement adapté",
+     "it": "Adattato in breve",
+     "en": "Quickly adjusted"
+    },
+    "text": {
+     "de": "Sie ergänzen einen Satz und klicken auf Freigabe",
+     "fr": "Vous ajoutez une phrase et cliquez sur Valider",
+     "it": "Aggiunge una frase e clicca su Approva",
+     "en": "You add a sentence and click Approve"
+    }
+   },
+   {
+    "titel": {
+     "de": "Zahlung eingegangen",
+     "fr": "Paiement reçu",
+     "it": "Pagamento ricevuto",
+     "en": "Payment received"
+    },
+    "text": {
+     "de": "Montag: abgeglichen, Mahnlauf gestoppt",
+     "fr": "Lundi : rapproché, relances arrêtées",
+     "it": "Lunedì: abbinato, solleciti fermati",
+     "en": "Monday: matched, reminders stopped"
+    }
+   }
+  ]
+ },
+ "karten": [
+  {
+   "titel": {
+    "de": "Weniger Nachtelefonieren",
+    "fr": "Moins de relances au téléphone",
+    "it": "Meno telefonate di sollecito",
+    "en": "Less chasing by phone"
+   },
+   "text": {
+    "de": "Wer nicht bezahlt hat, erhält eine freundliche Erinnerung und später eine Mahnung nach Ihren Fristen. Sie müssen nicht vom Einsatz aus daran denken.",
+    "fr": "Les clients qui n'ont pas payé reçoivent un rappel aimable, puis une relance selon vos délais. Vous n'avez pas à y penser pendant vos interventions.",
+    "it": "Chi non ha pagato riceve un promemoria cordiale e più tardi un sollecito secondo le sue scadenze. Non deve pensarci durante gli interventi.",
+    "en": "Customers who have not paid get a friendly reminder and later a dunning letter on your deadlines. You do not have to keep it in mind while out on a job."
+   }
+  },
+  {
+   "titel": {
+    "de": "Zahlungen ordnen sich zu",
+    "fr": "Les paiements se rapprochent",
+    "it": "I pagamenti si abbinano",
+    "en": "Payments match themselves"
+   },
+   "text": {
+    "de": "Zahlungseingänge aus dem E-Banking werden den offenen Rechnungen zugeordnet. Bezahlte Rechnungen fallen von selbst aus dem Mahnlauf.",
+    "fr": "Les paiements reçus dans l'e-banking sont attribués aux factures ouvertes. Les factures payées sortent d'elles-mêmes des relances.",
+    "it": "I pagamenti ricevuti nell'e-banking vengono abbinati alle fatture aperte. Le fatture pagate escono da sole dai solleciti.",
+    "en": "Incoming payments from e-banking are matched to open invoices. Paid invoices drop out of the reminder run on their own."
+   },
+   "fachwort": {
+    "de": "QR-Rechnung: die Schweizer Rechnung mit QR-Code, deren Referenz die Zahlung eindeutig einer Rechnung zuordnet.",
+    "fr": "Facture QR : la facture suisse avec code QR, dont la référence attribue clairement le paiement à une facture.",
+    "it": "Fattura QR: la fattura svizzera con codice QR, il cui riferimento abbina in modo univoco il pagamento a una fattura.",
+    "en": "QR-bill: the Swiss invoice with a QR code whose reference links each payment clearly to one invoice."
+   }
+  },
+  {
+   "titel": {
+    "de": "Sie behalten das letzte Wort",
+    "fr": "Vous gardez le dernier mot",
+    "it": "L'ultima parola resta sua",
+    "en": "You keep the final say"
+   },
+   "text": {
+    "de": "Jede Erinnerung und Mahnung liegt zuerst als Entwurf bereit. Sie passen sie an Kunde und Auftrag an, erst nach Ihrer Freigabe geht sie hinaus.",
+    "fr": "Chaque rappel et chaque relance est d'abord prêt sous forme de brouillon. Vous l'adaptez au client et à la commande ; il ne part qu'après votre validation.",
+    "it": "Ogni promemoria e sollecito è prima pronto come bozza. Lei lo adatta al cliente e all'ordine; parte solo dopo la sua approvazione.",
+    "en": "Every reminder and dunning letter is ready as a draft first. You adapt it to the customer and the job; it only goes out once you approve it."
+   }
+  }
+ ],
+ "ablaeufe": [
+  {
+   "id": "mahnwesen",
+   "paket": true,
+   "titel": {
+    "de": "Offene Rechnung: Erinnerung, Mahnung, Abgleich",
+    "fr": "Facture ouverte : rappel, relance, rapprochement",
+    "it": "Fattura aperta: promemoria, sollecito, abbinamento",
+    "en": "Open invoice: reminder, dunning, matching"
+   },
+   "schritte": [
+    {
+     "de": "Rechnung mit QR-Zahlteil, aus Ihrer Software oder neu erstellt",
+     "fr": "Facture avec section de paiement QR, de votre logiciel ou nouvelle",
+     "it": "Fattura con sezione di pagamento QR, dal suo software o nuova",
+     "en": "Invoice with QR payment part, from your software or new"
+    },
+    {
+     "de": "Nach Ablauf der Frist liegt die Erinnerung als Entwurf bereit",
+     "fr": "À l'échéance, le rappel est prêt sous forme de brouillon",
+     "it": "Scaduto il termine, il promemoria è pronto come bozza",
+     "en": "Once the term has passed, the reminder is ready as a draft"
+    },
+    {
+     "de": "Sie passen den Text an Kunde und Auftrag an und geben frei",
+     "fr": "Vous adaptez le texte au client et à la commande, puis validez",
+     "it": "Lei adatta il testo al cliente e all'ordine e lo approva",
+     "en": "You adapt the text to the customer and job, then approve"
+    },
+    {
+     "de": "Zahlung aus dem E-Banking zugeordnet, Mahnlauf gestoppt",
+     "fr": "Paiement de l'e-banking rapproché, relances arrêtées",
+     "it": "Pagamento dall'e-banking abbinato, solleciti fermati",
+     "en": "Payment from e-banking matched, reminders stopped"
+    }
+   ],
+   "beispiel": {
+    "de": "Rechnung 2026-131 an die Muster GmbH, CHF 1 280.00: nach 30 Tagen offen, Erinnerung freigegeben, Zahlung am Freitag abgeglichen.",
+    "fr": "Facture 2026-131 à Muster Sàrl, CHF 1 280.00 : ouverte après 30 jours, rappel validé, paiement rapproché vendredi.",
+    "it": "Fattura 2026-131 alla Muster Sagl, CHF 1 280.00: aperta dopo 30 giorni, promemoria approvato, pagamento abbinato venerdì.",
+    "en": "Invoice 2026-131 to Muster GmbH, CHF 1,280.00: open after 30 days, reminder approved, payment matched on Friday."
+   }
+  },
+  {
+   "id": "pfandrecht",
+   "de_quelle": "Fristwächter Bauhandwerkerpfandrecht",
+   "titel": {
+    "de": "Bauhandwerkerpfandrecht: keine Frist verpassen",
+    "fr": "Hypothèque légale des artisans : ne manquer aucun délai",
+    "it": "Ipoteca legale degli artigiani: non perdere nessun termine",
+    "en": "Builders' lien: never miss the deadline"
+   },
+   "schritte": [
+    {
+     "de": "Offene Rechnungen je Bauobjekt mit Datum der letzten Arbeit",
+     "fr": "Factures ouvertes par chantier avec la date du dernier travail",
+     "it": "Fatture aperte per cantiere con la data dell'ultimo lavoro",
+     "en": "Open invoices per site with the date of the last work"
+    },
+    {
+     "de": "Frist von vier Monaten berechnet, je Einheit und Parzelle",
+     "fr": "Délai de quatre mois calculé, par unité et par parcelle",
+     "it": "Termine di quattro mesi calcolato, per unità e per particella",
+     "en": "Four-month deadline calculated, per unit and plot"
+    },
+    {
+     "de": "Sie bestätigen das Vollendungsdatum, über ein Gesuch entscheiden Sie",
+     "fr": "Vous confirmez la date d'achèvement et décidez d'une requête",
+     "it": "Lei conferma la data di completamento e decide su un'istanza",
+     "en": "You confirm the completion date and decide on any application"
+    },
+    {
+     "de": "Wöchentliche Fristenliste mit Belegdossier",
+     "fr": "Liste hebdomadaire des délais avec dossier de justificatifs",
+     "it": "Elenco settimanale dei termini con dossier dei giustificativi",
+     "en": "Weekly deadline list with a file of supporting documents"
+    }
+   ],
+   "beispiel": {
+    "de": "Objekt Beispielweg 7: Rechnung CHF 18 400 offen, letzte Arbeit am 02.09., die Frist läuft bald ab.",
+    "fr": "Objet Beispielweg 7 : facture de CHF 18 400 ouverte, dernier travail le 02.09, le délai expire bientôt.",
+    "it": "Oggetto Beispielweg 7: fattura di CHF 18 400 aperta, ultimo lavoro il 02.09, il termine scade presto.",
+    "en": "Site Beispielweg 7: invoice of CHF 18,400 open, last work on 2 Sept, the deadline is running out soon."
+   }
+  },
+  {
+   "id": "meldewesen",
+   "de_quelle": "Meldewesen vom Auftrag bis zur Audit-Ablage",
+   "titel": {
+    "de": "Meldungen pro Auftrag: nichts verfällt",
+    "fr": "Avis par commande : rien n'expire",
+    "it": "Notifiche per ordine: nulla scade",
+    "en": "Notifications per job: nothing lapses"
+   },
+   "schritte": [
+    {
+     "de": "Neuer Auftrag mit Adresse, Leistung und ob mit PV-Anlage",
+     "fr": "Nouvelle commande avec adresse, prestation et installation PV ou non",
+     "it": "Nuovo ordine con indirizzo, prestazione e se con impianto FV",
+     "en": "New job with address, service and whether solar PV is included"
+    },
+    {
+     "de": "Nötige Meldungen und Fristen bestimmt, Adresse geprüft",
+     "fr": "Avis nécessaires et délais déterminés, adresse vérifiée",
+     "it": "Notifiche necessarie e termini stabiliti, indirizzo verificato",
+     "en": "Required notifications and deadlines set, address checked"
+    },
+    {
+     "de": "Sie erfassen in ElektroForm, die berechtigte Person unterschreibt",
+     "fr": "Vous saisissez dans ElektroForm, la personne habilitée signe",
+     "it": "Lei registra in ElektroForm, la persona autorizzata firma",
+     "en": "You enter it in ElektroForm, the authorised person signs"
+    },
+    {
+     "de": "Erinnerung vor Ablauf, alles in der Projektablage",
+     "fr": "Rappel avant l'échéance, tout dans le dossier du projet",
+     "it": "Promemoria prima della scadenza, tutto nell'archivio del progetto",
+     "en": "Reminder before expiry, everything in the project file"
+    }
+   ],
+   "beispiel": {
+    "de": "Auftrag 2026-118, Musterweg 4: Installationsanzeige genehmigt am 02.11., läuft am 02.05. ab, Sicherheitsnachweis offen.",
+    "fr": "Commande 2026-118, Musterweg 4 : avis d'installation approuvé le 02.11, expire le 02.05, rapport de sécurité en suspens.",
+    "it": "Ordine 2026-118, Musterweg 4: avviso d'installazione approvato il 02.11, scade il 02.05, rapporto di sicurezza in sospeso.",
+    "en": "Job 2026-118, Musterweg 4: installation notice approved on 2 Nov, expires on 2 May, safety certificate still open."
+   }
+  }
+ ],
+ "paket_leistungen": [
+  {
+   "titel": {
+    "de": "QR-Rechnung",
+    "fr": "Facture QR",
+    "it": "Fattura QR",
+    "en": "QR-bill"
+   },
+   "text": {
+    "de": "Rechnung mit QR-Zahlteil und Referenz, aus Ihrer Software oder neu erstellt.",
+    "fr": "Facture avec section de paiement QR et référence, de votre logiciel ou nouvelle.",
+    "it": "Fattura con sezione di pagamento QR e riferimento, dal suo software o nuova.",
+    "en": "Invoice with QR payment part and reference, from your software or newly created."
+   }
+  },
+  {
+   "titel": {
+    "de": "Erinnerung",
+    "fr": "Rappel",
+    "it": "Promemoria",
+    "en": "Reminder"
+   },
+   "text": {
+    "de": "Freundliche Erinnerung an Private, Hausverwaltungen und Firmen, als Entwurf.",
+    "fr": "Rappel aimable aux particuliers, gérances et entreprises, sous forme de brouillon.",
+    "it": "Promemoria cordiale a privati, amministrazioni immobiliari e aziende, come bozza.",
+    "en": "Friendly reminder to private clients, property managers and firms, as a draft."
+   }
+  },
+  {
+   "titel": {
+    "de": "Mahnstufen",
+    "fr": "Niveaux de relance",
+    "it": "Livelli di sollecito",
+    "en": "Dunning levels"
+   },
+   "text": {
+    "de": "Mahnung und letzte Mahnung nach Ihren Fristen, Verzugszins auf Wunsch.",
+    "fr": "Relance et dernière relance selon vos délais, intérêts moratoires sur demande.",
+    "it": "Sollecito e ultimo sollecito secondo le sue scadenze, interessi di mora su richiesta.",
+    "en": "Reminder and final notice on your deadlines, late-payment interest if you wish."
+   }
+  },
+  {
+   "titel": {
+    "de": "Zahlungsabgleich",
+    "fr": "Rapprochement des paiements",
+    "it": "Abbinamento dei pagamenti",
+    "en": "Payment matching"
+   },
+   "text": {
+    "de": "Zahlungen aus dem E-Banking werden zugeordnet, bezahlte Rechnungen fallen aus dem Mahnlauf.",
+    "fr": "Les paiements de l'e-banking sont rapprochés, les factures payées sortent des relances.",
+    "it": "I pagamenti dall'e-banking vengono abbinati, le fatture pagate escono dai solleciti.",
+    "en": "Payments from e-banking are matched; paid invoices drop out of the reminder run."
+   }
+  }
+ ],
+ "paket_titel": {
+  "de": "Das Paket für Ihren Elektrobetrieb",
+  "fr": "Le forfait pour votre entreprise d'électricité",
+  "it": "Il pacchetto per la sua impresa elettrica",
+  "en": "The package for your electrical business"
+ },
+ "paket_name": {
+  "de": "Mahnwesen",
+  "fr": "Gestion des rappels",
+  "it": "Gestione dei solleciti",
+  "en": "Payment reminders"
+ },
+ "paket_link": {
+  "de": "Paket im Detail ansehen",
+  "fr": "Voir le forfait en détail (en allemand)",
+  "it": "Vedere il pacchetto in dettaglio (in tedesco)",
+  "en": "See the package in detail (in German)"
+ },
+ "kurzantwort": {
+  "de_quelle": "Ein Elektrobetrieb kann mit Meyssens öffentliche Ausschreibungen auf simap.ch im Blick behalten, Anfragen per Website-Chatbot und Mail-Assistent schneller beantworten und Büroarbeit automatisieren: eine Fälligkeitsliste für Kontrollen und Wartungen, Materiallisten aus Offerte oder Auftrag und den Zeitabgleich zwischen Rapporten und Arbeitszeit. Alles entsteht als Entwurf, Preise, Bestellungen und Versand gibt der Betrieb selbst frei.",
+  "fr": "Avec Meyssens, une entreprise d'électricité peut suivre les appels d'offres publics sur simap.ch, répondre plus vite aux demandes grâce au chatbot pour site web et à l'assistant e-mail, et automatiser le travail de bureau : une liste des échéances pour les contrôles et les maintenances, des listes de matériel à partir de l'offre ou de la commande et le rapprochement entre les rapports et le temps de travail. Tout est créé sous forme de brouillon ; l'entreprise valide elle-même les prix, les commandes et l'envoi.",
+  "it": "Con Meyssens un'impresa elettrica può tenere d'occhio i bandi pubblici su simap.ch, rispondere più rapidamente alle richieste con il chatbot per il sito e l'assistente e-mail e automatizzare il lavoro d'ufficio: un elenco delle scadenze per controlli e manutenzioni, distinte materiali da offerta o ordine e il confronto tra rapporti e orario di lavoro. Tutto nasce come bozza; prezzi, ordinazioni e invio li approva l'impresa stessa.",
+  "en": "With Meyssens, an electrical business can keep an eye on public tenders on simap.ch, answer enquiries faster with the website chatbot and e-mail assistant, and automate office work: a due list for inspections and maintenance, material lists from quotes or orders, and a check of reports against working hours. Everything is created as a draft; the business approves prices, orders and sending itself."
+ },
+ "preis_text": {
+  "de_quelle": "Passendes Paket «Mahnwesen», persönliches Nachfassen statt nur Automatik: Jede Erinnerung und Mahnung liegt als Entwurf vor, Sie passen sie bei Bedarf an und geben sie frei; bezahlte Rechnungen fallen von selbst aus dem Mahnlauf. Einrichtung ab CHF 3'500, Betrieb ab CHF 290 pro Monat, Mindestlaufzeit 3 Monate, danach monatlich kündbar. Weitere Bausteine nach Aufwand, Richtwert auf Anfrage.",
+  "fr": "Forfait adapté « Gestion des rappels », un suivi personnel plutôt que de l'automatisme seul : chaque rappel et chaque relance est disponible sous forme de brouillon, vous l'adaptez au besoin et le validez ; les factures payées sortent d'elles-mêmes des relances. Mise en place dès %(einr)s, exploitation dès %(monat)s par mois, durée minimale de 3 mois, puis résiliable chaque mois. Autres modules selon l'effort, estimation sur demande.",
+  "it": "Pacchetto adatto «Gestione dei solleciti», un seguito personale invece della sola automazione: ogni promemoria e sollecito è disponibile come bozza, Lei lo adatta se necessario e lo approva; le fatture pagate escono da sole dai solleciti. Configurazione da %(einr)s, esercizio da %(monat)s al mese, durata minima 3 mesi, poi disdicibile ogni mese. Altri moduli secondo l'impegno, valore indicativo su richiesta.",
+  "en": "Suitable package “Payment reminders”, personal follow-up rather than automation alone: every reminder and dunning letter is available as a draft, you adjust it if needed and approve it; paid invoices drop out of the reminder run on their own. Setup from %(einr)s, running costs from %(monat)s per month, minimum term 3 months, then cancellable monthly. Other building blocks priced by effort, guide price on request."
+ },
+ "schweiz": {
+  "de_quelle": "Wer elektrische Installationen erstellt, ändert oder instand stellt, braucht eine Bewilligung des Eidgenössischen Starkstrominspektorats ESTI, das auch elektronische Verzeichnisse der Installations- und Kontrollbewilligungen führt. Öffentliche Aufträge stehen auf simap.ch, der Beschaffungsplattform, die Bund und Kantone gemeinsam betreiben. Für Kundendaten gilt das nDSG. Für Personendaten gelten bei uns drei Bedingungen: Vertrag zur Auftragsbearbeitung, Hosting in der Schweiz und Datenminimierung.",
+  "fr": "Quiconque établit, modifie ou répare des installations électriques a besoin d'une autorisation de l'Inspection fédérale des installations à courant fort ESTI, qui tient aussi des registres électroniques des autorisations d'installer et de contrôler. Les marchés publics figurent sur simap.ch, la plateforme d'achats exploitée conjointement par la Confédération et les cantons. Les données des clients sont soumises à la nLPD. Pour les données personnelles, trois conditions s'appliquent chez nous : contrat de sous-traitance, hébergement en Suisse et minimisation des données.",
+  "it": "Chi realizza, modifica o ripara impianti elettrici ha bisogno di un'autorizzazione dell'Ispettorato federale degli impianti a corrente forte ESTI, che tiene anche registri elettronici delle autorizzazioni d'installazione e di controllo. Le commesse pubbliche si trovano su simap.ch, la piattaforma degli acquisti gestita congiuntamente da Confederazione e Cantoni. Per i dati dei clienti vale la nLPD. Per i dati personali da noi valgono tre condizioni: contratto di elaborazione su mandato, hosting in Svizzera e minimizzazione dei dati.",
+  "en": "Anyone who installs, alters or repairs electrical installations needs a licence from the Federal Inspectorate for Heavy Current Installations ESTI, which also keeps electronic registers of installation and inspection licences. Public contracts are listed on simap.ch, the procurement platform run jointly by the Confederation and the cantons. Customer data is subject to the revised FADP. For personal data we apply three conditions: a data processing agreement, hosting in Switzerland and data minimisation."
+ },
+ "faq": [
+  {
+   "de_quelle": "Wo finden Elektriker öffentliche Aufträge?",
+   "frage": {
+    "fr": "Où les électriciens trouvent-ils des marchés publics ?",
+    "it": "Dove trovano gli elettricisti le commesse pubbliche?",
+    "en": "Where do electricians find public contracts?"
+   },
+   "antwort": {
+    "fr": "Sur simap.ch, la plateforme d'achats de la Confédération, des cantons et des communes. Pour les procédures ouvertes et sélectives, l'appel d'offres, l'adjudication et l'interruption doivent y être publiés (art. 48 al. 1 AIMP). Le Radar des appels d'offres doit réunir les résultats pertinents selon des mots-clés et la région ; nous clarifions avant le démarrage si simap.ch peut être interrogé de manière automatisée.",
+    "it": "Su simap.ch, la piattaforma degli acquisti di Confederazione, Cantoni e Comuni. Per le procedure libere e selettive, bando, aggiudicazione e interruzione devono essere pubblicati lì (art. 48 cpv. 1 CIAP). Il Radar degli appalti deve raccogliere i risultati pertinenti secondo parole chiave e regione; prima dell'avvio chiariamo se simap.ch può essere interrogato in modo automatizzato.",
+    "en": "On simap.ch, the procurement platform of the Confederation, cantons and municipalities. For open and selective procedures, the tender, the award and any cancellation must be published there (Art. 48 para. 1 IPPA). The tender radar is meant to collect matching results by keyword and region; before starting we clarify whether simap.ch may be queried automatically."
+   }
+  },
+  {
+   "de_quelle": "Ab welchem Auftragswert wird ein öffentlicher Auftrag ausgeschrieben?",
+   "frage": {
+    "fr": "À partir de quelle valeur un marché public fait-il l'objet d'un appel d'offres ?",
+    "it": "A partire da quale valore una commessa pubblica viene messa a concorso?",
+    "en": "From what contract value is a public contract put out to tender?"
+   },
+   "antwort": {
+    "fr": "Cela dépend du type de marché. Pour le canton de Bâle-Campagne, le service central des achats indique pour 2026 et 2027, selon l'AIMP et hors du champ des traités internationaux, pour le second œuvre : gré à gré jusqu'à CHF 150'000, procédure sur invitation jusqu'à CHF 250'000, procédure ouverte ou sélective dès CHF 250'000. Pour le gros œuvre, les valeurs sont de CHF 300'000 et CHF 500'000. La TVA n'est pas prise en compte dans l'estimation. Les indications de votre canton font foi.",
+    "it": "Dipende dal tipo di commessa. Per il Cantone di Basilea Campagna, il servizio centrale degli acquisti indica per il 2026 e il 2027, secondo il CIAP e al di fuori del campo di applicazione dei trattati internazionali, per i rami accessori dell'edilizia: incarico diretto fino a CHF 150'000, procedura mediante invito fino a CHF 250'000, da CHF 250'000 procedura libera o selettiva. Per il ramo principale dell'edilizia i valori sono di CHF 300'000 e CHF 500'000. L'IVA non viene considerata nella stima. Fanno stato le indicazioni del suo Cantone.",
+    "en": "It depends on the type of contract. For the canton of Basel-Landschaft, the central procurement office states for 2026 and 2027, under the IPPA and outside the scope of international treaties, for ancillary construction trades: direct award up to CHF 150,000, invitation procedure up to CHF 250,000, open or selective procedure from CHF 250,000. For main construction trades the values are CHF 300,000 and CHF 500,000. VAT is not included in the estimate. The figures of your canton are what count."
+   }
+  },
+  {
+   "de_quelle": "Kann ich meine Offerten weiter in Excel schreiben?",
+   "frage": {
+    "fr": "Puis-je continuer à rédiger mes offres dans Excel ?",
+    "it": "Posso continuare a scrivere le mie offerte in Excel?",
+    "en": "Can I keep writing my quotes in Excel?"
+   },
+   "antwort": {
+    "fr": "Oui, cela reste votre décision. Le module « Brouillon d'offre à partir de la demande du client » est prévu et doit proposer des positions et des modules de texte tirés de vos propres offres précédentes ; l'entreprise fixe les prix, l'étendue et l'envoi. Nous clarifions au cas par cas si les modèles se trouvent dans Excel, Word ou un logiciel de branche et comment ils sont importés. Les entreprises intéressées peuvent nous contacter via le formulaire de demande.",
+    "it": "Sì, la decisione resta sua. Il modulo «Bozza d'offerta dalla richiesta del cliente» è previsto e deve proporre posizioni e testi standard tratti dalle sue offerte precedenti; prezzi, portata e invio li stabilisce l'impresa. Se i modelli si trovano in Excel, Word o in un software di settore e come vengono importati, lo chiariamo caso per caso. Le imprese interessate possono annunciarsi tramite il modulo di richiesta.",
+    "en": "Yes, that remains your decision. The building block “Quote draft from the customer enquiry” is planned and is meant to suggest items and text blocks from your own earlier quotes; the business decides prices, scope and sending. Whether the templates are in Excel, Word or trade software and how they are imported, we clarify case by case. Interested businesses can get in touch via the enquiry form."
+   }
+  },
+  {
+   "de_quelle": "Was kostet die Automatisierung für einen Elektrobetrieb?",
+   "frage": {
+    "fr": "Combien coûte l'automatisation pour une entreprise d'électricité ?",
+    "it": "Quanto costa l'automazione per un'impresa elettrica?",
+    "en": "What does automation cost for an electrical business?"
+   },
+   "antwort": {
+    "fr": "Pour ce secteur, le forfait « Gestion des rappels » convient : mise en place dès %(einr)s, exploitation dès %(monat)s par mois (durée minimale de 3 mois, puis résiliable chaque mois). Un suivi personnel plutôt que de l'automatisme seul : chaque rappel et chaque relance est disponible sous forme de brouillon, vous l'adaptez au besoin et le validez. Les autres modules ont un prix selon l'effort ; nous indiquons une estimation sur demande.",
+    "it": "Per questo settore è adatto il pacchetto «Gestione dei solleciti»: configurazione da %(einr)s, esercizio da %(monat)s al mese (durata minima 3 mesi, poi disdicibile ogni mese). Un seguito personale invece della sola automazione: ogni promemoria e sollecito è disponibile come bozza, Lei lo adatta se necessario e lo approva. Gli altri moduli hanno un prezzo secondo l'impegno; indichiamo un valore indicativo su richiesta.",
+    "en": "For this industry the “Payment reminders” package fits: setup from %(einr)s, running costs from %(monat)s per month (minimum term 3 months, then cancellable monthly). Personal follow-up rather than automation alone: every reminder and dunning letter is available as a draft, you adjust it if needed and approve it. Other building blocks are priced by effort; we give a guide price on request."
+   }
+  },
+  {
+   "de_quelle": "Was macht der Chatbot, wenn jemand eine Störung oder einen Notfall meldet?",
+   "frage": {
+    "fr": "Que fait le chatbot si quelqu'un signale une panne ou une urgence ?",
+    "it": "Cosa fa il chatbot se qualcuno segnala un guasto o un'emergenza?",
+    "en": "What does the chatbot do if someone reports a fault or an emergency?"
+   },
+   "antwort": {
+    "fr": "En cas de panne ou de danger, comme une coupure de courant ou une odeur de brûlé, le chatbot renvoie clairement à votre numéro d'urgence au lieu de répondre lui-même. Vous définissez vous-même quels cas sont considérés comme urgents.",
+    "it": "In caso di guasti o pericoli come un'interruzione di corrente o odore di bruciato, il chatbot rimanda chiaramente al suo numero d'emergenza invece di rispondere da solo. Quali casi sono considerati urgenti lo stabilisce Lei.",
+    "en": "For faults or hazards such as a power cut or a smell of burning, the chatbot clearly refers to your emergency number instead of answering itself. You decide which cases count as urgent."
+   }
+  }
+ ],
+ "weitere": [
+  "faelligkeitsliste-kontrollen-elektro",
+  "materialliste-elektro",
+  "zeitabgleich-rapporte-handwerk",
+  "ausschreibungs-radar"
+ ],
+ "weitere_namen": {
+  "faelligkeitsliste-kontrollen-elektro": {
+   "fr": "Liste des échéances pour contrôles et maintenances",
+   "it": "Elenco delle scadenze per controlli e manutenzioni",
+   "en": "Due list for inspections and maintenance"
+  },
+  "materialliste-elektro": {
+   "fr": "Liste de matériel à partir de l'offre ou de la commande",
+   "it": "Distinta materiali da offerta o ordine",
+   "en": "Material list from quote or order"
+  },
+  "zeitabgleich-rapporte-handwerk": {
+   "fr": "Rapprochement entre rapports et temps de travail",
+   "it": "Confronto tra rapporti e orario di lavoro",
+   "en": "Time check between reports and working hours"
+  },
+  "ausschreibungs-radar": {
+   "fr": "Radar des appels d'offres",
+   "it": "Radar degli appalti",
+   "en": "Tender radar"
+  }
+ }
+}

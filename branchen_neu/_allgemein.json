@@ -1,0 +1,18 @@
+{
+ "anf.org": {"de": "Betrieb", "fr": "Entreprise", "it": "Azienda", "en": "Business"},
+ "b.anfrage.lead": {
+  "de": "Schreiben Sie uns, welche Software Sie nutzen und was Sie heute von Hand machen. Wir antworten per E-Mail mit einem Vorschlag und dem verbindlichen Preis. Die Anfrage ist unverbindlich.",
+  "fr": "Indiquez-nous le logiciel que vous utilisez et ce que vous faites aujourd'hui à la main. Nous répondons par e-mail avec une proposition et le prix ferme. La demande est sans engagement.",
+  "it": "Ci scriva quale software usa e cosa fa oggi a mano. Rispondiamo per e-mail con una proposta e il prezzo vincolante. La richiesta è senza impegno.",
+  "en": "Tell us which software you use and what you do by hand today. We reply by e-mail with a proposal and the binding price. The enquiry is non-binding."
+ },
+ "b.preis.aufwand": {"de": "Preis nach Aufwand, Richtwert auf Anfrage", "fr": "Prix selon l'effort, estimation sur demande", "it": "Prezzo secondo l'impegno, valore indicativo su richiesta", "en": "Priced by effort, guide price on request"},
+ "b.leiste.aufwand": {"de": "Preis nach Aufwand", "fr": "Prix selon l'effort", "it": "Prezzo secondo l'impegno", "en": "Priced by effort"},
+ "b.langtext.label": {"de": "Hintergrund", "fr": "Contexte", "it": "Contesto", "en": "Background"},
+ "b.langtext.hinweis": {
+  "de": "Ausführlich erklärt, die Quellen stehen weiter unten.",
+  "fr": "Explications détaillées, sources plus bas. Ce texte n'existe qu'en allemand.",
+  "it": "Spiegazione dettagliata, fonti più in basso. Questo testo esiste solo in tedesco.",
+  "en": "Explained in detail, sources further down. This text is only available in German."
+ }
+}

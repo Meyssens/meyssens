@@ -30,7 +30,19 @@ STATIONEN = ("eingang", "automatik", "freigabe", "ergebnis")
 # Wörter, die auf der neuen Seite nicht vorkommen dürfen (Geschäftsregel 05./06.12.2026). Ausnahmen, die bewusst
 # beschlossen sind, stehen nicht im Seiteninhalt, sondern nur in gemeinsamen Teilen (Fusszeile «Gratis-Werkzeuge»,
 # Herkunftsfrage «Gratis-Werkzeug oder Vorlage», Dankmeldung des Formulars mit Video/Telefon ab 5. Januar 2027).
-VERBOTEN = re.compile(r"pilot|gratis|kostenlos|gratuit|gratuito|free of charge|for free|januar|janvier|gennaio|january", re.I)
+# «Gespräch ab 5. Januar» als Angebot ist verboten; Daten wie «ab 1. Januar 2027» (neue Pflicht) sind erlaubt.
+VERBOTEN = re.compile(r"pilot|gratis|kostenlos|gratuit|gratuito|free of charge|for free|ab 5\. januar|5 janvier|5 gennaio|5 january|january 5", re.I)
+ORDNER = "branchen_neu"  # je Branche eine Datei <slug>.json; _allgemein.json ergänzt den Block «allgemein» für Aufbau 2
+
+
+# Zusatzstil für Aufbau 2, im Kopf der Seite eingebettet (assets/branche.css und damit die Garagen-Seite bleiben unverändert)
+STIL2 = ("\n<style>.bn .bn-kurz-abschnitt{padding-top:0;padding-bottom:.75rem}"
+         ".bn .bn-kurz-abschnitt .bn-kurz{margin:0;max-width:52rem}.bn-anker{position:absolute;scroll-margin-top:80px}"
+         ".bn .bn-langtext h2{font-size:clamp(1.25rem,2.4vw,1.55rem);margin:2rem 0 .6rem}"
+         ".bn .bn-langtext h3{font-size:1.08rem;margin:1.5rem 0 .4rem}"
+         ".bn .bn-langtext p,.bn .bn-langtext li{max-width:46rem;line-height:1.7;color:var(--ink2)}"
+         ".bn .bn-langtext ul,.bn .bn-langtext ol{padding-left:1.2rem;max-width:46rem}"
+         ".bn .bn-langtext .note,.bn .bn-langtext .checkliste,.bn .bn-langtext .vorlage{max-width:46rem}</style>")
 
 
 def symbol(art):
@@ -62,7 +74,23 @@ class Texte:
 
 
 def lade(root):
-    return json.loads((root / DATEI).read_text(encoding="utf-8"))
+    d = json.loads((root / DATEI).read_text(encoding="utf-8"))
+    d["allgemein2"] = {}
+    # Freigeschaltete Branchen (gruppenweise Umstellung): nur die in _aktiv.json gelisteten Dateien werden gebaut
+    aktiv = set(json.loads((root / ORDNER / "_aktiv.json").read_text(encoding="utf-8")))
+    for f in sorted((root / ORDNER).glob("*.json")):
+        if not f.stem.startswith("_") and f.stem not in aktiv:
+            continue
+        inhalt = json.loads(f.read_text(encoding="utf-8"))
+        if f.stem == "_allgemein":
+            d["allgemein2"] = inhalt
+        elif f.stem.startswith("_"):
+            continue  # Hilfsdateien, z. B. _preistexte.json für pruefe_branche_neu.py
+        elif f.stem in d["branchen"]:
+            raise SystemExit("%s: %s doppelt" % (ORDNER, f.stem))
+        else:
+            d["branchen"][f.stem] = inhalt
+    return d
 
 
 def pruefe_quelle(slug, was, uebersetzung, deutsch):
@@ -96,22 +124,37 @@ def fluss_html(t, key, titel_text, klasse="", aria=None, kopf=None, marke=True):
 def baue(b, n, allg, ctx):
     """b: Eintrag aus branchen.json, n: Block aus branchen_neu.json, allg: Block «allgemein», ctx: Werte aus build.py."""
     slug = b["slug"]
+    # Aufbau 2 (Auftrag Lionel 06.12.2026, alle Branchen ausser Garagen): Kurzantwort direkt unter dem ersten Bildschirm,
+    # zusätzliche gemeinsame Texte aus branchen_neu/_allgemein.json, eigene Texte je Branche im Block «allgemein»
+    v2 = n.get("aufbau") == 2
+    if v2:
+        allg = dict(allg, **ctx.get("allgemein2", {}))
+    allg = dict(allg, **n.get("allgemein", {}))
     t = Texte()
     for key, werte in allg.items():
         if key in ("b.preiszeile", "b.leiste", "b.ka.stand"):
             continue
         t.setze(key, werte, roh=True)
-    q, einr, monat = ctx["preis"]
-    preis = {"einr": einr, "monat": monat}
-    preiszeile = t.setze("b.preiszeile", allg["b.preiszeile"], roh=True, fmt=preis)
-    leiste = t.setze("bn.leiste", allg["b.leiste"], fmt=preis)
-    stand_iso = b["aktualisiert"]
+    q, einr, monat = ctx["preis"] or (None, None, None)
+    if q:
+        preis = {"einr": einr, "monat": monat}
+        preiszeile = t.setze("b.preiszeile", allg["b.preiszeile"], roh=True, fmt=preis)
+        leiste = t.setze("bn.leiste", allg["b.leiste"], fmt=preis)
+    else:
+        # ohne Paket (Zuordnung in build.py BRANCHEN_PAKET): Preis nach Aufwand, keine Laufzeit
+        preis = {}
+        preiszeile = t.setze("b.preiszeile", allg["b.preis.aufwand"], roh=True)
+        leiste = t.setze("bn.leiste", allg["b.leiste.aufwand"])
+    stand_iso = ctx.get("stand") or b["aktualisiert"]
     stand_ch = datetime.date.fromisoformat(stand_iso).strftime("%d.%m.%Y")
     stand = t.setze("b.ka.stand", allg["b.ka.stand"], roh=True, fmt={"iso": stand_iso, "ch": stand_ch})
 
     # Prüfung: deutsche Grundlagen unverändert?
     pruefe_quelle(slug, "Kurzantwort", n["kurzantwort"], b["kurzantwort"])
-    pruefe_quelle(slug, "Schweiz-Text", n["schweiz"], b["schweiz"])
+    if b.get("schweiz"):
+        pruefe_quelle(slug, "Schweiz-Text", n["schweiz"], b["schweiz"])
+    if v2:
+        pruefe_quelle(slug, "Preistext", n["preis_text"], ctx["preis_text"])
     if [f.get("de_quelle") for f in n["faq"]] != [f["frage"] for f in b["faq"]]:
         raise SystemExit("%s %s: FAQ in branchen.json geändert, bitte FR/IT/EN nachziehen" % (DATEI, slug))
     quell_ablaeufe = {a["titel"]: a for a in ctx["ablaeufe"]["ablaeufe"]}
@@ -128,10 +171,11 @@ def baue(b, n, allg, ctx):
     paket_kurz = ('    <div class="bn-paket-kurz">\n'
                   '      <p class="bn-paket-titel"><span data-i18n="b.paket">Paket</span> «<span data-i18n="bn.paket_name">%s</span>»</p>\n'
                   '      <p class="bn-preis" data-i18n-html="b.preiszeile">%s</p>\n'
-                  '      <p class="bn-laufzeit" data-i18n="b.laufzeit">%s</p>\n'
+                  '%s'
                   '      <p class="bn-aktion"><a href="#anfrage" class="btn-p bn-haupt" id="bn-haupt" data-i18n="b.anfrage">Anfrage senden</a>'
                   '<a href="#paket" class="bn-textlink" data-i18n="b.paket.mehr">Was im Paket steckt</a></p>\n'
-                  '    </div>' % (paket_name, preiszeile, html.escape(allg["b.laufzeit"]["de"])))
+                  '    </div>' % (paket_name, preiszeile,
+                                 '      <p class="bn-laufzeit" data-i18n="b.laufzeit">%s</p>\n' % html.escape(allg["b.laufzeit"]["de"]) if q else ""))
 
     # Nutzenkarten (genau drei; Fachwort mit einer Zeile Erklärung)
     if len(n["karten"]) != 3:
@@ -145,7 +189,12 @@ def baue(b, n, allg, ctx):
 
     # Abläufe als animierte Schritte
     ablaeufe = []
+    gezeigt = set()
     for i, a in enumerate(n["ablaeufe"], 1):
+        if v2 and a.get("de_quelle"):
+            # Aufbau 2: Anker wie bisher (#ba-<id> aus branchen_ablaeufe.json), Links von /unternehmen/ und Startseite bleiben gültig
+            a = dict(a, id=quell_ablaeufe[a["de_quelle"]]["id"])
+        gezeigt.add(a["id"])
         key = "bn.a%d" % i
         marke = ('<span class="bn-marke" data-i18n="b.paket">Paket</span> ' if a.get("paket") else "")
         kopf = ('        <h3 id="ba-%s">%s<span data-i18n="%s.t">%s</span></h3>\n'
@@ -155,6 +204,12 @@ def baue(b, n, allg, ctx):
                '<span data-i18n="%s.b">%s</span></p>' % (key, t.setze(key + ".b", a["beispiel"])))
         ablaeufe.append('    <article class="bn-ablauf">\n%s\n%s\n    </article>' % (f, bsp))
 
+    if v2:
+        # Alte Sprungziele (Bausteinseiten, /unternehmen/, /branchen/, Startseite) landen im Abschnitt Abläufe
+        alias = ["ablauf-beispiel", "ablauf-1", "ablauf-2", "ablauf-3"] + \
+                ["ba-%s" % x["id"] for x in ctx["ablaeufe"]["ablaeufe"] if x["id"] not in gezeigt]
+        ablaeufe.insert(0, "".join('<span class="bn-anker" id="%s"></span>' % x for x in alias))
+
     # Paket und weitere Bausteine
     leistungen = "\n".join('      <li><strong data-i18n="bn.l%d.t">%s</strong> <span data-i18n="bn.l%d.x">%s</span></li>'
                            % (i, t.setze("bn.l%d.t" % i, l["titel"]), i, t.setze("bn.l%d.x" % i, l["text"]))
@@ -163,18 +218,21 @@ def baue(b, n, allg, ctx):
              '      <h2 data-i18n="bn.paket_titel">%s</h2>\n'
              '      <p class="bn-paket-titel"><span data-i18n="b.paket">Paket</span> «<span data-i18n="bn.paket_name">%s</span>»</p>\n'
              '      <p class="bn-preis" data-i18n-html="b.preiszeile">%s</p>\n'
-             '      <p class="bn-laufzeit"><span data-i18n="b.laufzeit">%s</span> <span data-i18n="b.mwst">%s</span></p>\n'
+             '%s'
              '      <p><a class="bn-textlink" href="%s" data-i18n="bn.paket_link">%s</a></p>\n'
              '    </div>\n    <ul class="bn-leistungen">\n%s\n    </ul>\n  </div>'
-             % (t.setze("bn.paket_titel", n["paket_titel"]), paket_name, preiszeile, html.escape(allg["b.laufzeit"]["de"]),
-                html.escape(allg["b.mwst"]["de"]), q["pfad"], t.setze("bn.paket_link", n["paket_link"]), leistungen))
+             % (t.setze("bn.paket_titel", n["paket_titel"]), paket_name, preiszeile,
+                '      <p class="bn-laufzeit"><span data-i18n="b.laufzeit">%s</span> <span data-i18n="b.mwst">%s</span></p>\n'
+                % (html.escape(allg["b.laufzeit"]["de"]), html.escape(allg["b.mwst"]["de"])) if q else "",
+                q["pfad"] if q else n["paket_pfad"], t.setze("bn.paket_link", n["paket_link"]), leistungen))
     weitere = []
     for s in n["weitere"]:
         p = ctx["nach_slug"][s]
         namen = dict(n["weitere_namen"][s], de=p["name"])
         weitere.append('<a href="/produkte/%s/" data-i18n="bn.w.%s">%s</a>' % (s, s, t.setze("bn.w." + s, namen)))
-    weitere_html = ('  <p class="bn-weitere"><strong data-i18n="b.weitere">Weitere Bausteine:</strong> %s. '
-                    '<span data-i18n="b.weitere.preis">%s</span></p>' % (" · ".join(weitere), html.escape(allg["b.weitere.preis"]["de"])))
+    weitere_html = ('  <p class="bn-weitere">%s<strong data-i18n="b.weitere">Weitere Bausteine:</strong> %s. '
+                    '<span data-i18n="b.weitere.preis">%s</span></p>' % ('<span class="bn-anker" id="automatisierung"></span><span class="bn-anker" id="bausteine"></span>' if v2 else "",
+                       " · ".join(weitere), html.escape(allg["b.weitere.preis"]["de"])))
 
     # Kurzantwort (GEO), Schweiz, FAQ
     t.nur_uebersetzung("bn.ka", n["kurzantwort"])
@@ -185,7 +243,23 @@ def baue(b, n, allg, ctx):
                    '<a href="/preise/" data-i18n="b.ka.alle">Alle Preise ansehen</a></p>\n'
                    '    <p class="ka-stand" data-i18n-html="b.ka.stand">%s</p>\n  </div>'
                    % (html.escape(b["kurzantwort"]), html.escape(ctx["preis_text"]), stand))
-    t.nur_uebersetzung("bn.schweiz", n["schweiz"])
+    if b.get("schweiz"):
+        t.nur_uebersetzung("bn.schweiz", n["schweiz"])
+    schweiz = ('  <p class="bn-schweiz"><strong data-i18n="b.schweiz">In der Schweiz:</strong> <span data-i18n="bn.schweiz">%s</span></p>\n'
+               % html.escape(b["schweiz"]) if b.get("schweiz") else "")
+    if not v2:
+        gut = ('<section id="gut-zu-wissen" class="bn-flaeche">\n  <h2 data-i18n="b.gut.titel">Gut zu wissen</h2>\n%s\n%s</section>\n'
+               % (kurzantwort, schweiz))
+        kurz_oben = ""
+    else:
+        gut = ('<section id="gut-zu-wissen" class="bn-flaeche">\n  <h2 data-i18n="b.gut.titel">Gut zu wissen</h2>\n%s</section>\n'
+               % schweiz if schweiz else "")
+        kurz_oben = '<section class="bn-kurz-abschnitt" aria-label="Kurz gesagt" data-i18n-aria="b.ka.titel">\n%s\n</section>\n\n' % kurzantwort
+    langtext = ""
+    if ctx.get("langtext"):
+        langtext = ('<section id="hintergrund" class="bn-langtext">\n  <span class="bn-label" data-i18n="b.langtext.label">Hintergrund</span>\n'
+                    '  <p class="bn-klein" data-i18n="b.langtext.hinweis">%s</p>\n  <!-- langtext -->\n%s\n  <!-- /langtext -->\n</section>\n\n'
+                    % (html.escape(allg["b.langtext.hinweis"]["de"]), ctx["langtext"]))
     faq = []
     for i, (f, u) in enumerate(zip(b["faq"], n["faq"]), 1):
         t.nur_uebersetzung("bn.f%d.q" % i, u["frage"])
@@ -218,8 +292,10 @@ def baue(b, n, allg, ctx):
         "ablaeufe": "\n".join(ablaeufe),
         "paket": paket,
         "weitere": weitere_html,
-        "kurzantwort": kurzantwort,
-        "schweiz": html.escape(b["schweiz"]),
+        "kurz_oben": kurz_oben,
+        "stil2": STIL2 if v2 else "",
+        "gut": gut,
+        "langtext": langtext,
         "faq": "\n".join(faq),
         "quellen": quellen,
         "weiterlesen": weiterlesen,
@@ -250,7 +326,7 @@ def pruefe_seite(seite, t, slug):
     if sprung.count("<a ") != 3:
         fehler.append("nicht genau drei Anker")
     main = seite[seite.index("<main"):seite.index("</main>")]
-    main = re.sub(r"<!-- quelle -->.*?<!-- /quelle -->", "", main, flags=re.S)
+    main = re.sub(r"<!-- (quelle|langtext) -->.*?<!-- /\1 -->", "", main, flags=re.S)
     for s in ("de",) + SPRACHEN:
         texte = [main] if s == "de" else list(t.dict[s].values())
         for text in texte:
