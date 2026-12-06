@@ -102,9 +102,10 @@ PAKET_NACH_SLUG = {q["slug"]: q for q in PK.PAKETE}
 BRANCHEN_PAKET = {
     "bauunternehmen": "mahnwesen", "elektro-handwerk": "mahnwesen", "transport-logistik": "mahnwesen",
     "detailhandel": "mahnwesen", "gartenbau": "mahnwesen", "reinigung-hauswartung": "mahnwesen",
-    "schreinerei-holzbau": "mahnwesen", "fitness-sport": "mahnwesen", "pflegeheime-spitex": "mahnwesen",
+    "schreinerei-holzbau": "mahnwesen", "fitness-sport": "mahnwesen",
     "arztpraxen": "anfragen", "zahnarztpraxen": "anfragen", "physiotherapie": "anfragen", "treuhaender": "anfragen",
     "immobilienverwaltungen": "anfragen", "architekturbueros": "anfragen", "hotels-gastronomie": "anfragen",
+    "pflegeheime-spitex": "anfragen",
     "garagen": "garage",
 }
 
