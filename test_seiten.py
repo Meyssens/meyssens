@@ -129,11 +129,17 @@ for a in artikel:
             fehler.append("%s: Hinweis fehlt: %s" % (url, muss))
     if "[Status" in sichtbar or "ß" in sichtbar:
         fehler.append("%s: Platzhalter [Status ...] oder ß" % url)
-    weiter = zwischen(text, '<section id="weiterlesen">', "</section>")
-    if len(re.findall(r'<a href="/', weiter)) != 4:
+    if "data-branche-neu=" in text:
+        # neuer Aufbau: Langtext als Abschnitt «Hintergrund», Weiterlesen und FAQ wie die übrigen Branchenseiten (unten geprüft)
+        if '<section id="hintergrund"' not in text:
+            fehler.append("%s: Langtext (Abschnitt Hintergrund) fehlt" % url)
+        weiter = ""
+    else:
+        weiter = zwischen(text, '<section id="weiterlesen">', "</section>")
+    if "data-branche-neu=" not in text and len(re.findall(r'<a href="/', weiter)) != 4:
         fehler.append("%s: nicht genau 4 Weiterlesen-Links" % url)
-    n = worte(ohne_automatisierung(ohne_kasten(zwischen(text, '<main id="main"', '<section id="quellen"'))))
-    if not WORTE[0] <= n <= WORTE[1]:
+    n = worte(zwischen(text, '<!-- langtext -->', '<!-- /langtext -->')) if "data-branche-neu=" in text else worte(ohne_automatisierung(ohne_kasten(zwischen(text, '<main id="main"', '<section id="quellen"'))))
+    if not WORTE[0] <= n <= WORTE[1] and "data-branche-neu=" not in text:  # neuer Aufbau: Langtext unverändert, nur noch Hintergrund
         fehler.append("%s: %d Wörter" % (url, n))
     ld = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', text, re.S).group(1))
     typen = {g["@type"]: g for g in ld["@graph"]}

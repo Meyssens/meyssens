@@ -1,0 +1,480 @@
+{
+ "aufbau": 2,
+ "allgemein": {
+  "b.anfrage.lead": {
+   "de": "Schreiben Sie uns, welche Pflege- oder Heimsoftware Sie nutzen und was Sie heute von Hand machen. Wir antworten per E-Mail mit einem Vorschlag und dem verbindlichen Preis. Die Anfrage ist unverbindlich.",
+   "fr": "Indiquez-nous le logiciel de soins ou de gestion d'établissement que vous utilisez et ce que vous faites aujourd'hui à la main. Nous répondons par e-mail avec une proposition et le prix ferme. La demande est sans engagement.",
+   "it": "Ci scriva quale software per le cure o per la casa di cura usa e cosa fa oggi a mano. Rispondiamo per e-mail con una proposta e il prezzo vincolante. La richiesta è senza impegno.",
+   "en": "Tell us which care or care home software you use and what you do by hand today. We reply by e-mail with a proposal and the binding price. The enquiry is non-binding."
+  },
+  "anf.org": {
+   "de": "Heim / Spitex",
+   "fr": "EMS / soins à domicile",
+   "it": "Casa di cura / Spitex",
+   "en": "Care home / home care"
+  }
+ },
+ "meta": {
+  "fr": {
+   "title": "Demandes pour EMS et soins à domicile : réponse et visite | Meyssens",
+   "desc": "Les proches reçoivent rapidement une réponse et réservent eux-mêmes une visite ou un entretien. Vous validez chaque réponse. Mise en place dès CHF 4'500."
+  },
+  "it": {
+   "title": "Richieste per case di cura e Spitex: risposta e visita | Meyssens",
+   "desc": "I familiari ricevono rapidamente una risposta e prenotano da soli una visita o un colloquio. Lei approva ogni risposta. Configurazione da CHF 4'500."
+  },
+  "en": {
+   "title": "Enquiries for care homes and home care: reply and viewing | Meyssens",
+   "desc": "Relatives get a quick reply and book a viewing or information meeting themselves. You approve every reply. Setup from CHF 4,500."
+  }
+ },
+ "name": {
+  "de": "Pflegeheime und Spitex",
+  "fr": "EMS et soins à domicile",
+  "it": "Case di cura e Spitex",
+  "en": "Care homes and home care"
+ },
+ "chip": {
+  "de": "Für Pflegeheime und Spitex-Organisationen",
+  "fr": "Pour EMS et organisations de soins à domicile",
+  "it": "Per case di cura e organizzazioni Spitex",
+  "en": "For care homes and home care organisations"
+ },
+ "h1": {
+  "de": "Anfragen von Angehörigen sind rasch beantwortet, den Termin buchen sie selbst.",
+  "fr": "Les demandes des proches reçoivent vite une réponse, et ils réservent eux-mêmes le rendez-vous.",
+  "it": "Le richieste dei familiari ricevono presto una risposta, e l'appuntamento lo prenotano da soli.",
+  "en": "Enquiries from relatives are answered quickly, and they book the appointment themselves."
+ },
+ "nutzen": {
+  "de": "Fragen nach Besichtigungen, Aufnahme oder Informationsgesprächen erhalten eine Antwort als Entwurf, Sie geben sie frei. Auskunft zu einzelnen Personen gibt der Ablauf nie, das bleibt bei Ihrem Team.",
+  "fr": "Les questions sur les visites, l'admission ou les entretiens d'information reçoivent une réponse sous forme de brouillon, que vous validez. Le déroulement ne donne jamais de renseignements sur une personne : cela reste l'affaire de votre équipe.",
+  "it": "Le domande su visite, ammissione o colloqui informativi ricevono una risposta come bozza, che Lei approva. Il flusso non dà mai informazioni su singole persone: questo resta compito del suo team.",
+  "en": "Questions about viewings, admission or information meetings get a reply as a draft, which you approve. The workflow never gives information about individual people; that stays with your team."
+ },
+ "fluss": {
+  "aria": {
+   "de": "Beispiel mit erfundenen Daten: Andrea Muster fragt nach einer Besichtigung, eine Antwort mit freien Terminen wird vorbereitet, Sie lesen sie und senden, und die Besichtigung ist am Mittwoch, 14.00 Uhr, gebucht.",
+   "fr": "Exemple avec des données fictives : Andrea Muster demande une visite, une réponse avec des créneaux libres est préparée, vous la lisez et l'envoyez, et la visite est réservée mercredi à 14 h 00.",
+   "it": "Esempio con dati inventati: Andrea Muster chiede una visita, viene preparata una risposta con appuntamenti liberi, Lei la legge e la invia, e la visita è prenotata mercoledì alle 14.00.",
+   "en": "Example with made-up data: Andrea Muster asks for a viewing, a reply with free slots is prepared, you read it and send it, and the viewing is booked for Wednesday at 14.00."
+  },
+  "schritte": [
+   {
+    "titel": {
+     "de": "Anfrage",
+     "fr": "Demande",
+     "it": "Richiesta",
+     "en": "Enquiry"
+    },
+    "text": {
+     "de": "Andrea Muster: «Können wir uns Ihr Haus ansehen?»",
+     "fr": "Andrea Muster : « Pouvons-nous visiter votre maison ? »",
+     "it": "Andrea Muster: «Possiamo visitare la vostra casa?»",
+     "en": "Andrea Muster: “Could we come and see your home?”"
+    }
+   },
+   {
+    "titel": {
+     "de": "Antwort vorbereitet",
+     "fr": "Réponse préparée",
+     "it": "Risposta preparata",
+     "en": "Reply prepared"
+    },
+    "text": {
+     "de": "Entwurf mit Besuchszeiten, Ablauf und freien Terminen",
+     "fr": "Brouillon avec heures de visite, déroulement et créneaux",
+     "it": "Bozza con orari di visita, svolgimento e appuntamenti",
+     "en": "Draft with visiting hours, what to expect and free slots"
+    }
+   },
+   {
+    "titel": {
+     "de": "Sie lesen drüber",
+     "fr": "Vous relisez",
+     "it": "Lei rilegge",
+     "en": "You read it"
+    },
+    "text": {
+     "de": "Kurz prüfen, dann senden Sie",
+     "fr": "Un coup d'œil, puis vous envoyez",
+     "it": "Un rapido controllo, poi Lei invia",
+     "en": "A quick check, then you send it"
+    }
+   },
+   {
+    "titel": {
+     "de": "Besichtigung gebucht",
+     "fr": "Visite réservée",
+     "it": "Visita prenotata",
+     "en": "Viewing booked"
+    },
+    "text": {
+     "de": "Mittwoch, 14.00 Uhr, steht im Kalender",
+     "fr": "Mercredi, 14 h 00, inscrit à l'agenda",
+     "it": "Mercoledì, ore 14.00, in agenda",
+     "en": "Wednesday, 14.00, in your calendar"
+    }
+   }
+  ]
+ },
+ "karten": [
+  {
+   "titel": {
+    "de": "Weniger Telefon nebenbei",
+    "fr": "Moins d'appels en passant",
+    "it": "Meno telefonate tra un compito e l'altro",
+    "en": "Fewer calls in between"
+   },
+   "text": {
+    "de": "Wer eine Besichtigung oder ein Informationsgespräch möchte, bucht selbst einen freien Termin. Das hilft auch Angehörigen, die tagsüber arbeiten.",
+    "fr": "Qui souhaite une visite ou un entretien d'information réserve lui-même un créneau libre. Cela aide aussi les proches qui travaillent la journée.",
+    "it": "Chi desidera una visita o un colloquio informativo prenota da sé un appuntamento libero. Questo aiuta anche i familiari che lavorano di giorno.",
+    "en": "Anyone who wants a viewing or an information meeting books a free slot themselves. That also helps relatives who work during the day."
+   }
+  },
+  {
+   "titel": {
+    "de": "Keine Auskunft zu Personen",
+    "fr": "Aucun renseignement sur les personnes",
+    "it": "Nessuna informazione sulle persone",
+    "en": "No information about individuals"
+   },
+   "text": {
+    "de": "Antworten enthalten nur allgemeine Angaben wie Besuchszeiten, Aufnahme oder Angebote. Wer Auskunft über eine Bewohnerin erhält, entscheidet immer Ihr Team.",
+    "fr": "Les réponses ne contiennent que des indications générales comme les heures de visite, l'admission ou les offres. Qui peut recevoir des renseignements sur une résidente, c'est toujours votre équipe qui le décide.",
+    "it": "Le risposte contengono solo indicazioni generali come orari di visita, ammissione o offerte. Chi può ricevere informazioni su un'ospite lo decide sempre il suo team.",
+    "en": "Replies only contain general details such as visiting hours, admission or services. Who may receive information about a resident is always decided by your team."
+   },
+   "fachwort": {
+    "de": "Berufsgeheimnis: die Schweigepflicht nach Art. 321 StGB, die Pflegefachpersonen und ihre Hilfspersonen erfasst.",
+    "fr": "Secret professionnel : l'obligation de garder le secret selon l'art. 321 CP, qui s'applique au personnel soignant et à ses auxiliaires.",
+    "it": "Segreto professionale: l'obbligo del segreto secondo l'art. 321 CP, che riguarda il personale infermieristico e i suoi ausiliari.",
+    "en": "Professional secrecy: the duty of confidentiality under Art. 321 of the Swiss Criminal Code, covering nursing professionals and their assistants."
+   }
+  },
+  {
+   "titel": {
+    "de": "Sie behalten das letzte Wort",
+    "fr": "Vous gardez le dernier mot",
+    "it": "L'ultima parola resta sua",
+    "en": "You keep the final say"
+   },
+   "text": {
+    "de": "Jede Antwort und jedes Nachfassen liegt zuerst als Entwurf bereit. Gesundheitsangaben werden nicht abgefragt, Ihre Pflegesoftware bleibt, wie sie ist.",
+    "fr": "Chaque réponse et chaque relance sont d'abord prêtes sous forme de brouillon. Aucune donnée de santé n'est demandée, votre logiciel de soins reste tel quel.",
+    "it": "Ogni risposta e ogni sollecito sono prima pronti come bozza. Non vengono chiesti dati sulla salute, il suo software per le cure resta com'è.",
+    "en": "Every reply and every follow-up is ready as a draft first. No health details are asked for, and your care software stays as it is."
+   }
+  }
+ ],
+ "ablaeufe": [
+  {
+   "id": "anfrage-besichtigung",
+   "paket": true,
+   "titel": {
+    "de": "Anfrage: Antwort und Besichtigung",
+    "fr": "Demande : réponse et visite",
+    "it": "Richiesta: risposta e visita",
+    "en": "Enquiry: reply and viewing"
+   },
+   "schritte": [
+    {
+     "de": "Anfragen aus Formular und Postfach an einem Ort, nach Thema sortiert",
+     "fr": "Demandes du formulaire et de la boîte mail au même endroit, par thème",
+     "it": "Richieste dal modulo e dalla casella e-mail in un unico posto, per tema",
+     "en": "Enquiries from the form and inbox in one place, sorted by topic"
+    },
+    {
+     "de": "Antwortentwurf mit allgemeinen Angaben und freien Terminen",
+     "fr": "Projet de réponse avec indications générales et créneaux libres",
+     "it": "Bozza di risposta con indicazioni generali e appuntamenti liberi",
+     "en": "Draft reply with general details and free slots"
+    },
+    {
+     "de": "Sie prüfen und geben frei; Auskunft zu Personen gibt nur Ihr Team",
+     "fr": "Vous vérifiez et validez ; seule votre équipe renseigne sur les personnes",
+     "it": "Lei verifica e approva; informazioni sulle persone le dà solo il suo team",
+     "en": "You check and approve; only your team gives information on individuals"
+    },
+    {
+     "de": "Termin mit Name und Kontakt gebucht; ohne Antwort liegt Nachfassen bereit",
+     "fr": "Rendez-vous réservé avec nom et contact ; sans réponse, une relance est prête",
+     "it": "Appuntamento prenotato con nome e contatto; senza risposta è pronto un sollecito",
+     "en": "Slot booked with name and contact; if no reply comes, a follow-up is ready"
+    }
+   ],
+   "beispiel": {
+    "de": "Andrea Muster fragt für ihren Vater nach einer Besichtigung, Sie geben die Antwort frei, sie bucht Mittwoch, 14.00 Uhr.",
+    "fr": "Andrea Muster demande une visite pour son père, vous validez la réponse, elle réserve mercredi à 14 h 00.",
+    "it": "Andrea Muster chiede una visita per suo padre, Lei approva la risposta, lei prenota mercoledì alle 14.00.",
+    "en": "Andrea Muster asks for a viewing for her father, you approve the reply, she books Wednesday at 14.00."
+   }
+  },
+  {
+   "id": "arbeitszeit",
+   "titel": {
+    "de": "Arbeitszeiten: Monatsabschluss als Entwurf",
+    "fr": "Temps de travail : bouclement mensuel en brouillon",
+    "it": "Ore di lavoro: chiusura mensile come bozza",
+    "en": "Working hours: month-end summary as a draft"
+   },
+   "schritte": [
+    {
+     "de": "Beginn, Pausen und Ende am Handy oder Terminal, auch unterwegs",
+     "fr": "Début, pauses et fin sur le téléphone ou un terminal, aussi en tournée",
+     "it": "Inizio, pause e fine sul telefono o al terminale, anche in giro",
+     "en": "Start, breaks and finish on a phone or terminal, also on the road"
+    },
+    {
+     "de": "Abgleich mit dem Dienstplan, fehlende Pausen und Lücken markiert",
+     "fr": "Comparaison avec le planning, pauses manquantes et lacunes signalées",
+     "it": "Confronto con il piano di servizio, pause mancanti e lacune segnalate",
+     "en": "Checked against the rota, missing breaks and gaps flagged"
+    },
+    {
+     "de": "Die Teamleitung klärt Hinweise, korrigiert und gibt den Abschluss frei",
+     "fr": "La responsable d'équipe clarifie, corrige et valide le bouclement",
+     "it": "La responsabile del team chiarisce, corregge e approva la chiusura",
+     "en": "The team lead clears up flags, corrects and approves the summary"
+    },
+    {
+     "de": "Abschluss pro Person für die Lohnbuchhaltung",
+     "fr": "Bouclement par personne pour la comptabilité salariale",
+     "it": "Chiusura per persona per la contabilità salariale",
+     "en": "Summary per person for payroll"
+    }
+   ],
+   "beispiel": {
+    "de": "Spitex-Tour vom Montag, 3.11.: Bei Andrea Muster fehlt die Pause, die Teamleitung ergänzt sie und gibt den November frei.",
+    "fr": "Tournée de soins à domicile du lundi 3.11 : la pause d'Andrea Muster manque, la responsable d'équipe la complète et valide novembre.",
+    "it": "Giro Spitex di lunedì 3.11: manca la pausa di Andrea Muster, la responsabile del team la aggiunge e approva novembre.",
+    "en": "Home care round on Monday 3 Nov: Andrea Muster's break is missing, the team lead adds it and approves November."
+   }
+  },
+  {
+   "id": "abrechnung",
+   "titel": {
+    "de": "Abrechnung vor dem Versand prüfen",
+    "fr": "Contrôler la facturation avant l'envoi",
+    "it": "Verificare la fatturazione prima dell'invio",
+    "en": "Check billing before it goes out"
+   },
+   "schritte": [
+    {
+     "de": "Export der Leistungen aus Ihrer Pflegesoftware",
+     "fr": "Export des prestations depuis votre logiciel de soins",
+     "it": "Esportazione delle prestazioni dal suo software per le cure",
+     "en": "Export of services from your care software"
+    },
+    {
+     "de": "Prüfung auf fehlende Pflichtfelder und Widersprüche, als Warnliste",
+     "fr": "Contrôle des champs obligatoires manquants et contradictions, en liste",
+     "it": "Verifica di campi obbligatori mancanti e contraddizioni, come elenco",
+     "en": "Check for missing required fields and contradictions, as a warning list"
+    },
+    {
+     "de": "Die Administration klärt jede Warnung, korrigiert und gibt frei",
+     "fr": "L'administration clarifie chaque alerte, corrige et valide",
+     "it": "L'amministrazione chiarisce ogni avviso, corregge e approva",
+     "en": "Your admin team clears up each warning, corrects and approves"
+    },
+    {
+     "de": "Versand über MediData oder H-Net durch Ihren Betrieb",
+     "fr": "Envoi par MediData ou H-Net, par votre établissement",
+     "it": "Invio tramite MediData o H-Net da parte della sua struttura",
+     "en": "Sent via MediData or H-Net by your organisation"
+    }
+   ],
+   "beispiel": {
+    "de": "Abrechnung November: Eine Leistung vom 14.11. liegt ausserhalb des Einsatzzeitraums, die Administration korrigiert sie vor dem Versand.",
+    "fr": "Facturation de novembre : une prestation du 14.11 se situe hors de la période d'intervention, l'administration la corrige avant l'envoi.",
+    "it": "Fatturazione di novembre: una prestazione del 14.11 è fuori dal periodo d'intervento, l'amministrazione la corregge prima dell'invio.",
+    "en": "November billing: a service on 14 Nov falls outside the care period, and the admin team corrects it before sending."
+   }
+  }
+ ],
+ "paket_leistungen": [
+  {
+   "titel": {
+    "de": "Anfragen sammeln",
+    "fr": "Regrouper les demandes",
+    "it": "Raccogliere le richieste",
+    "en": "Collect enquiries"
+   },
+   "text": {
+    "de": "Fragen zu Besichtigung, Aufnahme und Angeboten aus Formular und Postfach an einem Ort.",
+    "fr": "Questions sur les visites, l'admission et les offres, du formulaire et de la boîte mail, au même endroit.",
+    "it": "Domande su visite, ammissione e offerte, dal modulo e dalla casella e-mail, in un unico posto.",
+    "en": "Questions about viewings, admission and services from the form and inbox in one place."
+   }
+  },
+  {
+   "titel": {
+    "de": "Antwort in Minuten",
+    "fr": "Réponse en quelques minutes",
+    "it": "Risposta in pochi minuti",
+    "en": "Reply within minutes"
+   },
+   "text": {
+    "de": "Entwurf mit Ihren allgemeinen Angaben und Unterlagen, ohne Auskunft zu Personen.",
+    "fr": "Brouillon avec vos indications générales et documents, sans renseignement sur des personnes.",
+    "it": "Bozza con le sue indicazioni generali e i documenti, senza informazioni su persone.",
+    "en": "Draft with your general details and documents, with no information about individuals."
+   }
+  },
+  {
+   "titel": {
+    "de": "Nachfassen",
+    "fr": "Relance",
+    "it": "Sollecito",
+    "en": "Follow-up"
+   },
+   "text": {
+    "de": "Freundliches Nachfassen nach Tagen, die Sie festlegen, als Entwurf.",
+    "fr": "Relance aimable après le nombre de jours que vous fixez, sous forme de brouillon.",
+    "it": "Cortese sollecito dopo i giorni che stabilisce Lei, come bozza.",
+    "en": "A friendly follow-up after the number of days you set, as a draft."
+   }
+  },
+  {
+   "titel": {
+    "de": "Terminbuchung",
+    "fr": "Prise de rendez-vous",
+    "it": "Prenotazione",
+    "en": "Booking"
+   },
+   "text": {
+    "de": "Angehörige buchen Besichtigung oder Informationsgespräch selbst, nur mit Name und Kontakt.",
+    "fr": "Les proches réservent eux-mêmes visite ou entretien, avec seulement nom et contact.",
+    "it": "I familiari prenotano da soli visita o colloquio, solo con nome e contatto.",
+    "en": "Relatives book a viewing or information meeting themselves, with just name and contact."
+   }
+  }
+ ],
+ "paket_titel": {
+  "de": "Das Paket für Ihr Heim oder Ihre Spitex",
+  "fr": "Le forfait pour votre EMS ou vos soins à domicile",
+  "it": "Il pacchetto per la sua casa di cura o la sua Spitex",
+  "en": "The package for your care home or home care service"
+ },
+ "paket_name": {
+  "de": "Anfragen",
+  "fr": "Demandes",
+  "it": "Richieste",
+  "en": "Enquiries"
+ },
+ "paket_link": {
+  "de": "Paket im Detail ansehen",
+  "fr": "Voir le forfait en détail (en allemand)",
+  "it": "Vedere il pacchetto in dettaglio (in tedesco)",
+  "en": "See the package in detail (in German)"
+ },
+ "kurzantwort": {
+  "de_quelle": "Pflegeheime und Spitex-Organisationen können mit Meyssens die Arbeitszeiterfassung, die Buchung von Besichtigungen und Informationsgesprächen und die Vorprüfung der Leistungsabrechnung digitalisieren; pflegerische Entscheide bleiben ausserhalb, und freigeben muss immer ein Mensch. Die wichtigste Grenze ist das Berufsgeheimnis nach Art. 321 StGB: Angehörige erhalten Auskunft nur mit ausdrücklicher Einwilligung, und kein Baustein gibt Auskunft zu einzelnen Personen.",
+  "fr": "Avec Meyssens, les EMS et les organisations de soins à domicile peuvent numériser la saisie du temps de travail, la réservation de visites et d'entretiens d'information et le contrôle préalable de la facturation des prestations ; les décisions de soins restent en dehors, et c'est toujours un être humain qui doit valider. La limite la plus importante est le secret professionnel selon l'art. 321 CP : les proches ne reçoivent des renseignements qu'avec un consentement exprès, et aucun module ne donne de renseignements sur des personnes individuelles.",
+  "it": "Con Meyssens le case di cura e le organizzazioni Spitex possono digitalizzare la rilevazione delle ore di lavoro, la prenotazione di visite e colloqui informativi e la verifica preliminare della fatturazione delle prestazioni; le decisioni di cura restano escluse, e ad approvare deve sempre essere una persona. Il limite più importante è il segreto professionale secondo l'art. 321 CP: i familiari ricevono informazioni solo con un consenso esplicito, e nessun modulo fornisce informazioni su singole persone.",
+  "en": "With Meyssens, care homes and home care organisations can digitise working time recording, the booking of viewings and information meetings, and the pre-check of service billing; care decisions stay outside, and a person must always approve. The most important limit is professional secrecy under Art. 321 of the Swiss Criminal Code: relatives only receive information with explicit consent, and no building block gives information about individual people."
+ },
+ "preis_text": {
+  "de_quelle": "Passendes Paket «Anfragen», als Ergänzung zu Ihrer Fachsoftware: Antwort in Minuten, Terminbuchung durch die Interessenten selbst und Nachfassen bei offenen Anfragen, jeweils als Entwurf zur Freigabe. Einrichtung ab CHF 4'500, Betrieb ab CHF 390 pro Monat, Mindestlaufzeit 3 Monate, danach monatlich kündbar. Weitere Bausteine nach Aufwand, Richtwert auf Anfrage.",
+  "fr": "Forfait adapté « Demandes », en complément de votre logiciel métier : réponse en quelques minutes, prise de rendez-vous par les prospects eux-mêmes et relance des demandes en suspens, à chaque fois sous forme de brouillon à valider. Mise en place dès %(einr)s, exploitation dès %(monat)s par mois, durée minimale de 3 mois, puis résiliable chaque mois. Autres modules selon l'effort, estimation sur demande.",
+  "it": "Pacchetto adatto «Richieste», a complemento del suo software specialistico: risposta in pochi minuti, prenotazione dell'appuntamento da parte degli interessati stessi e sollecito delle richieste aperte, sempre come bozza da approvare. Configurazione da %(einr)s, esercizio da %(monat)s al mese, durata minima 3 mesi, poi disdicibile ogni mese. Altri moduli secondo l'impegno, valore indicativo su richiesta.",
+  "en": "Suitable package “Enquiries”, as an addition to your specialist software: a reply within minutes, booking by prospects themselves and follow-up on open enquiries, each as a draft for approval. Setup from %(einr)s, running costs from %(monat)s per month, minimum term 3 months, then cancellable monthly. Other building blocks priced by effort, guide price on request."
+ },
+ "faq": [
+  {
+   "de_quelle": "Dürfen wir Angehörigen Auskunft geben?",
+   "frage": {
+    "fr": "Pouvons-nous donner des renseignements aux proches ?",
+    "it": "Possiamo dare informazioni ai familiari?",
+    "en": "May we give information to relatives?"
+   },
+   "antwort": {
+    "fr": "Seulement avec le consentement exprès de la cliente ou du client. C'est ce que retiennent l'OFSP et les prescriptions du canton d'Argovie. Le lien de parenté à lui seul ne donne pas droit à des renseignements.",
+    "it": "Solo con il consenso esplicito della cliente o del cliente. Lo stabiliscono l'UFSP e le direttive del Cantone Argovia. La sola parentela non dà diritto a ricevere informazioni.",
+    "en": "Only with the explicit consent of the client. The FOPH and the requirements of the canton of Aargau state this. Being a relative alone does not entitle anyone to information."
+   }
+  },
+  {
+   "de_quelle": "Wer entscheidet, wenn eine Person nicht mehr urteilsfähig ist?",
+   "frage": {
+    "fr": "Qui décide lorsqu'une personne n'est plus capable de discernement ?",
+    "it": "Chi decide quando una persona non è più capace di discernimento?",
+    "en": "Who decides when a person no longer has capacity?"
+   },
+   "antwort": {
+    "fr": "Dans ce cas, c'est la personne habilitée à la représenter selon l'art. 378 CC qui décide. La représentation devrait être documentée, afin que les collaborateurs sachent qui peut recevoir des renseignements.",
+    "it": "In tal caso decide la persona con diritto di rappresentanza secondo l'art. 378 CC. La rappresentanza dovrebbe essere documentata, affinché i collaboratori sappiano chi può ricevere informazioni.",
+    "en": "Then the person entitled to represent them under Art. 378 of the Swiss Civil Code decides. The representation should be documented so that staff know who may receive information."
+   }
+  },
+  {
+   "de_quelle": "Gilt das Berufsgeheimnis auch für Betreuung und Administration?",
+   "frage": {
+    "fr": "Le secret professionnel s'applique-t-il aussi à l'accompagnement et à l'administration ?",
+    "it": "Il segreto professionale vale anche per l'assistenza e l'amministrazione?",
+    "en": "Does professional secrecy also apply to support staff and administration?"
+   },
+   "antwort": {
+    "fr": "L'art. 321 CP couvre le personnel soignant et ses auxiliaires. Peuvent en faire partie les collaborateurs de l'accompagnement et de l'administration qui traitent des informations confidentielles sur mandat du personnel spécialisé. Dans le canton d'Argovie, les collaborateurs des soins à domicile sont en outre soumis à une obligation particulière de secret professionnel.",
+    "it": "L'art. 321 CP riguarda il personale infermieristico e i suoi ausiliari. Ne possono far parte anche i collaboratori dell'assistenza e dell'amministrazione che lavorano con informazioni confidenziali su incarico del personale specializzato. Nel Cantone Argovia i collaboratori Spitex sono inoltre soggetti a un particolare obbligo del segreto professionale.",
+    "en": "Art. 321 of the Swiss Criminal Code covers nursing professionals and their assistants. This can include staff in support and administration who work with confidential information on behalf of the professionals. In the canton of Aargau, home care staff are also subject to a special professional duty of confidentiality."
+   }
+  },
+  {
+   "de_quelle": "Gilt für uns das Bundesrecht oder kantonales Datenschutzrecht?",
+   "frage": {
+    "fr": "Le droit fédéral ou le droit cantonal de la protection des données s'applique-t-il à nous ?",
+    "it": "Per noi vale il diritto federale o il diritto cantonale sulla protezione dei dati?",
+    "en": "Does federal law or cantonal data protection law apply to us?"
+   },
+   "antwort": {
+    "fr": "Cela dépend du canton et de l'organisme responsable. Pour nous, seul le canton d'Argovie est documenté : la loi cantonale s'y applique, à côté de la LPD, aux organisations de soins à domicile qui assument une tâche publique. Pour les autres cas, clarifiez la question avec le service cantonal de protection des données ou un spécialiste.",
+    "it": "Dipende dal cantone e dall'ente responsabile. Per noi è documentato solo il Cantone Argovia: lì per le organizzazioni Spitex con un compito pubblico vale la legge cantonale accanto alla LPD. Per gli altri casi chiarisca la questione con l'ufficio cantonale per la protezione dei dati o con uno specialista.",
+    "en": "That depends on the canton and the sponsoring body. We only have evidence for the canton of Aargau: there, cantonal law applies alongside the FADP to home care organisations with a public mandate. For other cases, clarify this with the cantonal data protection office or a specialist."
+   }
+  },
+  {
+   "de_quelle": "Wie lange müssen wir Unterlagen aufbewahren?",
+   "frage": {
+    "fr": "Combien de temps devons-nous conserver les documents ?",
+    "it": "Per quanto tempo dobbiamo conservare i documenti?",
+    "en": "How long must we keep records?"
+   },
+   "antwort": {
+    "fr": "Les délais de conservation sont réglés par les cantons et diffèrent. C'est pourquoi nous n'indiquons délibérément aucun délai général. Ce sont les prescriptions de votre canton qui font foi.",
+    "it": "I termini di conservazione sono disciplinati a livello cantonale e sono diversi. Per questo non indichiamo volutamente un termine generale. Fanno stato le direttive del suo cantone.",
+    "en": "Retention periods are set by the cantons and vary. That is why we deliberately give no general period. Your canton's requirements are what count."
+   }
+  }
+ ],
+ "weitere": [
+  "besichtigung-pflegeheim",
+  "arbeitszeit-pflege",
+  "abrechnung-vorpruefung",
+  "website-chatbot"
+ ],
+ "weitere_namen": {
+  "besichtigung-pflegeheim": {
+   "fr": "Visites et entretiens d'information",
+   "it": "Visite e colloqui informativi",
+   "en": "Viewings and information meetings"
+  },
+  "arbeitszeit-pflege": {
+   "fr": "Saisie du temps de travail pour EMS et soins à domicile",
+   "it": "Rilevazione delle ore di lavoro per case di cura e Spitex",
+   "en": "Working time recording for care homes and home care"
+  },
+  "abrechnung-vorpruefung": {
+   "fr": "Contrôle préalable de la facturation des prestations",
+   "it": "Verifica preliminare della fatturazione delle prestazioni",
+   "en": "Pre-check of service billing"
+  },
+  "website-chatbot": {
+   "fr": "Chatbot pour site web",
+   "it": "Chatbot per il sito",
+   "en": "Website chatbot"
+  }
+ }
+}

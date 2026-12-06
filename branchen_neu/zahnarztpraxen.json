@@ -1,0 +1,480 @@
+{
+ "aufbau": 2,
+ "allgemein": {
+  "b.anfrage.lead": {
+   "de": "Schreiben Sie uns, welche Praxissoftware Sie nutzen und was Sie heute von Hand machen. Wir antworten per E-Mail mit einem Vorschlag und dem verbindlichen Preis. Die Anfrage ist unverbindlich.",
+   "fr": "Indiquez-nous le logiciel de cabinet que vous utilisez et ce que vous faites aujourd'hui à la main. Nous répondons par e-mail avec une proposition et le prix ferme. La demande est sans engagement.",
+   "it": "Ci scriva quale software per studio usa e cosa fa oggi a mano. Rispondiamo per e-mail con una proposta e il prezzo vincolante. La richiesta è senza impegno.",
+   "en": "Tell us which practice software you use and what you do by hand today. We reply by e-mail with a proposal and the binding price. The enquiry is non-binding."
+  },
+  "anf.org": {
+   "de": "Praxis",
+   "fr": "Cabinet",
+   "it": "Studio",
+   "en": "Practice"
+  }
+ },
+ "meta": {
+  "fr": {
+   "title": "Cabinets dentaires : demandes de rendez-vous préparées | Meyssens",
+   "desc": "Les demandes de rendez-vous arrivent par formulaire, la réponse est prête sous forme de brouillon. Votre équipe choisit le rendez-vous et valide. Mise en place dès CHF 4'500."
+  },
+  "it": {
+   "title": "Studi dentistici: richieste di appuntamento preparate | Meyssens",
+   "desc": "Le richieste di appuntamento arrivano tramite modulo, la risposta è pronta come bozza. Il suo team sceglie l'appuntamento e approva. Configurazione da CHF 4'500."
+  },
+  "en": {
+   "title": "Dental practices: appointment requests prepared | Meyssens",
+   "desc": "Appointment requests arrive through a form and the reply is ready as a draft. Your team picks the slot and approves. Setup from CHF 4,500."
+  }
+ },
+ "name": {
+  "de": "Zahnarztpraxen",
+  "fr": "Cabinets dentaires",
+  "it": "Studi dentistici",
+  "en": "Dental practices"
+ },
+ "chip": {
+  "de": "Für Zahnarztpraxen und Praxisteams",
+  "fr": "Pour cabinets dentaires et équipes de cabinet",
+  "it": "Per studi dentistici e team di studio",
+  "en": "For dental practices and practice teams"
+ },
+ "h1": {
+  "de": "Terminanfragen kommen geordnet an, auch wenn niemand ans Telefon kann.",
+  "fr": "Les demandes de rendez-vous arrivent en ordre, même quand personne ne peut répondre au téléphone.",
+  "it": "Le richieste di appuntamento arrivano in ordine, anche quando nessuno può rispondere al telefono.",
+  "en": "Appointment requests arrive in order, even when nobody can get to the phone."
+ },
+ "nutzen": {
+  "de": "Patientinnen und Patienten fragen online einen Termin an. Die Antwort liegt als Entwurf bereit, die MPA setzt den Termin ein und gibt sie frei.",
+  "fr": "Les patientes et patients demandent un rendez-vous en ligne. La réponse est prête sous forme de brouillon ; l'assistante y inscrit le rendez-vous et la valide.",
+  "it": "Le pazienti e i pazienti chiedono un appuntamento online. La risposta è pronta come bozza; l'assistente inserisce l'appuntamento e la approva.",
+  "en": "Patients request an appointment online. The reply is ready as a draft; the practice assistant fills in the slot and approves it."
+ },
+ "fluss": {
+  "aria": {
+   "de": "Beispiel mit erfundenen Daten: Eine Patientin fragt online eine Kontrolle an, die Bestätigung wird als Entwurf vorbereitet, die MPA setzt Dienstag, 09.30 Uhr, ein und gibt frei, und der Termin ist bestätigt.",
+   "fr": "Exemple avec des données fictives : une patiente demande un contrôle en ligne, la confirmation est préparée sous forme de brouillon, l'assistante inscrit mardi à 9 h 30 et valide, et le rendez-vous est confirmé.",
+   "it": "Esempio con dati inventati: una paziente chiede online un controllo, la conferma viene preparata come bozza, l'assistente inserisce martedì alle 9.30 e approva, e l'appuntamento è confermato.",
+   "en": "Example with made-up data: a patient requests a check-up online, the confirmation is prepared as a draft, the assistant fills in Tuesday at 9.30 and approves, and the appointment is confirmed."
+  },
+  "schritte": [
+   {
+    "titel": {
+     "de": "Anfrage eingegangen",
+     "fr": "Demande reçue",
+     "it": "Richiesta ricevuta",
+     "en": "Request received"
+    },
+    "text": {
+     "de": "Andrea Muster: Kontrolle, Dienstag vormittags",
+     "fr": "Andrea Muster : contrôle, mardi matin",
+     "it": "Andrea Muster: controllo, martedì mattina",
+     "en": "Andrea Muster: check-up, Tuesday morning"
+    }
+   },
+   {
+    "titel": {
+     "de": "Antwort vorbereitet",
+     "fr": "Réponse préparée",
+     "it": "Risposta preparata",
+     "en": "Reply prepared"
+    },
+    "text": {
+     "de": "«Gerne bestätigen wir Ihre Kontrolle am …»",
+     "fr": "« Nous vous confirmons volontiers votre contrôle le … »",
+     "it": "«Le confermiamo volentieri il controllo il …»",
+     "en": "“We are pleased to confirm your check-up on …”"
+    }
+   },
+   {
+    "titel": {
+     "de": "Termin eingesetzt",
+     "fr": "Rendez-vous inscrit",
+     "it": "Appuntamento inserito",
+     "en": "Slot filled in"
+    },
+    "text": {
+     "de": "Die MPA wählt Dienstag, 09.30 Uhr, und gibt frei",
+     "fr": "L'assistante choisit mardi, 9 h 30, et valide",
+     "it": "L'assistente sceglie martedì, ore 9.30, e approva",
+     "en": "The assistant picks Tuesday, 9.30, and approves"
+    }
+   },
+   {
+    "titel": {
+     "de": "Termin bestätigt",
+     "fr": "Rendez-vous confirmé",
+     "it": "Appuntamento confermato",
+     "en": "Appointment confirmed"
+    },
+    "text": {
+     "de": "Dienstag, 09.30 Uhr, steht in der Praxisagenda",
+     "fr": "Mardi, 9 h 30, inscrit à l'agenda du cabinet",
+     "it": "Martedì, ore 9.30, nell'agenda dello studio",
+     "en": "Tuesday, 9.30, in the practice diary"
+    }
+   }
+  ]
+ },
+ "karten": [
+  {
+   "titel": {
+    "de": "Weniger Telefon am Stuhl",
+    "fr": "Moins de téléphone pendant les soins",
+    "it": "Meno telefonate durante le cure",
+    "en": "Fewer calls during treatment"
+   },
+   "text": {
+    "de": "Terminwünsche kommen über ein kurzes Formular mit festen Feldern wie Kontrolle oder Dentalhygiene. Bei Schmerzen oder nach einem Unfall verweist es auf Ihre Telefonnummer.",
+    "fr": "Les souhaits de rendez-vous arrivent par un court formulaire avec des champs fixes comme contrôle ou hygiène dentaire. En cas de douleurs ou après un accident, il renvoie à votre numéro de téléphone.",
+    "it": "Le richieste di appuntamento arrivano tramite un breve modulo con campi fissi come controllo o igiene dentale. In caso di dolori o dopo un infortunio rimanda al suo numero di telefono.",
+    "en": "Appointment wishes come in through a short form with fixed fields such as check-up or dental hygiene. For pain or after an accident, it points to your phone number."
+   }
+  },
+  {
+   "titel": {
+    "de": "Nichts geht ohne Freigabe hinaus",
+    "fr": "Rien ne part sans validation",
+    "it": "Nulla parte senza approvazione",
+    "en": "Nothing goes out without approval"
+   },
+   "text": {
+    "de": "Bestätigungen und Nachfass-Nachrichten liegen als Entwurf bereit. Die MPA wählt den Termin, prüft jede Nachricht und schickt sie selbst ab. Ihre Praxissoftware bleibt, wie sie ist.",
+    "fr": "Les confirmations et les relances sont prêtes sous forme de brouillon. L'assistante choisit le rendez-vous, relit chaque message et l'envoie elle-même. Votre logiciel de cabinet reste tel quel.",
+    "it": "Conferme e solleciti sono pronti come bozza. L'assistente sceglie l'appuntamento, controlla ogni messaggio e lo invia lei stessa. Il suo software per studio resta com'è.",
+    "en": "Confirmations and follow-ups are ready as drafts. The assistant picks the slot, checks every message and sends it herself. Your practice software stays as it is."
+   }
+  },
+  {
+   "titel": {
+    "de": "Nur die nötigen Angaben",
+    "fr": "Seulement les données nécessaires",
+    "it": "Solo i dati necessari",
+    "en": "Only the data that is needed"
+   },
+   "text": {
+    "de": "Das Formular hat bewusst kein Feld für Beschwerden. Externe Dienstleister arbeiten nur mit einem Vertrag zur Auftragsbearbeitung mit.",
+    "fr": "Le formulaire n'a volontairement pas de champ pour les symptômes. Les prestataires externes n'interviennent qu'avec un contrat de sous-traitance.",
+    "it": "Il modulo non ha volutamente un campo per i disturbi. I fornitori esterni collaborano solo con un contratto di elaborazione su mandato.",
+    "en": "The form deliberately has no field for symptoms. External service providers only take part under a data processing agreement."
+   },
+   "fachwort": {
+    "de": "Auftragsbearbeitung: Ein Dienstleister bearbeitet Daten in Ihrem Auftrag; nach Art. 9 DSG nur, wenn keine Geheimhaltungspflicht entgegensteht.",
+    "fr": "Sous-traitance : un prestataire traite des données sur votre mandat ; selon l'art. 9 LPD, seulement si aucune obligation de secret ne s'y oppose.",
+    "it": "Elaborazione su mandato: un fornitore tratta dati per suo conto; secondo l'art. 9 LPD solo se non vi si oppone alcun obbligo di segretezza.",
+    "en": "Data processing on your behalf: a provider handles data for you; under Art. 9 FADP only if no duty of confidentiality prevents it."
+   }
+  }
+ ],
+ "ablaeufe": [
+  {
+   "id": "terminanfrage",
+   "paket": true,
+   "titel": {
+    "de": "Terminanfrage: Antwort als Entwurf, Termin von der MPA",
+    "fr": "Demande de rendez-vous : réponse en brouillon, rendez-vous fixé par l'assistante",
+    "it": "Richiesta di appuntamento: risposta in bozza, appuntamento fissato dall'assistente",
+    "en": "Appointment request: reply as a draft, slot set by the assistant"
+   },
+   "schritte": [
+    {
+     "de": "Anfragen aus Formular und Praxispostfach an einem Ort",
+     "fr": "Demandes du formulaire et de la boîte e-mail du cabinet au même endroit",
+     "it": "Richieste dal modulo e dalla casella e-mail dello studio in un unico posto",
+     "en": "Requests from the form and the practice inbox in one place"
+    },
+    {
+     "de": "Entwurf für die Bestätigung mit Ihren Praxisangaben",
+     "fr": "Brouillon de confirmation avec les informations de votre cabinet",
+     "it": "Bozza di conferma con i dati del suo studio",
+     "en": "Draft confirmation with your practice details"
+    },
+    {
+     "de": "Die MPA wählt den Termin und gibt die Antwort frei",
+     "fr": "L'assistante choisit le rendez-vous et valide la réponse",
+     "it": "L'assistente sceglie l'appuntamento e approva la risposta",
+     "en": "The assistant picks the slot and approves the reply"
+    },
+    {
+     "de": "Termin bestätigt; ohne Rückmeldung liegt ein Nachfass-Entwurf bereit",
+     "fr": "Rendez-vous confirmé ; sans réponse, une relance est prête en brouillon",
+     "it": "Appuntamento confermato; senza risposta è pronta una bozza di sollecito",
+     "en": "Slot confirmed; if there is no reply, a follow-up draft is ready"
+    }
+   ],
+   "beispiel": {
+    "de": "Frau Beispiel wählt «Dentalhygiene» und «Donnerstag nachmittags», die MPA setzt 14.00 Uhr ein und schickt die Bestätigung ab.",
+    "fr": "Mme Exemple choisit « hygiène dentaire » et « jeudi après-midi », l'assistante inscrit 14 h 00 et envoie la confirmation.",
+    "it": "La signora Esempio sceglie «igiene dentale» e «giovedì pomeriggio», l'assistente inserisce le 14.00 e invia la conferma.",
+    "en": "Ms Example chooses “dental hygiene” and “Thursday afternoon”; the assistant fills in 14.00 and sends the confirmation."
+   }
+  },
+  {
+   "id": "laborauftrag",
+   "titel": {
+    "de": "Laborarbeiten und Material im Blick",
+    "fr": "Travaux de laboratoire et matériel sous contrôle",
+    "it": "Lavori di laboratorio e materiale sotto controllo",
+    "en": "Lab work and supplies at a glance"
+   },
+   "schritte": [
+    {
+     "de": "Auftrag aus der Vorlage des Labors, mit Fall-Nummer statt Namen",
+     "fr": "Ordre tiré du modèle du laboratoire, avec un numéro de cas au lieu du nom",
+     "it": "Ordine dal modello del laboratorio, con numero di caso invece del nome",
+     "en": "Order from the lab's template, with a case number instead of the name"
+    },
+    {
+     "de": "Lieferdatum gesetzt, Entwurf angelegt, offene Aufträge in einer Liste",
+     "fr": "Date de livraison fixée, brouillon créé, ordres ouverts dans une liste",
+     "it": "Data di consegna fissata, bozza creata, ordini aperti in un elenco",
+     "en": "Delivery date set, draft created, open orders in one list"
+    },
+    {
+     "de": "Den Inhalt bestimmt der Zahnarzt, die MPA prüft und schickt ab",
+     "fr": "Le dentiste fixe le contenu, l'assistante vérifie et envoie",
+     "it": "Il contenuto lo decide il dentista, l'assistente controlla e invia",
+     "en": "The dentist decides the content; the assistant checks and sends"
+    },
+    {
+     "de": "Fehlt die Arbeit kurz vor dem Termin, kommt eine Erinnerung",
+     "fr": "Si le travail manque peu avant le rendez-vous, un rappel arrive",
+     "it": "Se il lavoro manca poco prima dell'appuntamento, arriva un promemoria",
+     "en": "If the work is missing shortly before the appointment, a reminder comes"
+    }
+   ],
+   "beispiel": {
+    "de": "Fall 2026-118, Krone bei der Muster Dentallabor GmbH, Lieferung bis 12.03.: am 10.03. noch nicht da, die Praxis wird erinnert.",
+    "fr": "Cas 2026-118, couronne chez Muster Dentallabor GmbH, livraison au 12.03 : pas encore arrivée le 10.03, le cabinet reçoit un rappel.",
+    "it": "Caso 2026-118, corona presso Muster Dentallabor GmbH, consegna entro il 12.03: il 10.03 non è ancora arrivata, lo studio riceve un promemoria.",
+    "en": "Case 2026-118, crown from Muster Dentallabor GmbH, due by 12 March: not there on 10 March, so the practice gets a reminder."
+   }
+  },
+  {
+   "id": "recall",
+   "titel": {
+    "de": "Erinnerung und Recall, nur mit Einwilligung",
+    "fr": "Rappel et recall, uniquement avec consentement",
+    "it": "Promemoria e richiamo, solo con consenso",
+    "en": "Reminders and recall, only with consent"
+   },
+   "schritte": [
+    {
+     "de": "Anstehende Termine und fällige Kontrollen aus der Praxissoftware",
+     "fr": "Rendez-vous à venir et contrôles dus tirés du logiciel de cabinet",
+     "it": "Appuntamenti imminenti e controlli in scadenza dal software per studio",
+     "en": "Upcoming appointments and due check-ups from the practice software"
+    },
+    {
+     "de": "Entwürfe nur bei Einwilligung, ohne Diagnose oder Behandlung",
+     "fr": "Brouillons seulement avec consentement, sans diagnostic ni traitement",
+     "it": "Bozze solo con consenso, senza diagnosi né trattamento",
+     "en": "Drafts only with consent, with no diagnosis or treatment"
+    },
+    {
+     "de": "Die MPA prüft die Liste, streicht Einträge und gibt frei",
+     "fr": "L'assistante vérifie la liste, supprime des entrées et valide",
+     "it": "L'assistente controlla l'elenco, elimina voci e approva",
+     "en": "The assistant checks the list, removes entries and approves"
+    },
+    {
+     "de": "Ohne Einwilligung: separate Liste für den Anruf durch die MPA",
+     "fr": "Sans consentement : liste séparée pour l'appel de l'assistante",
+     "it": "Senza consenso: elenco separato per la telefonata dell'assistente",
+     "en": "Without consent: a separate list for the assistant to phone"
+    }
+   ],
+   "beispiel": {
+    "de": "Kontrolle im März fällig: Herr Muster hat per SMS eingewilligt, die MPA gibt den Recall mit Weg zur Terminanfrage frei.",
+    "fr": "Contrôle dû en mars : M. Muster a consenti aux SMS, l'assistante valide le recall avec un lien vers la demande de rendez-vous.",
+    "it": "Controllo in scadenza a marzo: il signor Muster ha acconsentito agli SMS, l'assistente approva il richiamo con il link alla richiesta di appuntamento.",
+    "en": "Check-up due in March: Mr Muster has consented to texts, so the assistant approves the recall with a link to the appointment request."
+   }
+  }
+ ],
+ "paket_leistungen": [
+  {
+   "titel": {
+    "de": "Anfragen sammeln",
+    "fr": "Collecter les demandes",
+    "it": "Raccogliere le richieste",
+    "en": "Collecting requests"
+   },
+   "text": {
+    "de": "Terminanfragen aus Formular und Praxispostfach an einem Ort, nach Art des Termins sortiert.",
+    "fr": "Demandes de rendez-vous du formulaire et de la boîte e-mail au même endroit, triées par type de rendez-vous.",
+    "it": "Richieste di appuntamento dal modulo e dalla casella e-mail in un unico posto, ordinate per tipo di appuntamento.",
+    "en": "Appointment requests from the form and the practice inbox in one place, sorted by type of appointment."
+   }
+  },
+  {
+   "titel": {
+    "de": "Antwort in Minuten",
+    "fr": "Réponse en quelques minutes",
+    "it": "Risposta in pochi minuti",
+    "en": "Reply in minutes"
+   },
+   "text": {
+    "de": "Entwurf für die Bestätigung mit Ihren Praxisangaben, bereit für die MPA.",
+    "fr": "Brouillon de confirmation avec les informations de votre cabinet, prêt pour l'assistante.",
+    "it": "Bozza di conferma con i dati del suo studio, pronta per l'assistente.",
+    "en": "Draft confirmation with your practice details, ready for the assistant."
+   }
+  },
+  {
+   "titel": {
+    "de": "Nachfassen",
+    "fr": "Relance",
+    "it": "Sollecito",
+    "en": "Follow-up"
+   },
+   "text": {
+    "de": "Bleibt eine Rückmeldung aus, liegt nach Tagen, die Sie festlegen, ein Entwurf bereit.",
+    "fr": "Sans réponse, un brouillon de relance est prêt après le nombre de jours que vous fixez.",
+    "it": "Se manca una risposta, dopo i giorni che Lei stabilisce è pronta una bozza.",
+    "en": "If there is no reply, a draft is ready after the number of days you set."
+   }
+  },
+  {
+   "titel": {
+    "de": "Termin",
+    "fr": "Rendez-vous",
+    "it": "Appuntamento",
+    "en": "Appointment"
+   },
+   "text": {
+    "de": "Freie Zeiten aus Ihrem Kalender; die MPA bestätigt und trägt den Termin selbst ein.",
+    "fr": "Des créneaux libres de votre agenda ; l'assistante confirme et inscrit elle-même le rendez-vous.",
+    "it": "Orari liberi dalla sua agenda; l'assistente conferma e inserisce lei stessa l'appuntamento.",
+    "en": "Free times from your calendar; the assistant confirms and enters the appointment herself."
+   }
+  }
+ ],
+ "paket_titel": {
+  "de": "Das Paket für Ihre Zahnarztpraxis",
+  "fr": "Le forfait pour votre cabinet dentaire",
+  "it": "Il pacchetto per il suo studio dentistico",
+  "en": "The package for your dental practice"
+ },
+ "paket_name": {
+  "de": "Anfragen",
+  "fr": "Demandes",
+  "it": "Richieste",
+  "en": "Enquiries"
+ },
+ "paket_link": {
+  "de": "Paket im Detail ansehen",
+  "fr": "Voir le forfait en détail (en allemand)",
+  "it": "Vedere il pacchetto in dettaglio (in tedesco)",
+  "en": "See the package in detail (in German)"
+ },
+ "kurzantwort": {
+  "de_quelle": "Ja: Eine Zahnarztpraxis kann Terminanfragen, Labor- und Materialbestellungen und Antworten auf Telefon und E-Mail digital vorbereiten lassen, wenn die Praxis jede Nachricht selbst freigibt und externe Dienstleister nur mit einem Vertrag nach Art. 9 DSG eingebunden sind, dem keine Geheimhaltungspflicht entgegensteht. Meyssens richtet dafür die Online-Terminanfrage, die Bestellungen und Textbausteine ein, später auch Terminerinnerung und Recall mit Einwilligung; automatisch versendet wird nichts. Das Berufsgeheimnis nach Art. 321 StGB gilt dabei auch für die Praxisassistenz.",
+  "fr": "Oui : un cabinet dentaire peut faire préparer numériquement les demandes de rendez-vous, les commandes au laboratoire et de matériel ainsi que les réponses au téléphone et par e-mail, à condition que le cabinet valide lui-même chaque message et que les prestataires externes ne soient impliqués qu'avec un contrat selon l'art. 9 LPD auquel aucune obligation de secret ne s'oppose. Meyssens met en place à cet effet la demande de rendez-vous en ligne, les commandes et les modèles de texte, plus tard aussi le rappel de rendez-vous et le recall avec consentement ; rien n'est envoyé automatiquement. Le secret professionnel selon l'art. 321 CP s'applique aussi à l'assistance du cabinet.",
+  "it": "Sì: uno studio dentistico può far preparare in digitale le richieste di appuntamento, le ordinazioni al laboratorio e di materiale e le risposte al telefono e per e-mail, se lo studio approva personalmente ogni messaggio e i fornitori esterni sono coinvolti solo con un contratto secondo l'art. 9 LPD a cui non si oppone alcun obbligo di segretezza. Meyssens configura a tal fine la richiesta di appuntamento online, le ordinazioni e i testi standard, in seguito anche il promemoria degli appuntamenti e il richiamo (recall) con consenso; nulla viene inviato automaticamente. Il segreto professionale secondo l'art. 321 CP vale anche per l'assistenza di studio.",
+  "en": "Yes: a dental practice can have appointment requests, lab and material orders and replies by phone and e-mail prepared digitally, provided the practice approves every message itself and external service providers are only involved under a contract as per Art. 9 FADP that no duty of confidentiality stands against. For this, Meyssens sets up the online appointment request, the orders and text templates, later also appointment reminders and recall with consent; nothing is sent automatically. Professional secrecy under Art. 321 of the Swiss Criminal Code also applies to the practice assistants."
+ },
+ "preis_text": {
+  "de_quelle": "Passendes Paket «Anfragen». Einrichtung ab CHF 4'500, Betrieb ab CHF 390 pro Monat, Mindestlaufzeit 3 Monate, danach monatlich kündbar. Weitere Bausteine nach Aufwand, Richtwert auf Anfrage.",
+  "fr": "Forfait adapté « Demandes ». Mise en place dès %(einr)s, exploitation dès %(monat)s par mois, durée minimale de 3 mois, puis résiliable chaque mois. Autres modules selon l'effort, estimation sur demande.",
+  "it": "Pacchetto adatto «Richieste». Configurazione da %(einr)s, esercizio da %(monat)s al mese, durata minima 3 mesi, poi disdicibile ogni mese. Altri moduli secondo l'impegno, valore indicativo su richiesta.",
+  "en": "Suitable package “Enquiries”. Setup from %(einr)s, running costs from %(monat)s per month, minimum term 3 months, then cancellable monthly. Other building blocks priced by effort, guide price on request."
+ },
+ "faq": [
+  {
+   "de_quelle": "Gilt das Berufsgeheimnis auch für die Praxisassistenz?",
+   "frage": {
+    "fr": "Le secret professionnel s'applique-t-il aussi à l'assistance du cabinet ?",
+    "it": "Il segreto professionale vale anche per l'assistenza di studio?",
+    "en": "Does professional secrecy also apply to the practice assistants?"
+   },
+   "antwort": {
+    "fr": "Oui. L'art. 321 CP vise, outre les dentistes, aussi leurs auxiliaires. En font partie l'assistance dentaire, le secrétariat et la comptabilité, dans la mesure où ils prennent connaissance de secrets de patients dans leur travail.",
+    "it": "Sì. L'art. 321 CP comprende, oltre alle e ai dentisti, anche i loro ausiliari. Ne fanno parte l'assistenza dentale, la segreteria e la contabilità, nella misura in cui nel loro lavoro vengono a conoscenza di segreti dei pazienti.",
+    "en": "Yes. Besides dentists, Art. 321 of the Swiss Criminal Code also covers their auxiliary staff. This includes dental assistants, the secretariat and accounting, insofar as they learn of patient secrets in their work."
+   }
+  },
+  {
+   "de_quelle": "Darf ich externe Dienstleister mit Patientendaten beauftragen?",
+   "frage": {
+    "fr": "Puis-je confier des données de patients à des prestataires externes ?",
+    "it": "Posso incaricare fornitori esterni con dati dei pazienti?",
+    "en": "May I engage external service providers with patient data?"
+   },
+   "antwort": {
+    "fr": "Seulement sous conditions. Selon l'art. 9 LPD, la sous-traitance n'est admise que si aucune obligation de secret ne s'y oppose. Le guide de la FMH exige un contrat qui règle concrètement la prestation principale, les types de données et les mesures techniques. Un simple accord de confidentialité ne suffit pas. Il convient de faire vérifier juridiquement si le secret professionnel permet une externalisation donnée.",
+    "it": "Solo a determinate condizioni. Secondo l'art. 9 LPD l'elaborazione su mandato è ammessa solo se non vi si oppone alcun obbligo di segretezza. La guida della FMH richiede un contratto che regoli concretamente la prestazione principale, i tipi di dati e le misure tecniche. Un semplice accordo di riservatezza non basta. Se il segreto professionale consente una determinata esternalizzazione dovrebbe essere verificato giuridicamente.",
+    "en": "Only under certain conditions. Under Art. 9 FADP, processing on your behalf is only permitted if no duty of confidentiality stands against it. The FMH guide requires a contract that specifically governs the main service, the types of data and the technical measures. A mere non-disclosure agreement is not enough. Whether professional secrecy permits a particular outsourcing should be checked by a lawyer."
+   }
+  },
+  {
+   "de_quelle": "Muss ein Chatbot sagen, dass er eine Maschine ist?",
+   "frage": {
+    "fr": "Un chatbot doit-il dire qu'il est une machine ?",
+    "it": "Un chatbot deve dire di essere una macchina?",
+    "en": "Does a chatbot have to say that it is a machine?"
+   },
+   "antwort": {
+    "fr": "Selon le PFPDT, oui. La loi sur la protection des données s'applique directement aux applications d'IA, et les utilisateurs doivent savoir qu'ils communiquent avec une machine.",
+    "it": "Secondo l'IFPDT sì. La legge sulla protezione dei dati si applica direttamente alle applicazioni di IA, e gli utenti devono sapere che comunicano con una macchina.",
+    "en": "According to the FDPIC, yes. The Data Protection Act applies directly to AI applications, and users should know that they are communicating with a machine."
+   }
+  },
+  {
+   "de_quelle": "Dürfen Daten in die USA oder in eine ausländische Cloud?",
+   "frage": {
+    "fr": "Les données peuvent-elles aller aux États-Unis ou dans un cloud étranger ?",
+    "it": "I dati possono andare negli Stati Uniti o in un cloud estero?",
+    "en": "May data go to the USA or to a foreign cloud?"
+   },
+   "antwort": {
+    "fr": "Du point de vue de la protection des données, l'art. 16 LPD exige une protection adéquate dans l'État de destination ou des garanties appropriées. Pour les États-Unis, une protection adéquate s'applique depuis le 15 septembre 2024 aux entreprises certifiées selon le Swiss-US Data Privacy Framework. Cela ne répond pas à la question de savoir si le secret professionnel permet une externalisation à l'étranger ; celle-ci doit être examinée juridiquement à part.",
+    "it": "Dal punto di vista della protezione dei dati, l'art. 16 LPD richiede una protezione adeguata nello Stato di destinazione o garanzie appropriate. Per gli Stati Uniti dal 15 settembre 2024 vale una protezione adeguata per le aziende certificate secondo lo Swiss-US Data Privacy Framework. Se il segreto professionale consenta un'esternalizzazione all'estero non è con ciò chiarito e deve essere verificato giuridicamente a parte.",
+    "en": "In data protection terms, Art. 16 FADP requires adequate protection in the destination country or suitable safeguards. For the USA, adequate protection has applied since 15 September 2024 to companies certified under the Swiss-US Data Privacy Framework. This does not answer whether professional secrecy permits outsourcing abroad; that must be checked legally on its own."
+   }
+  },
+  {
+   "de_quelle": "Was droht bei Verstössen?",
+   "frage": {
+    "fr": "Quels sont les risques en cas d'infraction ?",
+    "it": "Che cosa si rischia in caso di violazione?",
+    "en": "What are the penalties for breaches?"
+   },
+   "antwort": {
+    "fr": "Une violation du secret professionnel peut être punie d'une peine privative de liberté de trois ans au plus ou d'une peine pécuniaire ; elle n'est poursuivie que sur plainte. Les violations intentionnelles des obligations en matière de sous-traitance sont punissables sur plainte selon l'art. 61 let. b LPD d'une amende allant jusqu'à CHF 250'000.",
+    "it": "Una violazione del segreto professionale può essere punita con una pena detentiva fino a tre anni o con una pena pecuniaria; è perseguita solo a querela di parte. Le violazioni intenzionali degli obblighi in materia di elaborazione su mandato sono punibili a querela secondo l'art. 61 lett. b LPD con una multa fino a CHF 250'000.",
+    "en": "A breach of professional secrecy can be punished with imprisonment of up to three years or a monetary penalty; it is only prosecuted on complaint. Intentional breaches of the duties for processing on behalf of others are punishable on complaint under Art. 61 let. b FADP with a fine of up to CHF 250,000."
+   }
+  }
+ ],
+ "weitere": [
+  "online-terminanfrage-zahnarztpraxis",
+  "laborauftrag-zahnarztpraxis",
+  "terminerinnerung-recall-zahnarztpraxis",
+  "praxis-textbausteine"
+ ],
+ "weitere_namen": {
+  "online-terminanfrage-zahnarztpraxis": {
+   "fr": "Demande de rendez-vous en ligne pour cabinets dentaires",
+   "it": "Richiesta di appuntamento online per studi dentistici",
+   "en": "Online appointment request for dental practices"
+  },
+  "laborauftrag-zahnarztpraxis": {
+   "fr": "Commande au laboratoire et de matériel",
+   "it": "Ordinazione al laboratorio e di materiale",
+   "en": "Lab and material orders"
+  },
+  "terminerinnerung-recall-zahnarztpraxis": {
+   "fr": "Rappel de rendez-vous et recall pour cabinets dentaires",
+   "it": "Promemoria appuntamenti e richiamo per studi dentistici",
+   "en": "Appointment reminders and recall for dental practices"
+  },
+  "praxis-textbausteine": {
+   "fr": "Modèles de texte pour le téléphone et l'e-mail du cabinet",
+   "it": "Testi standard per telefono ed e-mail dello studio",
+   "en": "Text templates for practice phone and e-mail"
+  }
+ }
+}

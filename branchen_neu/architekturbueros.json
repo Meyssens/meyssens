@@ -1,0 +1,481 @@
+{
+ "aufbau": 2,
+ "allgemein": {
+  "b.anfrage.lead": {
+   "de": "Schreiben Sie uns, welche Software Sie für Projekte, Stunden und Rechnungen nutzen und was Sie heute von Hand machen. Wir antworten per E-Mail mit einem Vorschlag und dem verbindlichen Preis. Die Anfrage ist unverbindlich.",
+   "fr": "Indiquez-nous le logiciel que vous utilisez pour les projets, les heures et les factures, et ce que vous faites aujourd'hui à la main. Nous répondons par e-mail avec une proposition et le prix ferme. La demande est sans engagement.",
+   "it": "Ci scriva quale software usa per progetti, ore e fatture e cosa fa oggi a mano. Rispondiamo per e-mail con una proposta e il prezzo vincolante. La richiesta è senza impegno.",
+   "en": "Tell us which software you use for projects, hours and invoices and what you do by hand today. We reply by e-mail with a proposal and the binding price. The enquiry is non-binding."
+  },
+  "anf.org": {
+   "de": "Büro",
+   "fr": "Bureau",
+   "it": "Studio",
+   "en": "Practice"
+  }
+ },
+ "meta": {
+  "fr": {
+   "title": "Bureaux d'architecture : répondre vite aux maîtres d'ouvrage | Meyssens",
+   "desc": "Les demandes de maîtres d'ouvrage et de prospects reçoivent en quelques minutes un projet de réponse, la relance et la prise de rendez-vous sont préparées. Vous validez. Mise en place dès CHF 4'500."
+  },
+  "it": {
+   "title": "Studi di architettura: rispondere in fretta ai committenti | Meyssens",
+   "desc": "Le richieste di committenti e interessati ricevono in pochi minuti una bozza di risposta, sollecito e prenotazione dell'appuntamento sono preparati. Lei approva. Configurazione da CHF 4'500."
+  },
+  "en": {
+   "title": "Architecture practices: answer client enquiries quickly | Meyssens",
+   "desc": "Enquiries from clients and prospects get a draft reply within minutes, with follow-ups and self-service booking prepared. You approve. Setup from CHF 4,500."
+  }
+ },
+ "name": {
+  "de": "Architekturbüros",
+  "fr": "Bureaux d'architecture",
+  "it": "Studi di architettura",
+  "en": "Architecture practices"
+ },
+ "chip": {
+  "de": "Für Architekturbüros und Planungsbüros",
+  "fr": "Pour bureaux d'architecture et de planification",
+  "it": "Per studi di architettura e di progettazione",
+  "en": "For architecture and planning practices"
+ },
+ "h1": {
+  "de": "Anfragen von Bauherrschaften sind rasch beantwortet, auch mitten in der Projektarbeit.",
+  "fr": "Les demandes des maîtres d'ouvrage reçoivent vite une réponse, même en plein travail de projet.",
+  "it": "Le richieste dei committenti ricevono subito risposta, anche nel pieno del lavoro di progetto.",
+  "en": "Client enquiries are answered quickly, even in the middle of project work."
+ },
+ "nutzen": {
+  "de": "Für jede Anfrage liegt rasch ein Antwortentwurf mit Ihren Angaben bereit, Interessenten buchen das Erstgespräch selbst. Die Projektleitung liest jede Antwort vorher und versendet selbst.",
+  "fr": "Pour chaque demande, un projet de réponse avec vos indications est vite prêt, et les prospects réservent eux-mêmes le premier entretien. La direction de projet lit chaque réponse avant et l'envoie elle-même.",
+  "it": "Per ogni richiesta è subito pronta una bozza di risposta con le sue indicazioni, e gli interessati prenotano da soli il primo colloquio. La direzione del progetto legge prima ogni risposta e la invia di persona.",
+  "en": "Each enquiry quickly gets a draft reply with your details, and prospects book the first meeting themselves. The project lead reads every reply beforehand and sends it personally."
+ },
+ "fluss": {
+  "aria": {
+   "de": "Beispiel mit erfundenen Daten: Andrea Muster fragt nach einem Umbau, ein Antwortentwurf mit Unterlagenliste und freien Terminen wird vorbereitet, Sie passen ihn an und senden, und das Erstgespräch ist am Mittwoch, 14.00 Uhr, gebucht.",
+   "fr": "Exemple avec des données fictives : Andrea Muster demande des informations pour une transformation, un projet de réponse avec une liste de documents et des créneaux libres est préparé, vous l'adaptez et l'envoyez, et le premier entretien est réservé mercredi à 14 h.",
+   "it": "Esempio con dati inventati: Andrea Muster chiede informazioni per una ristrutturazione, viene preparata una bozza di risposta con elenco dei documenti e appuntamenti liberi, Lei la adatta e la invia, e il primo colloquio è prenotato mercoledì alle 14.00.",
+   "en": "Example with made-up data: Andrea Muster asks about a conversion, a draft reply with a document list and free slots is prepared, you adjust it and send it, and the first meeting is booked for Wednesday at 14.00."
+  },
+  "schritte": [
+   {
+    "titel": {
+     "de": "Anfrage",
+     "fr": "Demande",
+     "it": "Richiesta",
+     "en": "Enquiry"
+    },
+    "text": {
+     "de": "Andrea Muster: «Wir planen einen Umbau. Haben Sie Zeit?»",
+     "fr": "Andrea Muster : « Nous prévoyons une transformation. Avez-vous le temps ? »",
+     "it": "Andrea Muster: «Pensiamo a una ristrutturazione. Ha tempo?»",
+     "en": "Andrea Muster: “We’re planning a conversion. Do you have time?”"
+    }
+   },
+   {
+    "titel": {
+     "de": "Antwort vorbereitet",
+     "fr": "Réponse préparée",
+     "it": "Risposta preparata",
+     "en": "Reply prepared"
+    },
+    "text": {
+     "de": "Entwurf mit Ablauf, Unterlagenliste und freien Terminen",
+     "fr": "Projet avec déroulement, liste de documents et créneaux",
+     "it": "Bozza con procedura, elenco documenti e appuntamenti",
+     "en": "Draft with the process, a document list and free slots"
+    }
+   },
+   {
+    "titel": {
+     "de": "Sie passen an",
+     "fr": "Vous adaptez",
+     "it": "Lei adatta",
+     "en": "You adjust it"
+    },
+    "text": {
+     "de": "Ein persönlicher Satz dazu, dann senden Sie",
+     "fr": "Une phrase personnelle, puis vous envoyez",
+     "it": "Una frase personale, poi Lei invia",
+     "en": "One personal sentence, then you send it"
+    }
+   },
+   {
+    "titel": {
+     "de": "Termin gebucht",
+     "fr": "Rendez-vous réservé",
+     "it": "Appuntamento prenotato",
+     "en": "Meeting booked"
+    },
+    "text": {
+     "de": "Erstgespräch Mittwoch, 14.00 Uhr, steht im Kalender",
+     "fr": "Premier entretien mercredi, 14 h, inscrit à l'agenda",
+     "it": "Primo colloquio mercoledì, ore 14.00, in agenda",
+     "en": "First meeting Wednesday, 14.00, in your calendar"
+    }
+   }
+  ]
+ },
+ "karten": [
+  {
+   "titel": {
+    "de": "Keine Anfrage bleibt liegen",
+    "fr": "Aucune demande en attente",
+    "it": "Nessuna richiesta dimenticata",
+    "en": "No enquiry left waiting"
+   },
+   "text": {
+    "de": "Anfragen aus Kontaktformular und Postfach landen an einem Ort, nach Projekt und Thema geordnet. Auch wenn eine Eingabefrist drängt, ist der Antwortentwurf rasch bereit.",
+    "fr": "Les demandes du formulaire et de la boîte mail arrivent au même endroit, classées par projet et par thème. Même quand un délai de dépôt presse, le projet de réponse est vite prêt.",
+    "it": "Le richieste dal modulo e dalla casella e-mail arrivano in un unico posto, ordinate per progetto e tema. Anche quando un termine di inoltro incalza, la bozza di risposta è subito pronta.",
+    "en": "Enquiries from the contact form and inbox land in one place, sorted by project and topic. Even when a submission deadline is pressing, the draft reply is ready quickly."
+   }
+  },
+  {
+   "titel": {
+    "de": "Wiederkehrende Fragen, fertige Bausteine",
+    "fr": "Questions récurrentes, textes prêts",
+    "it": "Domande ricorrenti, testi pronti",
+    "en": "Recurring questions, ready-made text"
+   },
+   "text": {
+    "de": "Fragen etwa zu den Unterlagen für die Baueingabe beantwortet ein Entwurf aus Ihren freigegebenen Textbausteinen. Fragen zu Vertrag und Verantwortung beantworten Sie persönlich.",
+    "fr": "Les questions, par exemple sur les documents pour la demande de permis, reçoivent un projet tiré de vos textes validés. Les questions de contrat et de responsabilité, vous y répondez personnellement.",
+    "it": "Alle domande, per esempio sui documenti per la domanda di costruzione, risponde una bozza basata sui suoi testi approvati. Alle domande su contratto e responsabilità risponde Lei di persona.",
+    "en": "Questions such as which documents the building application needs get a draft from your approved text blocks. Questions about contract and responsibility you answer personally."
+   },
+   "fachwort": {
+    "de": "Baueingabe: das Baugesuch mit Plänen und Unterlagen, das bei der Behörde eingereicht wird.",
+    "fr": "Demande de permis (Baueingabe) : la demande de permis de construire avec plans et documents, déposée auprès de l'autorité.",
+    "it": "Domanda di costruzione (Baueingabe): la domanda con piani e documenti presentata all'autorità.",
+    "en": "Building application (Baueingabe): the planning application with drawings and documents, submitted to the authority."
+   }
+  },
+  {
+   "titel": {
+    "de": "Sie behalten das letzte Wort",
+    "fr": "Vous gardez le dernier mot",
+    "it": "L'ultima parola resta sua",
+    "en": "You keep the final say"
+   },
+   "text": {
+    "de": "Jede Antwort liegt zuerst als Entwurf bereit. Die Projektleitung prüft und versendet selbst. Ihre Fachsoftware bleibt, wie sie ist.",
+    "fr": "Chaque réponse est d'abord prête sous forme de brouillon. La direction de projet vérifie et envoie elle-même. Votre logiciel métier reste tel quel.",
+    "it": "Ogni risposta è prima pronta come bozza. La direzione del progetto verifica e invia di persona. Il suo software specialistico resta com'è.",
+    "en": "Every reply is ready as a draft first. The project lead checks it and sends it personally. Your specialist software stays as it is."
+   }
+  }
+ ],
+ "ablaeufe": [
+  {
+   "id": "anfrage-erstgespraech",
+   "paket": true,
+   "titel": {
+    "de": "Anfrage: Antwort und Erstgespräch",
+    "fr": "Demande : réponse et premier entretien",
+    "it": "Richiesta: risposta e primo colloquio",
+    "en": "Enquiry: reply and first meeting"
+   },
+   "schritte": [
+    {
+     "de": "Anfragen aus Formular und Postfach, nach Projekt und Thema geordnet",
+     "fr": "Demandes du formulaire et de la boîte mail, classées par projet et thème",
+     "it": "Richieste dal modulo e dalla casella e-mail, ordinate per progetto e tema",
+     "en": "Enquiries from the form and inbox, sorted by project and topic"
+    },
+    {
+     "de": "Antwortentwurf mit Ihren Textbausteinen, Unterlagen und freien Terminen",
+     "fr": "Projet de réponse avec vos textes, documents et créneaux libres",
+     "it": "Bozza di risposta con i suoi testi, documenti e appuntamenti liberi",
+     "en": "Draft reply with your text blocks, documents and free slots"
+    },
+    {
+     "de": "Die Projektleitung prüft, ergänzt und sendet selbst",
+     "fr": "La direction de projet vérifie, complète et envoie elle-même",
+     "it": "La direzione del progetto verifica, completa e invia di persona",
+     "en": "The project lead checks, adds to it and sends it personally"
+    },
+    {
+     "de": "Interessent bucht selbst; ohne Antwort liegt ein Nachfassen bereit",
+     "fr": "Le prospect réserve ; sans réponse, une relance est prête",
+     "it": "L'interessato prenota; senza risposta è pronto un sollecito",
+     "en": "The prospect books; if no reply comes, a follow-up is ready"
+    }
+   ],
+   "beispiel": {
+    "de": "Beispiel AG fragt nach einem Anbau, nach 3 Tagen ohne Antwort liegt das Nachfassen bereit, das Erstgespräch ist am Mittwoch, 14.00 Uhr, gebucht.",
+    "fr": "Beispiel AG demande des informations pour une annexe ; après 3 jours sans réponse, la relance est prête, et le premier entretien est réservé mercredi à 14 h.",
+    "it": "La Beispiel AG chiede informazioni per un ampliamento; dopo 3 giorni senza risposta è pronto il sollecito, e il primo colloquio è prenotato mercoledì alle 14.00.",
+    "en": "Beispiel AG asks about an extension; after 3 days without a reply the follow-up is ready, and the first meeting is booked for Wednesday at 14.00."
+   }
+  },
+  {
+   "id": "maengelruege",
+   "de_quelle": "Mängelmeldungen der Bauherrschaft mit Fristen",
+   "titel": {
+    "de": "Mängelmeldungen mit Frist erfassen",
+    "fr": "Enregistrer les avis de défauts avec délai",
+    "it": "Registrare le segnalazioni di difetti con termine",
+    "en": "Log defect reports with deadlines"
+   },
+   "schritte": [
+    {
+     "de": "Bauherrschaft meldet per Link, mit Foto und Datum der Entdeckung",
+     "fr": "Le maître d'ouvrage signale par lien, avec photo et date de découverte",
+     "it": "Il committente segnala tramite link, con foto e data della scoperta",
+     "en": "The client reports via a link, with a photo and date of discovery"
+    },
+    {
+     "de": "Projekt und Unternehmer zugeordnet, Frist berechnet, Rüge als Entwurf",
+     "fr": "Projet et entreprise attribués, délai calculé, avis de défaut en brouillon",
+     "it": "Progetto e impresa assegnati, termine calcolato, notifica come bozza",
+     "en": "Project and contractor matched, deadline calculated, notice drafted"
+    },
+    {
+     "de": "Die Bauleitung beurteilt die Frist und gibt die Rüge frei",
+     "fr": "La direction des travaux juge le délai et valide l'avis",
+     "it": "La direzione dei lavori valuta il termine e approva la notifica",
+     "en": "The site manager judges the deadline and approves the notice"
+    },
+    {
+     "de": "Register mit Ampel zeigt offene und versendete Rügen",
+     "fr": "Un registre avec feux montre les avis ouverts et envoyés",
+     "it": "Un registro a semaforo mostra le notifiche aperte e inviate",
+     "en": "A traffic-light register shows open and sent notices"
+    }
+   ],
+   "beispiel": {
+    "de": "Projekt Beispielhof: Riss im Verputz, entdeckt am 03.11., Rüge an Muster Bau AG als Entwurf.",
+    "fr": "Projet Beispielhof : fissure dans le crépi, découverte le 03.11, avis de défaut à Muster Bau AG en brouillon.",
+    "it": "Progetto Beispielhof: crepa nell'intonaco, scoperta il 03.11, notifica a Muster Bau AG come bozza.",
+    "en": "Beispielhof project: crack in the plaster, found on 3 Nov, notice to Muster Bau AG drafted."
+   }
+  },
+  {
+   "id": "stunden-akonto",
+   "titel": {
+    "de": "Von der Stunde zur Akontorechnung",
+    "fr": "De l'heure à la facture d'acompte",
+    "it": "Dall'ora alla fattura d'acconto",
+    "en": "From hours to interim invoice"
+   },
+   "schritte": [
+    {
+     "de": "Stunden nach Projekt und SIA-Phase erfassen, auch auf dem Handy",
+     "fr": "Saisir les heures par projet et phase SIA, aussi sur le mobile",
+     "it": "Registrare le ore per progetto e fase SIA, anche sul cellulare",
+     "en": "Record hours by project and SIA phase, on your phone too"
+    },
+    {
+     "de": "Monatsrapport und Rechnungsentwurf mit Ihren Ansätzen",
+     "fr": "Rapport mensuel et projet de facture avec vos tarifs",
+     "it": "Rapporto mensile e bozza di fattura con le sue tariffe",
+     "en": "Monthly report and draft invoice at your rates"
+    },
+    {
+     "de": "Die Projektleitung prüft Stunden und Berechnung und gibt frei",
+     "fr": "La direction de projet vérifie heures et calcul, puis valide",
+     "it": "La direzione del progetto verifica ore e calcolo e approva",
+     "en": "The project lead checks hours and calculation and approves"
+    },
+    {
+     "de": "Das Büro verschickt die Rechnung selbst an die Bauherrschaft",
+     "fr": "Le bureau envoie lui-même la facture au maître d'ouvrage",
+     "it": "Lo studio invia di persona la fattura al committente",
+     "en": "The practice sends the invoice to the client itself"
+    }
+   ],
+   "beispiel": {
+    "de": "Schulhaus Beispielwil, Phase 32 Bauprojekt: 64 Stunden im November, Akonto-Entwurf über CHF 9'600 abzüglich bisheriger Zahlungen.",
+    "fr": "École de Beispielwil, phase 32 projet de l'ouvrage : 64 heures en novembre, projet d'acompte de CHF 9'600 moins les paiements déjà reçus.",
+    "it": "Scuola di Beispielwil, fase 32 progetto definitivo: 64 ore a novembre, bozza d'acconto di CHF 9'600 meno i pagamenti già ricevuti.",
+    "en": "Beispielwil school, phase 32 construction project: 64 hours in November, draft interim invoice of CHF 9,600 less earlier payments."
+   }
+  }
+ ],
+ "paket_leistungen": [
+  {
+   "titel": {
+    "de": "Anfragen sammeln",
+    "fr": "Regrouper les demandes",
+    "it": "Raccogliere le richieste",
+    "en": "Collect enquiries"
+   },
+   "text": {
+    "de": "Anfragen aus Kontaktformular und Postfach an einem Ort, nach Projekt und Thema sortiert.",
+    "fr": "Les demandes du formulaire et de la boîte mail au même endroit, triées par projet et thème.",
+    "it": "Le richieste dal modulo e dalla casella e-mail in un unico posto, ordinate per progetto e tema.",
+    "en": "Enquiries from the contact form and inbox in one place, sorted by project and topic."
+   }
+  },
+  {
+   "titel": {
+    "de": "Antwort in Minuten",
+    "fr": "Réponse en quelques minutes",
+    "it": "Risposta in pochi minuti",
+    "en": "Reply within minutes"
+   },
+   "text": {
+    "de": "Entwurf mit Ihren Leistungen, Textbausteinen und Unterlagenlisten, bereit zur Freigabe.",
+    "fr": "Brouillon avec vos prestations, vos textes et vos listes de documents, prêt à valider.",
+    "it": "Bozza con le sue prestazioni, i testi e gli elenchi dei documenti, pronta da approvare.",
+    "en": "Draft with your services, text blocks and document lists, ready for approval."
+   }
+  },
+  {
+   "titel": {
+    "de": "Nachfassen",
+    "fr": "Relance",
+    "it": "Sollecito",
+    "en": "Follow-up"
+   },
+   "text": {
+    "de": "Freundliches Nachfassen nach Tagen, die Sie festlegen, als Entwurf.",
+    "fr": "Relance aimable après le nombre de jours que vous fixez, sous forme de brouillon.",
+    "it": "Cortese sollecito dopo i giorni che stabilisce Lei, come bozza.",
+    "en": "A friendly follow-up after the number of days you set, as a draft."
+   }
+  },
+  {
+   "titel": {
+    "de": "Terminbuchung",
+    "fr": "Prise de rendez-vous",
+    "it": "Prenotazione",
+    "en": "Booking"
+   },
+   "text": {
+    "de": "Interessenten buchen das Erstgespräch selbst, aus den freien Terminen in Ihrem Kalender.",
+    "fr": "Les prospects réservent eux-mêmes le premier entretien parmi les créneaux libres de votre agenda.",
+    "it": "Gli interessati prenotano da soli il primo colloquio, tra gli appuntamenti liberi della sua agenda.",
+    "en": "Prospects book the first meeting themselves from the free slots in your calendar."
+   }
+  }
+ ],
+ "paket_titel": {
+  "de": "Das Paket für Ihr Architekturbüro",
+  "fr": "Le forfait pour votre bureau d'architecture",
+  "it": "Il pacchetto per il suo studio di architettura",
+  "en": "The package for your architecture practice"
+ },
+ "paket_name": {
+  "de": "Anfragen",
+  "fr": "Demandes",
+  "it": "Richieste",
+  "en": "Enquiries"
+ },
+ "paket_link": {
+  "de": "Paket im Detail ansehen",
+  "fr": "Voir le forfait en détail (en allemand)",
+  "it": "Vedere il pacchetto in dettaglio (in tedesco)",
+  "en": "See the package in detail (in German)"
+ },
+ "kurzantwort": {
+  "de_quelle": "Ein Architekturbüro kann vor allem drei Arbeiten automatisieren: die Stundenerfassung nach SIA-Phasen mit daraus entworfenen Akontorechnungen, Entwürfe für Honorarofferten und Sitzungsprotokolle sowie ein Ausschreibungs-Radar für passende öffentliche Aufträge. Die Projektleitung prüft jeden Entwurf und versendet selbst. Bei öffentlichen Aufträgen gilt immer die Frist in der Ausschreibung, und einen Zuschlag des Bundes kann man nur innert 20 Tagen ohne Fristenstillstand anfechten (Art. 56 BöB).",
+  "fr": "Un bureau d'architecture peut surtout automatiser trois tâches : la saisie du temps par phases SIA, avec des factures d'acompte préparées à partir de celle-ci, des projets d'offres d'honoraires et de procès-verbaux de séance, ainsi qu'un radar des appels d'offres pour les marchés publics adaptés. La direction de projet vérifie chaque projet et l'envoie elle-même. Pour les marchés publics, c'est toujours le délai indiqué dans l'appel d'offres qui fait foi, et une adjudication de la Confédération ne peut être contestée que dans les 20 jours, sans suspension des délais (art. 56 LMP).",
+  "it": "Uno studio di architettura può automatizzare soprattutto tre lavori: la registrazione delle ore per fasi SIA, con fatture d'acconto preparate in bozza a partire da essa, bozze di offerte d'onorario e di verbali di riunione, e un radar dei bandi per gli appalti pubblici adatti. La direzione del progetto verifica ogni bozza e la invia di persona. Per gli appalti pubblici vale sempre il termine indicato nel bando, e un'aggiudicazione della Confederazione si può impugnare solo entro 20 giorni, senza sospensione dei termini (art. 56 LAPub).",
+  "en": "An architecture practice can automate three tasks above all: recording time by SIA phase, with interim invoices drafted from it, drafts of fee proposals and meeting minutes, and a tender radar for suitable public contracts. The project lead checks every draft and sends it personally. For public contracts the deadline in the tender always applies, and a federal contract award can only be challenged within 20 days, with no suspension of time limits (Art. 56 PPA)."
+ },
+ "preis_text": {
+  "de_quelle": "Passendes Paket «Anfragen», als Ergänzung zu Ihrer Fachsoftware: Antwort in Minuten, Terminbuchung durch die Interessenten selbst und Nachfassen bei offenen Anfragen, jeweils als Entwurf zur Freigabe. Einrichtung ab CHF 4'500, Betrieb ab CHF 390 pro Monat, Mindestlaufzeit 3 Monate, danach monatlich kündbar. Weitere Bausteine nach Aufwand, Richtwert auf Anfrage.",
+  "fr": "Forfait adapté « Demandes », en complément de votre logiciel métier : réponse en quelques minutes, prise de rendez-vous par les prospects eux-mêmes et relance des demandes en suspens, à chaque fois sous forme de brouillon à valider. Mise en place dès %(einr)s, exploitation dès %(monat)s par mois, durée minimale de 3 mois, puis résiliable chaque mois. Autres modules selon l'effort, estimation sur demande.",
+  "it": "Pacchetto adatto «Richieste», a complemento del suo software specialistico: risposta in pochi minuti, prenotazione dell'appuntamento da parte degli interessati stessi e sollecito delle richieste aperte, sempre come bozza da approvare. Configurazione da %(einr)s, esercizio da %(monat)s al mese, durata minima 3 mesi, poi disdicibile ogni mese. Altri moduli secondo l'impegno, valore indicativo su richiesta.",
+  "en": "Suitable package “Enquiries”, as an addition to your specialist software: a reply within minutes, booking by prospects themselves and follow-up on open enquiries, each as a draft for approval. Setup from %(einr)s, running costs from %(monat)s per month, minimum term 3 months, then cancellable monthly. Other building blocks priced by effort, guide price on request."
+ },
+ "faq": [
+  {
+   "de_quelle": "Ab welchem Betrag muss ein Planerauftrag öffentlich ausgeschrieben werden?",
+   "frage": {
+    "fr": "À partir de quel montant un mandat de planification doit-il faire l'objet d'un appel d'offres public ?",
+    "it": "A partire da quale importo un incarico di progettazione deve essere messo a concorso pubblicamente?",
+    "en": "From what amount must a planning contract be put out to public tender?"
+   },
+   "antwort": {
+    "fr": "Pour les services hors du champ des accords internationaux, une procédure ouverte ou sélective est prévue dès CHF 250'000 (hors TVA), en dessous la procédure sur invitation et, sous CHF 150'000, la procédure de gré à gré. Dans le champ des accords internationaux, le seuil pour les services auprès des cantons est de CHF 350'000. Pour les communes, les sources ne sont pas claires.",
+    "it": "Per i servizi al di fuori del campo di applicazione dei trattati internazionali è prevista una procedura aperta o selettiva a partire da CHF 250'000 (IVA esclusa), al di sotto la procedura su invito e sotto CHF 150'000 la procedura per incarico diretto. Nel campo di applicazione dei trattati internazionali la soglia per i servizi presso i cantoni è di CHF 350'000. Per i comuni le fonti non sono univoche.",
+    "en": "For services outside the scope of international agreements, an open or selective procedure applies from CHF 250,000 (excluding VAT); below that the invitation procedure, and under CHF 150,000 the direct award procedure. Within the scope of international agreements, the threshold for services at cantonal level is CHF 350,000. For municipalities the sources are not clear."
+   }
+  },
+  {
+   "de_quelle": "Wie lange ist die Angebotsfrist?",
+   "frage": {
+    "fr": "Quelle est la durée du délai de remise des offres ?",
+    "it": "Quanto dura il termine per la presentazione delle offerte?",
+    "en": "How long is the deadline for submitting a bid?"
+   },
+   "antwort": {
+    "fr": "En règle générale, le portail PME de la Confédération indique 40 jours en procédure ouverte et 25 jours en procédure sélective. Les règles cantonales peuvent différer. C'est toujours le délai indiqué dans l'appel d'offres qui fait foi.",
+    "it": "Come regola generale, il portale PMI della Confederazione indica 40 giorni nella procedura aperta e 25 giorni in quella selettiva. Le regole cantonali possono differire. Determinante è sempre il termine indicato nel bando.",
+    "en": "As a rule of thumb, the federal SME portal gives 40 days in the open procedure and 25 days in the selective procedure. Cantonal rules may differ. The deadline in the tender always applies."
+   }
+  },
+  {
+   "de_quelle": "Wie kann ich einen Zuschlag anfechten?",
+   "frage": {
+    "fr": "Comment puis-je contester une adjudication ?",
+    "it": "Come posso impugnare un'aggiudicazione?",
+    "en": "How can I challenge a contract award?"
+   },
+   "antwort": {
+    "fr": "Pour les marchés de la Confédération, un recours peut être déposé dans les 20 jours à compter de la notification de la décision, sans suspension des délais (art. 56 LMP). Pour les procédures cantonales, les règles cantonales s'appliquent.",
+    "it": "Per gli acquisti della Confederazione si può presentare ricorso entro 20 giorni dalla notifica della decisione, senza sospensione dei termini (art. 56 LAPub). Per le procedure cantonali valgono le regole cantonali.",
+    "en": "For federal procurement, an appeal can be lodged within 20 days of notification of the decision, with no suspension of time limits (Art. 56 PPA). For cantonal procedures the cantonal rules apply."
+   }
+  },
+  {
+   "de_quelle": "Was ist bei einem Wettbewerb nach SIA 142 anders?",
+   "frage": {
+    "fr": "Qu'est-ce qui change avec un concours selon SIA 142 ?",
+    "it": "Che cosa cambia con un concorso secondo SIA 142?",
+    "en": "What is different about a competition under SIA 142?"
+   },
+   "antwort": {
+    "fr": "Un concours selon SIA 142 cherche la meilleure solution, sans que le prix soit évalué. Le lauréat a normalement droit à un mandat consécutif.",
+    "it": "Un concorso secondo SIA 142 cerca la soluzione migliore, senza che il prezzo venga valutato. Il vincitore ha normalmente diritto a un incarico successivo.",
+    "en": "A competition under SIA 142 looks for the best solution without the price being assessed. The winner is normally entitled to a follow-on contract."
+   }
+  },
+  {
+   "de_quelle": "Darf die Bauleitung die Bauherrschaft vertreten?",
+   "frage": {
+    "fr": "La direction des travaux peut-elle représenter le maître d'ouvrage ?",
+    "it": "La direzione dei lavori può rappresentare il committente?",
+    "en": "May the site management represent the client?"
+   },
+   "antwort": {
+    "fr": "Selon l'art. 33 al. 2 SIA 118, l'entrepreneur peut partir du principe que la direction des travaux a le pouvoir de représentation. Selon WEKA, les règlements concernant les prestations et honoraires ne prévoient généralement pas un tel pouvoir. La question devrait donc être réglée dans le contrat avec le maître d'ouvrage.",
+    "it": "Secondo l'art. 33 cpv. 2 SIA 118, l'imprenditore può presumere che la direzione dei lavori abbia il potere di rappresentanza. Secondo WEKA, i regolamenti sulle prestazioni e gli onorari di solito non prevedono tale potere. La questione andrebbe quindi chiarita nel contratto con il committente.",
+    "en": "Under Art. 33 para. 2 SIA 118, the contractor may assume that the site management has authority to represent the client. According to WEKA, the fee regulations usually do not provide for such authority. The question should therefore be settled in the contract with the client."
+   }
+  }
+ ],
+ "weitere": [
+  "honorarofferte-sia-102",
+  "zeiterfassung-sia-phasen",
+  "akontorechnung-architektur",
+  "protokoll-pendenzen"
+ ],
+ "weitere_namen": {
+  "honorarofferte-sia-102": {
+   "fr": "Offre d'honoraires selon SIA 102",
+   "it": "Offerta d'onorario secondo SIA 102",
+   "en": "Fee proposal under SIA 102"
+  },
+  "zeiterfassung-sia-phasen": {
+   "fr": "Saisie du temps par phases SIA",
+   "it": "Registrazione delle ore per fasi SIA",
+   "en": "Time recording by SIA phase"
+  },
+  "akontorechnung-architektur": {
+   "fr": "Facture d'acompte à partir des heures",
+   "it": "Fattura d'acconto dalle ore",
+   "en": "Interim invoice from hours"
+  },
+  "protokoll-pendenzen": {
+   "fr": "Procès-verbal et liste des tâches",
+   "it": "Verbale e lista delle pendenze",
+   "en": "Meeting minutes and action list"
+  }
+ }
+}

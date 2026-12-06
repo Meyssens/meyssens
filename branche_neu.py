@@ -132,7 +132,7 @@ def baue(b, n, allg, ctx):
     allg = dict(allg, **n.get("allgemein", {}))
     t = Texte()
     for key, werte in allg.items():
-        if key in ("b.preiszeile", "b.leiste", "b.ka.stand"):
+        if key in ("b.preiszeile", "b.leiste", "b.ka.stand", "b.langtext.hinweis"):
             continue
         t.setze(key, werte, roh=True)
     q, einr, monat = ctx["preis"] or (None, None, None)
@@ -206,7 +206,7 @@ def baue(b, n, allg, ctx):
 
     if v2:
         # Alte Sprungziele (Bausteinseiten, /unternehmen/, /branchen/, Startseite) landen im Abschnitt Abläufe
-        alias = ["ablauf-beispiel", "ablauf-1", "ablauf-2", "ablauf-3"] + \
+        alias = ["ablauf", "ablauf-beispiel", "ablauf-1", "ablauf-2", "ablauf-3"] + \
                 ["ba-%s" % x["id"] for x in ctx["ablaeufe"]["ablaeufe"] if x["id"] not in gezeigt]
         ablaeufe.insert(0, "".join('<span class="bn-anker" id="%s"></span>' % x for x in alias))
 
@@ -259,7 +259,7 @@ def baue(b, n, allg, ctx):
     if ctx.get("langtext"):
         langtext = ('<section id="hintergrund" class="bn-langtext">\n  <span class="bn-label" data-i18n="b.langtext.label">Hintergrund</span>\n'
                     '  <p class="bn-klein" data-i18n="b.langtext.hinweis">%s</p>\n  <!-- langtext -->\n%s\n  <!-- /langtext -->\n</section>\n\n'
-                    % (html.escape(allg["b.langtext.hinweis"]["de"]), ctx["langtext"]))
+                    % (t.setze("b.langtext.hinweis", allg["b.langtext.hinweis"], fmt={"datum": ctx["geprueft"]}), ctx["langtext"]))
     faq = []
     for i, (f, u) in enumerate(zip(b["faq"], n["faq"]), 1):
         t.nur_uebersetzung("bn.f%d.q" % i, u["frage"])
