@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{titel}}</title>
+<meta name="description" content="{{beschreibung}}">
+<meta property="og:title" content="{{titel}}">
+<meta property="og:description" content="{{beschreibung}}">
+<meta property="og:url" content="{{url}}">
+<meta property="og:type" content="website">
+<meta property="og:image" content="{{og_bild}}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{{og_alt}}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="{{og_bild}}">
+<meta name="twitter:image:alt" content="{{og_alt}}">
+<meta property="og:locale" content="de_CH">
+<meta property="og:site_name" content="Meyssens">
+<link rel="canonical" href="{{url}}">
+{{seo_kopf}}
+<link rel="sitemap" type="application/xml" href="https://meyssens.ch/sitemap.xml">
+<script>/* Gespeicherte Sprache FR/IT/EN: Inhalt bis zur Übersetzung verbergen und Übersetzungen sofort vorladen */try{var l=localStorage.getItem('meyssens_lang');if(l==='fr'||l==='it'||l==='en'){document.documentElement.classList.add('sprache-laedt');var p=document.createElement('link');p.rel='preload';p.as='script';p.href='{{sprachen_js}}';document.head.appendChild(p)}}catch(e){}</script>
+{{head}}
+<link rel="stylesheet" href="/assets/stil.css?v=6090f3689b">
+<link rel="stylesheet" href="/assets/branche.css?v=8fb948d2f2">
+{{ld}}
+</head>
+<body class="stil lang bn" data-sprachen="{{sprachen_js}}">
+<a class="skip-link" href="#main" data-i18n="b.skip">Zum Inhalt springen</a>
+{{kopf}}
+
+<main id="main" class="branche bn-seite" data-branche-neu="{{slug}}">
+<section class="bn-held">
+  <div class="bn-held-innen">
+    <div class="bn-held-text">
+{{krumen}}
+      <p class="bn-chip" data-i18n="bn.chip">{{chip}}</p>
+      <h1 data-i18n="bn.h1">{{h1}}</h1>
+      <p class="bn-nutzen" data-i18n="bn.nutzen">{{nutzen}}</p>
+    </div>
+{{fluss}}
+{{paket_kurz}}
+    <div class="bn-sprung" role="navigation" aria-label="Auf dieser Seite" data-i18n-aria="b.sprung">
+      <a href="#ablaeufe" data-i18n="b.sprung.ablaeufe">Abläufe</a><a href="#paket" data-i18n="b.sprung.paket">Paket und Preis</a><a href="#fragen" data-i18n="b.sprung.fragen">Fragen</a>
+    </div>
+  </div>
+</section>
+
+<section class="bn-nutzen-abschnitt" aria-labelledby="bn-nutzen-titel">
+  <h2 class="bn-label" id="bn-nutzen-titel" data-i18n="b.nutzen.label">Was Sie davon haben</h2>
+  <div class="bn-karten">
+{{karten}}
+  </div>
+</section>
+
+<section id="ablaeufe" class="bn-flaeche">
+  <span class="bn-label" data-i18n="b.ablaeufe.label">Abläufe</span>
+  <h2 data-i18n="b.ablaeufe.titel">So läuft es im Alltag</h2>
+  <p class="bn-lead" data-i18n="b.ablaeufe.lead">Jeder Ablauf bereitet die Arbeit vor. Was Ihren Betrieb verlässt, geben Sie frei.</p>
+  <div class="bn-ablaeufe">
+{{ablaeufe}}
+  </div>
+  <p class="bn-klein" data-i18n="b.ablaeufe.preis">Der erste Ablauf ist im Paket enthalten. Die anderen richten wir nach Aufwand ein; den Richtwert nennen wir auf Anfrage.</p>
+</section>
+
+<section id="paket">
+  <span class="bn-label" data-i18n="b.produkte.label">Paket und Preis</span>
+{{paket}}
+{{weitere}}
+</section>
+
+<section id="gut-zu-wissen" class="bn-flaeche">
+  <h2 data-i18n="b.gut.titel">Gut zu wissen</h2>
+{{kurzantwort}}
+  <p class="bn-schweiz"><strong data-i18n="b.schweiz">In der Schweiz:</strong> <span data-i18n="bn.schweiz">{{schweiz}}</span></p>
+</section>
+
+<section id="fragen">
+  <span class="bn-label" data-i18n="b.fragen.label">Fragen</span>
+  <h2 data-i18n="b.fragen.titel">Fragen und Antworten</h2>
+  <div class="bn-fragen">
+{{faq}}
+  </div>
+</section>
+
+<section id="quellen" class="bn-flaeche bn-quellen">
+  <h2 data-i18n="b.quellen.titel">Quellen</h2>
+  <p class="bn-klein" data-i18n="b.quellen.hinweis">Allgemeine Information, keine Rechtsberatung. Die Quellen sind meist nur auf Deutsch verfügbar.</p>
+  <ul>
+{{quellen}}
+  </ul>
+{{weiterlesen}}
+</section>
+
+<section id="anfrage-abschnitt" class="bn-anfrage">
+  <div class="bn-anfrage-text">
+    <span class="bn-label" data-i18n="b.anfrage.label">Anfrage</span>
+    <p class="bn-lead" data-i18n="b.anfrage.lead">{{anfrage_lead}}</p>
+  </div>
+{{anfrage}}
+</section>
+</main>
+
+<div class="bn-leiste" id="bn-leiste">
+  <span class="bn-leiste-preis"><strong data-i18n="bn.paket_name">{{paket_name}}</strong> <span data-i18n="bn.leiste">{{leiste}}</span></span>
+  <a href="#anfrage" class="btn-p bn-leiste-knopf" data-i18n="b.anfrage">Anfrage senden</a>
+</div>
+
+{{fuss}}
+
+{{rechtliches}}
+
+{{skripte}}
+<script src="/assets/anfrage.js?v=970552ba39" defer></script>
+<script src="/assets/branche.js?v=47c8c4c1bc" defer></script>
+</body>
+</html>

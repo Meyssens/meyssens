@@ -1,0 +1,863 @@
+{
+  "_hinweis": "Branchenseiten im neuen Aufbau (Auftrag Lionel 06.12.2026): zuerst nur Garagen als Vorlage. Jeder Text in DE/FR/IT/EN. Deutsch steht im HTML, FR/IT/EN lädt assets/branche-<slug>-sprachen.js erst bei Bedarf. Felder mit «de_quelle» spiegeln Texte aus branchen.json oder branchen_ablaeufe.json: build.py bricht ab, wenn die deutsche Fassung dort geändert wurde und die Übersetzung nicht nachgezogen ist. Keine Zahlen zur Zeitersparnis ohne genannte Quelle.",
+  "allgemein": {
+    "nav.gemeinden": {
+      "de": "Für Gemeinden",
+      "fr": "Pour les communes",
+      "it": "Per i comuni",
+      "en": "For municipalities"
+    },
+    "nav.unternehmen": {
+      "de": "Für Unternehmen",
+      "fr": "Pour les entreprises",
+      "it": "Per le aziende",
+      "en": "For businesses"
+    },
+    "nav.pakete": {
+      "de": "Pakete",
+      "fr": "Forfaits",
+      "it": "Pacchetti",
+      "en": "Packages"
+    },
+    "nav.ueberuns": {
+      "de": "Über uns",
+      "fr": "À propos",
+      "it": "Chi siamo",
+      "en": "About us"
+    },
+    "b.skip": {
+      "de": "Zum Inhalt springen",
+      "fr": "Aller au contenu",
+      "it": "Vai al contenuto",
+      "en": "Skip to content"
+    },
+    "b.krumen.start": {
+      "de": "Startseite",
+      "fr": "Accueil",
+      "it": "Pagina iniziale",
+      "en": "Home"
+    },
+    "b.krumen.branchen": {
+      "de": "Branchen",
+      "fr": "Secteurs",
+      "it": "Settori",
+      "en": "Industries"
+    },
+    "b.beispiel": {
+      "de": "Beispiel mit erfundenen Daten",
+      "fr": "Exemple avec des données fictives",
+      "it": "Esempio con dati inventati",
+      "en": "Example with made-up data"
+    },
+    "b.schritt.eingang": {
+      "de": "Eingang",
+      "fr": "Entrée",
+      "it": "Entrata",
+      "en": "Input"
+    },
+    "b.schritt.automatik": {
+      "de": "Automatik",
+      "fr": "Automatique",
+      "it": "Automatico",
+      "en": "Automatic"
+    },
+    "b.schritt.freigabe": {
+      "de": "Sie geben frei",
+      "fr": "Vous validez",
+      "it": "Lei approva",
+      "en": "You approve"
+    },
+    "b.schritt.ergebnis": {
+      "de": "Ergebnis",
+      "fr": "Résultat",
+      "it": "Risultato",
+      "en": "Result"
+    },
+    "b.paket": {
+      "de": "Paket",
+      "fr": "Forfait",
+      "it": "Pacchetto",
+      "en": "Package"
+    },
+    "b.preiszeile": {
+      "de": "Einrichtung ab <strong>%(einr)s</strong> · ab <strong>%(monat)s</strong> pro Monat",
+      "fr": "Mise en place dès <strong>%(einr)s</strong> · dès <strong>%(monat)s</strong> par mois",
+      "it": "Configurazione da <strong>%(einr)s</strong> · da <strong>%(monat)s</strong> al mese",
+      "en": "Setup from <strong>%(einr)s</strong> · from <strong>%(monat)s</strong> per month"
+    },
+    "b.laufzeit": {
+      "de": "Mindestlaufzeit 3 Monate, danach monatlich kündbar.",
+      "fr": "Durée minimale de 3 mois, puis résiliable chaque mois.",
+      "it": "Durata minima 3 mesi, poi disdicibile ogni mese.",
+      "en": "Minimum term 3 months, then cancellable monthly."
+    },
+    "b.mwst": {
+      "de": "Endpreise in CHF, nicht MWST-pflichtig.",
+      "fr": "Prix finaux en CHF, non assujettis à la TVA.",
+      "it": "Prezzi finali in CHF, non soggetti all'IVA.",
+      "en": "Final prices in CHF, not subject to VAT."
+    },
+    "b.anfrage": {
+      "de": "Anfrage senden",
+      "fr": "Envoyer une demande",
+      "it": "Invia richiesta",
+      "en": "Send an enquiry"
+    },
+    "b.paket.mehr": {
+      "de": "Was im Paket steckt",
+      "fr": "Ce que contient le forfait",
+      "it": "Cosa contiene il pacchetto",
+      "en": "What the package includes"
+    },
+    "b.sprung": {
+      "de": "Auf dieser Seite",
+      "fr": "Sur cette page",
+      "it": "In questa pagina",
+      "en": "On this page"
+    },
+    "b.sprung.ablaeufe": {
+      "de": "Abläufe",
+      "fr": "Déroulements",
+      "it": "Flussi",
+      "en": "How it works"
+    },
+    "b.sprung.paket": {
+      "de": "Paket und Preis",
+      "fr": "Forfait et prix",
+      "it": "Pacchetto e prezzo",
+      "en": "Package and price"
+    },
+    "b.sprung.fragen": {
+      "de": "Fragen",
+      "fr": "Questions",
+      "it": "Domande",
+      "en": "Questions"
+    },
+    "b.nutzen.label": {
+      "de": "Was Sie davon haben",
+      "fr": "Ce que vous y gagnez",
+      "it": "Cosa ci guadagna",
+      "en": "What you get"
+    },
+    "b.ablaeufe.label": {
+      "de": "Abläufe",
+      "fr": "Déroulements",
+      "it": "Flussi",
+      "en": "How it works"
+    },
+    "b.ablaeufe.titel": {
+      "de": "So läuft es im Alltag",
+      "fr": "Comment cela se passe au quotidien",
+      "it": "Come funziona nella pratica",
+      "en": "How it works day to day"
+    },
+    "b.ablaeufe.lead": {
+      "de": "Jeder Ablauf bereitet die Arbeit vor. Was Ihren Betrieb verlässt, geben Sie frei.",
+      "fr": "Chaque déroulement prépare le travail. Ce qui quitte votre entreprise, c'est vous qui le validez.",
+      "it": "Ogni flusso prepara il lavoro. Ciò che esce dalla sua azienda lo approva Lei.",
+      "en": "Each workflow prepares the work. Anything that leaves your business is approved by you."
+    },
+    "b.ablaeufe.preis": {
+      "de": "Der erste Ablauf ist im Paket enthalten. Die anderen richten wir nach Aufwand ein; den Richtwert nennen wir auf Anfrage.",
+      "fr": "Le premier déroulement est compris dans le forfait. Les autres sont mis en place selon l'effort ; nous indiquons une estimation sur demande.",
+      "it": "Il primo flusso è compreso nel pacchetto. Gli altri li configuriamo secondo l'impegno; indichiamo un valore indicativo su richiesta.",
+      "en": "The first workflow is included in the package. We set up the others based on effort; we give a guide price on request."
+    },
+    "b.produkte.label": {
+      "de": "Paket und Preis",
+      "fr": "Forfait et prix",
+      "it": "Pacchetto e prezzo",
+      "en": "Package and price"
+    },
+    "b.weitere": {
+      "de": "Weitere Bausteine:",
+      "fr": "Autres modules :",
+      "it": "Altri moduli:",
+      "en": "Other building blocks:"
+    },
+    "b.weitere.preis": {
+      "de": "Preis nach Aufwand, Richtwert auf Anfrage.",
+      "fr": "Prix selon l'effort, estimation sur demande.",
+      "it": "Prezzo secondo l'impegno, valore indicativo su richiesta.",
+      "en": "Priced by effort, guide price on request."
+    },
+    "b.gut.label": {
+      "de": "Kurz gesagt",
+      "fr": "En bref",
+      "it": "In breve",
+      "en": "In short"
+    },
+    "b.gut.titel": {
+      "de": "Gut zu wissen",
+      "fr": "Bon à savoir",
+      "it": "Buono a sapersi",
+      "en": "Good to know"
+    },
+    "b.ka.titel": {
+      "de": "Kurz gesagt",
+      "fr": "En bref",
+      "it": "In breve",
+      "en": "In short"
+    },
+    "b.ka.preis": {
+      "de": "Was es mit Meyssens kostet:",
+      "fr": "Ce que cela coûte avec Meyssens :",
+      "it": "Quanto costa con Meyssens:",
+      "en": "What it costs with Meyssens:"
+    },
+    "b.ka.alle": {
+      "de": "Alle Preise ansehen",
+      "fr": "Voir tous les prix",
+      "it": "Vedere tutti i prezzi",
+      "en": "See all prices"
+    },
+    "b.ka.stand": {
+      "de": "Zuletzt aktualisiert am <time datetime=\"%(iso)s\">%(ch)s</time>",
+      "fr": "Dernière mise à jour le <time datetime=\"%(iso)s\">%(ch)s</time>",
+      "it": "Ultimo aggiornamento il <time datetime=\"%(iso)s\">%(ch)s</time>",
+      "en": "Last updated on <time datetime=\"%(iso)s\">%(ch)s</time>"
+    },
+    "b.schweiz": {
+      "de": "In der Schweiz:",
+      "fr": "En Suisse :",
+      "it": "In Svizzera:",
+      "en": "In Switzerland:"
+    },
+    "b.fragen.label": {
+      "de": "Fragen",
+      "fr": "Questions",
+      "it": "Domande",
+      "en": "Questions"
+    },
+    "b.fragen.titel": {
+      "de": "Fragen und Antworten",
+      "fr": "Questions et réponses",
+      "it": "Domande e risposte",
+      "en": "Questions and answers"
+    },
+    "b.quellen.titel": {
+      "de": "Quellen",
+      "fr": "Sources",
+      "it": "Fonti",
+      "en": "Sources"
+    },
+    "b.quellen.hinweis": {
+      "de": "Allgemeine Information, keine Rechtsberatung. Die Quellen sind meist nur auf Deutsch verfügbar.",
+      "fr": "Information générale, pas de conseil juridique. Les sources sont le plus souvent disponibles en allemand uniquement.",
+      "it": "Informazione generale, nessuna consulenza legale. Le fonti sono per lo più disponibili solo in tedesco.",
+      "en": "General information, not legal advice. Most sources are only available in German."
+    },
+    "b.weiterlesen": {
+      "de": "Weiterlesen:",
+      "fr": "Pour aller plus loin :",
+      "it": "Per approfondire:",
+      "en": "Further reading:"
+    },
+    "b.anfrage.label": {
+      "de": "Anfrage",
+      "fr": "Demande",
+      "it": "Richiesta",
+      "en": "Enquiry"
+    },
+    "b.anfrage.lead": {
+      "de": "Schreiben Sie uns, welches Garagenprogramm Sie nutzen und was Sie heute von Hand machen. Wir antworten per E-Mail mit einem Vorschlag und dem verbindlichen Preis. Die Anfrage ist unverbindlich.",
+      "fr": "Indiquez-nous le logiciel de garage que vous utilisez et ce que vous faites aujourd'hui à la main. Nous répondons par e-mail avec une proposition et le prix ferme. La demande est sans engagement.",
+      "it": "Ci scriva quale programma per garage usa e cosa fa oggi a mano. Rispondiamo per e-mail con una proposta e il prezzo vincolante. La richiesta è senza impegno.",
+      "en": "Tell us which garage software you use and what you do by hand today. We reply by e-mail with a proposal and the binding price. The enquiry is non-binding."
+    },
+    "b.leiste": {
+      "de": "ab %(monat)s pro Monat",
+      "fr": "dès %(monat)s par mois",
+      "it": "da %(monat)s al mese",
+      "en": "from %(monat)s per month"
+    },
+    "anf.titel": {
+      "de": "Anfrage senden",
+      "fr": "Envoyer une demande",
+      "it": "Invia richiesta",
+      "en": "Send an enquiry"
+    },
+    "anf.pflicht": {
+      "de": "Felder mit * sind Pflichtfelder.",
+      "fr": "Les champs marqués d'un * sont obligatoires.",
+      "it": "I campi con * sono obbligatori.",
+      "en": "Fields marked * are required."
+    },
+    "anf.org": {
+      "de": "Garage / Betrieb",
+      "fr": "Garage / entreprise",
+      "it": "Garage / azienda",
+      "en": "Garage / business"
+    },
+    "anf.name": {
+      "de": "Name",
+      "fr": "Nom",
+      "it": "Nome",
+      "en": "Name"
+    },
+    "anf.email": {
+      "de": "E-Mail",
+      "fr": "E-mail",
+      "it": "E-mail",
+      "en": "E-mail"
+    },
+    "anf.thema": {
+      "de": "Thema oder Anliegen (optional)",
+      "fr": "Sujet ou demande (facultatif)",
+      "it": "Tema o richiesta (facoltativo)",
+      "en": "Topic or request (optional)"
+    },
+    "anf.einw": {
+      "de": "Ich bin einverstanden, dass Meyssens meine Angaben zur Bearbeitung dieser Anfrage verarbeitet. Mehr dazu in der <a href=\"#datenschutz\" onclick=\"document.getElementById('datenschutz-modal').style.display='flex'\">Datenschutzerklärung</a>.",
+      "fr": "J'accepte que Meyssens traite mes données pour répondre à cette demande. Plus d'informations dans la <a href=\"#datenschutz\" onclick=\"document.getElementById('datenschutz-modal').style.display='flex'\">déclaration de protection des données</a> (en allemand).",
+      "it": "Accetto che Meyssens tratti i miei dati per evadere questa richiesta. Maggiori informazioni nella <a href=\"#datenschutz\" onclick=\"document.getElementById('datenschutz-modal').style.display='flex'\">dichiarazione sulla protezione dei dati</a> (in tedesco).",
+      "en": "I agree that Meyssens processes my details to handle this enquiry. More in the <a href=\"#datenschutz\" onclick=\"document.getElementById('datenschutz-modal').style.display='flex'\">privacy policy</a> (in German)."
+    },
+    "anf.senden": {
+      "de": "Anfrage senden",
+      "fr": "Envoyer la demande",
+      "it": "Invia la richiesta",
+      "en": "Send enquiry"
+    },
+    "q.frage": {
+      "de": "Wie haben Sie von uns erfahren? (optional)",
+      "fr": "Comment nous avez-vous connus ? (facultatif)",
+      "it": "Come ci ha conosciuti? (facoltativo)",
+      "en": "How did you hear about us? (optional)"
+    },
+    "q.waehlen": {
+      "de": "Bitte wählen",
+      "fr": "Veuillez choisir",
+      "it": "Scelga",
+      "en": "Please choose"
+    },
+    "q.Google-Suche": {
+      "de": "Google-Suche",
+      "fr": "Recherche Google",
+      "it": "Ricerca Google",
+      "en": "Google search"
+    },
+    "q.Gratis-Werkzeug oder Vorlage": {
+      "de": "Gratis-Werkzeug oder Vorlage",
+      "fr": "Outil ou modèle gratuit",
+      "it": "Strumento o modello gratuito",
+      "en": "Free tool or template"
+    },
+    "q.Brief": {
+      "de": "Brief",
+      "fr": "Lettre",
+      "it": "Lettera",
+      "en": "Letter"
+    },
+    "q.LinkedIn": {
+      "de": "LinkedIn",
+      "fr": "LinkedIn",
+      "it": "LinkedIn",
+      "en": "LinkedIn"
+    },
+    "q.Empfehlung (z. B. Treuhandbüro)": {
+      "de": "Empfehlung (z. B. Treuhandbüro)",
+      "fr": "Recommandation (p. ex. fiduciaire)",
+      "it": "Raccomandazione (p. es. fiduciaria)",
+      "en": "Recommendation (e.g. accountant)"
+    },
+    "q.Anlass oder Verband": {
+      "de": "Anlass oder Verband",
+      "fr": "Événement ou association",
+      "it": "Evento o associazione",
+      "en": "Event or association"
+    },
+    "q.Google-Anzeige": {
+      "de": "Google-Anzeige",
+      "fr": "Annonce Google",
+      "it": "Annuncio Google",
+      "en": "Google ad"
+    },
+    "q.Andere": {
+      "de": "Andere",
+      "fr": "Autre",
+      "it": "Altro",
+      "en": "Other"
+    },
+    "q.detail": {
+      "de": "Von wem oder wo? (optional)",
+      "fr": "Par qui ou où ? (facultatif)",
+      "it": "Da chi o dove? (facoltativo)",
+      "en": "From whom or where? (optional)"
+    },
+    "q.platz": {
+      "de": "z. B. Name des Treuhandbüros oder des Anlasses",
+      "fr": "p. ex. nom de la fiduciaire ou de l'événement",
+      "it": "p. es. nome della fiduciaria o dell'evento",
+      "en": "e.g. name of the accountant or event"
+    }
+  },
+  "branchen": {
+    "garagen": {
+      "meta": {
+        "fr": {
+          "title": "Rappels de service pour garages : service, pneus, expertise | Meyssens",
+          "desc": "Vos clients sont rappelés pour le service, le changement de pneus et l'expertise, avec une proposition de rendez-vous. Vous validez. Mise en place dès CHF 2'400."
+        },
+        "it": {
+          "title": "Promemoria di servizio per garage: tagliando, gomme, collaudo | Meyssens",
+          "desc": "I suoi clienti ricevono un promemoria per tagliando, cambio gomme e collaudo, con una proposta di appuntamento. Lei approva. Configurazione da CHF 2'400."
+        },
+        "en": {
+          "title": "Service reminders for garages: service, tyres, MOT | Meyssens",
+          "desc": "Your customers are reminded about service, tyre changes and the vehicle inspection, with a suggested appointment. You approve. Setup from CHF 2,400."
+        }
+      },
+      "name": {
+        "de": "Garagen",
+        "fr": "Garages",
+        "it": "Garage",
+        "en": "Garages"
+      },
+      "chip": {
+        "de": "Für Garagen und Autowerkstätten",
+        "fr": "Pour garages et ateliers automobiles",
+        "it": "Per garage e officine",
+        "en": "For garages and car workshops"
+      },
+      "h1": {
+        "de": "Ihre Kunden werden an Service und MFK erinnert, ohne dass Sie anrufen.",
+        "fr": "Vos clients sont rappelés pour le service et l'expertise, sans que vous ayez à téléphoner.",
+        "it": "I suoi clienti ricevono un promemoria per tagliando e collaudo, senza che Lei debba telefonare.",
+        "en": "Your customers are reminded about service and inspection without you picking up the phone."
+      },
+      "nutzen": {
+        "de": "Wer fällig ist, erhält eine kurze Nachricht mit einem freien Termin. Sie sehen jede Nachricht vorher und geben sie frei, der gebuchte Termin landet in Ihrem Werkstattplan.",
+        "fr": "Les clients concernés reçoivent un court message avec un créneau libre. Vous voyez chaque message avant l'envoi et le validez ; le rendez-vous réservé arrive dans votre planning d'atelier.",
+        "it": "Chi è in scadenza riceve un breve messaggio con un appuntamento libero. Lei vede ogni messaggio prima e lo approva; l'appuntamento prenotato finisce nel suo piano d'officina.",
+        "en": "Customers who are due get a short message with a free slot. You see every message beforehand and approve it; the booked appointment lands in your workshop schedule."
+      },
+      "fluss": {
+        "aria": {
+          "de": "Beispiel mit erfundenen Daten: Ein Fahrzeug ist für den Service fällig, die Erinnerung mit Terminvorschlag wird vorbereitet, Sie geben sie frei, und der Kunde bucht Donnerstag, 07.30 Uhr.",
+          "fr": "Exemple avec des données fictives : un véhicule doit passer au service, le rappel avec proposition de rendez-vous est préparé, vous le validez et le client réserve jeudi à 7 h 30.",
+          "it": "Esempio con dati inventati: un veicolo deve fare il tagliando, il promemoria con proposta di appuntamento viene preparato, Lei lo approva e il cliente prenota giovedì alle 7.30.",
+          "en": "Example with made-up data: a car is due for its service, the reminder with a suggested slot is prepared, you approve it, and the customer books Thursday at 7.30."
+        },
+        "schritte": [
+          {
+            "titel": {
+              "de": "Service fällig",
+              "fr": "Service à faire",
+              "it": "Tagliando in scadenza",
+              "en": "Service due"
+            },
+            "text": {
+              "de": "Andrea Muster, VW Golf: 12 Monate seit dem letzten Service",
+              "fr": "Andrea Muster, VW Golf : 12 mois depuis le dernier service",
+              "it": "Andrea Muster, VW Golf: 12 mesi dall'ultimo tagliando",
+              "en": "Andrea Muster, VW Golf: 12 months since last service"
+            }
+          },
+          {
+            "titel": {
+              "de": "Erinnerung vorbereitet",
+              "fr": "Rappel préparé",
+              "it": "Promemoria preparato",
+              "en": "Reminder prepared"
+            },
+            "text": {
+              "de": "«Ihr Golf ist für den Service fällig. Passt Donnerstag, 07.30 Uhr?»",
+              "fr": "« Votre Golf doit passer au service. Jeudi à 7 h 30, cela vous convient ? »",
+              "it": "«La sua Golf deve fare il tagliando. Le va bene giovedì alle 7.30?»",
+              "en": "“Your Golf is due for its service. Does Thursday at 7.30 suit you?”"
+            }
+          },
+          {
+            "titel": {
+              "de": "Entwurf geprüft",
+              "fr": "Brouillon relu",
+              "it": "Bozza controllata",
+              "en": "Draft checked"
+            },
+            "text": {
+              "de": "Sie lesen kurz drüber, ein Klick genügt",
+              "fr": "Vous relisez rapidement, un clic suffit",
+              "it": "Una rapida lettura, basta un clic",
+              "en": "A quick read, one click is enough"
+            }
+          },
+          {
+            "titel": {
+              "de": "Termin gebucht",
+              "fr": "Rendez-vous réservé",
+              "it": "Appuntamento prenotato",
+              "en": "Appointment booked"
+            },
+            "text": {
+              "de": "Donnerstag, 07.30 Uhr, steht im Werkstattplan",
+              "fr": "Jeudi, 7 h 30, inscrit au planning d'atelier",
+              "it": "Giovedì, ore 7.30, nel piano d'officina",
+              "en": "Thursday, 7.30, in the workshop schedule"
+            }
+          }
+        ]
+      },
+      "karten": [
+        {
+          "titel": {
+            "de": "Weniger Telefon",
+            "fr": "Moins de téléphone",
+            "it": "Meno telefonate",
+            "en": "Fewer phone calls"
+          },
+          "text": {
+            "de": "Statt jeden Kunden einzeln anzurufen, erhalten alle Fälligen eine kurze Nachricht per SMS oder E-Mail. Den Termin wählen sie selbst.",
+            "fr": "Au lieu d'appeler chaque client, tous ceux qui sont concernés reçoivent un court message par SMS ou e-mail. Ils choisissent eux-mêmes le rendez-vous.",
+            "it": "Invece di chiamare ogni cliente, tutti quelli in scadenza ricevono un breve messaggio via SMS o e-mail. L'appuntamento lo scelgono loro.",
+            "en": "Instead of calling each customer, everyone who is due gets a short text or e-mail. They pick the appointment themselves."
+          }
+        },
+        {
+          "titel": {
+            "de": "Kein Termin geht vergessen",
+            "fr": "Aucun rendez-vous oublié",
+            "it": "Nessuna scadenza dimenticata",
+            "en": "No due date forgotten"
+          },
+          "text": {
+            "de": "Service, Reifenwechsel und MFK werden rechtzeitig angekündigt, nach Datum oder Kilometerstand, so wie es in Ihrem Garagenprogramm steht.",
+            "fr": "Service, changement de pneus et expertise sont annoncés à temps, selon la date ou le kilométrage, comme indiqué dans votre logiciel de garage.",
+            "it": "Tagliando, cambio gomme e collaudo vengono annunciati per tempo, in base alla data o ai chilometri, come risulta dal suo programma per garage.",
+            "en": "Service, tyre changes and inspections are announced in good time, by date or mileage, just as your garage software records them."
+          },
+          "fachwort": {
+            "de": "MFK: die amtliche Fahrzeugprüfung beim Strassenverkehrsamt.",
+            "fr": "Expertise (MFK) : le contrôle officiel du véhicule auprès du service des automobiles.",
+            "it": "Collaudo (MFK): il controllo ufficiale del veicolo presso l'ufficio della circolazione.",
+            "en": "MFK: the official vehicle inspection at the cantonal road traffic office."
+          }
+        },
+        {
+          "titel": {
+            "de": "Sie behalten das letzte Wort",
+            "fr": "Vous gardez le dernier mot",
+            "it": "L'ultima parola resta sua",
+            "en": "You keep the final say"
+          },
+          "text": {
+            "de": "Jede Nachricht liegt zuerst als Entwurf bereit. Erst wenn Sie freigeben, geht sie hinaus. Ihr Garagenprogramm bleibt, wie es ist.",
+            "fr": "Chaque message est d'abord prêt sous forme de brouillon. Il ne part que lorsque vous le validez. Votre logiciel de garage reste tel quel.",
+            "it": "Ogni messaggio è prima pronto come bozza. Parte solo quando Lei lo approva. Il suo programma per garage resta com'è.",
+            "en": "Every message is ready as a draft first. It only goes out once you approve it. Your garage software stays as it is."
+          }
+        }
+      ],
+      "ablaeufe": [
+        {
+          "id": "erinnerung",
+          "paket": true,
+          "titel": {
+            "de": "Service, Reifen und MFK: Erinnerung mit Termin",
+            "fr": "Service, pneus et expertise : rappel avec rendez-vous",
+            "it": "Tagliando, gomme e collaudo: promemoria con appuntamento",
+            "en": "Service, tyres and inspection: reminder with appointment"
+          },
+          "schritte": [
+            {
+              "de": "Fällige Fahrzeuge aus Ihrem Garagenprogramm",
+              "fr": "Véhicules à échéance tirés de votre logiciel de garage",
+              "it": "Veicoli in scadenza dal suo programma per garage",
+              "en": "Vehicles that are due, from your garage software"
+            },
+            {
+              "de": "Erinnerung mit freiem Termin, als Entwurf",
+              "fr": "Rappel avec un créneau libre, sous forme de brouillon",
+              "it": "Promemoria con un appuntamento libero, come bozza",
+              "en": "Reminder with a free slot, as a draft"
+            },
+            {
+              "de": "Sie sehen jede Nachricht vor dem Versand",
+              "fr": "Vous voyez chaque message avant l'envoi",
+              "it": "Lei vede ogni messaggio prima dell'invio",
+              "en": "You see every message before it is sent"
+            },
+            {
+              "de": "Der Kunde bucht, der Termin steht im Werkstattplan",
+              "fr": "Le client réserve, le rendez-vous est au planning",
+              "it": "Il cliente prenota, l'appuntamento è nel piano d'officina",
+              "en": "The customer books, the slot is in your schedule"
+            }
+          ],
+          "beispiel": {
+            "de": "Reifenwechsel Herbst: Herr Beispiel antwortet «Passt am Donnerstag», der Termin um 07.30 Uhr ist gebucht.",
+            "fr": "Changement de pneus en automne : M. Exemple répond « Jeudi me convient », le rendez-vous de 7 h 30 est réservé.",
+            "it": "Cambio gomme in autunno: il signor Esempio risponde «Giovedì va bene», l'appuntamento delle 7.30 è prenotato.",
+            "en": "Autumn tyre change: Mr Example replies “Thursday works”, the 7.30 slot is booked."
+          }
+        },
+        {
+          "id": "werkstattauftrag",
+          "de_quelle": "Werkstattauftrag mit Freigabegrenzen",
+          "titel": {
+            "de": "Zusatzarbeit vom Kunden freigeben lassen",
+            "fr": "Faire valider un travail supplémentaire par le client",
+            "it": "Far approvare un lavoro aggiuntivo dal cliente",
+            "en": "Get extra work approved by the customer"
+          },
+          "schritte": [
+            {
+              "de": "Auftrag mit vereinbarter Betragsgrenze",
+              "fr": "Ordre avec un montant limite convenu",
+              "it": "Ordine con un limite di importo concordato",
+              "en": "Job with an agreed spending limit"
+            },
+            {
+              "de": "Zusätzlicher Befund mit Foto und Betrag geht als Link an den Kunden",
+              "fr": "Constat supplémentaire avec photo et montant envoyé au client par lien",
+              "it": "Riscontro aggiuntivo con foto e importo inviato al cliente tramite link",
+              "en": "Extra finding with photo and price goes to the customer as a link"
+            },
+            {
+              "de": "Ihr Fachpersonal entscheidet, ob die Arbeit nötig ist",
+              "fr": "Votre personnel décide si le travail est nécessaire",
+              "it": "Il suo personale decide se il lavoro è necessario",
+              "en": "Your mechanics decide whether the work is needed"
+            },
+            {
+              "de": "Zustimmung mit Uhrzeit beim Auftrag gespeichert",
+              "fr": "Accord enregistré avec l'heure dans l'ordre",
+              "it": "Consenso salvato con l'ora nell'ordine",
+              "en": "Consent saved with the time on the job"
+            }
+          ],
+          "beispiel": {
+            "de": "Auftrag 2026-311, Grenze CHF 200: Bremsscheiben vorne CHF 480, Freigabe per SMS um 10.42 Uhr.",
+            "fr": "Ordre 2026-311, limite CHF 200 : disques de frein avant CHF 480, accord par SMS à 10 h 42.",
+            "it": "Ordine 2026-311, limite CHF 200: dischi freno anteriori CHF 480, consenso via SMS alle 10.42.",
+            "en": "Job 2026-311, limit CHF 200: front brake discs CHF 480, approved by text at 10.42."
+          }
+        },
+        {
+          "id": "mfk",
+          "de_quelle": "MFK-Termine koordinieren",
+          "titel": {
+            "de": "MFK-Aufgebot: Vorbereitung planen",
+            "fr": "Convocation à l'expertise : planifier la préparation",
+            "it": "Convocazione al collaudo: pianificare la preparazione",
+            "en": "Inspection notice: plan the preparation"
+          },
+          "schritte": [
+            {
+              "de": "Kunde schickt ein Foto des Aufgebots",
+              "fr": "Le client envoie une photo de la convocation",
+              "it": "Il cliente invia una foto della convocazione",
+              "en": "The customer sends a photo of the notice"
+            },
+            {
+              "de": "Datum wird gelesen, Vorbereitungstermin vorgeschlagen",
+              "fr": "La date est lue, un rendez-vous de préparation est proposé",
+              "it": "La data viene letta, si propone un appuntamento di preparazione",
+              "en": "The date is read and a preparation slot is suggested"
+            },
+            {
+              "de": "Sie bestätigen; den Prüftermin buchen Sie im Portal des Kantons",
+              "fr": "Vous confirmez ; vous réservez l'expertise sur le portail du canton",
+              "it": "Lei conferma; il collaudo lo prenota nel portale del cantone",
+              "en": "You confirm; you book the inspection on the canton's portal"
+            },
+            {
+              "de": "Terminliste, nach der Prüfung Kostenvoranschlag für Mängel",
+              "fr": "Liste des rendez-vous, devis pour les défauts après l'expertise",
+              "it": "Elenco appuntamenti, dopo il collaudo preventivo per i difetti",
+              "en": "Appointment list, quote for any defects after the inspection"
+            }
+          ],
+          "beispiel": {
+            "de": "MFK am 09.12., Vorbereitung am 04.12. vorgeschlagen, der Kunde hat bestätigt.",
+            "fr": "Expertise le 09.12, préparation proposée le 04.12, le client a confirmé.",
+            "it": "Collaudo il 09.12, preparazione proposta il 04.12, il cliente ha confermato.",
+            "en": "Inspection on 9 Dec, preparation suggested for 4 Dec, the customer confirmed."
+          }
+        }
+      ],
+      "paket_leistungen": [
+        {
+          "titel": {
+            "de": "Service",
+            "fr": "Service",
+            "it": "Tagliando",
+            "en": "Service"
+          },
+          "text": {
+            "de": "Erinnerung nach Datum oder Kilometerstand.",
+            "fr": "Rappel selon la date ou le kilométrage.",
+            "it": "Promemoria in base alla data o ai chilometri.",
+            "en": "Reminder by date or mileage."
+          }
+        },
+        {
+          "titel": {
+            "de": "Reifenwechsel",
+            "fr": "Changement de pneus",
+            "it": "Cambio gomme",
+            "en": "Tyre change"
+          },
+          "text": {
+            "de": "Im Frühling und Herbst, mit freien Terminen.",
+            "fr": "Au printemps et en automne, avec des créneaux libres.",
+            "it": "In primavera e in autunno, con appuntamenti liberi.",
+            "en": "In spring and autumn, with free slots."
+          }
+        },
+        {
+          "titel": {
+            "de": "MFK",
+            "fr": "Expertise",
+            "it": "Collaudo",
+            "en": "Inspection"
+          },
+          "text": {
+            "de": "Hinweis, wenn eine MFK ansteht, mit Angebot für die Vorbereitung.",
+            "fr": "Avis quand une expertise approche, avec offre de préparation.",
+            "it": "Avviso quando si avvicina un collaudo, con offerta di preparazione.",
+            "en": "Notice when an inspection is coming up, with an offer to prepare the car."
+          }
+        },
+        {
+          "titel": {
+            "de": "Terminbuchung",
+            "fr": "Réservation",
+            "it": "Prenotazione",
+            "en": "Booking"
+          },
+          "text": {
+            "de": "Kunden wählen einen freien Termin; der Werkstattplan bleibt bei Ihnen.",
+            "fr": "Les clients choisissent un créneau libre ; le planning reste chez vous.",
+            "it": "I clienti scelgono un appuntamento libero; il piano d'officina resta a Lei.",
+            "en": "Customers pick a free slot; the workshop schedule stays with you."
+          }
+        }
+      ],
+      "paket_titel": {
+        "de": "Das Paket für Ihre Garage",
+        "fr": "Le forfait pour votre garage",
+        "it": "Il pacchetto per il suo garage",
+        "en": "The package for your garage"
+      },
+      "paket_name": {
+        "de": "Service-Erinnerungen",
+        "fr": "Rappels de service",
+        "it": "Promemoria di servizio",
+        "en": "Service reminders"
+      },
+      "paket_link": {
+        "de": "Paket im Detail ansehen",
+        "fr": "Voir le forfait en détail (en allemand)",
+        "it": "Vedere il pacchetto in dettaglio (in tedesco)",
+        "en": "See the package in detail (in German)"
+      },
+      "kurzantwort": {
+        "de_quelle": "Eine Garage kann mit Meyssens Zusatzarbeiten per Freigabe-Link vom Kunden bestätigen lassen, MFK-Aufgebote auslesen und Werkstatttermine vorschlagen sowie das Reifenhotel mit Erinnerungen und Rüstlisten organisieren. Ob eine Arbeit nötig ist, beurteilt Ihr Fachpersonal, Preise, Rechnungen und Offerten geben Sie frei. Halterdaten gibt das ASTRA nicht heraus, deshalb arbeiten die Abläufe nur mit Daten Ihrer Kunden.",
+        "fr": "Avec Meyssens, un garage peut faire confirmer des travaux supplémentaires par le client via un lien de validation, lire les convocations à l'expertise et proposer des rendez-vous d'atelier, et organiser l'hôtel de pneus avec des rappels et des listes de préparation. Votre personnel juge si un travail est nécessaire ; vous validez les prix, les factures et les offres. L'OFROU ne transmet pas les données des détenteurs, c'est pourquoi les déroulements utilisent uniquement les données de vos clients.",
+        "it": "Con Meyssens un garage può far confermare dal cliente i lavori aggiuntivi tramite un link di approvazione, leggere le convocazioni al collaudo e proporre appuntamenti d'officina, e organizzare l'hotel delle gomme con promemoria e liste di preparazione. Se un lavoro è necessario lo valuta il suo personale; prezzi, fatture e offerte li approva Lei. L'USTRA non rilascia i dati dei detentori, per questo i flussi lavorano solo con i dati dei suoi clienti.",
+        "en": "With Meyssens, a garage can have customers confirm extra work via an approval link, read inspection notices and suggest workshop appointments, and run the tyre storage with reminders and picking lists. Your mechanics judge whether work is needed; you approve prices, invoices and quotes. FEDRO does not release vehicle keeper data, so the workflows only use data from your own customers."
+      },
+      "preis_text": {
+        "fr": "Forfait adapté « Rappels de service ». Mise en place dès %(einr)s, exploitation dès %(monat)s par mois, durée minimale de 3 mois, puis résiliable chaque mois. Autres modules selon l'effort, estimation sur demande.",
+        "it": "Pacchetto adatto «Promemoria di servizio». Configurazione da %(einr)s, esercizio da %(monat)s al mese, durata minima 3 mesi, poi disdicibile ogni mese. Altri moduli secondo l'impegno, valore indicativo su richiesta.",
+        "en": "Suitable package “Service reminders”. Setup from %(einr)s, running costs from %(monat)s per month, minimum term 3 months, then cancellable monthly. Other building blocks priced by effort, guide price on request."
+      },
+      "schweiz": {
+        "de_quelle": "Garagen in der Schweiz bearbeiten Kunden- und Fahrzeugdaten nach dem Datenschutzgesetz (DSG). Halterdaten gibt das ASTRA nicht heraus, deshalb arbeiten die Abläufe nur mit Daten, die Ihre Kunden Ihnen geben. Für Personendaten gelten bei uns drei Bedingungen: Vertrag zur Auftragsbearbeitung, Hosting in der Schweiz und Datenminimierung.",
+        "fr": "En Suisse, les garages traitent les données des clients et des véhicules selon la loi sur la protection des données (LPD). L'OFROU ne transmet pas les données des détenteurs, c'est pourquoi les déroulements utilisent uniquement les données que vos clients vous donnent. Pour les données personnelles, trois conditions s'appliquent chez nous : contrat de sous-traitance, hébergement en Suisse et minimisation des données.",
+        "it": "In Svizzera i garage trattano i dati dei clienti e dei veicoli secondo la legge sulla protezione dei dati (LPD). L'USTRA non rilascia i dati dei detentori, per questo i flussi lavorano solo con i dati che i suoi clienti le forniscono. Per i dati personali da noi valgono tre condizioni: contratto di elaborazione su mandato, hosting in Svizzera e minimizzazione dei dati.",
+        "en": "Garages in Switzerland process customer and vehicle data under the Data Protection Act (FADP). FEDRO does not release vehicle keeper data, so the workflows only use data your customers give you. For personal data we apply three conditions: a data processing agreement, hosting in Switzerland and data minimisation."
+      },
+      "faq": [
+        {
+          "de_quelle": "Werden Arbeiten ohne Zustimmung des Kunden ausgelöst?",
+          "frage": {
+            "fr": "Des travaux sont-ils lancés sans l'accord du client ?",
+            "it": "Vengono avviati lavori senza il consenso del cliente?",
+            "en": "Is work started without the customer's consent?"
+          },
+          "antwort": {
+            "fr": "Non. Si un travail supplémentaire dépasse la limite convenue, une demande part au client. L'ordre n'est étendu qu'après son accord. Votre personnel juge si un travail est nécessaire.",
+            "it": "No. Se un lavoro aggiuntivo supera il limite concordato, parte una richiesta al cliente. Solo dopo il suo consenso l'ordine viene esteso. Se un lavoro è necessario lo valuta il suo personale.",
+            "en": "No. If extra work exceeds the agreed limit, a request goes to the customer. The job is only extended after they agree. Your mechanics judge whether the work is needed."
+          }
+        },
+        {
+          "de_quelle": "Können MFK-Termine automatisch gebucht werden?",
+          "frage": {
+            "fr": "Les rendez-vous d'expertise peuvent-ils être réservés automatiquement ?",
+            "it": "Gli appuntamenti per il collaudo possono essere prenotati automaticamente?",
+            "en": "Can inspection appointments be booked automatically?"
+          },
+          "antwort": {
+            "fr": "Non. Nous n'avons pas trouvé d'interface officielle pour les portails cantonaux. Le déroulement prépare les rendez-vous et les rappels ; vous réservez ou déplacez sur le portail.",
+            "it": "No. Per i portali cantonali non abbiamo trovato un'interfaccia ufficiale. Il flusso prepara appuntamenti e promemoria; prenotare o spostare lo fa Lei nel portale.",
+            "en": "No. We found no official interface for the cantonal portals. The workflow prepares appointments and reminders; you book or move them on the portal."
+          }
+        },
+        {
+          "de_quelle": "Dürfen wir Kunden an den Reifenwechsel erinnern?",
+          "frage": {
+            "fr": "Pouvons-nous rappeler le changement de pneus à nos clients ?",
+            "it": "Possiamo ricordare ai clienti il cambio gomme?",
+            "en": "May we remind customers about the tyre change?"
+          },
+          "antwort": {
+            "fr": "Les rappels liés à un service convenu, comme le stockage des pneus, sont usuels. Pour de la publicité, il faut un consentement adapté. Nous configurons les messages tels que convenus avec vos clients.",
+            "it": "I promemoria per un servizio concordato, come il deposito delle gomme, sono usuali. Per la pubblicità serve un consenso adeguato. Impostiamo i messaggi come concordato con i suoi clienti.",
+            "en": "Reminders about an agreed service such as tyre storage are common. Advertising needs suitable consent. We set up the messages as agreed with your customers."
+          }
+        },
+        {
+          "de_quelle": "Was kostet die Automatisierung für eine Garage?",
+          "frage": {
+            "fr": "Combien coûte l'automatisation pour un garage ?",
+            "it": "Quanto costa l'automazione per un garage?",
+            "en": "What does automation cost for a garage?"
+          },
+          "antwort": {
+            "fr": "Pour ce secteur, le forfait « Rappels de service » convient : mise en place dès %(einr)s, exploitation dès %(monat)s par mois (durée minimale de 3 mois, puis résiliable chaque mois). Les autres modules ont un prix selon l'effort ; nous indiquons une estimation sur demande.",
+            "it": "Per questo settore è adatto il pacchetto «Promemoria di servizio»: configurazione da %(einr)s, esercizio da %(monat)s al mese (durata minima 3 mesi, poi disdicibile ogni mese). Gli altri moduli hanno un prezzo secondo l'impegno; indichiamo un valore indicativo su richiesta.",
+            "en": "For this industry the “Service reminders” package fits: setup from %(einr)s, running costs from %(monat)s per month (minimum term 3 months, then cancellable monthly). Other building blocks are priced by effort; we give a guide price on request."
+          }
+        },
+        {
+          "de_quelle": "Muss ich mein Garagenprogramm ersetzen?",
+          "frage": {
+            "fr": "Dois-je remplacer mon logiciel de garage ?",
+            "it": "Devo sostituire il mio programma per garage?",
+            "en": "Do I have to replace my garage software?"
+          },
+          "antwort": {
+            "fr": "Non, les déroulements complètent votre logiciel pour les ordres, les clients et les pièces. Une connexion dépend du logiciel ; nous le vérifions avant de promettre quoi que ce soit.",
+            "it": "No, i flussi completano il suo programma per ordini, clienti e ricambi. Un collegamento dipende dal programma; lo verifichiamo prima di promettere qualcosa.",
+            "en": "No, the workflows add to your software for jobs, customers and parts. Whether a connection is possible depends on the software; we check before promising anything."
+          }
+        }
+      ],
+      "weitere": [
+        "mail-assistent",
+        "website-chatbot",
+        "newsletter"
+      ],
+      "weitere_namen": {
+        "mail-assistent": {
+          "fr": "Assistant e-mail",
+          "it": "Assistente e-mail",
+          "en": "E-mail assistant"
+        },
+        "website-chatbot": {
+          "fr": "Chatbot pour site web",
+          "it": "Chatbot per il sito",
+          "en": "Website chatbot"
+        },
+        "newsletter": {
+          "fr": "Newsletter",
+          "it": "Newsletter",
+          "en": "Newsletter"
+        }
+      }
+    }
+  }
+}

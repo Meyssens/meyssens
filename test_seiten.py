@@ -368,7 +368,7 @@ for url, (text, parser) in sorted(seiten.items()):
     for typ in ("Organization", "WebSite", "BreadcrumbList"):
         if typ not in typen:
             fehler.append("%s: JSON-LD ohne %s" % (url, typ))
-    hat_faq = '<section id="fragen"' in text and '<div class="qa">' in text
+    hat_faq = '<section id="fragen"' in text and ('<div class="qa">' in text or '<div class="bn-frage">' in text)
     if hat_faq != ("FAQPage" in typen):
         fehler.append("%s: FAQPage passt nicht zu den sichtbaren Fragen" % url)
     if url.startswith("/produkte/") and url != "/produkte/" and "Service" not in typen:
@@ -524,11 +524,12 @@ for url, (text, parser) in sorted(seiten.items()):
     if url != "/":
         kette = next((g for g in graph if g["@type"] == "BreadcrumbList"), {"itemListElement": []})["itemListElement"]
         soll = [(x["name"], x["item"].replace("https://meyssens.ch", "")) for x in kette]
-        nav = re.search(r'<nav class="brotkrumen" aria-label="Brotkrumen"><ol>(.*?)</ol></nav>', text)
+        nav = re.search(r'<nav class="brotkrumen(?: bn-krumen)?" aria-label="Brotkrumen"><ol>(.*?)</ol></nav>', text)
         ist = []
         if nav:
-            ist = [(html.unescape(n), u) for u, n in re.findall(r'<li><a href="([^"]+)">([^<]+)</a></li>', nav.group(1))]
-            ist += [(html.unescape(n), url) for n in re.findall(r'<li aria-current="page">([^<]+)</li>', nav.group(1))]
+            # data-i18n-Attribute (Seiten mit Sprachwahl) sind erlaubt
+            ist = [(html.unescape(n), u) for u, n in re.findall(r'<li><a href="([^"]+)"(?: data-i18n="[^"]+")?>([^<]+)</a></li>', nav.group(1))]
+            ist += [(html.unescape(n), url) for n in re.findall(r'<li aria-current="page"(?: data-i18n="[^"]+")?>([^<]+)</li>', nav.group(1))]
         if not nav or ist != soll or len(soll) < 2:
             fehler.append("%s: sichtbare Brotkrumen fehlen oder passen nicht zum JSON-LD" % url)
     og = re.search(r'<meta property="og:image" content="https://meyssens\.ch(/[^"]+)">', text)
@@ -582,8 +583,13 @@ for url, (text, parser) in seiten.items():
                   any(ist_baustein(p) and url == "/produkte/%s/" % p["slug"] for p in produkte))
     if not soll_block:
         continue
-    teil = zwischen(text, '<section id="verwandt">', "</section>") if '<section id="verwandt">' in text else ""
-    ziele = re.findall(r'<a href="([^"]+)" class="feat tile">', teil)
+    if "data-branche-neu=" in text:
+        # neuer Aufbau: dieselben drei Ziele als eine Zeile «Weiterlesen»
+        teil = re.search(r'<p class="bn-weiterlesen">.*?</p>', text, flags=re.S)
+        ziele = re.findall(r'<a href="([^"]+)">', teil.group(0)) if teil else []
+    else:
+        teil = zwischen(text, '<section id="verwandt">', "</section>") if '<section id="verwandt">' in text else ""
+        ziele = re.findall(r'<a href="([^"]+)" class="feat tile">', teil)
     if len(ziele) != 3 or len(set(ziele)) != 3 or url in ziele or not all(z in seiten for z in ziele):
         fehler.append("%s: 'Das könnte Sie auch interessieren' ohne 3 gültige Links" % url)
 
@@ -728,6 +734,8 @@ for key in set(re.findall(r'data-i18n(?:-html|-alt|-aria)?="([^"]+)"', seiten["/
 for slug in ablaeufe["branchen"]:
     url = "/branchen/%s/" % slug
     text = seiten.get(url, ("",))[0]
+    if "data-branche-neu=" in text:
+        continue  # neuer Aufbau: Ablauf im ersten Bildschirm, eigene Prüfung unten
     if '<section id="ablauf-beispiel"' not in text:
         fehler.append("%s: Mini-Beispiel #ablauf-beispiel fehlt" % url)
         continue
@@ -762,12 +770,13 @@ geo_seiten = ([u for u in seiten if re.fullmatch(r"/(branchen|ratgeber)/[^/]+/",
               + [x["pfad"] for x in PK.AE_ARTIKEL])
 for url in geo_seiten:
     text = seiten[url][0]
-    kasten = re.search(r'<div class="kurzantwort".*?</div>', text, flags=re.S)
+    kasten = re.search(r'<div class="kurzantwort[^"]*".*?</div>', text, flags=re.S)
     if not kasten:
         fehler.append("%s: Kasten «Kurz gesagt» fehlt" % url)
         continue
     k = kasten.group(0)
-    if text.find(k) > text.find("</h1>") + 40 or text.find("</h1>") < 0:
+    # neuer Aufbau der Branchenseiten (Auftrag Lionel 06.12.2026): Kurzantwort bewusst weiter unten
+    if ("data-branche-neu=" not in text and text.find(k) > text.find("</h1>") + 40) or text.find("</h1>") < 0:
         fehler.append("%s: Kurzantwort nicht direkt unter dem H1" % url)
     if not re.search(r"(CHF \d|Preis nach Aufwand)", k):
         fehler.append("%s: Preis als Text fehlt im Kasten" % url)
@@ -786,6 +795,48 @@ for url in geo_seiten:
         fehler.append("%s: dateModified im JSON-LD passt nicht zum sichtbaren Datum" % url)
     if any("Lausen" in json.dumps(x.get("address", {}), ensure_ascii=False) for x in graph):
         fehler.append("%s: Lausen als Adresse im JSON-LD" % url)
+# Branchenseiten im neuen Aufbau (Auftrag Lionel 06.12.2026, branche_neu.py)
+import branche_neu as BN
+css_bn = (ROOT / "assets" / "branche.css").read_text(encoding="utf-8")
+if "prefers-reduced-motion:reduce" not in css_bn.replace(" ", ""):
+    fehler.append("assets/branche.css: keine Regel für prefers-reduced-motion")
+js_bn = (ROOT / "assets" / "branche.js").read_text(encoding="utf-8")
+if "prefers-reduced-motion" not in js_bn or "IntersectionObserver" not in js_bn or re.search(r"https?://", js_bn):
+    fehler.append("assets/branche.js: Animation ohne Einblende-Start, ohne reduzierte Bewegung oder mit fremder Quelle")
+neue = [u for u, (t, _) in seiten.items() if "data-branche-neu=" in t]
+for url in neue:
+    text = seiten[url][0]
+    slug = url.split("/")[2]
+    sp = (ROOT / "assets" / ("branche-%s-sprachen.js" % slug)).read_text(encoding="utf-8")
+    d = json.loads(sp[sp.index("=") + 1:].strip().rstrip(";"))
+    keys = set(re.findall(r'data-i18n(?:-html|-aria|-placeholder)?="([^"]+)"', text))
+    for s in BN.SPRACHEN:
+        fehlt = [k for k in keys if not d.get(s, {}).get(k)]
+        if fehlt:
+            fehler.append("%s: Übersetzung %s fehlt für %s" % (url, s.upper(), ", ".join(sorted(fehlt)[:5])))
+        if not d.get("meta", {}).get(s, {}).get("title"):
+            fehler.append("%s: Titel %s fehlt" % (url, s.upper()))
+    held = zwischen(text, '<section class="bn-held">', "</section>")
+    if held.count('class="btn-p') != 1:
+        fehler.append("%s: erster Bildschirm nicht mit genau einem Hauptknopf" % url)
+    if held.count('class="bn-s ') != 4 or "Beispiel mit erfundenen Daten" not in held:
+        fehler.append("%s: Ablauf im ersten Bildschirm nicht mit 4 Stationen und Beispiel-Hinweis" % url)
+    if "Mindestlaufzeit 3 Monate" not in held or not re.search(r"CHF \d", held):
+        fehler.append("%s: Paket mit Preis und Laufzeit fehlt im ersten Bildschirm" % url)
+    if len(re.findall(r'<a href="#[a-z-]+"', zwischen(text, '<div class="bn-sprung"', "</div>"))) != 3:
+        fehler.append("%s: nicht genau drei Anker" % url)
+    if 'id="bn-leiste"' not in text or 'href="#anfrage"' not in zwischen(text, 'id="bn-leiste"', "</div>"):
+        fehler.append("%s: klebende Leiste mit Anfrage fehlt" % url)
+    if len(re.findall(r'<div class="bn-karte">', text)) != 3:
+        fehler.append("%s: nicht genau drei Nutzenkarten" % url)
+    if text.count('class="angebot') or "Passende Produkte" in text:
+        fehler.append("%s: altes Produktraster noch vorhanden" % url)
+    main = re.sub(r"<!-- quelle -->.*?<!-- /quelle -->", "", zwischen(text, "<main", "</main>"), flags=re.S)
+    if BN.VERBOTEN.search(main):
+        fehler.append("%s: «%s» im Seiteninhalt" % (url, BN.VERBOTEN.search(main).group(0)))
+    if '<section id="quellen"' not in text or text.find('<section id="quellen"') < text.find('<section id="fragen"'):
+        fehler.append("%s: Quellen fehlen oder stehen nicht unter den Fragen" % url)
+print("Branchenseiten im neuen Aufbau geprüft: %d" % len(neue))
 robots = (ROOT / "robots.txt").read_text(encoding="utf-8")
 for bot in ("OAI-SearchBot", "ChatGPT-User", "PerplexityBot", "ClaudeBot", "Claude-SearchBot", "Google-Extended"):
     if "User-agent: %s" % bot not in robots:

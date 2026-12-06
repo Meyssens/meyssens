@@ -33,6 +33,7 @@ from pathlib import Path
 
 from werkzeuge import WERKZEUGE, WERKZEUGE_UEBERSICHT
 import pakete as PK
+import branche_neu as BN
 
 ROOT = Path(__file__).resolve().parent
 DOMAIN = "https://meyssens.ch"
@@ -425,6 +426,16 @@ def kopf_allgemein(kopf):
         i, j = kopf.index(a), kopf.index(b) + len(b)
         kopf = kopf[:i] + ersatz + kopf[j:] if ersatz else kopf[:i] + kopf[j:].lstrip("\n")
     return re.sub(r' data-i18n="nav\.[a-z]+"', "", kopf)
+
+
+def kopf_sprachen(kopf):
+    # Kopf der Startseite mit Sprachwahl (DE/FR/IT/EN), ohne zweiten Knopf: für Branchenseiten im neuen Aufbau
+    for marke in ("nur-start", "nur-start-mobil"):
+        a, b = "<!-- %s:start -->" % marke, "<!-- %s:ende -->" % marke
+        i, j = kopf.index(a), kopf.index(b) + len(b)
+        block = re.search(r'\s*<div class="(?:mobile-)?lang-switch".*?</div>', kopf[i:j], re.S).group(0)
+        kopf = kopf[:i] + block.lstrip("\n") + kopf[j:]
+    return kopf
 
 
 START_ANZAHL = 4  # Startseite: so viele Branchenkarten (die ersten der Liste "startseite"), alle acht auf /unternehmen/
@@ -1473,6 +1484,16 @@ def ratgeber_abschnitt(slug, ratgeber, flaeche=False):
 
 
 def branchen_ratgeber(b, ratgeber):
+    passend = branchen_ratgeber_liste(b, ratgeber)
+    if not passend:
+        return ""
+    return ('<section id="ratgeber-branche">\n  <div class="r">\n    <span class="s-label">Ratgeber</span>\n'
+            '    <h2>Ratgeber für %s</h2>\n  </div>\n  <div class="branch-list r">\n%s\n  </div>\n</section>\n\n'
+            % (html.escape(b["name"]),
+               "\n".join('    <a href="/ratgeber/%s/">%s %s</a>' % (r["slug"], html.escape(r["name"]), PFEIL) for r in passend)))
+
+
+def branchen_ratgeber_liste(b, ratgeber):
     # Alle Ratgeber zur Branche: gemeinsame Produkte/Bausteine oder Weiterlesen-Link auf die Branchenseite
     eigene = set(b.get("produkte", []) + b.get("bausteine", []))
     url = "/branchen/%s/" % b["slug"]
@@ -1480,12 +1501,7 @@ def branchen_ratgeber(b, ratgeber):
                or b.get("automatisierungen", {}).get("ratgeber") == r["slug"]]
     if url not in VEREINS_SEITEN:
         passend = [r for r in passend if r["slug"] not in VEREINS_RATGEBER]
-    if not passend:
-        return ""
-    return ('<section id="ratgeber-branche">\n  <div class="r">\n    <span class="s-label">Ratgeber</span>\n'
-            '    <h2>Ratgeber für %s</h2>\n  </div>\n  <div class="branch-list r">\n%s\n  </div>\n</section>\n\n'
-            % (html.escape(b["name"]),
-               "\n".join('    <a href="/ratgeber/%s/">%s %s</a>' % (r["slug"], html.escape(r["name"]), PFEIL) for r in passend)))
+    return passend
 
 
 def branchen_quellen(b):
@@ -2521,6 +2537,8 @@ def main():
         schreibe("produkte/%s/index.html" % p["slug"], fuelle(vorlage_produkt, werte))
 
     vorlage_branche = lies("vorlage_branche.html")
+    vorlage_branche_neu = lies("vorlage_branche_neu.html")
+    branchen_neu = BN.lade(ROOT)
     for b in branchen:
         fuer = b["fuer"]
         burl = "/branchen/%s/" % b["slug"]
@@ -2529,6 +2547,38 @@ def main():
             branchen_preis_pruefung(b["slug"], b["faq"])
         kopf, seitenld = seitenkopf((START, STUFE_BRANCHEN, (b["name"], burl)), b.get("seo_titel") or titel_branche(b),
                                og_branche(b["slug"], b["name"]), stand(b, b["aktualisiert"]))
+        if b["slug"] in branchen_neu["branchen"]:
+            # Neuer Aufbau (Auftrag Lionel 06.12.2026): branche_neu.py, vorlage_branche_neu.html
+            titel_b = b.get("seo_titel") or titel_branche(b)
+            weiter = [(u, name) for u, _, name, _ in verwandte(netz, info, burl)]
+            ba = branchen_ablaeufe[b["slug"]]
+            if not all(x["url"].startswith("https://") for x in ba["quellen"] + b.get("quellen", [])):
+                raise SystemExit("Branche %s: Quellen nur mit https" % b["slug"])
+            werte_bn, sprachen_js, texte_bn = BN.baue(b, branchen_neu["branchen"][b["slug"]], branchen_neu["allgemein"], {
+                "preis": branchen_preis(b["slug"]),
+                "preis_text": geo_preis("branche", b["slug"]),
+                "ablaeufe": ba,
+                "quellen": ba["quellen"] + b.get("quellen", []),
+                "weiterlesen": weiter,
+                "nach_slug": nach_slug,
+                "anfrage": anfrage_formular("Branche " + b["name"], "Garage / Betrieb" if b["slug"] == "garagen" else "Betrieb", True,
+                                            "Bitte geben Sie Ihren Betrieb an."),
+                "werte": dict(gemeinsam, **kopf, **{
+                    "kopf": kopf_sprachen(abschnitt(start, "kopf")),
+                    "titel": html.escape(titel_b),
+                    "beschreibung": html.escape(b.get("seo_beschreibung") or b["beschreibung"]),
+                    "url": "%s/branchen/%s/" % (DOMAIN, b["slug"]),
+                    "seo_kopf": seo_kopf("%s/branchen/%s/" % (DOMAIN, b["slug"])),
+                    "ld": ld(*seitenld,
+                             {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q["frage"],
+                              "acceptedAnswer": {"@type": "Answer", "text": q["antwort"]}} for q in b["faq"]]}),
+                }),
+            })
+            seite = fuelle(vorlage_branche_neu, werte_bn)
+            BN.pruefe_seite(seite, texte_bn, b["slug"])
+            schreibe("branchen/%s/index.html" % b["slug"], seite)
+            (ROOT / "assets" / ("branche-%s-sprachen.js" % b["slug"])).write_text(sprachen_js, encoding="utf-8")
+            continue
         werte = dict(gemeinsam, **kopf, **{
             "verwandt": branchen_ratgeber(b, ratgeber) + branchen_quellen(b) + verwandt_abschnitt(verwandte(netz, info, burl)),
             "ablauf_kopf": ABLAUF_KOPF,
@@ -3075,15 +3125,20 @@ FORM_RE = re.compile(r'<form\b[^>]*action="https://formspree\.io/[^"]*"[^>]*>.*?
 EINW_RE = re.compile(r'<div class="fgrp(?: anfrage-einw)?">(?=<label style="display:flex|<input type="checkbox" id="anf-einwilligung")')
 
 
-def quelle_feld(n):
-    optionen = "".join("<option>%s</option>" % html.escape(q) for q in QUELLEN)
+def quelle_feld(n, i18n=False):
+    # i18n: Seiten mit Sprachwahl (Branchenseiten im neuen Aufbau); gesendet wird immer der deutsche Wert
+    def k(key, attr="data-i18n"):
+        return ' %s="%s"' % (attr, html.escape(key)) if i18n else ""
+    optionen = "".join('<option%s%s>%s</option>' % (' value="%s"' % html.escape(q) if i18n else "", k("q." + q), html.escape(q))
+                       for q in QUELLEN)
     return ('<!-- quelle --><div class="fgrp quelle-feld" data-quelle>'
-            '<label class="flabel" for="quelle-%d">Wie haben Sie von uns erfahren? (optional)</label>'
-            '<select class="fselect" id="quelle-%d" name="quelle"><option value="">Bitte wählen</option>%s</select>'
-            '<label class="flabel quelle-detail-label" for="quelle-%d-detail">Von wem oder wo? (optional)</label>'
+            '<label class="flabel" for="quelle-%d"%s>Wie haben Sie von uns erfahren? (optional)</label>'
+            '<select class="fselect" id="quelle-%d" name="quelle"><option value=""%s>Bitte wählen</option>%s</select>'
+            '<label class="flabel quelle-detail-label" for="quelle-%d-detail"%s>Von wem oder wo? (optional)</label>'
             '<input class="finput quelle-detail" id="quelle-%d-detail" name="quelle_detail" type="text" autocomplete="off" '
-            'placeholder="z. B. Name des Treuhandbüros oder des Anlasses">'
-            '<input type="hidden" name="kampagne" value=""></div><!-- /quelle -->\n' % (n, n, optionen, n, n))
+            'placeholder="z. B. Name des Treuhandbüros oder des Anlasses"%s>'
+            '<input type="hidden" name="kampagne" value=""></div><!-- /quelle -->\n'
+            % (n, k("q.frage"), n, k("q.waehlen"), optionen, n, k("q.detail"), n, k("q.platz", "data-i18n-placeholder")))
 
 
 def quelle_felder():
@@ -3102,7 +3157,7 @@ def quelle_felder():
             if not treffer:
                 return f
             zaehler[0] += 1
-            return f[:treffer.start()] + quelle_feld(zaehler[0]) + f[treffer.start():]
+            return f[:treffer.start()] + quelle_feld(zaehler[0], "data-branche-neu=" in text) + f[treffer.start():]
 
         neu = FORM_RE.sub(formular, text)
         if neu != alt:
