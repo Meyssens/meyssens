@@ -1392,7 +1392,8 @@ html:not(.js) [data-abstimmen],html:not(.js) [data-markieren]{display:none}
 .anim-fuss{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem 1rem;margin-top:1rem}
 .anim-fuss .demo-hinweis{margin:0;flex:1 1 260px}
 [data-zaehl]{font-variant-numeric:tabular-nums}
-/* Rechnung: Endzustand freigegeben */
+/* Mahnwesen-Beispiel: Endzustand freigegeben */
+[data-anim="mahnwesen"] .sh-ablauf{grid-template-columns:minmax(0,1fr)}
 .sh-ablauf li.sh-frei{position:relative}
 .sh-offen{background:var(--blue);border:0;color:#fff}
 .zs-zeiger{position:absolute;right:14%;top:52%;opacity:0;pointer-events:none;line-height:0;filter:drop-shadow(0 2px 3px rgba(0,0,0,.25))}
@@ -1414,27 +1415,25 @@ html:not(.js) [data-abstimmen],html:not(.js) [data-markieren]{display:none}
 @keyframes a-pin{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:no-preference){
   /* Ausgangszustand nur mit JavaScript und bevor die Animation startet */
-  .js [data-anim="rechnung"]:not(.anim-los) :is(.sh-beleg,.sh-ablauf li),
+  .js [data-anim="mahnwesen"]:not(.anim-los) .sh-ablauf li,
   .js [data-anim="karte"]:not(.anim-los) :is(.pin svg,.bt-liste li),
   .js [data-anim="schritte"]:not(.anim-los) > li,
   .js [data-anim="fluss"]:not(.anim-los) > li{opacity:0}
   .js [data-anim="schritte"]:not(.anim-los) > li::after{opacity:0}
   .js [data-anim="fluss"]:not(.anim-los) > li + li::before{opacity:0}
 
-  /* 1) Rechnung: Beleg erscheint, wird erkannt, Entwurf baut sich auf, «Sie geben frei» wird angeklickt, Häkchen */
-  [data-anim="rechnung"].anim-los .sh-beleg{animation:a-ein .6s var(--weich) both}
-  [data-anim="rechnung"].anim-los .sh-beleg i{transform-origin:left center;animation:a-strich .5s var(--weich) both}
-  [data-anim="rechnung"].anim-los .sh-beleg i:nth-child(1){animation-delay:.3s}
-  [data-anim="rechnung"].anim-los .sh-beleg i:nth-child(2){animation-delay:.45s}
-  [data-anim="rechnung"].anim-los .sh-beleg i:nth-child(3){animation-delay:.6s}
-  [data-anim="rechnung"].anim-los .sh-beleg i:nth-child(4){animation-delay:.75s}
-  [data-anim="rechnung"].anim-los .sh-ablauf li:nth-child(1){animation:a-ein .5s var(--weich) .95s both}
-  [data-anim="rechnung"].anim-los .sh-ablauf li:nth-child(1) .sh-hk{animation:a-pop .4s var(--weich) 1.35s both}
-  [data-anim="rechnung"].anim-los .sh-ablauf li:nth-child(2){animation:a-aufbau 1s var(--weich) 1.75s both}
-  [data-anim="rechnung"].anim-los .sh-ablauf li:nth-child(2) .sh-hk{animation:a-pop .4s var(--weich) 2.7s both}
-  [data-anim="rechnung"].anim-los .sh-ablauf li:nth-child(3){animation:a-ein .5s var(--weich) 3.05s both,a-klick .4s ease-out 4.5s}
-  [data-anim="rechnung"].anim-los .sh-offen{animation:a-freigabe .45s var(--weich) 4.6s both}
-  [data-anim="rechnung"].anim-los .zs-zeiger{animation:a-zeiger-hin .9s var(--weich) 3.6s both,a-zeiger-weg .5s ease-out 5.1s forwards}
+  /* 1) Mahnwesen (06.12.2026): Rechnung, Erinnerung und Mahnstufe als Entwurf, Zahlung abgeglichen, «Sie geben frei» wird angeklickt */
+  [data-anim="mahnwesen"].anim-los .sh-ablauf li:nth-child(1){animation:a-ein .5s var(--weich) .3s both}
+  [data-anim="mahnwesen"].anim-los .sh-ablauf li:nth-child(1) .sh-hk{animation:a-pop .4s var(--weich) .7s both}
+  [data-anim="mahnwesen"].anim-los .sh-ablauf li:nth-child(2){animation:a-aufbau .9s var(--weich) 1.05s both}
+  [data-anim="mahnwesen"].anim-los .sh-ablauf li:nth-child(2) .sh-hk{animation:a-pop .4s var(--weich) 1.9s both}
+  [data-anim="mahnwesen"].anim-los .sh-ablauf li:nth-child(3){animation:a-aufbau .9s var(--weich) 2.2s both}
+  [data-anim="mahnwesen"].anim-los .sh-ablauf li:nth-child(3) .sh-hk{animation:a-pop .4s var(--weich) 3.05s both}
+  [data-anim="mahnwesen"].anim-los .sh-ablauf li:nth-child(4){animation:a-ein .5s var(--weich) 3.35s both}
+  [data-anim="mahnwesen"].anim-los .sh-ablauf li:nth-child(4) .sh-hk{animation:a-pop .4s var(--weich) 3.75s both}
+  [data-anim="mahnwesen"].anim-los .sh-ablauf li:nth-child(5){animation:a-ein .5s var(--weich) 4.05s both,a-klick .4s ease-out 5.5s}
+  [data-anim="mahnwesen"].anim-los .sh-offen{animation:a-freigabe .45s var(--weich) 5.6s both}
+  [data-anim="mahnwesen"].anim-los .zs-zeiger{animation:a-zeiger-hin .9s var(--weich) 4.6s both,a-zeiger-weg .5s ease-out 6.1s forwards}
 
   /* 2) Gemeinden-Karte: Pins setzen sich nacheinander, Vorschläge erscheinen, Zähler laufen hoch (demos.js) */
   [data-anim="karte"].anim-los .pin svg{animation:a-pin .6s var(--weich) both}
