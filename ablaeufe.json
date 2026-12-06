@@ -1,21 +1,6 @@
 {
  "unternehmen": [
   {
-   "id": "belege",
-   "titel": "Belege erfassen und Buchung vorbereiten",
-   "text": "Sie fotografieren eine Rechnung oder leiten sie per E-Mail weiter. Lieferant, Datum, Betrag und Mehrwertsteuer werden ausgelesen und als Buchungsvorschlag vorbereitet.",
-   "automatisch": "Felder auslesen, Konto vorschlagen, Beleg ablegen.",
-   "mensch": "Sie prüfen den Vorschlag und buchen. Was sich nicht sicher lesen lässt, wird markiert statt geraten.",
-   "geraet": "Belegerfassung",
-   "beschreibung": "Eine fotografierte Rechnung über CHF 432.40 wird ausgelesen. Lieferant, Datum, Betrag, Mehrwertsteuer und Konto füllen sich, danach erscheint der Buchungsvorschlag 4000 Materialaufwand an 2000 Kreditoren. Gebucht wird erst nach Ihrer Prüfung.",
-   "schritte": [
-    "Rechnung per E-Mail oder Foto",
-    "Felder auslesen, Konto vorschlagen",
-    "Buchung als Entwurf"
-   ],
-   "satz": "Felder werden ausgelesen, die Buchung liegt als Entwurf bereit."
-  },
-  {
    "id": "posteingang",
    "titel": "Posteingang sortieren und Antworten vorbereiten",
    "text": "Eingehende E-Mails werden gelesen und markiert, zum Beispiel als Offerte, Termin oder Reklamation. Zu jeder Nachricht entsteht ein Antwortentwurf in Ihrem Ton.",
@@ -119,6 +104,21 @@
     "Offerte als Entwurf"
    ],
    "satz": "Aus einer Anfrage entsteht ein Offertentwurf mit Ihren Positionen."
+  },
+  {
+   "id": "belege",
+   "titel": "Belege erfassen und Buchung vorbereiten",
+   "text": "Sie fotografieren eine Rechnung oder leiten sie per E-Mail weiter. Lieferant, Datum, Betrag und Mehrwertsteuer werden ausgelesen und als Buchungsvorschlag vorbereitet.",
+   "automatisch": "Felder auslesen, Konto vorschlagen, Beleg ablegen.",
+   "mensch": "Sie prüfen den Vorschlag und buchen. Was sich nicht sicher lesen lässt, wird markiert statt geraten.",
+   "geraet": "Belegerfassung",
+   "beschreibung": "Eine fotografierte Rechnung über CHF 432.40 wird ausgelesen. Lieferant, Datum, Betrag, Mehrwertsteuer und Konto füllen sich, danach erscheint der Buchungsvorschlag 4000 Materialaufwand an 2000 Kreditoren. Gebucht wird erst nach Ihrer Prüfung.",
+   "schritte": [
+    "Rechnung per E-Mail oder Foto",
+    "Felder auslesen, Konto vorschlagen",
+    "Buchung als Entwurf"
+   ],
+   "satz": "Felder werden ausgelesen, die Buchung liegt als Entwurf bereit."
   }
  ],
  "branchen": {

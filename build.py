@@ -87,13 +87,13 @@ def geo_preis(art, p=None):
     if art == "verein":
         return "Preis nach Aufwand, Richtwert auf Anfrage; den verbindlichen Preis nennen wir vor dem Start."
     if art == "branche":
-        q = PAKET_NACH_SLUG[p]
-        return ("Passendes Paket «%s»: Einrichtung ab %s, Betrieb ab %s pro Monat, Mindestlaufzeit 12 Monate. "
-                "Weitere Bausteine nach Aufwand, Richtwert auf Anfrage." % (q["name"], q["einrichtung"], q["monat"]))
+        q, einr, monat = branchen_preis(p)
+        return ("Passendes Paket «%s»%s. Einrichtung ab %s, Betrieb ab %s pro Monat, Mindestlaufzeit 3 Monate, danach monatlich "
+                "kündbar. Weitere Bausteine nach Aufwand, Richtwert auf Anfrage." % (q["name"], BRANCHEN_ARGUMENT.get(p, ""), einr, monat))
     einr = min(PK.PAKETE, key=lambda q: chf_zahl(q["einrichtung"]))["einrichtung"]
     monat = min(PK.PAKETE, key=lambda q: chf_zahl(q["monat"]))["monat"]
     return ("Bausteine: Preis nach Aufwand, Richtwert auf Anfrage. Pakete (%s) ab %s Einrichtung und ab %s pro Monat, "
-            "Mindestlaufzeit 12 Monate." % (", ".join(q["name"] for q in PK.PAKETE), einr, monat))
+            "Mindestlaufzeit 3 Monate, danach monatlich kündbar." % (", ".join(q["name"] for q in PK.PAKETE), einr, monat))
 
 
 PAKET_NACH_SLUG = {q["slug"]: q for q in PK.PAKETE}
@@ -108,15 +108,32 @@ BRANCHEN_PAKET = {
     "pflegeheime-spitex": "anfragen",
     "garagen": "garage",
 }
+# Abweichende Preise je Branche (leer: alle Branchen zeigen die Paketpreise aus pakete.py; Garagen seit 06.12.2026 dort 2'400/190)
+BRANCHEN_PREIS = {}
+# Geschärfte Argumente (Entscheid Lionel 06.12.2026, aus der Konkurrenzanalyse konkurrenz_20261206.md)
+MAHN_ARGUMENT = (", persönliches Nachfassen statt nur Automatik: Jede Erinnerung und Mahnung liegt als Entwurf vor, Sie passen sie "
+                 "bei Bedarf an und geben sie frei; bezahlte Rechnungen fallen von selbst aus dem Mahnlauf")
+ANFRAGEN_ARGUMENT = (", als Ergänzung zu Ihrer Fachsoftware: Antwort in Minuten, Terminbuchung durch die Interessenten selbst und "
+                     "Nachfassen bei offenen Anfragen, jeweils als Entwurf zur Freigabe")
+BRANCHEN_ARGUMENT = dict([(s, MAHN_ARGUMENT) for s in ("bauunternehmen", "elektro-handwerk", "schreinerei-holzbau", "gartenbau")] +
+                         [(s, ANFRAGEN_ARGUMENT) for s in ("treuhaender", "architekturbueros", "immobilienverwaltungen", "pflegeheime-spitex")])
+
+
+def branchen_preis(slug):
+    q = PAKET_NACH_SLUG[BRANCHEN_PAKET[slug]]
+    einr, monat = BRANCHEN_PREIS.get(slug, (q["einrichtung"], q["monat"]))
+    return q, einr, monat
 
 
 def branchen_preis_pruefung(slug, faq):
     # Preisfrage der Branche nennt genau das zugeordnete Paket mit seinen Preisen, kein anderes
-    q = PAKET_NACH_SLUG[BRANCHEN_PAKET[slug]]
+    q, einr, monat = branchen_preis(slug)
     antworten = [f["antwort"] for f in faq if "CHF" in f["antwort"] and "kostet" in f["frage"]]
+    if not antworten:
+        raise SystemExit("%s: Preisfrage fehlt" % slug)
     for a in antworten:
         andere = [o["name"] for o in PK.PAKETE if o is not q and "«%s»" % o["name"] in a]
-        if q["einrichtung"] not in a or q["monat"] not in a or andere:
+        if einr not in a or monat not in a or andere or "Mindestlaufzeit 3 Monate" not in a:
             raise SystemExit("%s: Preisfrage nennt nicht nur das Paket «%s» mit seinen Preisen" % (slug, q["name"]))
 
 
@@ -1929,8 +1946,8 @@ def preise_inhalt():
 
 
 PREISE_FAQ = [
-    {"frage": "Was kosten die Pakete für Unternehmen?", "antwort": "Mahnwesen: Einrichtung ab CHF 3'500, ab CHF 290 pro Monat. Anfragen: Einrichtung ab CHF 4'500, ab CHF 390 pro Monat. Service-Erinnerungen für Garagen: Einrichtung ab CHF 3'900, ab CHF 290 pro Monat. Alle Preise in CHF, Endpreise, nicht MWST-pflichtig. Den verbindlichen Preis nennen wir nach einem kostenlosen Mail- oder Chat-Gespräch (20 Minuten), je nach Aufwand."},
-    {"frage": "Wie lange läuft der Vertrag?", "antwort": "Für den Monatsbetrag gilt eine Mindestlaufzeit von 12 Monaten. Die Einrichtung bezahlen Sie einmal."},
+    {"frage": "Was kosten die Pakete für Unternehmen?", "antwort": "Mahnwesen: Einrichtung ab CHF 3'500, ab CHF 290 pro Monat. Anfragen: Einrichtung ab CHF 4'500, ab CHF 390 pro Monat. Service-Erinnerungen für Garagen: Einrichtung ab CHF 2'400, ab CHF 190 pro Monat. Alle Preise in CHF, Endpreise, nicht MWST-pflichtig. Den verbindlichen Preis nennen wir nach einem kostenlosen Mail- oder Chat-Gespräch (20 Minuten), je nach Aufwand."},
+    {"frage": "Wie lange läuft der Vertrag?", "antwort": "Für den Monatsbetrag gilt eine Mindestlaufzeit von 3 Monaten, danach ist er monatlich kündbar. Die Einrichtung bezahlen Sie einmal."},
     {"frage": "Was kostet die Anbindung an meine Software?", "antwort": "Die Anbindung an andere Software richten wir nach Aufwand ein. Der Preis steht im Vorschlag, bevor etwas läuft."},
     {"frage": "Was kostet das erste Gespräch?", "antwort": "Nichts. Das Mail- oder Chat-Gespräch dauert rund 20 Minuten, ist kostenlos und unverbindlich. Video oder Telefon ab 5. Januar 2027."},
     {"frage": "Was kostet die Beteiligungsplattform für Gemeinden?", "antwort": "Festpreis nach Grösse: 4'900 Euro pro Jahr bis 5'000 Einwohner, 6'900 Euro pro Jahr von 5'001 bis 15'000 Einwohnern, darüber auf Anfrage. Rechnung bei Start, 30 Tage Rückerstattung bei Nichtgefallen, Laufzeit 12 Monate, danach automatische Verlängerung, Kündigung 3 Monate vor Ablauf."},
@@ -2202,7 +2219,9 @@ def ae_robots():
 def ae_streifen():
     # Hinweisstreifen auf /unternehmen/, /automatisierung/ und /preise/ (Schalter «verlinkt»)
     if not PK.AE_SCHALTER["verlinkt"]:
-        return ""
+        # nicht prominent (06.12.2026): nur ein unauffälliger Textlink, damit die Seiten erreichbar bleiben
+        return ('  <p class="u-hinweis r">Für Grosshandel und Industrie mit Abacus: <a href="%s">Auftragserfassung aus E-Mail und PDF</a>.</p>\n'
+                % PK.AUFTRAGSERFASSUNG["pfad"])
     fett, text, knopf = PK.AE_STREIFEN
     return ('  <p class="u-streifen r"><span><b>%s</b> %s</span> <a href="%s">%s %s</a></p>\n'
             % (html.escape(fett), html.escape(text), PK.AUFTRAGSERFASSUNG["pfad"], html.escape(knopf), PFEIL))
@@ -2516,7 +2535,7 @@ def main():
             "ablauf_beispiel": ablauf_beispiel(b["slug"], ablaeufe, nach_slug),
             "branchen_ablaeufe": branchen_ablaeufe_html(b["slug"], branchen_ablaeufe),
             "kurzantwort": geo_kasten(b["kurzantwort"], geo_preis("verein") if burl in VEREINS_SEITEN or b["slug"] == "kindergaerten-schulen"
-                                       else geo_preis("branche", BRANCHEN_PAKET[b["slug"]]), b["aktualisiert"]),
+                                       else geo_preis("branche", b["slug"]), b["aktualisiert"]),
             "titel": html.escape(b.get("seo_titel") or titel_branche(b)),
             "beschreibung": html.escape(b.get("seo_beschreibung") or b["beschreibung"]),
             "url": "%s/branchen/%s/" % (DOMAIN, b["slug"]),
@@ -2598,7 +2617,7 @@ def main():
             "name": html.escape(a["name"]),
             "chip": html.escape(a["name"] if a["art"] == "branche" else "Ratgeber"),
             "kurzantwort": geo_kasten(a["kurzantwort"], geo_preis("verein") if pfad in VEREINS_SEITEN or a["slug"] in SCHUL_RATGEBER
-                                       else geo_preis("branche", BRANCHEN_PAKET[a["slug"]]) if a["art"] == "branche"
+                                       else geo_preis("branche", a["slug"]) if a["art"] == "branche"
                                        else geo_preis("betrieb"), stand(a, a["geprueft"])),
             "h1": html.escape(a["h1"]),
             "lead": html.escape(a["lead"]),

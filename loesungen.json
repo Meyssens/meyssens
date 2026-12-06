@@ -61,6 +61,11 @@
     "karten_titel": "Die wichtigsten Abläufe",
     "karten": [
       {
+        "url": "/produkte/mail-assistent/",
+        "titel": "E-Mails sortieren und beantworten",
+        "text": "Eingehende Nachrichten markieren und Antworten in Ihrem Ton vorbereiten."
+      },
+      {
         "url": "/automatisierung/buchhaltung/",
         "titel": "Buchhaltung automatisieren",
         "text": "Belege auslesen, Konten vorschlagen, Zahlungen zuordnen. Die Buchung bleibt Ihr Entscheid."
@@ -74,11 +79,6 @@
         "url": "/automatisierung/qr-rechnungen-einlesen/",
         "titel": "QR-Rechnungen automatisch einlesen",
         "text": "Zahlungsdaten aus dem QR-Code lesen, prüfen und als Zahlung für das E-Banking vorbereiten."
-      },
-      {
-        "url": "/produkte/mail-assistent/",
-        "titel": "E-Mails sortieren und beantworten",
-        "text": "Eingehende Nachrichten markieren und Antworten in Ihrem Ton vorbereiten."
       }
     ],
     "abschnitte": [
@@ -125,7 +125,7 @@
       },
       {
         "frage": "Was kostet KI-Automatisierung?",
-        "antwort": "Für Mahnwesen, Anfragen und Service-Erinnerungen gibt es Pakete mit Einrichtung und Monatsbetrag (Einrichtung ab CHF 3'500), andere Abläufe nach Aufwand. Den verbindlichen Preis nennen wir nach einem kostenlosen Mail- oder Chat-Gespräch (20 Minuten)."
+        "antwort": "Für Mahnwesen, Anfragen und Service-Erinnerungen gibt es Pakete mit Einrichtung und Monatsbetrag (Einrichtung ab CHF 2'400), andere Abläufe nach Aufwand. Den verbindlichen Preis nennen wir nach einem kostenlosen Mail- oder Chat-Gespräch (20 Minuten)."
       },
       {
         "frage": "Sendet die KI selbst E-Mails oder bucht sie selbst?",
@@ -262,7 +262,7 @@
       },
       {
         "frage": "Was kostet das?",
-        "antwort": "Der Preis richtet sich nach dem Aufwand. Den verbindlichen Preis nennen wir nach einem kostenlosen Mail- oder Chat-Gespräch (20 Minuten); die Pakete und ihre «ab»-Preise stehen auf der Preisseite."
+        "antwort": "Der Preis richtet sich nach dem Aufwand. Den verbindlichen Preis nennen wir nach einem kostenlosen Mail- oder Chat-Gespräch (20 Minuten); die Pakete und ihre «ab»-Preise stehen auf der Preisseite. Belegerfassung bieten wir nicht als eigenes Angebot an, sondern als Teil eines Pakets (Mahnwesen, Anfragen oder Service-Erinnerungen); viele Buchhaltungsprogramme lesen Belege heute selbst aus."
       },
       {
         "frage": "Wie lange muss ich Belege aufbewahren?",
@@ -408,7 +408,7 @@
       },
       {
         "frage": "Was kostet die digitale Belegablage?",
-        "antwort": "Der Preis richtet sich nach dem Aufwand. Den verbindlichen Preis nennen wir nach einem kostenlosen Mail- oder Chat-Gespräch (20 Minuten); die Pakete und ihre «ab»-Preise stehen auf der Preisseite."
+        "antwort": "Der Preis richtet sich nach dem Aufwand. Den verbindlichen Preis nennen wir nach einem kostenlosen Mail- oder Chat-Gespräch (20 Minuten); die Pakete und ihre «ab»-Preise stehen auf der Preisseite. Belegerfassung bieten wir nicht als eigenes Angebot an, sondern als Teil eines Pakets (Mahnwesen, Anfragen oder Service-Erinnerungen); viele Buchhaltungsprogramme lesen Belege heute selbst aus."
       }
     ],
     "vorher_nachher": {
@@ -539,7 +539,7 @@
       },
       {
         "frage": "Was kostet das Einlesen von QR-Rechnungen?",
-        "antwort": "Der Preis richtet sich nach dem Aufwand. Den verbindlichen Preis nennen wir nach einem kostenlosen Mail- oder Chat-Gespräch (20 Minuten); die Pakete und ihre «ab»-Preise stehen auf der Preisseite."
+        "antwort": "Der Preis richtet sich nach dem Aufwand. Den verbindlichen Preis nennen wir nach einem kostenlosen Mail- oder Chat-Gespräch (20 Minuten); die Pakete und ihre «ab»-Preise stehen auf der Preisseite. Belegerfassung bieten wir nicht als eigenes Angebot an, sondern als Teil eines Pakets (Mahnwesen, Anfragen oder Service-Erinnerungen); viele Buchhaltungsprogramme lesen Belege heute selbst aus."
       }
     ],
     "vorher_nachher": {

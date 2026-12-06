@@ -797,6 +797,15 @@ if not (ROOT / "llms.txt").is_file():
 if not list(ROOT.glob("[0-9a-f]" * 32 + ".txt")):
     fehler.append("IndexNow-Schlüsseldatei fehlt")
 print("GEO geprüft: %d Seiten" % len(geo_seiten))
+# Laufzeit Unternehmens-Pakete (06.12.2026): 3 Monate, danach monatlich kündbar; Garagen-Branchenseite eigener Preis
+for url, (text, _) in seiten.items():
+    if re.search(r"Mindestlaufzeit (?:von )?12", text):
+        fehler.append("%s: noch Mindestlaufzeit 12 Monate" % url)
+gb = seiten["/branchen/garagen/"][0]
+if "CHF 2&#x27;400" not in gb or "CHF 190" not in gb or "CHF 3&#x27;900" in gb:
+    fehler.append("/branchen/garagen/: Preis Service-Erinnerungen nicht ab CHF 2'400 / 190")
+if "Mindestlaufzeit 3 Monate" not in seiten["/preise/"][0]:
+    fehler.append("/preise/: Mindestlaufzeit 3 Monate fehlt")
 # Kein Google Analytics, kein Cookie-Banner (06.12.2026: nur Umami, cookielos)
 for url, (text, _) in seiten.items():
     for merkmal in ("googletagmanager", "gtag(", "dataLayer", "cookie-banner", "meyssens_cookie_consent"):

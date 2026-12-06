@@ -1,7 +1,7 @@
 [
   {
     "slug": "bauunternehmen",
-    "aktualisiert": "2026-12-05",
+    "aktualisiert": "2026-12-06",
     "name": "Bauunternehmen",
     "fuer": "Bauunternehmen",
     "kurz": "Ausschreibungen im Blick behalten und Anfragen von Bauherrschaften schneller beantworten.",
@@ -55,7 +55,7 @@
       },
       {
         "frage": "Was kostet die Automatisierung für ein Bauunternehmen?",
-        "antwort": "Für diese Branche passt das Paket «Mahnwesen»: Einrichtung ab CHF 3'500, Betrieb ab CHF 290 pro Monat (Mindestlaufzeit 12 Monate). Weitere Bausteine haben einen Preis nach Aufwand, den Richtwert nennen wir auf Anfrage."
+        "antwort": "Für diese Branche passt das Paket «Mahnwesen»: Einrichtung ab CHF 3'500, Betrieb ab CHF 290 pro Monat (Mindestlaufzeit 3 Monate, danach monatlich kündbar). Persönliches Nachfassen statt nur Automatik: Jede Erinnerung und Mahnung liegt als Entwurf vor, Sie passen sie bei Bedarf an und geben sie frei. Weitere Bausteine haben einen Preis nach Aufwand, den Richtwert nennen wir auf Anfrage."
       },
       {
         "frage": "Mit welchen Bausteinen fangen wir am besten an?",
@@ -352,7 +352,7 @@
   },
   {
     "slug": "elektro-handwerk",
-    "aktualisiert": "2026-12-05",
+    "aktualisiert": "2026-12-06",
     "name": "Elektro-Handwerk",
     "fuer": "das Elektro-Handwerk",
     "kurz": "Aufträge finden, Kundenanfragen ordnen und Offerten vorbereiten.",
@@ -406,7 +406,7 @@
       },
       {
         "frage": "Was kostet die Automatisierung für einen Elektrobetrieb?",
-        "antwort": "Für diese Branche passt das Paket «Mahnwesen»: Einrichtung ab CHF 3'500, Betrieb ab CHF 290 pro Monat (Mindestlaufzeit 12 Monate). Weitere Bausteine haben einen Preis nach Aufwand, den Richtwert nennen wir auf Anfrage."
+        "antwort": "Für diese Branche passt das Paket «Mahnwesen»: Einrichtung ab CHF 3'500, Betrieb ab CHF 290 pro Monat (Mindestlaufzeit 3 Monate, danach monatlich kündbar). Persönliches Nachfassen statt nur Automatik: Jede Erinnerung und Mahnung liegt als Entwurf vor, Sie passen sie bei Bedarf an und geben sie frei. Weitere Bausteine haben einen Preis nach Aufwand, den Richtwert nennen wir auf Anfrage."
       },
       {
         "frage": "Was macht der Chatbot, wenn jemand eine Störung oder einen Notfall meldet?",
@@ -886,7 +886,7 @@
   },
   {
     "slug": "arztpraxen",
-    "aktualisiert": "2026-12-05",
+    "aktualisiert": "2026-12-06",
     "name": "Arztpraxen",
     "fuer": "Arztpraxen",
     "kurz": "Allgemeine Fragen beantworten und das Praxisteam entlasten, ohne Patientendaten preiszugeben.",
@@ -940,7 +940,7 @@
       },
       {
         "frage": "Was kostet die Automatisierung für eine Arztpraxis?",
-        "antwort": "Für diese Branche passt das Paket «Anfragen»: Einrichtung ab CHF 4'500, Betrieb ab CHF 390 pro Monat (Mindestlaufzeit 12 Monate). Weitere Bausteine haben einen Preis nach Aufwand, den Richtwert nennen wir auf Anfrage."
+        "antwort": "Für diese Branche passt das Paket «Anfragen»: Einrichtung ab CHF 4'500, Betrieb ab CHF 390 pro Monat (Mindestlaufzeit 3 Monate, danach monatlich kündbar). Weitere Bausteine haben einen Preis nach Aufwand, den Richtwert nennen wir auf Anfrage."
       },
       {
         "frage": "Brauchen die Bausteine Zugriff auf die Krankengeschichte?",
@@ -1240,7 +1240,7 @@
   },
   {
     "slug": "treuhaender",
-    "aktualisiert": "2026-12-05",
+    "aktualisiert": "2026-12-06",
     "name": "Treuhandbüros",
     "fuer": "Treuhandbüros",
     "kurz": "Mandantenanfragen schneller beantworten und Mandanten regelmässig informieren.",
@@ -1294,7 +1294,7 @@
       },
       {
         "frage": "Was kostet die Automatisierung für ein Treuhandbüro?",
-        "antwort": "Für diese Branche passt das Paket «Anfragen»: Einrichtung ab CHF 4'500, Betrieb ab CHF 390 pro Monat (Mindestlaufzeit 12 Monate). Weitere Bausteine haben einen Preis nach Aufwand, den Richtwert nennen wir auf Anfrage."
+        "antwort": "Für diese Branche passt das Paket «Anfragen»: Einrichtung ab CHF 4'500, Betrieb ab CHF 390 pro Monat (Mindestlaufzeit 3 Monate, danach monatlich kündbar). Es ergänzt Ihre Fachsoftware um Antwort in Minuten, Terminbuchung durch die Mandanten selbst und Nachfassen bei offenen Anfragen, jeweils als Entwurf zur Freigabe. Weitere Bausteine haben einen Preis nach Aufwand, den Richtwert nennen wir auf Anfrage."
       },
       {
         "frage": "Welche Angaben braucht der Fristenkalender?",
@@ -1586,7 +1586,7 @@
   },
   {
     "slug": "hotels-gastronomie",
-    "aktualisiert": "2026-12-05",
+    "aktualisiert": "2026-12-06",
     "name": "Hotels und Gastronomie",
     "fuer": "Hotels und Gastronomiebetriebe",
     "kurz": "Gästefragen auf der Website beantworten, Anfragen ordnen und Stammgäste informieren.",
@@ -1640,7 +1640,7 @@
       },
       {
         "frage": "Was kostet die Automatisierung für Hotels und Restaurants?",
-        "antwort": "Für diese Branche passt das Paket «Anfragen»: Einrichtung ab CHF 4'500, Betrieb ab CHF 390 pro Monat (Mindestlaufzeit 12 Monate). Weitere Bausteine haben einen Preis nach Aufwand, den Richtwert nennen wir auf Anfrage."
+        "antwort": "Für diese Branche passt das Paket «Anfragen»: Einrichtung ab CHF 4'500, Betrieb ab CHF 390 pro Monat (Mindestlaufzeit 3 Monate, danach monatlich kündbar). Weitere Bausteine haben einen Preis nach Aufwand, den Richtwert nennen wir auf Anfrage."
       },
       {
         "frage": "Werden die Daten aus den Meldescheinen für Werbung verwendet?",
@@ -1659,7 +1659,7 @@
   },
   {
     "slug": "garagen",
-    "aktualisiert": "2026-12-05",
+    "aktualisiert": "2026-12-06",
     "name": "Garagen",
     "fuer": "Garagen und Autowerkstätten",
     "kurz": "Werkstattaufträge mit Freigabegrenzen, MFK-Termine und Reifenwechsel vorbereiten.",
@@ -1713,7 +1713,7 @@
       },
       {
         "frage": "Was kostet die Automatisierung für eine Garage?",
-        "antwort": "Für diese Branche passt das Paket «Service-Erinnerungen»: Einrichtung ab CHF 3'900, Betrieb ab CHF 290 pro Monat (Mindestlaufzeit 12 Monate). Weitere Bausteine haben einen Preis nach Aufwand, den Richtwert nennen wir auf Anfrage."
+        "antwort": "Für diese Branche passt das Paket «Service-Erinnerungen»: Einrichtung ab CHF 2'400, Betrieb ab CHF 190 pro Monat (Mindestlaufzeit 3 Monate, danach monatlich kündbar). Weitere Bausteine haben einen Preis nach Aufwand, den Richtwert nennen wir auf Anfrage."
       },
       {
         "frage": "Muss ich mein Garagenprogramm ersetzen?",
@@ -1732,7 +1732,7 @@
   },
   {
     "slug": "transport-logistik",
-    "aktualisiert": "2026-12-05",
+    "aktualisiert": "2026-12-06",
     "name": "Transport und Logistik",
     "fuer": "Transport- und Logistikbetriebe",
     "kurz": "Fahrtschreiber-Daten auslesen, Fristen überwachen und die Aufstellung der Arbeits- und Ruhezeiten vorbereiten.",
@@ -1786,7 +1786,7 @@
       },
       {
         "frage": "Was kostet die Automatisierung für einen Transportbetrieb?",
-        "antwort": "Für diese Branche passt das Paket «Mahnwesen»: Einrichtung ab CHF 3'500, Betrieb ab CHF 290 pro Monat (Mindestlaufzeit 12 Monate). Weitere Bausteine haben einen Preis nach Aufwand, den Richtwert nennen wir auf Anfrage."
+        "antwort": "Für diese Branche passt das Paket «Mahnwesen»: Einrichtung ab CHF 3'500, Betrieb ab CHF 290 pro Monat (Mindestlaufzeit 3 Monate, danach monatlich kündbar). Weitere Bausteine haben einen Preis nach Aufwand, den Richtwert nennen wir auf Anfrage."
       },
       {
         "frage": "Dürfen wir die Fahrtschreiber-Daten für Leistungsvergleiche der Fahrer nutzen?",
@@ -1804,7 +1804,7 @@
   },
   {
     "slug": "detailhandel",
-    "aktualisiert": "2026-12-05",
+    "aktualisiert": "2026-12-06",
     "name": "Detailhandel",
     "fuer": "Läden und Onlineshops",
     "kurz": "Tagesabschluss mit Kasse, TWINT und Karten abgleichen und Retouren im Onlineshop abwickeln.",
@@ -1858,7 +1858,7 @@
       },
       {
         "frage": "Was kostet die Automatisierung für einen Laden oder Onlineshop?",
-        "antwort": "Für diese Branche passt das Paket «Mahnwesen»: Einrichtung ab CHF 3'500, Betrieb ab CHF 290 pro Monat (Mindestlaufzeit 12 Monate). Weitere Bausteine haben einen Preis nach Aufwand, den Richtwert nennen wir auf Anfrage."
+        "antwort": "Für diese Branche passt das Paket «Mahnwesen»: Einrichtung ab CHF 3'500, Betrieb ab CHF 290 pro Monat (Mindestlaufzeit 3 Monate, danach monatlich kündbar). Weitere Bausteine haben einen Preis nach Aufwand, den Richtwert nennen wir auf Anfrage."
       },
       {
         "frage": "Gibt es eine direkte Schnittstelle zu TWINT?",
@@ -1877,7 +1877,7 @@
   },
   {
     "slug": "gartenbau",
-    "aktualisiert": "2026-12-05",
+    "aktualisiert": "2026-12-06",
     "name": "Gartenbau",
     "fuer": "Gartenbau- und Landschaftsbaubetriebe",
     "kurz": "Schlechtwetterentschädigung mit Fristen vorbereiten und Nachweise im Team im Blick behalten.",
@@ -1931,7 +1931,7 @@
       },
       {
         "frage": "Was kostet die Automatisierung für einen Gartenbaubetrieb?",
-        "antwort": "Für diese Branche passt das Paket «Mahnwesen»: Einrichtung ab CHF 3'500, Betrieb ab CHF 290 pro Monat (Mindestlaufzeit 12 Monate). Weitere Bausteine haben einen Preis nach Aufwand, den Richtwert nennen wir auf Anfrage."
+        "antwort": "Für diese Branche passt das Paket «Mahnwesen»: Einrichtung ab CHF 3'500, Betrieb ab CHF 290 pro Monat (Mindestlaufzeit 3 Monate, danach monatlich kündbar). Persönliches Nachfassen statt nur Automatik: Jede Erinnerung und Mahnung liegt als Entwurf vor, Sie passen sie bei Bedarf an und geben sie frei. Weitere Bausteine haben einen Preis nach Aufwand, den Richtwert nennen wir auf Anfrage."
       },
       {
         "frage": "Wer entscheidet, ob ein Ausfall wetterbedingt ist?",
@@ -1949,7 +1949,7 @@
   },
   {
     "slug": "reinigung-hauswartung",
-    "aktualisiert": "2026-12-05",
+    "aktualisiert": "2026-12-06",
     "name": "Reinigung und Hauswartung",
     "fuer": "Reinigungsfirmen und Hauswartungen",
     "kurz": "Arbeitszeiten je Objekt nach GAV prüfen, Zeitkonten monatlich ausweisen und Lohnstunden vorbereiten.",
@@ -2003,7 +2003,7 @@
       },
       {
         "frage": "Was kostet die Automatisierung für eine Reinigungsfirma?",
-        "antwort": "Für diese Branche passt das Paket «Mahnwesen»: Einrichtung ab CHF 3'500, Betrieb ab CHF 290 pro Monat (Mindestlaufzeit 12 Monate). Weitere Bausteine haben einen Preis nach Aufwand, den Richtwert nennen wir auf Anfrage."
+        "antwort": "Für diese Branche passt das Paket «Mahnwesen»: Einrichtung ab CHF 3'500, Betrieb ab CHF 290 pro Monat (Mindestlaufzeit 3 Monate, danach monatlich kündbar). Weitere Bausteine haben einen Preis nach Aufwand, den Richtwert nennen wir auf Anfrage."
       },
       {
         "frage": "Wie kommen die Stunden in die Lohnbuchhaltung?",
@@ -2021,7 +2021,7 @@
   },
   {
     "slug": "schreinerei-holzbau",
-    "aktualisiert": "2026-12-05",
+    "aktualisiert": "2026-12-06",
     "name": "Schreinerei und Holzbau",
     "fuer": "Schreinereien, Zimmereien und Holzbaubetriebe",
     "kurz": "Holzdeklaration in jeder Offerte sicherstellen und Schlechtwetterentschädigung im Holzbau vorbereiten.",
@@ -2075,7 +2075,7 @@
       },
       {
         "frage": "Was kostet die Automatisierung für eine Schreinerei oder einen Holzbaubetrieb?",
-        "antwort": "Für diese Branche passt das Paket «Mahnwesen»: Einrichtung ab CHF 3'500, Betrieb ab CHF 290 pro Monat (Mindestlaufzeit 12 Monate). Weitere Bausteine haben einen Preis nach Aufwand, den Richtwert nennen wir auf Anfrage."
+        "antwort": "Für diese Branche passt das Paket «Mahnwesen»: Einrichtung ab CHF 3'500, Betrieb ab CHF 290 pro Monat (Mindestlaufzeit 3 Monate, danach monatlich kündbar). Persönliches Nachfassen statt nur Automatik: Jede Erinnerung und Mahnung liegt als Entwurf vor, Sie passen sie bei Bedarf an und geben sie frei. Weitere Bausteine haben einen Preis nach Aufwand, den Richtwert nennen wir auf Anfrage."
       },
       {
         "frage": "Mit welcher Software funktioniert die Holzdeklaration?",
@@ -2094,7 +2094,7 @@
   },
   {
     "slug": "physiotherapie",
-    "aktualisiert": "2026-12-05",
+    "aktualisiert": "2026-12-06",
     "name": "Physiotherapie",
     "fuer": "Physiotherapiepraxen",
     "kurz": "Krankenkassenbelege nach Tarif 595 vorbereiten und Fristen für Verordnungen und Kostengutsprachen überwachen.",
@@ -2148,7 +2148,7 @@
       },
       {
         "frage": "Was kostet die Automatisierung für eine Physiotherapiepraxis?",
-        "antwort": "Für diese Branche passt das Paket «Anfragen»: Einrichtung ab CHF 4'500, Betrieb ab CHF 390 pro Monat (Mindestlaufzeit 12 Monate). Weitere Bausteine haben einen Preis nach Aufwand, den Richtwert nennen wir auf Anfrage."
+        "antwort": "Für diese Branche passt das Paket «Anfragen»: Einrichtung ab CHF 4'500, Betrieb ab CHF 390 pro Monat (Mindestlaufzeit 3 Monate, danach monatlich kündbar). Weitere Bausteine haben einen Preis nach Aufwand, den Richtwert nennen wir auf Anfrage."
       },
       {
         "frage": "Wo werden die Patientendaten gespeichert?",
@@ -2166,7 +2166,7 @@
   },
   {
     "slug": "fitness-sport",
-    "aktualisiert": "2026-12-05",
+    "aktualisiert": "2026-12-06",
     "name": "Fitness und Sport",
     "fuer": "Fitnesscenter, Kurs- und Sportschulen",
     "kurz": "Krankenkassenbelege nach Tarif 595 aus der bestehenden Mitgliederverwaltung erstellen.",
@@ -2220,7 +2220,7 @@
       },
       {
         "frage": "Was kostet die Automatisierung für ein Fitnesscenter oder eine Sportschule?",
-        "antwort": "Für diese Branche passt das Paket «Mahnwesen»: Einrichtung ab CHF 3'500, Betrieb ab CHF 290 pro Monat (Mindestlaufzeit 12 Monate). Weitere Bausteine haben einen Preis nach Aufwand, den Richtwert nennen wir auf Anfrage."
+        "antwort": "Für diese Branche passt das Paket «Mahnwesen»: Einrichtung ab CHF 3'500, Betrieb ab CHF 290 pro Monat (Mindestlaufzeit 3 Monate, danach monatlich kündbar). Weitere Bausteine haben einen Preis nach Aufwand, den Richtwert nennen wir auf Anfrage."
       },
       {
         "frage": "Ab wann gilt die neue Pflicht für Krankenkassenbelege?",

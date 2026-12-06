@@ -1,15 +1,15 @@
 """Pakete für Unternehmen (Entscheid Lionel, 24.11.2026): Mahnwesen, Anfragen, Service-Erinnerungen (Garage).
 
-Preise nur als «ab»; verbindlicher Preis nach einem kostenlosen Mail- oder Chat-Gespräch (20 Minuten), je nach Aufwand. Mindestlaufzeit 12 Monate für den
-Monatsbetrag. Anbindung an andere Software: Einrichtung nach Aufwand. Vorher/Nachher sind Beispielrechnungen mit
+Preise nur als «ab»; verbindlicher Preis nach einem kostenlosen Mail- oder Chat-Gespräch (20 Minuten), je nach Aufwand. Mindestlaufzeit 3 Monate für den
+Monatsbetrag, danach monatlich kündbar (Entscheid Lionel, 06.12.2026). Anbindung an andere Software: Einrichtung nach Aufwand. Vorher/Nachher sind Beispielrechnungen mit
 angenommenen Werten, keine Kundenergebnisse. Seiten baut build.py (paket_seite) mit vorlage_loesung.html.
 """
 
-PAKETE_STAND = "2026-12-05"
+PAKETE_STAND = "2026-12-06"
 PREIS_HINWEIS = "Verbindlicher Preis nach einem kostenlosen Mail- oder Chat-Gespräch (20 Minuten), je nach Aufwand."
 START_HINWEIS = "Start nach Auftrag: Einrichtung einmalig, danach Monatsbetrag; den verbindlichen Preis erhalten Sie vorab."
 MWST = "Alle Preise in CHF, Endpreise, nicht MWST-pflichtig."
-LAUFZEIT = "Mindestlaufzeit 12 Monate für den Monatsbetrag."
+LAUFZEIT = "Mindestlaufzeit 3 Monate für den Monatsbetrag, danach monatlich kündbar."
 ANBINDUNG = "Anbindung an andere Software: Einrichtung nach Aufwand."
 
 START_WEG = [
@@ -47,9 +47,10 @@ PAKETE = [
             "nachher": [("Entwürfe prüfen und freigeben", "21 × 1 Min.", 21), ("Ausnahmen beim Abgleich klären", "8 × 3 Min.", 24)],
         },
         "faq": [
-            {"frage": "Was kostet das Paket Mahnwesen?", "antwort": "Einrichtung ab CHF 3'500, Betrieb ab CHF 290 pro Monat, Mindestlaufzeit 12 Monate für den Monatsbetrag. Den verbindlichen Preis nennen wir nach einem kostenlosen Mail- oder Chat-Gespräch (20 Minuten), je nach Aufwand."},
+            {"frage": "Was kostet das Paket Mahnwesen?", "antwort": "Einrichtung ab CHF 3'500, Betrieb ab CHF 290 pro Monat, Mindestlaufzeit 3 Monate für den Monatsbetrag, danach monatlich kündbar. Den verbindlichen Preis nennen wir nach einem kostenlosen Mail- oder Chat-Gespräch (20 Minuten), je nach Aufwand."},
             {"frage": "Werden Mahnungen ohne mich verschickt?", "antwort": "Nein, ausser Sie wünschen es ausdrücklich. Erinnerungen und Mahnungen entstehen als Entwurf, Sie geben frei."},
             {"frage": "Funktioniert das mit meiner Buchhaltungssoftware?", "antwort": "Das prüfen wir im Gespräch. Die Anbindung an andere Software richten wir nach Aufwand ein; der Preis steht im Vorschlag."},
+            {"frage": "Was ist anders als der Mahnlauf meiner Buchhaltung?", "antwort": "Viele Buchhaltungsprogramme mahnen nach festen Regeln und Vorlagen. Bei uns gilt persönliches Nachfassen statt nur Automatik: Jede Erinnerung und Mahnung liegt als Entwurf vor, Sie passen sie bei Bedarf an den Kunden und den Auftrag an und geben sie frei. Bezahlte Rechnungen fallen von selbst aus dem Mahnlauf. Besonders gefragt ist das in Bau, Elektro, Schreinerei und Gartenbau."},
             {"frage": "Wie hoch ist der Verzugszins?", "antwort": "Fünf Prozent pro Jahr nach Art. 104 OR, ausser vertraglich ist mehr vereinbart. Ob und ab welcher Stufe er erscheint, legen Sie fest."},
         ],
         "thema": "Paket Mahnwesen: verbindlicher Preis",
@@ -81,9 +82,10 @@ PAKETE = [
             "nachher": [("Antwortentwürfe prüfen und senden", "40 × 3 Min.", 120), ("Nachfassen freigeben", "20 × 1 Min.", 20), ("Gebuchte Termine bestätigen", "15 × 1 Min.", 15)],
         },
         "faq": [
-            {"frage": "Was kostet das Paket Anfragen?", "antwort": "Einrichtung ab CHF 4'500, Betrieb ab CHF 390 pro Monat, Mindestlaufzeit 12 Monate für den Monatsbetrag. Den verbindlichen Preis nennen wir nach einem kostenlosen Mail- oder Chat-Gespräch (20 Minuten), je nach Aufwand."},
+            {"frage": "Was kostet das Paket Anfragen?", "antwort": "Einrichtung ab CHF 4'500, Betrieb ab CHF 390 pro Monat, Mindestlaufzeit 3 Monate für den Monatsbetrag, danach monatlich kündbar. Den verbindlichen Preis nennen wir nach einem kostenlosen Mail- oder Chat-Gespräch (20 Minuten), je nach Aufwand."},
             {"frage": "Antwortet ein Programm an meiner Stelle?", "antwort": "Nein. Es bereitet die Antwort vor, Sie oder Ihr Team geben frei. Auf Wunsch können einfache Eingangsbestätigungen direkt gehen."},
             {"frage": "Welcher Kalender lässt sich anbinden?", "antwort": "Das prüfen wir im Gespräch. Die Anbindung an andere Software richten wir nach Aufwand ein; der Preis steht im Vorschlag."},
+            {"frage": "Für welche Branchen eignet sich das Paket besonders?", "antwort": "Für Treuhandbüros, Architekturbüros, Immobilienverwaltungen sowie Pflegeheime und Spitex. Die Fachsoftware führt dort Mandate, Projekte, Objekte oder Pflegeleistungen; das Paket ergänzt sie um die Antwort in Minuten, die Terminbuchung durch die Interessenten selbst und das Nachfassen bei offenen Anfragen."},
             {"frage": "Was passiert mit den Daten der Interessenten?", "antwort": "Wir bearbeiten sie in Ihrem Auftrag. Vor dem Start schliessen wir einen Vertrag zur Auftragsbearbeitung ab."},
         ],
         "thema": "Paket Anfragen: verbindlicher Preis",
@@ -92,11 +94,11 @@ PAKETE = [
         "slug": "garage", "pfad": "/garage/", "name": "Service-Erinnerungen", "sitemap": True,
         "kurz": "Service, Reifenwechsel und MFK: Kundinnen und Kunden werden rechtzeitig erinnert und buchen den Termin.",
         "titel": "Service-Erinnerungen für Garagen: Paket | Meyssens",
-        "beschreibung": "Erinnerungen an Service, Reifenwechsel und MFK für Garagen, mit Terminvorschlag. Einrichtung ab CHF 3'900. Jetzt Preis anfragen.",
+        "beschreibung": "Erinnerungen an Service, Reifenwechsel und MFK für Garagen, mit Terminvorschlag. Einrichtung ab CHF 2'400. Jetzt Preis anfragen.",
         "h1": "Service-Erinnerungen: Service, Reifen, MFK",
         "lead": "Ihre Kundinnen und Kunden werden an Service, Reifenwechsel und MFK erinnert und erhalten einen Terminvorschlag. Sie geben frei.",
         "kurzantwort": "Das Paket Service-Erinnerungen erinnert die Kundschaft Ihrer Garage an Service, Reifenwechsel und MFK, nach Datum oder Kilometerstand aus Ihrem Garagenprogramm. Kundinnen und Kunden wählen selbst einen freien Termin, der Werkstattplan bleibt bei Ihnen. Den Versand prüfen und geben Sie frei.",
-        "einrichtung": "CHF 3'900", "monat": "CHF 290",
+        "einrichtung": "CHF 2'400", "monat": "CHF 190",
         "schritte": [
             {"symbol": "daten", "titel": "Fällig", "zeile": "Service, 12 Monate", "text": "Fällige Fahrzeuge aus Ihrem Garagenprogramm: Service, Reifen, MFK."},
             {"symbol": "eingang", "titel": "Erinnerung", "zeile": "SMS oder E-Mail", "text": "Erinnerung mit Terminvorschlag, als Entwurf zur Freigabe."},
@@ -115,7 +117,7 @@ PAKETE = [
             "nachher": [("Versand prüfen und freigeben", "4 × 10 Min.", 40), ("Rückfragen beantworten", "30 × 3 Min.", 90)],
         },
         "faq": [
-            {"frage": "Was kostet das Paket Service-Erinnerungen?", "antwort": "Einrichtung ab CHF 3'900, Betrieb ab CHF 290 pro Monat, Mindestlaufzeit 12 Monate für den Monatsbetrag. Den verbindlichen Preis nennen wir nach einem kostenlosen Mail- oder Chat-Gespräch (20 Minuten), je nach Aufwand."},
+            {"frage": "Was kostet das Paket Service-Erinnerungen?", "antwort": "Einrichtung ab CHF 2'400, Betrieb ab CHF 190 pro Monat, Mindestlaufzeit 3 Monate für den Monatsbetrag, danach monatlich kündbar. Den verbindlichen Preis nennen wir nach einem kostenlosen Mail- oder Chat-Gespräch (20 Minuten), je nach Aufwand."},
             {"frage": "Dürfen wir Kunden per SMS oder E-Mail erinnern?", "antwort": "An Kundinnen und Kunden, mit denen Sie in Kontakt stehen, mit Angabe des Absenders und einer einfachen Abmeldung. Wer sich abmeldet, erhält keine Erinnerungen mehr."},
             {"frage": "Funktioniert das mit unserem Garagenprogramm?", "antwort": "Das prüfen wir im Gespräch. Die Anbindung an andere Software richten wir nach Aufwand ein; der Preis steht im Vorschlag."},
             {"frage": "Bucht das System MFK-Termine beim Strassenverkehrsamt?", "antwort": "Nein. Das Aufgebot kommt vom Strassenverkehrsamt. Das Paket erinnert Ihre Kundschaft und bietet die Vorbereitung bei Ihnen an."},
@@ -141,7 +143,7 @@ GEMEINDE_AUSBAU = ("Später als Ausbau möglich: Abläufe für die Verwaltung, z
 # Schalter: «verlinkt» zeigt Hinweisstreifen auf /unternehmen/, /automatisierung/ und /preise/ (nur im Entwurfs-Branch an);
 # «index» hebt noindex auf und nimmt Seite und Unterseiten in die Sitemap auf. Erst auf Lionels Wort auf True setzen,
 # und den Branch nur zusammen mit «index»: True veröffentlichen, sonst verlinken Live-Seiten auf noindex-Seiten.
-AE_SCHALTER = {"verlinkt": True, "index": True}
+AE_SCHALTER = {"verlinkt": False, "index": True}  # 06.12.2026: bleibt online, nicht prominent beworben
 AE_STAND = "2026-12-05"
 AE_STREIFEN = ("Grosshandel und Industrie:", "Bestellungen aus E-Mail und PDF automatisch erfassen und nach Freigabe an Abacus (REST-Schnittstelle; die Lizenz «Abacus API» mit laufenden Kosten kaufen Sie über Ihren Vertriebspartner, die Lizenzkosten nennt Abacus, nicht wir) oder als CSV übergeben.",
                "Zur Auftragserfassung")
