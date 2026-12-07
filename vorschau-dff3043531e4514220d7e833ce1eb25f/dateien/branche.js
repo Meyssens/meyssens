@@ -48,7 +48,13 @@
       held.classList.add("bn-szene");
       var impuls = el("span", "bn-impuls");
       held.appendChild(impuls);
-      st.forEach(function (s) { s.querySelector(".bn-s-inhalt").appendChild(el("span", "bn-tippt", "<b></b><b></b><b></b>")); });
+      // Art der Erklärung je Station: Nachricht (Blase) mit Tippanzeige, Entwurf baut sich Zeile für Zeile auf, sonst Einblenden
+      var art = function (s) { return s.querySelector(".bn-blase") ? "tippt" : s.classList.contains("bn-s-automatik") ? "entwirft" : ""; };
+      st.forEach(function (s) {
+        var a = art(s), ziel = s.querySelector(".bn-s-inhalt");
+        if (a === "tippt") ziel.appendChild(el("span", "bn-tippt", "<b></b><b></b><b></b>"));
+        if (a === "entwirft") ziel.appendChild(el("span", "bn-zeilen", "<i></i><i></i><i></i>"));
+      });
       var schritt = 0, uhr = null, laeuft = false;
       var mitte = function (s) { // Mitte des Symbols relativ zur Figur
         var ic = s.querySelector(".bn-s-ic"), f = held.getBoundingClientRect(), r = ic.getBoundingClientRect();
@@ -59,7 +65,7 @@
       var zurueck = function () {
         held.classList.add("ruhe");
         ok.classList.remove("an"); impuls.classList.remove("an");
-        st.forEach(function (s) { s.classList.remove("an", "jetzt", "satz", "tippt"); });
+        st.forEach(function (s) { s.classList.remove("an", "jetzt", "satz", "tippt", "entwirft"); });
         takt(function () { held.classList.remove("ruhe"); schritt = 0; weiter(); }, 1400);
       };
       var weiter = function () {
@@ -80,12 +86,15 @@
           impuls.classList.add("an");
         }
         takt(function () {
-          s.classList.add("an", "jetzt", "tippt");
+          var a = art(s);
+          s.classList.add("an", "jetzt");
+          if (a) s.classList.add(a);
           takt(function () {
-            s.classList.remove("tippt"); s.classList.add("satz");
+            if (a) s.classList.remove(a);
+            s.classList.add("satz");
             schritt++;
             takt(weiter, 1500);
-          }, 750);
+          }, a === "entwirft" ? 1200 : a ? 800 : 300);
         }, schritt > 0 ? 1000 : 300);
       };
       var start = function () { if (laeuft) return; laeuft = true; if (!uhr) (schritt >= st.length ? zurueck : weiter)(); };
