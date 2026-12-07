@@ -411,15 +411,15 @@ window.BN_SPRACHEN = {
 "meta": {
 "en": {
 "desc": "Relatives get a quick reply and book a viewing or information meeting themselves. You approve every reply. Setup from CHF 4,500.",
-"title": "Enquiries for care homes and home care: reply and viewing | Meyssens"
+"title": "Care homes and home care: reply and viewing | Meyssens"
 },
 "fr": {
 "desc": "Les proches reçoivent rapidement une réponse et réservent eux-mêmes une visite ou un entretien. Vous validez chaque réponse. Mise en place dès CHF 4'500.",
-"title": "Demandes pour EMS et soins à domicile : réponse et visite | Meyssens"
+"title": "EMS et soins à domicile : réponse et visite | Meyssens"
 },
 "it": {
 "desc": "I familiari ricevono rapidamente una risposta e prenotano da soli una visita o un colloquio. Lei approva ogni risposta. Configurazione da CHF 4'500.",
-"title": "Richieste per case di cura e Spitex: risposta e visita | Meyssens"
+"title": "Case di cura e Spitex: risposta e visita | Meyssens"
 }
 }
 };

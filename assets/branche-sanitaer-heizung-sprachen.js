@@ -412,7 +412,7 @@ window.BN_SPRACHEN = {
 "title": "Sanitaire et chauffage : rappels d'entretien | Meyssens"
 },
 "it": {
-"desc": "I clienti con contratto di manutenzione ricevono per tempo un promemoria per la manutenzione di riscaldamento e boiler. Lei approva ogni messaggio. Da CHF 1'500.",
+"desc": "I clienti con contratto di manutenzione ricevono per tempo un promemoria per riscaldamento e boiler. Lei approva ogni messaggio. Da CHF 1'500.",
 "title": "Sanitari e riscaldamento: manutenzione | Meyssens"
 }
 }

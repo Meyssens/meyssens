@@ -407,15 +407,15 @@ window.BN_SPRACHEN = {
 },
 "meta": {
 "en": {
-"desc": "Reminders and dunning letters for transport and logistics companies, prepared as drafts. You approve, payments are matched to invoices. Setup from CHF 3,500.",
+"desc": "Reminders and dunning letters for transport and logistics firms, prepared as drafts. You approve, payments are matched to invoices. Setup from CHF 3,500.",
 "title": "Payment reminders for transport and logistics | Meyssens"
 },
 "fr": {
-"desc": "Rappels et relances pour les entreprises de transport et de logistique, préparés comme brouillons. Vous validez, les paiements sont attribués aux factures. Mise en place dès CHF 3'500.",
+"desc": "Rappels et relances en brouillon pour le transport et la logistique. Vous validez, les paiements sont attribués aux factures. Mise en place dès CHF 3'500.",
 "title": "Rappels de paiement pour entreprises de transport | Meyssens"
 },
 "it": {
-"desc": "Promemoria e solleciti per aziende di trasporto e logistica, preparati come bozza. Lei approva, i pagamenti vengono abbinati alle fatture. Configurazione da CHF 3'500.",
+"desc": "Promemoria e solleciti in bozza per trasporto e logistica. Lei approva, i pagamenti vengono abbinati alle fatture. Configurazione da CHF 3'500.",
 "title": "Solleciti per aziende di trasporto e logistica | Meyssens"
 }
 }

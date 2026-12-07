@@ -414,7 +414,7 @@ window.BN_SPRACHEN = {
 "title": "Architecture practices: quote follow-up | Meyssens"
 },
 "fr": {
-"desc": "Vous voyez quelles offres d'honoraires sont en suspens, et de courtes relances sont préparées en brouillon. Vous validez chaque message. Mise en place dès CHF 1'500.",
+"desc": "Vous voyez les offres d'honoraires en suspens, de courtes relances sont préparées en brouillon. Vous validez chaque message. Mise en place dès CHF 1'500.",
 "title": "Bureaux d'architecture : relance des offres | Meyssens"
 },
 "it": {

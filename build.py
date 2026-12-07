@@ -134,6 +134,16 @@ BRANCHEN_ARGUMENT = dict([(s, MAHN_ARGUMENT) for s in ("bauunternehmen", "elektr
                          [(s, ANFRAGEN_ARGUMENT) for s in ("immobilienverwaltungen", "pflegeheime-spitex")])
 
 
+def branchen_paket_ld(slug, name, burl):
+    # Empfohlenes Paket der Branche als Service mit Angebot (SEO-Prüfung 06.12.2026, Befund 9)
+    if slug not in BRANCHEN_PAKET:
+        return []
+    q = PAKET_NACH_SLUG[BRANCHEN_PAKET[slug]]
+    return [{"@type": "Service", "@id": DOMAIN + burl + "#paket", "name": "Paket %s für %s" % (q["name"], name),
+             "description": q["kurz"], "url": DOMAIN + q["pfad"], "provider": {"@id": DOMAIN + "/#org"}, "areaServed": SCHWEIZ,
+             "isRelatedTo": {"@id": DOMAIN + q["pfad"] + "#dienst"}, "offers": angebot_ld(q)}]
+
+
 def branchen_preis(slug):
     q = PAKET_NACH_SLUG[BRANCHEN_PAKET[slug]]
     einr, monat = BRANCHEN_PREIS.get(slug, (q["einrichtung"], q["monat"]))
@@ -199,6 +209,96 @@ def setze_auto(text, name, inhalt):
     if not muster.search(text):
         raise SystemExit("Bereich auto:%s fehlt" % name)
     return muster.sub(lambda m: m.group(1) + inhalt + "\n" + m.group(2), text)
+
+
+# Kurzantworten oben auf Übersichtsseiten (SEO-Prüfung 06.12.2026, Befund 5), Preise aus pakete.py
+KURZ_STAND = "2026-12-07"
+
+
+def preis_kurz():
+    einr = min(PK.PAKETE, key=lambda q: chf_zahl(q["einrichtung"]))["einrichtung"]
+    monat = min(PK.PAKETE, key=lambda q: chf_zahl(q["monat"]))["monat"]
+    g = [re.sub(r"\D", "", b)[:4] for _, b in PK.GEMEINDE_STUFEN[:2]]
+    g = ["%s'%s" % (x[0], x[1:]) for x in g]
+    return {"einr": einr, "monat": monat, "g1": g[0], "g2": g[1], "n": len(PK.PAKETE)}
+
+
+KURZ_RAHMEN = {
+    "titel": {"de": "Kurz gesagt", "fr": "En bref", "it": "In breve", "en": "In short"},
+    "preis": {"de": "Was es mit Meyssens kostet:", "fr": "Ce que coûte Meyssens :", "it": "Quanto costa Meyssens:", "en": "What Meyssens costs:"},
+    "stand": {"de": "Zuletzt aktualisiert am", "fr": "Dernière mise à jour le", "it": "Ultimo aggiornamento il", "en": "Last updated on"},
+}
+KURZ_MEHRSPRACHIG = {
+    "start": {
+        "text": {"de": "Meyssens bietet Gemeinden eine Plattform für digitale Bürgerbeteiligung zum Festpreis nach Grösse und Unternehmen fünf Pakete, die wiederkehrende Büroarbeit als Entwurf vorbereiten: Mahnwesen, Anfragen, Wartung und Service, Unterlagen einfordern und Offerten nachfassen. Was den Betrieb verlässt, geben Sie frei.",
+                 "fr": "Meyssens propose aux communes une plateforme de participation citoyenne numérique à prix fixe selon la taille, et aux entreprises cinq forfaits qui préparent le travail de bureau répétitif sous forme de brouillons : rappels de paiement, demandes, entretien et service, collecte des documents et relance des offres. Ce qui quitte l'entreprise, c'est vous qui le validez.",
+                 "it": "Meyssens offre ai comuni una piattaforma di partecipazione digitale a prezzo fisso secondo la dimensione e alle aziende cinque pacchetti che preparano come bozza il lavoro d'ufficio ricorrente: solleciti, richieste, manutenzione e assistenza, richiesta dei documenti e sollecito delle offerte. Ciò che lascia l'azienda lo approva Lei.",
+                 "en": "Meyssens offers municipalities a digital citizen participation platform at a fixed price by size, and businesses five packages that prepare recurring office work as drafts: payment reminders, enquiries, maintenance and service, document requests and quote follow-up. Whatever leaves your business, you approve."},
+        "preis": {"de": "Gemeinden ab %(g1)s Euro pro Jahr; Unternehmen ab %(einr)s Einrichtung und ab %(monat)s pro Monat.",
+                  "fr": "Communes dès %(g1)s euros par an ; entreprises dès %(einr)s de mise en place et dès %(monat)s par mois.",
+                  "it": "Comuni da %(g1)s euro all'anno; aziende da %(einr)s di configurazione e da %(monat)s al mese.",
+                  "en": "Municipalities from %(g1)s euros per year; businesses from %(einr)s setup and from %(monat)s per month."},
+    },
+    "gemeinden": {
+        "text": {"de": "Meyssens betreibt für Gemeinden eine Plattform für digitale Bürgerbeteiligung auf Basis der Open-Source-Software Decidim, als verwalteten Dienst mit Hosting, Updates, Backups und Sicherheit. Der Preis ist fest und richtet sich nach der Grösse der Gemeinde, mit 30 Tagen Rückerstattung bei Nichtgefallen.",
+                 "fr": "Meyssens exploite pour les communes une plateforme de participation citoyenne numérique basée sur le logiciel libre Decidim, en tant que service géré avec hébergement, mises à jour, sauvegardes et sécurité. Le prix est fixe et dépend de la taille de la commune, avec remboursement dans les 30 jours en cas d'insatisfaction.",
+                 "it": "Meyssens gestisce per i comuni una piattaforma di partecipazione digitale basata sul software open source Decidim, come servizio gestito con hosting, aggiornamenti, backup e sicurezza. Il prezzo è fisso e dipende dalla dimensione del comune, con rimborso entro 30 giorni in caso di insoddisfazione.",
+                 "en": "Meyssens runs a digital citizen participation platform for municipalities based on the open-source software Decidim, as a managed service with hosting, updates, backups and security. The price is fixed and depends on the size of the municipality, with a refund within 30 days if you are not satisfied."},
+        "preis": {"de": "%(g1)s Euro pro Jahr bis 5'000 Einwohner, %(g2)s Euro pro Jahr bis 15'000 Einwohner, darüber auf Anfrage.",
+                  "fr": "%(g1)s euros par an jusqu'à 5'000 habitants, %(g2)s euros par an jusqu'à 15'000 habitants, au-delà sur demande.",
+                  "it": "%(g1)s euro all'anno fino a 5'000 abitanti, %(g2)s euro all'anno fino a 15'000 abitanti, oltre su richiesta.",
+                  "en": "%(g1)s euros per year up to 5,000 inhabitants, %(g2)s euros per year up to 15,000 inhabitants, above that on request."},
+    },
+}
+
+
+def kurz_mehrsprachig(name):
+    # Kasten «Kurz gesagt» für Seiten mit Sprachwahl: Deutsch im HTML, FR/IT/EN als Einträge für die Sprachdatei
+    k, w, rahmen = KURZ_MEHRSPRACHIG[name], preis_kurz(), KURZ_RAHMEN
+    datum = {"de": datum_ch(KURZ_STAND), "fr": datum_ch(KURZ_STAND), "it": datum_ch(KURZ_STAND), "en": datum_ch(KURZ_STAND)}
+    werte = {"ka.titel": rahmen["titel"], "ka.text": k["text"], "ka.preis.label": rahmen["preis"],
+             "ka.preis": {l: t % w for l, t in k["preis"].items()}, "ka.stand.label": rahmen["stand"]}
+    html_ = ('<section class="kurz-oben" aria-labelledby="ka-titel-%s">\n  <div class="kurzantwort" id="kurz-gesagt">\n'
+             '    <p class="ka-titel" id="ka-titel-%s" data-i18n="ka.titel">%s</p>\n    <p class="ka-text" data-i18n="ka.text">%s</p>\n'
+             '    <p class="ka-preis"><strong data-i18n="ka.preis.label">%s</strong> <span data-i18n="ka.preis">%s</span></p>\n'
+             '    <p class="ka-stand"><span data-i18n="ka.stand.label">%s</span> <time datetime="%s">%s</time></p>\n  </div>\n</section>'
+             % (name, name, html.escape(werte["ka.titel"]["de"]), html.escape(werte["ka.text"]["de"]), html.escape(werte["ka.preis.label"]["de"]),
+                html.escape(werte["ka.preis"]["de"]), html.escape(werte["ka.stand.label"]["de"]), KURZ_STAND, datum["de"]))
+    js = {l: "\n".join("    %s: %s," % (json.dumps(key), json.dumps(v[l], ensure_ascii=False)) for key, v in werte.items())
+          for l in ("fr", "it", "en")}
+    return html_, js
+
+
+def kurz_deutsch(name, anzahl_branchen=0):
+    # Kasten «Kurz gesagt» für deutsche Übersichtsseiten (/preise/, /unternehmen/, /branchen/)
+    namen = [q["name"] for q in PK.PAKETE]
+    liste = ", ".join(namen[:-1]) + " und " + namen[-1]
+    texte = {
+        "preise": "Für Unternehmen gibt es %d Pakete mit Einrichtung und Monatsbetrag: %s. Für %s gibt es einen bezahlten "
+                  "Testlauf, der bei Auftrag an die Einrichtung angerechnet wird; Gemeinden erhalten die Beteiligungsplattform "
+                  "zum Festpreis nach Grösse." % (len(namen), liste, ", ".join(q["name"] for q in PK.PAKETE if q.get("testlauf"))),
+        "unternehmen": "Meyssens automatisiert wiederkehrende Büroarbeit für Schweizer KMU: Erinnerungen, Mahnungen, Antworten auf "
+                       "Anfragen, Anfragen nach Unterlagen und Nachfragen zu Offerten entstehen als Entwurf, und was den Betrieb "
+                       "verlässt, geben Sie frei. Dafür gibt es %d Pakete mit «ab»-Preis (%s); andere Abläufe richten wir nach "
+                       "Aufwand ein." % (len(namen), liste),
+        "branchen": "Für %d Branchen zeigen wir, welches Paket passt, mit Ablauf, Beispiel mit erfundenen Daten und Preis, etwa "
+                    "Mahnwesen für Bau und Handwerk, Wartung und Service für Garagen sowie Sanitär und Heizung oder Unterlagen "
+                    "einfordern für Treuhandbüros. Jede Branchenseite nennt ihre Quellen und das Datum der letzten Prüfung." % anzahl_branchen,
+    }
+    return geo_kasten(texte[name], geo_preis("uebersicht"), KURZ_STAND)
+
+
+def setze_auto_js(text, inhalt_je_sprache):
+    # Füllt die Bereiche /* auto:kurz */ in den Sprachdateien, je Sprachobjekt (fr, it, en) in dieser Reihenfolge im Objekt I18N
+    teile = re.split(r"(/\* auto:kurz:start \*/\n).*?(    /\* auto:kurz:ende \*/)", text, flags=re.S)
+    if len(teile) != 10:
+        raise SystemExit("Sprachdatei: Bereiche auto:kurz fehlen")
+    i18n = text.index("const I18N")
+    reihen = [m.group(1) for m in re.finditer(r"\n  (fr|it|en): \{\n    /\* auto:kurz", text[i18n:])]
+    aus = teile[0]
+    for n, l in enumerate(reihen):
+        aus += teile[1 + 3 * n] + inhalt_je_sprache[l] + "\n" + teile[2 + 3 * n] + teile[3 + 3 * n]
+    return aus
 
 
 def zwischen(text, start, ende, mit_ende=False):
@@ -1328,7 +1428,9 @@ EINWILLIGUNG = '<div class="fgrp"><label style="display:flex;gap:.6rem;align-ite
 
 SEITEN_STAND = "2026-11-13"
 # Übersichten, die seither geändert wurden (lastmod in der Sitemap)
-SEITEN_GEAENDERT = {"/": "2026-11-24", "/gemeinden/": "2026-11-24", "/branchen/": "2026-11-13", "/unternehmen/": "2026-11-24"}
+# 07.12.2026: Pakete, Kurzantworten oben, Bereinigung Angebotswörter. Gilt auch als dateModified im JSON-LD dieser Seiten.
+SEITEN_GEAENDERT = {"/": "2026-12-07", "/gemeinden/": "2026-12-07", "/branchen/": "2026-12-07", "/unternehmen/": "2026-12-07",
+                    "/preise/": "2026-12-07"}
 
 
 def stand(eintrag, pruef):
@@ -1353,6 +1455,7 @@ def seitenkopf(stufen, titel, bild=OG_STANDARD, datum=None):
     webseite = {"@type": "WebPage", "@id": url, "url": url, "name": titel, "inLanguage": "de-CH",
                 "isPartOf": {"@id": DOMAIN + "/#website"}, "breadcrumb": {"@id": url + "#brotkrumen"},
                 "primaryImageOfPage": bild_objekt(bild)}
+    datum = datum or SEITEN_GEAENDERT.get(stufen[-1][1])
     if datum:
         webseite["dateModified"] = datum
     return ({"krumen": krumen(*stufen), "og_bild": DOMAIN + bild[0], "og_alt": html.escape(bild[1])},
@@ -2075,8 +2178,19 @@ def pakete_karten(titel="Fünf Pakete, nach Ergebnis", lead=""):
             '  <div class="pk-karten r">\n%s\n  </div>\n  <p class="u-hinweis r">%s</p>\n</section>\n' % (karten, html.escape(PK.ANBINDUNG)))
 
 
+def angebot_ld(p):
+    # Offer mit «ab»-Preisen aus pakete.py (SEO-Prüfung 06.12.2026, Befund 2): Einrichtung einmalig, Betrieb pro Monat
+    monat = p.get("monat") or "CHF %d" % p["stufen"][0][1]  # Auftragserfassung: Monatspreis nach Stufe, kleinste Stufe
+    spez = [{"@type": "UnitPriceSpecification", "name": "Einrichtung", "price": chf_zahl(p["einrichtung"]), "priceCurrency": "CHF"},
+            {"@type": "UnitPriceSpecification", "name": "Betrieb", "price": chf_zahl(monat), "priceCurrency": "CHF",
+             "unitCode": "MON", "referenceQuantity": {"@type": "QuantitativeValue", "value": 1, "unitCode": "MON"}}]
+    return {"@type": "Offer", "url": DOMAIN + p["pfad"], "priceCurrency": "CHF", "price": chf_zahl(p["einrichtung"]),
+            "availability": "https://schema.org/InStock", "priceSpecification": spez,
+            "description": "Richtpreis ab; " + PK.LAUFZEIT + (" " + p["testlauf"] if isinstance(p.get("testlauf"), str) else "")}
+
+
 def paket_dienst(p, url):
-    return {"@type": "Service", "@id": url + "#dienst", "name": "Paket " + p["name"], "description": p["lead"], "url": url,
+    return {"offers": angebot_ld(p), "@type": "Service", "@id": url + "#dienst", "name": "Paket " + p["name"], "description": p["lead"], "url": url,
             "serviceType": "Büroautomatisierung", "provider": {"@id": DOMAIN + "/#org"}, "areaServed": SCHWEIZ,
             "availableLanguage": "de-CH", "audience": {"@type": "BusinessAudience", "audienceType": "Unternehmen in der Schweiz"}}
 
@@ -2357,7 +2471,7 @@ def entwurf_auftragserfassung(gemeinsam, vorlage_loesung):
         ae_artikel_seite(gemeinsam, vorlage_loesung, a, x)
 
 
-def llms_txt(branchen, artikel):
+def llms_txt(branchen, artikel, loesungen=()):
     # Kurze Übersicht der wichtigsten Seiten für KI-Systeme (llmstxt.org), aus denselben Daten wie die Seiten
     def zeile(titel, pfad, text):
         return "- [%s](%s%s): %s" % (titel, DOMAIN, pfad, text)
@@ -2379,14 +2493,46 @@ def llms_txt(branchen, artikel):
     teile += [zeile("Paket " + q["name"], q["pfad"], q["kurz"]) for q in PK.PAKETE]
     if PK.AE_SCHALTER["index"]:
         teile.append(zeile("Auftragserfassung", PK.AUFTRAGSERFASSUNG["pfad"], PK.AUFTRAGSERFASSUNG["kurzantwort"]))
-    teile += ["", "## Branchen", ""]
-    teile += [zeile(b["name"], "/branchen/%s/" % b["slug"], b["beschreibung"]) for b in branchen]
-    teile += [zeile(a["name"], "/branchen/%s/" % a["slug"], a["beschreibung"]) for a in artikel if a["art"] == "branche"]
+        teile += [zeile(x["kurztitel"], x["pfad"], x["beschreibung"]) for x in PK.AE_ARTIKEL]
+
+    def branche_zeile(b, beschreibung, stand_b):
+        # aktuelle Beschreibung der Seite, empfohlenes Paket mit «ab»-Preis und Stand (SEO-Prüfung 06.12.2026, Befund 7)
+        if b["slug"] in BRANCHEN_PAKET:
+            q, einr, monat = branchen_preis(b["slug"])
+            paket = " Passendes Paket: %s, Einrichtung ab %s, ab %s pro Monat." % (q["name"], einr, monat)
+        else:
+            paket = " Preis nach Aufwand, Richtwert auf Anfrage."
+        return zeile(b["name"], "/branchen/%s/" % b["slug"], "%s%s Stand %s." % (beschreibung, paket, datum_ch(stand_b)))
+    teile += ["", "## Branchen", "", zeile("Branchen-Übersicht", "/branchen/", "Alle Branchen mit passendem Paket, Ablauf und Preis.")]
+    teile += [branche_zeile(b, b.get("seo_beschreibung") or b["beschreibung"], b["aktualisiert"]) for b in branchen]
+    teile += [branche_zeile(a, a["beschreibung"], stand(a, a["geprueft"])) for a in artikel if a["art"] == "branche"]
+    if loesungen:
+        teile += ["", "## Automatisierung", ""] + [zeile(x["name"], x["pfad"], x["beschreibung"]) for x in loesungen]
     teile += ["", "## Ratgeber", "", zeile("Alle Ratgeber", "/ratgeber/", "Schweizer Recht und Praxis für KMU, Praxen, Verwaltungen und Vereine, mit Quellen.")]
     teile += [zeile(a["name"], "/ratgeber/%s/" % a["slug"], a["beschreibung"]) for a in artikel if a["art"] == "ratgeber"]
-    teile += ["", "## Optional", "", zeile("Werkzeuge", WERKZEUGE_UEBERSICHT["pfad"], "Rechner und Vorlagen zum direkten Gebrauch im Browser."),
-              zeile("Sitemap", "/sitemap.xml", "Alle Seiten mit Änderungsdatum.")]
+    teile += ["", "## Werkzeuge", "", zeile("Werkzeuge", WERKZEUGE_UEBERSICHT["pfad"], "Rechner und Vorlagen zum direkten Gebrauch im Browser."),
+              zeile(QR_WERKZEUG["name"], QR_WERKZEUG["pfad"], QR_WERKZEUG["beschreibung"])]
+    teile += [zeile(w["name"], w["pfad"], w["beschreibung"]) for w in WERKZEUGE]
+    teile += ["", "## Optional", "", zeile("Sitemap", "/sitemap.xml", "Alle Seiten mit Änderungsdatum.")]
     schreibe("llms.txt", "\n".join(teile) + "\n")
+
+
+def sprach_seiten():
+    # Statische Sprachfassungen /fr/, /it/, /en/ (sprachseiten.py) und ihre Einträge in der Sitemap
+    import sprachseiten
+    neu = sprachseiten.erzeuge(ROOT)
+    karte = (ROOT / "sitemap.xml").read_text(encoding="utf-8")
+    karte = re.sub(r"  <url><loc>%s/(?:fr|it|en)/[^<]*</loc>.*?</url>\n" % re.escape(DOMAIN), "", karte)
+    zeilen = []
+    for u in neu:
+        de = re.sub(r"^/(?:fr|it|en)/", "/", u)
+        m = re.search(r"<loc>%s%s</loc><lastmod>([^<]+)</lastmod>" % (re.escape(DOMAIN), re.escape(de)), karte)
+        if not m:
+            raise SystemExit("Sprachseite %s: deutsche Seite fehlt in der Sitemap" % u)
+        zeilen.append("  <url><loc>%s%s</loc><lastmod>%s</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>"
+                      % (DOMAIN, u, m.group(1)))
+    (ROOT / "sitemap.xml").write_text(karte.replace("</urlset>", "\n".join(zeilen) + "\n</urlset>"), encoding="utf-8")
+    print("Sprachseiten: %d" % len(neu))
 
 
 def main():
@@ -2615,7 +2761,7 @@ def main():
         if b["slug"] in branchen_neu["branchen"]:
             bn_seite(b, burl, kopf, seitenld, b.get("seo_titel") or titel_branche(b), b.get("seo_beschreibung") or b["beschreibung"],
                      b.get("quellen", []), geo_preis("verein") if b["slug"] not in BRANCHEN_PAKET else geo_preis("branche", b["slug"]),
-                     b["aktualisiert"], [], "")
+                     b["aktualisiert"], branchen_paket_ld(b["slug"], b["name"], burl), "")
             continue
         werte = dict(gemeinsam, **kopf, **{
             "verwandt": branchen_ratgeber(b, ratgeber) + branchen_quellen(b) + verwandt_abschnitt(verwandte(netz, info, burl)),
@@ -2700,7 +2846,7 @@ def main():
                      [{"@type": "Article", "headline": a["h1"], "description": a["beschreibung"],
                        "inLanguage": "de-CH", "datePublished": a["veroeffentlicht"], "dateModified": stand(a, a["geprueft"]),
                        "mainEntityOfPage": {"@id": DOMAIN + pfad}, "author": {"@id": DOMAIN + "/ueber-uns/#person"},
-                       "publisher": {"@id": DOMAIN + "/#org"}, "image": bild_objekt(bild_a)}], inhalt)
+                       "publisher": {"@id": DOMAIN + "/#org"}, "image": bild_objekt(bild_a)}] + branchen_paket_ld(a["slug"], a["name"], pfad), inhalt)
             continue
         werte = dict(gemeinsam, **kopf, **{
             "verwandt": verwandt_abschnitt(verwandte(netz, info, pfad)),
@@ -2860,7 +3006,7 @@ def main():
     vereins_links = [(u, info[u]["name"] if u.startswith("/ratgeber/") else "Branchenseite " + info[u]["name"]) for u in sorted(VEREINS_SEITEN - {"/produkte/%s/" % s for s in VEREINS_PRODUKTE},
                                                           key=lambda u: (not u.startswith("/ratgeber/"), info[u]["name"]))]
     kopf, seitenld = seitenkopf((START, UNTERNEHMEN), "Büroautomatisierung: acht Abläufe für KMU | Meyssens")
-    werte = dict(gemeinsam, **kopf, **{
+    werte = dict(gemeinsam, **kopf, **{"kurzantwort": kurz_deutsch("unternehmen"),
         "titel": "Büroautomatisierung: acht Abläufe für KMU | Meyssens",
         "beschreibung": html.escape("Belege, Buchhaltung, Posteingang, Rechnungen und Fristen automatisieren: acht Abläufe als "
                                     "Entwurf, Sie geben frei. Für Schweizer KMU. Gespräch anfragen."),
@@ -2919,7 +3065,7 @@ def main():
         schreibe(x["pfad"].strip("/") + "/index.html", fuelle(vorlage_loesung, werte))
     kopf, seitenld = seitenkopf((START, ("Preise", "/preise/")), "Preise: Pakete für KMU und Gemeinden | Meyssens")
     werte = dict(gemeinsam, **kopf, **{
-        "titel": "Preise: Pakete für KMU und Gemeinden | Meyssens",
+        "titel": "Preise: Pakete für KMU und Gemeinden | Meyssens", "kurzantwort": kurz_deutsch("preise"),
         "beschreibung": html.escape("Fünf Pakete für KMU ab CHF 1'500 Einrichtung, verbindlicher Preis vorab. "
                                     "Gemeinden: Festpreis ab 4'900 Euro pro Jahr. Preise ansehen."),
         "url": DOMAIN + "/preise/", "seo_kopf": seo_kopf(DOMAIN + "/preise/"), "chip": "Preise",
@@ -2971,7 +3117,7 @@ def main():
          "Branchen", "Werkzeuge für <span class=\"hl\">Ihre Branche.</span>",
          "Für jede Branche zeigen wir, wo digitale Werkzeuge im Alltag entlasten können, was rechtlich gilt und welche "
          "Bausteine wir planen. Alle Angaben beziehen sich auf die Schweiz.",
-         abschnitt_html("alle", "Branchen", "Alle Branchen", branchen_liste([b for b in branchen if "/branchen/%s/" % b["slug"] not in VEREINS_SEITEN], artikel_branchen, nach_slug)) + "\n" +
+         abschnitt_html("alle", "Branchen", "Alle Branchen", branchen_liste(branchen, artikel_branchen, nach_slug)) + "\n" +
          '<section id="bausteine" class="dunkel">\n  <div class="kopf-mitte r">\n    <span class="s-label">Bausteine und Ratgeber</span>\n'
          '    <h2>Bausteine und Ratgeber nach Branche</h2>\n    <p class="s-lead">Alle Bausteinseiten und die passenden Ratgeber auf '
          'einen Blick. Entwürfe ja, automatischer Versand nein: Was Ihren Betrieb verlässt, gibt ein Mensch frei.</p>\n  </div>\n'
@@ -3048,6 +3194,7 @@ def main():
         werte = dict(gemeinsam, **kopf, **{
             "titel": html.escape(titel), "beschreibung": html.escape(beschreibung), "url": DOMAIN + pfad,
             "seo_kopf": seo_kopf(DOMAIN + pfad), "chip": chip, "h1": h1, "lead": html.escape(lead), "inhalt": inhalt,
+            "kurzantwort": kurz_deutsch("branchen", len(branchen) + len(artikel_branchen)) if pfad == "/branchen/" else "",
             "ld": ld(*seitenld, *extra)})
         schreibe(pfad.strip("/") + "/index.html", fuelle(vorlage_seite, werte))
 
@@ -3091,6 +3238,33 @@ def main():
             '<span data-i18n="g.ablauf%d.titel">%s</span>' % (i, teil(ansichten, "gemeinden-ablauf-%d-titel" % i)),
             teil(ansichten, "gemeinden-ablauf-%d" % i), '<span data-i18n="g.beispielansicht">Beispielansicht</span>'))
     neu_g = setze_auto(neu_g, "anfrage", anfrage_formular("Gemeinden", "Gemeinde / Organisation", True))
+    # JSON-LD der Gemeinden-Seite (SEO-Prüfung 06.12.2026, Befund 8): dieselbe Organisation wie auf allen Seiten,
+    # Angebote in Euro pro Jahr aus pakete.py GEMEINDE_STUFEN; DE und AT nur beim Angebot der Plattform
+    angebote = []
+    for stufe, preis in PK.GEMEINDE_STUFEN:
+        zahl = re.sub(r"\D", "", preis)
+        if zahl:
+            angebote.append({"@type": "Offer", "name": stufe, "price": int(zahl), "priceCurrency": "EUR",
+                             "availability": "https://schema.org/InStock",
+                             "priceSpecification": {"@type": "UnitPriceSpecification", "price": int(zahl), "priceCurrency": "EUR",
+                                                    "unitCode": "ANN"},
+                             "description": "; ".join(PK.GEMEINDE_BEDINGUNGEN)})
+    neu_g = setze_auto(neu_g, "ld", ld(
+        brotkrumen(START, ("Gemeinden", "/gemeinden/")),
+        {"@type": "WebPage", "@id": DOMAIN + "/gemeinden/", "url": DOMAIN + "/gemeinden/", "inLanguage": "de-CH",
+         "isPartOf": {"@id": DOMAIN + "/#website"}, "dateModified": SEITEN_GEAENDERT["/gemeinden/"]},
+        {"@type": "SoftwareApplication", "@id": DOMAIN + "/gemeinden/#software",
+         "name": "Meyssens – Plattform für digitale Bürgerbeteiligung", "applicationCategory": "BusinessApplication",
+         "operatingSystem": "Web", "url": DOMAIN + "/gemeinden/", "publisher": {"@id": DOMAIN + "/#org"},
+         "description": "Beteiligungsplattform für Städte und Gemeinden auf Basis von Decidim: Beteiligungsprozesse, Karten-Umfragen, "
+                        "Abstimmungen, Bürgerhaushalt, Veranstaltungen.",
+         "areaServed": [{"@type": "Country", "name": n} for n in ("Schweiz", "Deutschland", "Österreich")],
+         "availableLanguage": ["de", "fr", "it", "en"], "offers": angebote}))
+    kasten_g, js_g = kurz_mehrsprachig("gemeinden")
+    neu_g = setze_auto(neu_g, "kurz", kasten_g)
+    alt_js = lies("assets/gemeinden-sprachen.js")
+    if setze_auto_js(alt_js, js_g) != alt_js:
+        (ROOT / "assets" / "gemeinden-sprachen.js").write_text(setze_auto_js(alt_js, js_g), encoding="utf-8")
     if neu_g != gemeinden:
         schreibe("gemeinden/index.html", neu_g)
 
@@ -3098,6 +3272,11 @@ def main():
     branchen_namen = {b["slug"]: b["name"] for b in branchen + artikel_branchen}
     neu = setze_auto(start, "unternehmen", startseite_unternehmen(branchen_namen, branchen_ablaeufe))
     neu = setze_auto(neu, "beispiel", start_beispiel(ablaeufe))
+    kasten_s, js_s = kurz_mehrsprachig("start")
+    neu = setze_auto(neu, "kurz", kasten_s)
+    alt_js = lies("assets/start-sprachen.js")
+    if setze_auto_js(alt_js, js_s) != alt_js:
+        (ROOT / "assets" / "start-sprachen.js").write_text(setze_auto_js(alt_js, js_s), encoding="utf-8")
     if beschreibend(neu) != start:
         schreibe("index.html", neu)
 
@@ -3122,15 +3301,22 @@ def main():
     seiten.append((WERKZEUGE_UEBERSICHT["pfad"], "0.7", max([QR_WERKZEUG["geprueft"]] + [w["geprueft"] for w in WERKZEUGE])))
     seiten += [(w["pfad"], "0.7", w["geprueft"]) for w in WERKZEUGE]
     seiten += [(x["pfad"], "0.8" if x["pfad"] == STUFE_AUTO[1] else "0.7", LOESUNGEN_STAND) for x in loesungen]
-    seiten.append(("/preise/", "0.6", LOESUNGEN_STAND))
+    seiten.append(("/preise/", "0.6", max(LOESUNGEN_STAND, SEITEN_GEAENDERT["/preise/"])))
     seiten += [(q["pfad"], "0.7", PK.PAKETE_STAND) for q in PK.PAKETE if q["sitemap"]]
     if PK.AE_SCHALTER["index"]:
         seiten += [(PK.AUFTRAGSERFASSUNG["pfad"], "0.7", PK.AE_STAND)] + [(x["pfad"], "0.6", stand(x, x["geprueft"])) for x in PK.AE_ARTIKEL]
+    # lastmod nie älter als das dateModified im JSON-LD derselben Seite (SEO-Prüfung 06.12.2026, Befund 6);
+    # reine Neubauten (Asset-Versionen) ändern weder das eine noch das andere
+    def mit_ld_datum(pfad, datum):
+        datei = ROOT / pfad.lstrip("/") / "index.html"
+        ld_daten = re.findall(r'"dateModified": "(\d{4}-\d{2}-\d{2})"', datei.read_text(encoding="utf-8")) if datei.is_file() else []
+        return max([datum] + ld_daten)
+    seiten = [(pfad, prio, mit_ld_datum(pfad, datum)) for pfad, prio, datum in seiten]
     zeilen = ["  <url><loc>%s%s</loc><lastmod>%s</lastmod><changefreq>monthly</changefreq><priority>%s</priority></url>"
               % (DOMAIN, pfad, stand, prio) for pfad, prio, stand in seiten]
     schreibe("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n'
              '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "\n".join(zeilen) + "\n</urlset>\n")
-    llms_txt(branchen, artikel)
+    llms_txt(branchen, artikel, loesungen)
 
 
 # Zwischenspeicher: CSS- und JS-Dateien aus /assets/ mit Inhaltsprüfsumme verlinken (?v=…),
@@ -3355,5 +3541,6 @@ if __name__ == "__main__":
     quelle_felder()
     statistik_einbinden()
     versioniere_assets()
+    sprach_seiten()
     ae_inhaltspruefung()
     angebot_woerter_pruefung()

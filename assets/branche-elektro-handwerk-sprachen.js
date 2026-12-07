@@ -414,15 +414,15 @@ window.BN_SPRACHEN = {
 "meta": {
 "en": {
 "desc": "Overdue invoices get a reminder drafted for you and payments are matched automatically. You approve every reminder. Setup from CHF 3,500.",
-"title": "Payment reminders for electricians: QR-bill, reminder, dunning | Meyssens"
+"title": "Electricians: QR-bill, reminder and dunning | Meyssens"
 },
 "fr": {
-"desc": "Les factures ouvertes sont relancées sous forme de brouillon, les paiements sont rapprochés automatiquement. Vous validez chaque rappel. Mise en place dès CHF 3'500.",
-"title": "Rappels de paiement pour électriciens : facture QR, rappel, relance | Meyssens"
+"desc": "Les factures ouvertes sont relancées en brouillon, les paiements sont rapprochés automatiquement. Vous validez chaque rappel. Mise en place dès CHF 3'500.",
+"title": "Électriciens : facture QR, rappel et relance | Meyssens"
 },
 "it": {
 "desc": "Le fatture aperte vengono sollecitate come bozza, i pagamenti vengono abbinati automaticamente. Lei approva ogni sollecito. Configurazione da CHF 3'500.",
-"title": "Solleciti per elettricisti: fattura QR, promemoria, sollecito | Meyssens"
+"title": "Elettricisti: fattura QR, promemoria e sollecito | Meyssens"
 }
 }
 };

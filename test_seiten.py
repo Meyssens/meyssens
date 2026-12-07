@@ -83,12 +83,16 @@ def ziel_existiert(pfad):
 
 seiten = {}
 weiterleitungen = {}
+sprachseiten = {}
 for datei in sorted(ROOT.rglob("index.html")):
     if ".git" in datei.parts:
         continue
     rel = datei.parent.relative_to(ROOT)
     url = "/" if rel == Path(".") else "/%s/" % rel.as_posix()
     text = datei.read_text(encoding="utf-8")
+    if re.match(r"^/(fr|it|en)/", url):
+        sprachseiten[url] = text  # statische Sprachfassungen (sprachseiten.py), eigene Prüfung unten
+        continue
     if 'http-equiv="refresh"' in text:
         weiterleitungen[url] = text  # alte Adressen, z. B. /garage/ -> /wartung-service/ (07.12.2026)
         continue
@@ -619,7 +623,7 @@ for b in json.loads((ROOT / "branchen.json").read_text(encoding="utf-8")):
 for a in artikel:
     if a["art"] == "branche":
         alle_b.append((a["slug"], a["name"], a["kurz"], a["automatisierung"]["bausteine"][:3], a["automatisierung"]["kette"]))
-alle_b = [x for x in alle_b if "/branchen/%s/" % x[0] not in VEREINS_SEITEN]
+# 07.12.2026: Vereine stehen in der Branchenübersicht (SEO-Prüfung 06.12.2026, Befund 10)
 alle_b.sort(key=lambda x: x[1])
 zeilen = re.findall(r'<a class="bliste-link" id="bl-([^"]+)" href="/branchen/([^/]+)/" data-branche="\1">'
                     r'<span class="bliste-icon" aria-hidden="true"><svg [^>]+>.*?</svg></span><span class="bliste-text">'
@@ -885,6 +889,46 @@ for url, (einr, monat) in PREIS_WAECHTER.items():
     t = seiten.get(url, ("",))[0]
     if "CHF %s" % einr not in t or "CHF %s" % monat not in t:
         fehler.append("%s: Preis nicht ab CHF %s / %s" % (url, einr.replace("&#x27;", "'"), monat))
+# Sprachfassungen /fr/, /it/, /en/ (07.12.2026): Sprache, canonical, hreflang auf alle Varianten, Titel/Beschreibung,
+# keine Angebotswörter, interne Links gültig, in der Sitemap; jede deutsche Seite mit Sprachwahl hat drei Fassungen
+HREF_SPRACHE = {"fr": "fr-CH", "it": "it-CH", "en": "en"}
+sitemap_text = (ROOT / "sitemap.xml").read_text(encoding="utf-8")
+sprach_titel = {}
+for url, text in sprachseiten.items():
+    lang = url.split("/")[1]
+    de = url[len(lang) + 1:]
+    kopf = text[:text.index("</head>")]
+    if '<html lang="%s"' % HREF_SPRACHE[lang] not in text:
+        fehler.append("%s: html lang fehlt" % url)
+    if '<link rel="canonical" href="https://meyssens.ch%s">' % url not in kopf:
+        fehler.append("%s: canonical nicht auf sich selbst" % url)
+    for l, code in (("de", "de-CH"), ("fr", "fr-CH"), ("it", "it-CH"), ("en", "en")):
+        ziel = de if l == "de" else "/%s%s" % (l, de)
+        if '<link rel="alternate" hreflang="%s" href="https://meyssens.ch%s">' % (code, ziel) not in kopf:
+            fehler.append("%s: hreflang %s fehlt" % (url, code))
+    t = (re.search(r"<title>(.*?)</title>", kopf, re.S) or [None, ""])[1]
+    d = (re.search(r'<meta name="description" content="([^"]*)"', kopf) or [None, ""])[1]
+    if not t or len(html.unescape(t)) > 70 or not d or len(html.unescape(d)) > 170:
+        fehler.append("%s: Titel oder Beschreibung fehlt oder zu lang" % url)
+    if t in sprach_titel:
+        fehler.append("%s: Titel doppelt mit %s" % (url, sprach_titel[t]))
+    sprach_titel[t] = url
+    if "<loc>https://meyssens.ch%s</loc>" % url not in sitemap_text:
+        fehler.append("%s: fehlt in der Sitemap" % url)
+    for h in re.findall(r'href="(/[^"#?]*)', text):
+        if not ziel_existiert(h):
+            fehler.append("%s: interner Link auf fehlende Seite %s" % (url, h))
+    sichtbar = re.sub(r"<script(?![^>]*ld\+json)[^>]*>.*?</script>|<style.*?</style>|<[^>]+>", " ", text, flags=re.S)
+    if re.search(r"\b(gratis|kostenlos\w*|pilot\w*|gratuit\w*|free of charge|for free)\b", sichtbar, re.I):
+        fehler.append("%s: Angebotswort" % url)
+for url, (text, _) in seiten.items():
+    if "data-sprachen=" in text or url in ("/", "/gemeinden/"):
+        for l in ("fr", "it", "en"):
+            if "/%s%s" % (l, url) not in sprachseiten:
+                fehler.append("%s: Sprachfassung /%s%s fehlt" % (url, l, url))
+        if 'hreflang="fr-CH"' not in text:
+            fehler.append("%s: hreflang auf Sprachfassungen fehlt" % url)
+print("Sprachfassungen geprüft: %d" % len(sprachseiten))
 # Weiterleitungen: noindex, Ziel vorhanden, nicht in der Sitemap
 for url, text in weiterleitungen.items():
     ziel = re.search(r'content="0; url=([^"]+)"', text)

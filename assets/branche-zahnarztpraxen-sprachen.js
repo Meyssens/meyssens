@@ -414,12 +414,12 @@ window.BN_SPRACHEN = {
 "title": "Dental practices: appointment requests prepared | Meyssens"
 },
 "fr": {
-"desc": "Les demandes de rendez-vous arrivent par formulaire, la réponse est prête sous forme de brouillon. Votre équipe choisit le rendez-vous et valide. Mise en place dès CHF 4'500.",
-"title": "Cabinets dentaires : demandes de rendez-vous préparées | Meyssens"
+"desc": "Demandes de rendez-vous par formulaire, réponse prête en brouillon. Votre équipe choisit le créneau et valide. Mise en place dès CHF 4'500.",
+"title": "Cabinets dentaires : demandes de rendez-vous | Meyssens"
 },
 "it": {
-"desc": "Le richieste di appuntamento arrivano tramite modulo, la risposta è pronta come bozza. Il suo team sceglie l'appuntamento e approva. Configurazione da CHF 4'500.",
-"title": "Studi dentistici: richieste di appuntamento preparate | Meyssens"
+"desc": "Le richieste di appuntamento arrivano tramite modulo, la risposta è pronta in bozza. Il suo team sceglie l'orario e approva. Configurazione da CHF 4'500.",
+"title": "Studi dentistici: richieste di appuntamento | Meyssens"
 }
 }
 };

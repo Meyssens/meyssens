@@ -410,15 +410,15 @@ window.BN_SPRACHEN = {
 },
 "meta": {
 "en": {
-"desc": "Your customers are reminded about service, tyre changes and inspection preparation, with a suggested appointment. You approve every message. Setup from CHF 1,500.",
+"desc": "Reminders for service, tyre changes and inspection preparation, with a suggested appointment. You approve every message. Setup from CHF 1,500.",
 "title": "Garages: service and tyre change reminders | Meyssens"
 },
 "fr": {
-"desc": "Vos clients sont rappelés pour le service, le changement de pneus et la préparation à l'expertise, avec une proposition de rendez-vous. Vous validez chaque message. Mise en place dès CHF 1'500.",
+"desc": "Rappels de service, de pneus et de préparation à l'expertise, avec proposition de rendez-vous. Vous validez chaque message. Dès CHF 1'500.",
 "title": "Garages : rappels de service et de pneus | Meyssens"
 },
 "it": {
-"desc": "I suoi clienti ricevono un promemoria per tagliando, cambio gomme e preparazione al collaudo, con una proposta di appuntamento. Lei approva ogni messaggio. Configurazione da CHF 1'500.",
+"desc": "Promemoria per tagliando, gomme e preparazione al collaudo, con proposta di appuntamento. Lei approva ogni messaggio. Configurazione da CHF 1'500.",
 "title": "Garage: promemoria per tagliando e gomme | Meyssens"
 }
 }

@@ -407,16 +407,16 @@ window.BN_SPRACHEN = {
 },
 "meta": {
 "en": {
-"desc": "Reminders and dunning letters for garden and landscaping businesses, prepared as drafts. You approve, payments are matched to invoices. Setup from CHF 3,500.",
+"desc": "Reminders and dunning letters for garden and landscaping firms, prepared as drafts. You approve, payments are matched to invoices. Setup from CHF 3,500.",
 "title": "Payment reminders for landscaping businesses | Meyssens"
 },
 "fr": {
-"desc": "Rappels et relances pour les entreprises de paysagisme, préparés comme brouillons. Vous validez, les paiements sont attribués aux factures. Mise en place dès CHF 3'500.",
-"title": "Rappels de paiement pour paysagistes : factures et relances | Meyssens"
+"desc": "Rappels et relances pour les paysagistes, préparés comme brouillons. Vous validez, les paiements sont attribués aux factures. Mise en place dès CHF 3'500.",
+"title": "Paysagistes : rappels de paiement et relances | Meyssens"
 },
 "it": {
-"desc": "Promemoria e solleciti per aziende di giardinaggio e paesaggismo, preparati come bozza. Lei approva, i pagamenti vengono abbinati alle fatture. Configurazione da CHF 3'500.",
-"title": "Solleciti per aziende di giardinaggio: fatture e richiami | Meyssens"
+"desc": "Promemoria e solleciti in bozza per giardinaggio e paesaggismo. Lei approva, i pagamenti vengono abbinati alle fatture. Configurazione da CHF 3'500.",
+"title": "Aziende di giardinaggio: solleciti e richiami | Meyssens"
 }
 }
 };

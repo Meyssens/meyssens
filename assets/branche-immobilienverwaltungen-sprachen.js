@@ -410,16 +410,16 @@ window.BN_SPRACHEN = {
 },
 "meta": {
 "en": {
-"desc": "Enquiries from tenants and prospective tenants get a draft reply within minutes, and prospects book the viewing themselves. You approve. Setup from CHF 4,500.",
-"title": "Property management: answer tenant enquiries quickly | Meyssens"
+"desc": "Tenants and prospective tenants get a draft reply within minutes, and prospects book the viewing themselves. You approve. Setup from CHF 4,500.",
+"title": "Property management: quick replies to tenants | Meyssens"
 },
 "fr": {
-"desc": "Les demandes de locataires et d'intéressés reçoivent en quelques minutes un projet de réponse, les intéressés réservent eux-mêmes la visite. Vous validez. Mise en place dès CHF 4'500.",
-"title": "Gérances immobilières : répondre vite aux locataires | Meyssens"
+"desc": "Projet de réponse en quelques minutes pour locataires et intéressés, ces derniers réservent eux-mêmes la visite. Vous validez. Mise en place dès CHF 4'500.",
+"title": "Gérances : répondre vite aux locataires | Meyssens"
 },
 "it": {
-"desc": "Le richieste di inquilini e interessati ricevono in pochi minuti una bozza di risposta, gli interessati prenotano da soli la visita. Lei approva. Configurazione da CHF 4'500.",
-"title": "Amministrazioni immobiliari: rispondere in fretta agli inquilini | Meyssens"
+"desc": "Bozza di risposta in pochi minuti per inquilini e interessati, questi ultimi prenotano da soli la visita. Lei approva. Configurazione da CHF 4'500.",
+"title": "Gestione immobili: risposte rapide agli inquilini | Meyssens"
 }
 }
 };

@@ -410,15 +410,15 @@ window.BN_SPRACHEN = {
 },
 "meta": {
 "en": {
-"desc": "Open invoices followed up: reminders and dunning letters prepared as drafts, you approve, payments are matched. Daily closing and returns as add-ons. Setup from CHF 3,500.",
+"desc": "Open invoices: reminders and dunning letters as drafts, you approve, payments are matched. Daily closing and returns as add-ons. Setup from CHF 3,500.",
 "title": "Payment reminders for shops and online shops | Meyssens"
 },
 "fr": {
-"desc": "Factures ouvertes suivies : rappels et relances préparés en brouillon, vous validez, les paiements sont rapprochés. Clôture journalière et retours en complément. Mise en place dès CHF 3'500.",
-"title": "Rappels de paiement pour magasins et boutiques en ligne | Meyssens"
+"desc": "Factures ouvertes : rappels en brouillon, vous validez, paiements rapprochés. Clôture journalière et retours en complément. Mise en place dès CHF 3'500.",
+"title": "Magasins et e-shops : rappels de paiement | Meyssens"
 },
 "it": {
-"desc": "Fatture aperte sotto controllo: promemoria e solleciti preparati come bozza, Lei approva, i pagamenti vengono abbinati. In più chiusura giornaliera e resi. Configurazione da CHF 3'500.",
+"desc": "Fatture aperte: promemoria e solleciti in bozza, Lei approva, pagamenti abbinati. In più chiusura giornaliera e resi. Configurazione da CHF 3'500.",
 "title": "Solleciti di pagamento per negozi e shop online | Meyssens"
 }
 }

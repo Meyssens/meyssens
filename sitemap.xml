@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://meyssens.ch/</loc><lastmod>2026-11-24</lastmod><changefreq>monthly</changefreq><priority>1.0</priority></url>
-  <url><loc>https://meyssens.ch/gemeinden/</loc><lastmod>2026-11-24</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://meyssens.ch/unternehmen/</loc><lastmod>2026-11-24</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://meyssens.ch/branchen/</loc><lastmod>2026-11-13</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://meyssens.ch/</loc><lastmod>2026-12-07</lastmod><changefreq>monthly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://meyssens.ch/gemeinden/</loc><lastmod>2026-12-07</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://meyssens.ch/unternehmen/</loc><lastmod>2026-12-07</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://meyssens.ch/branchen/</loc><lastmod>2026-12-07</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://meyssens.ch/produkte/</loc><lastmod>2026-11-13</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://meyssens.ch/ratgeber/</loc><lastmod>2026-11-13</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://meyssens.ch/ueber-uns/</loc><lastmod>2026-11-13</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
@@ -121,7 +121,7 @@
   <url><loc>https://meyssens.ch/automatisierung/buchhaltung/</loc><lastmod>2026-11-24</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://meyssens.ch/automatisierung/belege-digitalisieren/</loc><lastmod>2026-11-24</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://meyssens.ch/automatisierung/qr-rechnungen-einlesen/</loc><lastmod>2026-11-24</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://meyssens.ch/preise/</loc><lastmod>2026-11-24</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://meyssens.ch/preise/</loc><lastmod>2026-12-07</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://meyssens.ch/mahnwesen/</loc><lastmod>2026-12-07</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://meyssens.ch/anfragen/</loc><lastmod>2026-12-07</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://meyssens.ch/wartung-service/</loc><lastmod>2026-12-07</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
@@ -131,4 +131,67 @@
   <url><loc>https://meyssens.ch/auftragserfassung/bestellungen-automatisch-erfassen/</loc><lastmod>2026-12-05</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://meyssens.ch/auftragserfassung/abacus-auftraege-importieren/</loc><lastmod>2026-12-05</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://meyssens.ch/auftragserfassung/kosten-manuelle-auftragserfassung/</loc><lastmod>2026-12-05</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://meyssens.ch/fr/</loc><lastmod>2026-12-07</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://meyssens.ch/it/</loc><lastmod>2026-12-07</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://meyssens.ch/en/</loc><lastmod>2026-12-07</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://meyssens.ch/fr/gemeinden/</loc><lastmod>2026-12-07</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://meyssens.ch/it/gemeinden/</loc><lastmod>2026-12-07</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://meyssens.ch/en/gemeinden/</loc><lastmod>2026-12-07</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://meyssens.ch/fr/branchen/architekturbueros/</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://meyssens.ch/it/branchen/architekturbueros/</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://meyssens.ch/en/branchen/architekturbueros/</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://meyssens.ch/fr/branchen/arztpraxen/</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://meyssens.ch/it/branchen/arztpraxen/</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://meyssens.ch/en/branchen/arztpraxen/</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://meyssens.ch/fr/branchen/bauunternehmen/</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://meyssens.ch/it/branchen/bauunternehmen/</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://meyssens.ch/en/branchen/bauunternehmen/</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://meyssens.ch/fr/branchen/detailhandel/</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://meyssens.ch/it/branchen/detailhandel/</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://meyssens.ch/en/branchen/detailhandel/</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://meyssens.ch/fr/branchen/elektro-handwerk/</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://meyssens.ch/it/branchen/elektro-handwerk/</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://meyssens.ch/en/branchen/elektro-handwerk/</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://meyssens.ch/fr/branchen/fitness-sport/</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://meyssens.ch/it/branchen/fitness-sport/</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://meyssens.ch/en/branchen/fitness-sport/</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://meyssens.ch/fr/branchen/garagen/</loc><lastmod>2026-12-07</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://meyssens.ch/it/branchen/garagen/</loc><lastmod>2026-12-07</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://meyssens.ch/en/branchen/garagen/</loc><lastmod>2026-12-07</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://meyssens.ch/fr/branchen/gartenbau/</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://meyssens.ch/it/branchen/gartenbau/</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://meyssens.ch/en/branchen/gartenbau/</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://meyssens.ch/fr/branchen/hotels-gastronomie/</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://meyssens.ch/it/branchen/hotels-gastronomie/</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://meyssens.ch/en/branchen/hotels-gastronomie/</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://meyssens.ch/fr/branchen/immobilienverwaltungen/</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://meyssens.ch/it/branchen/immobilienverwaltungen/</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://meyssens.ch/en/branchen/immobilienverwaltungen/</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://meyssens.ch/fr/branchen/kindergaerten-schulen/</loc><lastmod>2026-12-05</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://meyssens.ch/it/branchen/kindergaerten-schulen/</loc><lastmod>2026-12-05</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://meyssens.ch/en/branchen/kindergaerten-schulen/</loc><lastmod>2026-12-05</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://meyssens.ch/fr/branchen/pflegeheime-spitex/</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://meyssens.ch/it/branchen/pflegeheime-spitex/</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://meyssens.ch/en/branchen/pflegeheime-spitex/</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://meyssens.ch/fr/branchen/physiotherapie/</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://meyssens.ch/it/branchen/physiotherapie/</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://meyssens.ch/en/branchen/physiotherapie/</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://meyssens.ch/fr/branchen/reinigung-hauswartung/</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://meyssens.ch/it/branchen/reinigung-hauswartung/</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://meyssens.ch/en/branchen/reinigung-hauswartung/</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://meyssens.ch/fr/branchen/sanitaer-heizung/</loc><lastmod>2026-12-07</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://meyssens.ch/it/branchen/sanitaer-heizung/</loc><lastmod>2026-12-07</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://meyssens.ch/en/branchen/sanitaer-heizung/</loc><lastmod>2026-12-07</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://meyssens.ch/fr/branchen/schreinerei-holzbau/</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://meyssens.ch/it/branchen/schreinerei-holzbau/</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://meyssens.ch/en/branchen/schreinerei-holzbau/</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://meyssens.ch/fr/branchen/transport-logistik/</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://meyssens.ch/it/branchen/transport-logistik/</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://meyssens.ch/en/branchen/transport-logistik/</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://meyssens.ch/fr/branchen/treuhaender/</loc><lastmod>2026-12-07</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://meyssens.ch/it/branchen/treuhaender/</loc><lastmod>2026-12-07</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://meyssens.ch/en/branchen/treuhaender/</loc><lastmod>2026-12-07</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://meyssens.ch/fr/branchen/zahnarztpraxen/</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://meyssens.ch/it/branchen/zahnarztpraxen/</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://meyssens.ch/en/branchen/zahnarztpraxen/</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
 </urlset>

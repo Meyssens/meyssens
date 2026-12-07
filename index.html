@@ -1,9 +1,10 @@
 <!DOCTYPE html>
 <html lang="de-CH">
 <head>
+<script>/* Sprachseiten (sprachseiten.py) */window.MS_SPRACHEN={"de": "/", "fr": "/fr/", "it": "/it/", "en": "/en/"};(function(){var c="de",m=window.MS_SPRACHEN;try{var l=localStorage.getItem("meyssens_lang");if(c==="de"&&l&&l!=="de"&&m[l]){location.replace(m[l]+location.search+location.hash);return}if(c!=="de")localStorage.setItem("meyssens_lang",c)}catch(e){}document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest(".lang-btn");if(!b)return;var z=b.getAttribute("data-lang");if(!m[z])return;e.preventDefault();e.stopImmediatePropagation();try{localStorage.setItem("meyssens_lang",z)}catch(x){}if(z!==c)location.href=m[z]+location.hash},true)})();</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<script>/* Gespeicherte Sprache FR/IT/EN: Inhalt bis zur Übersetzung verbergen (kein Layoutsprung) und Übersetzungen sofort vorladen */try{var l=localStorage.getItem('meyssens_lang');if(l==='fr'||l==='it'||l==='en'){document.documentElement.classList.add('sprache-laedt');var p=document.createElement('link');p.rel='preload';p.as='script';p.href='/assets/start-sprachen.js?v=bfca137d1a';document.head.appendChild(p)}}catch(e){}</script>
+<script>/* Gespeicherte Sprache FR/IT/EN: Inhalt bis zur Übersetzung verbergen (kein Layoutsprung) und Übersetzungen sofort vorladen */try{var l=localStorage.getItem('meyssens_lang');if(l==='fr'||l==='it'||l==='en'){document.documentElement.classList.add('sprache-laedt');var p=document.createElement('link');p.rel='preload';p.as='script';p.href='/assets/start-sprachen.js?v=44562e65e4';document.head.appendChild(p)}}catch(e){}</script>
 <title>Beteiligung für Gemeinden, KMU-Automatisierung | Meyssens</title>
 <meta name="description" content="Gemeinden: Beteiligungsplattform zum Festpreis nach Grösse. KMU: Mahnwesen, Anfragen, Wartung und Service und weitere Pakete. Beispiele ansehen.">
 <meta property="og:title" content="Bürgerbeteiligung für Gemeinden, Automatisierung für KMU">
@@ -19,9 +20,12 @@
 <meta name="twitter:image:alt" content="Meyssens – Digitale Infrastruktur für Organisationen">
 <meta property="og:locale" content="de_CH">
 <meta property="og:site_name" content="Meyssens">
-<link rel="canonical" href="https://meyssens.ch/">
 <link rel="alternate" hreflang="de-CH" href="https://meyssens.ch/">
+<link rel="alternate" hreflang="fr-CH" href="https://meyssens.ch/fr/">
+<link rel="alternate" hreflang="it-CH" href="https://meyssens.ch/it/">
+<link rel="alternate" hreflang="en" href="https://meyssens.ch/en/">
 <link rel="alternate" hreflang="x-default" href="https://meyssens.ch/">
+<link rel="canonical" href="https://meyssens.ch/">
 <link rel="sitemap" type="application/xml" href="https://meyssens.ch/sitemap.xml">
 <script>if(location.hash==='#kontakt')location.replace('/gemeinden/#kontakt')</script>
 <!-- head:start -->
@@ -101,6 +105,17 @@
   </ul>
   <a class="sh-weiter" href="#karten" aria-label="Weiter zu den Angeboten" data-i18n-aria="s.held.weiter"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9.5l6 6 6-6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
 </section>
+
+<!-- auto:kurz:start -->
+<section class="kurz-oben" aria-labelledby="ka-titel-start">
+  <div class="kurzantwort" id="kurz-gesagt">
+    <p class="ka-titel" id="ka-titel-start" data-i18n="ka.titel">Kurz gesagt</p>
+    <p class="ka-text" data-i18n="ka.text">Meyssens bietet Gemeinden eine Plattform für digitale Bürgerbeteiligung zum Festpreis nach Grösse und Unternehmen fünf Pakete, die wiederkehrende Büroarbeit als Entwurf vorbereiten: Mahnwesen, Anfragen, Wartung und Service, Unterlagen einfordern und Offerten nachfassen. Was den Betrieb verlässt, geben Sie frei.</p>
+    <p class="ka-preis"><strong data-i18n="ka.preis.label">Was es mit Meyssens kostet:</strong> <span data-i18n="ka.preis">Gemeinden ab 4&#x27;900 Euro pro Jahr; Unternehmen ab CHF 1&#x27;500 Einrichtung und ab CHF 120 pro Monat.</span></p>
+    <p class="ka-stand"><span data-i18n="ka.stand.label">Zuletzt aktualisiert am</span> <time datetime="2026-12-07">07.12.2026</time></p>
+  </div>
+</section>
+<!-- auto:kurz:ende -->
 
 <section id="angebot" class="st-angebot" aria-label="Angebot">
   <div class="st-karten" id="karten">
@@ -429,7 +444,7 @@ document.addEventListener('keydown', function(e){
     if(!warten){
       warten = [];
       var s = document.createElement('script');
-      s.src = '/assets/start-sprachen.js?v=bfca137d1a';
+      s.src = '/assets/start-sprachen.js?v=44562e65e4';
       s.onload = function(){ warten.forEach(function(f){ f(); }); };
       s.onerror = fertigGeladen;
       document.head.appendChild(s);

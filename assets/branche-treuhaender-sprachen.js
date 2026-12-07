@@ -417,11 +417,11 @@ window.BN_SPRACHEN = {
 "title": "Fiduciary firms: request client documents | Meyssens"
 },
 "fr": {
-"desc": "Pour chaque client, la liste des documents manquants est prête, les demandes et les rappels sont préparés en brouillon. Vous validez chaque message. Mise en place dès CHF 1'500.",
+"desc": "Pour chaque client, la liste des documents manquants est prête, demandes et rappels en brouillon. Vous validez chaque message. Mise en place dès CHF 1'500.",
 "title": "Fiduciaires : réclamer les documents des clients | Meyssens"
 },
 "it": {
-"desc": "Per ogni cliente è pronto l'elenco dei documenti mancanti, richieste e promemoria sono preparati come bozza. Lei approva ogni messaggio. Configurazione da CHF 1'500.",
+"desc": "Per ogni cliente è pronto l'elenco dei documenti mancanti, richieste e promemoria sono in bozza. Lei approva ogni messaggio. Configurazione da CHF 1'500.",
 "title": "Fiduciarie: richiedere i documenti ai clienti | Meyssens"
 }
 }

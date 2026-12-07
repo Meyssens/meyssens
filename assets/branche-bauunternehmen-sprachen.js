@@ -420,11 +420,11 @@ window.BN_SPRACHEN = {
 "title": "Payment reminders for construction companies | Meyssens"
 },
 "fr": {
-"desc": "Factures d'acompte et finales suivies : rappels et sommations préparés en brouillon, vous validez, les paiements sont rapprochés. Mise en place dès CHF 3'500.",
-"title": "Rappels de paiement pour entreprises de construction | Meyssens"
+"desc": "Factures d'acompte et finales suivies : rappels et sommations en brouillon, vous validez, les paiements sont rapprochés. Mise en place dès CHF 3'500.",
+"title": "Entreprises de construction : rappels de paiement | Meyssens"
 },
 "it": {
-"desc": "Fatture d'acconto e finali sotto controllo: promemoria e solleciti preparati come bozza, Lei approva, i pagamenti vengono abbinati. Configurazione da CHF 3'500.",
+"desc": "Fatture d'acconto e finali sotto controllo: promemoria e solleciti in bozza, Lei approva, i pagamenti vengono abbinati. Configurazione da CHF 3'500.",
 "title": "Solleciti di pagamento per imprese edili | Meyssens"
 }
 }

@@ -402,15 +402,15 @@ window.BN_SPRACHEN = {
 "meta": {
 "en": {
 "desc": "Date polls and parent surveys online, counted automatically, parent letters as drafts. With care for children's data protection. Price based on effort.",
-"title": "Schools and kindergartens: survey and inform parents | Meyssens"
+"title": "Schools: survey and inform parents | Meyssens"
 },
 "fr": {
-"desc": "Sondages de dates et enquêtes auprès des parents en ligne, évaluation automatique, lettres aux parents en brouillon. Avec soin pour la protection des données des enfants. Prix selon l'effort.",
-"title": "Écoles et écoles enfantines : consulter et informer les parents | Meyssens"
+"desc": "Sondages de dates et enquêtes parents en ligne, évaluation automatique, lettres en brouillon. Données des enfants traitées avec soin. Prix selon l'effort.",
+"title": "Écoles : consulter et informer les parents | Meyssens"
 },
 "it": {
-"desc": "Sondaggi sulle date e inchieste tra i genitori online, valutazione automatica, lettere ai genitori in bozza. Con cura per la protezione dei dati dei bambini. Prezzo secondo l'impegno.",
-"title": "Scuole e scuole dell'infanzia: interpellare e informare i genitori | Meyssens"
+"desc": "Sondaggi di date e inchieste tra genitori online, valutazione automatica, lettere in bozza. Dati dei bambini trattati con cura. Prezzo secondo l'impegno.",
+"title": "Scuole: interpellare e informare i genitori | Meyssens"
 }
 }
 };

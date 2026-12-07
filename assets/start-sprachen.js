@@ -11,6 +11,13 @@ const START_META = {
 };
 const I18N = {
   fr: {
+    /* auto:kurz:start */
+    "ka.titel": "En bref",
+    "ka.text": "Meyssens propose aux communes une plateforme de participation citoyenne numérique à prix fixe selon la taille, et aux entreprises cinq forfaits qui préparent le travail de bureau répétitif sous forme de brouillons : rappels de paiement, demandes, entretien et service, collecte des documents et relance des offres. Ce qui quitte l'entreprise, c'est vous qui le validez.",
+    "ka.preis.label": "Ce que coûte Meyssens :",
+    "ka.preis": "Communes dès 4'900 euros par an ; entreprises dès CHF 1'500 de mise en place et dès CHF 120 par mois.",
+    "ka.stand.label": "Dernière mise à jour le",
+    /* auto:kurz:ende */
     "nav.gemeinden": "Pour les communes", "nav.unternehmen": "Pour les entreprises", "nav.ueberuns": "À propos", "nav.pakete": "Forfaits", "s.u.pakete": "Cinq forfaits avec prix",
     "s.gespraech": "Prendre rendez-vous",
     "s.h1": 'Impliquer la population. <span class="hl">Automatiser les tâches répétitives.</span>',
@@ -85,6 +92,13 @@ const I18N = {
     "s.ende.titel": "Parlons de votre projet.", "s.ende.text": "Écrivez-nous. Vous recevrez une réponse par e-mail dans un délai de trois jours ouvrables. Des entretiens par vidéo ou par téléphone sont possibles à partir du 5 janvier 2027."
   },
   it: {
+    /* auto:kurz:start */
+    "ka.titel": "In breve",
+    "ka.text": "Meyssens offre ai comuni una piattaforma di partecipazione digitale a prezzo fisso secondo la dimensione e alle aziende cinque pacchetti che preparano come bozza il lavoro d'ufficio ricorrente: solleciti, richieste, manutenzione e assistenza, richiesta dei documenti e sollecito delle offerte. Ciò che lascia l'azienda lo approva Lei.",
+    "ka.preis.label": "Quanto costa Meyssens:",
+    "ka.preis": "Comuni da 4'900 euro all'anno; aziende da CHF 1'500 di configurazione e da CHF 120 al mese.",
+    "ka.stand.label": "Ultimo aggiornamento il",
+    /* auto:kurz:ende */
     "nav.gemeinden": "Per i comuni", "nav.unternehmen": "Per le aziende", "nav.ueberuns": "Chi siamo", "nav.pakete": "Pacchetti", "s.u.pakete": "Cinque pacchetti con prezzi",
     "s.gespraech": "Fissare un colloquio",
     "s.h1": 'Coinvolgere la cittadinanza. <span class="hl">Automatizzare il lavoro di routine.</span>',
@@ -159,6 +173,13 @@ const I18N = {
     "s.ende.titel": "Parliamo del vostro progetto.", "s.ende.text": "Scriveteci. Riceverete una risposta per e-mail entro tre giorni lavorativi. I colloqui in video o per telefono sono possibili dal 5 gennaio 2027."
   },
   en: {
+    /* auto:kurz:start */
+    "ka.titel": "In short",
+    "ka.text": "Meyssens offers municipalities a digital citizen participation platform at a fixed price by size, and businesses five packages that prepare recurring office work as drafts: payment reminders, enquiries, maintenance and service, document requests and quote follow-up. Whatever leaves your business, you approve.",
+    "ka.preis.label": "What Meyssens costs:",
+    "ka.preis": "Municipalities from 4'900 euros per year; businesses from CHF 1'500 setup and from CHF 120 per month.",
+    "ka.stand.label": "Last updated on",
+    /* auto:kurz:ende */
     "nav.gemeinden": "For municipalities", "nav.unternehmen": "For businesses", "nav.ueberuns": "About us", "nav.pakete": "Packages", "s.u.pakete": "Five packages with prices",
     "s.gespraech": "Book a call",
     "s.h1": 'Engage citizens. <span class="hl">Automate routine work.</span>',

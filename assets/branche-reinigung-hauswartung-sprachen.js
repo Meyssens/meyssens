@@ -407,15 +407,15 @@ window.BN_SPRACHEN = {
 },
 "meta": {
 "en": {
-"desc": "Reminders and dunning letters for cleaning and caretaking companies, prepared as drafts. You approve, payments are matched to invoices. Setup from CHF 3,500.",
-"title": "Payment reminders for cleaning and caretaking companies | Meyssens"
+"desc": "Reminders and dunning letters for cleaning and caretaking firms, prepared as drafts. You approve, payments are matched to invoices. Setup from CHF 3,500.",
+"title": "Cleaning and caretaking: payment reminders | Meyssens"
 },
 "fr": {
-"desc": "Rappels et relances pour le nettoyage et la conciergerie, préparés comme brouillons. Vous validez, les paiements sont attribués aux factures. Mise en place dès CHF 3'500.",
-"title": "Rappels de paiement pour entreprises de nettoyage et conciergerie | Meyssens"
+"desc": "Rappels et relances en brouillon pour nettoyage et conciergerie. Vous validez, les paiements sont attribués aux factures. Mise en place dès CHF 3'500.",
+"title": "Nettoyage et conciergerie : rappels de paiement | Meyssens"
 },
 "it": {
-"desc": "Promemoria e solleciti per imprese di pulizia e custodia, preparati come bozza. Lei approva, i pagamenti vengono abbinati alle fatture. Configurazione da CHF 3'500.",
+"desc": "Promemoria e solleciti per pulizia e custodia, preparati come bozza. Lei approva, i pagamenti vengono abbinati alle fatture. Configurazione da CHF 3'500.",
 "title": "Solleciti per imprese di pulizia e custodia | Meyssens"
 }
 }

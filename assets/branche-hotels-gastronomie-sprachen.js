@@ -408,12 +408,12 @@ window.BN_SPRACHEN = {
 "title": "Hotels and restaurants: answer enquiries quickly | Meyssens"
 },
 "fr": {
-"desc": "Les demandes de groupes, d'événements et de clients reçoivent rapidement un projet de réponse, la relance et le rendez-vous sont préparés. Vous validez. Mise en place dès CHF 4'500.",
-"title": "Hôtels et restaurants : répondre vite aux demandes | Meyssens"
+"desc": "Groupes, événements, clients : un projet de réponse arrive vite, relance et rendez-vous sont préparés. Vous validez. Mise en place dès CHF 4'500.",
+"title": "Hôtels et restaurants : réponses rapides | Meyssens"
 },
 "it": {
-"desc": "Le richieste di gruppi, eventi e ospiti ricevono subito una bozza di risposta, sollecito e appuntamento sono preparati. Lei approva. Configurazione da CHF 4'500.",
-"title": "Hotel e ristoranti: rispondere in fretta alle richieste | Meyssens"
+"desc": "Richieste di gruppi, eventi e ospiti: subito una bozza di risposta, sollecito e appuntamento preparati. Lei approva. Configurazione da CHF 4'500.",
+"title": "Hotel e ristoranti: risposte rapide | Meyssens"
 }
 }
 };

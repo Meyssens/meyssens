@@ -408,15 +408,15 @@ window.BN_SPRACHEN = {
 "meta": {
 "en": {
 "desc": "QR-bills, reminders and dunning letters as drafts, payments matched automatically. You approve what goes out. Setup from CHF 3,500.",
-"title": "Joinery and timber construction: payment reminders and timber declaration | Meyssens"
+"title": "Joinery: payment reminders and timber declaration | Meyssens"
 },
 "fr": {
 "desc": "Factures QR, rappels et sommations en brouillon, paiements rapprochés automatiquement. Vous validez ce qui part. Mise en place dès CHF 3'500.",
-"title": "Menuiserie et construction bois : rappels de paiement et déclaration du bois | Meyssens"
+"title": "Menuiserie : rappels et déclaration du bois | Meyssens"
 },
 "it": {
 "desc": "Fatture QR, promemoria e solleciti come bozza, pagamenti abbinati automaticamente. Lei approva ciò che parte. Configurazione da CHF 3'500.",
-"title": "Falegnameria e costruzioni in legno: solleciti e dichiarazione del legno | Meyssens"
+"title": "Falegnamerie: solleciti e dichiarazione del legno | Meyssens"
 }
 }
 };

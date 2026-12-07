@@ -407,16 +407,16 @@ window.BN_SPRACHEN = {
 },
 "meta": {
 "en": {
-"desc": "Appointment requests get a draft reply quickly, prescription deadlines stay in view, and receipts under tariff 595 are prepared. You approve. Setup from CHF 4,500.",
-"title": "Physiotherapy: enquiries, prescriptions and tariff 595 | Meyssens"
+"desc": "Appointment requests get a quick draft reply, prescription deadlines stay in view, tariff 595 receipts are prepared. You approve. Setup from CHF 4,500.",
+"title": "Physiotherapy: prescriptions and tariff 595 | Meyssens"
 },
 "fr": {
-"desc": "Les demandes de rendez-vous reçoivent vite un projet de réponse, les délais des ordonnances restent sous contrôle, les justificatifs selon le tarif 595 sont préparés. Vous validez. Mise en place dès CHF 4'500.",
-"title": "Physiothérapie : demandes, ordonnances et tarif 595 | Meyssens"
+"desc": "Projet de réponse rapide aux demandes, délais d'ordonnance suivis, justificatifs tarif 595 préparés. Vous validez. Mise en place dès CHF 4'500.",
+"title": "Physiothérapie : ordonnances et tarif 595 | Meyssens"
 },
 "it": {
-"desc": "Le richieste di appuntamento ricevono presto una bozza di risposta, le scadenze delle prescrizioni restano sotto controllo, le ricevute secondo la tariffa 595 vengono preparate. Lei approva. Configurazione da CHF 4'500.",
-"title": "Fisioterapia: richieste, prescrizioni e tariffa 595 | Meyssens"
+"desc": "Bozza di risposta rapida alle richieste, scadenze delle prescrizioni seguite, ricevute tariffa 595 pronte. Lei approva. Configurazione da CHF 4'500.",
+"title": "Fisioterapia: prescrizioni e tariffa 595 | Meyssens"
 }
 }
 };

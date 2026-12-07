@@ -55,6 +55,8 @@ def pruefe(slug):
             f.append("meta.%s: title/desc fehlt" % s)
         elif not m["title"].endswith("| Meyssens"):
             f.append("meta.%s.title: soll mit «| Meyssens» enden" % s)
+        elif len(m["title"]) > 60 or len(m["desc"]) > 155:
+            f.append("meta.%s: Titel höchstens 60, Beschreibung höchstens 155 Zeichen (%d/%d)" % (s, len(m["title"]), len(m["desc"])))
     for k, w in n.get("allgemein", {}).items():
         voll("allgemein.%s" % k, w)
     fl = n.get("fluss", {})

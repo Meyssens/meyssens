@@ -20,29 +20,40 @@ Preise (Stand 07.12.2026): Gemeinden bis 5'000 Einwohner: 4'900 Euro pro Jahr; 5
 - [Paket Unterlagen einfordern](https://meyssens.ch/unterlagen-einfordern/): Fehlende Unterlagen pro Mandant erkennen, freundlich anfordern und nachfassen, bis das Dossier vollständig ist.
 - [Paket Offerten nachfassen](https://meyssens.ch/offerten-nachfassen/): Offene Offerten im Blick behalten und freundlich nachfragen, höchstens zweimal.
 - [Auftragserfassung](https://meyssens.ch/auftragserfassung/): Die Auftragserfassung liest Bestellungen aus E-Mails und PDF, gleicht sie mit Ihren Stammdaten ab und übergibt sie nach Freigabe durch Ihr Team als Verkaufsauftrag an Abacus (REST-Schnittstelle) oder als CSV an Ihr ERP. Unklares wird markiert, nichts wird geraten. Heute ist sie ein Prototyp, erprobt mit erfundenen Bestellungen.
+- [Bestellungen automatisch erfassen](https://meyssens.ch/auftragserfassung/bestellungen-automatisch-erfassen/): Bestellungen per E-Mail und PDF automatisch erfassen: Ablauf in vier Schritten, typische Fehlerquellen und ein Beispiel. Jetzt lesen.
+- [Aufträge an Abacus übergeben](https://meyssens.ch/auftragserfassung/abacus-auftraege-importieren/): Verkaufsaufträge über die Abacus-Schnittstelle (REST) anlegen: Lizenz «Abacus API», Freigabe, Einheiten, Doppelversand. Jetzt lesen.
+- [Kosten der manuellen Erfassung](https://meyssens.ch/auftragserfassung/kosten-manuelle-auftragserfassung/): Was kostet die manuelle Auftragserfassung? Rechenweg mit Ihren eigenen Zahlen, versteckte Kosten und wie Sie messen. Jetzt lesen.
 
 ## Branchen
 
-- [Bauunternehmen](https://meyssens.ch/branchen/bauunternehmen/): Digitale Werkzeuge für Bauunternehmen: öffentliche Ausschreibungen finden und Anfragen geordnet beantworten. Mit Beispielszenarien und Fragen.
-- [Elektro-Handwerk](https://meyssens.ch/branchen/elektro-handwerk/): Digitale Werkzeuge für Elektro-Handwerksbetriebe: Anfragen ordnen, Ausschreibungen finden, Fragen auf der Website beantworten. Mit Beispielszenarien.
-- [Kindergärten und Schulen](https://meyssens.ch/branchen/kindergaerten-schulen/): Digitale Werkzeuge für Kindergärten und Schulen: Eltern befragen und informieren, mit Sorgfalt beim Datenschutz von Kindern. Mit Beispielszenarien.
-- [Vereine](https://meyssens.ch/branchen/vereine/): Digitale Werkzeuge für Vereine: Vereinswebsite, Newsletter für Mitglieder und Online-Umfragen. Mit Hinweisen zum Vereinsrecht und Beispielszenarien.
-- [Arztpraxen](https://meyssens.ch/branchen/arztpraxen/): Digitale Werkzeuge für Arztpraxen: allgemeine Fragen auf der Website beantworten und das Praxisteam entlasten, mit Rücksicht auf die Schweigepflicht.
-- [Treuhandbüros](https://meyssens.ch/branchen/treuhaender/): Digitale Werkzeuge für Treuhandbüros: Mandantenanfragen ordnen, wiederkehrende Fragen beantworten und Mandanten informieren, mit Blick auf Vertraulichkeit.
-- [Hotels und Gastronomie](https://meyssens.ch/branchen/hotels-gastronomie/): Digitale Werkzeuge für Hotels und Gastronomie: Gästefragen beantworten, Anfragen per E-Mail ordnen und Stammgäste per Newsletter informieren.
-- [Garagen](https://meyssens.ch/branchen/garagen/): Digitale Abläufe für Garagen: Zusatzarbeiten freigeben lassen, MFK-Termine koordinieren und den Reifenwechsel planen.
-- [Sanitär und Heizung](https://meyssens.ch/branchen/sanitaer-heizung/): Digitale Abläufe für Sanitär- und Heizungsbetriebe: fällige Wartungen erkennen, Kundinnen und Kunden mit Terminvorschlag erinnern, jede Nachricht freigeben.
-- [Transport und Logistik](https://meyssens.ch/branchen/transport-logistik/): Digitale Abläufe für Transportbetriebe: Downloads der Fahrtschreiber überwachen und die Aufstellung nach ARV vorbereiten.
-- [Detailhandel](https://meyssens.ch/branchen/detailhandel/): Digitale Abläufe für Läden und Onlineshops: Tagesabschluss über alle Zahlungsarten abgleichen und Retouren vorbereiten.
-- [Gartenbau](https://meyssens.ch/branchen/gartenbau/): Digitale Abläufe für Gartenbau und Landschaftsbau: Schlechtwetterentschädigung vorbereiten, Fristen und Nachweise im Blick.
-- [Reinigung und Hauswartung](https://meyssens.ch/branchen/reinigung-hauswartung/): Digitale Abläufe für Reinigung und Hauswartung: Arbeitszeit je Objekt nach GAV prüfen und den Monatsabschluss vorbereiten.
-- [Schreinerei und Holzbau](https://meyssens.ch/branchen/schreinerei-holzbau/): Digitale Abläufe für Schreinerei und Holzbau: Holzdeklaration in Offerten und Schlechtwetterentschädigung vorbereiten.
-- [Physiotherapie](https://meyssens.ch/branchen/physiotherapie/): Digitale Abläufe für Physiotherapiepraxen: Belege nach Tarif 595 und Fristen für Verordnungen und Kostengutsprachen vorbereiten.
-- [Fitness und Sport](https://meyssens.ch/branchen/fitness-sport/): Digitale Abläufe für Fitnesscenter und Sportschulen: Krankenkassenbelege nach Tarif 595 aus Ihrer Verwaltung vorbereiten.
-- [Zahnarztpraxen](https://meyssens.ch/branchen/zahnarztpraxen/): Terminanfragen, Recall und Laboraufträge vorbereiten, nach nDSG und Berufsgeheimnis: Abläufe für Zahnarztpraxen in der Schweiz. Jetzt ansehen.
-- [Immobilienverwaltungen](https://meyssens.ch/branchen/immobilienverwaltungen/): Schadenmeldungen sortieren, Besichtigungen buchen, Übergabeprotokolle digital: Abläufe für Immobilienverwaltungen in der Schweiz. Jetzt ansehen.
-- [Architekturbüros](https://meyssens.ch/branchen/architekturbueros/): Stunden nach SIA-Phasen erfassen, Akontorechnungen vorbereiten, simap-Ausschreibungen finden: Abläufe für Architekturbüros. Jetzt ansehen.
-- [Pflegeheime und Spitex](https://meyssens.ch/branchen/pflegeheime-spitex/): Elektronische Abrechnung vorprüfen, Arbeitszeit erfassen, Besichtigungen buchen, nach nDSG: Abläufe für Pflegeheime und Spitex. Jetzt ansehen.
+- [Branchen-Übersicht](https://meyssens.ch/branchen/): Alle Branchen mit passendem Paket, Ablauf und Preis.
+- [Bauunternehmen](https://meyssens.ch/branchen/bauunternehmen/): Offene Rechnungen und Offerten werden persönlich nachgefasst, keine Pfandrechtsfrist verpasst. Sie geben jede Nachricht frei. Paket Mahnwesen ab CHF 3'500. Passendes Paket: Mahnwesen, Einrichtung ab CHF 3'500, ab CHF 290 pro Monat. Stand 06.12.2026.
+- [Elektro-Handwerk](https://meyssens.ch/branchen/elektro-handwerk/): Offene Rechnungen und Offerten werden persönlich nachgefasst, auch zwischen Einsätzen. Sie geben jede Nachricht frei. Paket Mahnwesen ab CHF 3'500. Passendes Paket: Mahnwesen, Einrichtung ab CHF 3'500, ab CHF 290 pro Monat. Stand 06.12.2026.
+- [Kindergärten und Schulen](https://meyssens.ch/branchen/kindergaerten-schulen/): Umfragen an Eltern laufen über einen Link und werden ausgewertet, den Elternbrief prüft die Lehrperson als Entwurf. Preis nach Aufwand. Jetzt anfragen. Preis nach Aufwand, Richtwert auf Anfrage. Stand 05.12.2026.
+- [Vereine](https://meyssens.ch/branchen/vereine/): Website für Vereine in der Schweiz: was auf die Vereinshomepage gehört, Datenschutzerklärung nach DSG, Online-Umfragen. Beispiel ansehen und anfragen. Preis nach Aufwand, Richtwert auf Anfrage. Stand 05.12.2026.
+- [Arztpraxen](https://meyssens.ch/branchen/arztpraxen/): Patienten fragen online einen Termin an, ein Antwortentwurf liegt bereit, das Praxisteam wählt den Termin und gibt frei. Paket Anfragen ab CHF 4'500. Passendes Paket: Anfragen, Einrichtung ab CHF 4'500, ab CHF 390 pro Monat. Stand 06.12.2026.
+- [Treuhandbüros](https://meyssens.ch/branchen/treuhaender/): Fehlende Unterlagen pro Mandant erkennen, Anfragen und Erinnerungen vorbereitet, Sie geben jede Nachricht frei. Paket Unterlagen einfordern ab CHF 1'500. Passendes Paket: Unterlagen einfordern, Einrichtung ab CHF 1'500, ab CHF 120 pro Monat. Stand 07.12.2026.
+- [Hotels und Gastronomie](https://meyssens.ch/branchen/hotels-gastronomie/): Für Gruppen- und Eventanfragen liegt rasch ein Antwortentwurf bereit, Ihr Team ergänzt und versendet ihn selbst. Paket Anfragen ab CHF 4'500. Passendes Paket: Anfragen, Einrichtung ab CHF 4'500, ab CHF 390 pro Monat. Stand 06.12.2026.
+- [Garagen](https://meyssens.ch/branchen/garagen/): Fällige Kunden werden mit Terminvorschlag erinnert, Sie sehen jede Nachricht vorher und geben sie frei. Paket Wartung und Service ab CHF 1'500. Passendes Paket: Wartung und Service, Einrichtung ab CHF 1'500, ab CHF 190 pro Monat. Stand 07.12.2026.
+- [Sanitär und Heizung](https://meyssens.ch/branchen/sanitaer-heizung/): Fällige Wartungskunden erhalten eine Nachricht mit zwei Terminvorschlägen, Sie geben jede frei. Paket Wartung und Service ab CHF 1'500. Jetzt anfragen. Passendes Paket: Wartung und Service, Einrichtung ab CHF 1'500, ab CHF 190 pro Monat. Stand 07.12.2026.
+- [Transport und Logistik](https://meyssens.ch/branchen/transport-logistik/): Bleibt eine Rechnung offen, liegt eine freundliche Erinnerung als Entwurf bereit, Sie geben sie frei. Paket Mahnwesen ab CHF 3'500. Jetzt anfragen. Passendes Paket: Mahnwesen, Einrichtung ab CHF 3'500, ab CHF 290 pro Monat. Stand 06.12.2026.
+- [Detailhandel](https://meyssens.ch/branchen/detailhandel/): Offene Rechnungen erhalten eine freundliche Erinnerung als Entwurf, Sie geben sie frei, Zahlungen werden zugeordnet. Paket Mahnwesen ab CHF 3'500. Passendes Paket: Mahnwesen, Einrichtung ab CHF 3'500, ab CHF 290 pro Monat. Stand 06.12.2026.
+- [Gartenbau](https://meyssens.ch/branchen/gartenbau/): Rechnungen und Offerten werden persönlich nachgefasst, an Bauten auch die Pfandrechtsfrist. Sie geben jede Nachricht frei. Paket Mahnwesen ab CHF 3'500. Passendes Paket: Mahnwesen, Einrichtung ab CHF 3'500, ab CHF 290 pro Monat. Stand 06.12.2026.
+- [Reinigung und Hauswartung](https://meyssens.ch/branchen/reinigung-hauswartung/): Offene Rechnungen erhalten eine freundliche Erinnerung als Entwurf, Sie geben sie frei; bezahlte werden nicht gemahnt. Paket Mahnwesen ab CHF 3'500. Passendes Paket: Mahnwesen, Einrichtung ab CHF 3'500, ab CHF 290 pro Monat. Stand 06.12.2026.
+- [Schreinerei und Holzbau](https://meyssens.ch/branchen/schreinerei-holzbau/): Offene Rechnungen und Offerten werden persönlich nachgefasst, ohne verpasste Pfandrechtsfrist. Sie geben jede Nachricht frei. Paket Mahnwesen ab CHF 3'500. Passendes Paket: Mahnwesen, Einrichtung ab CHF 3'500, ab CHF 290 pro Monat. Stand 06.12.2026.
+- [Physiotherapie](https://meyssens.ch/branchen/physiotherapie/): Terminanfragen erhalten einen Antwortentwurf, und Sie sehen rechtzeitig, wann eine Kostengutsprache nötig ist. Sie geben frei. Paket Anfragen ab CHF 4'500. Passendes Paket: Anfragen, Einrichtung ab CHF 4'500, ab CHF 390 pro Monat. Stand 06.12.2026.
+- [Fitness und Sport](https://meyssens.ch/branchen/fitness-sport/): Offene Abo-Beiträge erhalten eine freundliche Erinnerung, die Sie vorher sehen und freigeben; Zahlungen werden zugeordnet. Paket Mahnwesen ab CHF 3'500. Passendes Paket: Mahnwesen, Einrichtung ab CHF 3'500, ab CHF 290 pro Monat. Stand 06.12.2026.
+- [Zahnarztpraxen](https://meyssens.ch/branchen/zahnarztpraxen/): Patienten fragen online einen Termin an, die MPA setzt ihn in den Antwortentwurf ein und gibt ihn frei. Paket Anfragen ab CHF 4'500. Jetzt anfragen. Passendes Paket: Anfragen, Einrichtung ab CHF 4'500, ab CHF 390 pro Monat. Stand 06.12.2026.
+- [Immobilienverwaltungen](https://meyssens.ch/branchen/immobilienverwaltungen/): In Minuten liegt ein Antwortentwurf bereit, Interessierte buchen die Besichtigung selbst. Sie lesen jede Antwort vorher. Paket Anfragen ab CHF 4'500. Passendes Paket: Anfragen, Einrichtung ab CHF 4'500, ab CHF 390 pro Monat. Stand 06.12.2026.
+- [Architekturbüros](https://meyssens.ch/branchen/architekturbueros/): Offene Honorarofferten werden sichtbar, kurze Nachfragen sind vorbereitet, Sie geben jede Nachricht frei. Paket Offerten nachfassen ab CHF 1'500. Passendes Paket: Offerten nachfassen, Einrichtung ab CHF 1'500, ab CHF 120 pro Monat. Stand 06.12.2026.
+- [Pflegeheime und Spitex](https://meyssens.ch/branchen/pflegeheime-spitex/): Anfragen zu Besichtigung oder Aufnahme erhalten einen Antwortentwurf, Sie geben ihn frei, Angehörige buchen den Termin selbst. Paket Anfragen ab CHF 4'500. Passendes Paket: Anfragen, Einrichtung ab CHF 4'500, ab CHF 390 pro Monat. Stand 06.12.2026.
+
+## Automatisierung
+
+- [KI-Automatisierung](https://meyssens.ch/automatisierung/): KI liest Belege und E-Mails und bereitet Buchungen, Antworten und Zahlungen als Entwurf vor. Sie geben frei. Für Schweizer KMU. Gespräch anfragen.
+- [Buchhaltung automatisieren](https://meyssens.ch/automatisierung/buchhaltung/): Belege auslesen, Konten vorschlagen, Zahlungen zuordnen: Ihre Buchhaltung als Entwurf, Sie buchen. Für Schweizer KMU und Treuhandbüros. Jetzt anfragen.
+- [Belege digitalisieren](https://meyssens.ch/automatisierung/belege-digitalisieren/): Quittungen und Rechnungen digital ablegen, unveränderbar, mit Zeitpunkt und Aufbewahrungsfrist. Was OR und GeBüV verlangen. Jetzt Gespräch anfragen.
+- [QR-Rechnungen einlesen](https://meyssens.ch/automatisierung/qr-rechnungen-einlesen/): QR-Code lesen, Konto, Betrag und Referenz prüfen, Zahlung als Entwurf fürs E-Banking: Kreditorenrechnungen ohne Abtippen. Jetzt Gespräch anfragen.
 
 ## Ratgeber
 
@@ -93,7 +104,19 @@ Preise (Stand 07.12.2026): Gemeinden bis 5'000 Einwohner: 4'900 Euro pro Jahr; 5
 - [Regierapport-Vorlage](https://meyssens.ch/ratgeber/regierapport-vorlage/): Regierapport-Vorlage als PDF und Excel: was hineingehört, was die Unterschrift bewirkt, SIA 118 und häufige Fehler. Vorlage jetzt ansehen.
 - [Steuerunterlagen einsammeln](https://meyssens.ch/ratgeber/steuerunterlagen-einsammeln/): Steuerunterlagen 2026 einsammeln: Ablauf in 5 Schritten, Checkliste als PDF und Word, Fristen BL und ZH, Datenschutz. Checkliste jetzt ansehen.
 
-## Optional
+## Werkzeuge
 
 - [Werkzeuge](https://meyssens.ch/werkzeuge/): Rechner und Vorlagen zum direkten Gebrauch im Browser.
+- [QR-Rechnung erstellen](https://meyssens.ch/werkzeuge/qr-rechnung/): QR-Rechnung nach SIX-Standard 2.4 erstellen: Zahlteil als PDF, Prüfung von IBAN und Referenz, Daten bleiben im Browser. Jetzt ausprobieren.
+- [Arbeitstage berechnen](https://meyssens.ch/werkzeuge/arbeitstage/): Arbeitstage 2027 für Basel, Baselland, Solothurn, Aargau, Bern und Zürich: Rechner mit gesetzlichen Feiertagen und Tabelle pro Monat. Jetzt ausprobieren.
+- [Mahnung mit Verzugszins](https://meyssens.ch/werkzeuge/mahnung/): Verzugszins nach OR berechnen und Mahnung als PDF erstellen, auf Wunsch mit QR-Zahlteil. Ohne Anmeldung, im Browser. Jetzt ausprobieren.
+- [Rechnung erstellen](https://meyssens.ch/werkzeuge/rechnung/): Rechnung online erstellen: Positionen, MWST 8,1 %, 2,6 % oder 3,8 %, PDF mit QR-Zahlteil. Ohne Anmeldung, Daten bleiben im Browser. Jetzt ausprobieren.
+- [Offerte erstellen](https://meyssens.ch/werkzeuge/offerte/): Offerte online erstellen: Positionen, MWST, Gültigkeitsfrist und Annahmezeile, als PDF. Ohne Anmeldung, Daten bleiben im Browser. Jetzt ausprobieren.
+- [MWST-Rechner](https://meyssens.ch/werkzeuge/mwst-rechner/): MWST-Rechner für die Schweiz: Mehrwertsteuer dazurechnen oder herausrechnen, mit 8,1 %, 2,6 % und 3,8 %. Ohne Anmeldung. Jetzt ausprobieren.
+- [Arbeitszeit erfassen](https://meyssens.ch/werkzeuge/arbeitszeit/): Arbeitszeiterfassung online: Monatsblatt mit Feiertagen nach Kanton, Soll, Überstunden und Überzeit, als PDF oder CSV. Jetzt ausprobieren.
+- [Ferienanspruch berechnen](https://meyssens.ch/werkzeuge/ferien/): Ferienanspruch berechnen: Teilzeit, Eintritt oder Austritt im Jahr, Ferienzuschlag bei Stundenlohn (8,33 %, 10,64 %, 13,04 %). Jetzt ausprobieren.
+- [Lohnfortzahlung bei Krankheit](https://meyssens.ch/werkzeuge/lohnfortzahlung/): Lohnfortzahlung bei Krankheit berechnen: Basler, Berner und Zürcher Skala nach Dienstjahr, mit Tabelle und Quellen. Im Browser. Jetzt ausprobieren.
+
+## Optional
+
 - [Sitemap](https://meyssens.ch/sitemap.xml): Alle Seiten mit Änderungsdatum.
