@@ -1097,6 +1097,21 @@ print("Sprachfassungen geprüft: %d" % len(sprachseiten))
 for url, text in list((u, t) for u, (t, _) in seiten.items()) + list(sprachseiten.items()):
     if "Lausen" in text or "4415" in text:
         fehler.append("%s: alte Adresse (Lausen)" % url)
+# Serverstandort (Lionel 07.12.2026): keine Standortangabe, bis die Region freigegeben ist
+STANDORT = re.compile(r"Hosting in der Schweiz|in der Schweiz gehostet|Rechenzentrum (in )?Zürich|Zürich, Schweiz\)|hébergement en Suisse|"
+                      r"hébergement à Zurich|hosting in Svizzera|hosting a Zurigo|hosted in Switzerland|hosting in Switzerland|"
+                      r"hosting in Zurich|data centre in Zurich|centre de données|centro dati", re.I)
+for url, text in list((u, t) for u, (t, _) in seiten.items()) + list(sprachseiten.items()):
+    m = STANDORT.search(text)
+    if m:
+        fehler.append("%s: Standortangabe «%s»" % (url, m.group(0)))
+# Bezeichnung (Lionel 07.12.2026): kein Rechtsformwort für Meyssens, sondern «Schweizer Unternehmen mit Sitz in Gelterkinden»
+RECHTSFORM = re.compile(r"Meyssens ist ein Einzelunternehmen|Einzelfirma|Inhaber: Lionel|Entreprise individuelle|Ditta individuale|"
+                        r"Sole proprietorship|<strong>Einzelunternehmen</strong>")
+for url, text in list((u, t) for u, (t, _) in seiten.items()) + list(sprachseiten.items()):
+    m = RECHTSFORM.search(text)
+    if m:
+        fehler.append("%s: Rechtsformwort «%s»" % (url, m.group(0)))
 if "Turnhallenstrasse 13" not in seiten["/"][0] or "4460 Gelterkinden" not in (ROOT / "llms.txt").read_text(encoding="utf-8"):
     fehler.append("Neue Adresse fehlt im Impressum oder in llms.txt")
 # Weiterleitungen: noindex, Ziel vorhanden, nicht in der Sitemap
