@@ -55,7 +55,7 @@ STUFEN = {
 }
 # Preisangabe auf jeder Produkt- und Bausteinseite (Geschäftsregel 05.12.2026: kein Gratis-Pilot).
 PREIS_ANGEBOT = ("Preis nach Aufwand, Richtwert auf Anfrage. Als Paket oder nach Aufwand, "
-                 "verbindlich nach einem kostenlosen Mail- oder Chat-Gespräch (20 Minuten).")
+                 "verbindlich nach einem unverbindlichen Mail- oder Chat-Gespräch (20 Minuten).")
 ANGEBOT_GEPRUEFT = "2026-12-05"
 
 
@@ -324,7 +324,7 @@ ABLAUF_KOPF = '\n<link rel="stylesheet" href="/assets/ablaeufe.css">'
 ABLAUF_SKRIPT = '<script src="/assets/ablaeufe.js" defer></script>'
 ERFUNDEN = "Beispiel mit erfundenen Daten"
 PREIS_ABLAUF = "Preis nach Aufwand, Richtwert auf Anfrage; den verbindlichen Preis nennen wir vor dem Start."
-PROZESS_CHECK = "Kostenloses Mail- oder Chat-Gespräch (20 Minuten)"
+PROZESS_CHECK = "Unverbindliches Mail- oder Chat-Gespräch (20 Minuten)"
 
 
 def ablauf_geraet(titel, buehne, klasse, beschreibung):
@@ -362,7 +362,7 @@ def ablaeufe_abschnitt(daten, schnipsel):
             '        <li><strong>%s.</strong> Sie zeigen uns einen Ablauf, wir sagen Ihnen offen, was sich automatisieren lässt und was nicht.</li>\n'
             '        <li><strong>Vorschlag.</strong> Sie erhalten einen verbindlichen Preis nach Aufwand und sehen den Ablauf vorher als Beispiel.</li>\n'
             '        <li><strong>Start.</strong> Wir richten den Ablauf ein und prüfen ihn mit Ihnen an echten Fällen; erst dann läuft er.</li>\n      </ol>\n'
-            '      <a class="btn-p" href="#anfrage" data-thema="%s">Kostenloses Mail- oder Chat-Gespräch anfragen %s</a>\n    </div>\n'
+            '      <a class="btn-p" href="#anfrage" data-thema="%s">Unverbindliches Mail- oder Chat-Gespräch anfragen %s</a>\n    </div>\n'
             '    <div class="abl-datenschutz">\n      <h3>Datenschutz und Programme</h3>\n'
             '      <p>Personendaten bearbeiten wir nur mit einem Vertrag zur Auftragsbearbeitung (Auftragsverarbeitungsvertrag). '
             'Wo die Daten gespeichert werden, nennen wir Ihnen vor dem Start.</p>\n'
@@ -424,7 +424,7 @@ def arbeitsweise(stufe):
 
 APPS_STREIFEN = ('  <p class="u-streifen r"><span><b>Brauchen Sie mehr?</b> Apps und Web-Anwendungen nach Mass (iPhone, Android, Web).</span> '
                  '<a href="/unternehmen/#apps">Zu den Apps nach Mass %s</a></p>' % PFEIL)
-QR_HINWEIS = ('  <p class="u-hinweis r">Gratis-Werkzeug: <a href="/werkzeuge/qr-rechnung/">QR-Rechnung im Browser erstellen</a></p>')
+QR_HINWEIS = ('  <p class="u-hinweis r">Online-Werkzeug: <a href="/werkzeuge/qr-rechnung/">QR-Rechnung im Browser erstellen</a></p>')
 
 
 # Kopf: index.html enthält für die Startseite Sprachwahl und den Knopf «Gespräch vereinbaren» (zwischen nur-start-Markern);
@@ -590,7 +590,7 @@ def ablauf_beispiel(slug, daten, nach_slug):
     return ('<section id="ablauf-beispiel" class="abl-mini-abschnitt">\n  <div class="abl-block">\n    <div class="abl-text r">\n'
             '      <span class="s-label">Automatisierung</span>\n      <h2>Beispiel: %s</h2>\n      <p>%s</p>\n'
             '      <p class="abl-mensch"><strong>Sie entscheiden:</strong> %s.</p>\n'
-            '      <p class="abl-aktion"><a class="btn-p" href="#anfrage" data-thema="%s: %s">Kostenloses Mail- oder Chat-Gespräch anfragen %s</a></p>\n'
+            '      <p class="abl-aktion"><a class="btn-p" href="#anfrage" data-thema="%s: %s">Unverbindliches Mail- oder Chat-Gespräch anfragen %s</a></p>\n'
             '      <p class="abl-klein-text">%s</p>\n      <ul class="abl-links">\n        %s\n      </ul>\n    </div>\n'
             '    %s\n  </div>\n</section>\n%s\n'
             % (html.escape(x["titel"]), html.escape(x["text"]), html.escape(x["mensch"]), PROZESS_CHECK, html.escape(x["titel"]),
@@ -1643,16 +1643,16 @@ VEREINS_ZURUECK = ("/unternehmen/#vereine", "Zurück zu «Auch für Vereine»")
 QR_WERKZEUG = {
     "pfad": "/werkzeuge/qr-rechnung/",
     "name": "QR-Rechnung erstellen",
-    "titel": "QR-Rechnung erstellen: gratis und im Browser | Meyssens",
-    "beschreibung": "QR-Rechnung nach SIX-Standard 2.4 gratis erstellen: Zahlteil als PDF, Prüfung von IBAN und Referenz, Daten bleiben im Browser. Jetzt ausprobieren.",
-    "h1": "QR-Rechnung erstellen: gratis, direkt im Browser",
+    "titel": "QR-Rechnung erstellen: direkt im Browser | Meyssens",
+    "beschreibung": "QR-Rechnung nach SIX-Standard 2.4 erstellen: Zahlteil als PDF, Prüfung von IBAN und Referenz, Daten bleiben im Browser. Jetzt ausprobieren.",
+    "h1": "QR-Rechnung erstellen: direkt im Browser",
     "lead": "Zahlteil mit Empfangsschein nach den Vorgaben der SIX (Version 2.4) als PDF oder SVG. Das Werkzeug prüft IBAN, "
             "Referenz und Zeichen und läuft vollständig auf Ihrem Gerät: Ihre Angaben werden nicht übertragen.",
     "geprueft": "2026-11-16",
     "veroeffentlicht": "2026-11-16",
     "faq": [
-        {"frage": "Ist das Werkzeug wirklich kostenlos?",
-         "antwort": "Ja. Es gibt keine Anmeldung, keine Begrenzung und keine Werbung auf dem Zahlteil. Meyssens bietet daneben "
+        {"frage": "Brauche ich eine Anmeldung, und gibt es eine Begrenzung?",
+         "antwort": "Nein. Es gibt keine Anmeldung, keine Begrenzung und keine Werbung auf dem Zahlteil. Meyssens bietet daneben "
                     "Automatisierungen für Betriebe an, die viele Rechnungen schreiben."},
         {"frage": "Werden meine Angaben gespeichert oder übertragen?",
          "antwort": "Nein. Prüfung, QR-Code und PDF entstehen in Ihrem Browser. Die Seite verbietet Verbindungen nach aussen "
@@ -1730,12 +1730,12 @@ def werkzeug_gespraech(w):
 
 
 def werkzeug_seite(w, inhalt, skripte, gemeinsam, bekannte_seiten):
-    bild = og_eigen("werkzeug", w["slug"], "Gratis-Werkzeug von Meyssens: %s" % w["name"], OG_STANDARD)
-    kopf, seitenld = seitenkopf((START, UNTERNEHMEN, ("Gratis-Werkzeuge", WERKZEUGE_UEBERSICHT["pfad"]), (w["name"], w["pfad"])),
+    bild = og_eigen("werkzeug", w["slug"], "Werkzeug von Meyssens: %s" % w["name"], OG_STANDARD)
+    kopf, seitenld = seitenkopf((START, UNTERNEHMEN, ("Werkzeuge", WERKZEUGE_UEBERSICHT["pfad"]), (w["name"], w["pfad"])),
                                 w["titel"], bild)
     werte = dict(ohne_cookie_teile(gemeinsam), **kopf, **{
         "titel": html.escape(w["titel"]), "beschreibung": html.escape(w["beschreibung"]), "url": DOMAIN + w["pfad"],
-        "seo_kopf": seo_kopf(DOMAIN + w["pfad"]), "chip": "Gratis-Werkzeug", "h1": html.escape(w["h1"]),
+        "seo_kopf": seo_kopf(DOMAIN + w["pfad"]), "chip": "Online-Werkzeug", "h1": html.escape(w["h1"]),
         "lead": html.escape(w["lead"]), "hinweis": WERKZEUG_HINWEIS, "inhalt": inhalt,
         "gespraech": werkzeug_gespraech(w),
         "werkzeug_skripte": "\n".join('<script src="%s" defer></script>' % u for u in skripte),
@@ -1760,10 +1760,10 @@ def werkzeug_uebersicht(gemeinsam):
     karten = "\n".join(
         '    <a class="wz-karte ccard" href="%s"><h2>%s</h2><p>%s</p><span class="way-go">Werkzeug öffnen %s</span></a>'
         % (w["pfad"], html.escape(w["name"]), html.escape(w["kurz"]), PFEIL) for w in alle)
-    kopf, seitenld = seitenkopf((START, UNTERNEHMEN, ("Gratis-Werkzeuge", u["pfad"])), u["titel"])
+    kopf, seitenld = seitenkopf((START, UNTERNEHMEN, ("Werkzeuge", u["pfad"])), u["titel"])
     werte = dict(ohne_cookie_teile(gemeinsam), **kopf, **{
         "titel": html.escape(u["titel"]), "beschreibung": html.escape(u["beschreibung"]), "url": DOMAIN + u["pfad"],
-        "seo_kopf": seo_kopf(DOMAIN + u["pfad"]), "chip": "Gratis-Werkzeuge", "h1": html.escape(u["h1"]),
+        "seo_kopf": seo_kopf(DOMAIN + u["pfad"]), "chip": "Online-Werkzeuge", "h1": html.escape(u["h1"]),
         "lead": html.escape(u["lead"]), "hinweis": WERKZEUG_HINWEIS,
         "inhalt": '<section id="werkzeuge" class="flaeche">\n  <div class="wz-raster">\n%s\n  </div>\n</section>' % karten,
         "gespraech": "", "werkzeug_skripte": "", "fragen": "", "quellen": "",
@@ -1778,21 +1778,21 @@ def werkzeug_uebersicht(gemeinsam):
 BRIEF_SEITEN = [
     {"pfad": "/treuhand/", "branche": "treuhaender", "seite": "Brief Treuhand",
      "titel": "Für Treuhandbüros: Unterlagen früher | Meyssens",
-     "beschreibung": "Gratis-Hilfen und ein Beispiel für Treuhandbüros: Belege automatisch erfassen, Checkliste Steuerunterlagen. Jetzt ansehen.",
+     "beschreibung": "Hilfen und ein Beispiel für Treuhandbüros: Belege automatisch erfassen, Checkliste Steuerunterlagen. Jetzt ansehen.",
      "h1": 'Für Treuhandbüros: <span class="hl">weniger nachfassen.</span>',
-     "lead": "Sie haben unseren Brief erhalten. Hier finden Sie die Gratis-Werkzeuge und ein Beispiel, wie ein Ablauf für Ihre "
+     "lead": "Sie haben unseren Brief erhalten. Hier finden Sie unsere Werkzeuge und ein Beispiel, wie ein Ablauf für Ihre "
              "KMU-Mandanten aussieht.",
      "hilfen": [("/ratgeber/steuerunterlagen-einsammeln/", "Checkliste Steuerunterlagen", "Zwei Seiten für Ihre Mandanten, als Word-Datei; auf Wunsch mit Ihrem Logo."),
                 ("/werkzeuge/arbeitstage/", "Arbeitstage 2027", "Arbeitstage und Feiertage für BS, BL, SO, AG, BE und ZH, pro Monat."),
                 ("/werkzeuge/lohnfortzahlung/", "Lohnfortzahlung bei Krankheit", "Basler, Berner und Zürcher Skala nach Dienstjahr."),
-                ("/werkzeuge/", "Alle Gratis-Werkzeuge", "QR-Rechnung, Mahnung mit Verzugszins, MWST-Rechner und mehr.")],
+                ("/werkzeuge/", "Alle Werkzeuge", "QR-Rechnung, Mahnung mit Verzugszins, MWST-Rechner und mehr.")],
      "zusatz": ('<section id="partner" class="flaeche">\n  <div class="artikel-text r">\n    <span class="s-label">Partner</span>\n'
                 '    <h2>Für Treuhandbüros als Partner</h2>\n'
                 '    <p>Viele Ihrer KMU-Mandanten verlieren Zeit mit Belegen, Rapporten und Rechnungen. Meyssens richtet für diese Betriebe '
                 'schlanke Abläufe ein. Sie empfehlen, wir setzen um, die Mandantenbeziehung bleibt bei Ihnen. Wir machen keine Buchhaltung, '
                 'keine Steuerberatung und keine Revision.</p>\n'
                 '    <p>Wir zahlen keine Provision, damit Ihre Empfehlung unabhängig bleibt. Mandanten, die über Ihr Büro kommen, '
-                'erhalten wie im Brief zugesagt die ersten 4 Monate ohne Monatsbetrag (Pilotbetrieb), Einrichtung nach Angebot; das halten wir vorher schriftlich fest. '
+                'erhalten wie im Brief zugesagt die ersten 4 Monate ohne Monatsbetrag, Einrichtung nach Angebot; das halten wir vorher schriftlich fest. '
                 'Ihr Büro erhält Material mit Ihrem Logo.</p>\n  </div>\n</section>\n')},
 ]
 
@@ -1814,7 +1814,7 @@ def brief_zielseiten(gemeinsam, vorlage_seite, ablaeufe, bekannte_seiten):
             '      <p class="abl-mensch"><strong>Sie entscheiden:</strong> %s.</p>\n    </div>\n    %s\n  </div>\n%s\n</section>\n'
             '%s'
             '<section id="anfrage-bereich">\n  <div class="kopf-mitte r">\n    <span class="s-label">Gespräch</span>\n'
-            '    <h2>Kostenloses Mail- oder Chat-Gespräch (20 Minuten)</h2>\n'
+            '    <h2>Unverbindliches Mail- oder Chat-Gespräch (20 Minuten)</h2>\n'
             '    <p class="s-lead">Sie zeigen uns einen Ablauf, wir sagen Ihnen offen, was sich automatisieren lässt und was nicht. '
             'Preis nach Aufwand, Richtwert auf Anfrage. Video oder Telefon ab 5. Januar 2027.</p>\n  </div>\n%s\n</section>\n'
             '<script src="/assets/anfrage.js" defer></script>'
@@ -1901,7 +1901,7 @@ def loesung_inhalt(x, schnipsel, info):
         raise SystemExit("ablaeufe.html: buehne-%s fehlt (%s)" % (b["buehne"], x["pfad"]))
     teile.append(kopf_mitte("beispiel", "Beispiel", b["h2"], b["lead"]) +
                  '  <div class="u-beispiel">\n%s\n  </div>\n  <p class="u-hinweis r"><a href="#kontakt" data-thema="%s">'
-                 'Kostenloses Mail- oder Chat-Gespräch anfragen %s</a></p>\n</section>\n%s\n'
+                 'Unverbindliches Mail- oder Chat-Gespräch anfragen %s</a></p>\n</section>\n%s\n'
                  % (ablauf_geraet(b["geraet"], buehne, b.get("klasse", "abl-" + b["buehne"]), b["beschreibung"]),
                     html.escape(x["thema"]), PFEIL, ABLAUF_SKRIPT))
     # Vorher und nachher
@@ -1921,7 +1921,7 @@ def loesung_inhalt(x, schnipsel, info):
         if a.get("liste"):
             rumpf += '    <ul>\n%s    </ul>\n' % "".join('      <li>%s</li>\n' % html.escape(l) for l in a["liste"])
         if a["id"] == "e-banking" and x.get("werkzeug"):
-            rumpf += '    <p><a class="btn-s" href="/werkzeuge/qr-rechnung/">Gratis-Werkzeug: QR-Rechnung erstellen %s</a></p>\n' % PFEIL
+            rumpf += '    <p><a class="btn-s" href="/werkzeuge/qr-rechnung/">Online-Werkzeug: QR-Rechnung erstellen %s</a></p>\n' % PFEIL
         teile.append('<section id="%s"%s>\n  <div class="artikel-text r">\n    <span class="s-label">%s</span>\n    <h2>%s</h2>\n%s  </div>\n</section>\n'
                      % (a["id"], ' class="flaeche"' if i % 2 else "", html.escape(a["label"]), html.escape(a["h2"]), rumpf))
     # Passende Branchen, Bausteine und Ratgeber: drei Kacheln, weitere als Textlinks
@@ -1969,9 +1969,9 @@ def preise_inhalt():
             '    <ul>\n%s\n    </ul>\n    <p class="pz-ausbau">%s</p>\n'
             '    <a class="btn-s" href="/gemeinden/#plattform">Demo-Plattform und Beispiele ansehen %s</a>\n  </div>\n</section>\n'
             % (stufen, "\n".join("      <li>%s</li>" % html.escape(x) for x in PK.GEMEINDE_BEDINGUNGEN), html.escape(PK.GEMEINDE_AUSBAU), PFEIL) +
-            kopf_mitte("gratis", "Werkzeuge", "Gratis-Werkzeug und Vorlagen") +
+            kopf_mitte("gratis", "Werkzeuge", "Werkzeug und Vorlagen") +
             '  <div class="feat-grid r">\n%s\n  </div>\n</section>\n' % "\n".join((
-                link_kachel("/werkzeuge/qr-rechnung/", "", "QR-Rechnung erstellen", "Gratis-Werkzeug im Browser, Ihre Angaben bleiben auf Ihrem Gerät.", "Werkzeug öffnen"),
+                link_kachel("/werkzeuge/qr-rechnung/", "", "QR-Rechnung erstellen", "Online-Werkzeug im Browser, Ihre Angaben bleiben auf Ihrem Gerät.", "Werkzeug öffnen"),
                 link_kachel("/ratgeber/regierapport-vorlage/", "", "Regierapport-Vorlage", "Für Handwerk und Elektro, als PDF und Excel.", "Zur Vorlage"),
                 link_kachel("/ratgeber/steuerunterlagen-einsammeln/", "", "Checkliste Steuerunterlagen", "Für Treuhandbüros, als PDF und Word.", "Zur Checkliste"))))
 
@@ -2912,7 +2912,7 @@ def main():
             "chip": html.escape(x["chip"]), "h1": h1_html(x["h1"]), "lead": html.escape(x["lead"]), "thema": html.escape(x["thema"]),
             "haupt_knopf": "Gespräch vereinbaren", "zweit_url": "#pakete" if leit else "#beispiel", "zweit_text": "Pakete ansehen" if leit else "Beispiel ansehen",
             "inhalt": (pakete_karten().replace("</section>\n", ae_streifen() + "</section>\n", 1) if leit else "") + loesung_inhalt(x, schnipsel_ablaeufe, info), "ablauf_kopf": PAKET_KOPF if leit else ABLAUF_KOPF,
-            "kontakt_titel": "Kostenloses Mail- oder Chat-Gespräch anfragen" if leit else "%s: Gespräch vereinbaren" % x["name"],
+            "kontakt_titel": "Unverbindliches Mail- oder Chat-Gespräch anfragen" if leit else "%s: Gespräch vereinbaren" % x["name"],
             "anfrage": anfrage_formular("Unternehmen", "Unternehmen / Organisation", False, "Bitte geben Sie Ihr Unternehmen oder Ihre Organisation an."),
             "ld": ld(*seitenld, loesung_dienst(x, url), faq_ld(x["faq"])),
         })
@@ -3152,7 +3152,7 @@ def versioniere_assets():
 
     for datei in sorted(ROOT.rglob("*.html")):
         rel = datei.relative_to(ROOT).as_posix()
-        if rel.startswith((".git/", "node_modules/")):
+        if rel.startswith((".git/", "node_modules/", "vorschau-")):  # interne Vorschau: eigener Stand, nicht anfassen
             continue
         alt = datei.read_text(encoding="utf-8")
         neu = ASSET_REF.sub(ersetze, alt)
@@ -3165,7 +3165,7 @@ def versioniere_assets():
 # Läuft nach dem Bau über die fertigen Seiten: entfernt alte Felder (Marker) und setzt sie vor die Einwilligung.
 # Nicht auf /gemeinden/ (viersprachig) und nicht in Quelldateien (Vorlagen, Artikel). Vorbelegung aus utm_source
 # und das versteckte Feld «kampagne» setzt assets/demos.js (nur aus der aktuellen Adresse, ohne Speicherung).
-QUELLEN = ["Google-Suche", "Gratis-Werkzeug oder Vorlage", "Brief", "LinkedIn", "Empfehlung (z. B. Treuhandbüro)",
+QUELLEN = ["Google-Suche", "Werkzeug oder Vorlage", "Brief", "LinkedIn", "Empfehlung (z. B. Treuhandbüro)",
            "Anlass oder Verband", "Google-Anzeige", "Andere"]
 QUELLE_MARKER = re.compile(r"<!-- quelle -->.*?<!-- /quelle -->\s*", re.S)
 FORM_RE = re.compile(r'<form\b[^>]*action="https://formspree\.io/[^"]*"[^>]*>.*?</form>', re.S)
@@ -3191,7 +3191,7 @@ def quelle_feld(n, i18n=False):
 def quelle_felder():
     for datei in sorted(ROOT.rglob("*.html")):
         rel = datei.relative_to(ROOT).as_posix()
-        if (rel.startswith((".git/", "node_modules/", "artikel/", "vorlage_", "gemeinden/")) or "/" not in rel
+        if (rel.startswith((".git/", "node_modules/", "artikel/", "vorlage_", "gemeinden/", "vorschau-")) or "/" not in rel
                 and rel != "404.html" and not rel.startswith("index")):
             continue
         alt = datei.read_text(encoding="utf-8")
@@ -3312,7 +3312,7 @@ def statistik_einbinden():
     n = 0
     for datei in sorted(ROOT.rglob("*.html")):
         rel = datei.relative_to(ROOT).as_posix()
-        if rel.startswith((".git/", "node_modules/")) or rel.split("/")[0] in aus or rel in aus:
+        if rel.startswith((".git/", "node_modules/", "vorschau-")) or rel.split("/")[0] in aus or rel in aus:
             continue
         alt = datei.read_text(encoding="utf-8")
         text = STATISTIK_MARKER.sub("", alt)
@@ -3324,34 +3324,12 @@ def statistik_einbinden():
     print("Statistik eingebunden: %d Seiten" % n)
 
 
-# Geschäftsregel ab 05.12.2026 (Auftrag Lionel): kein kostenloser Pilot mehr. Der Wächter beanstandet «kostenlos», «gratis»
-# und «Pilot» in Angebotstexten aller Seiten. Ausgenommen: die Datenschutzerklärung (Modal), die Gratis-Werkzeuge (eigene,
-# dauerhaft kostenlose Werkzeuge, kein Angebot) und bestehende Zusagen, die hier einzeln und wörtlich freigegeben sind.
-ANGEBOT_WORT = re.compile(r"kostenlos|gratis|pilot", re.I)
-ANGEBOT_ERLAUBT = [
-    # bestehende Zusage an Gemeinden (Lionel 05.12.2026, genau ein Satz auf /gemeinden/)
-    "Gemeinden, denen wir vor dem 5.12.2026 einen kostenlosen Pilot angeboten haben, erhalten ihn wie zugesagt",
-    # bestehende Zusage an Treuhandbüros, die unseren Brief erhalten haben (/treuhand/, noindex)
-    "Mandanten, die über Ihr Büro kommen, erhalten wie im Brief zugesagt die ersten 4 Monate ohne Monatsbetrag (Pilotbetrieb)",
-    # Erstgespräch: bleibt kostenlos, per Mail oder Chat, Video oder Telefon ab 5. Januar 2027
-    "kostenloses Mail- oder Chat-Gespräch", "kostenlosen Mail- oder Chat-Gespräch", "kostenlosem Mail- oder Chat-Gespräch",
-    "Kostenloses Mail- oder Chat-Gespräch", "Das erste Gespräch per Mail oder Chat ist kostenlos",
-    "ist kostenlos und unverbindlich",
-    # Gratis-Werkzeuge und Gratis-Vorlagen (eigene, dauerhaft kostenlose Hilfen; Navigation, Verweise, Herkunftsfrage)
-    "Gratis-Werkzeuge", "Gratis-Werkzeug",
-    # Mail-Gespräch mit Hinweis auf Video/Telefon
-    "Das erste Gespräch per Mail oder Chat ist kostenlos", "Le premier entretien par e-mail ou chat est gratuit",
-]
-# Sachaussagen Dritter in Ratgebern (Gesetz, Behörden, Gäste, Offerten anderer) und die Gratis-Vorlagen: kein Angebot von uns
-ANGEBOT_ERLAUBT_MUSTER = [re.compile(x) for x in (
-    r"Auskunft[^.]{0,60}kostenlos", r"kostenlose (Ablehnungsmöglichkeit|Möglichkeit)", r"kostenlose Absage",
-    r"stillschweigend und kostenlos", r"kostenlos und stillschweigend", r"ist sie kostenlos und wird stillschweigend",
-    r"Fristverlängerung beantragt man kostenlos", r"Rechnung kostenlos auf Papier", r"Dienste von simap sind kostenlos",
-    r"Ausschreibungen und kostenlos", r"Offerte kostenlos", r"Kostenvoranschlag gratis", r"ob sie für uns kostenlos ist",
-    r"Abmeldelink testen: Kostenlos",
-    r"Vorlage[^.]{0,30}(gratis|kostenlos)", r"(gratis|kostenlos)\w*[^.]{0,12}Vorlage", r"Vorlage gibt es kostenlos",
-)]
-ANGEBOT_AUSGENOMMEN = ("/werkzeuge/",)
+# Geschäftsregel ab 05.12.2026, verschärft 07.12.2026 (Auftrag Lionel): nichts mit Pilot, gratis oder kostenlos, auch nicht
+# auf Französisch, Italienisch oder Englisch. Der Wächter beanstandet diese Wörter im sichtbaren Text, in Titel und JSON-LD
+# aller Seiten, ohne Ausnahmen (Datenschutzerklärung und Werkzeuge eingeschlossen). Rechtliche Sachaussagen in Ratgebern
+# heissen «unentgeltlich» oder «ohne Kosten». Ausgenommen ist nur die interne Vorschau (vorschau-…, eigener Ablauf).
+ANGEBOT_WORT = re.compile(r"\b(gratis|kostenlos\w*|pilot\w*|gratuit\w*|free of charge|for free)\b", re.I)
+ANGEBOT_AUSGENOMMEN = ("/vorschau-",)
 
 
 def angebot_woerter_pruefung():
@@ -3364,13 +3342,7 @@ def angebot_woerter_pruefung():
         roh = datei.read_text(encoding="utf-8")
         if "<html" not in roh[:400].lower() and "<!doctype" not in roh[:200].lower():
             continue  # Schnipsel und Vorlagen, keine Seite
-        roh = re.sub(r'(?is)<div id="datenschutz-modal".*?<!-- /datenschutz-modal -->', " ", roh)
-        roh = re.sub(r'(?is)<div id="datenschutz-modal".*', " ", roh) if "<!-- /datenschutz-modal -->" not in roh else roh
-        text = re.sub(r"\s+", " ", ae_text(roh))
-        for w in ANGEBOT_ERLAUBT:
-            text = text.replace(w, " ")
-        for muster in ANGEBOT_ERLAUBT_MUSTER:
-            text = muster.sub(" ", text)
+        text = re.sub(r"\s+", " ", ae_text(re.sub(r"(?s)<!--.*?-->", " ", roh)))
         for m in ANGEBOT_WORT.finditer(text):
             fehler.append("%s: «%s»" % (rel, text[max(0, m.start() - 60):m.end() + 60].strip()))
     if fehler:

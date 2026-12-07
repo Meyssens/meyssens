@@ -697,8 +697,8 @@ def pruefe_beispiele(url, abschnitt, anzahl):
         fehler.append("%s: Beschreibung der Beispiele für Screenreader fehlt" % url)
     if abschnitt.count('class="abl-knopf"') != anzahl:
         fehler.append("%s: Knopf zum Anhalten/Abspielen fehlt" % url)
-    if 'href="#anfrage" data-thema="Kostenloses Mail- oder Chat-Gespräch (20 Minuten)' not in abschnitt:
-        fehler.append("%s: Knopf «Kostenloses Mail- oder Chat-Gespräch (20 Minuten)» zum Anfrageformular fehlt" % url)
+    if 'href="#anfrage" data-thema="Unverbindliches Mail- oder Chat-Gespräch (20 Minuten)' not in abschnitt:
+        fehler.append("%s: Knopf «Unverbindliches Mail- oder Chat-Gespräch (20 Minuten)» zum Anfrageformular fehlt" % url)
     if PROGRAMME.search(abschnitt):
         fehler.append("%s: konkretes Programm genannt (%s)" % (url, PROGRAMME.search(abschnitt).group(0)))
     if "ß" in abschnitt:
@@ -909,6 +909,38 @@ for url, (text, _) in seiten.items():
 ds = seiten["/"][0]
 if "keine Einwilligung" not in ds or "Google Analytics" in ds:
     fehler.append("/: Datenschutzerklärung nicht auf Umami ohne Einwilligung angepasst")
+
+# Kein «Pilot», «gratis», «kostenlos» (auch FR/IT/EN) im sichtbaren Text, Titel, Beschreibung, JSON-LD, alt-Texten,
+# Übersetzungen und llms.txt (Regel Lionel 07.12.2026). Interne Namen (Klassen, Schlüssel, URLs) zählen nicht.
+ANGEBOT_VERBOTEN = re.compile(r"\b(gratis|kostenlos\w*|pilot\w*|gratuit\w*|free of charge|for free)\b", re.I)
+
+
+def angebot_text(t):
+    teile = re.findall(r'<script type="application/ld\+json">(.*?)</script>', t, flags=re.S | re.I)
+    teile += re.findall(r'<meta (?:name|property)="(?:description|og:title|og:description|twitter:title|twitter:description)" content="([^"]*)"', t)
+    teile += re.findall(r'\s(?:alt|aria-label|placeholder|title)="([^"]*)"', t)
+    t = re.sub(r"<script\b.*?</script>|<style\b.*?</style>|<!--.*?-->", " ", t, flags=re.S | re.I)
+    teile.append(re.sub(r"<[^>]+>", " ", t))
+    return html.unescape(" ".join(teile))
+
+
+def angebot_pruefen(wo, text):
+    for m in ANGEBOT_VERBOTEN.finditer(text):
+        fehler.append("%s: «%s» (%s)" % (wo, m.group(0), re.sub(r"\s+", " ", text[max(0, m.start() - 50):m.end() + 50]).strip()))
+
+
+angebot_seiten = [d for d in sorted(ROOT.rglob("index.html")) + [ROOT / "404.html"]
+                  if ".git" not in d.parts and not d.relative_to(ROOT).as_posix().startswith("vorschau-")]
+for datei in angebot_seiten:
+    angebot_pruefen("/" + datei.relative_to(ROOT).as_posix(), angebot_text(datei.read_text(encoding="utf-8")))
+for datei in sorted((ROOT / "assets").glob("*-sprachen.js")):
+    js = re.sub(r"/\*.*?\*/|^\s*//.*$", " ", datei.read_text(encoding="utf-8"), flags=re.S | re.M)
+    for m in re.finditer(r'"((?:\\.|[^"\\])*)"|\'((?:\\.|[^\'\\])*)\'|`((?:\\.|[^`\\])*)`', js):
+        if js[m.end():m.end() + 20].lstrip().startswith(":"):
+            continue  # Schlüssel, nicht sichtbar
+        wert = m.group(1) or m.group(2) or m.group(3) or ""
+        angebot_pruefen("assets/" + datei.name, html.unescape(re.sub(r"<[^>]+>", " ", wert.replace('\\"', '"'))))
+angebot_pruefen("llms.txt", (ROOT / "llms.txt").read_text(encoding="utf-8"))
 
 print("\n%d Seiten, %d interne Links geprüft" % (len(seiten), geprueft))
 if fehler:

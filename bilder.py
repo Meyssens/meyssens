@@ -141,7 +141,7 @@ def main():
                   for a in artikel if a["art"] == "ratgeber" and neu & set(a.get("produkte", []))]
         seiten += [("baustein-" + p["slug"], "Baustein · " + p["status"], p["name"],
                     ohne_aufruf(p["seo_beschreibung"])) for p in produkte if p["slug"] in neu]
-        seiten.append(("werkzeug-qr-rechnung", "Gratis-Werkzeug · Schweiz", "QR-Rechnung erstellen",
+        seiten.append(("werkzeug-qr-rechnung", "Online-Werkzeug · Schweiz", "QR-Rechnung erstellen",
                        "Zahlteil nach SIX-Standard als PDF. Läuft im Browser, Ihre Angaben bleiben auf Ihrem Gerät."))
         for datei, chip, titel, text in seiten:
             if NUR and datei not in NUR:

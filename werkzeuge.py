@@ -8,10 +8,10 @@ Zahlen, Sätze und Feiertage nur aus amtlichen Quellen; Quelle und Prüfdatum st
 
 WERKZEUGE_UEBERSICHT = {
     "pfad": "/werkzeuge/",
-    "titel": "Gratis-Werkzeuge für Schweizer KMU | Meyssens",
-    "beschreibung": "Kostenlose Rechner und Vorlagen für Schweizer KMU, ohne Anmeldung und ohne Cookies. Ihre Eingaben bleiben im "
+    "titel": "Online-Werkzeuge für Schweizer KMU | Meyssens",
+    "beschreibung": "Rechner und Vorlagen für Schweizer KMU, ohne Anmeldung und ohne Cookies. Ihre Eingaben bleiben im "
                     "Browser. Jetzt ausprobieren.",
-    "h1": "Gratis-Werkzeuge für Schweizer KMU",
+    "h1": "Online-Werkzeuge für Schweizer KMU",
     "lead": "Rechner und Vorlagen für die Büroarbeit: ohne Anmeldung, ohne Cookies. Ihre Eingaben bleiben auf Ihrem Gerät.",
 }
 
@@ -188,8 +188,8 @@ WERKZEUGE.append({
     "gespraech": {"titel": "Fristen und Termine nicht von Hand nachführen",
                   "text": "Wer Fristen, Lohnläufe oder Termine plant, rechnet Arbeitstage nicht nur einmal. Ein Ablauf kann Fristen aus "
                           "Belegen und Verträgen auslesen, in einen Kalender eintragen und rechtzeitig eine Erinnerung als Entwurf "
-                          "vorbereiten. In einem kostenlosen Mail- oder Chat-Gespräch (20 Minuten) sagen wir offen, was sich in Ihrem Betrieb lohnt.",
-                  "knopf": "Kostenloses Mail- oder Chat-Gespräch anfragen"},
+                          "vorbereiten. In einem unverbindlichen Mail- oder Chat-Gespräch (20 Minuten) sagen wir offen, was sich in Ihrem Betrieb lohnt.",
+                  "knopf": "Unverbindliches Mail- oder Chat-Gespräch anfragen"},
     "faq": [
         {"frage": "Wie viele Arbeitstage hat 2027?",
          "antwort": "2027 hat 261 Werktage von Montag bis Freitag. In Basel-Stadt, Basel-Landschaft, Bern und Zürich fallen fünf "
@@ -297,7 +297,7 @@ WERKZEUGE.append({
     "name": "Mahnung mit Verzugszins",
     "kurz": "Verzugszins nach Art. 104 OR berechnen und Zahlungserinnerung, Mahnung oder letzte Mahnung als PDF erstellen, auf Wunsch mit QR-Zahlteil.",
     "titel": "Mahnung erstellen: Verzugszins-Rechner Schweiz | Meyssens",
-    "beschreibung": "Verzugszins nach OR berechnen und Mahnung als PDF erstellen, auf Wunsch mit QR-Zahlteil. Gratis, ohne Anmeldung, "
+    "beschreibung": "Verzugszins nach OR berechnen und Mahnung als PDF erstellen, auf Wunsch mit QR-Zahlteil. Ohne Anmeldung, "
                     "im Browser. Jetzt ausprobieren.",
     "h1": "Mahnung erstellen: mit Verzugszins nach OR",
     "lead": "Verzugszins berechnen und Zahlungserinnerung, Mahnung oder letzte Mahnung als PDF erstellen, auf Wunsch mit QR-Zahlteil. "
@@ -310,9 +310,9 @@ WERKZEUGE.append({
                  "<!-- fenster -->": fenster_felder},
     "gespraech": {"titel": "Offene Rechnungen im Blick, ohne Liste von Hand",
                   "text": "Ein Ablauf kann fällige Rechnungen erkennen, Zahlungserinnerungen als Entwurf vorbereiten und Ihnen zur "
-                          "Freigabe vorlegen. Versendet wird nichts ohne Sie. In einem kostenlosen Mail- oder Chat-Gespräch (20 Minuten) sagen wir offen, "
+                          "Freigabe vorlegen. Versendet wird nichts ohne Sie. In einem unverbindlichen Mail- oder Chat-Gespräch (20 Minuten) sagen wir offen, "
                           "was sich in Ihrem Betrieb lohnt.",
-                  "knopf": "Kostenloses Mail- oder Chat-Gespräch anfragen"},
+                  "knopf": "Unverbindliches Mail- oder Chat-Gespräch anfragen"},
     "faq": [
         {"frage": "Wie hoch ist der Verzugszins in der Schweiz?",
          "antwort": "Fünf Prozent pro Jahr (Art. 104 Abs. 1 OR), auch wenn vertraglich ein tieferer Zins gilt. Ein höherer "
@@ -451,10 +451,10 @@ WERKZEUGE.append({
     "pfad": "/werkzeuge/rechnung/",
     "name": "Rechnung erstellen",
     "kurz": "Rechnung mit Positionen und MWST als PDF, auf Wunsch mit QR-Zahlteil. Ohne Anmeldung, im Browser.",
-    "titel": "Rechnung erstellen: gratis mit MWST und QR | Meyssens",
-    "beschreibung": "Rechnung gratis erstellen: Positionen, MWST 8,1 %, 2,6 % oder 3,8 %, PDF mit QR-Zahlteil. Ohne Anmeldung, Daten "
+    "titel": "Rechnung erstellen: online mit MWST und QR | Meyssens",
+    "beschreibung": "Rechnung online erstellen: Positionen, MWST 8,1 %, 2,6 % oder 3,8 %, PDF mit QR-Zahlteil. Ohne Anmeldung, Daten "
                     "bleiben im Browser. Jetzt ausprobieren.",
-    "h1": "Rechnung erstellen: gratis, mit MWST und QR-Zahlteil",
+    "h1": "Rechnung erstellen: mit MWST und QR-Zahlteil",
     "lead": "Positionen erfassen, Mehrwertsteuer berechnen und die Rechnung als PDF herunterladen, auf Wunsch mit QR-Zahlteil. "
             "Ihre Angaben bleiben in Ihrem Browser.",
     "geprueft": "2026-11-24",
@@ -464,9 +464,9 @@ WERKZEUGE.append({
     "ersetzen": {"<!-- beleg-formular -->": rechnung_formular},
     "gespraech": {"titel": "Rechnungen direkt aus dem Rapport",
                   "text": "Wer jede Woche Rechnungen schreibt, verliert die Zeit beim Abtippen von Stunden und Material. Ein Ablauf kann "
-                          "aus erfassten Rapporten Rechnungsentwürfe vorbereiten, die Sie prüfen und freigeben. In einem kostenlosen Mail- oder Chat-Gespräch (20 Minuten)"
+                          "aus erfassten Rapporten Rechnungsentwürfe vorbereiten, die Sie prüfen und freigeben. In einem unverbindlichen Mail- oder Chat-Gespräch (20 Minuten)"
                           " sagen wir offen, was sich in Ihrem Betrieb lohnt.",
-                  "knopf": "Kostenloses Mail- oder Chat-Gespräch anfragen"},
+                  "knopf": "Unverbindliches Mail- oder Chat-Gespräch anfragen"},
     "faq": [
         {"frage": "Welche MWST-Sätze gelten?",
          "antwort": "Seit dem 1. Januar 2024 gelten 8,1 % (Normalsatz), 2,6 % (reduzierter Satz) und 3,8 % (Beherbergung), "
@@ -495,10 +495,10 @@ WERKZEUGE.append({
     "pfad": "/werkzeuge/offerte/",
     "name": "Offerte erstellen",
     "kurz": "Offerte mit Positionen, MWST und Gültigkeitsfrist als PDF, mit Zeile für die Annahme. Ohne Anmeldung, im Browser.",
-    "titel": "Offerte erstellen: gratis Vorlage mit MWST | Meyssens",
-    "beschreibung": "Offerte gratis erstellen: Positionen, MWST, Gültigkeitsfrist und Annahmezeile, als PDF. Ohne Anmeldung, Daten bleiben "
+    "titel": "Offerte erstellen: Vorlage mit MWST | Meyssens",
+    "beschreibung": "Offerte online erstellen: Positionen, MWST, Gültigkeitsfrist und Annahmezeile, als PDF. Ohne Anmeldung, Daten bleiben "
                     "im Browser. Jetzt ausprobieren.",
-    "h1": "Offerte erstellen: gratis, mit MWST und Gültigkeitsfrist",
+    "h1": "Offerte erstellen: mit MWST und Gültigkeitsfrist",
     "lead": "Positionen erfassen, Mehrwertsteuer berechnen und die Offerte als PDF herunterladen, mit Gültigkeitsfrist und Zeile für "
             "die Annahme. Ihre Angaben bleiben in Ihrem Browser.",
     "geprueft": "2026-11-24",
@@ -508,9 +508,9 @@ WERKZEUGE.append({
     "ersetzen": {"<!-- beleg-formular -->": offerte_formular},
     "gespraech": {"titel": "Offertanfragen schneller beantworten",
                   "text": "Ein Ablauf kann Anfragen sortieren, die nötigen Angaben nachfragen und einen Offertentwurf aus Ihren Ansätzen "
-                          "vorbereiten. Sie prüfen und senden selbst. In einem kostenlosen Mail- oder Chat-Gespräch (20 Minuten) sagen wir offen, was sich "
+                          "vorbereiten. Sie prüfen und senden selbst. In einem unverbindlichen Mail- oder Chat-Gespräch (20 Minuten) sagen wir offen, was sich "
                           "in Ihrem Betrieb lohnt.",
-                  "knopf": "Kostenloses Mail- oder Chat-Gespräch anfragen"},
+                  "knopf": "Unverbindliches Mail- oder Chat-Gespräch anfragen"},
     "faq": [
         {"frage": "Wie lange bin ich an eine Offerte gebunden?",
          "antwort": "Mit einer Frist bis zu deren Ablauf (Art. 3 OR). Ohne Frist, bis Sie bei normalem Postlauf eine Antwort erwarten "
@@ -535,8 +535,8 @@ WERKZEUGE.append({
     "name": "MWST-Rechner",
     "kurz": "Mehrwertsteuer zu einem Betrag dazurechnen oder herausrechnen, mit 8,1 %, 2,6 % und 3,8 %.",
     "titel": "MWST-Rechner Schweiz 2026: 8,1 %, 2,6 %, 3,8 % | Meyssens",
-    "beschreibung": "MWST-Rechner für die Schweiz: Mehrwertsteuer dazurechnen oder herausrechnen, mit 8,1 %, 2,6 % und 3,8 %. Gratis, "
-                    "ohne Anmeldung. Jetzt ausprobieren.",
+    "beschreibung": "MWST-Rechner für die Schweiz: Mehrwertsteuer dazurechnen oder herausrechnen, mit 8,1 %, 2,6 % und 3,8 %. Ohne "
+                    "Anmeldung. Jetzt ausprobieren.",
     "h1": "MWST-Rechner Schweiz: dazurechnen und herausrechnen",
     "lead": "Mehrwertsteuer zu einem Betrag dazurechnen oder aus einem Betrag herausrechnen, mit den Sätzen seit 2024. "
             "Ihre Eingaben bleiben in Ihrem Browser.",
@@ -547,8 +547,8 @@ WERKZEUGE.append({
     "gespraech": {"titel": "Belege automatisch erfassen",
                   "text": "Wer viele Belege von Hand abtippt, rechnet die Mehrwertsteuer immer wieder nach. Ein Ablauf kann Lieferant, "
                           "Betrag und MWST aus Belegen auslesen und einen Buchungsvorschlag vorbereiten, den Sie prüfen. In "
-                          "20 Minuten kostenlosem Gespräch sagen wir offen, was sich in Ihrem Betrieb lohnt.",
-                  "knopf": "Kostenloses Mail- oder Chat-Gespräch anfragen"},
+                          "einem unverbindlichen Gespräch (20 Minuten) sagen wir offen, was sich in Ihrem Betrieb lohnt.",
+                  "knopf": "Unverbindliches Mail- oder Chat-Gespräch anfragen"},
     "faq": [
         {"frage": "Wie rechne ich die MWST aus einem Betrag heraus?",
          "antwort": "Betrag mit MWST × Satz / (100 + Satz). Bei 8,1 % also × 8,1 / 108,1. In CHF 1 081.00 stecken so CHF 81.00 "
@@ -577,7 +577,7 @@ WERKZEUGE.append({
     "name": "Arbeitszeit erfassen",
     "kurz": "Monatsblatt mit Beginn, Ende und Pause, Feiertagen nach Kanton, Soll/Ist und Überzeit-Hinweis; als PDF oder CSV.",
     "titel": "Arbeitszeiterfassung Vorlage 2027: Monatsblatt | Meyssens",
-    "beschreibung": "Arbeitszeiterfassung gratis: Monatsblatt mit Feiertagen nach Kanton, Soll, Überstunden und Überzeit, als PDF oder "
+    "beschreibung": "Arbeitszeiterfassung online: Monatsblatt mit Feiertagen nach Kanton, Soll, Überstunden und Überzeit, als PDF oder "
                     "CSV. Jetzt ausprobieren.",
     "h1": "Arbeitszeiterfassung: Monatsblatt mit Soll und Überstunden",
     "lead": "Zeiten pro Tag erfassen, Soll und Überstunden berechnen und das Monatsblatt als PDF oder Tabelle herunterladen, "
@@ -589,9 +589,9 @@ WERKZEUGE.append({
     "ersetzen": {"<!-- at-daten -->": feiertage_json},
     "gespraech": {"titel": "Rapporte und Arbeitszeit ohne Abtippen",
                   "text": "Ein Ablauf kann Zeiten aus Rapporten oder einer App übernehmen, Abweichungen markieren und die Monatsauswertung "
-                          "für die Lohnabrechnung vorbereiten. In einem kostenlosen Mail- oder Chat-Gespräch (20 Minuten) sagen wir offen, was sich in Ihrem "
+                          "für die Lohnabrechnung vorbereiten. In einem unverbindlichen Mail- oder Chat-Gespräch (20 Minuten) sagen wir offen, was sich in Ihrem "
                           "Betrieb lohnt.",
-                  "knopf": "Kostenloses Mail- oder Chat-Gespräch anfragen"},
+                  "knopf": "Unverbindliches Mail- oder Chat-Gespräch anfragen"},
     "faq": [
         {"frage": "Muss ich die Arbeitszeit erfassen?",
          "antwort": "Ja, grundsätzlich für alle Mitarbeitenden, die dem Arbeitsgesetz unterstehen (Art. 46 ArG, Art. 73 ArGV 1). "
@@ -623,8 +623,8 @@ WERKZEUGE.append({
     "skripte": ["/assets/ferien.js"],
     "gespraech": {"titel": "Ferien und Absenzen ohne Excel-Liste",
                   "text": "Ein Ablauf kann Ferienanträge erfassen, Saldi nachführen und die Angaben für die Lohnabrechnung vorbereiten. "
-                          "In einem kostenlosen Mail- oder Chat-Gespräch (20 Minuten) sagen wir offen, was sich in Ihrem Betrieb lohnt.",
-                  "knopf": "Kostenloses Mail- oder Chat-Gespräch anfragen"},
+                          "In einem unverbindlichen Mail- oder Chat-Gespräch (20 Minuten) sagen wir offen, was sich in Ihrem Betrieb lohnt.",
+                  "knopf": "Unverbindliches Mail- oder Chat-Gespräch anfragen"},
     "faq": [
         {"frage": "Wie viele Ferien sind gesetzlich vorgeschrieben?",
          "antwort": "Mindestens vier Wochen pro Dienstjahr, bis zum vollendeten 20. Altersjahr mindestens fünf Wochen (Art. 329a OR)."},
@@ -651,7 +651,7 @@ WERKZEUGE.append({
     "kurz": "Dauer der Lohnfortzahlung nach Basler, Berner oder Zürcher Skala für das aktuelle Dienstjahr (Art. 324a OR).",
     "titel": "Lohnfortzahlung Krankheit: Basler Skala Rechner | Meyssens",
     "beschreibung": "Lohnfortzahlung bei Krankheit berechnen: Basler, Berner und Zürcher Skala nach Dienstjahr, mit Tabelle und "
-                    "Quellen. Gratis, im Browser. Jetzt ausprobieren.",
+                    "Quellen. Im Browser. Jetzt ausprobieren.",
     "h1": "Lohnfortzahlung bei Krankheit: Basler, Berner, Zürcher Skala",
     "lead": "Wie lange der Lohn bei Krankheit weiterbezahlt wird, nach Dienstjahr und Skala, mit Tabelle und Quellen. "
             "Ihre Eingaben bleiben in Ihrem Browser.",
@@ -661,9 +661,9 @@ WERKZEUGE.append({
     "skripte": ["/assets/lohnfortzahlung.js"],
     "gespraech": {"titel": "Absenzen und Fristen im Blick",
                   "text": "Ein Ablauf kann Absenzen pro Dienstjahr zusammenzählen, an Meldefristen der Taggeldversicherung erinnern und "
-                          "Unterlagen für das Treuhandbüro vorbereiten. In einem kostenlosen Mail- oder Chat-Gespräch (20 Minuten) sagen wir offen, was sich "
+                          "Unterlagen für das Treuhandbüro vorbereiten. In einem unverbindlichen Mail- oder Chat-Gespräch (20 Minuten) sagen wir offen, was sich "
                           "in Ihrem Betrieb lohnt.",
-                  "knopf": "Kostenloses Mail- oder Chat-Gespräch anfragen"},
+                  "knopf": "Unverbindliches Mail- oder Chat-Gespräch anfragen"},
     "faq": [
         {"frage": "Wie lange muss der Lohn bei Krankheit bezahlt werden?",
          "antwort": "Im ersten Dienstjahr drei Wochen, danach für eine angemessene längere Zeit (Art. 324a OR). Wie lange, regeln "
