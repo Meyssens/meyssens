@@ -2283,6 +2283,8 @@ def konfigurator_seite(gemeinsam, vorlage_seite, alle_branchen):
         '<script src="/assets/konfigurator-vorwahl.js" defer></script>\n'
         % (html.escape(KT.VERSION), optionen, html.escape(KT.MWST + " " + KT.MWST_KLAUSEL), konfigurator_vorwahl()))
     kopf, seitenld = seitenkopf((START, ("Preise", "/preise/"), ("Konfigurator", PK.KONFIGURATOR)), "Konfigurator: Bausteine zusammenstellen | Meyssens")
+    if saas_seiten.STATUS_SAAS["bestellen_moeglich"]:  # Livegang-Schalter (saas_status.json)
+        inhalt = inhalt.replace("Entwurf: Die Bestellung über app.meyssens.ch ist noch nicht in Betrieb. ", "")
     werte = dict(gemeinsam, **kopf, **{
         "titel": "Konfigurator: Bausteine zusammenstellen | Meyssens",
         "beschreibung": html.escape("Bausteine und Grösse wählen oder als Gemeinde die Einwohnerzahl eingeben, den Monatspreis sofort sehen. "

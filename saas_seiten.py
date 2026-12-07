@@ -8,6 +8,8 @@ Datenschutz «Schweiz»/«Region EU» bei den Dienstleistern) sowie interne Prü
 Aufruf in build.py main(): saas_seiten.erzeuge(gemeinsam, vorlage_seite, {...Helfer...}).
 """
 import html
+from pathlib import Path
+import json
 import re
 
 KONTAKT = "support@meyssens.ch"
@@ -18,6 +20,10 @@ def _mwst_klausel():
     import katalog as KT
     return KT.MWST_KLAUSEL
 STAND = "2026-12-07"
+# Livegang-Schalter (saas_status.json, Entscheid Lionel 07.12.2026)
+STATUS_SAAS = json.loads((Path(__file__).resolve().parent / "saas_status.json").read_text(encoding="utf-8"))
+RECHT_ORDNER = Path.home() / "ms" / "saas" / "recht"
+RECHT_DATEI = {"/agb/": "AGB", "/datenschutz/": "DATENSCHUTZ", "/avv/": "AVV"}
 NOINDEX = '<meta name="robots" content="noindex, follow">\n'
 APP_HINWEIS = ("Die App app.meyssens.ch ist noch nicht in Betrieb. Diese Seite beschreibt den geplanten Ablauf.")
 ENTWURF_HINWEIS = ("Entwurf, nicht in Kraft. Dieser Text wird noch von einer Fachperson geprüft und gilt erst, "
@@ -395,9 +401,19 @@ def erzeuge(gemeinsam, vorlage_seite, h):
     for slug, name, titel, beschreibung, h1, lead, abschnitte in HILFE:
         seite((START, hilfe, (name, "/hilfe/%s/" % slug)), titel, beschreibung, "Hilfe", h1, lead + " " + APP_HINWEIS,
               _hilfe_inhalt(abschnitte))
+    freigegeben = STATUS_SAAS["recht_freigegeben"]
     for pfad, name, titel, beschreibung, h1, md in RECHT:
+        if freigegeben:
+            # Freigegebene Fassung aus ~/ms/saas/recht/<NAME>.md (ohne «_entwurf»), sonst Abbruch
+            quelle = RECHT_ORDNER / (RECHT_DATEI[pfad] + ".md")
+            if not quelle.exists():
+                raise SystemExit("saas_status.json: recht_freigegeben, aber %s fehlt" % quelle)
+            md = quelle.read_text(encoding="utf-8")
+            name, titel, h1 = (x.replace(" (Entwurf, nicht in Kraft)", "").replace(" (Entwurf)", "") for x in (name, titel, h1))
+            beschreibung = beschreibung.replace("Entwurf der ", "").replace(", noch nicht in Kraft. Entwurf lesen.", ". Jetzt lesen.")
         inhalt = ('<section id="text">\n  <div class="artikel-text r">\n%s%s\n  </div>\n</section>\n'
-                  % (_hinweis(ENTWURF_HINWEIS), markdown(md.replace("{mwst_klausel}", _mwst_klausel()))))
-        seite((START, (name, pfad)), titel, beschreibung, "Entwurf, nicht in Kraft", h1,
+                  % ("" if freigegeben else _hinweis(ENTWURF_HINWEIS), markdown(md.replace("{mwst_klausel}", _mwst_klausel()))))
+        seite((START, (name, pfad)), titel, beschreibung, "Rechtliches" if freigegeben else "Entwurf, nicht in Kraft", h1,
+              "Gültig ab Bestellung." if freigegeben else
               "Entwurf, nicht in Kraft. Gültig wird der Text erst nach Prüfung durch eine Fachperson und Freigabe.", inhalt)
     return pfade
