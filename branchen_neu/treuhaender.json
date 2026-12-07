@@ -155,10 +155,10 @@
     "en": "Confidential and in your hands"
    },
    "text": {
-    "de": "Jede Nachricht ist zuerst ein Entwurf, Sie geben frei. Mandantendaten bearbeiten wir nach dem nDSG, mit Hosting in der Schweiz.",
-    "fr": "Chaque message est d'abord un brouillon, vous le validez. Nous traitons les données des clients selon la nLPD, avec hébergement en Suisse.",
-    "it": "Ogni messaggio è prima una bozza, Lei lo approva. Trattiamo i dati dei clienti secondo la nLPD, con hosting in Svizzera.",
-    "en": "Every message is a draft first, and you approve it. We process client data under the revised FADP, with hosting in Switzerland."
+    "de": "Jede Nachricht ist zuerst ein Entwurf, Sie geben frei. Mandantendaten bearbeiten wir nach dem nDSG.",
+    "fr": "Chaque message est d'abord un brouillon, vous le validez. Nous traitons les données des clients selon la nLPD.",
+    "it": "Ogni messaggio è prima una bozza, Lei lo approva. Trattiamo i dati dei clienti secondo la nLPD.",
+    "en": "Every message is a draft first, and you approve it. We process client data under the revised FADP."
    },
    "fachwort": {
     "de": "nDSG: das revidierte Schweizer Datenschutzgesetz.",
@@ -385,10 +385,10 @@
   "en": "Suitable package “Document requests”, so that files are complete before the appointment: spot what is missing for each client, request it in a friendly way and follow up, each message as a draft for approval. Setup from %(einr)s, running costs from %(monat)s per month, minimum term 3 months, then cancellable monthly. 4-week trial for CHF 600, credited against the setup if you place an order. Other building blocks priced by effort, guide price on request."
  },
  "schweiz": {
-  "de_quelle": "Treuhandbüros in der Schweiz bearbeiten Mandantendaten nach dem nDSG, oft zusätzlich unter vertraglicher Verschwiegenheit. Für Personendaten gelten bei uns drei Bedingungen: Vertrag zur Auftragsbearbeitung, Hosting in der Schweiz und Datenminimierung.",
-  "fr": "En Suisse, les fiduciaires traitent les données de leurs clients selon la nLPD, souvent aussi sous une obligation contractuelle de confidentialité. Pour les données personnelles, trois conditions s'appliquent chez nous : contrat de sous-traitance, hébergement en Suisse et minimisation des données.",
-  "it": "In Svizzera le fiduciarie trattano i dati dei clienti secondo la nLPD, spesso anche con un obbligo contrattuale di riservatezza. Per i dati personali da noi valgono tre condizioni: contratto di elaborazione su mandato, hosting in Svizzera e minimizzazione dei dati.",
-  "en": "Fiduciary firms in Switzerland process client data under the revised FADP, often also under a contractual duty of confidentiality. For personal data we apply three conditions: a data processing agreement, hosting in Switzerland and data minimisation."
+  "de_quelle": "Treuhandbüros in der Schweiz bearbeiten Mandantendaten nach dem nDSG, oft zusätzlich unter vertraglicher Verschwiegenheit. Für Personendaten gelten bei uns zwei Bedingungen: Vertrag zur Auftragsbearbeitung und Datenminimierung.",
+  "fr": "En Suisse, les fiduciaires traitent les données de leurs clients selon la nLPD, souvent aussi sous une obligation contractuelle de confidentialité. Pour les données personnelles, deux conditions s'appliquent chez nous : contrat de sous-traitance et minimisation des données.",
+  "it": "In Svizzera le fiduciarie trattano i dati dei clienti secondo la nLPD, spesso anche con un obbligo contrattuale di riservatezza. Per i dati personali da noi valgono due condizioni: contratto di elaborazione su mandato e minimizzazione dei dati.",
+  "en": "Fiduciary firms in Switzerland process client data under the revised FADP, often also under a contractual duty of confidentiality. For personal data we apply two conditions: a data processing agreement and data minimisation."
  },
  "faq": [
   {

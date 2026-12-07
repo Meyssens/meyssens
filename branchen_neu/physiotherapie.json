@@ -391,10 +391,10 @@
   "en": "Suitable package “Enquiries”. Setup from %(einr)s, running costs from %(monat)s per month, minimum term 3 months, then cancellable monthly. Other building blocks priced by effort, guide price on request."
  },
  "schweiz": {
-  "de_quelle": "Gesundheitsdaten sind nach dem Datenschutzgesetz (DSG) besonders schützenswert und unterstehen dem Berufsgeheimnis. Für Personendaten gelten bei uns drei Bedingungen: Vertrag zur Auftragsbearbeitung, Hosting in der Schweiz und Datenminimierung.",
-  "fr": "Selon la loi sur la protection des données (LPD), les données de santé sont particulièrement sensibles et soumises au secret professionnel. Pour les données personnelles, trois conditions s'appliquent chez nous : contrat de sous-traitance, hébergement en Suisse et minimisation des données.",
-  "it": "Secondo la legge sulla protezione dei dati (LPD), i dati sanitari sono particolarmente degni di protezione e sottostanno al segreto professionale. Per i dati personali da noi valgono tre condizioni: contratto di elaborazione su mandato, hosting in Svizzera e minimizzazione dei dati.",
-  "en": "Under the Data Protection Act (FADP), health data is particularly sensitive and subject to professional secrecy. For personal data we apply three conditions: a data processing agreement, hosting in Switzerland and data minimisation."
+  "de_quelle": "Gesundheitsdaten sind nach dem Datenschutzgesetz (DSG) besonders schützenswert und unterstehen dem Berufsgeheimnis. Für Personendaten gelten bei uns zwei Bedingungen: Vertrag zur Auftragsbearbeitung und Datenminimierung.",
+  "fr": "Selon la loi sur la protection des données (LPD), les données de santé sont particulièrement sensibles et soumises au secret professionnel. Pour les données personnelles, deux conditions s'appliquent chez nous : contrat de sous-traitance et minimisation des données.",
+  "it": "Secondo la legge sulla protezione dei dati (LPD), i dati sanitari sono particolarmente degni di protezione e sottostanno al segreto professionale. Per i dati personali da noi valgono due condizioni: contratto di elaborazione su mandato e minimizzazione dei dati.",
+  "en": "Under the Data Protection Act (FADP), health data is particularly sensitive and subject to professional secrecy. For personal data we apply two conditions: a data processing agreement and data minimisation."
  },
  "faq": [
   {
@@ -457,9 +457,9 @@
     "en": "Where is patient data stored?"
    },
    "antwort": {
-    "fr": "Les déroulements fonctionnent uniquement avec un contrat de sous-traitance ; nous vous indiquons le lieu de stockage avant le démarrage. Pour les données personnelles, l'hébergement en Suisse et la minimisation des données s'appliquent en outre chez nous.",
-    "it": "I flussi lavorano solo con un contratto di elaborazione su mandato; il luogo di archiviazione glielo indichiamo prima dell'avvio. Per i dati personali da noi valgono inoltre hosting in Svizzera e minimizzazione dei dati.",
-    "en": "The workflows only run with a data processing agreement, and we tell you the storage location before the start. For personal data we also apply hosting in Switzerland and data minimisation."
+    "fr": "Les déroulements fonctionnent uniquement avec un contrat de sous-traitance ; nous vous indiquons le lieu de stockage avant le démarrage. Pour les données personnelles, la minimisation des données s'applique en outre chez nous.",
+    "it": "I flussi lavorano solo con un contratto di elaborazione su mandato; il luogo di archiviazione glielo indichiamo prima dell'avvio. Per i dati personali da noi vale inoltre la minimizzazione dei dati.",
+    "en": "The workflows only run with a data processing agreement, and we tell you the storage location before the start. For personal data we also apply data minimisation."
    }
   }
  ],

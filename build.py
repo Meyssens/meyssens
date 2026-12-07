@@ -896,7 +896,6 @@ AUFWAND = ("klein", "klein bis mittel", "mittel", "mittel bis gross", "gross")
 REGEL = ("Entwürfe ja, automatischer Versand nein.",
          "Jeder Baustein bereitet vor: Entwürfe, Listen und Hinweise. Was Ihren Betrieb verlässt, gibt ein Mensch frei.")
 BEDINGUNGEN = ("Vertrag zur Auftragsbearbeitung, bevor echte Daten verarbeitet werden",
-               "Hosting in der Schweiz",
                "Datenminimierung: nur die Angaben, die der Ablauf wirklich braucht")
 KETTE_ART = {"baustein": "Läuft automatisch, als Entwurf", "mensch": "Mensch entscheidet", "spaeter": "Später geplant",
              "vorhanden": "Ihre Software"}
@@ -981,8 +980,8 @@ def baustein_formular(p, branche, formular_ziel, einwilligung):
 
 
 def baustein_karte(p, branche, formular_ziel, einwilligung):
-    daten = ('      <p class="baustein-daten"><strong>Personendaten:</strong> nur mit Vertrag zur Auftragsbearbeitung, '
-             'Hosting in der Schweiz und Datenminimierung.</p>\n') if p["personendaten"] else ""
+    daten = ('      <p class="baustein-daten"><strong>Personendaten:</strong> nur mit Vertrag zur Auftragsbearbeitung '
+             'und Datenminimierung.</p>\n') if p["personendaten"] else ""
     return ('    <article class="baustein-karte r">\n'
             '      <div class="baustein-kopf"><span class="status-chip">%s</span><span class="baustein-aufwand">%s</span></div>\n'
             '      <h3><a href="/produkte/%s/">%s</a></h3>\n'
@@ -3207,8 +3206,8 @@ def main():
             '    </ul>\n  </div>') + "\n" +
         abschnitt_html("datenschutz-prinzipien", "Datenschutz", "Datenschutz-Prinzipien",
             '  <div class="artikel-text r">\n'
-            '    <p>Die Beteiligungsplattform für Gemeinden wird ausschliesslich in der Schweiz gehostet. Für Personendaten in '
-            'unseren Bausteinen gelten drei Bedingungen: %s.</p>\n'
+            '    <p>Für Personendaten in '
+            'unseren Bausteinen gelten zwei Bedingungen: %s.</p>\n'
             '    <p>Diese Website selbst wird über GitHub Pages (GitHub, Inc., USA) ausgeliefert. Die Einzelheiten stehen in der '
             '<a href="#datenschutz" onclick="document.getElementById(\'datenschutz-modal\').style.display=\'flex\'">'
             'Datenschutzerklärung</a>.</p>\n  </div>' % ", ".join(BEDINGUNGEN), "flaeche") + "\n" +
@@ -3442,6 +3441,7 @@ AE_VERBOTEN = [
     "Parseur", "Nanonets", "Mindee", "Textract", "Klippa", "ABBYY", "UiPath", "Docparser", "Sales Order Agent", "Pfeffersack", "Accounto",
     # Versprechen, die heute nicht stimmen
     "Schweizer", "EU-Hosting", "Hosting in der EU", "Server in der Schweiz", "Daten bleiben in der Schweiz",
+    "Hosting in der Schweiz", "Rechenzentrum", "in der Schweiz gehostet",
     "getestet mit Abacus", "mit Abacus getestet", "Abacus-zertifiziert", "zertifiziert", "Referenzkunde", "zufriedene Kunden",
     "Lohnmutation",
     # alter Weg (bis 01.12.2026), nach Umstellung auf REST nicht mehr anbieten
