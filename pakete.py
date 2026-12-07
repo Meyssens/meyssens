@@ -10,7 +10,7 @@ Vorher/Nachher sind Beispielrechnungen mit angenommenen Werten, keine Kundenerge
 import katalog as KT
 
 PAKETE_STAND = "2026-12-07"
-MWST = KT.MWST
+MWST = KT.MWST + " " + KT.MWST_KLAUSEL  # E-59/E-60: Hinweis und direkt danach die Klausel
 KONFIGURATOR = "/konfigurator/"
 KONFIG_KNOPF = "Zusammenstellen und Preis sehen"
 NICHT_IM_KATALOG = "Noch nicht im Konfigurator; Anfrage per Mail."
@@ -198,7 +198,7 @@ PAKETE = [
         "fuer": "Architekturbüros und Bau",
         "kurz": "Offene Offerten im Blick behalten und freundlich nachfragen, höchstens zweimal.",
         "titel": "Offerten nachfassen: für Architektur und Bau | Meyssens",
-        "beschreibung": "Offene Offerten nachfassen, bevor der Auftrag woanders landet. Sie geben jede Nachricht frei. Bald im Konfigurator, Preis gemäss Katalog.",
+        "beschreibung": "Offene Offerten nachfassen, bevor der Auftrag woanders landet. Sie geben jede Nachricht frei. Bald verfügbar: jetzt vormerken.",
         "h1": "Offerten nachfassen: keine Offerte bleibt liegen",
         "lead": "Sie sehen, welche Offerten noch offen sind. Nachfragen entstehen als Entwurf, Sie geben frei.",
         "kurzantwort": "Offerten nachfassen zeigt Ihnen, welche Offerten noch ohne Antwort sind, und bereitet nach 7 und nach 14 Tagen eine kurze, "
@@ -217,8 +217,8 @@ PAKETE = [
             ("Monatsübersicht", "Offen, angenommen, abgesagt."),
         ],
         "faq": [
-            {"frage": "Was kostet Offerten nachfassen?", "antwort": "Offerten nachfassen ist noch nicht im Konfigurator und hat noch keinen eigenen Preis; Anfrage per Mail. "
-                       "Im Katalog ist es als künftige Funktion des Bausteins Anfragen geführt (bald)."},
+            {"frage": "Was kostet Offerten nachfassen?", "antwort": "Offerten nachfassen ist ein eigener Baustein im Katalog und bald verfügbar; "
+                       "er kostet dann %s, monatlich kündbar. Bis dahin können Sie ihn per Mail vormerken." % preis_satz("offerten")},
             {"frage": "Wirkt das nicht aufdringlich?", "antwort": "Höchstens zwei kurze Nachfragen, im Ton, den Sie festlegen. Jede Nachricht geben Sie frei."},
             {"frage": "Woher kommen die Offerten?", "antwort": "Aus Ihrer Software (zum Beispiel als Export) oder aus dem Ordner der gesendeten Offerten in Ihrem Postfach. Das klären wir per Mail."},
             {"frage": "Wird etwas ohne mich verschickt?", "antwort": "Nein. Jede Nachfrage liegt als Entwurf vor, Sie geben frei."},

@@ -1,5 +1,17 @@
 {
  "aufbau": 2,
+ "paket": "mahnwesen",
+ "rechner": {
+  "stunden_monat": 4,
+  "stundensatz": 60,
+  "taetigkeit": {
+   "de": "Offene Rechnungen prüfen, Zahlungen abgleichen, Erinnerungen und Mahnungen schreiben",
+   "fr": "Contrôler les factures ouvertes, rapprocher les paiements, rédiger rappels et sommations",
+   "it": "Controllare le fatture aperte, abbinare i pagamenti, scrivere promemoria e solleciti",
+   "en": "Checking open invoices, matching payments, writing reminders and dunning letters"
+  }
+ },
+ "icon": "<path d=\"M2.5 9v6M5.5 7v10M18.5 7v10M21.5 9v6\"/><path d=\"M5.5 12h13\"/>",
  "allgemein": {
   "b.anfrage.lead": {
    "de": "Schreiben Sie uns, welche Mitgliederverwaltung oder Buchhaltung Sie nutzen, zum Beispiel bexio, und was Sie heute von Hand machen. Wir antworten per E-Mail mit einem Vorschlag. Die Anfrage ist unverbindlich.",

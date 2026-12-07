@@ -19,6 +19,8 @@ KAT = json.loads((ROOT / "assets" / "katalog.json").read_text(encoding="utf-8"))
 START = json.loads((ROOT / "assets" / "startbereitschaft.json").read_text(encoding="utf-8"))
 VERSION = KAT["version"]
 MWST = KAT["mwst_hinweis"]
+# Klausel für den Fall der MWST-Pflicht (E-60), direkt nach MWST anzeigen; nie «inkl. MWST» schreiben
+MWST_KLAUSEL = KAT["mwst_klausel"]
 # Supportzusage (E-59), wörtlich aus dem Katalog
 SUPPORT = [KAT["support"][x] for x in ("einrichtung", "antwort", "ansprechpartner", "gespraech")]
 ABRECHNUNG = KAT["abrechnung"]
@@ -168,6 +170,14 @@ UEBERSETZT = {
         "fr": "Nous mettons en place la plateforme selon vos indications (une seule fois).",
         "it": "Configuriamo la piattaforma secondo le Sue indicazioni (una tantum).",
         "en": "We set up the platform according to your details (one-off)."},
+    "Alle Preise in CHF. Endpreise: Meyssens ist nicht MWST-pflichtig, es wird keine MWST verrechnet.": {
+        "fr": "Tous les prix en CHF. Prix finaux : Meyssens n'est pas assujetti à la TVA, aucune TVA n'est facturée.",
+        "it": "Tutti i prezzi in CHF. Prezzi finali: Meyssens non è soggetto all'IVA, non viene fatturata alcuna IVA.",
+        "en": "All prices in CHF. Final prices: Meyssens is not registered for VAT, no VAT is charged."},
+    "Wird Meyssens MWST-pflichtig, werden die Preise zuzüglich der gesetzlichen MWST in Rechnung gestellt.": {
+        "fr": "Si Meyssens devient assujetti à la TVA, les prix seront facturés TVA légale en sus.",
+        "it": "Se Meyssens diventa soggetto all'IVA, i prezzi saranno fatturati con l'aggiunta dell'IVA legale.",
+        "en": "Should Meyssens become liable for VAT, prices will be invoiced plus statutory VAT."},
     "Endpreise in CHF, nicht MWST-pflichtig.": {
         "fr": "Prix finaux en CHF, non assujettis à la TVA.",
         "it": "Prezzi finali in CHF, non soggetti all'IVA.",
@@ -198,6 +208,8 @@ UEBERSETZT = {
                                                    "en": "German, French, Italian, English"},
     "unbeschränkt Teilnehmende und Verfahren": {"fr": "participants et procédures en nombre illimité", "it": "partecipanti e procedure illimitati",
                                                 "en": "unlimited participants and processes"},
+    "Export Ihrer Daten jederzeit": {"fr": "export de vos données à tout moment", "it": "esportazione dei suoi dati in qualsiasi momento",
+                                     "en": "export of your data at any time"},
     "Support per Mail innert eines Werktags": {"fr": "support par e-mail dans un délai d'un jour ouvrable", "it": "supporto per e-mail entro un giorno lavorativo",
                                                "en": "support by e-mail within one working day"},
 }

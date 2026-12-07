@@ -1,5 +1,17 @@
 {
  "aufbau": 2,
+ "paket": "anfragen",
+ "rechner": {
+  "stunden_monat": 8,
+  "stundensatz": 55,
+  "taetigkeit": {
+   "de": "Anfragen beantworten, Termine abstimmen und offene Anfragen nachfassen",
+   "fr": "Répondre aux demandes, convenir des rendez-vous et relancer les demandes en suspens",
+   "it": "Rispondere alle richieste, concordare gli appuntamenti e sollecitare le richieste aperte",
+   "en": "Answering enquiries, arranging appointments and following up open enquiries"
+  }
+ },
+ "icon": "<path d=\"M7.5 3.5C5 3.5 3.5 5.4 3.5 7.6c0 2.2 1 3.5 1.6 5.2.6 1.7.8 3.4 1.2 5.1.3 1.3.8 2.6 1.8 2.6 1.3 0 1.5-2.2 1.9-3.7.3-1.2.7-2 2-2s1.7.8 2 2c.4 1.5.6 3.7 1.9 3.7 1 0 1.5-1.3 1.8-2.6.4-1.7.6-3.4 1.2-5.1.6-1.7 1.6-3 1.6-5.2 0-2.2-1.5-4.1-4-4.1-1.9 0-2.6 1-4.5 1s-2.6-1-4.5-1z\"/>",
  "allgemein": {
   "b.anfrage.lead": {
    "de": "Schreiben Sie uns, welche Praxissoftware Sie nutzen und was Sie heute von Hand machen. Wir antworten per E-Mail mit einem Vorschlag. Die Anfrage ist unverbindlich.",

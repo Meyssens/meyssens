@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "version": "2026-12-07.9",
+ "version": "2026-12-07.10",
  "gueltig_ab": "2027-01-04",
  "waehrung": "CHF",
  "mwst_hinweis": "Alle Preise in CHF. Endpreise: Meyssens ist nicht MWST-pflichtig, es wird keine MWST verrechnet.",
@@ -316,5 +316,6 @@
   "antwort": "Antwort per Mail innert 1 Werktag",
   "ansprechpartner": "Persönlicher Ansprechpartner",
   "gespraech": "Video oder Telefon ab 5. Januar 2027"
- }
+ },
+ "mwst_klausel": "Wird Meyssens MWST-pflichtig, werden die Preise zuzüglich der gesetzlichen MWST in Rechnung gestellt."
 }

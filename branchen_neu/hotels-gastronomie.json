@@ -1,5 +1,17 @@
 {
  "aufbau": 2,
+ "paket": "anfragen",
+ "rechner": {
+  "stunden_monat": 10,
+  "stundensatz": 50,
+  "taetigkeit": {
+   "de": "Anfragen beantworten, Termine abstimmen und offene Anfragen nachfassen",
+   "fr": "Répondre aux demandes, convenir des rendez-vous et relancer les demandes en suspens",
+   "it": "Rispondere alle richieste, concordare gli appuntamenti e sollecitare le richieste aperte",
+   "en": "Answering enquiries, arranging appointments and following up open enquiries"
+  }
+ },
+ "icon": "<path d=\"M3 18.5v-11\"/><path d=\"M3 14h18v4.5\"/><path d=\"M21 14v-1.5a3.5 3.5 0 0 0-3.5-3.5H11v5\"/><circle cx=\"7\" cy=\"11\" r=\"2\"/>",
  "allgemein": {
   "b.anfrage.lead": {
    "de": "Schreiben Sie uns, welches Reservations- oder Hotelprogramm Sie nutzen und was Sie heute von Hand machen. Wir antworten per E-Mail mit einem Vorschlag. Die Anfrage ist unverbindlich.",

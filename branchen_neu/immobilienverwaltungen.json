@@ -1,5 +1,20 @@
 {
  "aufbau": 2,
+ "paket": "anfragen",
+ "argument": {
+  "de": "als Ergänzung zu Ihrer Fachsoftware: Antwort in Minuten, Terminbuchung durch die Interessenten selbst und Nachfassen bei offenen Anfragen, jeweils als Entwurf zur Freigabe"
+ },
+ "rechner": {
+  "stunden_monat": 10,
+  "stundensatz": 70,
+  "taetigkeit": {
+   "de": "Anfragen beantworten, Termine abstimmen und offene Anfragen nachfassen",
+   "fr": "Répondre aux demandes, convenir des rendez-vous et relancer les demandes en suspens",
+   "it": "Rispondere alle richieste, concordare gli appuntamenti e sollecitare le richieste aperte",
+   "en": "Answering enquiries, arranging appointments and following up open enquiries"
+  }
+ },
+ "icon": "<path d=\"M4 20.5V8l8-4.5L20 8v12.5\"/><path d=\"M2.5 20.5h19\"/><path d=\"M8.5 10h1.5M14 10h1.5M8.5 13.5h1.5M14 13.5h1.5\"/><path d=\"M10 20.5v-3.5h4v3.5\"/>",
  "allgemein": {
   "b.anfrage.lead": {
    "de": "Schreiben Sie uns, welche Verwaltungssoftware Sie nutzen und was Sie heute von Hand machen. Wir antworten per E-Mail mit einem Vorschlag. Die Anfrage ist unverbindlich.",

@@ -76,5 +76,83 @@
   "fr": "Le premier déroulement fait partie du forfait. Les autres ne sont pas encore dans le configurateur ; demande par e-mail.",
   "it": "Il primo flusso fa parte del pacchetto. Gli altri non sono ancora nel configuratore; richiesta per e-mail.",
   "en": "The first workflow is part of the package. The others are not yet in the configurator; enquire by e-mail."
+ },
+ "b.einrichten": {
+  "de": "In 5 Minuten einrichten",
+  "fr": "Configurer en 5 minutes",
+  "it": "Configurare in 5 minuti",
+  "en": "Set up in 5 minutes"
+ },
+ "b.konfigurieren": {
+  "de": "Zusammenstellen und Preis sehen",
+  "fr": "Composer et voir le prix",
+  "it": "Comporre e vedere il prezzo",
+  "en": "Put together and see the price"
+ },
+ "b.vormerken": {
+  "de": "Bald verfügbar: vormerken",
+  "fr": "Bientôt disponible : être prévenu",
+  "it": "Presto disponibile: essere avvisati",
+  "en": "Available soon: get notified"
+ },
+ "b.rechner.label": {
+  "de": "Rechnen Sie nach",
+  "fr": "Faites le calcul",
+  "it": "Faccia il calcolo",
+  "en": "Do the maths"
+ },
+ "b.rechner.titel": {
+  "de": "Was kostet Sie das heute?",
+  "fr": "Combien cela vous coûte-t-il aujourd'hui ?",
+  "it": "Quanto Le costa oggi?",
+  "en": "What does this cost you today?"
+ },
+ "b.rechner.taetigkeit": {
+  "de": "Heute von Hand:",
+  "fr": "Aujourd'hui à la main :",
+  "it": "Oggi a mano:",
+  "en": "Done by hand today:"
+ },
+ "b.rechner.stunden": {
+  "de": "Stunden pro Monat",
+  "fr": "Heures par mois",
+  "it": "Ore al mese",
+  "en": "Hours per month"
+ },
+ "b.rechner.satz": {
+  "de": "Stundensatz in CHF",
+  "fr": "Taux horaire en CHF",
+  "it": "Tariffa oraria in CHF",
+  "en": "Hourly rate in CHF"
+ },
+ "b.rechner.heute": {
+  "de": "Ihre Zeit dafür heute, geschätzt:",
+  "fr": "Votre temps pour cela aujourd'hui, estimé :",
+  "it": "Il suo tempo per questo oggi, stimato:",
+  "en": "Your time for this today, estimated:"
+ },
+ "b.rechner.monat": {
+  "de": "pro Monat",
+  "fr": "par mois",
+  "it": "al mese",
+  "en": "per month"
+ },
+ "b.rechner.mehr": {
+  "de": "Bei diesen Werten kostet Ihre Zeit für diese Arbeit mehr als das Paket. Ganz verschwindet die Arbeit nicht: Sie prüfen die Entwürfe und geben sie frei.",
+  "fr": "Avec ces valeurs, votre temps pour ce travail coûte plus que le forfait. Le travail ne disparaît pas entièrement : vous contrôlez les brouillons et les validez.",
+  "it": "Con questi valori il suo tempo per questo lavoro costa più del pacchetto. Il lavoro non scompare del tutto: Lei controlla le bozze e le approva.",
+  "en": "With these figures, your time for this work costs more than the package. The work does not disappear entirely: you check the drafts and approve them."
+ },
+ "b.rechner.weniger": {
+  "de": "Bei diesen Werten kostet das Paket mehr als Ihre Zeit für diese Arbeit. Es lohnt sich dann vor allem, wenn Ihnen Überblick und Regelmässigkeit wichtig sind.",
+  "fr": "Avec ces valeurs, le forfait coûte plus que votre temps pour ce travail. Il vaut alors surtout la peine si la vue d'ensemble et la régularité comptent pour vous.",
+  "it": "Con questi valori il pacchetto costa più del suo tempo per questo lavoro. Conviene allora soprattutto se per Lei contano visione d'insieme e regolarità.",
+  "en": "With these figures, the package costs more than your time for this work. It is then worthwhile mainly if an overview and regularity matter to you."
+ },
+ "b.rechner.hinweis": {
+  "de": "Eine Schätzung, kein Versprechen: Die Beispielwerte sind vorsichtig gewählt für einen kleinen Betrieb dieser Branche. Setzen Sie Ihre eigenen Zahlen ein.",
+  "fr": "Une estimation, pas une promesse : les valeurs d'exemple sont choisies prudemment pour une petite entreprise de ce secteur. Saisissez vos propres chiffres.",
+  "it": "Una stima, non una promessa: i valori d'esempio sono scelti con prudenza per una piccola azienda di questo settore. Inserisca le sue cifre.",
+  "en": "An estimate, not a promise: the example values are chosen cautiously for a small business in this sector. Enter your own figures."
  }
 }

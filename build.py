@@ -1,8 +1,26 @@
 #!/usr/bin/env python3
 """Erzeugt die Produktseiten, die Übersicht für Unternehmen und die sitemap.xml.
 
-Aufruf im Projektordner: python3 build.py
-Nur Python-Standardbibliothek.
+Aufruf im Projektordner: python3 build.py   (bei Last unter 6, sonst mit «nice -n 10»)
+Nur Python-Standardbibliothek (die Sprachseiten /fr/ /it/ /en/ lesen die Übersetzungen mit Playwright, sprachseiten.py).
+
+Ein Befehl erzeugt alle Branchenseiten neu, samt JSON-LD (Service mit Offer zum Katalogpreis, FAQPage), sitemap.xml,
+llms.txt, hreflang und Sprachseiten, Kurzantworten («Kurz gesagt») und /konfigurator/ mit der Vorwahl je Branche.
+Danach prüfen:  python3 test_seiten.py && python3 pruefe_branchen.py
+                (vor dem Build einzelne Dateien: python3 pruefe_branche_neu.py <slug>)
+Monatlich:      python3 kontrolllauf.py  (Bericht in ~/ms/unternehmen/reports/kontrolllauf_JJJJMMTT.md)
+
+Neue Branche = eine neue Datei branchen_neu/<slug>.json, kein Code (Auftrag Lionel 07.12.2026). Aktiv ist jede Datei
+ohne «_» am Anfang, ausser "aktiv": false. Felder für den Verkaufsweg:
+  "paket":    Katalog-ID des vorgewählten Bausteins (assets/katalog.json) oder null (Preis nach Aufwand)
+  "argument": {"de": "..."} geschärftes Argument im Preistext (optional)
+  "rechner":  {"stunden_monat": n, "stundensatz": CHF, "taetigkeit": {de, fr, it, en}} oder null (Rechner und
+              Konfigurator-Knopf aus)
+  "icon":     SVG-Pfade 24×24 für /branchen/ (optional, sonst allgemeines Symbol)
+Ohne Eintrag in branchen.json/artikel.json braucht die Datei zusätzlich die deutschen Texte (name.de, nutzen.de,
+kurzantwort.de, faq[].frage.de/antwort.de, meta.de.title/desc, aktualisiert; optional kurz, beschreibung, schweiz,
+quellen), siehe branche_neu.eintrag_aus_json. branchen.json, artikel.json, ablaeufe.json und branchen_ablaeufe.json
+werden genutzt, wenn eine Branche dort steht, sind aber für neue Branchen nicht nötig.
 
 Quellen:
   produkte.json            Produktdaten
@@ -110,7 +128,7 @@ def geo_preis(art, p=None):
             return PK.NICHT_IM_KATALOG
         satz = PK.preis_satz(p["katalog"])
         return ("%s, monatlich kündbar, ohne Einrichtungsgebühr. %s %s"
-                % ("Bald verfügbar, " + satz if KT.bald(p["katalog"]) else satz[0].upper() + satz[1:], KT.jahres_text(), KT.MWST))
+                % ("Bald verfügbar, " + satz if KT.bald(p["katalog"]) else satz[0].upper() + satz[1:], KT.jahres_text(), KT.MWST + " " + KT.MWST_KLAUSEL))
     if art == "auftragserfassung":
         bis, monat = PK.AUFTRAGSERFASSUNG["stufen"][0]
         return ("Einrichtung ab %s, Betrieb ab CHF %s pro Monat (bis %d Aufträge pro Tag), monatlich kündbar."
@@ -128,34 +146,20 @@ def geo_preis(art, p=None):
 
 PAKET_NACH_SLUG = {q["slug"]: q for q in PK.PAKETE}
 PAKET_NACH_SLUG_PFADE = {q["pfad"] for q in PK.PAKETE}
-# Je Branche nur das passende Paket (Auftrag Lionel 06.12.2026): Mahnwesen für Betriebe mit Rechnungsstellung, Anfragen für
-# Praxen und Verwaltungen mit Terminen, Wartung und Service für Garagen sowie Sanitär und Heizung, Unterlagen einfordern für Treuhand
-# (Status «bald»). Architektur: Offerten nachfassen (Katalog-Baustein, Entscheid Lionel 07.12.2026). Vereine und Schulen: kein Paket.
-BRANCHEN_PAKET = {
-    "bauunternehmen": "mahnwesen", "elektro-handwerk": "mahnwesen", "transport-logistik": "mahnwesen",
-    "detailhandel": "mahnwesen", "gartenbau": "mahnwesen", "reinigung-hauswartung": "mahnwesen",
-    "schreinerei-holzbau": "mahnwesen", "fitness-sport": "mahnwesen",
-    "arztpraxen": "anfragen", "zahnarztpraxen": "anfragen", "physiotherapie": "anfragen", "treuhaender": "unterlagen",
-    "immobilienverwaltungen": "anfragen", "architekturbueros": "offerten", "hotels-gastronomie": "anfragen",
-    "pflegeheime-spitex": "anfragen",
-    "garagen": "wartung", "sanitaer-heizung": "wartung",
-}
-# Geschärfte Argumente (Entscheid Lionel 06.12.2026, aus der Konkurrenzanalyse konkurrenz_20261206.md). Mahnwesen ohne
-# Offerten-Nachfassen und Fristenwache (nicht als verfügbare Leistung im Katalog, SaaS-Branch 07.12.2026)
-MAHN_ARGUMENT = (", persönliches Nachfassen statt nur Automatik: Jede Erinnerung und Mahnung liegt als Entwurf vor, Sie passen sie "
-                 "bei Bedarf an und geben sie frei; bezahlte Rechnungen fallen von selbst aus dem Mahnlauf")
-UNTERLAGEN_ARGUMENT = (", damit Dossiers vor dem Termin vollständig sind: Fehlendes pro Mandant erkennen, freundlich anfordern und "
-                       "nachfassen, jede Nachricht als Entwurf zur Freigabe")
-WARTUNG_ARGUMENT = (", als Ergänzung, wenn Ihr Programm nicht selbst erinnert: Fällige Kundinnen und Kunden erhalten eine kurze "
-                    "Erinnerung mit Terminvorschlag, jede als Entwurf zur Freigabe")
-ANFRAGEN_ARGUMENT = (", als Ergänzung zu Ihrer Fachsoftware: Antwort in Minuten, Terminbuchung durch die Interessenten selbst und "
-                     "Nachfassen bei offenen Anfragen, jeweils als Entwurf zur Freigabe")
-OFFERTEN_ARGUMENT = (", damit keine Offerte liegen bleibt: Offene Offerten im Blick, kurze Nachfrage nach Ihren Fristen, höchstens "
-                     "zweimal, jede als Entwurf zur Freigabe")
-BRANCHEN_ARGUMENT = dict([(s, MAHN_ARGUMENT) for s in ("bauunternehmen", "elektro-handwerk", "schreinerei-holzbau", "gartenbau")] +
-                         [("treuhaender", UNTERLAGEN_ARGUMENT), ("garagen", WARTUNG_ARGUMENT), ("sanitaer-heizung", WARTUNG_ARGUMENT)] +
-                         [(s, ANFRAGEN_ARGUMENT) for s in ("immobilienverwaltungen", "pflegeheime-spitex")] +
-                         [("architekturbueros", OFFERTEN_ARGUMENT)])
+# Je Branche das vorgewählte Paket und das geschärfte Argument stehen in der Branchendatei branchen_neu/<slug>.json
+# (Felder «paket»: Katalog-ID oder null, «argument»: {"de": ...}); Zuordnung Lionel 06./07.12.2026. Hier nur abgeleitet,
+# damit eine neue Branche keine Codeänderung braucht. Vereine (alter Aufbau, keine Datei) und Schulen: kein Paket.
+BRANCHEN_NEU = BN.lade(ROOT)
+PAKET_NACH_KATALOG = {q["katalog"]: q for q in PK.PAKETE if q.get("katalog")}
+BRANCHEN_PAKET, BRANCHEN_ARGUMENT = {}, {}
+for _slug, _n in BRANCHEN_NEU["branchen"].items():
+    if _n.get("paket"):
+        if _n["paket"] not in PAKET_NACH_KATALOG:
+            raise SystemExit("branchen_neu/%s.json: Paket «%s» ist kein Baustein im Katalog mit Paketseite" % (_slug, _n["paket"]))
+        KT.baustein(_n["paket"])  # Abbruch, wenn die ID im Katalog fehlt
+        BRANCHEN_PAKET[_slug] = PAKET_NACH_KATALOG[_n["paket"]]["slug"]
+    if _n.get("argument", {}).get("de"):
+        BRANCHEN_ARGUMENT[_slug] = ", " + _n["argument"]["de"]
 
 
 def branchen_paket_ld(slug, name, burl):
@@ -1529,37 +1533,27 @@ def png_masse(pfad):
 
 # Branchen-Übersicht /branchen/: Liste mit Vorschau (ab 900px) bzw. Akkordeon (darunter), Skript in assets/demos.js.
 # Ein Symbol pro Branche (inline SVG, 24×24, Strich)
+# Symbole der Branchen im alten Aufbau ohne Branchendatei; alle anderen stehen im Feld «icon» von branchen_neu/<slug>.json
 SYMBOLE = {
-    "zahnarztpraxen": '<path d="M7.5 3.5C5 3.5 3.5 5.4 3.5 7.6c0 2.2 1 3.5 1.6 5.2.6 1.7.8 3.4 1.2 5.1.3 1.3.8 2.6 1.8 2.6 1.3 0 1.5-2.2 1.9-3.7.3-1.2.7-2 2-2s1.7.8 2 2c.4 1.5.6 3.7 1.9 3.7 1 0 1.5-1.3 1.8-2.6.4-1.7.6-3.4 1.2-5.1.6-1.7 1.6-3 1.6-5.2 0-2.2-1.5-4.1-4-4.1-1.9 0-2.6 1-4.5 1s-2.6-1-4.5-1z"/>',
-    "arztpraxen": '<path d="M6 3.5H5v5a4 4 0 0 0 8 0v-5h-1"/><path d="M9 12.5v2.5a5 5 0 0 0 10 0v-2"/><circle cx="19" cy="11" r="2"/>',
-    "pflegeheime-spitex": '<path d="M12 20s-7.5-4.6-7.5-10.2A4.2 4.2 0 0 1 12 7.3a4.2 4.2 0 0 1 7.5 2.5C19.5 15.4 12 20 12 20z"/><path d="M7.5 12h2.2l1.2-2.2 2 4 1.2-1.8h2.4"/>',
-    "bauunternehmen": '<path d="M3 18.5h18"/><path d="M5 18.5V16a7 7 0 0 1 14 0v2.5"/><path d="M10 9.4V6.5h4v2.9"/><path d="M8.5 18.5v-3M15.5 18.5v-3"/>',
-    "elektro-handwerk": '<path d="M13.5 2.5 5 13.5h6.5l-1 8 8.5-11h-6.5z"/>',
-    "architekturbueros": '<path d="M4 20 20 4v16z"/><path d="M8 20v-2M12 20v-3M16 20v-2"/><path d="M14 14h2v2"/>',
-    "treuhaender": '<rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M8.5 6.5h7v3h-7z"/><path d="M8.7 13.5h.01M12 13.5h.01M15.3 13.5h.01M8.7 17h.01M12 17h.01M15.3 17h.01"/>',
-    "immobilienverwaltungen": '<path d="M4 20.5V8l8-4.5L20 8v12.5"/><path d="M2.5 20.5h19"/><path d="M8.5 10h1.5M14 10h1.5M8.5 13.5h1.5M14 13.5h1.5"/><path d="M10 20.5v-3.5h4v3.5"/>',
-    "kindergaerten-schulen": '<path d="M3 5.5c3-1.2 6-1 9 1 3-2 6-2.2 9-1v13c-3-1.2-6-1-9 1-3-2-6-2.2-9-1z"/><path d="M12 6.5v13"/>',
     "vereine": '<circle cx="9" cy="8" r="3"/><path d="M3 19.5a6 6 0 0 1 12 0"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.2a5 5 0 0 1 5 5.3"/>',
-    "gartenbau": '<path d="M12 21v-8"/><path d="M12 13c-4 0-6.5-2.5-6.5-6.5C9.5 6.5 12 9 12 13z"/><path d="M12 15c3.5 0 6-2.2 6-6-3.5 0-6 2.2-6 6z"/><path d="M5 21h14"/>',
-    "reinigung-hauswartung": '<path d="M14.5 3.5l6 6"/><path d="M13 5l6 6-7.5 7.5a3 3 0 0 1-4.2 0L5.5 16.7a3 3 0 0 1 0-4.2z"/><path d="M3 21l4-4"/>',
-    "schreinerei-holzbau": '<path d="M3 17l11-11 4 4L7 21H3z"/><path d="M14 6l2-2 4 4-2 2"/><path d="M6 14l4 4"/>',
-    "physiotherapie": '<circle cx="12" cy="4.5" r="2"/><path d="M12 7v7l-4 7M12 14l4 7"/><path d="M6 10.5h12"/>',
-    "fitness-sport": '<path d="M2.5 9v6M5.5 7v10M18.5 7v10M21.5 9v6"/><path d="M5.5 12h13"/>',
-    "sanitaer-heizung": '<path d="M7 3v6a5 5 0 0 0 10 0V3"/><path d="M12 14v7M9 21h6"/><path d="M5 3h4M15 3h4"/>',
-    "garagen": '<path d="M3.5 15.5v-3l2-4.5h13l2 4.5v3z"/><path d="M3.5 15.5v2.5h3v-2.5M17.5 15.5v2.5h3v-2.5"/><circle cx="7.5" cy="13" r="1"/><circle cx="16.5" cy="13" r="1"/>',
-    "transport-logistik": '<path d="M2.5 6.5h11v10h-11z"/><path d="M13.5 9.5h4l3 3.5v3.5h-7"/><circle cx="6.5" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/>',
-    "detailhandel": '<path d="M5 8h14l-1.2 12.5H6.2z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/>',
-    "hotels-gastronomie": '<path d="M3 18.5v-11"/><path d="M3 14h18v4.5"/><path d="M21 14v-1.5a3.5 3.5 0 0 0-3.5-3.5H11v5"/><circle cx="7" cy="11" r="2"/>',
 }
 
 
 KURZ_ART = {"baustein": "Baustein", "mensch": "Mensch entscheidet", "spaeter": "Später", "vorhanden": "Ihre Software"}
 
 
+SYMBOL_ALLGEMEIN = '<rect x="3.5" y="7" width="17" height="12.5" rx="2"/><path d="M8.5 7V5.5a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2V7"/><path d="M3.5 12.5h17"/>'
+
+
+def symbol_pfad(slug):
+    # Feld «icon» der Branchendatei (SVG-Pfade, 24×24, Strich), sonst SYMBOLE (Branchen im alten Aufbau), sonst Aktentasche
+    return BRANCHEN_NEU["branchen"].get(slug, {}).get("icon") or SYMBOLE.get(slug) or SYMBOL_ALLGEMEIN
+
+
 def symbol(slug, groesse=20):
     return ('<svg viewBox="0 0 24 24" width="%d" height="%d" fill="none" stroke="currentColor" stroke-width="1.6" '
             'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">%s</svg>'
-            % (groesse, groesse, SYMBOLE[slug]))
+            % (groesse, groesse, symbol_pfad(slug)))
 
 
 def erster_satz(text):
@@ -1580,9 +1574,6 @@ def branchen_liste(branchen, artikel_branchen, nach_slug):
         au = a["automatisierung"]
         eintraege.append((a, "Beispiel-Bausteine", au["bausteine"][:3], au["kette"], "#ablauf"))
     eintraege.sort(key=lambda e: e[0]["name"])
-    for b, *_ in eintraege:
-        if b["slug"] not in SYMBOLE:
-            raise SystemExit("Branche %s: Symbol fehlt (SYMBOLE in build.py)" % b["slug"])
 
     def vorschau(b, titel, liste, kette, anker):
         s, name = b["slug"], html.escape(b["name"])
@@ -1770,7 +1761,7 @@ def ehrlich(produkte):
         namen = [p["name"] for p in produkte if p["status"] == stufe]
         if namen:
             teile.append("%s %s" % (liste(namen), text))
-    return ("Meyssens ist ein Einzelunternehmen. Wir haben noch keine Kunden und keine Referenzen. "
+    return ("Meyssens ist ein Schweizer Unternehmen mit Sitz in Gelterkinden. Wir haben noch keine Kunden und keine Referenzen. "
             "Stand der hier genannten Produkte: %s. "
             "Ein Werkzeug ersetzt keine rechtliche Prüfung, und am Ende entscheidet immer ein Mensch."
             % ", ".join(teile))
@@ -2171,6 +2162,12 @@ def _gp(key, sprache, *werte):
     return text % werte if werte else text
 
 
+def mwst_uebersetzt():
+    # MWST-Hinweis (E-59) und direkt danach die Klausel für den Fall der MWST-Pflicht (E-60), DE/FR/IT/EN aus katalog.py
+    a, b = KT.uebersetze(KT.MWST), KT.uebersetze(KT.MWST_KLAUSEL)
+    return {s: a[s] + " " + b[s] for s in a}
+
+
 def gemeinde_texte():
     """Schlüssel -> {de, fr, it, en} für den Preisbereich auf /gemeinden/ (Beträge und Katalogtexte aus dem Katalog)."""
     sp = ("de", "fr", "it", "en")
@@ -2190,7 +2187,7 @@ def gemeinde_texte():
     ta, ti = KT.uebersetze(a["text"]), KT.uebersetze(i_["text"])
     texte["gp.start1"] = {s: sa[s] + " " + ta[s] for s in sp}
     texte["gp.start2"] = {s: si[s] + " " + ti[s] for s in sp}
-    texte["gp.mwst"] = KT.uebersetze(KT.MWST)
+    texte["gp.mwst"] = mwst_uebersetzt()
     return texte
 
 
@@ -2229,6 +2226,12 @@ def gemeinde_angebot_ld():
             "offerCount": len(pakete), "availability": "https://schema.org/InStock",
             "priceSpecification": [monat_spez(g["name"], g["preis_monat_rappen"]) for g in pakete],
             "description": "Monatspreis nach Einwohnerzahl, monatlich kündbar. " + KT.jahres_text()}
+
+
+def konfigurator_vorwahl():
+    # {Branchen-Slug: Katalog-ID des vorgewählten Pakets} aus branchen_neu/<slug>.json (Feld «paket»), für assets/konfigurator-vorwahl.js
+    return json.dumps({s: n["paket"] for s, n in sorted(BRANCHEN_NEU["branchen"].items()) if n.get("paket")},
+                      ensure_ascii=False).replace("</", "<\\/")
 
 
 def konfigurator_seite(gemeinsam, vorlage_seite, alle_branchen):
@@ -2271,10 +2274,14 @@ def konfigurator_seite(gemeinsam, vorlage_seite, alle_branchen):
         '  </section>\n'
         '  <p><a id="weiter" class="knopf" href="#" aria-disabled="true">Weiter zur Bestellung</a></p>\n'
         '  <p id="betrieb-hinweis" class="klein"></p>\n'
+        '  <p class="klein konf-mwst">%s</p>\n'
         '</div>\n'
         '</section>\n'
         '<script src="/assets/preis.js" defer></script>\n<script src="/assets/konfigurator.js" defer></script>\n'
-        % (html.escape(KT.VERSION), optionen))
+        # Vorwahl ?branche=<slug> (Knopf der Branchenseiten): Zuordnung aus den Branchendateien, Skript getrennt von konfigurator.js
+        '<script type="application/json" id="konfigurator-vorwahl">%s</script>\n'
+        '<script src="/assets/konfigurator-vorwahl.js" defer></script>\n'
+        % (html.escape(KT.VERSION), optionen, html.escape(KT.MWST + " " + KT.MWST_KLAUSEL), konfigurator_vorwahl()))
     kopf, seitenld = seitenkopf((START, ("Preise", "/preise/"), ("Konfigurator", PK.KONFIGURATOR)), "Konfigurator: Bausteine zusammenstellen | Meyssens")
     werte = dict(gemeinsam, **kopf, **{
         "titel": "Konfigurator: Bausteine zusammenstellen | Meyssens",
@@ -2328,7 +2335,7 @@ def konfig_knopf(klasse="btn-p"):
 def bedingungen_unternehmen():
     return [KT.buendel_text(), "Monatsabo monatlich kündbar. " + KT.jahres_text(),
             "Keine Einrichtungsgebühr. Auf Wunsch «Einrichtung durch uns»: %s Einmalig %s." % (KT.einrichtung_text("unternehmen"), KT.einrichtung_unternehmen_satz()),
-            PK.anbindung(), KT.MWST]
+            PK.anbindung(), KT.MWST + " " + KT.MWST_KLAUSEL]
 
 
 def gemeinde_tabelle():
@@ -2353,7 +2360,7 @@ def preise_inhalt():
             '  <p class="u-hinweis r">Andere Abläufe sowie Apps und Web-Anwendungen nach Mass sind nicht im Konfigurator; Anfrage per Mail. '
             '<a href="/unternehmen/#apps">Mehr zu Apps nach Mass</a></p>\n'
             '  <div class="pz-bedingungen r">\n    <h3>Unsere Zusage</h3>\n    <ul>\n%s\n    </ul>\n    <p>%s</p>\n  </div>\n'
-            % ("\n".join("      <li>%s</li>" % html.escape(x) for x in KT.SUPPORT), html.escape(KT.MWST)) +
+            % ("\n".join("      <li>%s</li>" % html.escape(x) for x in KT.SUPPORT), html.escape(KT.MWST + " " + KT.MWST_KLAUSEL)) +
             '  <p class="u-hinweis r">Preise gemäss Katalog, Stand %s.</p>\n</section>\n' % datum_ch(PK.PAKETE_STAND) +
             kopf_mitte("weg", "Ablauf", "So kommen Sie zu Ihrem Abo") + lz_ablauf(PK.START_WEG) +
             '  <p class="u-hinweis r">%s</p>\n</section>\n' % konfig_knopf("btn-s") +
@@ -2363,7 +2370,7 @@ def preise_inhalt():
             % (gemeinde_tabelle(),
                "\n".join("      <li>%s</li>" % html.escape(x) for x in
                          ["Enthalten: " + "; ".join(KT.gemeinde_enthalten()) + ".", "Monatsabo monatlich kündbar. " + KT.jahres_text(),
-                          "Auf Wunsch «Einrichtung durch uns»: %s Einmalig %s." % (KT.einrichtung_text("gemeinde"), KT.chf(g_einr)), KT.MWST]),
+                          "Auf Wunsch «Einrichtung durch uns»: %s Einmalig %s." % (KT.einrichtung_text("gemeinde"), KT.chf(g_einr)), KT.MWST + " " + KT.MWST_KLAUSEL]),
                start_marke(dict(KT._start(KT.START["gemeinde"]["assistent"]))), start_marke(gs), PFEIL) +
             kopf_mitte("werkzeuge", "Werkzeuge", "Werkzeug und Vorlagen") +
             '  <div class="feat-grid r">\n%s\n  </div>\n</section>\n' % "\n".join((
@@ -2379,7 +2386,7 @@ def preise_faq():
         {"frage": "Was kosten die Bausteine für Unternehmen?", "antwort": " ".join(
             "%s: %s pro Monat." % (b["name"], ", ".join(KT.chf(r) for _, _, r in KT.staffeln(b["id"]))) for b in KT.bausteine())
             + " Die Grösse richtet sich nach der Menge, zum Beispiel Rechnungen oder Anfragen pro Monat. Bald verfügbar: "
-            + " und ".join(b["name"] for b in KT.bausteine() if KT.bald(b["id"])) + ". " + KT.MWST},
+            + " und ".join(b["name"] for b in KT.bausteine() if KT.bald(b["id"])) + ". " + KT.MWST + " " + KT.MWST_KLAUSEL},
         {"frage": "Gibt es Rabatte?", "antwort": KT.buendel_text() + " Dazu die Jahreszahlung: 12 Monate zum Preis von 10. Weitere Rabatte gibt es nicht."},
         {"frage": "Wie lange läuft das Abo?", "antwort": "Das Monatsabo ist monatlich kündbar. " + KT.jahres_text() + " Eine Einrichtungsgebühr gibt es nicht."},
         {"frage": "Was kostet die Einrichtung durch Sie?", "antwort": "Sie ist freiwillig. " + KT.einrichtung_text("unternehmen") + " Einmalig "
@@ -2818,7 +2825,7 @@ def llms_txt(branchen, artikel, loesungen=()):
              "> Digitale Lösungen aus der Schweiz: eine Plattform für Bürgerbeteiligung für Gemeinden und Büroautomatisierung "
              "für KMU (Entwürfe ja, automatischer Versand nein: Was den Betrieb verlässt, gibt ein Mensch frei). "
              "Sprachen der Website: Deutsch (Schweiz), Französisch, Italienisch, Englisch.", "",
-             "Anschrift: Meyssens, Einzelunternehmen, Inhaber Lionel Nickelsen, Turnhallenstrasse 13, 4460 Gelterkinden, Schweiz.", "",
+             "Anschrift: Meyssens, Lionel Nickelsen, Turnhallenstrasse 13, 4460 Gelterkinden, Schweiz.", "",
              "Preise (Katalog %s, Stand %s, %s): Gemeinden pro Monat %s Unternehmen: %s Auftragserfassung (nicht im Katalog): %s"
              % (KT.VERSION, datum_ch(max(GEO_STAND, PK.PAKETE_STAND)), KT.MWST.rstrip("."), gemeinde, preise, geo_preis("auftragserfassung")), "",
              "## Hauptseiten", "",
@@ -2838,6 +2845,9 @@ def llms_txt(branchen, artikel, loesungen=()):
         if b["slug"] in BRANCHEN_PAKET:
             q, monat = branchen_preis(b["slug"])
             paket = " Passender Baustein: %s, %sab %s pro Monat." % (q["name"], "bald verfügbar, " if KT.bald(q["katalog"]) else "", monat)
+            r = BRANCHEN_NEU["branchen"].get(b["slug"], {}).get("rechner")
+            if r:
+                paket += " Rechner «Was kostet Sie das heute?»: %s, Beispiel %g Stunden pro Monat (Schätzung)." % (r["taetigkeit"]["de"], r["stunden_monat"])
         else:
             paket = " Preis nach Aufwand, Richtwert auf Anfrage."
         return zeile(b["name"], "/branchen/%s/" % b["slug"], "%s%s Stand %s." % (beschreibung, paket, datum_ch(stand_b)))
@@ -2917,6 +2927,12 @@ def main():
         bslugs.add(b["slug"])
 
     artikel = json.loads(lies("artikel.json"))
+    # Neue Branche = nur eine Datei branchen_neu/<slug>.json: ohne Eintrag in branchen.json/artikel.json wird er aus der Datei erzeugt
+    alt_slugs = bslugs | {a["slug"] for a in artikel if a["art"] == "branche"}
+    for s_, n_ in sorted(BRANCHEN_NEU["branchen"].items()):
+        if s_ not in alt_slugs:
+            branchen.append(BN.eintrag_aus_json(s_, n_))
+            bslugs.add(s_)
     # Monatspreis aus dem Katalog in die deutschen Texte (Platzhalter %(monat)s in Preis-FAQ und Beschreibungen)
     def setze_monat(o, monat, slug):
         if isinstance(o, dict):
@@ -2940,8 +2956,10 @@ def main():
     ablaeufe = json.loads(lies("ablaeufe.json"))
     schnipsel_ablaeufe = lies("ablaeufe.html")
     branchen_ablaeufe = json.loads(lies("branchen_ablaeufe.json"))
-    if set(ablaeufe["branchen"]) != bslugs | {a["slug"] for a in artikel_branchen}:
-        raise SystemExit("ablaeufe.json: Mini-Beispiel nicht für genau alle Branchen")
+    # Mini-Beispiel nur für Branchen im alten Aufbau nötig (neue Branchenseiten zeigen ihre Abläufe aus der Branchendatei)
+    alter_aufbau = (bslugs | {a["slug"] for a in artikel_branchen}) - set(BRANCHEN_NEU["branchen"])
+    if not alter_aufbau <= set(ablaeufe["branchen"]) or not set(ablaeufe["branchen"]) <= bslugs | {a["slug"] for a in artikel_branchen}:
+        raise SystemExit("ablaeufe.json: Mini-Beispiel fehlt für eine Branche im alten Aufbau oder gehört zu keiner Branche")
     if "ß" in json.dumps(ablaeufe, ensure_ascii=False) + schnipsel_ablaeufe:
         raise SystemExit("ablaeufe.json/ablaeufe.html: ß im Text")
     for a in artikel:
@@ -3063,7 +3081,7 @@ def main():
 
     vorlage_branche = lies("vorlage_branche.html")
     vorlage_branche_neu = lies("vorlage_branche_neu.html")
-    branchen_neu = BN.lade(ROOT)
+    branchen_neu = BRANCHEN_NEU
 
     def bn_seite(b, burl, kopf, seitenld, titel_b, beschreibung, quellen_b, preis_text, stand_b, ld_extra, langtext):
         # Neuer Aufbau (Auftrag Lionel 06.12.2026): branche_neu.py, vorlage_branche_neu.html; Branchen und Langtext-Branchen
@@ -3082,6 +3100,10 @@ def main():
             "start": KT.start_uebersetzt(KT.START["bausteine"][PAKET_NACH_SLUG[BRANCHEN_PAKET[b["slug"]]]["katalog"]])
                      if b["slug"] in BRANCHEN_PAKET else None,
             "katalog_preise": {s: {"monat": KT.chf(KT.ab_monat(bid)), "bald": KT.bald(bid)} for s, bid in PRODUKT_KATALOG.items()},
+            # Funnel (Auftrag Lionel 07.12.2026): Hauptknopf zum Konfigurator, Rechner mit kleinstem Monatspreis, MWST-Hinweis (E-59)
+            "start_modus": KT.start(n["paket"])["modus"] if n.get("paket") else None,
+            "preis_rappen": KT.ab_monat(n["paket"]) if n.get("paket") else None,
+            "mwst": mwst_uebersetzt(),
             "preis_text": preis_text,
             "stand": stand_b,
             "ablaeufe": ba,
@@ -3509,8 +3531,8 @@ def main():
     ueber_inhalt = (
         abschnitt_html("wer", "Wer", "Wer hinter Meyssens steht",
             '  <div class="artikel-text r">\n'
-            '    <p>Meyssens ist ein Einzelunternehmen, gegründet von Lionel Nickelsen. '
-            'Die Firma ist als Einzelfirma im Handelsregister eingetragen. Wir haben noch keine Kunden und keine '
+            '    <p>Meyssens ist ein Schweizer Unternehmen mit Sitz in Gelterkinden, gegründet von Lionel Nickelsen. '
+            'Die Firma ist im Handelsregister eingetragen. Wir haben noch keine Kunden und keine '
             'Referenzen und sagen das auf unseren Seiten offen.</p>\n  </div>') + "\n" +
         abschnitt_html("angebot", "Angebot", "Was wir anbieten",
             '  <div class="artikel-text r">\n'
@@ -3543,10 +3565,10 @@ def main():
             '    <p><a class="btn-p" href="mailto:lionel@meyssens.ch">E-Mail an Lionel Nickelsen %s</a></p>\n'
             '  </div>' % PFEIL))
     uebersichten.append(((START, STUFE_UEBER), "Über uns: wer hinter Meyssens steht | Meyssens",
-        "Wer hinter Meyssens steht: Einzelunternehmen von Lionel Nickelsen, Arbeitsweise und "
+        "Wer hinter Meyssens steht: Lionel Nickelsen, Sitz in Gelterkinden, Arbeitsweise und "
         "Datenschutz-Prinzipien. Jetzt mehr lesen.",
         "Über uns", "Über <span class=\"hl\">Meyssens.</span>",
-        "Ein Einzelunternehmen: digitale Werkzeuge für Gemeinden und Unternehmen, "
+        "Ein Schweizer Unternehmen mit Sitz in Gelterkinden: digitale Werkzeuge für Gemeinden und Unternehmen, "
         "persönlich begleitet.", ueber_inhalt))
     for stufen, titel, beschreibung, chip, h1, lead, inhalt in uebersichten:
         pfad = stufen[-1][1]

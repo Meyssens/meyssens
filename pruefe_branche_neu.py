@@ -15,16 +15,10 @@ sys.path.insert(0, str(ROOT))
 import branche_neu as BN  # noqa: E402
 
 SPR = ("de", "fr", "it", "en")
-PAKET = {  # Zuordnung wie BRANCHEN_PAKET in build.py
-    "bauunternehmen": "mahnwesen", "elektro-handwerk": "mahnwesen", "transport-logistik": "mahnwesen",
-    "detailhandel": "mahnwesen", "gartenbau": "mahnwesen", "reinigung-hauswartung": "mahnwesen",
-    "schreinerei-holzbau": "mahnwesen", "fitness-sport": "mahnwesen",
-    "arztpraxen": "anfragen", "zahnarztpraxen": "anfragen", "physiotherapie": "anfragen", "treuhaender": "unterlagen",
-    "immobilienverwaltungen": "anfragen", "architekturbueros": "anfragen", "hotels-gastronomie": "anfragen",
-    "pflegeheime-spitex": "anfragen", "garagen": "wartung", "sanitaer-heizung": "wartung",
-}
-PAKETNAME = {"mahnwesen": "Mahnwesen", "anfragen": "Anfragen", "wartung": "Wartung und Service",
-             "unterlagen": "Unterlagen einfordern"}
+# Paket je Branche: Feld «paket» der Branchendatei (Katalog-ID), Name und Preistext aus build.py/pakete.py (nie von Hand)
+import build as B  # noqa: E402
+PAKET = B.BRANCHEN_PAKET
+PAKETNAME = {q["slug"]: q["name"] for q in B.PK.PAKETE}
 # Altes Preismodell (bis 07.12.2026), darf in keiner Sprache mehr vorkommen
 ALTES_MODELL = re.compile(r"%\(einr\)s|Mindestlaufzeit|Testlauf|Einrichtung ab|durée minimale|durata minima|minimum term|\bessai\b|"
                           r"\bprova di\b|\btrial\b|Hosting in der Schweiz|hébergement en Suisse|hosting in Svizzera|hosted in Switzerland|"
@@ -36,11 +30,12 @@ def pruefe(slug):
     n = json.loads((ROOT / "branchen_neu" / ("%s.json" % slug)).read_text(encoding="utf-8"))
     quelle = {x["slug"]: x for x in json.loads((ROOT / "branchen.json").read_text(encoding="utf-8"))}
     quelle.update({x["slug"]: x for x in json.loads((ROOT / "artikel.json").read_text(encoding="utf-8")) if x["art"] == "branche"})
-    b = quelle[slug]
+    # neue Branche ohne branchen.json/artikel.json: deutscher Eintrag aus der Datei selbst (wie build.py)
+    b = quelle[slug] if slug in quelle else BN.eintrag_aus_json(slug, n)
     ba = json.loads((ROOT / "branchen_ablaeufe.json").read_text(encoding="utf-8")).get(slug, {"ablaeufe": []})
     produkte = {p["slug"]: p for p in json.loads((ROOT / "produkte.json").read_text(encoding="utf-8"))}
-    preistexte = json.loads((ROOT / "branchen_neu" / "_preistexte.json").read_text(encoding="utf-8")) \
-        if (ROOT / "branchen_neu" / "_preistexte.json").exists() else {}
+    # deutscher Preistext wie auf der Seite (build.py geo_preis), Monatspreis als Platzhalter
+    preistexte = {slug: B.geo_preis("branche", slug).replace(B.branchen_preis(slug)[1], "%(monat)s")} if slug in PAKET else {}
 
     def voll(pfad, w, sprachen=SPR):
         if not isinstance(w, dict):
@@ -102,7 +97,14 @@ def pruefe(slug):
     for i, l in enumerate(n.get("paket_leistungen", []), 1):
         voll("leistung %d titel" % i, l.get("titel"))
         voll("leistung %d text" % i, l.get("text"))
+    if "paket" not in n:
+        f.append("paket fehlt (Katalog-ID oder null)")
     if slug in PAKET:
+        # «rechner»: null schaltet Rechner und Konfigurator-Knopf bewusst aus (Garagen: pflegt Lionel selbst)
+        if "rechner" not in n:
+            f.append("rechner fehlt (Werte oder bewusst null)")
+        elif n["rechner"] is not None:
+            f += BN.pruefe_rechner(slug, n["rechner"])
         if n.get("paket_name", {}).get("de") != PAKETNAME[PAKET[slug]]:
             f.append("paket_name.de muss «%s» sein" % PAKETNAME[PAKET[slug]])
         for s in ("fr", "it", "en"):
@@ -112,7 +114,7 @@ def pruefe(slug):
         if not n.get("paket_pfad", "").startswith("/"):
             f.append("paket_pfad fehlt (ohne Paket)")
         voll("allgemein.b.ablaeufe.preis", n.get("allgemein", {}).get("b.ablaeufe.preis"))
-    if preistexte and n.get("preis_text", {}).get("de_quelle") != preistexte.get(slug):
+    if preistexte and n.get("preis_text", {}).get("de_quelle", preistexte[slug]) != preistexte.get(slug):
         f.append("preis_text.de_quelle weicht vom deutschen Preistext ab")
     voll("preis_text", n.get("preis_text"), ("fr", "it", "en"))
     if n.get("kurzantwort", {}).get("de_quelle") != b["kurzantwort"]:

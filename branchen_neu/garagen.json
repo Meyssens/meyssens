@@ -1,5 +1,11 @@
 {
  "aufbau": 2,
+ "paket": "wartung",
+ "rechner": null,
+ "argument": {
+  "de": "als Ergänzung, wenn Ihr Programm nicht selbst erinnert: Fällige Kundinnen und Kunden erhalten eine kurze Erinnerung mit Terminvorschlag, jede als Entwurf zur Freigabe"
+ },
+ "icon": "<path d=\"M3.5 15.5v-3l2-4.5h13l2 4.5v3z\"/><path d=\"M3.5 15.5v2.5h3v-2.5M17.5 15.5v2.5h3v-2.5\"/><circle cx=\"7.5\" cy=\"13\" r=\"1\"/><circle cx=\"16.5\" cy=\"13\" r=\"1\"/>",
  "meta": {
   "fr": {
    "title": "Garages : rappels de service et de pneus | Meyssens",

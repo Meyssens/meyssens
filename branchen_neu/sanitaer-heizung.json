@@ -1,5 +1,20 @@
 {
  "aufbau": 2,
+ "paket": "wartung",
+ "argument": {
+  "de": "als Ergänzung, wenn Ihr Programm nicht selbst erinnert: Fällige Kundinnen und Kunden erhalten eine kurze Erinnerung mit Terminvorschlag, jede als Entwurf zur Freigabe"
+ },
+ "rechner": {
+  "stunden_monat": 5,
+  "stundensatz": 75,
+  "taetigkeit": {
+   "de": "Fällige Wartungen heraussuchen und Kundinnen und Kunden erinnern",
+   "fr": "Repérer les entretiens échus et les rappeler aux clients",
+   "it": "Individuare le manutenzioni in scadenza e ricordarle ai clienti",
+   "en": "Finding services that are due and reminding customers"
+  }
+ },
+ "icon": "<path d=\"M7 3v6a5 5 0 0 0 10 0V3\"/><path d=\"M12 14v7M9 21h6\"/><path d=\"M5 3h4M15 3h4\"/>",
  "allgemein": {
   "b.anfrage.lead": {
    "de": "Schreiben Sie uns, welches Programm Sie für Aufträge und Kunden nutzen und was Sie heute von Hand machen. Wir antworten per E-Mail mit einem Vorschlag. Die Anfrage ist unverbindlich.",

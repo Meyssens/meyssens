@@ -9,7 +9,11 @@ und werden erst geladen, wenn jemand eine andere Sprache wählt oder gewählt ha
 
 Wiederverwendbar für alle Branchen: Vorlage vorlage_branche_neu.html, assets/branche.css, assets/branche.js,
 Block «allgemein» in branchen_neu.json (Knöpfe, Formular, Beschriftungen) und die Funktionen hier. Je Branche neu
-zu schreiben sind nur die Texte im Block «branchen.<slug>».
+zu schreiben sind nur die Texte in branchen_neu/<slug>.json (aktiv, solange nicht "aktiv": false).
+
+Verkaufsweg (Auftrag Lionel 07.12.2026): Paket aus dem Feld «paket» (Katalog-ID), Hauptknopf «In 5 Minuten einrichten»
+auf /konfigurator/?branche=<slug> (Vorwahl: assets/konfigurator-vorwahl.js), bei Katalogstatus «bald» «Bald verfügbar:
+vormerken», Rechner «Was kostet Sie das heute?» aus dem Feld «rechner», MWST-Hinweis aus dem Katalog bei jedem Preis.
 """
 import datetime
 import html
@@ -42,7 +46,18 @@ STIL2 = ("\n<style>.bn .bn-kurz-abschnitt{padding-top:0;padding-bottom:.75rem}"
          ".bn .bn-langtext h3{font-size:1.08rem;margin:1.5rem 0 .4rem}"
          ".bn .bn-langtext p,.bn .bn-langtext li{max-width:46rem;line-height:1.7;color:var(--ink2)}"
          ".bn .bn-langtext ul,.bn .bn-langtext ol{padding-left:1.2rem;max-width:46rem}"
-         ".bn .bn-langtext .note,.bn .bn-langtext .checkliste,.bn .bn-langtext .vorlage{max-width:46rem}</style>")
+         ".bn .bn-langtext .note,.bn .bn-langtext .checkliste,.bn .bn-langtext .vorlage{max-width:46rem}"
+         # Rechner «Was kostet Sie das heute?» (nur Farben aus den vorhandenen Variablen, keine Animation)
+         ".bn .bn-r-form{display:flex;flex-wrap:wrap;gap:1rem 1.5rem;margin:1.25rem 0}"
+         ".bn .bn-r-feld{margin:0;display:flex;flex-direction:column;gap:.35rem}"
+         ".bn .bn-r-feld label{font-weight:600;color:var(--ink)}"
+         ".bn .bn-r-feld input{width:10rem;max-width:100%;font:inherit;padding:.55rem .7rem;border:1px solid var(--ink3);"
+         "border-radius:8px;background:#fff;color:var(--ink)}"
+         ".bn .bn-r-feld input:focus-visible{outline:2px solid var(--blue);outline-offset:2px}"
+         ".bn .bn-r-ergebnis{border:1px solid var(--bn-rand);border-radius:var(--r-lg);padding:1rem 1.25rem;background:#fff;"
+         "box-shadow:var(--shadow-sm);max-width:44rem}"
+         ".bn .bn-r-zeile{margin:.2rem 0;color:var(--ink2)}.bn .bn-r-zeile strong{color:var(--ink);font-weight:700}"
+         ".bn .bn-r-fazit{margin:.7rem 0 0;color:var(--ink2);line-height:1.55}.bn .bn-r-fazit[hidden]{display:none}</style>")
 
 
 def symbol(art):
@@ -74,23 +89,61 @@ class Texte:
 
 
 def lade(root):
+    """Block «allgemein» (branchen_neu.json, branchen_neu/_allgemein.json) und alle Branchendateien branchen_neu/<slug>.json.
+
+    Aktiv ist jede Datei, deren Name nicht mit «_» beginnt, ausser sie setzt "aktiv": false (keine Liste mehr pflegen)."""
     d = json.loads((root / DATEI).read_text(encoding="utf-8"))
     d["allgemein2"] = {}
-    # Freigeschaltete Branchen (gruppenweise Umstellung): nur die in _aktiv.json gelisteten Dateien werden gebaut
-    aktiv = set(json.loads((root / ORDNER / "_aktiv.json").read_text(encoding="utf-8")))
     for f in sorted((root / ORDNER).glob("*.json")):
-        if not f.stem.startswith("_") and f.stem not in aktiv:
-            continue
         inhalt = json.loads(f.read_text(encoding="utf-8"))
         if f.stem == "_allgemein":
             d["allgemein2"] = inhalt
         elif f.stem.startswith("_"):
-            continue  # Hilfsdateien, z. B. _preistexte.json für pruefe_branche_neu.py
-        elif f.stem in d["branchen"]:
-            raise SystemExit("%s: %s doppelt" % (ORDNER, f.stem))
+            continue  # Hilfsdateien
+        elif inhalt.get("aktiv") is False:
+            continue
+        elif not re.fullmatch(r"[a-z0-9-]+", f.stem) or f.stem in d["branchen"]:
+            raise SystemExit("%s: %s ungültig oder doppelt" % (ORDNER, f.stem))
         else:
             d["branchen"][f.stem] = inhalt
     return d
+
+
+# Pflichtfelder einer Branche ohne Eintrag in branchen.json/artikel.json (neue Branche = nur diese Datei)
+NUR_JSON_FELDER = ("name", "nutzen", "kurzantwort", "faq", "meta", "aktualisiert", "weitere")
+
+
+def eintrag_aus_json(slug, n):
+    """Eintrag im Format von branchen.json für eine Branche, die nur als branchen_neu/<slug>.json existiert.
+
+    Deutsche Texte kommen aus den Feldern «de» (kurzantwort.de, faq[].frage.de/antwort.de, schweiz.de, meta.de);
+    optional: kurz {de}, beschreibung {de}, quellen [{titel, url}]. Die Felder de_quelle werden hier gesetzt,
+    weil es keine zweite deutsche Quelle gibt."""
+    fehlt = [k for k in NUR_JSON_FELDER if not n.get(k)]
+    fehlt += [k for k in ("kurzantwort",) if not n.get(k, {}).get("de")]
+    fehlt += ["faq %d frage/antwort.de" % i for i, f in enumerate(n.get("faq", []), 1)
+              if not f.get("frage", {}).get("de") or not f.get("antwort", {}).get("de")]
+    if not n.get("meta", {}).get("de", {}).get("title") or not n.get("meta", {}).get("de", {}).get("desc"):
+        fehlt.append("meta.de.title/desc")
+    if fehlt:
+        raise SystemExit("%s/%s.json (neue Branche ohne branchen.json): %s fehlt" % (ORDNER, slug, ", ".join(fehlt)))
+    de = lambda w: w["de"] if isinstance(w, dict) else w
+    n["kurzantwort"]["de_quelle"] = n["kurzantwort"]["de"]
+    for f in n["faq"]:
+        f["de_quelle"] = f["frage"]["de"]
+    b = {"slug": slug, "name": de(n["name"]), "fuer": de(n["name"]), "kurz": de(n.get("kurz") or n["nutzen"]),
+         "beschreibung": de(n.get("beschreibung") or n["nutzen"]), "intro": de(n["nutzen"]),
+         "seo_titel": n["meta"]["de"]["title"], "seo_beschreibung": n["meta"]["de"]["desc"],
+         "besonderheit": {"titel": de(n["karten"][0]["titel"]), "text": de(n["karten"][0]["text"])},
+         "probleme": [{"titel": de(k["titel"]), "text": de(k["text"])} for k in n["karten"]],
+         "szenarien": [{"titel": de(a["titel"]), "text": de(a["beispiel"])} for a in n["ablaeufe"]],
+         "produkte": list(n["weitere"][:3]), "kurzantwort": n["kurzantwort"]["de"],
+         "faq": [{"frage": f["frage"]["de"], "antwort": f["antwort"]["de"]} for f in n["faq"]],
+         "aktualisiert": n["aktualisiert"], "quellen": n.get("quellen", []), "nur_json": True}
+    if n.get("schweiz", {}).get("de"):
+        b["schweiz"] = n["schweiz"]["de"]
+        n["schweiz"]["de_quelle"] = b["schweiz"]
+    return b
 
 
 def pruefe_quelle(slug, was, uebersetzung, deutsch):
@@ -121,6 +174,106 @@ def fluss_html(t, key, titel_text, klasse="", aria=None, kopf=None, marke=True):
             + ('\n      <p class="sr-only" id="%s-beschr" data-i18n="%s.aria">%s</p>' % (key, key, aria) if aria else ""))
 
 
+KONFIGURATOR = "/konfigurator/"
+
+
+def aktion_knopf(t, slug, q, ctx, n, allg):
+    """Hauptknopf (erster Bildschirm, Paket-Abschnitt, klebende Leiste) und Textlinks.
+
+    - Paket bestellbar und Branche mit Rechner: «In 5 Minuten einrichten» (Kennzeichnung «sofort») bzw.
+      «Zusammenstellen und Preis sehen» auf /konfigurator/?branche=<slug>; die Vorwahl setzt assets/konfigurator-vorwahl.js.
+    - Paket mit Katalogstatus «bald»: «Bald verfügbar: vormerken» zum Anfrageformular (nichts bestellbar).
+    - ohne Paket oder ohne Rechner (Garagen, von Lionel selbst gepflegt): wie bisher «Anfrage senden».
+    """
+    anfrage_link = '<a href="#anfrage" class="bn-textlink" data-i18n="b.anfrage">Anfrage senden</a>'
+    paket_link = '<a href="#paket" class="bn-textlink" data-i18n="b.paket.mehr">Was im Paket steckt</a>'
+    if q and n.get("rechner") and not ctx.get("bald"):
+        key = "b.einrichten" if ctx.get("start_modus") == "sofort" else "b.konfigurieren"
+        text = t.setze(key, allg[key])
+        href = "%s?branche=%s" % (KONFIGURATOR, slug)
+        knopf = '<a href="%s" class="btn-p%%s" data-i18n="%s" data-konfigurator="%s">%s</a>' % (href, key, slug, text)
+        return {"held": (knopf % ' bn-haupt" id="bn-haupt') + anfrage_link + paket_link,
+                "paket": (knopf % "") + " ",
+                "leiste": knopf % " bn-leiste-knopf"}
+    if q and n.get("rechner") and ctx.get("bald"):
+        text = t.setze("b.vormerken", allg["b.vormerken"])
+        knopf = '<a href="#anfrage" class="btn-p%%s" data-i18n="b.vormerken">%s</a>' % text
+        return {"held": (knopf % ' bn-haupt" id="bn-haupt') + paket_link, "paket": (knopf % "") + " ",
+                "leiste": knopf % " bn-leiste-knopf"}
+    knopf = '<a href="#anfrage" class="btn-p%s" data-i18n="b.anfrage">Anfrage senden</a>'
+    return {"held": (knopf % ' bn-haupt" id="bn-haupt') + paket_link, "paket": "", "leiste": knopf % " bn-leiste-knopf"}
+
+
+def chf_ganz(franken):
+    # «CHF 1'140» wie katalog.chf, für Beträge aus dem Rechner (ganze Franken)
+    return "CHF " + "{:,}".format(int(round(franken))).replace(",", "'")
+
+
+RECHNER_GRENZEN = {"stunden_monat": (0.5, 80), "stundensatz": (30, 250)}
+
+
+def pruefe_rechner(slug, r):
+    """Werte des Rechners vorhanden und plausibel (auch für pruefe_branchen.py)."""
+    fehler = []
+    if not isinstance(r, dict):
+        return ["rechner fehlt"]
+    for k, (lo, hi) in RECHNER_GRENZEN.items():
+        w = r.get(k)
+        if not isinstance(w, (int, float)) or isinstance(w, bool) or not lo <= w <= hi:
+            fehler.append("rechner.%s fehlt oder ausserhalb %s bis %s" % (k, lo, hi))
+    for s in ("de",) + SPRACHEN:
+        if not (r.get("taetigkeit") or {}).get(s):
+            fehler.append("rechner.taetigkeit.%s fehlt" % s)
+    return fehler
+
+
+def rechner_html(t, n, q, ctx, allg, preiszeile, paket_name, mwst):
+    """Mini-Rechner «Was kostet Sie das heute?»: Stunden × Stundensatz pro Monat neben dem kleinsten Monatspreis des Pakets.
+
+    Ohne JavaScript steht das Beispiel fertig gerechnet da; assets/branche.js rechnet bei Eingabe neu (nur Zahlen,
+    die Texte bleiben übersetzbar). Der Paketpreis kommt aus dem Katalog (ctx["preis_rappen"]), nie von Hand."""
+    r = n.get("rechner")
+    if not (q and r):
+        return ""
+    fehler = pruefe_rechner(n.get("slug", ""), r)
+    if fehler:
+        raise SystemExit("%s: %s" % (DATEI, "; ".join(fehler)))
+    heute = r["stunden_monat"] * r["stundensatz"]
+    preis = ctx["preis_rappen"] / 100
+    mehr = heute > preis
+
+    def zahl(w):
+        return ("%g" % w)
+    return ('<section id="rechner" class="bn-rechner" aria-labelledby="bn-rechner-titel" data-rechner data-preis-rappen="%d">\n'
+            '  <span class="bn-label" data-i18n="b.rechner.label">%s</span>\n'
+            '  <h2 id="bn-rechner-titel" data-i18n="b.rechner.titel">%s</h2>\n'
+            '  <p class="bn-lead"><span data-i18n="b.rechner.taetigkeit">%s</span> <span data-i18n="bn.rechner.taetigkeit">%s</span></p>\n'
+            '  <div class="bn-r-form">\n'
+            '    <p class="bn-r-feld"><label for="bn-r-stunden" data-i18n="b.rechner.stunden">%s</label>'
+            '<input id="bn-r-stunden" type="number" inputmode="decimal" min="0" max="400" step="0.5" value="%s" data-r="stunden"></p>\n'
+            '    <p class="bn-r-feld"><label for="bn-r-satz" data-i18n="b.rechner.satz">%s</label>'
+            '<input id="bn-r-satz" type="number" inputmode="decimal" min="0" max="1000" step="5" value="%s" data-r="satz"></p>\n'
+            '  </div>\n'
+            '  <div class="bn-r-ergebnis" aria-live="polite" aria-atomic="true">\n'
+            '    <p class="bn-r-zeile"><span data-i18n="b.rechner.heute">%s</span> <strong data-r="heute">%s</strong> '
+            '<span data-i18n="b.rechner.monat">%s</span></p>\n'
+            '    <p class="bn-r-zeile"><span data-i18n="b.paket">Paket</span> «<span data-i18n="bn.paket_name">%s</span>»: '
+            '<span class="bn-r-preis" data-i18n-html="b.preiszeile">%s</span></p>\n'
+            '    <p class="bn-r-fazit" data-r="mehr"%s data-i18n="b.rechner.mehr">%s</p>\n'
+            '    <p class="bn-r-fazit" data-r="weniger"%s data-i18n="b.rechner.weniger">%s</p>\n'
+            '  </div>\n'
+            '  <p class="bn-klein"><span data-i18n="b.rechner.hinweis">%s</span> <span data-i18n="b.mwst">%s</span></p>\n'
+            '</section>\n\n'
+            % (ctx["preis_rappen"], html.escape(allg["b.rechner.label"]["de"]), html.escape(allg["b.rechner.titel"]["de"]),
+               html.escape(allg["b.rechner.taetigkeit"]["de"]), t.setze("bn.rechner.taetigkeit", r["taetigkeit"]),
+               html.escape(allg["b.rechner.stunden"]["de"]), zahl(r["stunden_monat"]),
+               html.escape(allg["b.rechner.satz"]["de"]), zahl(r["stundensatz"]),
+               html.escape(allg["b.rechner.heute"]["de"]), chf_ganz(heute), html.escape(allg["b.rechner.monat"]["de"]),
+               paket_name, preiszeile, "" if mehr else " hidden", html.escape(allg["b.rechner.mehr"]["de"]),
+               " hidden" if mehr else "", html.escape(allg["b.rechner.weniger"]["de"]),
+               html.escape(allg["b.rechner.hinweis"]["de"]), mwst))
+
+
 def baue(b, n, allg, ctx):
     """b: Eintrag aus branchen.json, n: Block aus branchen_neu.json, allg: Block «allgemein», ctx: Werte aus build.py."""
     slug = b["slug"]
@@ -132,9 +285,12 @@ def baue(b, n, allg, ctx):
     allg = dict(allg, **n.get("allgemein", {}))
     t = Texte()
     for key, werte in allg.items():
-        if key in ("b.preiszeile", "b.preiszeile.bald", "b.leiste", "b.ka.stand", "b.langtext.hinweis", "b.weitere.ab", "b.weitere.ab.bald") or key.startswith("b.testlauf."):
+        if key in ("b.preiszeile", "b.preiszeile.bald", "b.leiste", "b.ka.stand", "b.langtext.hinweis", "b.weitere.ab", "b.weitere.ab.bald",
+                   "b.mwst") or key.startswith("b.testlauf."):
             continue
         t.setze(key, werte, roh=True)
+    # MWST-Hinweis wörtlich aus dem Katalog (E-59), übersetzt über katalog.py; steht bei jedem Preis der Seite
+    mwst = t.setze("b.mwst", ctx["mwst"]) if ctx.get("mwst") else html.escape(allg["b.mwst"]["de"])
     # Preis nur aus dem Katalog (build.py branchen_preis: Paket und kleinster Monatspreis); kein Testlauf, keine Einrichtung
     q, monat = ctx["preis"] or (None, None)
     if q:
@@ -158,7 +314,7 @@ def baue(b, n, allg, ctx):
     pruefe_quelle(slug, "Kurzantwort", n["kurzantwort"], b["kurzantwort"])
     if b.get("schweiz"):
         pruefe_quelle(slug, "Schweiz-Text", n["schweiz"], b["schweiz"])
-    if v2:
+    if v2 and not b.get("nur_json"):
         pruefe_quelle(slug, "Preistext", {"de_quelle": n["preis_text"].get("de_quelle", "").replace("%(monat)s", monat or "")}, ctx["preis_text"])
     if [f.get("de_quelle") for f in n["faq"]] != [f["frage"] for f in b["faq"]]:
         raise SystemExit("%s %s: FAQ in branchen.json geändert, bitte FR/IT/EN nachziehen" % (DATEI, slug))
@@ -173,14 +329,16 @@ def baue(b, n, allg, ctx):
     fluss = fluss_html(t, "bn.fluss", [(s["titel"], s["text"]) for s in n["fluss"]["schritte"]],
                        aria=html.escape(n["fluss"]["aria"]["de"]))
     paket_name = t.setze("bn.paket_name", n["paket_name"])
+    aktion = aktion_knopf(t, slug, q, ctx, n, allg)
     paket_kurz = ('    <div class="bn-paket-kurz">\n'
                   '      <p class="bn-paket-titel"><span data-i18n="b.paket">Paket</span> «<span data-i18n="bn.paket_name">%s</span>»</p>\n'
                   '      <p class="bn-preis" data-i18n-html="b.preiszeile">%s</p>\n'
                   '%s%s'
-                  '      <p class="bn-aktion"><a href="#anfrage" class="btn-p bn-haupt" id="bn-haupt" data-i18n="b.anfrage">Anfrage senden</a>'
-                  '<a href="#paket" class="bn-textlink" data-i18n="b.paket.mehr">Was im Paket steckt</a></p>\n'
+                  '      <p class="bn-aktion">%s</p>\n'
                   '    </div>' % (paket_name, preiszeile,
-                                 '      <p class="bn-laufzeit" data-i18n="b.laufzeit">%s</p>\n' % html.escape(allg["b.laufzeit"]["de"]) if q else "", testlauf))
+                                 '      <p class="bn-laufzeit"><span data-i18n="b.laufzeit">%s</span> <span data-i18n="b.mwst">%s</span></p>\n'
+                                 % (html.escape(allg["b.laufzeit"]["de"]), mwst) if q else "", testlauf,
+                                 aktion["held"]))
 
     # Nutzenkarten (genau drei; Fachwort mit einer Zeile Erklärung)
     if len(n["karten"]) != 3:
@@ -224,12 +382,12 @@ def baue(b, n, allg, ctx):
              '      <p class="bn-paket-titel"><span data-i18n="b.paket">Paket</span> «<span data-i18n="bn.paket_name">%s</span>»</p>\n'
              '      <p class="bn-preis" data-i18n-html="b.preiszeile">%s</p>\n'
              '%s%s'
-             '      <p><a class="bn-textlink" href="%s" data-i18n="bn.paket_link">%s</a></p>\n'
+             '      <p class="bn-aktion">%s<a class="bn-textlink" href="%s" data-i18n="bn.paket_link">%s</a></p>\n'
              '    </div>\n    <ul class="bn-leistungen">\n%s\n    </ul>\n  </div>'
              % (t.setze("bn.paket_titel", n["paket_titel"]), paket_name, preiszeile,
                 '      <p class="bn-laufzeit"><span data-i18n="b.laufzeit">%s</span> <span data-i18n="b.mwst">%s</span></p>\n'
-                % (html.escape(allg["b.laufzeit"]["de"]), html.escape(allg["b.mwst"]["de"])) if q else "", testlauf,
-                q["pfad"] if q else n["paket_pfad"], t.setze("bn.paket_link", n["paket_link"]), leistungen))
+                % (html.escape(allg["b.laufzeit"]["de"]), mwst) if q else "", testlauf,
+                aktion["paket"], q["pfad"] if q else n["paket_pfad"], t.setze("bn.paket_link", n["paket_link"]), leistungen))
     weitere = []
     for s in n["weitere"]:
         p = ctx["nach_slug"][s]
@@ -252,9 +410,10 @@ def baue(b, n, allg, ctx):
     kurzantwort = ('  <div class="kurzantwort bn-kurz" id="kurz-gesagt">\n    <p class="ka-titel" data-i18n="b.ka.titel">Kurz gesagt</p>\n'
                    '    <p class="ka-text" data-i18n="bn.ka">%s</p>\n'
                    '    <p class="ka-preis"><strong data-i18n="b.ka.preis">Was es mit Meyssens kostet:</strong> <span data-i18n="bn.ka.preis">%s</span> '
-                   '<a href="/preise/" data-i18n="b.ka.alle">Alle Preise ansehen</a></p>\n'
+                   '%s<a href="/preise/" data-i18n="b.ka.alle">Alle Preise ansehen</a></p>\n'
                    '    <p class="ka-stand" data-i18n-html="b.ka.stand">%s</p>\n  </div>'
-                   % (html.escape(b["kurzantwort"]), html.escape(ctx["preis_text"]), stand))
+                   % (html.escape(b["kurzantwort"]), html.escape(ctx["preis_text"]),
+                      '<span data-i18n="b.mwst">%s</span> ' % mwst if q else "", stand))
     if b.get("schweiz"):
         t.nur_uebersetzung("bn.schweiz", n["schweiz"])
     schweiz = ('  <p class="bn-schweiz"><strong data-i18n="b.schweiz">In der Schweiz:</strong> <span data-i18n="bn.schweiz">%s</span></p>\n'
@@ -315,6 +474,8 @@ def baue(b, n, allg, ctx):
         "anfrage": anfrage,
         "paket_name": paket_name,
         "leiste": leiste,
+        "leiste_knopf": aktion["leiste"],
+        "rechner": rechner_html(t, n, q, ctx, allg, preiszeile, paket_name, mwst),
         "sprachen_js": sprachen_js,
     })
     meta = {s: {k: v.replace("%(monat)s", monat or "") for k, v in n["meta"][s].items()} for s in SPRACHEN}

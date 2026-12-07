@@ -1,5 +1,20 @@
 {
  "aufbau": 2,
+ "paket": "mahnwesen",
+ "argument": {
+  "de": "persönliches Nachfassen statt nur Automatik: Jede Erinnerung und Mahnung liegt als Entwurf vor, Sie passen sie bei Bedarf an und geben sie frei; bezahlte Rechnungen fallen von selbst aus dem Mahnlauf"
+ },
+ "rechner": {
+  "stunden_monat": 6,
+  "stundensatz": 80,
+  "taetigkeit": {
+   "de": "Offene Rechnungen prüfen, Zahlungen abgleichen, Erinnerungen und Mahnungen schreiben",
+   "fr": "Contrôler les factures ouvertes, rapprocher les paiements, rédiger rappels et sommations",
+   "it": "Controllare le fatture aperte, abbinare i pagamenti, scrivere promemoria e solleciti",
+   "en": "Checking open invoices, matching payments, writing reminders and dunning letters"
+  }
+ },
+ "icon": "<path d=\"M3 18.5h18\"/><path d=\"M5 18.5V16a7 7 0 0 1 14 0v2.5\"/><path d=\"M10 9.4V6.5h4v2.9\"/><path d=\"M8.5 18.5v-3M15.5 18.5v-3\"/>",
  "allgemein": {
   "b.anfrage.lead": {
    "de": "Schreiben Sie uns, welche Bau- oder Buchhaltungssoftware Sie nutzen und was Sie heute von Hand machen. Wir antworten per E-Mail mit einem Vorschlag. Die Anfrage ist unverbindlich.",

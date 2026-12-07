@@ -854,8 +854,10 @@ for url in neue:
             fehler.append("%s: «Kurz gesagt» steht nicht direkt unter dem ersten Bildschirm" % url)
     if len(re.findall(r'<a href="#[a-z-]+"', zwischen(text, '<div class="bn-sprung"', "</div>"))) != 3:
         fehler.append("%s: nicht genau drei Anker" % url)
-    if 'id="bn-leiste"' not in text or 'href="#anfrage"' not in zwischen(text, 'id="bn-leiste"', "</div>"):
-        fehler.append("%s: klebende Leiste mit Anfrage fehlt" % url)
+    # Funnel (07.12.2026): Leiste mit Anfrage, Vormerken (Paket «bald») oder Konfigurator mit Vorwahl der Branche
+    leiste_ = zwischen(text, 'id="bn-leiste"', "</div>") if 'id="bn-leiste"' in text else ""
+    if 'href="#anfrage"' not in leiste_ and 'href="/konfigurator/?branche=%s"' % slug not in leiste_:
+        fehler.append("%s: klebende Leiste mit Anfrage oder Konfigurator fehlt" % url)
     if len(re.findall(r'<div class="bn-karte">', text)) != 3:
         fehler.append("%s: nicht genau drei Nutzenkarten" % url)
     if text.count('class="angebot') or "Passende Produkte" in text:
@@ -886,7 +888,7 @@ import katalog as KT
 PREIS_WAECHTER = {
     "/branchen/garagen/": "wartung", "/branchen/sanitaer-heizung/": "wartung", "/wartung-service/": "wartung",
     "/branchen/treuhaender/": "unterlagen", "/unterlagen-einfordern/": "unterlagen",
-    "/branchen/architekturbueros/": "anfragen", "/anfragen/": "anfragen",
+    "/branchen/architekturbueros/": "offerten", "/anfragen/": "anfragen",
     "/branchen/bauunternehmen/": "mahnwesen", "/mahnwesen/": "mahnwesen",
 }
 for url, bid in PREIS_WAECHTER.items():
@@ -909,8 +911,9 @@ for url in ("/mahnwesen/", "/anfragen/", "/wartung-service/", "/unterlagen-einfo
 if "bald verfügbar" not in seiten.get("/unterlagen-einfordern/", ("",))[0].lower():
     fehler.append("/unterlagen-einfordern/: «bald verfügbar» fehlt (Status bald im Katalog)")
 of = seiten.get("/offerten-nachfassen/", ("",))[0]
-if "Noch nicht im Konfigurator; Anfrage per Mail" not in of or re.search(r"CHF \d", of[of.find("<main"):of.find("</main>")]):
-    fehler.append("/offerten-nachfassen/: nicht «Noch nicht im Konfigurator; Anfrage per Mail» oder noch mit Preis")
+# Katalog v2026-12-07.9: Offerten nachfassen ist eigener Baustein mit Status «bald» (vorher nicht im Katalog)
+if "bald verfügbar" not in of.lower() or KT.chf(KT.ab_monat("offerten")) not in of:
+    fehler.append("/offerten-nachfassen/: nicht als «bald verfügbar» mit Katalogpreis gekennzeichnet")
 pr = seiten["/preise/"][0]
 for b in KT.bausteine():
     for _, _, rp in KT.staffeln(b["id"]):
@@ -946,7 +949,7 @@ PREIS_SATZ = re.compile(r"pro Monat|im Monat|par mois|al mese|per month|monatlic
 KATALOG_BETRAEGE = KT.betraege()
 GANZE_SEITE = ("/preise/", "/konfigurator/", "/gemeinden/", "/hilfe/", "/agb/", "/datenschutz/", "/avv/")
 ALT_BEGRIFF = re.compile(r"Mindestlaufzeit|Testlauf|\bkostenlos\w*|\bgratis\b|\bPilot\w*|Einrichtung ab CHF 1['’]500|Einrichtung ab CHF 3['’]500|"
-                         r"Einrichtung ab CHF 4['’]500|verbindliche[nr]? Preis nach|Preis nach Gespräch|30 Tage Rückerstattung|Laufzeit 12 Monate", re.I)
+                         r"Einrichtung ab CHF 4['’]500|\binkl\.? ?MWST|inklusive MWST|inkl\.? Mehrwertsteuer|verbindliche[nr]? Preis nach|Preis nach Gespräch|30 Tage Rückerstattung|Laufzeit 12 Monate", re.I)
 STANDORT = re.compile(r"in der Schweiz gehostet|gehostet in der Schweiz|Hosting in der Schweiz|Hosting in Zürich|Rechenzentrum|Datenhaltung in der Schweiz|"
                       r"Server in der Schweiz|Daten in der Schweiz|hébergement en Suisse|hébergé en Suisse|hosting in Svizzera|hosted in Switzerland", re.I)
 # Einzige Ausnahme Standort: Datenschutzerklärung der Website zur Besucherstatistik (eigene VM, Rechtsangabe zur Website selbst)
@@ -974,6 +977,8 @@ for url, text in alle:
     teil = re.sub(r'<(figure|article) class="(?:bn-ablauf|bn-fluss|pk-ablauf|geraet|abl-|pf-item)[^"]*".*?</\1>', " ", teil, flags=re.S)
     # Langtext «Hintergrund» der Branchenseiten = Ratgeber-Fakten; FAQ ohne Preisfrage = Gesetzes- und Praxisfakten
     teil = re.sub(r'<section id="hintergrund".*?</section>', " ", teil, flags=re.S)
+    # Rechner «Was kostet Sie das heute?»: Stunden × Stundensatz der Leserin ist kein Preis von uns (Paketpreis bleibt geprüft)
+    teil = re.sub(r'<strong data-r="heute">[^<]*</strong>', " ", teil)
     teil = re.sub(r'<div class="(?:bn-frage|qa)">\s*<h3[^>]*>(?:(?!</h3>).)*</h3>.*?</div>',
                   lambda m: m.group(0) if re.search(r"kost|Preis|Abo|co[uû]t|prix|cost|price", m.group(0).split("</h3>")[0], re.I) else " ", teil, flags=re.S)
     roh = sichtbar_und_ld(re.sub(r'<script type="application/ld\+json">.*?</script>', " ", teil, flags=re.S))

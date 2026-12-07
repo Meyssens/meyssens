@@ -11,6 +11,12 @@ import html
 import re
 
 KONTAKT = "support@meyssens.ch"
+
+
+def _mwst_klausel():
+    # Klausel für den Fall der MWST-Pflicht wörtlich aus dem Katalog (E-60)
+    import katalog as KT
+    return KT.MWST_KLAUSEL
 STAND = "2026-12-07"
 NOINDEX = '<meta name="robots" content="noindex, follow">\n'
 APP_HINWEIS = ("Die App app.meyssens.ch ist noch nicht in Betrieb. Diese Seite beschreibt den geplanten Ablauf.")
@@ -95,7 +101,7 @@ HILFE = [
 # --- Rechts-Entwürfe (Markdown, bereinigt) -------------------------------------------------------------------------
 AGB_MD = """## 1. Anbieter und Geltung
 
-1.1 **Anbieter** ist Meyssens, Einzelunternehmen, Inhaber Lionel Nickelsen, Turnhallenstrasse 13, 4460 Gelterkinden, Schweiz, lionel@meyssens.ch («Meyssens»).
+1.1 **Anbieter** ist Meyssens, Lionel Nickelsen, Turnhallenstrasse 13, 4460 Gelterkinden, Schweiz, lionel@meyssens.ch («Meyssens»).
 
 1.2 Diese AGB gelten für alle Abos von Meyssens: Bausteine für Unternehmen und Beteiligungsplattformen für Gemeinden. Kundinnen und Kunden sind Unternehmen, Organisationen und Gemeinwesen, nicht Konsumentinnen und Konsumenten.
 
@@ -127,7 +133,7 @@ AGB_MD = """## 1. Anbieter und Geltung
 
 ## 5. Preise und Zahlung
 
-5.1 Die Preise sind Monatspreise in CHF. Meyssens ist nicht MWST-pflichtig. Es gibt keine Einrichtungsgebühr.
+5.1 Die Preise sind Monatspreise in CHF. Meyssens ist nicht MWST-pflichtig. {mwst_klausel} Es gibt keine Einrichtungsgebühr.
 
 5.2 Die Zahlung erfolgt monatlich im Voraus per Karte oder auf Monatsrechnung, zahlbar innert 10 Tagen.
 
@@ -184,7 +190,7 @@ DATENSCHUTZ_MD = """Diese Erklärung gilt für das Kundenkonto und die Bestellun
 
 ## Verantwortlich
 
-Meyssens, Einzelunternehmen, Inhaber Lionel Nickelsen, Turnhallenstrasse 13, 4460 Gelterkinden, Schweiz, lionel@meyssens.ch
+Meyssens, Lionel Nickelsen, Turnhallenstrasse 13, 4460 Gelterkinden, Schweiz, lionel@meyssens.ch
 
 ## Welche Daten wir bearbeiten
 
@@ -391,7 +397,7 @@ def erzeuge(gemeinsam, vorlage_seite, h):
               _hilfe_inhalt(abschnitte))
     for pfad, name, titel, beschreibung, h1, md in RECHT:
         inhalt = ('<section id="text">\n  <div class="artikel-text r">\n%s%s\n  </div>\n</section>\n'
-                  % (_hinweis(ENTWURF_HINWEIS), markdown(md)))
+                  % (_hinweis(ENTWURF_HINWEIS), markdown(md.replace("{mwst_klausel}", _mwst_klausel()))))
         seite((START, (name, pfad)), titel, beschreibung, "Entwurf, nicht in Kraft", h1,
               "Entwurf, nicht in Kraft. Gültig wird der Text erst nach Prüfung durch eine Fachperson und Freigabe.", inhalt)
     return pfade
