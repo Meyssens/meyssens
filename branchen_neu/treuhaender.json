@@ -2,10 +2,10 @@
  "aufbau": 2,
  "allgemein": {
   "b.anfrage.lead": {
-   "de": "Schreiben Sie uns, welche Buchhaltungs- oder Treuhandsoftware Sie nutzen und was Sie heute von Hand machen. Wir antworten per E-Mail mit einem Vorschlag und dem verbindlichen Preis. Die Anfrage ist unverbindlich.",
-   "fr": "Indiquez-nous le logiciel de comptabilité ou de fiduciaire que vous utilisez et ce que vous faites aujourd'hui à la main. Nous répondons par e-mail avec une proposition et le prix ferme. La demande est sans engagement.",
-   "it": "Ci scriva quale software di contabilità o per fiduciarie usa e cosa fa oggi a mano. Rispondiamo per e-mail con una proposta e il prezzo vincolante. La richiesta è senza impegno.",
-   "en": "Tell us which accounting or fiduciary software you use and what you do by hand today. We reply by e-mail with a proposal and the binding price. The enquiry is non-binding."
+   "de": "Schreiben Sie uns, welche Buchhaltungs- oder Treuhandsoftware Sie nutzen und was Sie heute von Hand machen. Wir antworten per E-Mail mit einem Vorschlag. Die Anfrage ist unverbindlich.",
+   "fr": "Indiquez-nous le logiciel de comptabilité ou de fiduciaire que vous utilisez et ce que vous faites aujourd'hui à la main. Nous répondons par e-mail avec une proposition. La demande est sans engagement.",
+   "it": "Ci scriva quale software di contabilità o per fiduciarie usa e cosa fa oggi a mano. Rispondiamo per e-mail con una proposta. La richiesta è senza impegno.",
+   "en": "Tell us which accounting or fiduciary software you use and what you do by hand today. We reply by e-mail with a proposal. The enquiry is non-binding."
   },
   "anf.org": {
    "de": "Büro",
@@ -17,15 +17,15 @@
  "meta": {
   "fr": {
    "title": "Fiduciaires : réclamer les documents des clients | Meyssens",
-   "desc": "Pour chaque client, la liste des documents manquants est prête, demandes et rappels en brouillon. Vous validez chaque message. Mise en place dès CHF 1'500."
+   "desc": "Pour chaque client, la liste des documents manquants est prête, demandes et rappels en brouillon. Vous validez chaque message. Dès %(monat)s par mois."
   },
   "it": {
    "title": "Fiduciarie: richiedere i documenti ai clienti | Meyssens",
-   "desc": "Per ogni cliente è pronto l'elenco dei documenti mancanti, richieste e promemoria sono in bozza. Lei approva ogni messaggio. Configurazione da CHF 1'500."
+   "desc": "Per ogni cliente è pronto l'elenco dei documenti mancanti, richieste e promemoria sono in bozza. Lei approva ogni messaggio. Da %(monat)s al mese."
   },
   "en": {
    "title": "Fiduciary firms: request client documents | Meyssens",
-   "desc": "For each client a list of missing documents is ready, with requests and reminders prepared as drafts. You approve every message. Setup from CHF 1,500."
+   "desc": "For each client a list of missing documents is ready, with requests and reminders prepared as drafts. You approve every message. From %(monat)s per month."
   }
  },
  "name": {
@@ -155,10 +155,10 @@
     "en": "Confidential and in your hands"
    },
    "text": {
-    "de": "Jede Nachricht ist zuerst ein Entwurf, Sie geben frei. Mandantendaten bearbeiten wir nach dem nDSG, mit Hosting in der Schweiz.",
-    "fr": "Chaque message est d'abord un brouillon, vous le validez. Nous traitons les données des clients selon la nLPD, avec hébergement en Suisse.",
-    "it": "Ogni messaggio è prima una bozza, Lei lo approva. Trattiamo i dati dei clienti secondo la nLPD, con hosting in Svizzera.",
-    "en": "Every message is a draft first, and you approve it. We process client data under the revised FADP, with hosting in Switzerland."
+    "de": "Jede Nachricht ist zuerst ein Entwurf, Sie geben frei. Mandantendaten bearbeiten wir nach dem nDSG, mit Vertrag zur Auftragsbearbeitung.",
+    "fr": "Chaque message est d'abord un brouillon, vous le validez. Nous traitons les données des clients selon la nLPD, avec un contrat de sous-traitance.",
+    "it": "Ogni messaggio è prima una bozza, Lei lo approva. Trattiamo i dati dei clienti secondo la nLPD, con un contratto di elaborazione su mandato.",
+    "en": "Every message is a draft first, and you approve it. We process client data under the revised FADP, with a data processing agreement."
    },
    "fachwort": {
     "de": "nDSG: das revidierte Schweizer Datenschutzgesetz.",
@@ -379,16 +379,16 @@
   "en": "With Meyssens, a fiduciary firm can organise its inbox with an e-mail assistant, keep clients informed via chatbot and newsletter, and automate deadline work: a deadline calendar per mandate, reminders about missing documents and a register of retention and deletion periods. All e-mails are created as drafts, nothing goes out without approval, and professional responsibility stays with the firm."
  },
  "preis_text": {
-  "de_quelle": "Passendes Paket «Unterlagen einfordern», damit Dossiers vor dem Termin vollständig sind: Fehlendes pro Mandant erkennen, freundlich anfordern und nachfassen, jede Nachricht als Entwurf zur Freigabe. Einrichtung ab CHF 1'500, Betrieb ab CHF 120 pro Monat, Mindestlaufzeit 3 Monate, danach monatlich kündbar. Testlauf 4 Wochen für CHF 600, bei Auftrag an die Einrichtung angerechnet. Weitere Bausteine nach Aufwand, Richtwert auf Anfrage.",
-  "fr": "Forfait adapté « Collecte des documents », pour que les dossiers soient complets avant le rendez-vous : repérer ce qui manque pour chaque client, le demander aimablement et relancer, chaque message sous forme de brouillon à valider. Mise en place dès %(einr)s, exploitation dès %(monat)s par mois, durée minimale de 3 mois, puis résiliable chaque mois. Essai de 4 semaines pour CHF 600, déduit de la mise en place en cas de commande. Autres modules selon l'effort, estimation sur demande.",
-  "it": "Pacchetto adatto «Richiesta dei documenti», perché i dossier siano completi prima dell'appuntamento: riconoscere ciò che manca per ogni cliente, richiederlo cortesemente e sollecitare, ogni messaggio come bozza da approvare. Configurazione da %(einr)s, esercizio da %(monat)s al mese, durata minima 3 mesi, poi disdicibile ogni mese. Prova di 4 settimane per CHF 600, in caso di incarico computata sulla configurazione. Altri moduli secondo l'impegno, valore indicativo su richiesta.",
-  "en": "Suitable package “Document requests”, so that files are complete before the appointment: spot what is missing for each client, request it in a friendly way and follow up, each message as a draft for approval. Setup from %(einr)s, running costs from %(monat)s per month, minimum term 3 months, then cancellable monthly. 4-week trial for CHF 600, credited against the setup if you place an order. Other building blocks priced by effort, guide price on request."
+  "de_quelle": "Passendes Paket «Unterlagen einfordern», damit Dossiers vor dem Termin vollständig sind: Fehlendes pro Mandant erkennen, freundlich anfordern und nachfassen, jede Nachricht als Entwurf zur Freigabe. Bald verfügbar, ab %(monat)s pro Monat, monatlich kündbar.",
+  "fr": "Forfait adapté « Collecte des documents », pour que les dossiers soient complets avant le rendez-vous : repérer ce qui manque pour chaque client, le demander aimablement et relancer, chaque message sous forme de brouillon à valider. Bientôt disponible, dès %(monat)s par mois, résiliable chaque mois.",
+  "it": "Pacchetto adatto «Richiesta dei documenti», perché i dossier siano completi prima dell'appuntamento: riconoscere ciò che manca per ogni cliente, richiederlo cortesemente e sollecitare, ogni messaggio come bozza da approvare. Presto disponibile, da %(monat)s al mese, disdicibile ogni mese.",
+  "en": "Suitable package “Document requests”, so that files are complete before the appointment: spot what is missing for each client, request it in a friendly way and follow up, each message as a draft for approval. Available soon, from %(monat)s per month, cancellable monthly."
  },
  "schweiz": {
-  "de_quelle": "Treuhandbüros in der Schweiz bearbeiten Mandantendaten nach dem nDSG, oft zusätzlich unter vertraglicher Verschwiegenheit. Für Personendaten gelten bei uns drei Bedingungen: Vertrag zur Auftragsbearbeitung, Hosting in der Schweiz und Datenminimierung.",
-  "fr": "En Suisse, les fiduciaires traitent les données de leurs clients selon la nLPD, souvent aussi sous une obligation contractuelle de confidentialité. Pour les données personnelles, trois conditions s'appliquent chez nous : contrat de sous-traitance, hébergement en Suisse et minimisation des données.",
-  "it": "In Svizzera le fiduciarie trattano i dati dei clienti secondo la nLPD, spesso anche con un obbligo contrattuale di riservatezza. Per i dati personali da noi valgono tre condizioni: contratto di elaborazione su mandato, hosting in Svizzera e minimizzazione dei dati.",
-  "en": "Fiduciary firms in Switzerland process client data under the revised FADP, often also under a contractual duty of confidentiality. For personal data we apply three conditions: a data processing agreement, hosting in Switzerland and data minimisation."
+  "de_quelle": "Treuhandbüros in der Schweiz bearbeiten Mandantendaten nach dem nDSG, oft zusätzlich unter vertraglicher Verschwiegenheit. Für Personendaten gelten bei uns zwei Bedingungen: Vertrag zur Auftragsbearbeitung und Datenminimierung.",
+  "fr": "En Suisse, les fiduciaires traitent les données de leurs clients selon la nLPD, souvent aussi sous une obligation contractuelle de confidentialité. Pour les données personnelles, deux conditions s'appliquent chez nous : contrat de sous-traitance et minimisation des données.",
+  "it": "In Svizzera le fiduciarie trattano i dati dei clienti secondo la nLPD, spesso anche con un obbligo contrattuale di riservatezza. Per i dati personali da noi valgono due condizioni: contratto di elaborazione su mandato e minimizzazione dei dati.",
+  "en": "Fiduciary firms in Switzerland process client data under the revised FADP, often also under a contractual duty of confidentiality. For personal data we apply two conditions: a data processing agreement and data minimisation."
  },
  "faq": [
   {
@@ -438,9 +438,9 @@
     "en": "What does automation cost for a fiduciary firm?"
    },
    "antwort": {
-    "fr": "Pour ce secteur, le forfait « Collecte des documents » convient : mise en place dès %(einr)s, exploitation dès %(monat)s par mois (durée minimale de 3 mois, puis résiliable chaque mois). Essai de 4 semaines pour CHF 600, déduit de la mise en place en cas de commande. Pour chaque client, la liste des documents manquants est prête, les demandes et les rappels sont créés comme brouillons à valider. Les autres modules ont un prix selon l'effort ; nous indiquons une estimation sur demande.",
-    "it": "Per questo settore è adatto il pacchetto «Richiesta dei documenti»: configurazione da %(einr)s, esercizio da %(monat)s al mese (durata minima 3 mesi, poi disdicibile ogni mese). Prova di 4 settimane per CHF 600, in caso di incarico computata sulla configurazione. Per ogni cliente è pronto l'elenco dei documenti mancanti, richieste e promemoria nascono come bozza da approvare. Gli altri moduli hanno un prezzo secondo l'impegno; indichiamo un valore indicativo su richiesta.",
-    "en": "For this industry the “Document requests” package fits: setup from %(einr)s, running costs from %(monat)s per month (minimum term 3 months, then cancellable monthly). 4-week trial for CHF 600, credited against the setup if you place an order. For each client the list of missing documents is ready, and requests and reminders are created as drafts for approval. Other building blocks are priced by effort; we give a guide price on request."
+    "fr": "Pour ce secteur, le forfait « Collecte des documents » convient : dès %(monat)s par mois, résiliable chaque mois, sans frais de mise en place. Pour chaque client, la liste des documents manquants est prête, les demandes et les rappels sont créés comme brouillons à valider. Le module sera bientôt disponible. Tous les prix mensuels figurent sur la page Prix.",
+    "it": "Per questo settore è adatto il pacchetto «Richiesta dei documenti»: da %(monat)s al mese, disdicibile ogni mese, senza costi di configurazione. Per ogni cliente è pronto l'elenco dei documenti mancanti, richieste e promemoria nascono come bozza da approvare. Il modulo sarà presto disponibile. Tutti i prezzi mensili si trovano nella pagina Prezzi.",
+    "en": "For this industry the “Document requests” package fits: from %(monat)s per month, cancellable monthly, with no setup fee. For each client the list of missing documents is ready, and requests and reminders are created as drafts for approval. The building block will be available soon. All monthly prices are on the Prices page."
    }
   },
   {

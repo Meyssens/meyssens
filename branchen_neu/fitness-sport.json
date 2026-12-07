@@ -2,10 +2,10 @@
  "aufbau": 2,
  "allgemein": {
   "b.anfrage.lead": {
-   "de": "Schreiben Sie uns, welche Mitgliederverwaltung oder Buchhaltung Sie nutzen, zum Beispiel bexio, und was Sie heute von Hand machen. Wir antworten per E-Mail mit einem Vorschlag und dem verbindlichen Preis. Die Anfrage ist unverbindlich.",
-   "fr": "Indiquez-nous quel logiciel de gestion des membres ou quelle comptabilité vous utilisez, par exemple bexio, et ce que vous faites aujourd'hui à la main. Nous répondons par e-mail avec une proposition et le prix ferme. La demande est sans engagement.",
-   "it": "Ci scriva quale gestione dei soci o quale contabilità usa, per esempio bexio, e cosa fa oggi a mano. Rispondiamo per e-mail con una proposta e il prezzo vincolante. La richiesta è senza impegno.",
-   "en": "Tell us which membership software or accounting software you use, for example bexio, and what you do by hand today. We reply by e-mail with a proposal and the binding price. The enquiry is non-binding."
+   "de": "Schreiben Sie uns, welche Mitgliederverwaltung oder Buchhaltung Sie nutzen, zum Beispiel bexio, und was Sie heute von Hand machen. Wir antworten per E-Mail mit einem Vorschlag. Die Anfrage ist unverbindlich.",
+   "fr": "Indiquez-nous quel logiciel de gestion des membres ou quelle comptabilité vous utilisez, par exemple bexio, et ce que vous faites aujourd'hui à la main. Nous répondons par e-mail avec une proposition. La demande est sans engagement.",
+   "it": "Ci scriva quale gestione dei soci o quale contabilità usa, per esempio bexio, e cosa fa oggi a mano. Rispondiamo per e-mail con una proposta. La richiesta è senza impegno.",
+   "en": "Tell us which membership software or accounting software you use, for example bexio, and what you do by hand today. We reply by e-mail with a proposal. The enquiry is non-binding."
   },
   "anf.org": {
    "de": "Studio / Sportschule",
@@ -17,15 +17,15 @@
  "meta": {
   "fr": {
    "title": "Fitness et sport : cotisations et justificatifs | Meyssens",
-   "desc": "Cotisations ouvertes : rappels en brouillon, vous validez, paiements rapprochés. Justificatif tarif 595 en complément. Mise en place dès CHF 3'500."
+   "desc": "Cotisations ouvertes : rappels en brouillon, vous validez, paiements rapprochés. Justificatif tarif 595 en complément. Dès %(monat)s par mois."
   },
   "it": {
    "title": "Fitness e sport: quote dei soci e attestati | Meyssens",
-   "desc": "Quote aperte: promemoria in bozza, Lei approva, i pagamenti vengono abbinati. In più l'attestato secondo la tariffa 595. Configurazione da CHF 3'500."
+   "desc": "Quote aperte: promemoria in bozza, Lei approva, i pagamenti vengono abbinati. In più l'attestato secondo la tariffa 595. Da %(monat)s al mese."
   },
   "en": {
    "title": "Fitness and sport: membership fees and receipts | Meyssens",
-   "desc": "Open membership fees followed up: reminders prepared as drafts, you approve, payments are matched. Tariff 595 receipts as an add-on. Setup from CHF 3,500."
+   "desc": "Open membership fees followed up: reminders as drafts, you approve, payments are matched. Tariff 595 receipts as an add-on. From %(monat)s per month."
   }
  },
  "name": {
@@ -390,16 +390,16 @@
   "en": "With Meyssens, gyms, course providers and sports schools can create health insurance receipts under tariff 595 in XML 5.0 format directly from their existing membership software or bexio, request missing details via a link and reach members by newsletter, surveys and chatbot. You approve the assignment of tariff codes and the sending of receipts. From 1 January 2027, the paper membership confirmation is no longer accepted."
  },
  "preis_text": {
-  "de_quelle": "Passendes Paket «Mahnwesen». Einrichtung ab CHF 3'500, Betrieb ab CHF 290 pro Monat, Mindestlaufzeit 3 Monate, danach monatlich kündbar. Testlauf 2 Monate für CHF 1'500, bei Auftrag an die Einrichtung angerechnet. Weitere Bausteine nach Aufwand, Richtwert auf Anfrage.",
-  "fr": "Forfait adapté « Gestion des rappels ». Mise en place dès %(einr)s, exploitation dès %(monat)s par mois, durée minimale de 3 mois, puis résiliable chaque mois. Phase d'essai de 2 mois pour CHF 1'500, imputée sur la mise en place en cas de mandat. Autres modules selon l'effort, estimation sur demande.",
-  "it": "Pacchetto adatto «Gestione dei solleciti». Configurazione da %(einr)s, esercizio da %(monat)s al mese, durata minima 3 mesi, poi disdicibile ogni mese. Fase di prova di 2 mesi per CHF 1'500, computata nella configurazione in caso di incarico. Altri moduli secondo l'impegno, valore indicativo su richiesta.",
-  "en": "Suitable package “Payment reminders”. Setup from %(einr)s, running costs from %(monat)s per month, minimum term 3 months, then cancellable monthly. Trial run of 2 months for CHF 1'500, credited against the setup if you go ahead. Other building blocks priced by effort, guide price on request."
+  "de_quelle": "Passendes Paket «Mahnwesen». Ab %(monat)s pro Monat, monatlich kündbar.",
+  "fr": "Forfait adapté « Gestion des rappels ». Dès %(monat)s par mois, résiliable chaque mois.",
+  "it": "Pacchetto adatto «Gestione dei solleciti». Da %(monat)s al mese, disdicibile ogni mese.",
+  "en": "Suitable package “Payment reminders”. From %(monat)s per month, cancellable monthly."
  },
  "schweiz": {
-  "de_quelle": "Mitgliederdaten sind Personendaten nach dem Datenschutzgesetz (DSG); die AHV-Nummer darf nur verwendet werden, wo es das Gesetz erlaubt. Für Personendaten gelten bei uns drei Bedingungen: Vertrag zur Auftragsbearbeitung, Hosting in der Schweiz und Datenminimierung.",
-  "fr": "Les données des membres sont des données personnelles au sens de la loi sur la protection des données (LPD) ; le numéro AVS ne peut être utilisé que là où la loi le permet. Pour les données personnelles, trois conditions s'appliquent chez nous : contrat de sous-traitance, hébergement en Suisse et minimisation des données.",
-  "it": "I dati dei soci sono dati personali secondo la legge sulla protezione dei dati (LPD); il numero AVS può essere utilizzato solo dove la legge lo consente. Per i dati personali da noi valgono tre condizioni: contratto di elaborazione su mandato, hosting in Svizzera e minimizzazione dei dati.",
-  "en": "Member data is personal data under the Data Protection Act (FADP); the AHV number may only be used where the law allows it. For personal data we apply three conditions: a data processing agreement, hosting in Switzerland and data minimisation."
+  "de_quelle": "Mitgliederdaten sind Personendaten nach dem Datenschutzgesetz (DSG); die AHV-Nummer darf nur verwendet werden, wo es das Gesetz erlaubt. Für Personendaten gelten bei uns zwei Bedingungen: Vertrag zur Auftragsbearbeitung und Datenminimierung.",
+  "fr": "Les données des membres sont des données personnelles au sens de la loi sur la protection des données (LPD) ; le numéro AVS ne peut être utilisé que là où la loi le permet. Pour les données personnelles, deux conditions s'appliquent chez nous : contrat de sous-traitance et minimisation des données.",
+  "it": "I dati dei soci sono dati personali secondo la legge sulla protezione dei dati (LPD); il numero AVS può essere utilizzato solo dove la legge lo consente. Per i dati personali da noi valgono due condizioni: contratto di elaborazione su mandato e minimizzazione dei dati.",
+  "en": "Member data is personal data under the Data Protection Act (FADP); the AHV number may only be used where the law allows it. For personal data we apply two conditions: a data processing agreement and data minimisation."
  },
  "faq": [
   {
@@ -449,9 +449,9 @@
     "en": "What does automation cost for a gym or a sports school?"
    },
    "antwort": {
-    "fr": "Pour ce secteur, le forfait « Gestion des rappels » convient : mise en place dès %(einr)s, exploitation dès %(monat)s par mois (durée minimale de 3 mois, puis résiliable chaque mois). Les autres modules ont un prix selon l'effort ; nous indiquons l'estimation sur demande.",
-    "it": "Per questo settore è adatto il pacchetto «Gestione dei solleciti»: configurazione da %(einr)s, esercizio da %(monat)s al mese (durata minima 3 mesi, poi disdicibile ogni mese). Gli altri moduli hanno un prezzo secondo l'impegno; il valore indicativo lo indichiamo su richiesta.",
-    "en": "The “Payment reminders” package suits this sector: setup from %(einr)s, running costs from %(monat)s per month (minimum term 3 months, then cancellable monthly). Other building blocks are priced by effort; we give the guide price on request."
+    "fr": "Pour ce secteur, le forfait « Gestion des rappels » convient : dès %(monat)s par mois, résiliable chaque mois, sans frais de mise en place. Tous les prix mensuels figurent sur la page Prix.",
+    "it": "Per questo settore è adatto il pacchetto «Gestione dei solleciti»: da %(monat)s al mese, disdicibile ogni mese, senza costi di configurazione. Tutti i prezzi mensili si trovano nella pagina Prezzi.",
+    "en": "The “Payment reminders” package suits this sector: from %(monat)s per month, cancellable monthly, with no setup fee. All monthly prices are on the Prices page."
    }
   },
   {
@@ -469,16 +469,10 @@
   }
  ],
  "weitere": [
-  "newsletter",
   "umfragen-abstimmungen",
   "website-chatbot"
  ],
  "weitere_namen": {
-  "newsletter": {
-   "fr": "Newsletter",
-   "it": "Newsletter",
-   "en": "Newsletter"
-  },
   "umfragen-abstimmungen": {
    "fr": "Sondages et votes",
    "it": "Sondaggi e votazioni",

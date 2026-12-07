@@ -17,7 +17,7 @@
   das Formular; genau 3 Ablauf-Ketten wie oben (Links auf Bausteinseite, Karte oder Anfrage), ein gemeinsames Formular
   mit Auswahl der Kette, fester Anfrage-Knopf, Ratgeber-Link, Regel, Hinweise, Prüfdatum, Wortzahl
 - Bausteinseiten (produkte.json mit Feld "branche"): Hinweise, Regel, Status, Einschätzung, bei Personendaten
-  Auftragsbearbeitung/Schweiz/Datenminimierung, kein ß, Wortzahl, Sitemap, verlinkt von Branchenseite und Übersicht
+  Auftragsbearbeitung/Datenminimierung, kein ß, Wortzahl, Sitemap, verlinkt von Branchenseite und Übersicht
 - Keine Platzhalter ({{...}}, [Status, TODO, Lorem) auf irgendeiner Seite
 - SEO (alle Seiten ausser /gemeinden/): Titel <= 60 Zeichen und eindeutig, Beschreibung <= 155 Zeichen mit
   Handlungsaufforderung und eindeutig, genau eine H1, keine übersprungene Überschriftenebene, Canonical, hreflang de-CH
@@ -510,7 +510,7 @@ for b in (b for b in branchen_daten if b.get("automatisierungen")):
     if 'href="/ratgeber/%s/"' % au["ratgeber"] not in teil:
         fehler.append("%s: Ratgeber-Link fehlt" % url)
     for muss in ["Automatisierungen für", regel, "keine Rechtsberatung", "zuletzt geprüft am " + datum(au["geprueft"]),
-                 "Einschätzung", "auf Anfrage", "keine Kunden und keine Referenzen", "Startempfehlung"] + list(BEDINGUNGEN[1:2]):
+                 "Einschätzung", "auf Anfrage", "keine Kunden und keine Referenzen", "Startempfehlung"]:
         if muss.lower() not in s:
             fehler.append("%s#automatisierung: fehlt: %s" % (url, muss))
     if "vertrag zur auftragsbearbeitung" not in s or "datenminimierung" not in s:
@@ -720,7 +720,7 @@ else:
     for x in ablaeufe["unternehmen"]:
         if '<a class="auto-karte r" href="#ablauf-%s">' % x["id"] not in seiten["/unternehmen/"][0]:
             fehler.append("/unternehmen/: Karte für Ablauf %s fehlt" % x["id"])
-    for muss in ("Sie erhalten einen verbindlichen Preis nach Aufwand", "Vertrag zur Auftragsbearbeitung",
+    for muss in ("Sie erhalten einen Richtwert nach Aufwand", "Vertrag zur Auftragsbearbeitung",
                  "Wo die Daten gespeichert werden, nennen wir Ihnen vor dem Start.", "nach Absprache an, wenn eine Schnittstelle besteht",
                  "keine Rechtsberatung", "Sie entscheiden:"):
         if muss not in u_ab:
@@ -763,7 +763,7 @@ for slug in ablaeufe["branchen"]:
     pruefe_beispiele(url, ab, 1)
     if 'href="/unternehmen/#ablaeufe"' not in ab:
         fehler.append("%s: Link auf /unternehmen/#ablaeufe fehlt" % url)
-    if "Preis nach Aufwand, Richtwert auf Anfrage; den verbindlichen Preis nennen wir vor dem Start." not in ab:
+    if "Preis nach Aufwand, Richtwert auf Anfrage." not in ab:
         fehler.append("%s: Preis-Hinweis im Mini-Beispiel fehlt" % url)
 
 # Erreichbarkeit: Breitensuche ab der Startseite über interne Links, höchstens 3 Klicks, keine verwaiste Seite
@@ -798,7 +798,7 @@ for url in geo_seiten:
     # neuer Aufbau der Branchenseiten (Auftrag Lionel 06.12.2026): Kurzantwort bewusst weiter unten
     if ("data-branche-neu=" not in text and text.find(k) > text.find("</h1>") + 40) or text.find("</h1>") < 0:
         fehler.append("%s: Kurzantwort nicht direkt unter dem H1" % url)
-    if not re.search(r"(CHF \d|Preis nach Aufwand)", k):
+    if not re.search(r"(CHF \d|Preis nach Aufwand|Anfrage per Mail)", k):
         fehler.append("%s: Preis als Text fehlt im Kasten" % url)
     if not re.search(r'Zuletzt aktualisiert am <time datetime="\d{4}-\d\d-\d\d">\d\d\.\d\d\.\d{4}</time>', k):
         fehler.append("%s: sichtbares Datum «zuletzt aktualisiert» fehlt" % url)
@@ -841,9 +841,12 @@ for url in neue:
         fehler.append("%s: erster Bildschirm nicht mit genau einem Hauptknopf" % url)
     if held.count('class="bn-s ') != 4 or "Beispiel mit erfundenen Daten" not in held:
         fehler.append("%s: Ablauf im ersten Bildschirm nicht mit 4 Stationen und Beispiel-Hinweis" % url)
-    if not ("Mindestlaufzeit 3 Monate" in held and re.search(r"CHF \d", held)) and \
+    # Katalog (07.12.2026): Paket mit «ab CHF X pro Monat» und Kennzeichnung, ohne Einrichtung und Laufzeit; ohne Paket «Preis nach Aufwand»
+    if not (re.search(r"ab <strong>CHF \d+</strong> pro Monat", held) and 'data-i18n="b.start"' in held) and \
             not ("Preis nach Aufwand" in held and "kurzantwort" in text and "Preis nach Aufwand" in zwischen(text, '<div class="kurzantwort', "</div>")):
-        fehler.append("%s: Paket mit Preis und Laufzeit (oder Preis nach Aufwand ohne Paket) fehlt im ersten Bildschirm" % url)
+        fehler.append("%s: Paket mit Monatspreis und Kennzeichnung (oder Preis nach Aufwand ohne Paket) fehlt im ersten Bildschirm" % url)
+    if re.search(r"Einrichtung ab|Mindestlaufzeit|Testlauf", held):
+        fehler.append("%s: erster Bildschirm mit Einrichtungsgebühr, Laufzeit oder Testlauf" % url)
     # Aufbau 2 (Auftrag Lionel 06.12.2026): «Kurz gesagt» direkt unter dem ersten Bildschirm; Garagen passt Lionel selbst an
     if slug != "garagen":
         nach_held = text[text.index("</section>", text.index('<section class="bn-held">')) + len("</section>"):].lstrip()
@@ -878,17 +881,173 @@ print("GEO geprüft: %d Seiten" % len(geo_seiten))
 for url, (text, _) in seiten.items():
     if re.search(r"Mindestlaufzeit (?:von )?12", text):
         fehler.append("%s: noch Mindestlaufzeit 12 Monate" % url)
-# Preise je Paket (Auftrag Lionel 07.12.2026): überall gleich, Seite -> (Einrichtung, Monat)
+# Preise je Baustein (Katalog, 07.12.2026): Seite -> Katalog-Baustein; der kleinste Monatspreis steht auf der Seite
+import katalog as KT
 PREIS_WAECHTER = {
-    "/branchen/garagen/": ("1&#x27;500", "190"), "/branchen/sanitaer-heizung/": ("1&#x27;500", "190"), "/wartung-service/": ("1&#x27;500", "190"),
-    "/branchen/treuhaender/": ("1&#x27;500", "120"), "/unterlagen-einfordern/": ("1&#x27;500", "120"),
-    "/branchen/architekturbueros/": ("1&#x27;500", "120"), "/offerten-nachfassen/": ("1&#x27;500", "120"),
-    "/branchen/bauunternehmen/": ("3&#x27;500", "290"), "/mahnwesen/": ("3&#x27;500", "290"),
+    "/branchen/garagen/": "wartung", "/branchen/sanitaer-heizung/": "wartung", "/wartung-service/": "wartung",
+    "/branchen/treuhaender/": "unterlagen", "/unterlagen-einfordern/": "unterlagen",
+    "/branchen/architekturbueros/": "anfragen", "/anfragen/": "anfragen",
+    "/branchen/bauunternehmen/": "mahnwesen", "/mahnwesen/": "mahnwesen",
 }
-for url, (einr, monat) in PREIS_WAECHTER.items():
-    t = seiten.get(url, ("",))[0]
-    if "CHF %s" % einr not in t or "CHF %s" % monat not in t:
-        fehler.append("%s: Preis nicht ab CHF %s / %s" % (url, einr.replace("&#x27;", "'"), monat))
+for url, bid in PREIS_WAECHTER.items():
+    t_ = seiten.get(url, ("",))[0]
+    if KT.chf(KT.ab_monat(bid)) not in t_:
+        fehler.append("%s: Monatspreis ab %s (Katalog %s) fehlt" % (url, KT.chf(KT.ab_monat(bid)), bid))
+for url in ("/mahnwesen/", "/anfragen/", "/wartung-service/", "/unterlagen-einfordern/"):
+    t_ = seiten.get(url, ("",))[0]
+    bid = PREIS_WAECHTER[url]
+    for _, _, rp in KT.staffeln(bid):
+        if KT.chf(rp) not in t_:
+            fehler.append("%s: Staffelpreis %s fehlt" % (url, KT.chf(rp)))
+    if KT.START["texte"][KT.start(bid)["modus"]].split(":")[0] not in t_:
+        fehler.append("%s: Kennzeichnung aus startbereitschaft.json fehlt" % url)
+    if "Zusammenstellen und Preis sehen" not in t_ or 'href="/konfigurator/"' not in t_:
+        fehler.append("%s: Knopf «Zusammenstellen und Preis sehen» fehlt" % url)
+    ld_ = " ".join(re.findall(r'<script type="application/ld\+json">(.*?)</script>', t_, flags=re.S))
+    if '"AggregateOffer"' not in ld_ or '"unitCode": "MON"' not in ld_ or '"lowPrice"' not in ld_ or '"highPrice"' not in ld_:
+        fehler.append("%s: JSON-LD ohne AggregateOffer mit Monatspreis je Staffel" % url)
+if "bald verfügbar" not in seiten.get("/unterlagen-einfordern/", ("",))[0].lower():
+    fehler.append("/unterlagen-einfordern/: «bald verfügbar» fehlt (Status bald im Katalog)")
+of = seiten.get("/offerten-nachfassen/", ("",))[0]
+if "Noch nicht im Konfigurator; Anfrage per Mail" not in of or re.search(r"CHF \d", of[of.find("<main"):of.find("</main>")]):
+    fehler.append("/offerten-nachfassen/: nicht «Noch nicht im Konfigurator; Anfrage per Mail» oder noch mit Preis")
+pr = seiten["/preise/"][0]
+for b in KT.bausteine():
+    for _, _, rp in KT.staffeln(b["id"]):
+        if KT.chf(rp) not in pr:
+            fehler.append("/preise/: %s %s fehlt" % (b["name"], KT.chf(rp)))
+    if KT.bald(b["id"]) and b["name"] + ", bald verfügbar" not in html.unescape(pr):
+        fehler.append("/preise/: %s nicht als bald verfügbar gekennzeichnet" % b["name"])
+for g in KT.gemeinde_pakete():
+    for url in ("/preise/", "/gemeinden/"):
+        if KT.chf(g["preis_monat_rappen"]) not in seiten[url][0]:
+            fehler.append("%s: Gemeindepreis %s fehlt" % (url, KT.chf(g["preis_monat_rappen"])))
+for muss in (KT.buendel_text(), KT.jahres_text(), KT.einrichtung_text("unternehmen"), "Zusammenstellen und Preis sehen"):
+    if muss not in html.unescape(pr):
+        fehler.append("/preise/: «%s» fehlt" % muss)
+# Kennzeichnung bei jedem Baustein (Paketseiten, Branchenseiten mit Paket, /preise/) nur aus startbereitschaft.json
+for url, (text, _) in seiten.items():
+    if "data-branche-neu=" in text and 'data-i18n="b.start"' in text:
+        m = re.search(r'data-i18n="b.start">([^<]*)<', text)
+        if not m or html.unescape(m.group(1)) not in [KT.START["texte"][e["modus"]].replace("{werktage}", str(e.get("werktage") or e.get("werktage_auftrag")))
+                                                      for e in KT.START["bausteine"].values()]:
+            fehler.append("%s: Kennzeichnung nicht aus startbereitschaft.json" % url)
+if sichtbar_text(pr).count("sofort startbereit:") + sichtbar_text(pr).count("wir richten ein:") < len(KT.bausteine()) + 2:
+    fehler.append("/preise/: Kennzeichnung nicht bei jedem Baustein und der Gemeinde")
+
+# Neues Preismodell (Auftrag web/Lionel 07.12.2026): jeder CHF-Betrag in Preis-Zusammenhang kommt im Katalog vor; keine alten Begriffe;
+# kein Serverstandort. Ausnahmen der Betragsprüfung, mit Grund:
+#   /auftragserfassung/ (nicht im Katalog, Preise unverändert), /ratgeber/ (Gesetzes- und Praxisfakten wie Bussen und Schwellenwerte),
+#   /werkzeuge/ (Rechenbeispiele der Werkzeuge), Beispiele mit erfundenen Daten (Rechnungsbeträge in Abläufen) und Gesetzesfakten in
+#   Branchen-FAQ: dort steht der Betrag nicht in einem Preissatz (siehe PREIS_SATZ).
+AUSNAHMEN_BETRAG = ("/auftragserfassung/", "/ratgeber/", "/werkzeuge/", "/vorschau-")
+BETRAG = re.compile(r"CHF\s?(\d{1,3}(?:['’\u2009 ]\d{3})*|\d+)(?:\.(\d{2}))?")
+PREIS_SATZ = re.compile(r"pro Monat|im Monat|par mois|al mese|per month|monatlich|Monatspreis|Monatsabo|einmalig|Einrichtung|ab CHF|kostet|Preis|Bündelrabatt|Jahreszahlung", re.I)
+KATALOG_BETRAEGE = KT.betraege()
+GANZE_SEITE = ("/preise/", "/konfigurator/", "/gemeinden/", "/hilfe/", "/agb/", "/datenschutz/", "/avv/")
+ALT_BEGRIFF = re.compile(r"Mindestlaufzeit|Testlauf|\bkostenlos\w*|\bgratis\b|\bPilot\w*|Einrichtung ab CHF 1['’]500|Einrichtung ab CHF 3['’]500|"
+                         r"Einrichtung ab CHF 4['’]500|verbindliche[nr]? Preis nach|Preis nach Gespräch|30 Tage Rückerstattung|Laufzeit 12 Monate", re.I)
+STANDORT = re.compile(r"in der Schweiz gehostet|gehostet in der Schweiz|Hosting in der Schweiz|Hosting in Zürich|Rechenzentrum|Datenhaltung in der Schweiz|"
+                      r"Server in der Schweiz|Daten in der Schweiz|hébergement en Suisse|hébergé en Suisse|hosting in Svizzera|hosted in Switzerland", re.I)
+# Einzige Ausnahme Standort: Datenschutzerklärung der Website zur Besucherstatistik (eigene VM, Rechtsangabe zur Website selbst)
+STANDORT_ERLAUBT = ("virtuelle Maschine bei Google Cloud im Rechenzentrum Zürich", "machine virtuelle", "macchina virtuale", "virtual machine")
+STANDORT_ORDNER_AUS = ("/ratgeber/",)  # Ratgeber: Rat an Leser («Prüfen Sie, wo die Daten gehostet werden»), keine Aussage über uns
+
+
+def sichtbar_und_ld(t):
+    t = re.sub(r"<script(?![^>]*ld\+json)[^>]*>.*?</script>|<style.*?</style>|<!--.*?-->", " ", t, flags=re.S)
+    return html.unescape(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", t)))
+
+
+def betrag_rappen(m):
+    return int(re.sub(r"\D", "", m.group(1))) * 100 + int(m.group(2) or 0)
+
+
+alle = list((u, t) for u, (t, _) in seiten.items()) + list(sprachseiten.items())
+for url, text in alle:
+    de = re.sub(r"^/(fr|it|en)/", "/", url)
+    if de.startswith(AUSNAHMEN_BETRAG):
+        continue
+    body = text[text.find("<body"):]
+    teil = body[body.find("<main"):body.find("</main>")] if "<main" in body else body
+    # Beispiele mit erfundenen Daten (Abläufe, Geräte, Beispielrechnungen) zählen nicht als Preisangabe
+    teil = re.sub(r'<(figure|article) class="(?:bn-ablauf|bn-fluss|pk-ablauf|geraet|abl-|pf-item)[^"]*".*?</\1>', " ", teil, flags=re.S)
+    # Langtext «Hintergrund» der Branchenseiten = Ratgeber-Fakten; FAQ ohne Preisfrage = Gesetzes- und Praxisfakten
+    teil = re.sub(r'<section id="hintergrund".*?</section>', " ", teil, flags=re.S)
+    teil = re.sub(r'<div class="(?:bn-frage|qa)">\s*<h3[^>]*>(?:(?!</h3>).)*</h3>.*?</div>',
+                  lambda m: m.group(0) if re.search(r"kost|Preis|Abo|co[uû]t|prix|cost|price", m.group(0).split("</h3>")[0], re.I) else " ", teil, flags=re.S)
+    roh = sichtbar_und_ld(re.sub(r'<script type="application/ld\+json">.*?</script>', " ", teil, flags=re.S))
+    roh += " " + " ".join(re.findall(r'<meta name="description" content="([^"]*)"', text))
+    for satz in re.split(r"(?<=[.!?;])\s+", roh):
+        for m in BETRAG.finditer(satz):
+            if (de in GANZE_SEITE or de.startswith("/hilfe/") or PREIS_SATZ.search(satz)) and betrag_rappen(m) not in KATALOG_BETRAEGE:
+                fehler.append("%s: Betrag %s nicht im Katalog («%s»)" % (url, m.group(0), satz.strip()[:120]))
+    for ld_ in re.findall(r'<script type="application/ld\+json">(.*?)</script>', text, flags=re.S):
+        for pr_ in re.findall(r'"(?:price|lowPrice|highPrice)": ([\d.]+)', ld_):
+            if round(float(pr_) * 100) not in KATALOG_BETRAEGE:
+                fehler.append("%s: JSON-LD-Preis %s nicht im Katalog" % (url, pr_))
+        if '"EUR"' in ld_:
+            fehler.append("%s: JSON-LD mit EUR" % url)
+for url, text in alle + [("/404.html", (ROOT / "404.html").read_text(encoding="utf-8"))]:
+    sicht = sichtbar_und_ld(text)
+    for m in ALT_BEGRIFF.finditer(sicht):
+        if not re.sub(r"^/(fr|it|en)/", "/", url).startswith(("/vorschau-",)):
+            fehler.append("%s: alter Begriff «%s» («%s»)" % (url, m.group(0), sicht[max(0, m.start() - 50):m.end() + 40].strip()))
+    if not re.sub(r"^/(fr|it|en)/", "/", url).startswith(STANDORT_ORDNER_AUS):
+        sicht = sichtbar_und_ld(re.sub(r'<section id="hintergrund".*?</section>', " ", text, flags=re.S))
+        for m in STANDORT.finditer(sicht):
+            umgebung = sicht[max(0, m.start() - 160):m.end() + 40]
+            if not any(x in umgebung for x in STANDORT_ERLAUBT):
+                fehler.append("%s: Serverstandort «%s» («%s»)" % (url, m.group(0), umgebung[100:].strip()))
+for datei in ["llms.txt"] + ["assets/%s" % d.name for d in sorted((ROOT / "assets").glob("*-sprachen.js"))]:
+    inhalt = (ROOT / datei).read_text(encoding="utf-8")
+    if datei.endswith(".js"):
+        inhalt = re.sub(r"/\*.*?\*/|^\s*//.*$", " ", inhalt, flags=re.S | re.M)  # Kommentare sind unsichtbar
+        inhalt = re.sub(r'"[^"\n]*"\s*:|#pilot\b|\.pilot\b', " ", inhalt)  # Schlüssel und Anker sind unsichtbar
+    for m in ALT_BEGRIFF.finditer(inhalt):
+        fehler.append("%s: alter Begriff «%s»" % (datei, m.group(0)))
+    for m in STANDORT.finditer(inhalt):
+        if not any(x in inhalt[max(0, m.start() - 160):m.end() + 40] for x in STANDORT_ERLAUBT):
+            fehler.append("%s: Serverstandort «%s»" % (datei, m.group(0)))
+llms = (ROOT / "llms.txt").read_text(encoding="utf-8")
+for m in BETRAG.finditer(llms[:llms.find("## Hauptseiten")]):
+    zeile = llms[llms.rfind("\n", 0, m.start()):m.end()]
+    if "Auftragserfassung" not in llms[max(0, m.start() - 400):m.start()] and betrag_rappen(m) not in KATALOG_BETRAEGE:
+        fehler.append("llms.txt: Betrag %s nicht im Katalog" % m.group(0))
+if "/konfigurator/" in llms or "/hilfe/" in llms or "/agb/" in llms:
+    fehler.append("llms.txt: Entwurfsseiten (Konfigurator, Hilfe, AGB) verlinkt")
+# Newsletter kein eigener Baustein: nicht unter «Weitere Bausteine» und ohne eigenen Preis
+for url, (text, _) in seiten.items():
+    w = re.search(r'<p class="bn-weitere">.*?</p>', text, flags=re.S)
+    if w and "/produkte/newsletter/" in w.group(0):
+        fehler.append("%s: Newsletter als weiterer Baustein" % url)
+nl = seiten.get("/produkte/newsletter/", ("",))[0]
+if "Teil der Bausteine Anfragen und Wartung und Service" not in nl or "Preis nach Aufwand" in nl:
+    fehler.append("/produkte/newsletter/: nicht als Teil der Bausteine Anfragen und Wartung und Service gekennzeichnet")
+# Konfigurator: IDs des Gerüsts (~/ms/saas/katalog/konfigurator_geruest/index.html), noindex, nicht in der Sitemap, Branchenliste
+kf = seiten.get("/konfigurator/", ("",))[0]
+for id_ in ("konfigurator", "teil-unternehmen", "h-bausteine", "branche", "bausteine", "teil-gemeinde", "h-gemeinde", "g-name", "g-einwohner",
+            "g-label", "einrichtung", "einrichtung-preis", "positionen", "meldung", "weiter", "betrieb-hinweis"):
+    if 'id="%s"' % id_ not in kf:
+        fehler.append("/konfigurator/: id «%s» des Gerüsts fehlt" % id_)
+for name in ('name="zielgruppe" value="unternehmen"', 'name="zielgruppe" value="gemeinde"', 'name="zahlweise" value="monat"', 'name="zahlweise" value="jahr"',
+             'data-app="https://app.meyssens.ch"', 'data-assets="/assets/"', "/assets/preis.js", "/assets/konfigurator.js", "/assets/konfigurator.css"):
+    if name not in kf:
+        fehler.append("/konfigurator/: «%s» fehlt" % name)
+if 'name="robots" content="noindex' not in kf or "/konfigurator/" in sitemap:
+    fehler.append("/konfigurator/: nicht noindex oder in der Sitemap")
+alle_branchen = sorted(re.findall(r'<option value="([a-z0-9-]+)">', kf))
+erwartet = sorted({u.split("/")[2] for u in seiten if re.fullmatch(r"/branchen/[^/]+/", u)})
+if alle_branchen != erwartet:
+    fehler.append("/konfigurator/: Branchenliste weicht von den Branchenseiten ab")
+if (ROOT / "assets" / "konfigurator.js").read_bytes() != (Path.home() / "ms/saas/katalog/konfigurator_geruest/konfigurator.js").read_bytes():
+    fehler.append("assets/konfigurator.js: nicht unverändert aus dem Gerüst")
+for url in ["/hilfe/", "/hilfe/konto/", "/hilfe/zahlung/", "/hilfe/kuendigung/", "/hilfe/export/", "/hilfe/postfach/", "/agb/", "/datenschutz/", "/avv/"]:
+    t_ = seiten.get(url, ("",))[0]
+    if 'name="robots" content="noindex' not in t_ or "<loc>https://meyssens.ch%s</loc>" % url in sitemap:
+        fehler.append("%s: fehlt, nicht noindex oder in der Sitemap" % url)
+    if url in ("/agb/", "/datenschutz/", "/avv/") and "Entwurf, nicht in Kraft" not in t_:
+        fehler.append("%s: Hinweis «Entwurf, nicht in Kraft» fehlt" % url)
 # Sprachfassungen /fr/, /it/, /en/ (07.12.2026): Sprache, canonical, hreflang auf alle Varianten, Titel/Beschreibung,
 # keine Angebotswörter, interne Links gültig, in der Sitemap; jede deutsche Seite mit Sprachwahl hat drei Fassungen
 HREF_SPRACHE = {"fr": "fr-CH", "it": "it-CH", "en": "en"}
@@ -949,8 +1108,6 @@ for url, (text, _) in seiten.items():
     for wort in ("Kilometerstand", "Werkstattplan", "Service-Erinnerungen", "CHF 2&#x27;400"):
         if wort in text:
             fehler.append("%s: «%s» noch vorhanden" % (url, wort.replace("&#x27;", "'")))
-if "Mindestlaufzeit 3 Monate" not in seiten["/preise/"][0]:
-    fehler.append("/preise/: Mindestlaufzeit 3 Monate fehlt")
 # Kein Google Analytics, kein Cookie-Banner (06.12.2026: nur Umami, cookielos)
 for url, (text, _) in seiten.items():
     for merkmal in ("googletagmanager", "gtag(", "dataLayer", "cookie-banner", "meyssens_cookie_consent"):

@@ -2,10 +2,10 @@
  "aufbau": 2,
  "allgemein": {
   "b.anfrage.lead": {
-   "de": "Schreiben Sie uns, welche Pflege- oder Heimsoftware Sie nutzen und was Sie heute von Hand machen. Wir antworten per E-Mail mit einem Vorschlag und dem verbindlichen Preis. Die Anfrage ist unverbindlich.",
-   "fr": "Indiquez-nous le logiciel de soins ou de gestion d'établissement que vous utilisez et ce que vous faites aujourd'hui à la main. Nous répondons par e-mail avec une proposition et le prix ferme. La demande est sans engagement.",
-   "it": "Ci scriva quale software per le cure o per la casa di cura usa e cosa fa oggi a mano. Rispondiamo per e-mail con una proposta e il prezzo vincolante. La richiesta è senza impegno.",
-   "en": "Tell us which care or care home software you use and what you do by hand today. We reply by e-mail with a proposal and the binding price. The enquiry is non-binding."
+   "de": "Schreiben Sie uns, welche Pflege- oder Heimsoftware Sie nutzen und was Sie heute von Hand machen. Wir antworten per E-Mail mit einem Vorschlag. Die Anfrage ist unverbindlich.",
+   "fr": "Indiquez-nous le logiciel de soins ou de gestion d'établissement que vous utilisez et ce que vous faites aujourd'hui à la main. Nous répondons par e-mail avec une proposition. La demande est sans engagement.",
+   "it": "Ci scriva quale software per le cure o per la casa di cura usa e cosa fa oggi a mano. Rispondiamo per e-mail con una proposta. La richiesta è senza impegno.",
+   "en": "Tell us which care or care home software you use and what you do by hand today. We reply by e-mail with a proposal. The enquiry is non-binding."
   },
   "anf.org": {
    "de": "Heim / Spitex",
@@ -17,15 +17,15 @@
  "meta": {
   "fr": {
    "title": "EMS et soins à domicile : réponse et visite | Meyssens",
-   "desc": "Les proches reçoivent rapidement une réponse et réservent eux-mêmes une visite ou un entretien. Vous validez chaque réponse. Mise en place dès CHF 4'500."
+   "desc": "Les proches reçoivent rapidement une réponse et réservent eux-mêmes une visite ou un entretien. Vous validez chaque réponse. Dès %(monat)s par mois."
   },
   "it": {
    "title": "Case di cura e Spitex: risposta e visita | Meyssens",
-   "desc": "I familiari ricevono rapidamente una risposta e prenotano da soli una visita o un colloquio. Lei approva ogni risposta. Configurazione da CHF 4'500."
+   "desc": "I familiari ricevono rapidamente una risposta e prenotano da soli una visita o un colloquio. Lei approva ogni risposta. Da %(monat)s al mese."
   },
   "en": {
    "title": "Care homes and home care: reply and viewing | Meyssens",
-   "desc": "Relatives get a quick reply and book a viewing or information meeting themselves. You approve every reply. Setup from CHF 4,500."
+   "desc": "Relatives get a quick reply and book a viewing or information meeting themselves. You approve every reply. From %(monat)s per month."
   }
  },
  "name": {
@@ -377,10 +377,10 @@
   "en": "With Meyssens, care homes and home care organisations can digitise working time recording, the booking of viewings and information meetings, and the pre-check of service billing; care decisions stay outside, and a person must always approve. The most important limit is professional secrecy under Art. 321 of the Swiss Criminal Code: relatives only receive information with explicit consent, and no building block gives information about individual people."
  },
  "preis_text": {
-  "de_quelle": "Passendes Paket «Anfragen», als Ergänzung zu Ihrer Fachsoftware: Antwort in Minuten, Terminbuchung durch die Interessenten selbst und Nachfassen bei offenen Anfragen, jeweils als Entwurf zur Freigabe. Einrichtung ab CHF 4'500, Betrieb ab CHF 390 pro Monat, Mindestlaufzeit 3 Monate, danach monatlich kündbar. Weitere Bausteine nach Aufwand, Richtwert auf Anfrage.",
-  "fr": "Forfait adapté « Demandes », en complément de votre logiciel métier : réponse en quelques minutes, prise de rendez-vous par les prospects eux-mêmes et relance des demandes en suspens, à chaque fois sous forme de brouillon à valider. Mise en place dès %(einr)s, exploitation dès %(monat)s par mois, durée minimale de 3 mois, puis résiliable chaque mois. Autres modules selon l'effort, estimation sur demande.",
-  "it": "Pacchetto adatto «Richieste», a complemento del suo software specialistico: risposta in pochi minuti, prenotazione dell'appuntamento da parte degli interessati stessi e sollecito delle richieste aperte, sempre come bozza da approvare. Configurazione da %(einr)s, esercizio da %(monat)s al mese, durata minima 3 mesi, poi disdicibile ogni mese. Altri moduli secondo l'impegno, valore indicativo su richiesta.",
-  "en": "Suitable package “Enquiries”, as an addition to your specialist software: a reply within minutes, booking by prospects themselves and follow-up on open enquiries, each as a draft for approval. Setup from %(einr)s, running costs from %(monat)s per month, minimum term 3 months, then cancellable monthly. Other building blocks priced by effort, guide price on request."
+  "de_quelle": "Passendes Paket «Anfragen», als Ergänzung zu Ihrer Fachsoftware: Antwort in Minuten, Terminbuchung durch die Interessenten selbst und Nachfassen bei offenen Anfragen, jeweils als Entwurf zur Freigabe. Ab %(monat)s pro Monat, monatlich kündbar.",
+  "fr": "Forfait adapté « Demandes », en complément de votre logiciel métier : réponse en quelques minutes, prise de rendez-vous par les prospects eux-mêmes et relance des demandes en suspens, à chaque fois sous forme de brouillon à valider. Dès %(monat)s par mois, résiliable chaque mois.",
+  "it": "Pacchetto adatto «Richieste», a complemento del suo software specialistico: risposta in pochi minuti, prenotazione dell'appuntamento da parte degli interessati stessi e sollecito delle richieste aperte, sempre come bozza da approvare. Da %(monat)s al mese, disdicibile ogni mese.",
+  "en": "Suitable package “Enquiries”, as an addition to your specialist software: a reply within minutes, booking by prospects themselves and follow-up on open enquiries, each as a draft for approval. From %(monat)s per month, cancellable monthly."
  },
  "faq": [
   {

@@ -1,42 +1,64 @@
-"""Pakete für Unternehmen (Entscheid Lionel, 24.11.2026; 07.12.2026): Mahnwesen, Anfragen, Wartung und Service, Unterlagen einfordern, Offerten nachfassen.
+"""Bausteine für Unternehmen auf den Paketseiten (Entscheid Lionel, 24.11.2026; neues Preismodell 07.12.2026).
 
-Preise nur als «ab»; verbindlicher Preis nach einem unverbindlichen Mail- oder Chat-Gespräch (20 Minuten), je nach Aufwand. Mindestlaufzeit 3 Monate für den
-Monatsbetrag, danach monatlich kündbar (Entscheid Lionel, 06.12.2026). Anbindung an andere Software: Einrichtung nach Aufwand. Vorher/Nachher sind Beispielrechnungen mit
-angenommenen Werten, keine Kundenergebnisse. Seiten baut build.py (paket_seite) mit vorlage_loesung.html.
+Preise kommen nur aus dem Katalog (assets/katalog.json über katalog.py): Monatsabo je Baustein mit Staffeln, Bündelrabatt,
+Jahreszahlung («12 Monate zum Preis von 10») und die Option «Einrichtung durch uns». Keine Pflicht-Einrichtungsgebühr, keine
+Mindestlaufzeit, kein Testlauf. Kennzeichnung «Sofort startbereit» / «Wir richten ein» aus assets/startbereitschaft.json.
+Die URLs bleiben (/mahnwesen/, /anfragen/, /wartung-service/, /unterlagen-einfordern/, /offerten-nachfassen/).
+«Offerten nachfassen» ist nicht im Katalog: Seite ohne Preis, «Noch nicht im Konfigurator; Anfrage per Mail».
+Vorher/Nachher sind Beispielrechnungen mit angenommenen Werten, keine Kundenergebnisse. Seiten baut build.py (paket_seiten).
 """
+import katalog as KT
 
 PAKETE_STAND = "2026-12-07"
-PREIS_HINWEIS = "Verbindlicher Preis nach einem kurzen, unverbindlichen Mail- oder Chat-Gespräch (20 Minuten), je nach Aufwand."
-START_HINWEIS = "Start nach Auftrag: Einrichtung einmalig, danach Monatsbetrag; den verbindlichen Preis erhalten Sie vorab."
-MWST = "Alle Preise in CHF, Endpreise, nicht MWST-pflichtig."
-LAUFZEIT = "Mindestlaufzeit 3 Monate für den Monatsbetrag, danach monatlich kündbar."
-ANBINDUNG = "Anbindung an andere Software: Einrichtung nach Aufwand."
-# Testläufe (Auftrag Lionel 07.12.2026): schriftliches Angebot vorab, Vertrag zur Auftragsbearbeitung vor dem ersten
-# Datenaustausch, Rechnung bei Start; bei Auftrag innert 30 Tagen an die Einrichtung angerechnet.
-MAHN_TESTLAUF = "Testlauf 2 Monate für CHF 1'500, bei Auftrag an die Einrichtung angerechnet."
-WARTUNG_TESTLAUF = "Testlauf 6 Wochen für CHF 900, bei Auftrag an die Einrichtung angerechnet."
-UNTERLAGEN_TESTLAUF = "Testlauf 4 Wochen für CHF 600, bei Auftrag an die Einrichtung angerechnet."
-OFFERTEN_TESTLAUF = "Testlauf 4 Wochen für CHF 600, bei Auftrag an die Einrichtung angerechnet."
+MWST = KT.MWST
+KONFIGURATOR = "/konfigurator/"
+KONFIG_KNOPF = "Zusammenstellen und Preis sehen"
+NICHT_IM_KATALOG = "Noch nicht im Konfigurator; Anfrage per Mail."
 # Einziger Rechtshinweis zur Fristenwache (keine weiteren Erklärungen zum Pfandrecht)
 FRISTEN_HINWEIS = "Fristen werden überwacht, die rechtliche Prüfung bleibt beim Betrieb."
 
+
+def anbindung():
+    # Anbindung an andere Software: Kennzeichnung aus startbereitschaft.json (Eintrag «programmanbindung»), kein Preis im Katalog
+    return "Anbindung an andere Software: %s; noch nicht im Konfigurator, Anfrage per Mail." % KT.start("programmanbindung")["marke"]
+
+
+def abrechnung():
+    return "Monatsabo monatlich kündbar. " + KT.jahres_text()
+
+
+def preis_satz(bid):
+    """«Ab CHF 49 pro Monat (bis 50 Rechnungen pro Monat)» aus dem Katalog."""
+    st = KT.staffeln(bid)
+    return "ab %s pro Monat (%s)" % (KT.chf(st[0][2]), st[0][1])
+
+
+def preis_faq(bid):
+    # Antwort auf «Was kostet …?»: Staffeln, Abrechnung, Bündelrabatt, Einrichtung durch uns, alles aus dem Katalog
+    staffeln = "; ".join("%s %s" % (KT.chf(r), t) for _, t, r in KT.staffeln(bid))
+    bald = "Der Baustein ist bald verfügbar. " if KT.bald(bid) else ""
+    return ("%sMonatspreis nach Grösse: %s. %s Keine Einrichtungsgebühr; auf Wunsch richten wir die Bausteine ein, einmalig %s. %s %s"
+            % (bald, staffeln, abrechnung(), KT.einrichtung_unternehmen_satz(), KT.buendel_text(), MWST))
+
+
 START_WEG = [
-    {"symbol": "gespraech", "titel": "Gespräch", "text": "Unverbindliches Mail- oder Chat-Gespräch (20 Minuten): Sie zeigen uns, wie es heute läuft und welche Software Sie nutzen. Video oder Telefon ab 5. Januar 2027."},
-    {"symbol": "angebot", "titel": "Vorschlag", "text": "Sie erhalten einen verbindlichen Preis für Einrichtung und Monatsbetrag, je nach Aufwand."},
-    {"symbol": "betrieb", "titel": "Start", "text": "Wir richten das Paket ein und prüfen es mit Ihnen an echten Fällen. Danach läuft es, Sie geben frei."},
+    {"symbol": "angebot", "titel": "Zusammenstellen", "text": "Bausteine und Grösse wählen; der Monatspreis steht sofort daneben, mit Bündelrabatt ab dem zweiten Baustein."},
+    {"symbol": "gespraech", "titel": "Bestellen", "text": "Monatlich oder jährlich bezahlen (12 Monate zum Preis von 10), auf Wunsch mit Einrichtung durch uns."},
+    {"symbol": "betrieb", "titel": "Starten", "text": "Beim Baustein steht, ob er sofort startbereit ist oder ob wir ihn einrichten. Was Ihren Betrieb verlässt, geben Sie frei."},
 ]
 
 PAKETE = [
     {
-        "slug": "mahnwesen", "pfad": "/mahnwesen/", "name": "Mahnwesen", "sitemap": True,
-        "kurz": "Erinnerung, Mahnstufen, Zahlungsabgleich und Nachfassen bei offenen Offerten; für Bau und Handwerk mit Fristenwache für das Bauhandwerkerpfandrecht.",
-        "titel": "Mahnwesen automatisieren: Paket für KMU | Meyssens",
-        "beschreibung": "QR-Rechnung, Zahlungserinnerung, Mahnstufen und Zahlungsabgleich als Paket. Einrichtung ab CHF 3'500. Jetzt Preis anfragen.",
+        "slug": "mahnwesen", "katalog": "mahnwesen", "pfad": "/mahnwesen/", "name": "Mahnwesen", "sitemap": True,
+        "kurz": "QR-Rechnung, Erinnerung, Mahnstufen und Zahlungsabgleich; jede Erinnerung und Mahnung als Entwurf zur Freigabe.",
+        "titel": "Mahnwesen automatisieren: Baustein für KMU | Meyssens",
+        "beschreibung": "QR-Rechnung, Zahlungserinnerung, Mahnstufen und Zahlungsabgleich im Monatsabo, %s. Preis ansehen."
+                        % preis_satz("mahnwesen").split(" (")[0],
         "h1": "Mahnwesen: offene Rechnungen im Griff",
-        "lead": "Offene Rechnungen und offene Offerten in einem Ablauf. Was Ihren Betrieb verlässt, geben Sie frei.",
-        "kurzantwort": "Das Paket Mahnwesen erstellt QR-Rechnungen, bereitet Erinnerungen, Mahnungen und Nachfragen zu offenen Offerten als Entwurf vor und ordnet Zahlungen aus dem E-Banking zu, sodass bezahlte Rechnungen aus dem Mahnlauf fallen; Sie geben jede Nachricht frei. Für Bau, Elektro, Schreinerei und Gartenbau gehört eine Fristenwache für das Bauhandwerkerpfandrecht dazu, und ein Testlauf dauert 2 Monate für CHF 1'500, der bei Auftrag angerechnet wird.",
-        "testlauf": MAHN_TESTLAUF,
-        "einrichtung": "CHF 3'500", "monat": "CHF 290",
+        "lead": "Erinnerung, Mahnung und Zahlungsabgleich in einem Ablauf. Was Ihren Betrieb verlässt, geben Sie frei.",
+        "kurzantwort": "Der Baustein Mahnwesen erstellt QR-Rechnungen, bereitet Erinnerungen und Mahnungen als Entwurf vor und ordnet Zahlungen "
+                       "aus dem E-Banking zu, sodass bezahlte Rechnungen aus dem Mahnlauf fallen; Sie geben jede Nachricht frei. Er kostet %s, "
+                       "monatlich kündbar und ohne Einrichtungsgebühr." % preis_satz("mahnwesen"),
         "schritte": [
             {"symbol": "qr", "titel": "Rechnung", "zeile": "2027-018 · CHF 2 400.00", "text": "QR-Rechnung nach SIX-Standard, aus Ihrer Software oder neu erstellt."},
             {"symbol": "eingang", "titel": "Erinnerung", "zeile": "Fällig seit 10 Tagen", "text": "Freundliche Erinnerung als Entwurf, sobald die Frist abläuft."},
@@ -48,8 +70,6 @@ PAKETE = [
             ("Erinnerung", "Freundliche Zahlungserinnerung kurz nach Ablauf der Frist, als Entwurf zur Freigabe."),
             ("Mahnstufen", "Mahnung und letzte Mahnung nach Ihren Fristen; Verzugszins nach Obligationenrecht auf Wunsch."),
             ("Zahlungsabgleich", "Zahlungseingänge aus dem E-Banking (zum Beispiel als camt-Datei) werden zugeordnet; bezahlte Rechnungen fallen aus dem Mahnlauf."),
-            ("Offerten nachfassen", "Offene Offerten im Blick, nach 7 und nach 14 Tagen eine kurze Nachfrage als Entwurf zur Freigabe."),
-            ("Fristenwache Bauhandwerkerpfandrecht", "Sie tragen pro Baustelle ein, wann die Arbeiten fertig waren. Bei offener Forderung erinnern wir Sie rechtzeitig vor Ablauf der 4 Monate (Art. 839 ZGB). " + FRISTEN_HINWEIS),
         ],
         "beispiel": {
             "annahme": "Annahmen: 80 Rechnungen pro Monat, davon 16 mit Erinnerung und 5 mit Mahnung.",
@@ -58,24 +78,28 @@ PAKETE = [
             "nachher": [("Entwürfe prüfen und freigeben", "21 × 1 Min.", 21), ("Ausnahmen beim Abgleich klären", "8 × 3 Min.", 24)],
         },
         "faq": [
-            {"frage": "Was kostet das Paket Mahnwesen?", "antwort": "Einrichtung ab CHF 3'500, Betrieb ab CHF 290 pro Monat, Mindestlaufzeit 3 Monate für den Monatsbetrag, danach monatlich kündbar. " + MAHN_TESTLAUF + " Den verbindlichen Preis nennen wir nach einem unverbindlichen Mail- oder Chat-Gespräch (20 Minuten), je nach Aufwand."},
-            {"frage": "Was ist die Fristenwache?", "antwort": "Sie tragen pro Baustelle ein, wann die Arbeiten fertig waren. Bei offener Forderung erinnern wir Sie rechtzeitig vor Ablauf der 4 Monate nach Art. 839 ZGB. " + FRISTEN_HINWEIS},
+            {"frage": "Was kostet der Baustein Mahnwesen?", "antwort": preis_faq("mahnwesen")},
+            {"frage": "Gibt es eine Fristenwache für das Bauhandwerkerpfandrecht?", "antwort": "Noch nicht. Sie ist für den Baustein geplant und kommt bald: "
+                       + "; ".join(KT.baustein("mahnwesen").get("enthaelt_bald", [])) + ". " + FRISTEN_HINWEIS},
             {"frage": "Werden Mahnungen ohne mich verschickt?", "antwort": "Nein, ausser Sie wünschen es ausdrücklich. Erinnerungen und Mahnungen entstehen als Entwurf, Sie geben frei."},
-            {"frage": "Funktioniert das mit meiner Buchhaltungssoftware?", "antwort": "Das prüfen wir im Gespräch. Die Anbindung an andere Software richten wir nach Aufwand ein; der Preis steht im Vorschlag."},
+            {"frage": "Funktioniert das mit meiner Buchhaltungssoftware?", "antwort": "Der Baustein arbeitet mit einer Kundenliste als CSV-Datei und mit Zahlungsdateien aus dem E-Banking (camt). " + anbindung()},
             {"frage": "Was ist anders als der Mahnlauf meiner Buchhaltung?", "antwort": "Viele Buchhaltungsprogramme mahnen nach festen Regeln und Vorlagen. Bei uns gilt persönliches Nachfassen statt nur Automatik: Jede Erinnerung und Mahnung liegt als Entwurf vor, Sie passen sie bei Bedarf an den Kunden und den Auftrag an und geben sie frei. Bezahlte Rechnungen fallen von selbst aus dem Mahnlauf. Besonders gefragt ist das in Bau, Elektro, Schreinerei und Gartenbau."},
             {"frage": "Wie hoch ist der Verzugszins?", "antwort": "Fünf Prozent pro Jahr nach Art. 104 OR, ausser vertraglich ist mehr vereinbart. Ob und ab welcher Stufe er erscheint, legen Sie fest."},
         ],
-        "thema": "Paket Mahnwesen: verbindlicher Preis",
+        "thema": "Baustein Mahnwesen",
     },
     {
-        "slug": "anfragen", "pfad": "/anfragen/", "name": "Anfragen", "sitemap": True,
+        "slug": "anfragen", "katalog": "anfragen", "pfad": "/anfragen/", "name": "Anfragen", "sitemap": True,
         "kurz": "Anfrage beantworten in Minuten, Nachfassen und Terminbuchung: Interessenten erhalten rasch eine Antwort und einen Termin.",
-        "titel": "Anfragen beantworten: Paket für KMU | Meyssens",
-        "beschreibung": "Anfragen in Minuten beantworten, nachfassen und Termine buchen lassen, als Paket. Einrichtung ab CHF 4'500. Jetzt Preis anfragen.",
+        "titel": "Anfragen beantworten: Baustein für KMU | Meyssens",
+        "beschreibung": "Anfragen in Minuten beantworten, nachfassen und Termine buchen lassen, im Monatsabo %s. Preis ansehen."
+                        % preis_satz("anfragen").split(" (")[0],
         "h1": "Anfragen: Antwort in Minuten",
         "lead": "Jede Anfrage erhält rasch eine passende Antwort, offene Anfragen werden nachgefasst, und Interessenten buchen selbst einen Termin. Sie geben frei.",
-        "kurzantwort": "Das Paket Anfragen sammelt Anfragen aus Kontaktformular und Postfach, bereitet in Minuten eine Antwort mit Ihren Angaben und Preisen vor und fasst offene Anfragen nach. Interessenten buchen selbst einen freien Termin aus Ihrem Kalender. Antworten und Nachfassen entstehen als Entwurf, Sie geben frei.",
-        "einrichtung": "CHF 4'500", "monat": "CHF 390",
+        "kurzantwort": "Der Baustein Anfragen sammelt Anfragen aus Kontaktformular und Postfach, bereitet in Minuten eine Antwort mit Ihren Angaben "
+                       "und Preisen vor und fasst offene Anfragen nach; Interessenten buchen selbst einen freien Termin aus Ihrem Kalender. Antworten "
+                       "und Nachfassen entstehen als Entwurf, Sie geben frei. Der Baustein kostet %s, monatlich kündbar und ohne Einrichtungsgebühr."
+                       % preis_satz("anfragen"),
         "schritte": [
             {"symbol": "eingang", "titel": "Anfrage", "zeile": "Website, 14:02", "text": "Anfragen aus Formular und E-Mail landen an einem Ort."},
             {"symbol": "vorschlag", "titel": "Antwort", "zeile": "Entwurf bereit, 14:04", "text": "Antwortentwurf mit den passenden Angaben, in Minuten bereit zur Freigabe."},
@@ -94,24 +118,27 @@ PAKETE = [
             "nachher": [("Antwortentwürfe prüfen und senden", "40 × 3 Min.", 120), ("Nachfassen freigeben", "20 × 1 Min.", 20), ("Gebuchte Termine bestätigen", "15 × 1 Min.", 15)],
         },
         "faq": [
-            {"frage": "Was kostet das Paket Anfragen?", "antwort": "Einrichtung ab CHF 4'500, Betrieb ab CHF 390 pro Monat, Mindestlaufzeit 3 Monate für den Monatsbetrag, danach monatlich kündbar. Den verbindlichen Preis nennen wir nach einem unverbindlichen Mail- oder Chat-Gespräch (20 Minuten), je nach Aufwand."},
+            {"frage": "Was kostet der Baustein Anfragen?", "antwort": preis_faq("anfragen")},
             {"frage": "Antwortet ein Programm an meiner Stelle?", "antwort": "Nein. Es bereitet die Antwort vor, Sie oder Ihr Team geben frei. Auf Wunsch können einfache Eingangsbestätigungen direkt gehen."},
-            {"frage": "Welcher Kalender lässt sich anbinden?", "antwort": "Das prüfen wir im Gespräch. Die Anbindung an andere Software richten wir nach Aufwand ein; der Preis steht im Vorschlag."},
-            {"frage": "Für welche Branchen eignet sich das Paket besonders?", "antwort": "Für Immobilienverwaltungen, Arztpraxen sowie Pflegeheime und Spitex. Die Fachsoftware führt dort Objekte, Patientendaten oder Pflegeleistungen; das Paket ergänzt sie um die Antwort in Minuten, die Terminbuchung durch die Interessenten selbst und das Nachfassen bei offenen Anfragen."},
+            {"frage": "Welche Postfächer und Kalender lassen sich anbinden?", "antwort": "Das Postfach verbinden Sie über Microsoft 365 oder per IMAP mit App-Passwort. " + anbindung()},
+            {"frage": "Für welche Branchen eignet sich der Baustein besonders?", "antwort": "Für Immobilienverwaltungen, Arztpraxen sowie Pflegeheime und Spitex. Die Fachsoftware führt dort Objekte, Patientendaten oder Pflegeleistungen; der Baustein ergänzt sie um die Antwort in Minuten, die Terminbuchung durch die Interessenten selbst und das Nachfassen bei offenen Anfragen."},
             {"frage": "Was passiert mit den Daten der Interessenten?", "antwort": "Wir bearbeiten sie in Ihrem Auftrag. Vor dem Start schliessen wir einen Vertrag zur Auftragsbearbeitung ab."},
         ],
-        "thema": "Paket Anfragen: verbindlicher Preis",
+        "thema": "Baustein Anfragen",
     },
     {
-        "slug": "wartung", "pfad": "/wartung-service/", "name": "Wartung und Service", "sitemap": True,
+        "slug": "wartung", "katalog": "wartung", "pfad": "/wartung-service/", "name": "Wartung und Service", "sitemap": True,
         "fuer": "Garagen, Sanitär und Heizung, Elektro (Service- und Wartungsverträge)",
-        "kurz": "Erinnerung an Wartung und Service mit Terminvorschlag, Reaktivierung und Bewertungsbitte: jede Nachricht als Entwurf zur Freigabe.",
+        "kurz": "Erinnerung an Wartung und Service mit Terminvorschlag: jede Nachricht als Entwurf zur Freigabe.",
         "titel": "Wartung und Service: Erinnerungen für Betriebe | Meyssens",
-        "beschreibung": "Kundinnen und Kunden an Wartung und Service erinnern, mit Terminvorschlag. Jede Nachricht geben Sie frei. Ab CHF 1'500. Jetzt Preis anfragen.",
+        "beschreibung": "Kundinnen und Kunden an Wartung und Service erinnern, mit Terminvorschlag. Jede Nachricht geben Sie frei. %s. Preis ansehen."
+                        % ("A" + preis_satz("wartung").split(" (")[0][1:]),
         "h1": "Wartung und Service: rechtzeitig erinnert",
         "lead": "Wer fällig ist, erhält eine kurze Nachricht mit einem Terminvorschlag. Sie geben jede Nachricht frei.",
-        "kurzantwort": "Das Paket Wartung und Service erkennt in Ihrer Kunden- oder Anlagenliste, wer fällig ist, zum Beispiel für Service, Reifenwechsel, MFK-Vorbereitung, Heizungs- oder Boilerwartung, und bereitet eine kurze Erinnerung mit Terminvorschlag per SMS oder E-Mail vor. Dazu kommen Bitten um eine Bewertung an alle Kundinnen und Kunden und, wenn Sie es bestätigen, Nachrichten an frühere Kunden; jede Nachricht geben Sie frei, jede enthält einen Abmeldelink. Einrichtung ab CHF 1'500, Betrieb ab CHF 190 pro Monat, Testlauf 6 Wochen für CHF 900, der bei Auftrag angerechnet wird.",
-        "einrichtung": "CHF 1'500", "monat": "CHF 190", "testlauf": WARTUNG_TESTLAUF,
+        "kurzantwort": "Der Baustein Wartung und Service erkennt in Ihrer Kunden- oder Anlagenliste, wer fällig ist, zum Beispiel für Service, "
+                       "Reifenwechsel, MFK-Vorbereitung, Heizungs- oder Boilerwartung, und bereitet eine kurze Erinnerung mit Terminvorschlag per SMS "
+                       "oder E-Mail vor; jede Nachricht geben Sie frei, jede enthält einen Abmeldelink. Er kostet %s, monatlich kündbar und ohne "
+                       "Einrichtungsgebühr." % preis_satz("wartung"),
         "schritte": [
             {"symbol": "daten", "titel": "Fällig", "zeile": "Boiler, letzte Wartung 2024", "text": "Fällige Wartungen und Services aus Ihrer Kunden- oder Anlagenliste, nach Ihren Intervallen."},
             {"symbol": "eingang", "titel": "Erinnerung", "zeile": "Zwei Terminvorschläge", "text": "Kurze Erinnerung per SMS oder E-Mail mit Terminvorschlag, als Entwurf zur Freigabe."},
@@ -120,30 +147,32 @@ PAKETE = [
         ],
         "leistungen": [
             ("Erinnerung", "Fällige Wartungen und Services nach Datum der letzten Wartung und Ihren Intervallen, mit Terminvorschlag per SMS oder E-Mail."),
-            ("Reaktivierung", "Frühere Kundinnen und Kunden erhalten eine Nachricht, aber nur, wenn Sie bestätigen, dass sie beim Kauf auf die Möglichkeit hingewiesen wurden, Werbung abzulehnen."),
-            ("Bewertungsbitte", "Nach dem Termin geht die Bitte um eine Bewertung an alle Kundinnen und Kunden, nie nur an zufriedene."),
+            ("Reaktivierung (bald)", "Frühere Kundinnen und Kunden erhalten eine Nachricht, aber nur, wenn Sie bestätigen, dass sie beim Kauf auf die Möglichkeit hingewiesen wurden, Werbung abzulehnen."),
+            ("Bewertungsbitte (bald)", "Nach dem Termin geht die Bitte um eine Bewertung an alle Kundinnen und Kunden, nie nur an zufriedene."),
             ("Freigabe und Abmeldung", "Jede Nachricht liegt als Entwurf vor, Sie geben frei. Jede enthält einen Abmeldelink; wer sich abmeldet, erhält nichts mehr."),
         ],
         "faq": [
-            {"frage": "Was kostet das Paket Wartung und Service?", "antwort": "Einrichtung ab CHF 1'500, Betrieb ab CHF 190 pro Monat, Mindestlaufzeit 3 Monate für den Monatsbetrag, danach monatlich kündbar. " + WARTUNG_TESTLAUF + " Den verbindlichen Preis nennen wir nach einem unverbindlichen Mail- oder Chat-Gespräch (20 Minuten), je nach Aufwand."},
+            {"frage": "Was kostet der Baustein Wartung und Service?", "antwort": preis_faq("wartung")},
             {"frage": "Welche Daten brauchen Sie?", "antwort": "Eine Liste mit Kunde, Kontakt, Fahrzeug oder Anlage und dem Datum der letzten Wartung, zum Beispiel als Excel- oder CSV-Export aus Ihrem Programm. Die Intervalle legen Sie fest."},
-            {"frage": "Wird etwas ohne mich verschickt?", "antwort": "Nein. Jede Erinnerung, Bewertungsbitte und Nachricht an frühere Kunden liegt als Entwurf vor, Sie geben frei. Jede Nachricht enthält einen Abmeldelink."},
-            {"frage": "Wen schreiben Sie an?", "antwort": "Kundinnen und Kunden, die bei Ihnen Service oder Wartung beziehen. Frühere Kunden nur, wenn Sie bestätigen, dass sie beim Kauf auf die Möglichkeit hingewiesen wurden, Werbung abzulehnen. Wer keine Nachrichten möchte, wird sofort ausgetragen."},
-            {"frage": "Wer erhält die Bitte um eine Bewertung?", "antwort": "Alle Kundinnen und Kunden nach dem Termin, nie nur die zufriedenen. Auch diese Nachricht geben Sie frei."},
-            {"frage": "Mein Programm erinnert schon. Brauche ich das?", "antwort": "Wenn Ihr Programm Erinnerungen bereits gut versendet, eher nicht. Das Paket lohnt sich, wenn Sie heute mit Excel, einem Rechnungsprogramm oder von Hand erinnern."},
+            {"frage": "Wird etwas ohne mich verschickt?", "antwort": "Nein. Jede Erinnerung liegt als Entwurf vor, Sie geben frei. Jede Nachricht enthält einen Abmeldelink."},
+            {"frage": "Wen schreiben Sie an?", "antwort": "Kundinnen und Kunden, die bei Ihnen Service oder Wartung beziehen. Frühere Kunden (bald) nur, wenn Sie bestätigen, dass sie beim Kauf auf die Möglichkeit hingewiesen wurden, Werbung abzulehnen. Wer keine Nachrichten möchte, wird sofort ausgetragen."},
+            {"frage": "Wer erhält die Bitte um eine Bewertung?", "antwort": "Die Bewertungsbitte kommt bald dazu. Sie geht dann an alle Kundinnen und Kunden nach dem Termin, nie nur an die zufriedenen. Auch diese Nachricht geben Sie frei."},
+            {"frage": "Mein Programm erinnert schon. Brauche ich das?", "antwort": "Wenn Ihr Programm Erinnerungen bereits gut versendet, eher nicht. Der Baustein lohnt sich, wenn Sie heute mit Excel, einem Rechnungsprogramm oder von Hand erinnern."},
         ],
-        "thema": "Paket Wartung und Service: verbindlicher Preis",
+        "thema": "Baustein Wartung und Service",
     },
     {
-        "slug": "unterlagen", "pfad": "/unterlagen-einfordern/", "name": "Unterlagen einfordern", "sitemap": True,
+        "slug": "unterlagen", "katalog": "unterlagen", "pfad": "/unterlagen-einfordern/", "name": "Unterlagen einfordern", "sitemap": True,
         "fuer": "Treuhandbüros",
-        "kurz": "Fehlende Unterlagen pro Mandant erkennen, freundlich anfordern und nachfassen, bis das Dossier vollständig ist.",
-        "titel": "Unterlagen einfordern: Paket für Treuhandbüros | Meyssens",
-        "beschreibung": "Fehlende Belege freundlich anfordern und nachfassen, jede Nachricht geben Sie frei. Einrichtung ab CHF 1'500. Jetzt Preis anfragen.",
+        "kurz": "Fehlende Unterlagen pro Mandant erkennen, freundlich anfordern und nachfassen, bis das Dossier vollständig ist. Bald verfügbar.",
+        "titel": "Unterlagen einfordern: Baustein für Treuhandbüros | Meyssens",
+        "beschreibung": "Fehlende Belege freundlich anfordern und nachfassen, jede Nachricht geben Sie frei. Bald verfügbar, %s. Preis ansehen."
+                        % preis_satz("unterlagen").split(" (")[0],
         "h1": "Unterlagen einfordern: vollständig vor dem Termin",
         "lead": "Für jeden Mandanten wissen Sie, was noch fehlt. Erinnerungen entstehen als Entwurf, Sie geben frei.",
-        "kurzantwort": "Das Paket Unterlagen einfordern erstellt für jeden Mandanten eine Liste der Unterlagen, die für Steuererklärung oder Abschluss noch fehlen, zum Beispiel nach dem Vorjahr, und bereitet Anfragen und Erinnerungen als Entwurf vor; Sie prüfen und geben frei. Was eintrifft, wird abgehakt, und die Erinnerungen hören auf. Einrichtung ab CHF 1'500, Betrieb ab CHF 120 pro Monat, Testlauf 4 Wochen für CHF 600, der bei Auftrag angerechnet wird.",
-        "einrichtung": "CHF 1'500", "monat": "CHF 120", "testlauf": UNTERLAGEN_TESTLAUF,
+        "kurzantwort": "Der Baustein Unterlagen einfordern erstellt für jeden Mandanten eine Liste der Unterlagen, die für Steuererklärung oder "
+                       "Abschluss noch fehlen, und bereitet Anfragen mit persönlichem Hochlade-Link und Erinnerungen als Entwurf vor; Sie prüfen und "
+                       "geben frei. Er ist bald verfügbar und kostet dann %s, monatlich kündbar." % preis_satz("unterlagen"),
         "schritte": [
             {"symbol": "daten", "titel": "Fehlt", "zeile": "Lohnausweise, Kontoauszug", "text": "Der Vergleich mit dem Vorjahr oder Ihrer Checkliste zeigt, was pro Mandant noch fehlt."},
             {"symbol": "eingang", "titel": "Anfrage", "zeile": "Nachricht mit Liste", "text": "Freundliche Anfrage mit der Liste, als Entwurf zur Freigabe."},
@@ -152,28 +181,29 @@ PAKETE = [
         ],
         "leistungen": [
             ("Liste pro Mandant", "Was für Steuererklärung oder Abschluss fehlt, aus Ihrer Vorlage oder dem Vorjahr."),
-            ("Anfrage und Erinnerung", "Freundliche Nachricht mit der Liste, als Entwurf zur Freigabe; Erinnerung nach Ihren Abständen."),
+            ("Anfrage und Erinnerung", "Freundliche Nachricht mit der Liste und einem persönlichen Hochlade-Link, als Entwurf zur Freigabe; Erinnerung nach Ihren Abständen."),
             ("Übersicht", "Welche Dossiers vollständig sind und wo es hängt."),
             ("Eingang abhaken", "Eingetroffene Unterlagen werden der Liste zugeordnet, die Erinnerungen hören auf."),
         ],
         "faq": [
-            {"frage": "Was kostet das Paket Unterlagen einfordern?", "antwort": "Einrichtung ab CHF 1'500, Betrieb ab CHF 120 pro Monat, Mindestlaufzeit 3 Monate für den Monatsbetrag, danach monatlich kündbar. " + UNTERLAGEN_TESTLAUF + " Den verbindlichen Preis nennen wir nach einem unverbindlichen Mail- oder Chat-Gespräch (20 Minuten), je nach Aufwand."},
+            {"frage": "Was kostet der Baustein Unterlagen einfordern?", "antwort": preis_faq("unterlagen")},
             {"frage": "Wird etwas ohne mich verschickt?", "antwort": "Nein. Jede Anfrage und Erinnerung liegt als Entwurf vor, Sie geben frei."},
-            {"frage": "Brauche ich ein neues Programm?", "antwort": "Nein. Wir arbeiten mit Ihrer Mandantenliste und Ihren Vorlagen. Ob eine Anbindung an Ihre Software sinnvoll ist, klären wir im Gespräch."},
+            {"frage": "Brauche ich ein neues Programm?", "antwort": "Nein. Wir arbeiten mit Ihrer Mandantenliste und Ihren Vorlagen. " + anbindung()},
             {"frage": "Wo liegen die Daten?", "antwort": "Das regeln wir vor dem Start schriftlich in einem Vertrag zur Auftragsbearbeitung, vor dem ersten Datenaustausch."},
         ],
-        "thema": "Paket Unterlagen einfordern: verbindlicher Preis",
+        "thema": "Baustein Unterlagen einfordern",
     },
     {
-        "slug": "offerten", "pfad": "/offerten-nachfassen/", "name": "Offerten nachfassen", "sitemap": True,
-        "fuer": "Architekturbüros; für Bau, Elektro, Schreinerei und Gartenbau im Paket Mahnwesen enthalten",
-        "kurz": "Offene Offerten im Blick behalten und freundlich nachfragen, höchstens zweimal.",
-        "titel": "Offerten nachfassen: Paket für Architektur | Meyssens",
-        "beschreibung": "Offene Offerten nachfassen, bevor der Auftrag woanders landet. Sie geben jede Nachricht frei. Ab CHF 1'500. Jetzt Preis anfragen.",
+        "slug": "offerten", "katalog": None, "pfad": "/offerten-nachfassen/", "name": "Offerten nachfassen", "sitemap": True,
+        "fuer": "Architekturbüros und Bau",
+        "kurz": "Offene Offerten im Blick behalten und freundlich nachfragen, höchstens zweimal. " + NICHT_IM_KATALOG,
+        "titel": "Offerten nachfassen: für Architektur und Bau | Meyssens",
+        "beschreibung": "Offene Offerten nachfassen, bevor der Auftrag woanders landet. Sie geben jede Nachricht frei. Noch nicht im Konfigurator: per Mail anfragen.",
         "h1": "Offerten nachfassen: keine Offerte bleibt liegen",
         "lead": "Sie sehen, welche Offerten noch offen sind. Nachfragen entstehen als Entwurf, Sie geben frei.",
-        "kurzantwort": "Das Paket Offerten nachfassen zeigt Ihnen, welche Offerten noch ohne Antwort sind, und bereitet nach 7 und nach 14 Tagen eine kurze, persönliche Nachfrage als Entwurf vor; Sie prüfen und geben frei, und bei Antwort oder Auftrag hört das Nachfassen auf. Einrichtung ab CHF 1'500, Betrieb ab CHF 120 pro Monat, Testlauf 4 Wochen für CHF 600, der bei Auftrag angerechnet wird. Für Bau, Elektro, Schreinerei und Gartenbau ist es im Paket Mahnwesen enthalten.",
-        "einrichtung": "CHF 1'500", "monat": "CHF 120", "testlauf": OFFERTEN_TESTLAUF,
+        "kurzantwort": "Offerten nachfassen zeigt Ihnen, welche Offerten noch ohne Antwort sind, und bereitet nach 7 und nach 14 Tagen eine kurze, "
+                       "persönliche Nachfrage als Entwurf vor; Sie prüfen und geben frei, und bei Antwort oder Auftrag hört das Nachfassen auf. "
+                       "Es ist noch nicht im Konfigurator und hat noch keinen eigenen Preis; Anfrage per Mail.",
         "schritte": [
             {"symbol": "daten", "titel": "Offen", "zeile": "Offerte 2027-044, 7 Tage", "text": "Offene Offerten aus Ihrer Software (zum Beispiel als Export) oder aus dem Postfach."},
             {"symbol": "eingang", "titel": "Nachfrage", "zeile": "Kurz und persönlich", "text": "Kurze Nachfrage als Entwurf zur Freigabe, höchstens zweimal."},
@@ -187,24 +217,16 @@ PAKETE = [
             ("Monatsübersicht", "Offen, angenommen, abgesagt."),
         ],
         "faq": [
-            {"frage": "Was kostet das Paket Offerten nachfassen?", "antwort": "Einrichtung ab CHF 1'500, Betrieb ab CHF 120 pro Monat, Mindestlaufzeit 3 Monate für den Monatsbetrag, danach monatlich kündbar. " + OFFERTEN_TESTLAUF + " Im Paket Mahnwesen ist es enthalten."},
+            {"frage": "Was kostet Offerten nachfassen?", "antwort": "Offerten nachfassen ist noch nicht im Konfigurator und hat noch keinen eigenen Preis; Anfrage per Mail. "
+                       "Im Katalog ist es als künftige Funktion des Bausteins Anfragen geführt (bald)."},
             {"frage": "Wirkt das nicht aufdringlich?", "antwort": "Höchstens zwei kurze Nachfragen, im Ton, den Sie festlegen. Jede Nachricht geben Sie frei."},
-            {"frage": "Woher kommen die Offerten?", "antwort": "Aus Ihrer Software (zum Beispiel als Export) oder aus dem Ordner der gesendeten Offerten in Ihrem Postfach. Das klären wir im Gespräch."},
+            {"frage": "Woher kommen die Offerten?", "antwort": "Aus Ihrer Software (zum Beispiel als Export) oder aus dem Ordner der gesendeten Offerten in Ihrem Postfach. Das klären wir per Mail."},
             {"frage": "Wird etwas ohne mich verschickt?", "antwort": "Nein. Jede Nachfrage liegt als Entwurf vor, Sie geben frei."},
         ],
-        "thema": "Paket Offerten nachfassen: verbindlicher Preis",
+        "thema": "Offerten nachfassen: Anfrage",
     },
 ]
-
-# Gemeinden (Entscheid Lionel, 05.12.2026): Festpreis nach Grösse, Rechnung bei Start, 30 Tage Rückerstattung bei
-# Nichtgefallen, Laufzeit 12 Monate. Kein Gratis-Pilot mehr (bestehende Zusagen nur auf /gemeinden/, ein Satz).
-GEMEINDE_STUFEN = [("bis 5'000 Einwohner", "4'900 Euro pro Jahr"), ("5'001 bis 15'000 Einwohner", "6'900 Euro pro Jahr"),
-                   ("über 15'000 Einwohner", "Preis auf Anfrage")]
-GEMEINDE_BEDINGUNGEN = ["Festpreis nach Grösse, Rechnung bei Start",
-                        "30 Tage Rückerstattung bei Nichtgefallen",
-                        "Laufzeit 12 Monate, danach automatische Verlängerung, Kündigung 3 Monate vor Ablauf"]
-GEMEINDE_AUSBAU = ("Später als Ausbau möglich: Abläufe für die Verwaltung, zum Beispiel Baugesuche oder Raumreservationen. "
-                   "Den Umfang besprechen wir mit Ihnen.")
+KATALOG_PAKETE = [q for q in PAKETE if q["katalog"]]
 
 # --- ENTWURF Auftragserfassung (Auftrag Lionel, 27.11.2026) -------------------------------------------------------------
 # Nicht in PAKETE: keine Paketkarte, nicht auf /preise/, nicht unter «Weitere Pakete», nicht in der Sitemap, noindex.
@@ -218,16 +240,15 @@ AE_STAND = "2026-12-05"
 AE_STREIFEN = ("Grosshandel und Industrie:", "Bestellungen aus E-Mail und PDF automatisch erfassen und nach Freigabe an Abacus (REST-Schnittstelle; die Lizenz «Abacus API» mit laufenden Kosten kaufen Sie über Ihren Vertriebspartner, die Lizenzkosten nennt Abacus, nicht wir) oder als CSV übergeben.",
                "Zur Auftragserfassung")
 # Abacus-Anbindung (Auftrag Lionel, 02.12.2026): REST statt AbaConnect/SOAP. Lizenz «Abacus API» kauft der Kunde über seinen
-# Vertriebspartner, der die Schnittstelle aktiviert; die Lizenzkosten nennt Abacus, nicht wir. Testlauf ohne Abacus-Lizenz.
-# Kein kostenloser Pilot mehr (05.12.2026): bezahlter Testlauf CHF 1'900, bei Auftrag an die Einrichtung angerechnet.
-AE_TESTLAUF_PREIS = "CHF 1'900"
-AE_TESTLAUF = ("Testlauf mit 50 bis 100 Ihrer echten Bestellungen für CHF 1'900. Erteilen Sie danach den Auftrag, "
-               "rechnen wir die CHF 1'900 an die Einrichtung (ab CHF 7'500) an.")
+# Vertriebspartner, der die Schnittstelle aktiviert; die Lizenzkosten nennt Abacus, nicht wir.
+# Kein Testlauf-Angebot mehr (SaaS-Branch, 07.12.2026): die Messung mit 50 bis 100 eigenen Bestellungen gehört zur Einrichtung,
+# ohne eigenen Preis; Preise der Auftragserfassung unverändert (nicht im Katalog).
+AE_MESSUNG = ("Zur Einrichtung gehört eine Messung mit 50 bis 100 Ihrer echten Bestellungen, noch ohne Abacus-Lizenz: Das Ergebnis "
+              "erhalten Sie als geprüfte Liste (Excel oder CSV) und vergleichen es mit Ihrer eigenen Erfassung.")
 AE_ANBINDUNG = "Anbindung über die Abacus-Schnittstelle (REST)"
 AE_LIZENZ = ("Für die Anbindung braucht Ihr Unternehmen die Lizenz «Abacus API». Sie kaufen sie über Ihren Abacus-Vertriebspartner, "
              "der die Schnittstelle auch aktiviert. Die Lizenz verursacht laufende Kosten; die Lizenzkosten nennt Abacus, nicht wir. Sie sind in unserem Preis nicht enthalten.")
-AE_TESTLAUF_ABACUS = ("Der Testlauf läuft ohne Abacus-Lizenz: Das Ergebnis erhalten Sie als geprüfte Liste (Excel oder CSV) und vergleichen es mit Ihrer "
-                      "eigenen Erfassung. Den Abacus-Anschluss richten wir erst ein, wenn Sie sich nach dem Testlauf dafür entschieden haben.")
+AE_MESSUNG_ABACUS = (AE_MESSUNG + " Den Abacus-Anschluss richten wir erst danach ein, wenn die Lizenz «Abacus API» aktiviert ist.")
 
 AUFTRAGSERFASSUNG = {
     "slug": "auftragserfassung", "pfad": "/auftragserfassung/", "name": "Auftragserfassung", "entwurf": True,
@@ -272,21 +293,19 @@ AUFTRAGSERFASSUNG = {
                    ("4", "77-0032", "Kabelbinder 200 mm, schwarz", "10 Pkg.", "")],
         "fuss": "3 Positionen klar, 1 markiert. Übergabe erst nach Freigabe.",
     },
-    "testlauf": [
-        "Sie wählen 50 bis 100 echte Bestellungen aus Ihrem Alltag aus, gerne auch schwierige. Der Testlauf kostet CHF 1'900; "
-        "erteilen Sie danach den Auftrag, rechnen wir den Betrag an die Einrichtung (ab CHF 7'500) an.",
+    "messung": [
+        "Sie wählen 50 bis 100 echte Bestellungen aus Ihrem Alltag aus, gerne auch schwierige.",
         "Wir verarbeiten sie mit unserem Prototyp, den wir dafür auf Ihre Formate und einen Auszug Ihrer Stammdaten einrichten.",
-        "Der Testlauf läuft ohne Abacus-Lizenz und ohne Zugriff auf Ihr Abacus. Das Ergebnis erhalten Sie als geprüfte Liste (Excel oder CSV); Ihr Team vergleicht sie mit der eigenen Erfassung.",
+        "Die Messung läuft ohne Abacus-Lizenz und ohne Zugriff auf Ihr Abacus. Das Ergebnis erhalten Sie als geprüfte Liste (Excel oder CSV); Ihr Team vergleicht sie mit der eigenen Erfassung.",
         "Gemessen wird gemeinsam: wie viele Positionen stimmen, wie viele markiert sind, wie viele korrigiert werden mussten und wie lange die Prüfung dauert.",
-        "Eine Erkennungsquote versprechen wir vorab nicht. Mit den Zahlen aus dem Testlauf entscheiden Sie, ob Sie einen Vertrag abschliessen. "
-        "Den Abacus-Anschluss richten wir erst nach Ihrer Entscheidung ein.",
+        "Eine Erkennungsquote versprechen wir vorab nicht. Den Abacus-Anschluss richten wir erst nach der Messung ein.",
     ],
     "datenschutz": [
         "Damit die Bestellungen gelesen werden können, werden die Bestelldaten an einen Anbieter von KI-Modellen übermittelt. "
         "Darin können Namen, Adressen und Konditionen Ihrer Kunden stehen.",
-        "Wir bearbeiten die Daten in Ihrem Auftrag. Vor dem Testlauf schliessen wir einen Vertrag zur Auftragsbearbeitung ab. "
+        "Wir bearbeiten die Daten in Ihrem Auftrag. Vor dem Start schliessen wir einen Vertrag zur Auftragsbearbeitung ab. "
         "Darin steht, welcher Modellanbieter die Daten erhält, wo sie bearbeitet und wie lange sie gespeichert werden.",
-        "Nichts geht ohne Freigabe an Abacus. Ihr Team prüft jede Bestellung und gibt sie frei; erst dann wird sie übergeben. Im Testlauf schreiben wir nichts in Ihr Abacus.",
+        "Nichts geht ohne Freigabe an Abacus. Ihr Team prüft jede Bestellung und gibt sie frei; erst dann wird sie übergeben. Bei der Messung schreiben wir nichts in Ihr Abacus.",
     ],
     "quellen": [{"titel": "Bundesgesetz über den Datenschutz (DSG), Art. 9: Bearbeitung durch Auftragsbearbeiter (fedlex.admin.ch)",
                  "url": "https://www.fedlex.admin.ch/eli/cc/2022/491/de#art_9"}],
@@ -301,25 +320,25 @@ AUFTRAGSERFASSUNG = {
         {"frage": "Muss jeder Auftrag von einem Menschen freigegeben werden?",
          "antwort": "Ja. Ihr Team sieht die markierten Stellen, ergänzt sie und gibt frei; erst dann wird der Auftrag übergeben. Jede Bestellung erhält eine eindeutige Referenz, damit sie nicht zweimal in Abacus landet."},
         {"frage": "Wie genau werden Bestellungen gelesen?",
-         "antwort": "Das versprechen wir nicht vorab. Im Testlauf (CHF 1'900, bei Auftrag an die Einrichtung angerechnet) messen wir es gemeinsam an 50 bis 100 Ihrer eigenen Bestellungen."},
+         "antwort": "Das versprechen wir nicht vorab. Bei der Einrichtung messen wir es gemeinsam an 50 bis 100 Ihrer eigenen Bestellungen."},
         {"frage": "Verlassen unsere Bestellungen dabei das Unternehmen?",
-         "antwort": "Ja. Zum Lesen werden die Bestelldaten an einen Anbieter von KI-Modellen übermittelt. Vor dem Testlauf schliessen wir einen Vertrag zur Auftragsbearbeitung ab, der Anbieter, Ort der Bearbeitung und Speicherdauer regelt."},
+         "antwort": "Ja. Zum Lesen werden die Bestelldaten an einen Anbieter von KI-Modellen übermittelt. Vor dem Start schliessen wir einen Vertrag zur Auftragsbearbeitung ab, der Anbieter, Ort der Bearbeitung und Speicherdauer regelt."},
         {"frage": "Lassen sich Bestellungen verschiedener Kunden in unterschiedlichen Formaten verarbeiten?",
-         "antwort": "Wir lesen die gängigen Formate (E-Mail, PDF). Wie gut es bei Ihren Formaten funktioniert, messen wir im Testlauf."},
+         "antwort": "Wir lesen die gängigen Formate (E-Mail, PDF). Wie gut es bei Ihren Formaten funktioniert, messen wir bei der Einrichtung mit Ihren eigenen Bestellungen."},
         {"frage": "Ersetzt das EDI oder einen B2B-Shop?",
          "antwort": "Nein. Wo Kunden über EDI oder einen Shop bestellen, bleibt das so. Die Auftragserfassung ist für die Bestellungen, die weiterhin per E-Mail oder PDF kommen."},
         {"frage": "Wie kommt die Bestellung in Abacus?",
          "antwort": "Über die Abacus-Schnittstelle (REST): Nach der Freigabe wird der Verkaufsauftrag in Ihrer Abacus-Auftragsbearbeitung angelegt. " + AE_LIZENZ +
                    " Für andere ERP erstellen wir eine CSV-Datei."},
         {"frage": "Was kostet die automatische Auftragserfassung?",
-         "antwort": "Der Testlauf kostet CHF 1'900 und läuft ohne Abacus-Lizenz; bei Auftrag rechnen wir ihn an die Einrichtung an. Einrichtung ab CHF 7'500 und Betrieb ab CHF 490 pro Monat bis 20 Aufträge pro Tag, ab CHF 890 bis 40 und ab CHF 1'290 bis 60 Aufträge pro Tag; darüber Preis auf Anfrage. Monatlich kündbar. "
+         "antwort": "Einrichtung ab CHF 7'500 und Betrieb ab CHF 490 pro Monat bis 20 Aufträge pro Tag, ab CHF 890 bis 40 und ab CHF 1'290 bis 60 Aufträge pro Tag; darüber Preis auf Anfrage. Monatlich kündbar. "
                    "Nicht enthalten sind die Lizenz «Abacus API» mit ihren laufenden Kosten und der Aufwand Ihres Abacus-Vertriebspartners; die Lizenzkosten nennt Abacus, nicht wir."},
         {"frage": "Gibt es weitere Module, etwa für Reklamationen?",
          "antwort": "Geplant sind Reklamationen und Retouren (Zuordnung zum Lieferschein, Prüfung von Artikel, Menge und Frist, Gutschrift als Entwurf zur Freigabe) "
                     "und als nächstes Modul der Abgleich von Auftragsbestätigungen Ihrer Lieferanten mit der eigenen Bestellung. Diese Module bauen wir mit dem "
                     "ersten Kunden gemeinsam auf; sie sind noch kein fertiges Produkt."},
     ],
-    "thema": "Auftragserfassung: Testlauf besprechen",
+    "thema": "Auftragserfassung: Anfrage",
 }
 
 # Abschnitt «Weitere Module» auf /auftragserfassung/ (Auftrag Lionel, 27.11.2026): build.py ae_module()
@@ -370,8 +389,8 @@ AE_ARTIKEL = [
             {"frage": "Müssen unsere Kunden anders bestellen als heute?", "antwort": "Nein. Ihre Kunden bestellen weiter wie bisher per E-Mail oder PDF; einen EDI-Anschluss brauchen sie dafür nicht."},
             {"frage": "Kann ein Auftrag ohne unsere Kontrolle ins ERP gelangen?", "antwort": "Nein. Ohne Freigabe durch Ihr Team wird nichts übergeben, und jede Bestellung erhält eine eindeutige Referenz, damit sie nicht zweimal im ERP landet."},
             {"frage": "Funktioniert das auch, wenn wir nicht mit Abacus arbeiten?", "antwort": "Ja. Für andere ERP, die CSV einlesen, erstellen wir nach der Freigabe eine CSV-Datei."},
-            {"frage": "Wie zuverlässig werden unsere Bestellungen gelesen?", "antwort": "Eine Erkennungsquote versprechen wir vorab nicht. Im Testlauf für CHF 1'900 messen wir es gemeinsam an 50 bis 100 Ihrer echten Bestellungen; erteilen Sie danach den Auftrag, rechnen wir den Betrag an die Einrichtung (ab CHF 7'500) an."},
-            {"frage": "Wie weit ist die Lösung heute?", "antwort": "Sie ist ein Prototyp, erprobt mit erfundenen Bestellungen. Für den Testlauf richten wir ihn auf Ihre Formate und einen Auszug Ihrer Stammdaten ein."},
+            {"frage": "Wie zuverlässig werden unsere Bestellungen gelesen?", "antwort": "Eine Erkennungsquote versprechen wir vorab nicht. Bei der Einrichtung (ab CHF 7'500) messen wir es gemeinsam an 50 bis 100 Ihrer echten Bestellungen."},
+            {"frage": "Wie weit ist die Lösung heute?", "antwort": "Sie ist ein Prototyp, erprobt mit erfundenen Bestellungen. Für die Einrichtung passen wir ihn an Ihre Formate und einen Auszug Ihrer Stammdaten ein."},
         ],
         "kurztitel": "Bestellungen automatisch erfassen",
         "kurz": "Ablauf von der E-Mail bis zur Freigabe und die typischen Fehlerquellen.",
@@ -432,8 +451,8 @@ AE_ARTIKEL = [
             {"frage": "Was kostet die Anbindung an Abacus insgesamt?", "antwort": "Bei uns: Einrichtung ab CHF 7'500 und Betrieb ab CHF 490 pro Monat bis 20 Aufträge pro Tag, ab CHF 890 bis 40 und ab CHF 1'290 bis 60 Aufträge pro Tag, darüber Preis auf Anfrage, monatlich kündbar. Dazu kommen die Lizenz «Abacus API» mit ihren laufenden Kosten und der Aufwand Ihres Abacus-Vertriebspartners; die Lizenzkosten nennt Abacus, nicht wir."},
             {"frage": "Läuft die Anbindung bereits bei einer Abacus-Installation?", "antwort": "Nein. Die Lösung ist heute ein Prototyp, erprobt mit erfundenen Bestellungen; die Zuordnung der Felder prüfen wir vor dem Anschluss zusammen mit Ihrem Abacus-Vertriebspartner an Ihrer Installation."},
             {"frage": "Wer richtet den Zugang zu unserem Abacus ein?", "antwort": "Ihr Abacus-Vertriebspartner aktiviert die Schnittstelle und richtet einen Service-User mit Client-ID und Client-Secret ein, mit Rechten nur für das, was die Anbindung braucht."},
-            {"frage": "Kann etwas ohne unser Zutun in Abacus landen?", "antwort": "Nein. Ihr Team prüft jede Bestellung und gibt sie frei, erst dann wird sie übergeben; im Testlauf schreiben wir nichts in Ihr Abacus."},
-            {"frage": "Verlassen unsere Bestelldaten dabei das Unternehmen?", "antwort": "Ja. Zum Lesen werden die Bestelldaten an einen Anbieter von KI-Modellen übermittelt; vor dem Testlauf schliessen wir einen Vertrag zur Auftragsbearbeitung ab, der Anbieter, Ort der Bearbeitung und Speicherdauer regelt."},
+            {"frage": "Kann etwas ohne unser Zutun in Abacus landen?", "antwort": "Nein. Ihr Team prüft jede Bestellung und gibt sie frei, erst dann wird sie übergeben; bei der Messung schreiben wir nichts in Ihr Abacus."},
+            {"frage": "Verlassen unsere Bestelldaten dabei das Unternehmen?", "antwort": "Ja. Zum Lesen werden die Bestelldaten an einen Anbieter von KI-Modellen übermittelt; vor dem Start schliessen wir einen Vertrag zur Auftragsbearbeitung ab, der Anbieter, Ort der Bearbeitung und Speicherdauer regelt."},
         ],
         "kurztitel": "Aufträge an Abacus übergeben",
         "kurz": "Anbindung über die Abacus-Schnittstelle (REST): Lizenz, Vertriebspartner, Freigabe und Schutz vor Doppelversand.",
@@ -455,8 +474,8 @@ AE_ARTIKEL = [
                 AE_LIZENZ,
                 "Ohne diese Lizenz schreiben wir keinen Auftrag in Ihr Abacus. Was sie für Ihre Installation kostet und ab wann sie aktiviert werden kann, "
                 "erfahren Sie von Ihrem Vertriebspartner. Diese Kosten kommen zu unserer Einrichtung und dem Monatsbetrag hinzu."]},
-            {"id": "pilot", "label": "Testlauf", "h2": "Der Testlauf braucht noch keine Abacus-Lizenz", "absaetze": [
-                AE_TESTLAUF_ABACUS + " " + AE_TESTLAUF,
+            {"id": "messung", "label": "Messung", "h2": "Die Messung braucht noch keine Abacus-Lizenz", "absaetze": [
+                AE_MESSUNG_ABACUS,
                 "So sehen Sie zuerst, wie gut die Erfassung bei Ihren Bestellungen funktioniert, bevor Kosten bei Abacus oder Ihrem Vertriebspartner entstehen."]},
             {"id": "regeln", "label": "Regeln", "h2": "Vier Regeln für die Übergabe an Abacus", "absaetze": [
                 "Über die Schnittstelle entsteht sofort ein Auftrag in Ihrer Auftragsbearbeitung. Deshalb gelten für die Übergabe feste Regeln:"],
@@ -475,7 +494,7 @@ AE_ARTIKEL = [
                 "Für Bestellungen, die weiterhin als E-Mail oder PDF kommen, braucht es einen Schritt davor, der sie liest und prüft."]},
             {"id": "csv", "label": "CSV", "h2": "Und was ist mit CSV?", "absaetze": [
                 "Für Abacus brauchen Sie keine Importdatei: Der Auftrag geht nach der Freigabe über die Schnittstelle. "
-                "Eine CSV-Datei erstellen wir für andere ERP, die CSV einlesen, und im Testlauf als geprüfte Liste zum Vergleich mit Ihrer eigenen Erfassung."]},
+                "Eine CSV-Datei erstellen wir für andere ERP, die CSV einlesen, und bei der Messung als geprüfte Liste zum Vergleich mit Ihrer eigenen Erfassung."]},
             {"id": "pdf", "label": "PDF", "h2": "Liest Abacus PDF-Bestellungen selbst?", "absaetze": [
                 "Im Abacus-Umfeld gibt es eine Belegerkennung, vor allem für Lieferantenrechnungen. Ihre öffentliche Liste der erkannten Dokumenttypen "
                 "enthält zum Beispiel die Auftragsbestätigung, aber keinen eigenen Typ für die Kundenbestellung. "
@@ -507,7 +526,7 @@ AE_ARTIKEL = [
             {"frage": "Welchen Stundensatz sollen wir einsetzen?", "antwort": "Rechnen Sie mit den Arbeitskosten pro Stunde, also Lohn mit Lohnnebenkosten und einem Anteil für Arbeitsplatz und Software."},
             {"frage": "Ab wie vielen Bestellungen lohnt sich eine Automatisierung?", "antwort": "Bei wenigen Bestellungen pro Tag reicht die Ersparnis oft nicht. Gedacht ist unsere Auftragserfassung für Grosshandel und Industrie mit rund 30 oder mehr Bestellungen pro Tag."},
             {"frage": "Was kostet die automatische Auftragserfassung im Vergleich?", "antwort": "Einrichtung ab CHF 7'500 und Betrieb ab CHF 490 pro Monat bis 20 Aufträge pro Tag, ab CHF 890 bis 40 und ab CHF 1'290 bis 60 Aufträge pro Tag, darüber Preis auf Anfrage, monatlich kündbar. Bei Abacus kommt die Lizenz «Abacus API» mit laufenden Kosten hinzu, die Sie über Ihren Vertriebspartner kaufen; die Lizenzkosten nennt Abacus, nicht wir."},
-            {"frage": "Wie erfahren wir, wie viel Zeit mit Automatisierung noch bleibt?", "antwort": "Im Testlauf mit 50 bis 100 Ihrer echten Bestellungen für CHF 1'900 messen wir gemeinsam, wie viele Positionen stimmen, wie viele markiert sind und wie lange die Prüfung dauert. Erteilen Sie danach den Auftrag, rechnen wir die CHF 1'900 an die Einrichtung an."},
+            {"frage": "Wie erfahren wir, wie viel Zeit mit Automatisierung noch bleibt?", "antwort": "Bei der Einrichtung messen wir mit 50 bis 100 Ihrer echten Bestellungen gemeinsam, wie viele Positionen stimmen, wie viele markiert sind und wie lange die Prüfung dauert."},
         ],
         "kurztitel": "Kosten der manuellen Erfassung",
         "kurz": "Rechenweg mit Ihren eigenen Zahlen, ohne Durchschnittswerte aus der Werbung.",
@@ -550,7 +569,7 @@ AE_ARTIKEL = [
                 "Auch mit Automatisierung bleibt Arbeit: Ihr Team prüft die markierten Stellen und gibt frei. Diese Prüfzeit F pro Bestellung ersetzt B. "
                 "Die Ersparnis pro Monat ist dann A × (B − F) × C ÷ 60 × D, dazu ein Teil von E.",
                 "Dem stehen die Kosten gegenüber: der Monatsbetrag und die Einrichtung, verteilt auf die Monate, in denen Sie die Lösung nutzen. "
-                "Bei wenigen Bestellungen pro Tag reicht die Ersparnis oft nicht. Wie gross F bei Ihren Bestellungen ist, lässt sich nur messen, zum Beispiel in einem Testlauf mit Ihren eigenen Bestellungen."]},
+                "Bei wenigen Bestellungen pro Tag reicht die Ersparnis oft nicht. Wie gross F bei Ihren Bestellungen ist, lässt sich nur messen, zum Beispiel mit Ihren eigenen Bestellungen bei der Einrichtung."]},
             {"id": "beispiel", "label": "Beispiel", "h2": "Beispiel aus unserem Prototyp", "beispiel": True, "absaetze": [
                 "Die Vorschau zeigt eine Bestellung mit vier Positionen, mit erfundenen Daten. Von Hand müssen Kunde, Liefertermin und vier Positionen übertragen "
                 "und eine fehlende Artikelnummer nachgeschlagen werden. Mit der Automatisierung bleibt die markierte dritte Position zu klären, der Rest ist abgeglichen. "

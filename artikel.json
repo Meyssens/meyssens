@@ -5,7 +5,7 @@
   "name": "Zahnarztpraxen",
   "kurz": "Berufsgeheimnis, nDSG und digitale Assistenz in der Zahnarztpraxis.",
   "titel": "Zahnarztpraxis: Terminanfragen geordnet online | Meyssens",
-  "beschreibung": "Patienten fragen online einen Termin an, die MPA setzt ihn in den Antwortentwurf ein und gibt ihn frei. Paket Anfragen ab CHF 4'500. Jetzt anfragen.",
+  "beschreibung": "Patienten fragen online einen Termin an, die MPA setzt ihn in den Antwortentwurf ein und gibt ihn frei. Paket Anfragen ab %(monat)s pro Monat. Jetzt anfragen.",
   "h1": "Zahnarztpraxis automatisieren: Terminanfrage, Recall und Laborauftrag",
   "lead": "Das Telefon klingelt, während am Stuhl behandelt wird. Im Postfach liegen Rechnungsfragen neben Laborpost und Werbung. Ein Chatbot oder ein Mail-Assistent klingt nach Entlastung, doch in der Zahnarztpraxis gelten Berufsgeheimnis und strenger Datenschutz. Dieser Text zeigt, was rechtlich gilt, wo digitale Bausteine sinnvoll sein könnten und wo ihre Grenzen liegen.",
   "kurzantwort": "Ja: Eine Zahnarztpraxis kann Terminanfragen, Labor- und Materialbestellungen und Antworten auf Telefon und E-Mail digital vorbereiten lassen, wenn die Praxis jede Nachricht selbst freigibt und externe Dienstleister nur mit einem Vertrag nach Art. 9 DSG eingebunden sind, dem keine Geheimhaltungspflicht entgegensteht. Meyssens richtet dafür die Online-Terminanfrage, die Bestellungen und Textbausteine ein, später auch Terminerinnerung und Recall mit Einwilligung; automatisch versendet wird nichts. Das Berufsgeheimnis nach Art. 321 StGB gilt dabei auch für die Praxisassistenz.",
@@ -170,7 +170,7 @@
    "demo": "online-terminanfrage-zahnarztpraxis",
    "geprueft": "2026-10-26"
   },
-  "aktualisiert": "2026-12-06"
+  "aktualisiert": "2026-12-07"
  },
  {
   "slug": "immobilienverwaltungen",
@@ -178,7 +178,7 @@
   "name": "Immobilienverwaltungen",
   "kurz": "Mieteranfragen, Schadenmeldungen und nDSG in der Verwaltung.",
   "titel": "Immobilienverwaltung: Besichtigung selbst buchen | Meyssens",
-  "beschreibung": "In Minuten liegt ein Antwortentwurf bereit, Interessierte buchen die Besichtigung selbst. Sie lesen jede Antwort vorher. Paket Anfragen ab CHF 4'500.",
+  "beschreibung": "In Minuten liegt ein Antwortentwurf bereit, Interessierte buchen die Besichtigung selbst. Sie lesen jede Antwort vorher. Paket Anfragen ab %(monat)s/Monat.",
   "h1": "Immobilienverwaltung automatisieren: Schadenmeldung, Besichtigung, Übergabe",
   "lead": "Ein Wasserschaden im dritten Stock, drei Anfragen zur Nebenkostenabrechnung, zwölf Bewerbungen für eine Wohnung und die Einladung zur Stockwerkeigentümerversammlung, alles in derselben Woche. In der Verwaltung kommt vieles gleichzeitig, und manches davon ist rechtlich streng geregelt. Dieser Text zeigt den rechtlichen Rahmen und wo digitale Bausteine entlasten könnten.",
   "kurzantwort": "Eine Immobilienverwaltung kann mit Meyssens Schadenmeldungen mit Triage, Besichtigungstermine und ein digitales Übergabeprotokoll digitalisieren und Mails als Antwortentwürfe vorbereiten lassen; wer eine Wohnung erhält und wer einen Auftrag bekommt, entscheidet die Verwaltung. Kündigungen sind ausdrücklich kein Fall für Automatisierung: Sie brauchen das amtliche Formular und eine eigenhändige Unterschrift, sonst sind sie nichtig (Art. 266l und 266o OR).",
@@ -332,15 +332,15 @@
    "demo": "schadenmeldung-triage",
    "geprueft": "2026-10-26"
   },
-  "aktualisiert": "2026-12-06"
+  "aktualisiert": "2026-12-07"
  },
  {
   "slug": "architekturbueros",
   "art": "branche",
   "name": "Architekturbüros",
   "kurz": "Ausschreibungen auf simap, Bauherrenfragen und nDSG im Architekturbüro.",
-  "titel": "Architekturbüro: Honorarofferten nachfassen | Meyssens",
-  "beschreibung": "Offene Honorarofferten werden sichtbar, kurze Nachfragen sind vorbereitet, Sie geben jede Nachricht frei. Paket Offerten nachfassen ab CHF 1'500.",
+  "titel": "Architekturbüro: Anfragen und Honorarofferten | Meyssens",
+  "beschreibung": "Anfragen erhalten rasch einen Antwortentwurf, das Nachfassen offener Honorarofferten kommt bald. Paket Anfragen ab %(monat)s pro Monat.",
   "h1": "Architekturbüro automatisieren: SIA-Stunden, Akonto und Ausschreibungen",
   "lead": "Eine Ausschreibung für ein Schulhaus erscheint auf simap, die Eingabefrist läuft, und gleichzeitig will die Bauherrschaft eines laufenden Projekts wissen, ob sich die Küche noch verschieben lässt. Im Architekturbüro konkurrieren Akquisition und Projektarbeit um dieselbe Zeit. Dieser Text zeigt den rechtlichen Rahmen bei öffentlichen Aufträgen und wo digitale Bausteine helfen könnten.",
   "kurzantwort": "Ein Architekturbüro kann vor allem drei Arbeiten automatisieren: die Stundenerfassung nach SIA-Phasen mit daraus entworfenen Akontorechnungen, Entwürfe für Honorarofferten und Sitzungsprotokolle sowie ein Ausschreibungs-Radar für passende öffentliche Aufträge. Die Projektleitung prüft jeden Entwurf und versendet selbst. Bei öffentlichen Aufträgen gilt immer die Frist in der Ausschreibung, und einen Zuschlag des Bundes kann man nur innert 20 Tagen ohne Fristenstillstand anfechten (Art. 56 BöB).",
@@ -477,7 +477,7 @@
    "demo": "zeiterfassung-sia-phasen",
    "geprueft": "2026-10-26"
   },
-  "aktualisiert": "2026-12-06"
+  "aktualisiert": "2026-12-07"
  },
  {
   "slug": "pflegeheime-spitex",
@@ -485,7 +485,7 @@
   "name": "Pflegeheime und Spitex",
   "kurz": "Berufsgeheimnis, Angehörigenauskunft und nDSG in Heim und Spitex.",
   "titel": "Pflegeheim und Spitex: Anfragen rasch beantwortet | Meyssens",
-  "beschreibung": "Anfragen zu Besichtigung oder Aufnahme erhalten einen Antwortentwurf, Sie geben ihn frei, Angehörige buchen den Termin selbst. Paket Anfragen ab CHF 4'500.",
+  "beschreibung": "Anfragen zu Besichtigung oder Aufnahme erhalten einen Antwortentwurf, Sie geben frei, Angehörige buchen den Termin selbst. Anfragen ab %(monat)s pro Monat.",
   "h1": "Pflegeheim und Spitex digitalisieren: Abrechnung, Zeiterfassung, Recht",
   "lead": "Eine Tochter ruft an und möchte wissen, wie es ihrer Mutter nach dem Sturz geht. Gleichzeitig fragt jemand per E-Mail nach freien Plätzen, und die Spitex-Tour beginnt in zehn Minuten. In der Langzeitpflege ist Kommunikation Alltag, und fast jede Auskunft berührt das Berufsgeheimnis. Dieser Text zeigt, was gilt und wo digitale Bausteine entlasten könnten, ohne Grenzen zu überschreiten.",
   "kurzantwort": "Pflegeheime und Spitex-Organisationen können mit Meyssens die Arbeitszeiterfassung, die Buchung von Besichtigungen und Informationsgesprächen und die Vorprüfung der Leistungsabrechnung digitalisieren; pflegerische Entscheide bleiben ausserhalb, und freigeben muss immer ein Mensch. Die wichtigste Grenze ist das Berufsgeheimnis nach Art. 321 StGB: Angehörige erhalten Auskunft nur mit ausdrücklicher Einwilligung, und kein Baustein gibt Auskunft zu einzelnen Personen.",
@@ -629,7 +629,7 @@
    "demo": "arbeitszeit-pflege",
    "geprueft": "2026-10-26"
   },
-  "aktualisiert": "2026-12-06"
+  "aktualisiert": "2026-12-07"
  },
  {
   "slug": "ndsg-kmu-checkliste",

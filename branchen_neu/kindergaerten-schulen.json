@@ -38,10 +38,10 @@
    "en": "School / kindergarten"
   },
   "b.anfrage.lead": {
-   "de": "Schreiben Sie uns, wie Sie Eltern heute befragen und informieren und welche Vorgaben Ihr Schulträger macht. Wir antworten per E-Mail mit einem Vorschlag und dem verbindlichen Preis. Die Anfrage ist unverbindlich.",
-   "fr": "Indiquez-nous comment vous consultez et informez les parents aujourd'hui et quelles règles fixe votre autorité scolaire. Nous répondons par e-mail avec une proposition et le prix ferme. La demande est sans engagement.",
-   "it": "Ci scriva come oggi interpella e informa i genitori e quali regole pone l'ente scolastico. Rispondiamo per e-mail con una proposta e il prezzo vincolante. La richiesta è senza impegno.",
-   "en": "Tell us how you survey and inform parents today and what rules your school authority sets. We reply by e-mail with a proposal and the binding price. The enquiry is non-binding."
+   "de": "Schreiben Sie uns, wie Sie Eltern heute befragen und informieren und welche Vorgaben Ihr Schulträger macht. Wir antworten per E-Mail mit einem Vorschlag. Die Anfrage ist unverbindlich.",
+   "fr": "Indiquez-nous comment vous consultez et informez les parents aujourd'hui et quelles règles fixe votre autorité scolaire. Nous répondons par e-mail avec une proposition. La demande est sans engagement.",
+   "it": "Ci scriva come oggi interpella e informa i genitori e quali regole pone l'ente scolastico. Rispondiamo per e-mail con una proposta. La richiesta è senza impegno.",
+   "en": "Tell us how you survey and inform parents today and what rules your school authority sets. We reply by e-mail with a proposal. The enquiry is non-binding."
   }
  },
  "meta": {
@@ -407,16 +407,16 @@
   "en": "With Meyssens, kindergartens and schools can run date polls and parent surveys online, have the replies evaluated automatically and inform parents by newsletter. A parent survey can, for example, produce a draft parent letter that the teacher checks and sends personally. Public schools are subject to cantonal data protection law, private day-care centres to the nDSG."
  },
  "preis_text": {
-  "de_quelle": "Preis nach Aufwand, Richtwert auf Anfrage; den verbindlichen Preis nennen wir vor dem Start.",
-  "fr": "Prix selon l'effort, valeur indicative sur demande ; nous indiquons le prix ferme avant le démarrage.",
-  "it": "Prezzo secondo l'impegno, valore indicativo su richiesta; comunichiamo il prezzo vincolante prima dell'avvio.",
-  "en": "Price based on effort, guide price on request; we give the binding price before we start."
+  "de_quelle": "Preis nach Aufwand, Richtwert auf Anfrage.",
+  "fr": "Prix selon l'effort, valeur indicative sur demande.",
+  "it": "Prezzo secondo l'impegno, valore indicativo su richiesta.",
+  "en": "Price based on effort, guide price on request."
  },
  "schweiz": {
-  "de_quelle": "In der Schweiz regeln die Kantone das Schulwesen, und für öffentliche Schulen gilt das kantonale Datenschutzrecht, für private Kitas das nDSG. Für Personendaten gelten bei uns drei Bedingungen: Vertrag zur Auftragsbearbeitung, Hosting in der Schweiz und Datenminimierung.",
-  "fr": "En Suisse, les cantons règlent l'école ; les écoles publiques relèvent du droit cantonal de la protection des données, les crèches privées de la nLPD. Pour les données personnelles, trois conditions s'appliquent chez nous : contrat de sous-traitance, hébergement en Suisse et minimisation des données.",
-  "it": "In Svizzera sono i Cantoni a disciplinare la scuola; per le scuole pubbliche vale il diritto cantonale sulla protezione dei dati, per gli asili nido privati la nLPD. Per i dati personali da noi valgono tre condizioni: contratto per il trattamento su incarico, hosting in Svizzera e minimizzazione dei dati.",
-  "en": "In Switzerland the cantons regulate schooling; public schools are subject to cantonal data protection law, private day-care centres to the nDSG. For personal data we apply three conditions: a data processing agreement, hosting in Switzerland and data minimisation."
+  "de_quelle": "In der Schweiz regeln die Kantone das Schulwesen, und für öffentliche Schulen gilt das kantonale Datenschutzrecht, für private Kitas das nDSG. Für Personendaten gelten bei uns zwei Bedingungen: Vertrag zur Auftragsbearbeitung und Datenminimierung.",
+  "fr": "En Suisse, les cantons règlent l'école ; les écoles publiques relèvent du droit cantonal de la protection des données, les crèches privées de la nLPD. Pour les données personnelles, deux conditions s'appliquent chez nous : contrat de sous-traitance et minimisation des données.",
+  "it": "In Svizzera sono i Cantoni a disciplinare la scuola; per le scuole pubbliche vale il diritto cantonale sulla protezione dei dati, per gli asili nido privati la nLPD. Per i dati personali da noi valgono due condizioni: contratto per il trattamento su incarico e minimizzazione dei dati.",
+  "en": "In Switzerland the cantons regulate schooling; public schools are subject to cantonal data protection law, private day-care centres to the nDSG. For personal data we apply two conditions: a data processing agreement and data minimisation."
  },
  "faq": [
   {
@@ -466,9 +466,9 @@
     "en": "What does automation cost for kindergartens and schools?"
    },
    "antwort": {
-    "fr": "Chaque module a un prix selon l'effort ; nous indiquons la valeur indicative sur demande. Nous indiquons le prix ferme avant le démarrage.",
-    "it": "Ogni modulo ha un prezzo secondo l'impegno; il valore indicativo lo comunichiamo su richiesta. Il prezzo vincolante lo comunichiamo prima dell'avvio.",
-    "en": "Each building block is priced based on effort; we give the guide price on request. We give the binding price before we start."
+    "fr": "Chaque module a un prix selon l'effort ; nous indiquons la valeur indicative sur demande.",
+    "it": "Ogni modulo ha un prezzo secondo l'impegno; il valore indicativo lo comunichiamo su richiesta.",
+    "en": "Each building block is priced based on effort; we give the guide price on request."
    }
   },
   {
@@ -486,13 +486,13 @@
   }
  ],
  "weitere": [
-  "newsletter"
+  "mail-assistent"
  ],
  "weitere_namen": {
-  "newsletter": {
-   "fr": "Newsletter",
-   "it": "Newsletter",
-   "en": "Newsletter"
+  "mail-assistent": {
+   "fr": "Assistant e-mail",
+   "it": "Assistente e-mail",
+   "en": "E-mail assistant"
   }
  }
 }

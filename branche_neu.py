@@ -132,26 +132,24 @@ def baue(b, n, allg, ctx):
     allg = dict(allg, **n.get("allgemein", {}))
     t = Texte()
     for key, werte in allg.items():
-        if key in ("b.preiszeile", "b.leiste", "b.ka.stand", "b.langtext.hinweis") or key.startswith("b.testlauf."):
+        if key in ("b.preiszeile", "b.preiszeile.bald", "b.leiste", "b.ka.stand", "b.langtext.hinweis", "b.weitere.ab", "b.weitere.ab.bald") or key.startswith("b.testlauf."):
             continue
         t.setze(key, werte, roh=True)
-    q, einr, monat = ctx["preis"] or (None, None, None)
+    # Preis nur aus dem Katalog (build.py branchen_preis: Paket und kleinster Monatspreis); kein Testlauf, keine Einrichtung
+    q, monat = ctx["preis"] or (None, None)
     if q:
-        preis = {"einr": einr, "monat": monat}
-        preiszeile = t.setze("b.preiszeile", allg["b.preiszeile"], roh=True, fmt=preis)
+        preis = {"monat": monat}
+        preiszeile = t.setze("b.preiszeile", allg["b.preiszeile.bald" if ctx.get("bald") else "b.preiszeile"], roh=True, fmt=preis)
         leiste = t.setze("bn.leiste", allg["b.leiste"], fmt=preis)
     else:
         # ohne Paket (Zuordnung in build.py BRANCHEN_PAKET): Preis nach Aufwand, keine Laufzeit
         preis = {}
         preiszeile = t.setze("b.preiszeile", allg["b.preis.aufwand"], roh=True)
         leiste = t.setze("bn.leiste", allg["b.leiste.aufwand"])
-    # Testlauf des Pakets (pakete.py «testlauf», Übersetzungen in _allgemein.json b.testlauf.<paket>)
+    # Kennzeichnung «Sofort startbereit» / «Wir richten ein» aus startbereitschaft.json (build.py ctx["start"], DE/FR/IT/EN)
     testlauf = ""
-    if q and q.get("testlauf"):
-        tl = allg["b.testlauf." + q["slug"]]
-        if tl["de"] != q["testlauf"]:
-            raise SystemExit("%s %s: Testlauf-Text weicht von pakete.py ab" % (DATEI, slug))
-        testlauf = '      <p class="bn-laufzeit" data-i18n="b.testlauf">%s</p>\n' % t.setze("b.testlauf", tl)
+    if q and ctx.get("start"):
+        testlauf = '      <p class="bn-laufzeit bn-start" data-i18n="b.start">%s</p>\n' % t.setze("b.start", ctx["start"])
     stand_iso = ctx.get("stand") or b["aktualisiert"]
     stand_ch = datetime.date.fromisoformat(stand_iso).strftime("%d.%m.%Y")
     stand = t.setze("b.ka.stand", allg["b.ka.stand"], roh=True, fmt={"iso": stand_iso, "ch": stand_ch})
@@ -161,7 +159,7 @@ def baue(b, n, allg, ctx):
     if b.get("schweiz"):
         pruefe_quelle(slug, "Schweiz-Text", n["schweiz"], b["schweiz"])
     if v2:
-        pruefe_quelle(slug, "Preistext", n["preis_text"], ctx["preis_text"])
+        pruefe_quelle(slug, "Preistext", {"de_quelle": n["preis_text"].get("de_quelle", "").replace("%(monat)s", monat or "")}, ctx["preis_text"])
     if [f.get("de_quelle") for f in n["faq"]] != [f["frage"] for f in b["faq"]]:
         raise SystemExit("%s %s: FAQ in branchen.json geändert, bitte FR/IT/EN nachziehen" % (DATEI, slug))
     quell_ablaeufe = {a["titel"]: a for a in ctx["ablaeufe"]["ablaeufe"]}
@@ -236,10 +234,17 @@ def baue(b, n, allg, ctx):
     for s in n["weitere"]:
         p = ctx["nach_slug"][s]
         namen = dict(n["weitere_namen"][s], de=p["name"])
-        weitere.append('<a href="/produkte/%s/" data-i18n="bn.w.%s">%s</a>' % (s, s, t.setze("bn.w." + s, namen)))
-    weitere_html = ('  <p class="bn-weitere">%s<strong data-i18n="b.weitere">Weitere Bausteine:</strong> %s. '
-                    '<span data-i18n="b.weitere.preis">%s</span></p>' % ('<span class="bn-anker" id="automatisierung"></span><span class="bn-anker" id="bausteine"></span>' if v2 else "",
-                       " · ".join(weitere), html.escape(allg["b.weitere.preis"]["de"])))
+        ab = ""
+        if s in ctx.get("katalog_preise", {}):
+            # Baustein im Katalog: «(ab CHF 39 pro Monat)» bzw. «(bald)» aus dem Katalog
+            ab = ' <span data-i18n="bn.w.%s.ab">%s</span>' % (s, t.setze("bn.w.%s.ab" % s, allg["b.weitere.ab.bald" if ctx["katalog_preise"][s]["bald"] else "b.weitere.ab"],
+                                                                                fmt={"monat": ctx["katalog_preise"][s]["monat"]}))
+        weitere.append('<a href="/produkte/%s/" data-i18n="bn.w.%s">%s</a>%s' % (s, s, t.setze("bn.w." + s, namen), ab))
+    # Hinweis «noch nicht im Konfigurator» nur, wenn ein weiterer Baustein nicht im Katalog ist
+    ohne_preis = [s for s in n["weitere"] if s not in ctx.get("katalog_preise", {})]
+    weitere_html = ('  <p class="bn-weitere">%s<strong data-i18n="b.weitere">Weitere Bausteine:</strong> %s.%s</p>'
+                    % ('<span class="bn-anker" id="automatisierung"></span><span class="bn-anker" id="bausteine"></span>' if v2 else "",
+                       " · ".join(weitere), ' <span data-i18n="b.weitere.preis">%s</span>' % html.escape(allg["b.weitere.preis"]["de"]) if ohne_preis else ""))
 
     # Kurzantwort (GEO), Schweiz, FAQ
     t.nur_uebersetzung("bn.ka", n["kurzantwort"])
@@ -312,7 +317,7 @@ def baue(b, n, allg, ctx):
         "leiste": leiste,
         "sprachen_js": sprachen_js,
     })
-    meta = {s: n["meta"][s] for s in SPRACHEN}
+    meta = {s: {k: v.replace("%(monat)s", monat or "") for k, v in n["meta"][s].items()} for s in SPRACHEN}
     js = ("/* Erzeugt von build.py aus branchen_neu.json (%s), nicht von Hand ändern. Deutsch steht im HTML. */\n"
           "window.BN_SPRACHEN = %s;\n" % (slug, json.dumps({"meta": meta, **t.dict}, ensure_ascii=False, indent=0, sort_keys=True)))
     return werte, js, t

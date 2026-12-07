@@ -34,6 +34,8 @@ from pathlib import Path
 from werkzeuge import WERKZEUGE, WERKZEUGE_UEBERSICHT
 import pakete as PK
 import branche_neu as BN
+import katalog as KT
+import saas_seiten
 
 ROOT = Path(__file__).resolve().parent
 DOMAIN = "https://meyssens.ch"
@@ -53,18 +55,44 @@ STUFEN = {
         "knopf": "Unverbindlich anfragen",
     },
 }
-# Preisangabe auf jeder Produkt- und Bausteinseite (Geschäftsregel 05.12.2026: kein Gratis-Pilot).
-PREIS_ANGEBOT = ("Preis nach Aufwand, Richtwert auf Anfrage. Als Paket oder nach Aufwand, "
-                 "verbindlich nach einem unverbindlichen Mail- oder Chat-Gespräch (20 Minuten).")
-ANGEBOT_GEPRUEFT = "2026-12-05"
+# Preisangabe auf jeder Produkt- und Bausteinseite (Geschäftsregel 05.12.2026: kein Gratis-Pilot). Produkte, die ein Baustein
+# des Katalogs sind, zeigen den Katalogpreis und die Kennzeichnung; der Newsletter ist Teil der Bausteine Anfragen und
+# Wartung und Service (SaaS-Branch 07.12.2026). Alle übrigen: Preis nach Aufwand (nicht im Katalog).
+PREIS_ANGEBOT = "Preis nach Aufwand, Richtwert auf Anfrage per Mail."
+ANGEBOT_GEPRUEFT = "2026-12-07"
+PRODUKT_KATALOG = {"mail-assistent": "mailassistent", "website-chatbot": "chatbot"}
+PRODUKT_TEIL_VON = {"newsletter": "Der Newsletter ist kein eigener Baustein: Er ist Teil der Bausteine Anfragen und Wartung und Service."}
+
+
+def produkt_preis_text(p):
+    bid = PRODUKT_KATALOG.get(p["slug"])
+    if bid:
+        return "%sBaustein im Monatsabo: %s, monatlich kündbar, ohne Einrichtungsgebühr." % (
+            "Bald verfügbar. " if KT.bald(bid) else "", PK.preis_satz(bid))
+    return PRODUKT_TEIL_VON.get(p["slug"], PREIS_ANGEBOT)
+
+
+def produkt_stufe(p):
+    # Badge, Hinweistext und Knopf; Katalog-Produkte und Newsletter mit eigenem Text statt «Preis nach Aufwand»
+    stufe = dict(STUFEN[p["status"]])
+    bid = PRODUKT_KATALOG.get(p["slug"])
+    if bid:
+        stufe.update(badge="Bald verfügbar" if KT.bald(bid) else "Baustein im Monatsabo", text=KT.start(bid)["text"], knopf="Anfrage senden")
+    elif p["slug"] in PRODUKT_TEIL_VON:
+        stufe.update(badge="Teil der Bausteine Anfragen und Wartung und Service", text=PRODUKT_TEIL_VON[p["slug"]], knopf="Anfrage senden")
+    return stufe
 
 
 def preis_angebot(p):
     # Jedes Angebot zeigt sichtbar, wo die Demo oder das Beispiel steht (Auftrag Lionel, 05.12.2026)
     hinweis = ("Demo mit erfundenen Daten oben ausprobieren" if p["status"] == "Demo verfügbar"
                else "Beispielansicht mit erfundenen Daten oben ansehen")
+    if p["slug"] in PRODUKT_KATALOG:
+        hinweis += '</a> · <a href="/preise/">Alle Preise ansehen'
+    elif p["slug"] in PRODUKT_TEIL_VON:
+        hinweis += '</a> · <a href="/anfragen/">Baustein Anfragen</a> · <a href="/wartung-service/">Baustein Wartung und Service'
     return ('<div class="note r pilot-angebot"><p>%s</p><p><a href="#ansicht">%s</a></p><p class="geprueft">Angebot zuletzt geprüft am %s.</p></div>'
-            % (html.escape(PREIS_ANGEBOT), hinweis, datetime.date.fromisoformat(ANGEBOT_GEPRUEFT).strftime("%d.%m.%Y")))
+            % (html.escape(produkt_preis_text(p)), hinweis, datetime.date.fromisoformat(ANGEBOT_GEPRUEFT).strftime("%d.%m.%Y")))
 # GEO (Auftrag Lionel, 05.12.2026): oben eine direkte Antwort in zwei bis drei Sätzen, Preis als Text und sichtbares
 # Datum «zuletzt aktualisiert» auf jeder Branchen-, Ratgeber- und Paketseite; dazu 4 bis 6 FAQ (geo_pruefung)
 GEO_STAND = "2026-12-05"
@@ -76,63 +104,55 @@ def chf_zahl(text):
 
 
 def geo_preis(art, p=None):
-    # Preise als Text, aus pakete.py abgeleitet (keine zweite Preisquelle)
+    # Preise als Text, nur aus dem Katalog (katalog.py); die Auftragserfassung ist nicht im Katalog (pakete.py)
     if art == "paket":
-        return ("Einrichtung ab %s, Betrieb ab %s pro Monat. %s %s"
-                % (p["einrichtung"], p["monat"], PK.LAUFZEIT, PK.MWST))
+        if not p.get("katalog"):
+            return PK.NICHT_IM_KATALOG
+        satz = PK.preis_satz(p["katalog"])
+        return ("%s, monatlich kündbar, ohne Einrichtungsgebühr. %s %s"
+                % ("Bald verfügbar, " + satz if KT.bald(p["katalog"]) else satz[0].upper() + satz[1:], KT.jahres_text(), KT.MWST))
     if art == "auftragserfassung":
         bis, monat = PK.AUFTRAGSERFASSUNG["stufen"][0]
-        return ("Einrichtung ab %s, Betrieb ab CHF %s pro Monat (bis %d Aufträge pro Tag). Testlauf mit Ihren echten Bestellungen "
-                "für %s, bei Auftrag an die Einrichtung angerechnet." % (PK.AUFTRAGSERFASSUNG["einrichtung"],
-                "{:,}".format(monat).replace(",", "'"), bis, PK.AE_TESTLAUF_PREIS))
+        return ("Einrichtung ab %s, Betrieb ab CHF %s pro Monat (bis %d Aufträge pro Tag), monatlich kündbar."
+                % (PK.AUFTRAGSERFASSUNG["einrichtung"], "{:,}".format(monat).replace(",", "'"), bis))
     if art == "verein":
-        return "Preis nach Aufwand, Richtwert auf Anfrage; den verbindlichen Preis nennen wir vor dem Start."
+        return "Preis nach Aufwand, Richtwert auf Anfrage."
     if art == "branche":
-        q, einr, monat = branchen_preis(p)
-        return ("Passendes Paket «%s»%s. Einrichtung ab %s, Betrieb ab %s pro Monat, Mindestlaufzeit 3 Monate, danach monatlich "
-                "kündbar.%s Weitere Bausteine nach Aufwand, Richtwert auf Anfrage." % (q["name"], BRANCHEN_ARGUMENT.get(p, ""), einr, monat,
-                                                                                    " " + q["testlauf"] if q.get("testlauf") else ""))
-    einr = min(PK.PAKETE, key=lambda q: chf_zahl(q["einrichtung"]))["einrichtung"]
-    monat = min(PK.PAKETE, key=lambda q: chf_zahl(q["monat"]))["monat"]
-    return ("Bausteine: Preis nach Aufwand, Richtwert auf Anfrage. Pakete (%s) ab %s Einrichtung und ab %s pro Monat, "
-            "Mindestlaufzeit 3 Monate, danach monatlich kündbar." % (", ".join(q["name"] for q in PK.PAKETE), einr, monat))
+        q, monat = branchen_preis(p)
+        return ("Passendes Paket «%s»%s. %sb %s pro Monat, monatlich kündbar."
+                % (q["name"], BRANCHEN_ARGUMENT.get(p, ""), "Bald verfügbar, a" if KT.bald(q["katalog"]) else "A", monat))
+    return ("Bausteine im Monatsabo ab %s pro Monat (%s; bald: %s), monatlich kündbar, ohne Einrichtungsgebühr. %s"
+            % (KT.chf(KT.kleinster_monat()), ", ".join(b["name"] for b in KT.bausteine() if not KT.bald(b["id"])),
+               ", ".join(b["name"] for b in KT.bausteine() if KT.bald(b["id"])), KT.buendel_text()))
 
 
 PAKET_NACH_SLUG = {q["slug"]: q for q in PK.PAKETE}
 PAKET_NACH_SLUG_PFADE = {q["pfad"] for q in PK.PAKETE}
 # Je Branche nur das passende Paket (Auftrag Lionel 06.12.2026): Mahnwesen für Betriebe mit Rechnungsstellung, Anfragen für
-# Praxen und Verwaltungen mit Terminen, Wartung und Service für Garagen sowie Sanitär und Heizung, Unterlagen einfordern für Treuhand,
-# Offerten nachfassen für Architektur (Auftrag Lionel 07.12.2026). Vereine und Schulen: kein Paket.
+# Praxen und Verwaltungen mit Terminen, Wartung und Service für Garagen sowie Sanitär und Heizung, Unterlagen einfordern für Treuhand
+# (Status «bald»). Architektur: Anfragen (SaaS-Branch 07.12.2026, Offerten nachfassen ist nicht im Katalog). Vereine und Schulen: kein Paket.
 BRANCHEN_PAKET = {
     "bauunternehmen": "mahnwesen", "elektro-handwerk": "mahnwesen", "transport-logistik": "mahnwesen",
     "detailhandel": "mahnwesen", "gartenbau": "mahnwesen", "reinigung-hauswartung": "mahnwesen",
     "schreinerei-holzbau": "mahnwesen", "fitness-sport": "mahnwesen",
     "arztpraxen": "anfragen", "zahnarztpraxen": "anfragen", "physiotherapie": "anfragen", "treuhaender": "unterlagen",
-    "immobilienverwaltungen": "anfragen", "architekturbueros": "offerten", "hotels-gastronomie": "anfragen",
+    "immobilienverwaltungen": "anfragen", "architekturbueros": "anfragen", "hotels-gastronomie": "anfragen",
     "pflegeheime-spitex": "anfragen",
     "garagen": "wartung", "sanitaer-heizung": "wartung",
 }
-# Abweichende Preise je Branche (leer: alle Branchen zeigen die Paketpreise aus pakete.py)
-BRANCHEN_PREIS = {}
-# Geschärfte Argumente (Entscheid Lionel 06.12.2026, aus der Konkurrenzanalyse konkurrenz_20261206.md)
+# Geschärfte Argumente (Entscheid Lionel 06.12.2026, aus der Konkurrenzanalyse konkurrenz_20261206.md). Mahnwesen ohne
+# Offerten-Nachfassen und Fristenwache (nicht als verfügbare Leistung im Katalog, SaaS-Branch 07.12.2026)
 MAHN_ARGUMENT = (", persönliches Nachfassen statt nur Automatik: Jede Erinnerung und Mahnung liegt als Entwurf vor, Sie passen sie "
-                 "bei Bedarf an und geben sie frei; bezahlte Rechnungen fallen von selbst aus dem Mahnlauf; dazu Nachfassen bei offenen Offerten und "
-                 "eine Fristenwache für das Bauhandwerkerpfandrecht (" + PK.FRISTEN_HINWEIS[:-1] + ")")
-# Gartenbau: Pfandrecht nur für Arbeiten an Bauten und Grundstücken (Fachperson-Frage 3 offen)
-MAHN_ARGUMENT_GARTEN = MAHN_ARGUMENT.replace("eine Fristenwache für das Bauhandwerkerpfandrecht",
-                                             "eine Fristenwache für das Bauhandwerkerpfandrecht bei Arbeiten an Bauten und Grundstücken")
+                 "bei Bedarf an und geben sie frei; bezahlte Rechnungen fallen von selbst aus dem Mahnlauf")
 UNTERLAGEN_ARGUMENT = (", damit Dossiers vor dem Termin vollständig sind: Fehlendes pro Mandant erkennen, freundlich anfordern und "
                        "nachfassen, jede Nachricht als Entwurf zur Freigabe")
-OFFERTEN_ARGUMENT = (", damit keine Offerte liegen bleibt: offene Offerten im Blick und höchstens zwei kurze Nachfragen, jede als "
-                     "Entwurf zur Freigabe")
 WARTUNG_ARGUMENT = (", als Ergänzung, wenn Ihr Programm nicht selbst erinnert: Fällige Kundinnen und Kunden erhalten eine kurze "
                     "Erinnerung mit Terminvorschlag, jede als Entwurf zur Freigabe")
 ANFRAGEN_ARGUMENT = (", als Ergänzung zu Ihrer Fachsoftware: Antwort in Minuten, Terminbuchung durch die Interessenten selbst und "
                      "Nachfassen bei offenen Anfragen, jeweils als Entwurf zur Freigabe")
-BRANCHEN_ARGUMENT = dict([(s, MAHN_ARGUMENT) for s in ("bauunternehmen", "elektro-handwerk", "schreinerei-holzbau")] +
-                         [("gartenbau", MAHN_ARGUMENT_GARTEN), ("treuhaender", UNTERLAGEN_ARGUMENT), ("architekturbueros", OFFERTEN_ARGUMENT),
-                          ("garagen", WARTUNG_ARGUMENT), ("sanitaer-heizung", WARTUNG_ARGUMENT)] +
-                         [(s, ANFRAGEN_ARGUMENT) for s in ("immobilienverwaltungen", "pflegeheime-spitex")])
+BRANCHEN_ARGUMENT = dict([(s, MAHN_ARGUMENT) for s in ("bauunternehmen", "elektro-handwerk", "schreinerei-holzbau", "gartenbau")] +
+                         [("treuhaender", UNTERLAGEN_ARGUMENT), ("garagen", WARTUNG_ARGUMENT), ("sanitaer-heizung", WARTUNG_ARGUMENT)] +
+                         [(s, ANFRAGEN_ARGUMENT) for s in ("immobilienverwaltungen", "pflegeheime-spitex", "architekturbueros")])
 
 
 def branchen_paket_ld(slug, name, burl):
@@ -146,21 +166,26 @@ def branchen_paket_ld(slug, name, burl):
 
 
 def branchen_preis(slug):
+    # Paket der Branche und kleinster Monatspreis aus dem Katalog («CHF 49»)
     q = PAKET_NACH_SLUG[BRANCHEN_PAKET[slug]]
-    einr, monat = BRANCHEN_PREIS.get(slug, (q["einrichtung"], q["monat"]))
-    return q, einr, monat
+    return q, KT.chf(KT.ab_monat(q["katalog"]))
 
 
 def branchen_preis_pruefung(slug, faq):
-    # Preisfrage der Branche nennt genau das zugeordnete Paket mit seinen Preisen, kein anderes
-    q, einr, monat = branchen_preis(slug)
+    # Preisfrage der Branche nennt genau das zugeordnete Paket mit seinem Monatspreis aus dem Katalog, ohne altes Modell
+    q, monat = branchen_preis(slug)
     antworten = [f["antwort"] for f in faq if "CHF" in f["antwort"] and "kostet" in f["frage"]]
     if not antworten:
         raise SystemExit("%s: Preisfrage fehlt" % slug)
     for a in antworten:
         andere = [o["name"] for o in PK.PAKETE if o is not q and "«%s»" % o["name"] in a]
-        if einr not in a or monat not in a or andere or "Mindestlaufzeit 3 Monate" not in a:
-            raise SystemExit("%s: Preisfrage nennt nicht nur das Paket «%s» mit seinen Preisen" % (slug, q["name"]))
+        if monat not in a or andere or re.search(r"Mindestlaufzeit|Einrichtung ab|Testlauf", a):
+            raise SystemExit("%s: Preisfrage nennt nicht nur das Paket «%s» mit seinem Monatspreis" % (slug, q["name"]))
+
+
+def mit_monat(text, monat):
+    # Platzhalter %(monat)s in deutschen Texten aus branchen.json/artikel.json (Beträge nie von Hand)
+    return text.replace("%(monat)s", monat) if isinstance(text, str) else text
 
 
 def geo_kasten(text, preis, datum):
@@ -216,12 +241,24 @@ def setze_auto(text, name, inhalt):
 KURZ_STAND = "2026-12-07"
 
 
+GEMEINDE_STAFFEL_TEXT = {"de": ("%s bis %s Einwohner", "darüber Anfrage per Mail"),
+                         "fr": ("%s jusqu'à %s habitants", "au-delà, demande par e-mail"),
+                         "it": ("%s fino a %s abitanti", "oltre, richiesta per e-mail"),
+                         "en": ("%s up to %s inhabitants", "above that, enquire by e-mail")}
+
+
+def gemeinde_staffeln_text(sprache):
+    muster, darueber = GEMEINDE_STAFFEL_TEXT[sprache]
+    zahl = (lambda n: "{:,}".format(n)) if sprache == "en" else KT.tausender
+    sep = " ; " if sprache == "fr" else "; "
+    return sep.join(muster % (KT.chf(g["preis_monat_rappen"]), zahl(g["bis_einwohner"])) for g in KT.gemeinde_pakete()) + sep + darueber
+
+
 def preis_kurz():
-    einr = min(PK.PAKETE, key=lambda q: chf_zahl(q["einrichtung"]))["einrichtung"]
-    monat = min(PK.PAKETE, key=lambda q: chf_zahl(q["monat"]))["monat"]
-    g = [re.sub(r"\D", "", b)[:4] for _, b in PK.GEMEINDE_STUFEN[:2]]
-    g = ["%s'%s" % (x[0], x[1:]) for x in g]
-    return {"einr": einr, "monat": monat, "g1": g[0], "g2": g[1], "n": len(PK.PAKETE)}
+    # Werte für die mehrsprachigen Kurzantworten, nur aus dem Katalog
+    w = {"monat": KT.chf(KT.kleinster_monat()), "g1": KT.chf(KT.gemeinde_ab())}
+    w.update({"gs_" + s: gemeinde_staffeln_text(s) for s in ("de", "fr", "it", "en")})
+    return w
 
 
 KURZ_RAHMEN = {
@@ -231,30 +268,31 @@ KURZ_RAHMEN = {
 }
 KURZ_MEHRSPRACHIG = {
     "start": {
-        "text": {"de": "Meyssens bietet Gemeinden eine Plattform für digitale Bürgerbeteiligung zum Festpreis nach Grösse und Unternehmen fünf Pakete, die wiederkehrende Büroarbeit als Entwurf vorbereiten: Mahnwesen, Anfragen, Wartung und Service, Unterlagen einfordern und Offerten nachfassen. Was den Betrieb verlässt, geben Sie frei.",
-                 "fr": "Meyssens propose aux communes une plateforme de participation citoyenne numérique à prix fixe selon la taille, et aux entreprises cinq forfaits qui préparent le travail de bureau répétitif sous forme de brouillons : rappels de paiement, demandes, entretien et service, collecte des documents et relance des offres. Ce qui quitte l'entreprise, c'est vous qui le validez.",
-                 "it": "Meyssens offre ai comuni una piattaforma di partecipazione digitale a prezzo fisso secondo la dimensione e alle aziende cinque pacchetti che preparano come bozza il lavoro d'ufficio ricorrente: solleciti, richieste, manutenzione e assistenza, richiesta dei documenti e sollecito delle offerte. Ciò che lascia l'azienda lo approva Lei.",
-                 "en": "Meyssens offers municipalities a digital citizen participation platform at a fixed price by size, and businesses five packages that prepare recurring office work as drafts: payment reminders, enquiries, maintenance and service, document requests and quote follow-up. Whatever leaves your business, you approve."},
-        "preis": {"de": "Gemeinden ab %(g1)s Euro pro Jahr; Unternehmen ab %(einr)s Einrichtung und ab %(monat)s pro Monat.",
-                  "fr": "Communes dès %(g1)s euros par an ; entreprises dès %(einr)s de mise en place et dès %(monat)s par mois.",
-                  "it": "Comuni da %(g1)s euro all'anno; aziende da %(einr)s di configurazione e da %(monat)s al mese.",
-                  "en": "Municipalities from %(g1)s euros per year; businesses from %(einr)s setup and from %(monat)s per month."},
+        "text": {"de": "Meyssens bietet Gemeinden eine Plattform für digitale Bürgerbeteiligung im Monatsabo nach Einwohnerzahl und Unternehmen Bausteine im Monatsabo, die wiederkehrende Büroarbeit als Entwurf vorbereiten, etwa Mahnwesen, Anfragen, Wartung und Service oder den Mail-Assistenten. Was den Betrieb verlässt, geben Sie frei.",
+                 "fr": "Meyssens propose aux communes une plateforme de participation citoyenne numérique en abonnement mensuel selon le nombre d'habitants, et aux entreprises des modules en abonnement mensuel qui préparent le travail de bureau répétitif sous forme de brouillons, par exemple les rappels de paiement, les demandes, l'entretien et le service ou l'assistant e-mail. Ce qui quitte l'entreprise, c'est vous qui le validez.",
+                 "it": "Meyssens offre ai comuni una piattaforma di partecipazione digitale in abbonamento mensile secondo il numero di abitanti e alle aziende moduli in abbonamento mensile che preparano come bozza il lavoro d'ufficio ricorrente, per esempio solleciti, richieste, manutenzione e assistenza o l'assistente e-mail. Ciò che lascia l'azienda lo approva Lei.",
+                 "en": "Meyssens offers municipalities a digital citizen participation platform on a monthly subscription by population, and businesses building blocks on a monthly subscription that prepare recurring office work as drafts, such as payment reminders, enquiries, maintenance and service or the e-mail assistant. Whatever leaves your business, you approve."},
+        "preis": {"de": "Gemeinden ab %(g1)s pro Monat nach Einwohnerzahl; Unternehmen ab %(monat)s pro Monat je Baustein. Monatlich kündbar, ohne Einrichtungsgebühr.",
+                  "fr": "Communes dès %(g1)s par mois selon le nombre d'habitants ; entreprises dès %(monat)s par mois et par module. Résiliable chaque mois, sans frais de mise en place.",
+                  "it": "Comuni da %(g1)s al mese secondo il numero di abitanti; aziende da %(monat)s al mese per modulo. Disdicibile ogni mese, senza costi di configurazione.",
+                  "en": "Municipalities from %(g1)s per month by population; businesses from %(monat)s per month per building block. Cancellable monthly, no setup fee."},
     },
     "gemeinden": {
-        "text": {"de": "Meyssens betreibt für Gemeinden eine Plattform für digitale Bürgerbeteiligung auf Basis der Open-Source-Software Decidim, als verwalteten Dienst mit Hosting, Updates, Backups und Sicherheit. Der Preis ist fest und richtet sich nach der Grösse der Gemeinde, mit 30 Tagen Rückerstattung bei Nichtgefallen.",
-                 "fr": "Meyssens exploite pour les communes une plateforme de participation citoyenne numérique basée sur le logiciel libre Decidim, en tant que service géré avec hébergement, mises à jour, sauvegardes et sécurité. Le prix est fixe et dépend de la taille de la commune, avec remboursement dans les 30 jours en cas d'insatisfaction.",
-                 "it": "Meyssens gestisce per i comuni una piattaforma di partecipazione digitale basata sul software open source Decidim, come servizio gestito con hosting, aggiornamenti, backup e sicurezza. Il prezzo è fisso e dipende dalla dimensione del comune, con rimborso entro 30 giorni in caso di insoddisfazione.",
-                 "en": "Meyssens runs a digital citizen participation platform for municipalities based on the open-source software Decidim, as a managed service with hosting, updates, backups and security. The price is fixed and depends on the size of the municipality, with a refund within 30 days if you are not satisfied."},
-        "preis": {"de": "%(g1)s Euro pro Jahr bis 5'000 Einwohner, %(g2)s Euro pro Jahr bis 15'000 Einwohner, darüber auf Anfrage.",
-                  "fr": "%(g1)s euros par an jusqu'à 5'000 habitants, %(g2)s euros par an jusqu'à 15'000 habitants, au-delà sur demande.",
-                  "it": "%(g1)s euro all'anno fino a 5'000 abitanti, %(g2)s euro all'anno fino a 15'000 abitanti, oltre su richiesta.",
-                  "en": "%(g1)s euros per year up to 5,000 inhabitants, %(g2)s euros per year up to 15,000 inhabitants, above that on request."},
+        "text": {"de": "Meyssens betreibt für Gemeinden eine Plattform für digitale Bürgerbeteiligung auf Basis der Open-Source-Software Decidim, als verwalteten Dienst mit Updates, Backups und Sicherheit. Der Monatspreis richtet sich nach der Einwohnerzahl; die Gemeinde zahlt monatlich oder jährlich mit 12 Monaten zum Preis von 10.",
+                 "fr": "Meyssens exploite pour les communes une plateforme de participation citoyenne numérique basée sur le logiciel libre Decidim, en tant que service géré avec mises à jour, sauvegardes et sécurité. Le prix mensuel dépend du nombre d'habitants ; la commune paie chaque mois ou à l'année, 12 mois au prix de 10.",
+                 "it": "Meyssens gestisce per i comuni una piattaforma di partecipazione digitale basata sul software open source Decidim, come servizio gestito con aggiornamenti, backup e sicurezza. Il prezzo mensile dipende dal numero di abitanti; il comune paga ogni mese o annualmente, 12 mesi al prezzo di 10.",
+                 "en": "Meyssens runs a digital citizen participation platform for municipalities based on the open-source software Decidim, as a managed service with updates, backups and security. The monthly price depends on the population; the municipality pays monthly or yearly, 12 months for the price of 10."},
+        "preis": {"de": "Pro Monat: %(gs_de)s. Monatlich kündbar.",
+                  "fr": "Par mois : %(gs_fr)s. Résiliable chaque mois.",
+                  "it": "Al mese: %(gs_it)s. Disdicibile ogni mese.",
+                  "en": "Per month: %(gs_en)s. Cancellable monthly."},
     },
 }
 
 
-def kurz_mehrsprachig(name):
-    # Kasten «Kurz gesagt» für Seiten mit Sprachwahl: Deutsch im HTML, FR/IT/EN als Einträge für die Sprachdatei
+def kurz_mehrsprachig(name, zusatz=None):
+    # Kasten «Kurz gesagt» für Seiten mit Sprachwahl: Deutsch im HTML, FR/IT/EN als Einträge für die Sprachdatei;
+    # zusatz: weitere erzeugte Schlüssel ({de, fr, it, en}), z. B. der Preisbereich von /gemeinden/
     k, w, rahmen = KURZ_MEHRSPRACHIG[name], preis_kurz(), KURZ_RAHMEN
     datum = {"de": datum_ch(KURZ_STAND), "fr": datum_ch(KURZ_STAND), "it": datum_ch(KURZ_STAND), "en": datum_ch(KURZ_STAND)}
     werte = {"ka.titel": rahmen["titel"], "ka.text": k["text"], "ka.preis.label": rahmen["preis"],
@@ -265,6 +303,7 @@ def kurz_mehrsprachig(name):
              '    <p class="ka-stand"><span data-i18n="ka.stand.label">%s</span> <time datetime="%s">%s</time></p>\n  </div>\n</section>'
              % (name, name, html.escape(werte["ka.titel"]["de"]), html.escape(werte["ka.text"]["de"]), html.escape(werte["ka.preis.label"]["de"]),
                 html.escape(werte["ka.preis"]["de"]), html.escape(werte["ka.stand.label"]["de"]), KURZ_STAND, datum["de"]))
+    werte.update(zusatz or {})
     js = {l: "\n".join("    %s: %s," % (json.dumps(key), json.dumps(v[l], ensure_ascii=False)) for key, v in werte.items())
           for l in ("fr", "it", "en")}
     return html_, js
@@ -272,17 +311,19 @@ def kurz_mehrsprachig(name):
 
 def kurz_deutsch(name, anzahl_branchen=0):
     # Kasten «Kurz gesagt» für deutsche Übersichtsseiten (/preise/, /unternehmen/, /branchen/)
-    namen = [q["name"] for q in PK.PAKETE]
+    namen = [b["name"] for b in KT.bausteine()]
     liste = ", ".join(namen[:-1]) + " und " + namen[-1]
+    verfuegbar = [b["name"] for b in KT.bausteine() if not KT.bald(b["id"])]
     texte = {
-        "preise": "Für Unternehmen gibt es %d Pakete mit Einrichtung und Monatsbetrag: %s. Für %s gibt es einen bezahlten "
-                  "Testlauf, der bei Auftrag an die Einrichtung angerechnet wird; Gemeinden erhalten die Beteiligungsplattform "
-                  "zum Festpreis nach Grösse." % (len(namen), liste, ", ".join(q["name"] for q in PK.PAKETE if q.get("testlauf"))),
+        "preise": "Unternehmen stellen Bausteine im Monatsabo zusammen: %s, dazu bald %s; jeder Baustein hat drei Grössen mit festem "
+                  "Monatspreis, ohne Einrichtungsgebühr, monatlich kündbar. Gemeinden zahlen einen Monatspreis nach Einwohnerzahl; "
+                  "Bündelrabatt, Jahreszahlung und die Einrichtung durch uns stehen unten." % (
+                      ", ".join(verfuegbar[:-1]) + " und " + verfuegbar[-1],
+                      " und ".join(b["name"] for b in KT.bausteine() if KT.bald(b["id"]))),
         "unternehmen": "Meyssens automatisiert wiederkehrende Büroarbeit für Schweizer KMU: Erinnerungen, Mahnungen, Antworten auf "
-                       "Anfragen, Anfragen nach Unterlagen und Nachfragen zu Offerten entstehen als Entwurf, und was den Betrieb "
-                       "verlässt, geben Sie frei. Dafür gibt es %d Pakete mit «ab»-Preis (%s); andere Abläufe richten wir nach "
-                       "Aufwand ein." % (len(namen), liste),
-        "branchen": "Für %d Branchen zeigen wir, welches Paket passt, mit Ablauf, Beispiel mit erfundenen Daten und Preis, etwa "
+                       "Anfragen und Anfragen nach Unterlagen entstehen als Entwurf, und was den Betrieb verlässt, geben Sie frei. "
+                       "Dafür gibt es Bausteine im Monatsabo (%s); andere Abläufe richten wir nach Aufwand ein." % liste,
+        "branchen": "Für %d Branchen zeigen wir, welcher Baustein passt, mit Ablauf, Beispiel mit erfundenen Daten und Monatspreis, etwa "
                     "Mahnwesen für Bau und Handwerk, Wartung und Service für Garagen sowie Sanitär und Heizung oder Unterlagen "
                     "einfordern für Treuhandbüros. Jede Branchenseite nennt ihre Quellen und das Datum der letzten Prüfung." % anzahl_branchen,
     }
@@ -424,7 +465,7 @@ def geraet(titel, inhalt, marke="Beispiel"):
 ABLAUF_KOPF = '\n<link rel="stylesheet" href="/assets/ablaeufe.css">'
 ABLAUF_SKRIPT = '<script src="/assets/ablaeufe.js" defer></script>'
 ERFUNDEN = "Beispiel mit erfundenen Daten"
-PREIS_ABLAUF = "Preis nach Aufwand, Richtwert auf Anfrage; den verbindlichen Preis nennen wir vor dem Start."
+PREIS_ABLAUF = "Preis nach Aufwand, Richtwert auf Anfrage."
 PROZESS_CHECK = "Unverbindliches Mail- oder Chat-Gespräch (20 Minuten)"
 
 
@@ -461,7 +502,7 @@ def ablaeufe_abschnitt(daten, schnipsel):
             '  <div class="abl-liste">\n%s\n  </div>\n'
             '  <div class="abl-start r">\n    <div>\n      <h3>So starten Sie</h3>\n      <ol class="abl-schritte">\n'
             '        <li><strong>%s.</strong> Sie zeigen uns einen Ablauf, wir sagen Ihnen offen, was sich automatisieren lässt und was nicht.</li>\n'
-            '        <li><strong>Vorschlag.</strong> Sie erhalten einen verbindlichen Preis nach Aufwand und sehen den Ablauf vorher als Beispiel.</li>\n'
+            '        <li><strong>Vorschlag.</strong> Sie erhalten einen Richtwert nach Aufwand und sehen den Ablauf vorher als Beispiel.</li>\n'
             '        <li><strong>Start.</strong> Wir richten den Ablauf ein und prüfen ihn mit Ihnen an echten Fällen; erst dann läuft er.</li>\n      </ol>\n'
             '      <a class="btn-p" href="#anfrage" data-thema="%s">Unverbindliches Mail- oder Chat-Gespräch anfragen %s</a>\n    </div>\n'
             '    <div class="abl-datenschutz">\n      <h3>Datenschutz und Programme</h3>\n'
@@ -895,8 +936,8 @@ BAUSTEIN_FELDER = ("branche", "mensch", "aufwand", "daten", "quellen", "geprueft
 AUFWAND = ("klein", "klein bis mittel", "mittel", "mittel bis gross", "gross")
 REGEL = ("Entwürfe ja, automatischer Versand nein.",
          "Jeder Baustein bereitet vor: Entwürfe, Listen und Hinweise. Was Ihren Betrieb verlässt, gibt ein Mensch frei.")
+# Kein Serverstandort (Entscheid nach dem Umzug, SaaS-Branch 07.12.2026)
 BEDINGUNGEN = ("Vertrag zur Auftragsbearbeitung, bevor echte Daten verarbeitet werden",
-               "Hosting in der Schweiz",
                "Datenminimierung: nur die Angaben, die der Ablauf wirklich braucht")
 KETTE_ART = {"baustein": "Läuft automatisch, als Entwurf", "mensch": "Mensch entscheidet", "spaeter": "Später geplant",
              "vorhanden": "Ihre Software"}
@@ -981,8 +1022,8 @@ def baustein_formular(p, branche, formular_ziel, einwilligung):
 
 
 def baustein_karte(p, branche, formular_ziel, einwilligung):
-    daten = ('      <p class="baustein-daten"><strong>Personendaten:</strong> nur mit Vertrag zur Auftragsbearbeitung, '
-             'Hosting in der Schweiz und Datenminimierung.</p>\n') if p["personendaten"] else ""
+    daten = ('      <p class="baustein-daten"><strong>Personendaten:</strong> nur mit Vertrag zur Auftragsbearbeitung '
+             'und Datenminimierung.</p>\n') if p["personendaten"] else ""
     return ('    <article class="baustein-karte r">\n'
             '      <div class="baustein-kopf"><span class="status-chip">%s</span><span class="baustein-aufwand">%s</span></div>\n'
             '      <h3><a href="/produkte/%s/">%s</a></h3>\n'
@@ -1291,8 +1332,8 @@ def _automatisierungen(b, nach_slug, ratgeber, formular_ziel, einwilligung):
             '  <p class="auto-ratgeber r">Passend dazu im Ratgeber: <a href="/ratgeber/%s/">%s</a></p>\n'
             '  <p class="auto-hinweis r">Allgemeine Information, keine Rechtsberatung. {{STAND_BAUSTEINE}}, Meyssens hat noch keine Kunden und keine Referenzen. Angaben zum Aufwand, zur Handarbeit von heute '
             'und zur Reihenfolge sind Einschätzungen, keine gemessenen Werte. Was mit «Noch zu klären» markiert ist, haben wir '
-            'nicht belegt. Vor einem Einsatz mit Personendaten gelten ein Vertrag zur Auftragsbearbeitung, Hosting in der '
-            'Schweiz und Datenminimierung, und wir prüfen die rechtlichen Fragen im Einzelfall. Zuletzt geprüft am %s.</p>\n'
+            'nicht belegt. Vor einem Einsatz mit Personendaten gelten ein Vertrag zur Auftragsbearbeitung '
+            'und Datenminimierung, und wir prüfen die rechtlichen Fragen im Einzelfall. Zuletzt geprüft am %s.</p>\n'
             '</section>\n'
             '<a class="anfrage-fest" href="#ablauf-anfrage" data-anfrage-fest hidden>Ablauf anfragen %s</a>\n'
             % (html.escape(name), html.escape(au["intro"]), REGEL[0], REGEL[1], html.escape(au["start"]),
@@ -1834,13 +1875,13 @@ def werkzeug_gespraech(w):
             % (html.escape(g["titel"]), html.escape(g["text"]), html.escape(PREIS_ABLAUF), html.escape(ziel), html.escape(g.get("knopf", "Gespräch vereinbaren")), PFEIL))
 
 
-# Unter jedem Werkzeug-Ergebnis das passende bezahlte Paket (Entscheid Lionel 07.12.2026); Schema bleibt mit Preis 0
+# Unter jedem Werkzeug-Ergebnis der passende Baustein (Entscheid Lionel 07.12.2026); Preis aus dem Katalog; Schema bleibt mit Preis 0
 WERKZEUG_PAKET = {
     "qr-rechnung": ("mahnwesen", "Rechnungen erstellen Sie hier selbst. Häufen sich offene Rechnungen, bereitet das Paket Erinnerungen und Mahnungen als Entwurf vor und gleicht Zahlungen aus dem E-Banking ab."),
     "rechnung": ("mahnwesen", "Rechnungen erstellen Sie hier selbst. Häufen sich offene Rechnungen, bereitet das Paket Erinnerungen und Mahnungen als Entwurf vor und gleicht Zahlungen aus dem E-Banking ab."),
     "mahnung": ("mahnwesen", "Eine Mahnung schreiben Sie hier selbst. Das Paket bereitet Erinnerungen und Mahnstufen für alle offenen Rechnungen als Entwurf vor und gleicht Zahlungen ab."),
     "mwst-rechner": ("mahnwesen", "Den Betrag rechnen Sie hier selbst. Das Paket erstellt QR-Rechnungen und bereitet Erinnerungen und Mahnungen als Entwurf vor."),
-    "offerte": ("offerten", "Die Offerte erstellen Sie hier selbst. Das Paket zeigt, welche Offerten noch offen sind, und bereitet kurze Nachfragen als Entwurf vor."),
+    "offerte": ("anfragen", "Die Offerte erstellen Sie hier selbst. Der Baustein Anfragen beantwortet Anfragen in Minuten als Entwurf und fasst offene Anfragen nach."),
     "arbeitstage": ("unterlagen", "Für Treuhandbüros mit Lohn- und Steuermandaten: Das Paket erkennt pro Mandant, welche Unterlagen fehlen, und bereitet Anfragen und Erinnerungen als Entwurf vor."),
     "arbeitszeit": ("unterlagen", "Für Treuhandbüros mit Lohnmandaten: Das Paket erkennt pro Mandant, welche Unterlagen fehlen, und bereitet Anfragen und Erinnerungen als Entwurf vor."),
     "ferien": ("unterlagen", "Für Treuhandbüros mit Lohnmandaten: Das Paket erkennt pro Mandant, welche Unterlagen fehlen, und bereitet Anfragen und Erinnerungen als Entwurf vor."),
@@ -1850,11 +1891,12 @@ WERKZEUG_PAKET = {
 
 def werkzeug_paket(slug):
     q = PAKET_NACH_SLUG[WERKZEUG_PAKET[slug][0]]
-    return ('    <div class="ccard wz-paket" style="margin-top:1.25rem">\n      <p class="s-label" style="margin:0 0 .4rem">Passendes Paket</p>\n'
+    bid = q["katalog"]
+    return ('    <div class="ccard wz-paket" style="margin-top:1.25rem">\n      <p class="s-label" style="margin:0 0 .4rem">Passender Baustein</p>\n'
             '      <h2 style="font-size:1.15rem;margin:0 0 .4rem"><a href="%s">%s</a></h2>\n      <p style="margin:0 0 .4rem">%s Jede Nachricht geben Sie frei.</p>\n'
-            '      <p style="margin:0"><strong>Einrichtung ab %s, ab %s pro Monat.</strong> %s</p>\n    </div>\n'
-            % (q["pfad"], html.escape(q["name"]), html.escape(WERKZEUG_PAKET[slug][1]), q["einrichtung"], q["monat"],
-               html.escape(q.get("testlauf", ""))))
+            '      <p style="margin:0"><strong>%s, monatlich kündbar.</strong></p>\n    </div>\n'
+            % (q["pfad"], html.escape(q["name"]), html.escape(WERKZEUG_PAKET[slug][1].replace("das Paket", "der Baustein").replace("Das Paket", "Der Baustein")),
+               ("Bald verfügbar, ab %s pro Monat" if KT.bald(bid) else "Ab %s pro Monat") % KT.chf(KT.ab_monat(bid))))
 
 
 def mit_paket(slug, inhalt):
@@ -1955,7 +1997,7 @@ def brief_zielseiten(gemeinsam, vorlage_seite, ablaeufe, bekannte_seiten):
             '<section id="anfrage-bereich">\n  <div class="kopf-mitte r">\n    <span class="s-label">Gespräch</span>\n'
             '    <h2>Unverbindliches Mail- oder Chat-Gespräch (20 Minuten)</h2>\n'
             '    <p class="s-lead">Sie zeigen uns einen Ablauf, wir sagen Ihnen offen, was sich automatisieren lässt und was nicht. '
-            'Preis nach Aufwand, Richtwert auf Anfrage. Video oder Telefon ab 5. Januar 2027.</p>\n  </div>\n%s\n</section>\n'
+            'Die Monatspreise der Bausteine stehen unter <a href="/preise/">Preise</a>. Video oder Telefon ab 5. Januar 2027.</p>\n  </div>\n%s\n</section>\n'
             '<script src="/assets/anfrage.js" defer></script>'
             % (hilfen, html.escape(x["titel"]), html.escape(x["text"]), html.escape(x["mensch"]), mini_geraet(x), ABLAUF_SKRIPT,
                b["zusatz"], anfrage_formular(b["seite"], "Betrieb", False)))
@@ -2092,37 +2134,254 @@ def loesung_dienst(x, url):
             "availableLanguage": "de-CH", "audience": {"@type": "BusinessAudience", "audienceType": "Unternehmen in der Schweiz"}}
 
 
+# Seiten der Katalog-Bausteine: Paketseite, sonst Produktseite
+KATALOG_SEITE = {"mahnwesen": "/mahnwesen/", "anfragen": "/anfragen/", "wartung": "/wartung-service/",
+                 "unterlagen": "/unterlagen-einfordern/", "mailassistent": "/produkte/mail-assistent/", "chatbot": "/produkte/website-chatbot/"}
+
+
+def start_marke(s, zusatz=""):
+    # Kennzeichnung, Text nur aus startbereitschaft.json: «Sofort startbereit: …» bzw. «Wir richten ein: innerhalb von 5 Werktagen …»
+    kopf, _, rest = s["text"].partition(":")
+    return ('<p class="start-marke start-%s"><strong>%s</strong>:%s%s</p>'
+            % (s["modus"].replace("_", "-"), html.escape(kopf), html.escape(rest), " " + html.escape(zusatz) if zusatz else ""))
+
+
+GEMEINDE_RAHMEN = {
+    "gp.titel": {"de": "Monatspreis nach Einwohnerzahl", "fr": "Prix mensuel selon le nombre d'habitants",
+                 "it": "Prezzo mensile secondo il numero di abitanti", "en": "Monthly price by population"},
+    "gp.sp.ew": {"de": "Einwohnerzahl", "fr": "Nombre d'habitants", "it": "Numero di abitanti", "en": "Population"},
+    "gp.sp.preis": {"de": "Preis", "fr": "Prix", "it": "Prezzo", "en": "Price"},
+    "gp.pm": {"de": "pro Monat", "fr": "par mois", "it": "al mese", "en": "per month"},
+    "gp.bis": {"de": "bis %s Einwohner", "fr": "jusqu'à %s habitants", "it": "fino a %s abitanti", "en": "up to %s inhabitants"},
+    "gp.mehr": {"de": "mehr als %s Einwohner", "fr": "plus de %s habitants", "it": "oltre %s abitanti", "en": "more than %s inhabitants"},
+    "gp.anfrage": {"de": "Anfrage per Mail", "fr": "Demande par e-mail", "it": "Richiesta per e-mail", "en": "Enquire by e-mail"},
+    "gp.enthalten": {"de": "Enthalten:", "fr": "Compris\u00a0:", "it": "Compreso:", "en": "Included:"},
+    "gp.abo": {"de": "Monatsabo monatlich kündbar.", "fr": "Abonnement mensuel résiliable chaque mois.", "it": "Abbonamento mensile disdicibile ogni mese.",
+               "en": "Monthly subscription, cancellable monthly."},
+    "gp.einr": {"de": "Auf Wunsch «Einrichtung durch uns» für %s:", "fr": "Sur demande, «\u00a0mise en place par nos soins\u00a0» pour %s\u00a0:",
+                "it": "Su richiesta «configurazione da parte nostra» per %s:", "en": "On request, “set-up by us” for %s:"},
+}
+
+
+def _gp(key, sprache, *werte):
+    text = GEMEINDE_RAHMEN[key][sprache]
+    return text % werte if werte else text
+
+
+def gemeinde_texte():
+    """Schlüssel -> {de, fr, it, en} für den Preisbereich auf /gemeinden/ (Beträge und Katalogtexte aus dem Katalog)."""
+    sp = ("de", "fr", "it", "en")
+    zahl = lambda n, s: "{:,}".format(n) if s == "en" else KT.tausender(n)
+    g_einr, _ = KT.einrichtung_preise()
+    texte = {k: GEMEINDE_RAHMEN[k] for k in ("gp.titel", "gp.sp.ew", "gp.sp.preis", "gp.pm", "gp.anfrage", "gp.enthalten", "gp.abo")}
+    for i, g in enumerate(KT.gemeinde_pakete(), 1):
+        texte["gp.z%d" % i] = {s: _gp("gp.bis", s, zahl(g["bis_einwohner"], s)) for s in sp}
+    texte["gp.mehr"] = {s: _gp("gp.mehr", s, zahl(KT.gemeinde_pakete()[-1]["bis_einwohner"], s)) for s in sp}
+    enth = [KT.uebersetze(x) for x in KT.gemeinde_enthalten()]
+    texte["gp.enth"] = {s: ("\u00a0; " if s == "fr" else "; ").join(e[s] for e in enth) + "." for s in sp}
+    texte["gp.jahr"] = KT.uebersetze(KT.jahres_text())
+    tx = KT.uebersetze(KT.einrichtung_text("gemeinde"))
+    texte["gp.einr"] = {s: _gp("gp.einr", s, KT.chf(g_einr)) + " " + tx[s] for s in sp}
+    a, i_ = KT.START["gemeinde"]["assistent"], KT.START["gemeinde"]["instanz"]
+    sa, si = KT.start_uebersetzt(a), KT.start_uebersetzt(i_)
+    ta, ti = KT.uebersetze(a["text"]), KT.uebersetze(i_["text"])
+    texte["gp.start1"] = {s: sa[s] + " " + ta[s] for s in sp}
+    texte["gp.start2"] = {s: si[s] + " " + ti[s] for s in sp}
+    texte["gp.mwst"] = KT.uebersetze(KT.MWST)
+    return texte
+
+
+def gemeinde_preise_html():
+    # Preisbereich in der Karte des Abschnitts «Preis» auf /gemeinden/ (auto:g-preise); Deutsch im HTML, FR/IT/EN in auto:kurz
+    x = gemeinde_texte()
+    d = lambda k: '<span data-i18n="%s">%s</span>' % (k, html.escape(x[k]["de"]))
+    zeilen = "\n".join('        <tr><th scope="row">%s</th><td>%s <small>%s</small></td></tr>'
+                       % (d("gp.z%d" % i), KT.chf(g["preis_monat_rappen"]), d("gp.pm")) for i, g in enumerate(KT.gemeinde_pakete(), 1))
+    start = lambda k, modus: ('      <p class="start-marke start-%s" data-i18n="%s">%s</p>'
+                             % (modus.replace("_", "-"), k, html.escape(x[k]["de"])))
+    return ('      <p class="gp-titel" data-i18n="gp.titel">%s</p>\n'
+            '      <table class="gp-stufen"><caption class="sr-only" data-i18n="gp.titel">%s</caption>\n'
+            '        <thead><tr><th scope="col" data-i18n="gp.sp.ew">%s</th><th scope="col" data-i18n="gp.sp.preis">%s</th></tr></thead>\n'
+            '        <tbody>\n%s\n        <tr><th scope="row">%s</th><td>%s</td></tr>\n        </tbody>\n      </table>\n'
+            '      <p class="gp-text"><strong data-i18n="gp.enthalten">%s</strong> <span data-i18n="gp.enth">%s</span></p>\n'
+            '      <p class="gp-text"><span data-i18n="gp.abo">%s</span> <span data-i18n="gp.jahr">%s</span></p>\n'
+            '      <p class="gp-text" data-i18n="gp.einr">%s</p>\n%s\n%s\n'
+            '      <p class="gp-text gp-klein" data-i18n="gp.mwst">%s</p>'
+            % (html.escape(x["gp.titel"]["de"]), html.escape(x["gp.titel"]["de"]), html.escape(x["gp.sp.ew"]["de"]), html.escape(x["gp.sp.preis"]["de"]),
+               zeilen, d("gp.mehr"), d("gp.anfrage"), html.escape(x["gp.enthalten"]["de"]), html.escape(x["gp.enth"]["de"]),
+               html.escape(x["gp.abo"]["de"]), html.escape(x["gp.jahr"]["de"]), html.escape(x["gp.einr"]["de"]),
+               start("gp.start1", KT.START["gemeinde"]["assistent"]["modus"]), start("gp.start2", KT.START["gemeinde"]["instanz"]["modus"]),
+               html.escape(x["gp.mwst"]["de"])))
+
+
+def gemeinde_preise_js():
+    return {k: v for k, v in gemeinde_texte().items()}
+
+
+def gemeinde_angebot_ld():
+    # Gemeinden: AggregateOffer in CHF pro Monat je Einwohnerstaffel (Katalog)
+    pakete = KT.gemeinde_pakete()
+    return {"@type": "AggregateOffer", "name": "Beteiligungsplattform für Gemeinden", "url": DOMAIN + "/gemeinden/", "priceCurrency": "CHF",
+            "lowPrice": min(g["preis_monat_rappen"] for g in pakete) // 100, "highPrice": max(g["preis_monat_rappen"] for g in pakete) // 100,
+            "offerCount": len(pakete), "availability": "https://schema.org/InStock",
+            "priceSpecification": [monat_spez(g["name"], g["preis_monat_rappen"]) for g in pakete],
+            "description": "Monatspreis nach Einwohnerzahl, monatlich kündbar. " + KT.jahres_text()}
+
+
+def konfigurator_seite(gemeinsam, vorlage_seite, alle_branchen):
+    # /konfigurator/ im Layout der Website (Auftrag web 07.12.2026): Markup des Gerüsts (~/ms/saas/katalog/konfigurator_geruest/index.html)
+    # mit unveränderten IDs, Logik assets/konfigurator.js (unverändert kopiert), Stil assets/konfigurator.css. noindex, nicht in Sitemap
+    # und llms.txt, bis app.meyssens.ch erreichbar ist. Branchenliste: alle Branchenseiten, alphabetisch, value = Slug.
+    optionen = "".join('<option value="%s">%s</option>' % (b["slug"], html.escape(b["name"]))
+                       for b in sorted(alle_branchen, key=lambda b: b["name"].lower().replace("ä", "a").replace("ö", "o").replace("ü", "u")))
+    url = DOMAIN + PK.KONFIGURATOR
+    inhalt = (
+        '<link rel="stylesheet" href="/assets/konfigurator.css">\n'
+        '<section id="konfigurieren">\n'
+        '<div id="konfigurator" class="konf r" data-app="https://app.meyssens.ch" data-assets="/assets/">\n'
+        '  <p class="konf-hinweis">Entwurf: Die Bestellung über app.meyssens.ch ist noch nicht in Betrieb. Preise gemäss Katalog %s.</p>\n'
+        '  <fieldset class="wahl"><legend>Für wen?</legend>\n'
+        '    <label><input type="radio" name="zielgruppe" value="unternehmen" checked> Unternehmen</label>\n'
+        '    <label><input type="radio" name="zielgruppe" value="gemeinde"> Gemeinde</label>\n'
+        '  </fieldset>\n\n'
+        '  <section id="teil-unternehmen" aria-labelledby="h-bausteine">\n'
+        '    <label for="branche">Branche</label>\n'
+        '    <select id="branche"><option value="">Bitte wählen</option>%s</select>\n'
+        '    <h2 id="h-bausteine">Bausteine</h2>\n'
+        '    <div id="bausteine" class="karten"></div>\n'
+        '  </section>\n\n'
+        '  <section id="teil-gemeinde" hidden aria-labelledby="h-gemeinde">\n'
+        '    <h2 id="h-gemeinde">Ihre Gemeinde</h2>\n'
+        '    <label for="g-name">Name der Gemeinde</label><input id="g-name" autocomplete="organization">\n'
+        '    <label for="g-einwohner">Einwohnerzahl</label><input id="g-einwohner" type="number" inputmode="numeric" min="1">\n'
+        '    <p id="g-label" class="klein"></p>\n'
+        '  </section>\n\n'
+        '  <fieldset class="wahl"><legend>Zahlweise</legend>\n'
+        '    <label><input type="radio" name="zahlweise" value="monat" checked> Monatlich, monatlich kündbar</label>\n'
+        '    <label><input type="radio" name="zahlweise" value="jahr"> Jährlich: 12 Monate zum Preis von 10</label>\n'
+        '  </fieldset>\n'
+        '  <label class="zeile"><input type="checkbox" id="einrichtung"> Einrichtung durch uns (einmalig) <span id="einrichtung-preis"></span></label>\n\n'
+        '  <section class="total" aria-live="polite" aria-atomic="true">\n'
+        '    <h2>Ihr Preis</h2>\n'
+        '    <div id="positionen"></div>\n'
+        '    <p id="meldung" class="fehler" role="alert"></p>\n'
+        '  </section>\n'
+        '  <p><a id="weiter" class="knopf" href="#" aria-disabled="true">Weiter zur Bestellung</a></p>\n'
+        '  <p id="betrieb-hinweis" class="klein"></p>\n'
+        '</div>\n'
+        '</section>\n'
+        '<script src="/assets/preis.js" defer></script>\n<script src="/assets/konfigurator.js" defer></script>\n'
+        % (html.escape(KT.VERSION), optionen))
+    kopf, seitenld = seitenkopf((START, ("Preise", "/preise/"), ("Konfigurator", PK.KONFIGURATOR)), "Konfigurator: Bausteine zusammenstellen | Meyssens")
+    werte = dict(gemeinsam, **kopf, **{
+        "titel": "Konfigurator: Bausteine zusammenstellen | Meyssens",
+        "beschreibung": html.escape("Bausteine und Grösse wählen oder als Gemeinde die Einwohnerzahl eingeben, den Monatspreis sofort sehen. "
+                                    "Jetzt zusammenstellen und ansehen."),
+        "url": url, "seo_kopf": '<meta name="robots" content="noindex, follow">\n' + seo_kopf(url), "chip": "Konfigurator",
+        "h1": "Zusammenstellen und Preis sehen", "kurzantwort": "",
+        "lead": "Bausteine anklicken, Grösse wählen, der Monatspreis steht sofort daneben, mit Bündelrabatt. Für Gemeinden nach Einwohnerzahl.",
+        "inhalt": inhalt, "ld": ld(*seitenld)})
+    schreibe(PK.KONFIGURATOR.strip("/") + "/index.html", fuelle(vorlage_seite, werte))
+
+
+def staffel_tabelle(bid, titel):
+    zeilen = "\n".join('        <tr><th scope="row">%s</th><td>%s <small>pro Monat</small></td></tr>' % (html.escape(text), KT.chf(rp))
+                       for _, text, rp in KT.staffeln(bid))
+    return ('      <table class="pz-stufen pz-staffeln"><caption class="sr-only">Monatspreise %s</caption>\n'
+            '        <thead><tr><th scope="col">Grösse</th><th scope="col">Preis</th></tr></thead>\n      <tbody>\n%s\n      </tbody></table>\n'
+            % (html.escape(titel), zeilen))
+
+
+def enthalten_text(bid):
+    b = KT.baustein(bid)
+    teile = []
+    if b.get("enthaelt"):
+        teile.append("Enthalten: " + "; ".join(b["enthaelt"]) + ".")
+    if b.get("enthaelt_bald"):
+        teile.append("Bald: " + "; ".join(b["enthaelt_bald"]) + ".")
+    return " ".join(teile)
+
+
+def baustein_karte_preis(b):
+    # Karte eines Katalog-Bausteins auf /preise/: Staffeln, Enthalten/Bald, Kennzeichnung; «bald» ausgegraut, nicht bestellbar
+    bald = KT.bald(b["id"])
+    seite = KATALOG_SEITE.get(b["id"])
+    name = '<a href="%s">%s</a>' % (seite, html.escape(b["name"])) if seite else html.escape(b["name"])
+    enthalten = enthalten_text(b["id"])
+    return ('    <article class="pz-baustein%s"%s>\n      <p class="pz-kopf"><span class="s-label">%s</span></p>\n      <h3>%s</h3>\n'
+            '      <p>%s</p>\n%s%s      %s\n    </article>'
+            % (" pz-bald" if bald else "", ' aria-label="%s, bald verfügbar"' % html.escape(b["name"]) if bald else "",
+               "Bald verfügbar, noch nicht bestellbar" if bald else "Baustein", name, html.escape(b["kurz"]),
+               staffel_tabelle(b["id"], b["name"]), '      <p class="pz-enthalten">%s</p>\n' % html.escape(enthalten) if enthalten else "",
+               start_marke(KT.start(b["id"]))))
+
+
+def konfig_knopf(klasse="btn-p"):
+    return '<a class="%s" href="%s">%s %s</a>' % (klasse, PK.KONFIGURATOR, PK.KONFIG_KNOPF, PFEIL)
+
+
+def bedingungen_unternehmen():
+    return [KT.buendel_text(), "Monatsabo monatlich kündbar. " + KT.jahres_text(),
+            "Keine Einrichtungsgebühr. Auf Wunsch «Einrichtung durch uns»: %s Einmalig %s." % (KT.einrichtung_text("unternehmen"), KT.einrichtung_unternehmen_satz()),
+            PK.anbindung(), KT.MWST]
+
+
+def gemeinde_tabelle():
+    zeilen = "\n".join('      <tr><th scope="row">bis %s Einwohner</th><td>%s <small>pro Monat</small></td></tr>'
+                       % (KT.tausender(g["bis_einwohner"]), KT.chf(g["preis_monat_rappen"])) for g in KT.gemeinde_pakete())
+    return ('    <table class="pz-stufen"><caption class="sr-only">Monatspreise für Gemeinden nach Einwohnerzahl</caption>\n'
+            '      <thead><tr><th scope="col">Einwohnerzahl</th><th scope="col">Preis</th></tr></thead>\n    <tbody>\n%s\n'
+            '      <tr><th scope="row">mehr als %s Einwohner</th><td>Anfrage per Mail</td></tr>\n    </tbody></table>\n'
+            % (zeilen, KT.tausender(KT.gemeinde_pakete()[-1]["bis_einwohner"])))
+
+
 def preise_inhalt():
-    # Unternehmen: fünf Pakete mit «ab»-Preisen (pakete.py). Gemeinden: Festpreis nach Grösse (05.12.2026).
-    stufen = "\n".join('      <tr><th scope="row">%s</th><td>%s</td></tr>' % (html.escape(a), html.escape(b)) for a, b in PK.GEMEINDE_STUFEN)
-    return (pakete_karten("Unternehmen: fünf Pakete").replace("</section>\n", ae_streifen() + "</section>\n", 1) +
-            kopf_mitte("weg", "Ablauf", "So kommen Sie zu Ihrem Preis") + lz_ablauf(PK.START_WEG) +
-            '  <p class="u-hinweis r">%s %s %s %s %s</p>\n'
-            '  <p class="u-hinweis r">Andere Abläufe sowie Apps und Web-Anwendungen nach Mass: verbindlicher Preis nach Aufwand. '
+    # Unternehmen: Katalog-Bausteine mit Staffeln; Gemeinden: Monatspreis nach Einwohnerzahl; alles aus katalog.py (07.12.2026)
+    g_einr, _ = KT.einrichtung_preise()
+    gs = KT.gemeinde_start()
+    return (kopf_mitte("bausteine", "Unternehmen", "Bausteine für Unternehmen im Monatsabo",
+                       "Jeder Baustein hat drei Grössen mit festem Monatspreis. Keine Einrichtungsgebühr, monatlich kündbar.", klasse="") +
+            '  <div class="pz-bausteine r">\n%s\n  </div>\n' % "\n".join(baustein_karte_preis(b) for b in KT.bausteine()) +
+            '  <div class="pz-bedingungen r">\n    <h3>Rabatt, Zahlweise und Einrichtung</h3>\n    <ul>\n%s\n    </ul>\n'
+            '    <p>%s</p>\n  </div>\n' % ("\n".join("      <li>%s</li>" % html.escape(x) for x in bedingungen_unternehmen()), konfig_knopf()) +
+            ae_streifen() +
+            '  <p class="u-hinweis r">Andere Abläufe sowie Apps und Web-Anwendungen nach Mass sind nicht im Konfigurator; Anfrage per Mail. '
             '<a href="/unternehmen/#apps">Mehr zu Apps nach Mass</a></p>\n'
-            '  <p class="u-hinweis r"><a class="btn-p" href="#kontakt" data-thema="Preise: verbindlicher Preis">Verbindlichen Preis anfragen %s</a></p>\n'
-            '  <p class="u-hinweis r">Preise zuletzt geprüft am %s.</p>\n</section>\n'
-            % (html.escape(PK.START_HINWEIS), html.escape(PK.PREIS_HINWEIS), html.escape(PK.LAUFZEIT), html.escape(PK.ANBINDUNG), html.escape(PK.MWST), PFEIL, datum_ch(PK.PAKETE_STAND)) +
-            kopf_mitte("gemeinden", "Gemeinden", "Bürgerbeteiligung für Gemeinden: Festpreis nach Grösse", klasse="") +
-            '  <div class="pz-gemeinde r">\n    <table class="pz-stufen"><tbody>\n%s\n    </tbody></table>\n'
-            '    <ul>\n%s\n    </ul>\n    <p class="pz-ausbau">%s</p>\n'
+            '  <p class="u-hinweis r">Preise gemäss Katalog, Stand %s.</p>\n</section>\n' % datum_ch(PK.PAKETE_STAND) +
+            kopf_mitte("weg", "Ablauf", "So kommen Sie zu Ihrem Abo") + lz_ablauf(PK.START_WEG) +
+            '  <p class="u-hinweis r">%s</p>\n</section>\n' % konfig_knopf("btn-s") +
+            kopf_mitte("gemeinden", "Gemeinden", "Bürgerbeteiligung für Gemeinden: Monatspreis nach Einwohnerzahl", klasse="") +
+            '  <div class="pz-gemeinde r">\n%s    <ul>\n%s\n    </ul>\n    %s\n    %s\n'
             '    <a class="btn-s" href="/gemeinden/#plattform">Demo-Plattform und Beispiele ansehen %s</a>\n  </div>\n</section>\n'
-            % (stufen, "\n".join("      <li>%s</li>" % html.escape(x) for x in PK.GEMEINDE_BEDINGUNGEN), html.escape(PK.GEMEINDE_AUSBAU), PFEIL) +
-            kopf_mitte("gratis", "Werkzeuge", "Werkzeug und Vorlagen") +
+            % (gemeinde_tabelle(),
+               "\n".join("      <li>%s</li>" % html.escape(x) for x in
+                         ["Enthalten: " + "; ".join(KT.gemeinde_enthalten()) + ".", "Monatsabo monatlich kündbar. " + KT.jahres_text(),
+                          "Auf Wunsch «Einrichtung durch uns»: %s Einmalig %s." % (KT.einrichtung_text("gemeinde"), KT.chf(g_einr)), KT.MWST]),
+               start_marke(dict(KT._start(KT.START["gemeinde"]["assistent"]))), start_marke(gs), PFEIL) +
+            kopf_mitte("werkzeuge", "Werkzeuge", "Werkzeug und Vorlagen") +
             '  <div class="feat-grid r">\n%s\n  </div>\n</section>\n' % "\n".join((
                 link_kachel("/werkzeuge/qr-rechnung/", "", "QR-Rechnung erstellen", "Online-Werkzeug im Browser, Ihre Angaben bleiben auf Ihrem Gerät.", "Werkzeug öffnen"),
                 link_kachel("/ratgeber/regierapport-vorlage/", "", "Regierapport-Vorlage", "Für Handwerk und Elektro, als PDF und Excel.", "Zur Vorlage"),
                 link_kachel("/ratgeber/steuerunterlagen-einsammeln/", "", "Checkliste Steuerunterlagen", "Für Treuhandbüros, als PDF und Word.", "Zur Checkliste"))))
 
 
-PREISE_FAQ = [
-    {"frage": "Was kosten die Pakete für Unternehmen?", "antwort": " ".join("%s: Einrichtung ab %s, ab %s pro Monat." % (q["name"], q["einrichtung"], q["monat"]) for q in PK.PAKETE) + " Alle Preise in CHF, Endpreise, nicht MWST-pflichtig. Den verbindlichen Preis nennen wir nach einem unverbindlichen Mail- oder Chat-Gespräch (20 Minuten), je nach Aufwand."},
-    {"frage": "Gibt es einen Testlauf?", "antwort": "Ja, für vier Pakete, mit Ihren echten Daten: Mahnwesen 2 Monate für CHF 1'500, Wartung und Service 6 Wochen für CHF 900, Unterlagen einfordern und Offerten nachfassen je 4 Wochen für CHF 600. Erteilen Sie danach den Auftrag, rechnen wir den Testlauf an die Einrichtung an."},
-    {"frage": "Wie lange läuft der Vertrag?", "antwort": "Für den Monatsbetrag gilt eine Mindestlaufzeit von 3 Monaten, danach ist er monatlich kündbar. Die Einrichtung bezahlen Sie einmal."},
-    {"frage": "Was kostet die Anbindung an meine Software?", "antwort": "Die Anbindung an andere Software richten wir nach Aufwand ein. Der Preis steht im Vorschlag, bevor etwas läuft."},
-    {"frage": "Was kostet das erste Gespräch?", "antwort": "Das Mail- oder Chat-Gespräch dauert rund 20 Minuten, ist unverbindlich und wird nicht verrechnet. Video oder Telefon ab 5. Januar 2027."},
-    {"frage": "Was kostet die Beteiligungsplattform für Gemeinden?", "antwort": "Festpreis nach Grösse: 4'900 Euro pro Jahr bis 5'000 Einwohner, 6'900 Euro pro Jahr von 5'001 bis 15'000 Einwohnern, darüber auf Anfrage. Rechnung bei Start, 30 Tage Rückerstattung bei Nichtgefallen, Laufzeit 12 Monate, danach automatische Verlängerung, Kündigung 3 Monate vor Ablauf."},
-]
+def preise_faq():
+    verfuegbar = [b for b in KT.bausteine() if not KT.bald(b["id"])]
+    g_einr, _ = KT.einrichtung_preise()
+    return [
+        {"frage": "Was kosten die Bausteine für Unternehmen?", "antwort": " ".join(
+            "%s: %s pro Monat." % (b["name"], ", ".join(KT.chf(r) for _, _, r in KT.staffeln(b["id"]))) for b in KT.bausteine())
+            + " Die Grösse richtet sich nach der Menge, zum Beispiel Rechnungen oder Anfragen pro Monat. Bald verfügbar: "
+            + " und ".join(b["name"] for b in KT.bausteine() if KT.bald(b["id"])) + ". " + KT.MWST},
+        {"frage": "Gibt es Rabatte?", "antwort": KT.buendel_text() + " Dazu die Jahreszahlung: 12 Monate zum Preis von 10. Weitere Rabatte gibt es nicht."},
+        {"frage": "Wie lange läuft das Abo?", "antwort": "Das Monatsabo ist monatlich kündbar. " + KT.jahres_text() + " Eine Einrichtungsgebühr gibt es nicht."},
+        {"frage": "Was kostet die Einrichtung durch Sie?", "antwort": "Sie ist freiwillig. " + KT.einrichtung_text("unternehmen") + " Einmalig "
+                   + KT.einrichtung_unternehmen_satz() + ". Für Gemeinden: " + KT.chf(g_einr) + "."},
+        {"frage": "Was kostet die Anbindung an meine Software?", "antwort": PK.anbindung()},
+        {"frage": "Was kostet die Beteiligungsplattform für Gemeinden?", "antwort": "Monatspreis nach Einwohnerzahl: "
+                   + "; ".join("%s bis %s Einwohner" % (KT.chf(g["preis_monat_rappen"]), KT.tausender(g["bis_einwohner"])) for g in KT.gemeinde_pakete())
+                   + "; darüber Anfrage per Mail. Monatlich kündbar. " + KT.jahres_text()},
+    ]
 
 
 # Formularfeld «Wie haben Sie von uns erfahren?» (Code wie im Branch werkzeuge; hier nur im Formular von /garage/,
@@ -2159,14 +2418,24 @@ def paket_ablauf(p, kompakt=False, schleife=False):
 
 
 def paket_preis(p, knopf=True):
-    return ('    <div class="pk-preis">\n      <p class="pkt-zahl"><span>Einrichtung</span><b>ab %s</b></p>\n'
-            '      <p class="pkt-zahl"><span>Betrieb</span><b>ab %s <small>pro Monat</small></b></p>\n'
-            '      <ul class="pk-bedingungen"><li>%s</li><li>%s</li><li>%s</li><li>%s</li><li>%s</li>%s</ul>\n'
+    # Preis aus dem Katalog (Staffeln, Kennzeichnung); «Offerten nachfassen» ist nicht im Katalog: ohne Preis, Anfrage per Mail
+    bid = p.get("katalog")
+    if not bid:
+        return ('    <div class="pk-preis">\n      <p class="pkt-zahl"><span>Preis</span><b>Anfrage per Mail</b></p>\n'
+                '      <ul class="pk-bedingungen"><li>%s</li><li>%s</li></ul>\n%s    </div>\n'
+                % (html.escape(PK.NICHT_IM_KATALOG), "Geplant als Funktion des Bausteins Anfragen (bald).",
+                   '      <a class="btn-p" href="#kontakt" data-thema="%s">Per Mail anfragen %s</a>\n' % (html.escape(p["thema"]), PFEIL) if knopf else ""))
+    zeilen = "".join('      <p class="pkt-zahl"><span>%s</span><b>%s <small>pro Monat</small></b></p>\n' % (html.escape(text), KT.chf(rp))
+                     for _, text, rp in KT.staffeln(bid))
+    enthalten = enthalten_text(bid)
+    return ('    <div class="pk-preis%s">\n%s%s'
+            '      <ul class="pk-bedingungen">%s%s</ul>\n      %s\n'
             '      <p class="pk-beispiel"><a href="%s#ablauf">Beispiel mit erfundenen Daten ansehen</a></p>\n%s    </div>\n'
-            % (p["einrichtung"], p["monat"], html.escape(PK.START_HINWEIS), html.escape(PK.PREIS_HINWEIS), html.escape(PK.LAUFZEIT), html.escape(PK.ANBINDUNG), html.escape(PK.MWST),
-               "<li>%s</li>" % html.escape(p["testlauf"]) if p.get("testlauf") else "",
-               p["pfad"] if not knopf else "",
-               '      <a class="btn-p" href="#kontakt" data-thema="%s">Verbindlichen Preis anfragen %s</a>\n' % (html.escape(p["thema"]), PFEIL) if knopf else ""))
+            % (" pk-bald" if KT.bald(bid) else "",
+               '      <p class="pk-bald-hinweis"><strong>Bald verfügbar</strong>, noch nicht bestellbar.</p>\n' if KT.bald(bid) else "", zeilen,
+               "".join("<li>%s</li>" % html.escape(x) for x in bedingungen_unternehmen()),
+               "<li>%s</li>" % html.escape(enthalten) if enthalten else "", start_marke(KT.start(bid)),
+               p["pfad"] if not knopf else "", '      %s\n' % konfig_knopf() if knopf else ""))
 
 
 def paket_beispielrechnung(p):
@@ -2188,45 +2457,64 @@ def paket_inhalt(p):
     schritte = "\n".join('    <div class="feat"><h3>%s</h3><p>%s</p></div>' % (html.escape(x["titel"]), html.escape(x["text"])) for x in p["schritte"])
     return (kopf_mitte("ablauf", "Ablauf", "So läuft es ab", klasse="") +
             '  <div class="pk-buehne r">\n%s  </div>\n  <div class="feat-grid vier r">\n%s\n  </div>\n</section>\n' % (paket_ablauf(p), schritte) +
-            kopf_mitte("leistungen", "Im Paket", "Was das Paket umfasst") +
+            kopf_mitte("leistungen", "Im Baustein" if p.get("katalog") else "Umfang", "Was dazugehört") +
             '  <div class="feat-grid vier r">\n%s\n  </div>\n%s</section>\n' % ("\n".join(karte("", t, x) for t, x in p["leistungen"]),
                 '  <p class="u-hinweis r">Passt für: %s.</p>\n' % html.escape(p["fuer"]) if p.get("fuer") else "") +
             (paket_beispielrechnung(p) if p.get("beispiel") else "") +
-            kopf_mitte("preis", "Preis", "Preis und Start", klasse="flaeche") +
+            kopf_mitte("preis", "Preis", "Monatspreis und Start", klasse="flaeche") +
             '  <div class="pk-preis-raster r">\n%s    <div class="pk-weg">\n%s    </div>\n  </div>\n</section>\n'
             % (paket_preis(p), lz_ablauf(PK.START_WEG)) +
-            '<section id="weitere">\n  <div class="kopf-mitte r">\n    <span class="s-label">Pakete</span>\n    <h2>Weitere Pakete</h2>\n  </div>\n'
+            '<section id="weitere">\n  <div class="kopf-mitte r">\n    <span class="s-label">Bausteine</span>\n    <h2>Weitere Bausteine</h2>\n  </div>\n'
             '  <div class="feat-grid r">\n%s\n  </div>\n  <p class="u-hinweis r"><a href="/preise/">Alle Preise</a> · <a href="/automatisierung/">Übersicht Automatisierung</a></p>\n</section>\n'
-            % "\n".join(link_kachel(q["pfad"], "", q["name"], q["kurz"], "Mehr zum Paket") for q in PK.PAKETE if q is not p) +
+            % "\n".join(link_kachel(q["pfad"], "Bald verfügbar" if KT.bald(q["katalog"]) else "", q["name"], q["kurz"], "Mehr zum Baustein")
+                        for q in PK.KATALOG_PAKETE if q is not p) +
             '<section id="fragen" class="flaeche">\n  <div class="r">\n    <span class="s-label">Fragen</span>\n    <h2>Häufige Fragen</h2>\n'
             '  </div>\n  <div class="qa-list r">\n%s\n  </div>\n</section>\n' % qa_liste(p["faq"]))
 
 
-def pakete_karten(titel="Fünf Pakete, nach Ergebnis", lead=""):
+def pakete_karten(titel="Bausteine im Monatsabo, nach Ergebnis", lead=""):
+    # Karten der Katalog-Bausteine mit eigener Seite (Leitseite /automatisierung/)
     karten = "\n".join(
-        '    <article class="pk-karte" style="--k:%d">\n      <span class="s-label">Paket</span>\n      <h3><a href="%s">%s</a></h3>\n'
-        '      <p>%s</p>\n%s%s      <p class="pk-links"><a class="btn-s" href="%s">Mehr zum Paket</a></p>\n    </article>'
-        % (i, q["pfad"], html.escape(q["name"]), html.escape(q["kurz"]), paket_ablauf(q, kompakt=True),
-           paket_preis(q, knopf=False).replace('<ul class="pk-bedingungen">', '<ul class="pk-bedingungen" hidden>') +
-           '      <a class="btn-p" href="%s#kontakt">Verbindlichen Preis anfragen %s</a>\n' % (q["pfad"], PFEIL), q["pfad"])
-        for i, q in enumerate(PK.PAKETE))
-    return (kopf_mitte("pakete", "Pakete", titel, lead or PK.PREIS_HINWEIS + " " + PK.LAUFZEIT, klasse="") +
-            '  <div class="pk-karten r">\n%s\n  </div>\n  <p class="u-hinweis r">%s</p>\n</section>\n' % (karten, html.escape(PK.ANBINDUNG)))
+        '    <article class="pk-karte" style="--k:%d">\n      <span class="s-label">%s</span>\n      <h3><a href="%s">%s</a></h3>\n'
+        '      <p>%s</p>\n%s    <p class="pkt-zahl"><span>%s</span><b>ab %s <small>pro Monat</small></b></p>\n      %s\n'
+        '      <p class="pk-links"><a class="btn-s" href="%s">Mehr zum Baustein</a></p>\n    </article>'
+        % (i, "Bald verfügbar" if KT.bald(q["katalog"]) else "Baustein", q["pfad"], html.escape(q["name"]), html.escape(q["kurz"]),
+           paket_ablauf(q, kompakt=True), html.escape(KT.staffeln(q["katalog"])[0][1]), KT.chf(KT.ab_monat(q["katalog"])),
+           start_marke(KT.start(q["katalog"])), q["pfad"])
+        for i, q in enumerate(PK.KATALOG_PAKETE))
+    return (kopf_mitte("pakete", "Bausteine", titel, lead or "Monatsabo je Baustein, monatlich kündbar, ohne Einrichtungsgebühr. " + KT.buendel_text(), klasse="") +
+            '  <div class="pk-karten r">\n%s\n  </div>\n  <p class="u-hinweis r"><a href="/preise/">Alle Preise und Staffeln</a> · %s</p>\n</section>\n'
+            % (karten, html.escape(PK.anbindung())))
+
+
+def monat_spez(name, rappen):
+    franken = rappen / 100
+    return {"@type": "UnitPriceSpecification", "name": name, "price": int(franken) if franken == int(franken) else franken,
+            "priceCurrency": "CHF", "unitCode": "MON", "referenceQuantity": {"@type": "QuantitativeValue", "value": 1, "unitCode": "MON"}}
 
 
 def angebot_ld(p):
-    # Offer mit «ab»-Preisen aus pakete.py (SEO-Prüfung 06.12.2026, Befund 2): Einrichtung einmalig, Betrieb pro Monat
-    monat = p.get("monat") or "CHF %d" % p["stufen"][0][1]  # Auftragserfassung: Monatspreis nach Stufe, kleinste Stufe
+    # Katalog-Baustein: AggregateOffer mit lowPrice/highPrice und priceSpecification pro Monat (unitCode MON) je Staffel.
+    # Auftragserfassung (nicht im Katalog): Offer mit Einrichtung und kleinster Monatsstufe aus pakete.py, unverändert.
+    bid = p.get("katalog")
+    if bid:
+        st = KT.staffeln(bid)
+        franken = [r / 100 for _, _, r in st]
+        return {"@type": "AggregateOffer", "url": DOMAIN + p["pfad"], "priceCurrency": "CHF",
+                "lowPrice": int(min(franken)), "highPrice": int(max(franken)), "offerCount": len(st),
+                "availability": "https://schema.org/PreOrder" if KT.bald(bid) else "https://schema.org/InStock",
+                "priceSpecification": [monat_spez("%s %s" % (p["name"], text), r) for _, text, r in st],
+                "description": "Monatsabo, monatlich kündbar, ohne Einrichtungsgebühr. " + KT.jahres_text()}
+    monat = "CHF %d" % p["stufen"][0][1]
     spez = [{"@type": "UnitPriceSpecification", "name": "Einrichtung", "price": chf_zahl(p["einrichtung"]), "priceCurrency": "CHF"},
-            {"@type": "UnitPriceSpecification", "name": "Betrieb", "price": chf_zahl(monat), "priceCurrency": "CHF",
-             "unitCode": "MON", "referenceQuantity": {"@type": "QuantitativeValue", "value": 1, "unitCode": "MON"}}]
+            monat_spez("Betrieb", chf_zahl(monat) * 100)]
     return {"@type": "Offer", "url": DOMAIN + p["pfad"], "priceCurrency": "CHF", "price": chf_zahl(p["einrichtung"]),
-            "availability": "https://schema.org/InStock", "priceSpecification": spez,
-            "description": "Richtpreis ab; " + PK.LAUFZEIT + (" " + p["testlauf"] if isinstance(p.get("testlauf"), str) else "")}
+            "availability": "https://schema.org/InStock", "priceSpecification": spez, "description": "Richtpreis ab, monatlich kündbar."}
 
 
 def paket_dienst(p, url):
-    return {"offers": angebot_ld(p), "@type": "Service", "@id": url + "#dienst", "name": "Paket " + p["name"], "description": p["lead"], "url": url,
+    extra = {"offers": angebot_ld(p)} if p.get("katalog") or p.get("stufen") else {}
+    return {**extra, "@type": "Service", "@id": url + "#dienst", "name": ("Baustein " if p.get("katalog") else "") + p["name"], "description": p["lead"], "url": url,
             "serviceType": "Büroautomatisierung", "provider": {"@id": DOMAIN + "/#org"}, "areaServed": SCHWEIZ,
             "availableLanguage": "de-CH", "audience": {"@type": "BusinessAudience", "audienceType": "Unternehmen in der Schweiz"}}
 
@@ -2237,18 +2525,23 @@ def paket_seiten(gemeinsam, vorlage_loesung):
             raise SystemExit("pakete.py %s: Titel/Beschreibung zu lang oder ß" % p["pfad"])
         url = DOMAIN + p["pfad"]
         geo_pruefung(p["pfad"], p, p["faq"])
-        kopf, seitenld = seitenkopf((START, UNTERNEHMEN, STUFE_AUTO, ("Paket " + p["name"], p["pfad"])), p["titel"], datum=PK.PAKETE_STAND)
+        kopf, seitenld = seitenkopf((START, UNTERNEHMEN, STUFE_AUTO, (("Baustein " if p.get("katalog") else "") + p["name"], p["pfad"])), p["titel"], datum=PK.PAKETE_STAND)
         werte = dict(gemeinsam, **kopf, **{
             "titel": html.escape(p["titel"]), "beschreibung": html.escape(p["beschreibung"]), "url": url,
             "seo_kopf": (seo_kopf(url) if p["sitemap"] else '<meta name="robots" content="noindex, follow">\n' + seo_kopf(url)),
             "kurzantwort": geo_kasten(p["kurzantwort"], geo_preis("paket", p), PK.PAKETE_STAND),
-            "chip": "Paket " + html.escape(p["name"]), "h1": h1_html(p["h1"]), "lead": html.escape(p["lead"]), "thema": html.escape(p["thema"]),
-            "haupt_knopf": "Verbindlichen Preis anfragen", "zweit_url": "#ablauf", "zweit_text": "Ablauf ansehen",
-            "inhalt": paket_inhalt(p), "ablauf_kopf": PAKET_KOPF, "kontakt_titel": "Paket %s: verbindlichen Preis anfragen" % p["name"],
-            "anfrage": anfrage_formular("Paket " + p["name"], "Unternehmen / Organisation", False, "Bitte geben Sie Ihr Unternehmen oder Ihre Organisation an."),
+            "chip": ("Baustein " if p.get("katalog") else "") + html.escape(p["name"]) + (" · bald verfügbar" if p.get("katalog") and KT.bald(p["katalog"]) else ""),
+            "h1": h1_html(p["h1"]), "lead": html.escape(p["lead"]), "thema": html.escape(p["thema"]),
+            "haupt_knopf": "Anfrage senden", "zweit_url": "#preis" if p.get("katalog") else "#ablauf",
+            "zweit_text": "Monatspreis ansehen" if p.get("katalog") else "Ablauf ansehen",
+            "inhalt": paket_inhalt(p), "ablauf_kopf": PAKET_KOPF, "kontakt_titel": "%s: Fragen per Mail" % p["name"],
+            "anfrage": anfrage_formular(("Baustein " if p.get("katalog") else "") + p["name"], "Unternehmen / Organisation", False, "Bitte geben Sie Ihr Unternehmen oder Ihre Organisation an."),
             "ld": ld(*seitenld, paket_dienst(p, url), faq_ld(p["faq"])),
         })
         seite = fuelle(vorlage_loesung, werte)
+        if p.get("katalog"):
+            # klarer Knopf «Zusammenstellen und Preis sehen» schon im ersten Bildschirm (nur /preise/ und Paketseiten)
+            seite = seite.replace('<a href="#preis" class="btn-s">Monatspreis ansehen</a>', konfig_knopf("btn-s"), 1)
         schreibe(p["pfad"].strip("/") + "/index.html", seite)
     # Alte Adresse des Pakets «Service-Erinnerungen» (bis 06.12.2026, auch QR-Code im Serienbrief): Weiterleitung mit Suchparametern,
     # noindex, nicht in Sitemap und llms.txt (Auftrag Lionel 07.12.2026)
@@ -2312,7 +2605,7 @@ def ae_rechnung(a):
             '      <tbody>\n%s\n      </tbody>\n    </table></div>\n'
             '    <p class="u-hinweis">In der Beispielrechnung bleibt unter etwa 30 Aufträgen pro Tag im ersten Jahr wenig oder nichts übrig. Ab dem zweiten Jahr fällt der Anteil der Einrichtung weg. '
             'Bestellungen mit vielen Positionen dauern von Hand länger; dann liegt die Schwelle tiefer, bei kurzen Bestellungen höher. '
-            'Ihre eigenen Zahlen messen wir im Testlauf.</p>\n  </div>\n</section>\n' % (html.escape(annahmen), "\n".join(zeilen)))
+            'Ihre eigenen Zahlen messen wir bei der Einrichtung.</p>\n  </div>\n</section>\n' % (html.escape(annahmen), "\n".join(zeilen)))
 
 
 def ae_preis(a):
@@ -2322,13 +2615,12 @@ def ae_preis(a):
     return (kopf_mitte("preis", "Preis", "Was die automatische Auftragserfassung kostet", klasse="flaeche") +
             '  <div class="pz-gemeinde ae-preis r">\n    <p class="pz-preis">ab %s <small>Einrichtung</small></p>\n'
             '    <table class="pz-stufen"><tbody>\n%s\n    </tbody></table>\n'
-            '    <ul>\n      <li>%s Er läuft ohne Abacus-Lizenz; den Vertrag schliessen Sie erst danach.</li>\n'
-            '      <li>Monatlich kündbar, keine Mindestlaufzeit.</li>\n'
-            '      <li>Den verbindlichen Preis nennen wir vor dem Vertrag, je nach Aufwand.</li>\n      <li>%s</li>\n'
+            '    <ul>\n      <li>%s</li>\n'
+            '      <li>Monatlich kündbar.</li>\n'
             '      <li>Nicht enthalten: die Lizenz «Abacus API» mit ihren laufenden Kosten und der Aufwand Ihres Abacus-Vertriebspartners. Die Lizenzkosten nennt Abacus, nicht wir.</li>\n'
             '      <li>%s</li>\n    </ul>\n'
-            '    <a class="btn-p" href="#kontakt" data-thema="%s">Testlauf besprechen %s</a>\n  </div>\n</section>\n'
-            % (a["einrichtung"], stufen, html.escape(PK.AE_TESTLAUF), html.escape(PK.ANBINDUNG), html.escape(PK.MWST), html.escape(a["thema"]), PFEIL))
+            '    <a class="btn-p" href="#kontakt" data-thema="%s">Anfrage senden %s</a>\n  </div>\n</section>\n'
+            % (a["einrichtung"], stufen, html.escape(PK.AE_MESSUNG), html.escape(PK.MWST), html.escape(a["thema"]), PFEIL))
 
 
 def ae_inhalt(a):
@@ -2341,10 +2633,11 @@ def ae_inhalt(a):
                        "Die Kette zeigt den Weg einer Bestellung, die Vorschau das Ergebnis vor der Freigabe.") +
             '  <div class="pk-buehne r">\n%s  </div>\n  <div class="ae-mock r">\n%s\n  </div>\n</section>\n' % (paket_ablauf(a), ae_vorschau(a["vorschau"])) +
             kopf_mitte("ablauf", "Ablauf", "Von der E-Mail zum Auftrag im ERP in vier Schritten", klasse="") + lz_ablauf(a["ablauf"]) + '</section>\n' +
-            '<section id="pilot-test" class="flaeche">\n  <div class="artikel-text r">\n    <span class="s-label">Testlauf</span>\n'
-            '    <h2>Zuerst ein bezahlter Testlauf mit Ihren Bestellungen, dann der Vertrag</h2>\n    <ul>\n%s    </ul>\n'
-            '    <p><strong>Der Testlauf mit 50–100 Ihrer Bestellungen kostet CHF 1\'900 und braucht keine Abacus-Lizenz. Erteilen Sie danach den Auftrag, rechnen wir die CHF 1\'900 an die Einrichtung (ab CHF 7\'500) an.</strong></p>\n'
-            '    <p class="u-hinweis">Hinweis: Die Bedingungen des Testlaufs halten wir vorher schriftlich fest. Vorher können Sie die <a href="#beispiel">Beispiel-Vorschau</a> ansehen.</p>\n  </div>\n</section>\n' % liste(a["testlauf"]) +
+            '<section id="messung" class="flaeche">\n  <div class="artikel-text r">\n    <span class="s-label">Messung</span>\n'
+            '    <h2>Gemessen mit Ihren eigenen Bestellungen</h2>\n    <ul>\n%s    </ul>\n'
+            '    <p><strong>%s</strong></p>\n'
+            '    <p class="u-hinweis">Vorher können Sie die <a href="#beispiel">Beispiel-Vorschau</a> ansehen.</p>\n  </div>\n</section>\n'
+            % (liste(a["messung"]), html.escape(PK.AE_MESSUNG)) +
             '<section id="datenschutz-sicherheit">\n  <div class="artikel-text r">\n    <span class="s-label">Datenschutz und Sicherheit</span>\n'
             '    <h2>Was mit den Bestelldaten geschieht</h2>\n%s    <p class="u-hinweis">Quelle: %s</p>\n  </div>\n</section>\n'
             % ("".join("    <p>%s</p>\n" % html.escape(x) for x in a["datenschutz"]),
@@ -2424,7 +2717,7 @@ def ae_weiterlesen(aktuell=None):
     kacheln = [link_kachel(x["pfad"], "Ratgeber", x["kurztitel"], x["kurz"], "Weiterlesen") for x in PK.AE_ARTIKEL if x is not aktuell]
     if aktuell is not None:
         a = PK.AUFTRAGSERFASSUNG
-        kacheln.insert(0, link_kachel(a["pfad"], "Angebot", a["name"], "Ablauf, Testlauf, Preise und Wirtschaftlichkeit auf einer Seite.", "Zum Angebot"))
+        kacheln.insert(0, link_kachel(a["pfad"], "Angebot", a["name"], "Ablauf, Messung, Preise und Wirtschaftlichkeit auf einer Seite.", "Zum Angebot"))
     if not kacheln:
         return ""
     return ('<section id="weiterlesen">\n  <div class="kopf-mitte r">\n    <span class="s-label">Weiterlesen</span>\n    <h2>%s</h2>\n  </div>\n'
@@ -2456,9 +2749,9 @@ def ae_artikel_seite(gemeinsam, vorlage_loesung, a, x):
                  '    <div class="note">Zuletzt geprüft am %s. Allgemeine Information, keine Beratung.</div>\n    <ul class="quellen">\n%s\n    </ul>\n  </div>\n</section>\n'
                  % (datum_ch(x["geprueft"]), "\n".join('      <li><a href="%s" rel="noopener" target="_blank">%s</a></li>' % (html.escape(q["url"]), html.escape(q["titel"]))
                                                        for q in x["quellen"])))
-    text += ('<section id="angebot" class="flaeche">\n  <div class="kopf-mitte r">\n    <span class="s-label">Angebot</span>\n    <h2>Mit Ihren eigenen Bestellungen testen</h2>\n'
+    text += ('<section id="angebot" class="flaeche">\n  <div class="kopf-mitte r">\n    <span class="s-label">Angebot</span>\n    <h2>Gemessen mit Ihren eigenen Bestellungen</h2>\n'
              '    <p class="s-lead">%s</p>\n  </div>\n  <p class="u-hinweis r"><a class="btn-p" href="%s">Zur Auftragserfassung %s</a></p>\n</section>\n'
-             % (html.escape("Testlauf mit 50–100 Ihrer Bestellungen für CHF 1'900, bei Auftrag an die Einrichtung angerechnet; ohne Abacus-Lizenz, das Ergebnis erhalten Sie als geprüfte Liste (Excel oder CSV). Danach entscheiden Sie."), a["pfad"], PFEIL))
+             % (html.escape(PK.AE_MESSUNG), a["pfad"], PFEIL))
     geo_pruefung(x["pfad"], x, x.get("faq", []))
     text += ('<section id="fragen">\n  <div class="artikel-text r">\n    <span class="s-label">Fragen</span>\n    <h2>Häufige Fragen</h2>\n%s\n  </div>\n</section>\n'
              % qa_liste(x["faq"]))
@@ -2471,8 +2764,8 @@ def ae_artikel_seite(gemeinsam, vorlage_loesung, a, x):
         "seo_kopf": ae_robots() + seo_kopf(url),
         "kurzantwort": geo_kasten(x["kurzantwort"], geo_preis("auftragserfassung"), x_stand),
         "chip": "Ratgeber Auftragserfassung", "h1": h1_html(x["h1"]), "lead": html.escape(x["lead"]), "thema": html.escape(x["thema"]),
-        "haupt_knopf": "Testlauf besprechen", "zweit_url": a["pfad"], "zweit_text": "Zur Auftragserfassung",
-        "inhalt": text, "ablauf_kopf": PAKET_KOPF, "kontakt_titel": "Auftragserfassung: Testlauf besprechen",
+        "haupt_knopf": "Anfrage senden", "zweit_url": a["pfad"], "zweit_text": "Zur Auftragserfassung",
+        "inhalt": text, "ablauf_kopf": PAKET_KOPF, "kontakt_titel": "Auftragserfassung: Anfrage senden",
         "anfrage": anfrage_formular("Auftragserfassung", "Unternehmen", False, "Bitte geben Sie Ihr Unternehmen an."),
         "ld": ld(*seitenld, {"@type": "Article", "headline": x["h1"], "description": x["beschreibung"], "inLanguage": "de-CH",
                              "datePublished": x["geprueft"], "dateModified": x_stand, "mainEntityOfPage": {"@id": url},
@@ -2496,9 +2789,9 @@ def entwurf_auftragserfassung(gemeinsam, vorlage_loesung):
         "titel": html.escape(a["titel"]), "beschreibung": html.escape(a["beschreibung"]), "url": url,
         "seo_kopf": ae_robots() + seo_kopf(url),
         "chip": "Entwurf · Auftragserfassung" if not PK.AE_SCHALTER["index"] else "Grosshandel und Industrie", "h1": h1_html(a["h1"]), "lead": html.escape(a["lead"]), "thema": html.escape(a["thema"]),
-        "haupt_knopf": "Testlauf besprechen", "zweit_url": "#vorher-nachher", "zweit_text": "Vorher und nachher",
+        "haupt_knopf": "Anfrage senden", "zweit_url": "#vorher-nachher", "zweit_text": "Vorher und nachher",
         "kurzantwort": geo_kasten(a["kurzantwort"], geo_preis("auftragserfassung"), PK.AE_STAND),
-        "inhalt": ae_inhalt(a), "ablauf_kopf": PAKET_KOPF, "kontakt_titel": "Auftragserfassung: Testlauf besprechen",
+        "inhalt": ae_inhalt(a), "ablauf_kopf": PAKET_KOPF, "kontakt_titel": "Auftragserfassung: Anfrage senden",
         "anfrage": anfrage_formular("Auftragserfassung", "Unternehmen", False, "Bitte geben Sie Ihr Unternehmen an."),
         "ld": ld(*seitenld, dienst_, faq_ld(a["faq"])),
     })
@@ -2511,23 +2804,24 @@ def llms_txt(branchen, artikel, loesungen=()):
     # Kurze Übersicht der wichtigsten Seiten für KI-Systeme (llmstxt.org), aus denselben Daten wie die Seiten
     def zeile(titel, pfad, text):
         return "- [%s](%s%s): %s" % (titel, DOMAIN, pfad, text)
-    preise = geo_preis("betrieb")
-    gemeinde = "; ".join("%s: %s" % s for s in PK.GEMEINDE_STUFEN)
+    preise = geo_preis("betrieb") + " " + " ".join(
+        "%s: %s pro Monat." % (b["name"], ", ".join(KT.chf(r) for _, _, r in KT.staffeln(b["id"]))) for b in KT.bausteine())
+    gemeinde = gemeinde_staffeln_text("de") + ". Monatlich kündbar. " + KT.jahres_text()
     teile = ["# Meyssens", "",
              "> Digitale Lösungen aus der Schweiz: eine Plattform für Bürgerbeteiligung für Gemeinden und Büroautomatisierung "
              "für KMU (Entwürfe ja, automatischer Versand nein: Was den Betrieb verlässt, gibt ein Mensch frei). "
              "Sprachen der Website: Deutsch (Schweiz), Französisch, Italienisch, Englisch.", "",
              "Anschrift: Meyssens, Einzelunternehmen, Inhaber Lionel Nickelsen, Turnhallenstrasse 13, 4460 Gelterkinden, Schweiz.", "",
-             "Preise (Stand %s): Gemeinden %s. Unternehmen: %s Auftragserfassung: %s" % (datum_ch(max(GEO_STAND, PK.PAKETE_STAND)), gemeinde, preise,
-                                                                                    geo_preis("auftragserfassung")), "",
+             "Preise (Katalog %s, Stand %s, %s): Gemeinden pro Monat %s Unternehmen: %s Auftragserfassung (nicht im Katalog): %s"
+             % (KT.VERSION, datum_ch(max(GEO_STAND, PK.PAKETE_STAND)), KT.MWST.rstrip("."), gemeinde, preise, geo_preis("auftragserfassung")), "",
              "## Hauptseiten", "",
              zeile("Startseite", "/", "Überblick über beide Angebote."),
-             zeile("Gemeinden", "/gemeinden/", "Plattform für Umfragen, Abstimmungen und Mitwirkung; Festpreis nach Grösse."),
+             zeile("Gemeinden", "/gemeinden/", "Plattform für Umfragen, Abstimmungen und Mitwirkung; Monatspreis nach Einwohnerzahl."),
              zeile("Unternehmen", "/unternehmen/", "Büroautomatisierung für Schweizer KMU."),
              zeile("Preise", "/preise/", "Alle Preise und Bedingungen."),
              zeile("Über uns", "/ueber-uns/", "Wer hinter Meyssens steht."), "",
-             "## Pakete für Unternehmen", ""]
-    teile += [zeile("Paket " + q["name"], q["pfad"], q["kurz"]) for q in PK.PAKETE]
+             "## Bausteine für Unternehmen", ""]
+    teile += [zeile(("Baustein " if q.get("katalog") else "") + q["name"], q["pfad"], q["kurz"]) for q in PK.PAKETE]
     if PK.AE_SCHALTER["index"]:
         teile.append(zeile("Auftragserfassung", PK.AUFTRAGSERFASSUNG["pfad"], PK.AUFTRAGSERFASSUNG["kurzantwort"]))
         teile += [zeile(x["kurztitel"], x["pfad"], x["beschreibung"]) for x in PK.AE_ARTIKEL]
@@ -2535,8 +2829,8 @@ def llms_txt(branchen, artikel, loesungen=()):
     def branche_zeile(b, beschreibung, stand_b):
         # aktuelle Beschreibung der Seite, empfohlenes Paket mit «ab»-Preis und Stand (SEO-Prüfung 06.12.2026, Befund 7)
         if b["slug"] in BRANCHEN_PAKET:
-            q, einr, monat = branchen_preis(b["slug"])
-            paket = " Passendes Paket: %s, Einrichtung ab %s, ab %s pro Monat." % (q["name"], einr, monat)
+            q, monat = branchen_preis(b["slug"])
+            paket = " Passender Baustein: %s, %sab %s pro Monat." % (q["name"], "bald verfügbar, " if KT.bald(q["katalog"]) else "", monat)
         else:
             paket = " Preis nach Aufwand, Richtwert auf Anfrage."
         return zeile(b["name"], "/branchen/%s/" % b["slug"], "%s%s Stand %s." % (beschreibung, paket, datum_ch(stand_b)))
@@ -2616,6 +2910,20 @@ def main():
         bslugs.add(b["slug"])
 
     artikel = json.loads(lies("artikel.json"))
+    # Monatspreis aus dem Katalog in die deutschen Texte (Platzhalter %(monat)s in Preis-FAQ und Beschreibungen)
+    def setze_monat(o, monat, slug):
+        if isinstance(o, dict):
+            return {k: setze_monat(v, monat, slug) for k, v in o.items()}
+        if isinstance(o, list):
+            return [setze_monat(v, monat, slug) for v in o]
+        if isinstance(o, str) and "%(monat)s" in o:
+            if not monat:
+                raise SystemExit("%s: Platzhalter %%(monat)s ohne Baustein" % slug)
+            return mit_monat(o, monat)
+        return o
+    branchen = [setze_monat(b, branchen_preis(b["slug"])[1] if b["slug"] in BRANCHEN_PAKET else None, b["slug"]) for b in branchen]
+    artikel = [setze_monat(a, branchen_preis(a["slug"])[1] if a["art"] == "branche" and a["slug"] in BRANCHEN_PAKET else None, a["slug"])
+               for a in artikel]
     for a in artikel:
         pruefe_artikel(a, nach_slug)
     aslugs = {(a["art"], a["slug"]) for a in artikel}
@@ -2712,7 +3020,7 @@ def main():
     vorlage_produkt = lies("vorlage_produkt.html")
     for p in allgemein:
         e = {k: html.escape(str(v)) for k, v in p.items()}
-        stufe = {k: html.escape(v) for k, v in STUFEN[p["status"]].items()}
+        stufe = {k: html.escape(v) for k, v in produkt_stufe(p).items()}
         url = "%s/produkte/%s/" % (DOMAIN, p["slug"])
         hinweis = ""
         if p.get("hinweis"):
@@ -2763,6 +3071,10 @@ def main():
         werte_bn, sprachen_js, texte_bn = BN.baue(b, n, branchen_neu["allgemein"], {
             "allgemein2": branchen_neu["allgemein2"],
             "preis": branchen_preis(b["slug"]) if b["slug"] in BRANCHEN_PAKET else None,
+            "bald": b["slug"] in BRANCHEN_PAKET and KT.bald(PAKET_NACH_SLUG[BRANCHEN_PAKET[b["slug"]]]["katalog"]),
+            "start": KT.start_uebersetzt(KT.START["bausteine"][PAKET_NACH_SLUG[BRANCHEN_PAKET[b["slug"]]]["katalog"]])
+                     if b["slug"] in BRANCHEN_PAKET else None,
+            "katalog_preise": {s: {"monat": KT.chf(KT.ab_monat(bid)), "bald": KT.bald(bid)} for s, bid in PRODUKT_KATALOG.items()},
             "preis_text": preis_text,
             "stand": stand_b,
             "ablaeufe": ba,
@@ -3100,23 +3412,30 @@ def main():
             "ld": ld(*seitenld, loesung_dienst(x, url), faq_ld(x["faq"])),
         })
         schreibe(x["pfad"].strip("/") + "/index.html", fuelle(vorlage_loesung, werte))
-    kopf, seitenld = seitenkopf((START, ("Preise", "/preise/")), "Preise: Pakete für KMU und Gemeinden | Meyssens")
+    kopf, seitenld = seitenkopf((START, ("Preise", "/preise/")), "Preise: Bausteine im Monatsabo | Meyssens")
+    faq_p = preise_faq()
     werte = dict(gemeinsam, **kopf, **{
-        "titel": "Preise: Pakete für KMU und Gemeinden | Meyssens", "kurzantwort": kurz_deutsch("preise"),
-        "beschreibung": html.escape("Fünf Pakete für KMU ab CHF 1'500 Einrichtung, verbindlicher Preis vorab. "
-                                    "Gemeinden: Festpreis ab 4'900 Euro pro Jahr. Preise ansehen."),
+        "titel": "Preise: Bausteine im Monatsabo | Meyssens", "kurzantwort": kurz_deutsch("preise"),
+        "beschreibung": html.escape("Bausteine für KMU ab %s pro Monat, ohne Einrichtungsgebühr, monatlich kündbar. Gemeinden ab %s pro Monat. "
+                                    "Preise ansehen." % (KT.chf(KT.kleinster_monat()), KT.chf(KT.gemeinde_ab()))),
         "url": DOMAIN + "/preise/", "seo_kopf": seo_kopf(DOMAIN + "/preise/"), "chip": "Preise",
-        "h1": h1_html("Preise: fünf Pakete, verbindlich nach dem Gespräch"),
-        "lead": "Für Unternehmen gibt es fünf Pakete mit Einrichtung und Monatsbetrag, als «ab»-Preise. Den verbindlichen Preis nennen wir nach "
-                "20 Minuten Gespräch, je nach Aufwand. Für Gemeinden: Festpreis nach Grösse.",
-        "thema": "Preise: verbindlicher Preis", "haupt_knopf": "Verbindlichen Preis anfragen", "zweit_url": "#pakete", "zweit_text": "Pakete ansehen",
+        "h1": h1_html("Preise: Bausteine im Monatsabo"),
+        "lead": "Für Unternehmen: Bausteine mit festem Monatspreis je Grösse, ohne Einrichtungsgebühr und monatlich kündbar. "
+                "Für Gemeinden: Monatspreis nach Einwohnerzahl.",
+        "thema": "Preise: Frage", "haupt_knopf": "Fragen per Mail", "zweit_url": PK.KONFIGURATOR, "zweit_text": PK.KONFIG_KNOPF,
         "inhalt": preise_inhalt() + '<section id="fragen" class="flaeche">\n  <div class="r">\n    <span class="s-label">Fragen</span>\n    <h2>Häufige Fragen</h2>\n'
-                  '  </div>\n  <div class="qa-list r">\n%s\n  </div>\n</section>\n' % qa_liste(PREISE_FAQ),
+                  '  </div>\n  <div class="qa-list r">\n%s\n  </div>\n</section>\n' % qa_liste(faq_p),
         "ablauf_kopf": PAKET_KOPF, "kontakt_titel": "Fragen zu den Preisen?",
         "anfrage": anfrage_formular("Unternehmen", "Unternehmen / Gemeinde / Organisation", False, "Bitte geben Sie Ihr Unternehmen, Ihre Gemeinde oder Organisation an."),
-        "ld": ld(*seitenld, faq_ld(PREISE_FAQ)),
+        "ld": ld(*seitenld, {"@type": "OfferCatalog", "@id": DOMAIN + "/preise/#katalog", "name": "Bausteine im Monatsabo",
+                             "url": DOMAIN + "/preise/", "itemListElement": [
+                                 dict(angebot_ld({"katalog": b["id"], "name": b["name"], "pfad": KATALOG_SEITE.get(b["id"], "/preise/")}),
+                                      itemOffered={"@type": "Service", "name": b["name"], "provider": {"@id": DOMAIN + "/#org"}})
+                                 for b in KT.bausteine()] + [gemeinde_angebot_ld()]},
+                 faq_ld(faq_p)),
     })
-    schreibe("preise/index.html", fuelle(vorlage_loesung, werte))
+    schreibe("preise/index.html", fuelle(vorlage_loesung, werte).replace(
+        '<a href="%s" class="btn-s">' % PK.KONFIGURATOR, '<a href="%s" class="btn-s btn-konfig">' % PK.KONFIGURATOR, 1))
     paket_seiten(gemeinsam, vorlage_loesung)
     entwurf_auftragserfassung(gemeinsam, vorlage_loesung)
     # Rückverweise: Branchen- und Ratgeberseiten, die eine Kaufseite empfiehlt, verlinken diese zurück (vor «Das könnte Sie auch interessieren»)
@@ -3189,7 +3508,7 @@ def main():
         abschnitt_html("angebot", "Angebot", "Was wir anbieten",
             '  <div class="artikel-text r">\n'
             '    <p>Für Gemeinden betreiben wir eine Beteiligungsplattform auf Basis der Open-Source-Software Decidim, als '
-            'verwalteten Dienst mit Hosting, Updates, Backups und Sicherheit. Mehr dazu auf der Seite '
+            'verwalteten Dienst mit Updates, Backups und Sicherheit. Mehr dazu auf der Seite '
             '<a href="/gemeinden/">Für Gemeinden</a>.</p>\n'
             '    <p>Für Unternehmen entwickeln wir schlanke Werkzeuge. Stand heute sind %d von %d Produkten und %d von %d '
             'Bausteinen mit Demo verfügbar, die übrigen richten wir individuell auf Anfrage ein. Die Übersicht steht unter '
@@ -3201,14 +3520,13 @@ def main():
             '      <li><strong>Entwürfe ja, automatischer Versand nein:</strong> Unsere Bausteine bereiten vor. Was Ihren '
             'Betrieb verlässt, gibt ein Mensch frei.</li>\n'
             '      <li><strong>Erst ansehen, dann entscheiden:</strong> Wo es eine Demo oder ein Beispiel gibt, zeigen wir es '
-            'auf der Seite. Den verbindlichen Preis nennen wir vor dem Start.</li>\n'
+            'auf der Seite. Die Monatspreise der Bausteine stehen auf der Preisseite.</li>\n'
             '      <li><strong>Ehrliche Angaben:</strong> Jede Produktseite nennt den Status. Angaben zum Aufwand sind als '
             'Einschätzung gekennzeichnet, Ratgeber nennen Quellen und das Datum der letzten Prüfung.</li>\n'
             '    </ul>\n  </div>') + "\n" +
         abschnitt_html("datenschutz-prinzipien", "Datenschutz", "Datenschutz-Prinzipien",
             '  <div class="artikel-text r">\n'
-            '    <p>Die Beteiligungsplattform für Gemeinden wird ausschliesslich in der Schweiz gehostet. Für Personendaten in '
-            'unseren Bausteinen gelten drei Bedingungen: %s.</p>\n'
+            '    <p>Für Personendaten in unseren Bausteinen und auf der Beteiligungsplattform für Gemeinden gelten zwei Bedingungen: %s.</p>\n'
             '    <p>Diese Website selbst wird über GitHub Pages (GitHub, Inc., USA) ausgeliefert. Die Einzelheiten stehen in der '
             '<a href="#datenschutz" onclick="document.getElementById(\'datenschutz-modal\').style.display=\'flex\'">'
             'Datenschutzerklärung</a>.</p>\n  </div>' % ", ".join(BEDINGUNGEN), "flaeche") + "\n" +
@@ -3234,6 +3552,11 @@ def main():
             "kurzantwort": kurz_deutsch("branchen", len(branchen) + len(artikel_branchen)) if pfad == "/branchen/" else "",
             "ld": ld(*seitenld, *extra)})
         schreibe(pfad.strip("/") + "/index.html", fuelle(vorlage_seite, werte))
+
+    # SaaS-Entwurf (07.12.2026): Hilfeseiten, Rechts-Entwürfe und Konfigurator, alle noindex, nicht in Sitemap und llms.txt
+    saas_seiten.erzeuge(gemeinsam, vorlage_seite, dict(seitenkopf=seitenkopf, schreibe=schreibe, fuelle=fuelle, ld=ld, seo_kopf=seo_kopf,
+                                                       h1_html=h1_html, datum_ch=datum_ch, START=START, DOMAIN=DOMAIN, PFEIL=PFEIL))
+    konfigurator_seite(gemeinsam, vorlage_seite, branchen + artikel_branchen)
 
     # Gratis-Werkzeuge: QR-Rechnung (Inhalt mit Beispiel-SVG) und die Werkzeuge aus werkzeuge.py, dazu die Übersicht
     qr_inhalt = lies("werkzeug_qr_rechnung.html").rstrip("\n").replace(
@@ -3276,16 +3599,9 @@ def main():
             teil(ansichten, "gemeinden-ablauf-%d" % i), '<span data-i18n="g.beispielansicht">Beispielansicht</span>'))
     neu_g = setze_auto(neu_g, "anfrage", anfrage_formular("Gemeinden", "Gemeinde / Organisation", True))
     # JSON-LD der Gemeinden-Seite (SEO-Prüfung 06.12.2026, Befund 8): dieselbe Organisation wie auf allen Seiten,
-    # Angebote in Euro pro Jahr aus pakete.py GEMEINDE_STUFEN; DE und AT nur beim Angebot der Plattform
-    angebote = []
-    for stufe, preis in PK.GEMEINDE_STUFEN:
-        zahl = re.sub(r"\D", "", preis)
-        if zahl:
-            angebote.append({"@type": "Offer", "name": stufe, "price": int(zahl), "priceCurrency": "EUR",
-                             "availability": "https://schema.org/InStock",
-                             "priceSpecification": {"@type": "UnitPriceSpecification", "price": int(zahl), "priceCurrency": "EUR",
-                                                    "unitCode": "ANN"},
-                             "description": "; ".join(PK.GEMEINDE_BEDINGUNGEN)})
+    # Angebot in CHF pro Monat nach Einwohnerstaffel aus dem Katalog; DE und AT nur beim Angebot der Plattform
+    angebote = gemeinde_angebot_ld()
+    neu_g = setze_auto(neu_g, "g-preise", gemeinde_preise_html())
     neu_g = setze_auto(neu_g, "ld", ld(
         brotkrumen(START, ("Gemeinden", "/gemeinden/")),
         {"@type": "WebPage", "@id": DOMAIN + "/gemeinden/", "url": DOMAIN + "/gemeinden/", "inLanguage": "de-CH",
@@ -3297,7 +3613,7 @@ def main():
                         "Abstimmungen, Bürgerhaushalt, Veranstaltungen.",
          "areaServed": [{"@type": "Country", "name": n} for n in ("Schweiz", "Deutschland", "Österreich")],
          "availableLanguage": ["de", "fr", "it", "en"], "offers": angebote}))
-    kasten_g, js_g = kurz_mehrsprachig("gemeinden")
+    kasten_g, js_g = kurz_mehrsprachig("gemeinden", gemeinde_preise_js())
     neu_g = setze_auto(neu_g, "kurz", kasten_g)
     alt_js = lies("assets/gemeinden-sprachen.js")
     if setze_auto_js(alt_js, js_g) != alt_js:
@@ -3447,9 +3763,9 @@ AE_VERBOTEN = [
     # alter Weg (bis 01.12.2026), nach Umstellung auf REST nicht mehr anbieten
     "Importdatei für Abacus", "Importdatei für Ihr ERP", "AbaConnect-XML", "Programm 625", "Lizenzoption",
 ]
-AE_PFLICHT = ["ab CHF 7'500", "ab CHF 490", "ab CHF 890", "ab CHF 1'290", "Monatlich kündbar", "50 bis 100", "CHF 1'900", "angerechnet",
+AE_PFLICHT = ["ab CHF 7'500", "ab CHF 490", "ab CHF 890", "ab CHF 1'290", "Monatlich kündbar", "50 bis 100",
               "noch kein fertiges Produkt", "erfundenen Daten", "Annahmen, keine Messwerte",
-              # Abacus-Anbindung (02.12.2026): Lizenz beim Kunden, Testlauf ohne Lizenz, kein AbaConnect/SOAP mehr als Weg
+              # Abacus-Anbindung (02.12.2026): Lizenz beim Kunden, Messung ohne Lizenz, kein AbaConnect/SOAP mehr als Weg
               "Abacus API", "Vertriebspartner", "die Lizenzkosten nennt Abacus, nicht wir", "laufende Kosten", "ohne Abacus-Lizenz", "Excel oder CSV"]
 
 

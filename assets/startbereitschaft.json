@@ -1,0 +1,90 @@
+{
+ "_hinweis": "Kennzeichnung je Baustein und Gemeinde-Funktion. Umstellen: modus auf 'sofort' setzen, sobald die Automatik fertig und geprüft ist (Entscheid E-29). Gehört web; Lionel darf ändern. Der Kern liest die Datei bei jedem Aufruf neu.",
+ "stand": "2026-12-07",
+ "texte": {
+  "sofort": "Sofort startbereit: Sie richten selbst ein, der Assistent führt Schritt für Schritt, Start nach Ihrer Freigabe.",
+  "wir_richten_ein": "Wir richten ein: innerhalb von {werktage} Werktagen nach Zahlung bzw. nach Ihren Angaben."
+ },
+ "bausteine": {
+  "mahnwesen": {
+   "modus": "sofort",
+   "braucht": [
+    "csv_kunden",
+    "rechnungen"
+   ],
+   "optional": [
+    "camt_upload",
+    "postfach"
+   ],
+   "stockt_nach_werktagen": 3,
+   "werktage_auftrag": 5
+  },
+  "wartung": {
+   "modus": "sofort",
+   "braucht": [
+    "csv_kunden",
+    "faelligkeiten"
+   ],
+   "optional": [
+    "postfach"
+   ],
+   "stockt_nach_werktagen": 3,
+   "werktage_auftrag": 5
+  },
+  "anfragen": {
+   "modus": "sofort",
+   "braucht": [
+    "postfach"
+   ],
+   "optional": [
+    "csv_kunden"
+   ],
+   "stockt_nach_werktagen": 3,
+   "werktage_auftrag": 5
+  },
+  "mailassistent": {
+   "modus": "sofort",
+   "braucht": [
+    "postfach"
+   ],
+   "optional": [],
+   "stockt_nach_werktagen": 3,
+   "werktage_auftrag": 5
+  },
+  "chatbot": {
+   "modus": "wir_richten_ein",
+   "werktage": 5,
+   "braucht": [],
+   "optional": []
+  },
+  "programmanbindung": {
+   "modus": "wir_richten_ein",
+   "werktage": 10,
+   "braucht": [],
+   "optional": [],
+   "_hinweis": "gilt für jede Anbindung an andere Software (bexio, Abacus u. a.)"
+  },
+  "unterlagen": {
+   "modus": "sofort",
+   "braucht": [
+    "csv_kunden",
+    "postfach"
+   ],
+   "optional": [],
+   "stockt_nach_werktagen": 3,
+   "werktage_auftrag": 5
+  }
+ },
+ "gemeinde": {
+  "assistent": {
+   "modus": "sofort",
+   "text": "Name, Farben, Logo, Texte, Phasen, Kategorien wählen Sie selbst im Assistenten.",
+   "stockt_nach_werktagen": 5
+  },
+  "instanz": {
+   "modus": "wir_richten_ein",
+   "werktage": 5,
+   "text": "Aus Ihren Angaben erzeugen wir die Plattform."
+  }
+ }
+}

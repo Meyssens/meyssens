@@ -80,16 +80,16 @@
       "en": "Package"
     },
     "b.preiszeile": {
-      "de": "Einrichtung ab <strong>%(einr)s</strong> · ab <strong>%(monat)s</strong> pro Monat",
-      "fr": "Mise en place dès <strong>%(einr)s</strong> · dès <strong>%(monat)s</strong> par mois",
-      "it": "Configurazione da <strong>%(einr)s</strong> · da <strong>%(monat)s</strong> al mese",
-      "en": "Setup from <strong>%(einr)s</strong> · from <strong>%(monat)s</strong> per month"
+      "de": "ab <strong>%(monat)s</strong> pro Monat · ohne Einrichtungsgebühr",
+      "fr": "dès <strong>%(monat)s</strong> par mois · sans frais de mise en place",
+      "it": "da <strong>%(monat)s</strong> al mese · senza costi di configurazione",
+      "en": "from <strong>%(monat)s</strong> per month · no setup fee"
     },
     "b.laufzeit": {
-      "de": "Mindestlaufzeit 3 Monate, danach monatlich kündbar.",
-      "fr": "Durée minimale de 3 mois, puis résiliable chaque mois.",
-      "it": "Durata minima 3 mesi, poi disdicibile ogni mese.",
-      "en": "Minimum term 3 months, then cancellable monthly."
+      "de": "Monatsabo, monatlich kündbar.",
+      "fr": "Abonnement mensuel, résiliable chaque mois.",
+      "it": "Abbonamento mensile, disdicibile ogni mese.",
+      "en": "Monthly subscription, cancellable monthly."
     },
     "b.mwst": {
       "de": "Endpreise in CHF, nicht MWST-pflichtig.",
@@ -158,10 +158,10 @@
       "en": "Each workflow prepares the work. Anything that leaves your business is approved by you."
     },
     "b.ablaeufe.preis": {
-      "de": "Der erste Ablauf ist im Paket enthalten. Die anderen richten wir nach Aufwand ein; den Richtwert nennen wir auf Anfrage.",
-      "fr": "Le premier déroulement est compris dans le forfait. Les autres sont mis en place selon l'effort ; nous indiquons une estimation sur demande.",
-      "it": "Il primo flusso è compreso nel pacchetto. Gli altri li configuriamo secondo l'impegno; indichiamo un valore indicativo su richiesta.",
-      "en": "The first workflow is included in the package. We set up the others based on effort; we give a guide price on request."
+      "de": "Der erste Ablauf gehört zum Paket. Die anderen sind noch nicht im Konfigurator; Anfrage per Mail.",
+      "fr": "Le premier déroulement fait partie du forfait. Les autres ne sont pas encore dans le configurateur ; demande par e-mail.",
+      "it": "Il primo flusso fa parte del pacchetto. Gli altri non sono ancora nel configuratore; richiesta per e-mail.",
+      "en": "The first workflow is part of the package. The others are not yet in the configurator; enquire by e-mail."
     },
     "b.produkte.label": {
       "de": "Paket und Preis",
@@ -176,10 +176,10 @@
       "en": "Other building blocks:"
     },
     "b.weitere.preis": {
-      "de": "Preis nach Aufwand, Richtwert auf Anfrage.",
-      "fr": "Prix selon l'effort, estimation sur demande.",
-      "it": "Prezzo secondo l'impegno, valore indicativo su richiesta.",
-      "en": "Priced by effort, guide price on request."
+      "de": "Ohne Preisangabe: noch nicht im Konfigurator; Anfrage per Mail.",
+      "fr": "Sans indication de prix : pas encore dans le configurateur ; demande par e-mail.",
+      "it": "Senza indicazione di prezzo: non ancora nel configuratore; richiesta per e-mail.",
+      "en": "Without a price: not yet in the configurator; enquire by e-mail."
     },
     "b.gut.label": {
       "de": "Kurz gesagt",
@@ -260,10 +260,10 @@
       "en": "Enquiry"
     },
     "b.anfrage.lead": {
-      "de": "Schreiben Sie uns, welches Garagenprogramm Sie nutzen und was Sie heute von Hand machen. Wir antworten per E-Mail mit einem Vorschlag und dem verbindlichen Preis. Die Anfrage ist unverbindlich.",
-      "fr": "Indiquez-nous le logiciel de garage que vous utilisez et ce que vous faites aujourd'hui à la main. Nous répondons par e-mail avec une proposition et le prix ferme. La demande est sans engagement.",
-      "it": "Ci scriva quale programma per garage usa e cosa fa oggi a mano. Rispondiamo per e-mail con una proposta e il prezzo vincolante. La richiesta è senza impegno.",
-      "en": "Tell us which garage software you use and what you do by hand today. We reply by e-mail with a proposal and the binding price. The enquiry is non-binding."
+      "de": "Schreiben Sie uns, welches Garagenprogramm Sie nutzen und was Sie heute von Hand machen. Wir antworten per E-Mail mit einem Vorschlag. Die Anfrage ist unverbindlich.",
+      "fr": "Indiquez-nous le logiciel de garage que vous utilisez et ce que vous faites aujourd'hui à la main. Nous répondons par e-mail avec une proposition. La demande est sans engagement.",
+      "it": "Ci scriva quale programma per garage usa e cosa fa oggi a mano. Rispondiamo per e-mail con una proposta. La richiesta è senza impegno.",
+      "en": "Tell us which garage software you use and what you do by hand today. We reply by e-mail with a proposal. The enquiry is non-binding."
     },
     "b.leiste": {
       "de": "ab %(monat)s pro Monat",

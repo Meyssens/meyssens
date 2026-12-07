@@ -2,10 +2,10 @@
  "aufbau": 2,
  "allgemein": {
   "b.anfrage.lead": {
-   "de": "Schreiben Sie uns, welche Praxissoftware Sie nutzen und was Sie heute von Hand machen. Wir antworten per E-Mail mit einem Vorschlag und dem verbindlichen Preis. Die Anfrage ist unverbindlich.",
-   "fr": "Indiquez-nous le logiciel de cabinet que vous utilisez et ce que vous faites aujourd'hui à la main. Nous répondons par e-mail avec une proposition et le prix ferme. La demande est sans engagement.",
-   "it": "Ci scriva quale software per studi medici usa e cosa fa oggi a mano. Rispondiamo per e-mail con una proposta e il prezzo vincolante. La richiesta è senza impegno.",
-   "en": "Tell us which practice software you use and what you do by hand today. We reply by e-mail with a proposal and the binding price. The enquiry is non-binding."
+   "de": "Schreiben Sie uns, welche Praxissoftware Sie nutzen und was Sie heute von Hand machen. Wir antworten per E-Mail mit einem Vorschlag. Die Anfrage ist unverbindlich.",
+   "fr": "Indiquez-nous le logiciel de cabinet que vous utilisez et ce que vous faites aujourd'hui à la main. Nous répondons par e-mail avec une proposition. La demande est sans engagement.",
+   "it": "Ci scriva quale software per studi medici usa e cosa fa oggi a mano. Rispondiamo per e-mail con una proposta. La richiesta è senza impegno.",
+   "en": "Tell us which practice software you use and what you do by hand today. We reply by e-mail with a proposal. The enquiry is non-binding."
   },
   "anf.org": {
    "de": "Praxis",
@@ -17,15 +17,15 @@
  "meta": {
   "fr": {
    "title": "Cabinets médicaux : demandes de rendez-vous | Meyssens",
-   "desc": "Rendez-vous demandés en ligne sans indiquer de symptômes, projet de réponse prêt. Le cabinet choisit le créneau et valide. Mise en place dès CHF 4'500."
+   "desc": "Rendez-vous demandés en ligne sans indiquer de symptômes, projet de réponse prêt. Le cabinet choisit le créneau et valide. Dès %(monat)s par mois."
   },
   "it": {
    "title": "Studi medici: richieste di appuntamento in ordine | Meyssens",
-   "desc": "Appuntamenti richiesti online senza indicare disturbi, bozza di risposta pronta. Lo studio sceglie l'orario e approva. Configurazione da CHF 4'500."
+   "desc": "Appuntamenti richiesti online senza indicare disturbi, bozza di risposta pronta. Lo studio sceglie l'orario e approva. Da %(monat)s al mese."
   },
   "en": {
    "title": "Medical practices: appointment requests in order | Meyssens",
-   "desc": "Patients request an appointment online without describing symptoms; a draft reply is ready. The practice picks the slot and approves. Setup from CHF 4,500."
+   "desc": "Patients request an appointment online without describing symptoms; a draft reply is ready. The practice approves. From %(monat)s per month."
   }
  },
  "name": {
@@ -377,16 +377,16 @@
   "en": "With Meyssens, a medical practice can answer general questions with a website chatbot, pre-sort organisational e-mails and automate workflows that do not touch medical records: online appointment requests without medical details, staff rota and supply ordering, and draft payment reminders. Appointments, reminders and orders are always approved by the practice team. Because professional secrecy under Art. 321 of the Swiss Criminal Code applies, as little patient data as possible reaches the tools."
  },
  "preis_text": {
-  "de_quelle": "Passendes Paket «Anfragen». Einrichtung ab CHF 4'500, Betrieb ab CHF 390 pro Monat, Mindestlaufzeit 3 Monate, danach monatlich kündbar. Weitere Bausteine nach Aufwand, Richtwert auf Anfrage.",
-  "fr": "Forfait adapté « Demandes ». Mise en place dès %(einr)s, exploitation dès %(monat)s par mois, durée minimale de 3 mois, puis résiliable chaque mois. Autres modules selon l'effort, estimation sur demande.",
-  "it": "Pacchetto adatto «Richieste». Configurazione da %(einr)s, esercizio da %(monat)s al mese, durata minima 3 mesi, poi disdicibile ogni mese. Altri moduli secondo l'impegno, valore indicativo su richiesta.",
-  "en": "Suitable package “Enquiries”. Setup from %(einr)s, running costs from %(monat)s per month, minimum term 3 months, then cancellable monthly. Other building blocks priced by effort, guide price on request."
+  "de_quelle": "Passendes Paket «Anfragen». Ab %(monat)s pro Monat, monatlich kündbar.",
+  "fr": "Forfait adapté « Demandes ». Dès %(monat)s par mois, résiliable chaque mois.",
+  "it": "Pacchetto adatto «Richieste». Da %(monat)s al mese, disdicibile ogni mese.",
+  "en": "Suitable package “Enquiries”. From %(monat)s per month, cancellable monthly."
  },
  "schweiz": {
-  "de_quelle": "Für Arztpraxen in der ganzen Schweiz gelten das Berufsgeheimnis nach Art. 321 StGB und das revidierte Datenschutzgesetz (nDSG). Für Personendaten gelten bei uns drei Bedingungen: Vertrag zur Auftragsbearbeitung, Hosting in der Schweiz und Datenminimierung.",
-  "fr": "Pour les cabinets médicaux de toute la Suisse, le secret professionnel selon l'art. 321 CP et la loi révisée sur la protection des données (nLPD) s'appliquent. Pour les données personnelles, trois conditions s'appliquent chez nous : contrat de sous-traitance, hébergement en Suisse et minimisation des données.",
-  "it": "Per gli studi medici in tutta la Svizzera valgono il segreto professionale secondo l'art. 321 CP e la legge riveduta sulla protezione dei dati (nLPD). Per i dati personali da noi valgono tre condizioni: contratto di elaborazione su mandato, hosting in Svizzera e minimizzazione dei dati.",
-  "en": "Medical practices throughout Switzerland are bound by professional secrecy under Art. 321 of the Swiss Criminal Code and by the revised Data Protection Act (revFADP). For personal data we apply three conditions: a data processing agreement, hosting in Switzerland and data minimisation."
+  "de_quelle": "Für Arztpraxen in der ganzen Schweiz gelten das Berufsgeheimnis nach Art. 321 StGB und das revidierte Datenschutzgesetz (nDSG). Für Personendaten gelten bei uns zwei Bedingungen: Vertrag zur Auftragsbearbeitung und Datenminimierung.",
+  "fr": "Pour les cabinets médicaux de toute la Suisse, le secret professionnel selon l'art. 321 CP et la loi révisée sur la protection des données (nLPD) s'appliquent. Pour les données personnelles, deux conditions s'appliquent chez nous : contrat de sous-traitance et minimisation des données.",
+  "it": "Per gli studi medici in tutta la Svizzera valgono il segreto professionale secondo l'art. 321 CP e la legge riveduta sulla protezione dei dati (nLPD). Per i dati personali da noi valgono due condizioni: contratto di elaborazione su mandato e minimizzazione dei dati.",
+  "en": "Medical practices throughout Switzerland are bound by professional secrecy under Art. 321 of the Swiss Criminal Code and by the revised Data Protection Act (revFADP). For personal data we apply two conditions: a data processing agreement and data minimisation."
  },
  "faq": [
   {
@@ -436,9 +436,9 @@
     "en": "What does automation cost for a medical practice?"
    },
    "antwort": {
-    "fr": "Pour ce secteur, le forfait « Demandes » convient : mise en place dès %(einr)s, exploitation dès %(monat)s par mois (durée minimale de 3 mois, puis résiliable chaque mois). Les autres modules ont un prix selon l'effort ; nous indiquons une estimation sur demande.",
-    "it": "Per questo settore è adatto il pacchetto «Richieste»: configurazione da %(einr)s, esercizio da %(monat)s al mese (durata minima 3 mesi, poi disdicibile ogni mese). Gli altri moduli hanno un prezzo secondo l'impegno; indichiamo un valore indicativo su richiesta.",
-    "en": "For this industry the “Enquiries” package fits: setup from %(einr)s, running costs from %(monat)s per month (minimum term 3 months, then cancellable monthly). Other building blocks are priced by effort; we give a guide price on request."
+    "fr": "Pour ce secteur, le forfait « Demandes » convient : dès %(monat)s par mois, résiliable chaque mois, sans frais de mise en place. Tous les prix mensuels figurent sur la page Prix.",
+    "it": "Per questo settore è adatto il pacchetto «Richieste»: da %(monat)s al mese, disdicibile ogni mese, senza costi di configurazione. Tutti i prezzi mensili si trovano nella pagina Prezzi.",
+    "en": "For this industry the “Enquiries” package fits: from %(monat)s per month, cancellable monthly, with no setup fee. All monthly prices are on the Prices page."
    }
   },
   {

@@ -2,10 +2,10 @@
  "aufbau": 2,
  "allgemein": {
   "b.anfrage.lead": {
-   "de": "Schreiben Sie uns, welches Praxisprogramm Sie nutzen und was Sie heute von Hand machen. Wir antworten per E-Mail mit einem Vorschlag und dem verbindlichen Preis. Die Anfrage ist unverbindlich.",
-   "fr": "Indiquez-nous le logiciel de cabinet que vous utilisez et ce que vous faites aujourd'hui à la main. Nous répondons par e-mail avec une proposition et le prix ferme. La demande est sans engagement.",
-   "it": "Ci scriva quale programma per lo studio usa e cosa fa oggi a mano. Rispondiamo per e-mail con una proposta e il prezzo vincolante. La richiesta è senza impegno.",
-   "en": "Tell us which practice software you use and what you do by hand today. We reply by e-mail with a proposal and the binding price. The enquiry is non-binding."
+   "de": "Schreiben Sie uns, welches Praxisprogramm Sie nutzen und was Sie heute von Hand machen. Wir antworten per E-Mail mit einem Vorschlag. Die Anfrage ist unverbindlich.",
+   "fr": "Indiquez-nous le logiciel de cabinet que vous utilisez et ce que vous faites aujourd'hui à la main. Nous répondons par e-mail avec une proposition. La demande est sans engagement.",
+   "it": "Ci scriva quale programma per lo studio usa e cosa fa oggi a mano. Rispondiamo per e-mail con una proposta. La richiesta è senza impegno.",
+   "en": "Tell us which practice software you use and what you do by hand today. We reply by e-mail with a proposal. The enquiry is non-binding."
   },
   "anf.org": {
    "de": "Praxis",
@@ -17,15 +17,15 @@
  "meta": {
   "fr": {
    "title": "Physiothérapie : ordonnances et tarif 595 | Meyssens",
-   "desc": "Projet de réponse rapide aux demandes, délais d'ordonnance suivis, justificatifs tarif 595 préparés. Vous validez. Mise en place dès CHF 4'500."
+   "desc": "Projet de réponse rapide aux demandes, délais d'ordonnance suivis, justificatifs tarif 595 préparés. Vous validez. Dès %(monat)s par mois."
   },
   "it": {
    "title": "Fisioterapia: prescrizioni e tariffa 595 | Meyssens",
-   "desc": "Bozza di risposta rapida alle richieste, scadenze delle prescrizioni seguite, ricevute tariffa 595 pronte. Lei approva. Configurazione da CHF 4'500."
+   "desc": "Bozza di risposta rapida alle richieste, scadenze delle prescrizioni seguite, ricevute tariffa 595 pronte. Lei approva. Da %(monat)s al mese."
   },
   "en": {
    "title": "Physiotherapy: prescriptions and tariff 595 | Meyssens",
-   "desc": "Appointment requests get a quick draft reply, prescription deadlines stay in view, tariff 595 receipts are prepared. You approve. Setup from CHF 4,500."
+   "desc": "Appointment requests get a quick draft reply, prescription deadlines stay in view, tariff 595 receipts are prepared. You approve. From %(monat)s per month."
   }
  },
  "name": {
@@ -385,16 +385,16 @@
   "en": "With Meyssens, a physiotherapy practice can create health insurance receipts under tariff 595 in XML 5.0 format, monitor deadlines for prescriptions and cost approvals, and have requests prepared as drafts, supplemented by a website chatbot and an e-mail assistant. The practice approves tariff codes, receipts and every request. Health data is particularly sensitive and subject to professional secrecy."
  },
  "preis_text": {
-  "de_quelle": "Passendes Paket «Anfragen». Einrichtung ab CHF 4'500, Betrieb ab CHF 390 pro Monat, Mindestlaufzeit 3 Monate, danach monatlich kündbar. Weitere Bausteine nach Aufwand, Richtwert auf Anfrage.",
-  "fr": "Forfait adapté « Demandes ». Mise en place dès %(einr)s, exploitation dès %(monat)s par mois, durée minimale de 3 mois, puis résiliable chaque mois. Autres modules selon l'effort, estimation sur demande.",
-  "it": "Pacchetto adatto «Richieste». Configurazione da %(einr)s, esercizio da %(monat)s al mese, durata minima 3 mesi, poi disdicibile ogni mese. Altri moduli secondo l'impegno, valore indicativo su richiesta.",
-  "en": "Suitable package “Enquiries”. Setup from %(einr)s, running costs from %(monat)s per month, minimum term 3 months, then cancellable monthly. Other building blocks priced by effort, guide price on request."
+  "de_quelle": "Passendes Paket «Anfragen». Ab %(monat)s pro Monat, monatlich kündbar.",
+  "fr": "Forfait adapté « Demandes ». Dès %(monat)s par mois, résiliable chaque mois.",
+  "it": "Pacchetto adatto «Richieste». Da %(monat)s al mese, disdicibile ogni mese.",
+  "en": "Suitable package “Enquiries”. From %(monat)s per month, cancellable monthly."
  },
  "schweiz": {
-  "de_quelle": "Gesundheitsdaten sind nach dem Datenschutzgesetz (DSG) besonders schützenswert und unterstehen dem Berufsgeheimnis. Für Personendaten gelten bei uns drei Bedingungen: Vertrag zur Auftragsbearbeitung, Hosting in der Schweiz und Datenminimierung.",
-  "fr": "Selon la loi sur la protection des données (LPD), les données de santé sont particulièrement sensibles et soumises au secret professionnel. Pour les données personnelles, trois conditions s'appliquent chez nous : contrat de sous-traitance, hébergement en Suisse et minimisation des données.",
-  "it": "Secondo la legge sulla protezione dei dati (LPD), i dati sanitari sono particolarmente degni di protezione e sottostanno al segreto professionale. Per i dati personali da noi valgono tre condizioni: contratto di elaborazione su mandato, hosting in Svizzera e minimizzazione dei dati.",
-  "en": "Under the Data Protection Act (FADP), health data is particularly sensitive and subject to professional secrecy. For personal data we apply three conditions: a data processing agreement, hosting in Switzerland and data minimisation."
+  "de_quelle": "Gesundheitsdaten sind nach dem Datenschutzgesetz (DSG) besonders schützenswert und unterstehen dem Berufsgeheimnis. Für Personendaten gelten bei uns zwei Bedingungen: Vertrag zur Auftragsbearbeitung und Datenminimierung.",
+  "fr": "Selon la loi sur la protection des données (LPD), les données de santé sont particulièrement sensibles et soumises au secret professionnel. Pour les données personnelles, deux conditions s'appliquent chez nous : contrat de sous-traitance et minimisation des données.",
+  "it": "Secondo la legge sulla protezione dei dati (LPD), i dati sanitari sono particolarmente degni di protezione e sottostanno al segreto professionale. Per i dati personali da noi valgono due condizioni: contratto di elaborazione su mandato e minimizzazione dei dati.",
+  "en": "Under the Data Protection Act (FADP), health data is particularly sensitive and subject to professional secrecy. For personal data we apply two conditions: a data processing agreement and data minimisation."
  },
  "faq": [
   {
@@ -444,9 +444,9 @@
     "en": "What does automation cost for a physiotherapy practice?"
    },
    "antwort": {
-    "fr": "Pour ce secteur, le forfait « Demandes » convient : mise en place dès %(einr)s, exploitation dès %(monat)s par mois (durée minimale de 3 mois, puis résiliable chaque mois). Les autres modules ont un prix selon l'effort ; nous indiquons une estimation sur demande.",
-    "it": "Per questo settore è adatto il pacchetto «Richieste»: configurazione da %(einr)s, esercizio da %(monat)s al mese (durata minima 3 mesi, poi disdicibile ogni mese). Gli altri moduli hanno un prezzo secondo l'impegno; indichiamo un valore indicativo su richiesta.",
-    "en": "For this industry the “Enquiries” package fits: setup from %(einr)s, running costs from %(monat)s per month (minimum term 3 months, then cancellable monthly). Other building blocks are priced by effort; we give a guide price on request."
+    "fr": "Pour ce secteur, le forfait « Demandes » convient : dès %(monat)s par mois, résiliable chaque mois, sans frais de mise en place. Tous les prix mensuels figurent sur la page Prix.",
+    "it": "Per questo settore è adatto il pacchetto «Richieste»: da %(monat)s al mese, disdicibile ogni mese, senza costi di configurazione. Tutti i prezzi mensili si trovano nella pagina Prezzi.",
+    "en": "For this industry the “Enquiries” package fits: from %(monat)s per month, cancellable monthly, with no setup fee. All monthly prices are on the Prices page."
    }
   },
   {
@@ -457,9 +457,9 @@
     "en": "Where is patient data stored?"
    },
    "antwort": {
-    "fr": "Les déroulements fonctionnent uniquement avec un contrat de sous-traitance ; nous vous indiquons le lieu de stockage avant le démarrage. Pour les données personnelles, l'hébergement en Suisse et la minimisation des données s'appliquent en outre chez nous.",
-    "it": "I flussi lavorano solo con un contratto di elaborazione su mandato; il luogo di archiviazione glielo indichiamo prima dell'avvio. Per i dati personali da noi valgono inoltre hosting in Svizzera e minimizzazione dei dati.",
-    "en": "The workflows only run with a data processing agreement, and we tell you the storage location before the start. For personal data we also apply hosting in Switzerland and data minimisation."
+    "fr": "Les déroulements fonctionnent uniquement avec un contrat de sous-traitance ; nous vous indiquons le lieu de stockage avant le démarrage. Pour les données personnelles, la minimisation des données s'applique en outre chez nous.",
+    "it": "I flussi lavorano solo con un contratto di elaborazione su mandato; il luogo di archiviazione glielo indichiamo prima dell'avvio. Per i dati personali da noi vale inoltre la minimizzazione dei dati.",
+    "en": "The workflows only run with a data processing agreement, and we tell you the storage location before the start. For personal data we also apply data minimisation."
    }
   }
  ],

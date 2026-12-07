@@ -2,10 +2,10 @@
  "aufbau": 2,
  "allgemein": {
   "b.anfrage.lead": {
-   "de": "Schreiben Sie uns, welche Kasse, welches Shopsystem und welche Buchhaltung Sie nutzen und was Sie heute von Hand machen. Wir antworten per E-Mail mit einem Vorschlag und dem verbindlichen Preis. Die Anfrage ist unverbindlich.",
-   "fr": "Indiquez-nous quelle caisse, quelle boutique en ligne et quelle comptabilité vous utilisez et ce que vous faites aujourd'hui à la main. Nous répondons par e-mail avec une proposition et le prix ferme. La demande est sans engagement.",
-   "it": "Ci scriva quale cassa, quale negozio online e quale contabilità utilizza e cosa fa oggi a mano. Rispondiamo per e-mail con una proposta e il prezzo vincolante. La richiesta è senza impegno.",
-   "en": "Tell us which till system, online shop and accounting software you use and what you do by hand today. We reply by e-mail with a proposal and the binding price. The enquiry is non-binding."
+   "de": "Schreiben Sie uns, welche Kasse, welches Shopsystem und welche Buchhaltung Sie nutzen und was Sie heute von Hand machen. Wir antworten per E-Mail mit einem Vorschlag. Die Anfrage ist unverbindlich.",
+   "fr": "Indiquez-nous quelle caisse, quelle boutique en ligne et quelle comptabilité vous utilisez et ce que vous faites aujourd'hui à la main. Nous répondons par e-mail avec une proposition. La demande est sans engagement.",
+   "it": "Ci scriva quale cassa, quale negozio online e quale contabilità utilizza e cosa fa oggi a mano. Rispondiamo per e-mail con una proposta. La richiesta è senza impegno.",
+   "en": "Tell us which till system, online shop and accounting software you use and what you do by hand today. We reply by e-mail with a proposal. The enquiry is non-binding."
   },
   "anf.org": {
    "de": "Laden / Onlineshop",
@@ -17,15 +17,15 @@
  "meta": {
   "fr": {
    "title": "Magasins et e-shops : rappels de paiement | Meyssens",
-   "desc": "Factures ouvertes : rappels en brouillon, vous validez, paiements rapprochés. Clôture journalière et retours en complément. Mise en place dès CHF 3'500."
+   "desc": "Factures ouvertes : rappels en brouillon, vous validez, paiements rapprochés. Clôture journalière et retours en complément. Dès %(monat)s par mois."
   },
   "it": {
    "title": "Solleciti di pagamento per negozi e shop online | Meyssens",
-   "desc": "Fatture aperte: promemoria e solleciti in bozza, Lei approva, pagamenti abbinati. In più chiusura giornaliera e resi. Configurazione da CHF 3'500."
+   "desc": "Fatture aperte: promemoria e solleciti in bozza, Lei approva, pagamenti abbinati. In più chiusura giornaliera e resi. Da %(monat)s al mese."
   },
   "en": {
    "title": "Payment reminders for shops and online shops | Meyssens",
-   "desc": "Open invoices: reminders and dunning letters as drafts, you approve, payments are matched. Daily closing and returns as add-ons. Setup from CHF 3,500."
+   "desc": "Open invoices: reminders and dunning letters as drafts, you approve, payments are matched. Daily closing and returns as add-ons. From %(monat)s per month."
   }
  },
  "name": {
@@ -379,16 +379,16 @@
   "en": "With Meyssens, a shop or online shop can automate its daily closing: till, TWINT, card payments and bank credits are reconciled, and booking proposals and a list of differences are produced. On top of that come returns with a prepared credit note, plus chatbot, newsletter and e-mail assistant. You or your accountant approve bookings and refunds; cash and the till count stay with you."
  },
  "preis_text": {
-  "de_quelle": "Passendes Paket «Mahnwesen». Einrichtung ab CHF 3'500, Betrieb ab CHF 290 pro Monat, Mindestlaufzeit 3 Monate, danach monatlich kündbar. Testlauf 2 Monate für CHF 1'500, bei Auftrag an die Einrichtung angerechnet. Weitere Bausteine nach Aufwand, Richtwert auf Anfrage.",
-  "fr": "Forfait adapté « Gestion des rappels ». Mise en place dès %(einr)s, exploitation dès %(monat)s par mois, durée minimale de 3 mois, puis résiliable chaque mois. Phase d'essai de 2 mois pour CHF 1'500, imputée sur la mise en place en cas de mandat. Autres modules selon l'effort, estimation sur demande.",
-  "it": "Pacchetto adatto «Gestione dei solleciti». Configurazione da %(einr)s, esercizio da %(monat)s al mese, durata minima 3 mesi, poi disdicibile ogni mese. Fase di prova di 2 mesi per CHF 1'500, computata nella configurazione in caso di incarico. Altri moduli secondo l'impegno, valore indicativo su richiesta.",
-  "en": "Suitable package “Payment reminders”. Setup from %(einr)s, running costs from %(monat)s per month, minimum term 3 months, then cancellable monthly. Trial run of 2 months for CHF 1'500, credited against the setup if you go ahead. Other building blocks priced by effort, guide price on request."
+  "de_quelle": "Passendes Paket «Mahnwesen». Ab %(monat)s pro Monat, monatlich kündbar.",
+  "fr": "Forfait adapté « Gestion des rappels ». Dès %(monat)s par mois, résiliable chaque mois.",
+  "it": "Pacchetto adatto «Gestione dei solleciti». Da %(monat)s al mese, disdicibile ogni mese.",
+  "en": "Suitable package “Payment reminders”. From %(monat)s per month, cancellable monthly."
  },
  "schweiz": {
-  "de_quelle": "Läden und Onlineshops in der Schweiz bearbeiten Kundendaten nach dem Datenschutzgesetz (DSG); für den Onlineshop braucht es eine Datenschutzerklärung. Für Personendaten gelten bei uns drei Bedingungen: Vertrag zur Auftragsbearbeitung, Hosting in der Schweiz und Datenminimierung.",
-  "fr": "En Suisse, les magasins et les boutiques en ligne traitent les données des clients selon la loi sur la protection des données (LPD) ; la boutique en ligne doit avoir une déclaration de protection des données. Pour les données personnelles, trois conditions s'appliquent chez nous : contrat de sous-traitance, hébergement en Suisse et minimisation des données.",
-  "it": "In Svizzera i negozi e gli shop online trattano i dati dei clienti secondo la legge sulla protezione dei dati (LPD); per lo shop online serve una dichiarazione sulla protezione dei dati. Per i dati personali da noi valgono tre condizioni: contratto di elaborazione su mandato, hosting in Svizzera e minimizzazione dei dati.",
-  "en": "Shops and online shops in Switzerland process customer data under the Data Protection Act (FADP); the online shop needs a privacy policy. For personal data we apply three conditions: a data processing agreement, hosting in Switzerland and data minimisation."
+  "de_quelle": "Läden und Onlineshops in der Schweiz bearbeiten Kundendaten nach dem Datenschutzgesetz (DSG); für den Onlineshop braucht es eine Datenschutzerklärung. Für Personendaten gelten bei uns zwei Bedingungen: Vertrag zur Auftragsbearbeitung und Datenminimierung.",
+  "fr": "En Suisse, les magasins et les boutiques en ligne traitent les données des clients selon la loi sur la protection des données (LPD) ; la boutique en ligne doit avoir une déclaration de protection des données. Pour les données personnelles, deux conditions s'appliquent chez nous : contrat de sous-traitance et minimisation des données.",
+  "it": "In Svizzera i negozi e gli shop online trattano i dati dei clienti secondo la legge sulla protezione dei dati (LPD); per lo shop online serve una dichiarazione sulla protezione dei dati. Per i dati personali da noi valgono due condizioni: contratto di elaborazione su mandato e minimizzazione dei dati.",
+  "en": "Shops and online shops in Switzerland process customer data under the Data Protection Act (FADP); the online shop needs a privacy policy. For personal data we apply two conditions: a data processing agreement and data minimisation."
  },
  "faq": [
   {
@@ -438,9 +438,9 @@
     "en": "What does automation cost for a shop or online shop?"
    },
    "antwort": {
-    "fr": "Pour ce secteur, le forfait « Gestion des rappels » convient : mise en place dès %(einr)s, exploitation dès %(monat)s par mois (durée minimale de 3 mois, puis résiliable chaque mois). Les autres modules ont un prix selon l'effort ; nous indiquons une estimation sur demande.",
-    "it": "Per questo settore è adatto il pacchetto «Gestione dei solleciti»: configurazione da %(einr)s, esercizio da %(monat)s al mese (durata minima 3 mesi, poi disdicibile ogni mese). Gli altri moduli hanno un prezzo secondo l'impegno; indichiamo un valore indicativo su richiesta.",
-    "en": "For this industry the “Payment reminders” package fits: setup from %(einr)s, running costs from %(monat)s per month (minimum term 3 months, then cancellable monthly). Other building blocks are priced by effort; we give a guide price on request."
+    "fr": "Pour ce secteur, le forfait « Gestion des rappels » convient : dès %(monat)s par mois, résiliable chaque mois, sans frais de mise en place. Tous les prix mensuels figurent sur la page Prix.",
+    "it": "Per questo settore è adatto il pacchetto «Gestione dei solleciti»: da %(monat)s al mese, disdicibile ogni mese, senza costi di configurazione. Tutti i prezzi mensili si trovano nella pagina Prezzi.",
+    "en": "For this industry the “Payment reminders” package fits: from %(monat)s per month, cancellable monthly, with no setup fee. All monthly prices are on the Prices page."
    }
   },
   {
@@ -459,8 +459,7 @@
  ],
  "weitere": [
   "mail-assistent",
-  "website-chatbot",
-  "newsletter"
+  "website-chatbot"
  ],
  "weitere_namen": {
   "mail-assistent": {
@@ -472,11 +471,6 @@
    "fr": "Chatbot pour site web",
    "it": "Chatbot per il sito",
    "en": "Website chatbot"
-  },
-  "newsletter": {
-   "fr": "Newsletter",
-   "it": "Newsletter",
-   "en": "Newsletter"
   }
  }
 }

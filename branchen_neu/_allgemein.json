@@ -6,10 +6,10 @@
   "en": "Business"
  },
  "b.anfrage.lead": {
-  "de": "Schreiben Sie uns, welche Software Sie nutzen und was Sie heute von Hand machen. Wir antworten per E-Mail mit einem Vorschlag und dem verbindlichen Preis. Die Anfrage ist unverbindlich.",
-  "fr": "Indiquez-nous le logiciel que vous utilisez et ce que vous faites aujourd'hui à la main. Nous répondons par e-mail avec une proposition et le prix ferme. La demande est sans engagement.",
-  "it": "Ci scriva quale software usa e cosa fa oggi a mano. Rispondiamo per e-mail con una proposta e il prezzo vincolante. La richiesta è senza impegno.",
-  "en": "Tell us which software you use and what you do by hand today. We reply by e-mail with a proposal and the binding price. The enquiry is non-binding."
+  "de": "Schreiben Sie uns, welche Software Sie nutzen und was Sie heute von Hand machen. Wir antworten per E-Mail mit einem Vorschlag. Die Anfrage ist unverbindlich.",
+  "fr": "Indiquez-nous le logiciel que vous utilisez et ce que vous faites aujourd'hui à la main. Nous répondons par e-mail avec une proposition. La demande est sans engagement.",
+  "it": "Ci scriva quale software usa e cosa fa oggi a mano. Rispondiamo per e-mail con una proposta. La richiesta è senza impegno.",
+  "en": "Tell us which software you use and what you do by hand today. We reply by e-mail with a proposal. The enquiry is non-binding."
  },
  "b.preis.aufwand": {
   "de": "Preis nach Aufwand, Richtwert auf Anfrage",
@@ -35,28 +35,46 @@
   "it": "Spiegazione dettagliata, contenuto verificato il %(datum)s. Fonti più in basso. Questo testo esiste solo in tedesco.",
   "en": "Explained in detail, content checked on %(datum)s. Sources further down. This text is only available in German."
  },
- "b.testlauf.mahnwesen": {
-  "de": "Testlauf 2 Monate für CHF 1'500, bei Auftrag an die Einrichtung angerechnet.",
-  "fr": "Essai de 2 mois pour CHF 1'500, déduit de la mise en place en cas de commande.",
-  "it": "Prova di 2 mesi per CHF 1'500, dedotta dalla configurazione in caso di incarico.",
-  "en": "2-month trial for CHF 1'500, credited against the setup if you place the order."
+ "b.preiszeile": {
+  "de": "ab <strong>%(monat)s</strong> pro Monat · ohne Einrichtungsgebühr",
+  "fr": "dès <strong>%(monat)s</strong> par mois · sans frais de mise en place",
+  "it": "da <strong>%(monat)s</strong> al mese · senza costi di configurazione",
+  "en": "from <strong>%(monat)s</strong> per month · no setup fee"
  },
- "b.testlauf.wartung": {
-  "de": "Testlauf 6 Wochen für CHF 900, bei Auftrag an die Einrichtung angerechnet.",
-  "fr": "Essai de 6 semaines pour CHF 900, déduit de la mise en place en cas de commande.",
-  "it": "Prova di 6 settimane per CHF 900, dedotta dalla configurazione in caso di incarico.",
-  "en": "6-week trial for CHF 900, credited against the setup if you place the order."
+ "b.preiszeile.bald": {
+  "de": "Bald verfügbar · ab <strong>%(monat)s</strong> pro Monat",
+  "fr": "Bientôt disponible · dès <strong>%(monat)s</strong> par mois",
+  "it": "Presto disponibile · da <strong>%(monat)s</strong> al mese",
+  "en": "Available soon · from <strong>%(monat)s</strong> per month"
  },
- "b.testlauf.unterlagen": {
-  "de": "Testlauf 4 Wochen für CHF 600, bei Auftrag an die Einrichtung angerechnet.",
-  "fr": "Essai de 4 semaines pour CHF 600, déduit de la mise en place en cas de commande.",
-  "it": "Prova di 4 settimane per CHF 600, dedotta dalla configurazione in caso di incarico.",
-  "en": "4-week trial for CHF 600, credited against the setup if you place the order."
+ "b.laufzeit": {
+  "de": "Monatsabo, monatlich kündbar.",
+  "fr": "Abonnement mensuel, résiliable chaque mois.",
+  "it": "Abbonamento mensile, disdicibile ogni mese.",
+  "en": "Monthly subscription, cancellable monthly."
  },
- "b.testlauf.offerten": {
-  "de": "Testlauf 4 Wochen für CHF 600, bei Auftrag an die Einrichtung angerechnet.",
-  "fr": "Essai de 4 semaines pour CHF 600, déduit de la mise en place en cas de commande.",
-  "it": "Prova di 4 settimane per CHF 600, dedotta dalla configurazione in caso di incarico.",
-  "en": "4-week trial for CHF 600, credited against the setup if you place the order."
+ "b.weitere.preis": {
+  "de": "Ohne Preisangabe: noch nicht im Konfigurator; Anfrage per Mail.",
+  "fr": "Sans indication de prix : pas encore dans le configurateur ; demande par e-mail.",
+  "it": "Senza indicazione di prezzo: non ancora nel configuratore; richiesta per e-mail.",
+  "en": "Without a price: not yet in the configurator; enquire by e-mail."
+ },
+ "b.weitere.ab": {
+  "de": "(ab %(monat)s pro Monat)",
+  "fr": "(dès %(monat)s par mois)",
+  "it": "(da %(monat)s al mese)",
+  "en": "(from %(monat)s per month)"
+ },
+ "b.weitere.ab.bald": {
+  "de": "(bald, ab %(monat)s pro Monat)",
+  "fr": "(bientôt, dès %(monat)s par mois)",
+  "it": "(presto, da %(monat)s al mese)",
+  "en": "(soon, from %(monat)s per month)"
+ },
+ "b.ablaeufe.preis": {
+  "de": "Der erste Ablauf gehört zum Paket. Die anderen sind noch nicht im Konfigurator; Anfrage per Mail.",
+  "fr": "Le premier déroulement fait partie du forfait. Les autres ne sont pas encore dans le configurateur ; demande par e-mail.",
+  "it": "Il primo flusso fa parte del pacchetto. Gli altri non sono ancora nel configuratore; richiesta per e-mail.",
+  "en": "The first workflow is part of the package. The others are not yet in the configurator; enquire by e-mail."
  }
 }

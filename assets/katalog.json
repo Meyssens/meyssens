@@ -1,0 +1,286 @@
+{
+ "schema": 1,
+ "version": "2026-12-07.6",
+ "gueltig_ab": "2027-01-04",
+ "waehrung": "CHF",
+ "mwst_hinweis": "Endpreise in CHF, nicht MWST-pflichtig.",
+ "abrechnung": "monatlich oder jährlich im Voraus; Monatsabo monatlich kündbar, Jahresabo auf Ende des bezahlten Jahres; keine Pflicht-Einrichtungsgebühr",
+ "buendel_rabatt": [
+  {
+   "ab_bausteine": 2,
+   "prozent": 10
+  },
+  {
+   "ab_bausteine": 3,
+   "prozent": 15
+  }
+ ],
+ "bausteine": [
+  {
+   "id": "mahnwesen",
+   "zielgruppe": "unternehmen",
+   "name": "Mahnwesen",
+   "kurz": "QR-Rechnung, Erinnerung, Mahnstufen, Zahlungsabgleich (camt)",
+   "status": "verfuegbar",
+   "einheit": "Rechnungen pro Monat",
+   "staffeln": [
+    {
+     "id": "s",
+     "bis": 50,
+     "preis_monat_rappen": 4900
+    },
+    {
+     "id": "m",
+     "bis": 200,
+     "preis_monat_rappen": 7900
+    },
+    {
+     "id": "l",
+     "bis": 1000,
+     "preis_monat_rappen": 12900
+    }
+   ],
+   "braucht": [],
+   "verbindungen": [
+    "csv_kunden",
+    "camt_upload",
+    "imap",
+    "microsoft365"
+   ],
+   "enthaelt": [],
+   "enthaelt_bald": [
+    "Fristenwache Bauhandwerkerpfandrecht (Bau, Elektro, Schreinerei, Gartenbau)"
+   ]
+  },
+  {
+   "id": "anfragen",
+   "zielgruppe": "unternehmen",
+   "name": "Anfragen",
+   "kurz": "Antwortentwurf in Minuten, Nachfassen, Terminbuchung",
+   "status": "verfuegbar",
+   "einheit": "Anfragen pro Monat",
+   "staffeln": [
+    {
+     "id": "s",
+     "bis": 50,
+     "preis_monat_rappen": 5900
+    },
+    {
+     "id": "m",
+     "bis": 200,
+     "preis_monat_rappen": 9900
+    },
+    {
+     "id": "l",
+     "bis": 600,
+     "preis_monat_rappen": 16900
+    }
+   ],
+   "braucht": [],
+   "verbindungen": [
+    "imap",
+    "microsoft365"
+   ],
+   "enthaelt": [
+    "Newsletter an die eigene Kundenliste (mit Abmeldelink)"
+   ],
+   "enthaelt_bald": [
+    "Offerten nachfassen (z. B. Architektur, Bau)"
+   ]
+  },
+  {
+   "id": "wartung",
+   "zielgruppe": "unternehmen",
+   "name": "Wartung und Service",
+   "kurz": "Service-, MFK- und Wartungserinnerungen an Ihre Kundschaft, mit Terminvorschlag",
+   "status": "verfuegbar",
+   "einheit": "Kundinnen und Kunden in der Liste",
+   "staffeln": [
+    {
+     "id": "s",
+     "bis": 300,
+     "preis_monat_rappen": 4900
+    },
+    {
+     "id": "m",
+     "bis": 1500,
+     "preis_monat_rappen": 8900
+    },
+    {
+     "id": "l",
+     "bis": 5000,
+     "preis_monat_rappen": 14900
+    }
+   ],
+   "braucht": [],
+   "verbindungen": [
+    "csv_kunden",
+    "imap",
+    "microsoft365"
+   ],
+   "enthaelt": [
+    "Newsletter an die eigene Kundenliste (mit Abmeldelink)"
+   ],
+   "enthaelt_bald": [
+    "Reaktivierung früherer Kundschaft (nur mit Bestätigung des Werbehinweises beim Kauf)",
+    "Bewertungsbitte an Kundschaft"
+   ]
+  },
+  {
+   "id": "mailassistent",
+   "zielgruppe": "unternehmen",
+   "name": "Mail-Assistent",
+   "kurz": "Ordnet Mails nach Ihren Regeln, erkennt Fristen, schlägt Antworten vor (nur Entwürfe)",
+   "status": "verfuegbar",
+   "einheit": "Postfächer",
+   "staffeln": [
+    {
+     "id": "s",
+     "bis": 1,
+     "preis_monat_rappen": 3900
+    },
+    {
+     "id": "m",
+     "bis": 3,
+     "preis_monat_rappen": 7900
+    },
+    {
+     "id": "l",
+     "bis": 10,
+     "preis_monat_rappen": 17900
+    }
+   ],
+   "braucht": [],
+   "verbindungen": [
+    "imap",
+    "microsoft365"
+   ]
+  },
+  {
+   "id": "unterlagen",
+   "zielgruppe": "unternehmen",
+   "name": "Unterlagen einfordern",
+   "kurz": "Unterlagen anfordern, persönlicher Hochlade-Link je Empfänger, Fortschritt und Erinnerungen (nur nach Freigabe)",
+   "status": "bald",
+   "einheit": "Empfängerinnen und Empfänger",
+   "staffeln": [
+    {
+     "id": "s",
+     "bis": 50,
+     "preis_monat_rappen": 4900
+    },
+    {
+     "id": "m",
+     "bis": 200,
+     "preis_monat_rappen": 8900
+    },
+    {
+     "id": "l",
+     "bis": 1000,
+     "preis_monat_rappen": 14900
+    }
+   ],
+   "braucht": [],
+   "verbindungen": [
+    "csv_kunden",
+    "imap",
+    "microsoft365"
+   ]
+  },
+  {
+   "id": "chatbot",
+   "zielgruppe": "unternehmen",
+   "name": "Chatbot",
+   "kurz": "Website-Chat, antwortet nur aus Ihren Inhalten, Übergabe per Mail",
+   "status": "bald",
+   "einheit": "Gespräche pro Monat",
+   "staffeln": [
+    {
+     "id": "s",
+     "bis": 300,
+     "preis_monat_rappen": 4900
+    },
+    {
+     "id": "m",
+     "bis": 1500,
+     "preis_monat_rappen": 9900
+    },
+    {
+     "id": "l",
+     "bis": 5000,
+     "preis_monat_rappen": 19900
+    }
+   ],
+   "braucht": [],
+   "verbindungen": []
+  }
+ ],
+ "gemeinde_pakete": [
+  {
+   "id": "g_2000",
+   "name": "Beteiligungsplattform bis 2'000 Einwohner",
+   "bis_einwohner": 2000,
+   "preis_monat_rappen": 14900
+  },
+  {
+   "id": "g_5000",
+   "name": "Beteiligungsplattform bis 5'000 Einwohner",
+   "bis_einwohner": 5000,
+   "preis_monat_rappen": 24900
+  },
+  {
+   "id": "g_10000",
+   "name": "Beteiligungsplattform bis 10'000 Einwohner",
+   "bis_einwohner": 10000,
+   "preis_monat_rappen": 39000
+  },
+  {
+   "id": "g_30000",
+   "name": "Beteiligungsplattform bis 30'000 Einwohner",
+   "bis_einwohner": 30000,
+   "preis_monat_rappen": 69000
+  },
+  {
+   "id": "g_100000",
+   "name": "Beteiligungsplattform bis 100'000 Einwohner",
+   "bis_einwohner": 100000,
+   "preis_monat_rappen": 99000
+  }
+ ],
+ "gemeinde_enthalten": [
+  "eigene Adresse (name.mitwirken.meyssens.ch oder eigene Domain)",
+  "Name, Farben, Logo, Texte",
+  "Phasen, Kategorien, Karte",
+  "Deutsch, Französisch, Italienisch, Englisch",
+  "unbeschränkt Teilnehmende und Verfahren",
+  "Datenhaltung in der Schweiz oder EU, Export jederzeit",
+  "Support per Mail innert eines Werktags"
+ ],
+ "jahreszahlung": {
+  "rabatt_monate": 2,
+  "text": "Jahreszahlung: 12 Monate zum Preis von 10, kündbar auf Ende des bezahlten Jahres."
+ },
+ "einrichtung_durch_uns": {
+  "gemeinde": {
+   "preis_rappen": 49000,
+   "text": "Wir richten die Plattform nach Ihren Angaben ein (einmalig)."
+  },
+  "unternehmen": {
+   "staffeln": [
+    {
+     "ab_bausteine": 1,
+     "preis_rappen": 49000
+    },
+    {
+     "ab_bausteine": 2,
+     "preis_rappen": 99000
+    },
+    {
+     "ab_bausteine": 3,
+     "preis_rappen": 150000
+    }
+   ],
+   "text": "Wir richten die Bausteine ein: Postfach, Kundenliste, Vorlagen und Testlauf (einmalig)."
+  }
+ }
+}

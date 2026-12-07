@@ -1592,3 +1592,39 @@ html:not(.js) [data-abstimmen],html:not(.js) [data-markieren]{display:none}
 .quelle-feld [hidden]{display:none}
 /* Zielseiten Briefpost-Test (/treuhand/, /garage/): Formular in lesbarer Breite */
 #anfrage-bereich .anfrage{max-width:720px;margin:0 auto}
+/* SaaS-Preise (07.12.2026): Kennzeichnung, Bausteine auf /preise/, Preisbereich /gemeinden/. Kontrast ≥ 4.5:1 */
+.start-marke{margin:.35rem 0 0;font-size:.9rem;line-height:1.5;color:var(--ink2)}
+.start-marke strong{display:inline-block;font-weight:600;padding:.05rem .5rem;border-radius:6px;margin-right:.15rem}
+.start-sofort strong{background:#e3f3ea;color:#1f6b43}
+.start-wir-richten-ein strong{background:var(--blue-hell);color:var(--blue-dunkel)}
+.pz-bausteine{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:1.25rem;max-width:1200px;margin:0 auto}
+.pz-baustein{display:flex;flex-direction:column;gap:.6rem;background:#fff;border:1px solid var(--line);border-radius:20px;padding:clamp(1.1rem,2.5vw,1.6rem);min-width:0}
+.pz-baustein h3{margin:0;font-size:1.25rem}
+.pz-baustein h3 a{color:var(--ink);text-decoration:none}
+.pz-baustein h3 a:hover{color:var(--blue)}
+.pz-baustein > p{margin:0;color:var(--ink2);line-height:1.55}
+.pz-baustein .pz-kopf{margin:0}
+.pz-baustein .pz-stufen{margin:.25rem 0}
+.pz-baustein .pz-stufen th,.pz-baustein .pz-stufen td{font-size:.92rem}
+.pz-stufen thead th{font-size:.8rem;font-weight:600;color:var(--ink3);text-transform:uppercase;letter-spacing:.04em}
+.pz-stufen thead th:last-child{text-align:right}
+.pz-stufen small{font-weight:400;color:var(--ink3);font-size:.8rem}
+.pz-enthalten{font-size:.88rem;color:var(--ink3)}
+.pz-bald{background:#f4f6f9;border-style:dashed}
+.pz-bald .s-label{color:var(--ink2)}
+.pz-bedingungen{max-width:1200px;margin:1.5rem auto 0;background:var(--surface);border-radius:20px;padding:clamp(1.1rem,2.5vw,1.6rem)}
+.pz-bedingungen h3{margin:0 0 .6rem;font-size:1.1rem}
+.pz-bedingungen ul{margin:0 0 1rem;padding-left:1.2rem;display:grid;gap:.4rem;color:var(--ink2);line-height:1.55}
+.pk-bald-hinweis{margin:0 0 .25rem;padding:.5rem .75rem;border-radius:10px;background:#f4f6f9;color:var(--ink2);font-size:.92rem}
+.gp-titel{font-family:'Inter Titel','Inter Titel Ersatz',sans-serif;font-weight:800;font-size:clamp(1.2rem,2.4vw,1.5rem);line-height:1.15;margin:0 0 .75rem;color:var(--ink)}
+.gp-stufen{width:100%;border-collapse:collapse;margin:0 0 1rem;font-variant-numeric:tabular-nums}
+.gp-stufen th,.gp-stufen td{padding:.45rem 0;border-bottom:1px solid var(--line);text-align:left;font-weight:400;font-size:.95rem;color:var(--ink2)}
+.gp-stufen thead th{font-size:.78rem;font-weight:600;color:var(--ink3);text-transform:uppercase;letter-spacing:.04em}
+.gp-stufen td,.gp-stufen thead th:last-child{text-align:right}
+.gp-stufen td{font-weight:600;color:var(--ink);white-space:nowrap;padding-left:.75rem}
+.gp-stufen small{font-weight:400;color:var(--ink3)}
+.gp-text{margin:0 0 .6rem;font-size:.9rem;line-height:1.55;color:var(--ink3)}
+.gp-text strong{color:var(--ink);font-weight:600}
+.gp-klein{font-size:.82rem}
+.pilot-karte .start-marke{margin:0 0 .6rem}
+.pilot-karte .pk-knopf{margin-top:.75rem}

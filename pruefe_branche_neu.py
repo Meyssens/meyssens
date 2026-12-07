@@ -2,7 +2,8 @@
 
 Aufruf: python3 pruefe_branche_neu.py <slug> [<slug> ...]
 Schreibt nichts. Prüft Aufbau, Vollständigkeit DE/FR/IT/EN, Bezug auf die deutschen Quelltexte (de_quelle),
-Paket laut Zuordnung, Angebotswörter und ß. Der Build (build.py) prüft danach die fertige Seite.
+Paket laut Zuordnung, Preismodell des Katalogs (nur Monatspreis %(monat)s, keine Einrichtung/Mindestlaufzeit/Testlauf),
+Angebotswörter und ß. Der Build (build.py) prüft danach die fertige Seite.
 """
 import json
 import re
@@ -19,11 +20,15 @@ PAKET = {  # Zuordnung wie BRANCHEN_PAKET in build.py
     "detailhandel": "mahnwesen", "gartenbau": "mahnwesen", "reinigung-hauswartung": "mahnwesen",
     "schreinerei-holzbau": "mahnwesen", "fitness-sport": "mahnwesen",
     "arztpraxen": "anfragen", "zahnarztpraxen": "anfragen", "physiotherapie": "anfragen", "treuhaender": "unterlagen",
-    "immobilienverwaltungen": "anfragen", "architekturbueros": "offerten", "hotels-gastronomie": "anfragen",
+    "immobilienverwaltungen": "anfragen", "architekturbueros": "anfragen", "hotels-gastronomie": "anfragen",
     "pflegeheime-spitex": "anfragen", "garagen": "wartung", "sanitaer-heizung": "wartung",
 }
 PAKETNAME = {"mahnwesen": "Mahnwesen", "anfragen": "Anfragen", "wartung": "Wartung und Service",
-             "unterlagen": "Unterlagen einfordern", "offerten": "Offerten nachfassen"}
+             "unterlagen": "Unterlagen einfordern"}
+# Altes Preismodell (bis 07.12.2026), darf in keiner Sprache mehr vorkommen
+ALTES_MODELL = re.compile(r"%\(einr\)s|Mindestlaufzeit|Testlauf|Einrichtung ab|durée minimale|durata minima|minimum term|\bessai\b|"
+                          r"\bprova di\b|\btrial\b|Hosting in der Schweiz|hébergement en Suisse|hosting in Svizzera|hosted in Switzerland|"
+                          r"verbindlichen Preis|prix ferme|prezzo vincolante|binding price", re.I)
 
 
 def pruefe(slug):
@@ -101,8 +106,8 @@ def pruefe(slug):
         if n.get("paket_name", {}).get("de") != PAKETNAME[PAKET[slug]]:
             f.append("paket_name.de muss «%s» sein" % PAKETNAME[PAKET[slug]])
         for s in ("fr", "it", "en"):
-            if "%(einr)s" not in n.get("preis_text", {}).get(s, "") or "%(monat)s" not in n.get("preis_text", {}).get(s, ""):
-                f.append("preis_text.%s: %%(einr)s und %%(monat)s fehlen" % s)
+            if "%(monat)s" not in n.get("preis_text", {}).get(s, ""):
+                f.append("preis_text.%s: %%(monat)s fehlt" % s)
     else:
         if not n.get("paket_pfad", "").startswith("/"):
             f.append("paket_pfad fehlt (ohne Paket)")
@@ -137,6 +142,9 @@ def pruefe(slug):
         m = BN.VERBOTEN.search(t)
         if m:
             f.append("Angebotswort «%s»: %s" % (m.group(0), t[:80]))
+        m = ALTES_MODELL.search(t)
+        if m:
+            f.append("altes Preismodell oder Serverstandort «%s»: %s" % (m.group(0), t[:80]))
     if "ß" in roh:
         f.append("ß im Text (Schweizer Schreibweise: ss)")
     if re.search(r"<[a-z]", "".join(texte)):
