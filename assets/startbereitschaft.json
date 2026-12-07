@@ -73,6 +73,16 @@
    "optional": [],
    "stockt_nach_werktagen": 3,
    "werktage_auftrag": 5
+  },
+  "offerten": {
+   "modus": "sofort",
+   "braucht": [
+    "csv_kunden",
+    "postfach"
+   ],
+   "optional": [],
+   "stockt_nach_werktagen": 3,
+   "werktage_auftrag": 5
   }
  },
  "gemeinde": {

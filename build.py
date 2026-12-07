@@ -130,13 +130,13 @@ PAKET_NACH_SLUG = {q["slug"]: q for q in PK.PAKETE}
 PAKET_NACH_SLUG_PFADE = {q["pfad"] for q in PK.PAKETE}
 # Je Branche nur das passende Paket (Auftrag Lionel 06.12.2026): Mahnwesen für Betriebe mit Rechnungsstellung, Anfragen für
 # Praxen und Verwaltungen mit Terminen, Wartung und Service für Garagen sowie Sanitär und Heizung, Unterlagen einfordern für Treuhand
-# (Status «bald»). Architektur: Anfragen (SaaS-Branch 07.12.2026, Offerten nachfassen ist nicht im Katalog). Vereine und Schulen: kein Paket.
+# (Status «bald»). Architektur: Offerten nachfassen (Katalog-Baustein, Entscheid Lionel 07.12.2026). Vereine und Schulen: kein Paket.
 BRANCHEN_PAKET = {
     "bauunternehmen": "mahnwesen", "elektro-handwerk": "mahnwesen", "transport-logistik": "mahnwesen",
     "detailhandel": "mahnwesen", "gartenbau": "mahnwesen", "reinigung-hauswartung": "mahnwesen",
     "schreinerei-holzbau": "mahnwesen", "fitness-sport": "mahnwesen",
     "arztpraxen": "anfragen", "zahnarztpraxen": "anfragen", "physiotherapie": "anfragen", "treuhaender": "unterlagen",
-    "immobilienverwaltungen": "anfragen", "architekturbueros": "anfragen", "hotels-gastronomie": "anfragen",
+    "immobilienverwaltungen": "anfragen", "architekturbueros": "offerten", "hotels-gastronomie": "anfragen",
     "pflegeheime-spitex": "anfragen",
     "garagen": "wartung", "sanitaer-heizung": "wartung",
 }
@@ -150,9 +150,12 @@ WARTUNG_ARGUMENT = (", als Ergänzung, wenn Ihr Programm nicht selbst erinnert: 
                     "Erinnerung mit Terminvorschlag, jede als Entwurf zur Freigabe")
 ANFRAGEN_ARGUMENT = (", als Ergänzung zu Ihrer Fachsoftware: Antwort in Minuten, Terminbuchung durch die Interessenten selbst und "
                      "Nachfassen bei offenen Anfragen, jeweils als Entwurf zur Freigabe")
+OFFERTEN_ARGUMENT = (", damit keine Offerte liegen bleibt: Offene Offerten im Blick, kurze Nachfrage nach Ihren Fristen, höchstens "
+                     "zweimal, jede als Entwurf zur Freigabe")
 BRANCHEN_ARGUMENT = dict([(s, MAHN_ARGUMENT) for s in ("bauunternehmen", "elektro-handwerk", "schreinerei-holzbau", "gartenbau")] +
                          [("treuhaender", UNTERLAGEN_ARGUMENT), ("garagen", WARTUNG_ARGUMENT), ("sanitaer-heizung", WARTUNG_ARGUMENT)] +
-                         [(s, ANFRAGEN_ARGUMENT) for s in ("immobilienverwaltungen", "pflegeheime-spitex", "architekturbueros")])
+                         [(s, ANFRAGEN_ARGUMENT) for s in ("immobilienverwaltungen", "pflegeheime-spitex")] +
+                         [("architekturbueros", OFFERTEN_ARGUMENT)])
 
 
 def branchen_paket_ld(slug, name, burl):
@@ -2297,8 +2300,10 @@ def enthalten_text(bid):
     teile = []
     if b.get("enthaelt"):
         teile.append("Enthalten: " + "; ".join(b["enthaelt"]) + ".")
-    if b.get("enthaelt_bald"):
-        teile.append("Bald: " + "; ".join(b["enthaelt_bald"]) + ".")
+    # Fristenwache bleibt individuelles Angebot (Entscheid Lionel 07.12.2026), nicht als Katalogleistung zeigen
+    bald_liste = [x for x in b.get("enthaelt_bald", []) if "Fristenwache" not in x]
+    if bald_liste:
+        teile.append("Bald: " + "; ".join(bald_liste) + ".")
     return " ".join(teile)
 
 
@@ -2347,6 +2352,8 @@ def preise_inhalt():
             ae_streifen() +
             '  <p class="u-hinweis r">Andere Abläufe sowie Apps und Web-Anwendungen nach Mass sind nicht im Konfigurator; Anfrage per Mail. '
             '<a href="/unternehmen/#apps">Mehr zu Apps nach Mass</a></p>\n'
+            '  <div class="pz-bedingungen r">\n    <h3>Unsere Zusage</h3>\n    <ul>\n%s\n    </ul>\n    <p>%s</p>\n  </div>\n'
+            % ("\n".join("      <li>%s</li>" % html.escape(x) for x in KT.SUPPORT), html.escape(KT.MWST)) +
             '  <p class="u-hinweis r">Preise gemäss Katalog, Stand %s.</p>\n</section>\n' % datum_ch(PK.PAKETE_STAND) +
             kopf_mitte("weg", "Ablauf", "So kommen Sie zu Ihrem Abo") + lz_ablauf(PK.START_WEG) +
             '  <p class="u-hinweis r">%s</p>\n</section>\n' % konfig_knopf("btn-s") +

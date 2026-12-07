@@ -1,9 +1,9 @@
 {
  "schema": 1,
- "version": "2026-12-07.6",
+ "version": "2026-12-07.9",
  "gueltig_ab": "2027-01-04",
  "waehrung": "CHF",
- "mwst_hinweis": "Endpreise in CHF, nicht MWST-pflichtig.",
+ "mwst_hinweis": "Alle Preise in CHF. Endpreise: Meyssens ist nicht MWST-pflichtig, es wird keine MWST verrechnet.",
  "abrechnung": "monatlich oder jährlich im Voraus; Monatsabo monatlich kündbar, Jahresabo auf Ende des bezahlten Jahres; keine Pflicht-Einrichtungsgebühr",
  "buendel_rabatt": [
   {
@@ -27,17 +27,17 @@
     {
      "id": "s",
      "bis": 50,
-     "preis_monat_rappen": 4900
+     "preis_monat_rappen": 8900
     },
     {
      "id": "m",
      "bis": 200,
-     "preis_monat_rappen": 7900
+     "preis_monat_rappen": 14900
     },
     {
      "id": "l",
      "bis": 1000,
-     "preis_monat_rappen": 12900
+     "preis_monat_rappen": 24900
     }
    ],
    "braucht": [],
@@ -63,17 +63,17 @@
     {
      "id": "s",
      "bis": 50,
-     "preis_monat_rappen": 5900
+     "preis_monat_rappen": 9900
     },
     {
      "id": "m",
      "bis": 200,
-     "preis_monat_rappen": 9900
+     "preis_monat_rappen": 17900
     },
     {
      "id": "l",
      "bis": 600,
-     "preis_monat_rappen": 16900
+     "preis_monat_rappen": 29900
     }
    ],
    "braucht": [],
@@ -83,9 +83,6 @@
    ],
    "enthaelt": [
     "Newsletter an die eigene Kundenliste (mit Abmeldelink)"
-   ],
-   "enthaelt_bald": [
-    "Offerten nachfassen (z. B. Architektur, Bau)"
    ]
   },
   {
@@ -99,17 +96,17 @@
     {
      "id": "s",
      "bis": 300,
-     "preis_monat_rappen": 4900
+     "preis_monat_rappen": 8900
     },
     {
      "id": "m",
      "bis": 1500,
-     "preis_monat_rappen": 8900
+     "preis_monat_rappen": 15900
     },
     {
      "id": "l",
      "bis": 5000,
-     "preis_monat_rappen": 14900
+     "preis_monat_rappen": 25900
     }
    ],
    "braucht": [],
@@ -137,17 +134,17 @@
     {
      "id": "s",
      "bis": 1,
-     "preis_monat_rappen": 3900
+     "preis_monat_rappen": 7900
     },
     {
      "id": "m",
      "bis": 3,
-     "preis_monat_rappen": 7900
+     "preis_monat_rappen": 14900
     },
     {
      "id": "l",
      "bis": 10,
-     "preis_monat_rappen": 17900
+     "preis_monat_rappen": 29900
     }
    ],
    "braucht": [],
@@ -161,23 +158,54 @@
    "zielgruppe": "unternehmen",
    "name": "Unterlagen einfordern",
    "kurz": "Unterlagen anfordern, persönlicher Hochlade-Link je Empfänger, Fortschritt und Erinnerungen (nur nach Freigabe)",
-   "status": "bald",
+   "status": "verfuegbar",
    "einheit": "Empfängerinnen und Empfänger",
    "staffeln": [
     {
      "id": "s",
      "bis": 50,
-     "preis_monat_rappen": 4900
+     "preis_monat_rappen": 7900
     },
     {
      "id": "m",
      "bis": 200,
-     "preis_monat_rappen": 8900
+     "preis_monat_rappen": 14900
     },
     {
      "id": "l",
      "bis": 1000,
+     "preis_monat_rappen": 24900
+    }
+   ],
+   "braucht": [],
+   "verbindungen": [
+    "csv_kunden",
+    "imap",
+    "microsoft365"
+   ]
+  },
+  {
+   "id": "offerten",
+   "zielgruppe": "unternehmen",
+   "name": "Offerten nachfassen",
+   "kurz": "Offene Offerten im Blick, Nachfass-Entwürfe nach Ihren Fristen, Rückmeldungen erfasst",
+   "status": "bald",
+   "einheit": "Offerten pro Monat",
+   "staffeln": [
+    {
+     "id": "s",
+     "bis": 30,
+     "preis_monat_rappen": 7900
+    },
+    {
+     "id": "m",
+     "bis": 100,
      "preis_monat_rappen": 14900
+    },
+    {
+     "id": "l",
+     "bis": 400,
+     "preis_monat_rappen": 24900
     }
    ],
    "braucht": [],
@@ -198,17 +226,17 @@
     {
      "id": "s",
      "bis": 300,
-     "preis_monat_rappen": 4900
+     "preis_monat_rappen": 9900
     },
     {
      "id": "m",
      "bis": 1500,
-     "preis_monat_rappen": 9900
+     "preis_monat_rappen": 19900
     },
     {
      "id": "l",
      "bis": 5000,
-     "preis_monat_rappen": 19900
+     "preis_monat_rappen": 34900
     }
    ],
    "braucht": [],
@@ -220,31 +248,31 @@
    "id": "g_2000",
    "name": "Beteiligungsplattform bis 2'000 Einwohner",
    "bis_einwohner": 2000,
-   "preis_monat_rappen": 14900
+   "preis_monat_rappen": 19000
   },
   {
    "id": "g_5000",
    "name": "Beteiligungsplattform bis 5'000 Einwohner",
    "bis_einwohner": 5000,
-   "preis_monat_rappen": 24900
+   "preis_monat_rappen": 32000
   },
   {
    "id": "g_10000",
    "name": "Beteiligungsplattform bis 10'000 Einwohner",
    "bis_einwohner": 10000,
-   "preis_monat_rappen": 39000
+   "preis_monat_rappen": 49000
   },
   {
    "id": "g_30000",
    "name": "Beteiligungsplattform bis 30'000 Einwohner",
    "bis_einwohner": 30000,
-   "preis_monat_rappen": 69000
+   "preis_monat_rappen": 79000
   },
   {
    "id": "g_100000",
    "name": "Beteiligungsplattform bis 100'000 Einwohner",
    "bis_einwohner": 100000,
-   "preis_monat_rappen": 99000
+   "preis_monat_rappen": 119000
   }
  ],
  "gemeinde_enthalten": [
@@ -253,7 +281,7 @@
   "Phasen, Kategorien, Karte",
   "Deutsch, Französisch, Italienisch, Englisch",
   "unbeschränkt Teilnehmende und Verfahren",
-  "Datenhaltung in der Schweiz oder EU, Export jederzeit",
+  "Export Ihrer Daten jederzeit",
   "Support per Mail innert eines Werktags"
  ],
  "jahreszahlung": {
@@ -280,7 +308,13 @@
      "preis_rappen": 150000
     }
    ],
-   "text": "Wir richten die Bausteine ein: Postfach, Kundenliste, Vorlagen und Testlauf (einmalig)."
+   "text": "Wir richten die Bausteine ein: Postfach, Kundenliste und Vorlagen (einmalig)."
   }
+ },
+ "support": {
+  "einrichtung": "Einrichtung innert 5 Werktagen",
+  "antwort": "Antwort per Mail innert 1 Werktag",
+  "ansprechpartner": "Persönlicher Ansprechpartner",
+  "gespraech": "Video oder Telefon ab 5. Januar 2027"
  }
 }

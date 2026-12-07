@@ -336,6 +336,12 @@ def markdown(md):
     return "\n".join(aus)
 
 
+def support_liste():
+    # Supportzusage wörtlich aus dem Katalog (E-59)
+    import katalog as KT
+    return '    <ul class="support-zusage">\n%s\n    </ul>\n' % "\n".join("      <li>%s</li>" % html.escape(x) for x in KT.SUPPORT)
+
+
 def _hinweis(text):
     return '    <div class="note"><p><strong>%s</strong></p></div>\n' % html.escape(text)
 
@@ -351,7 +357,7 @@ def _hilfe_inhalt(abschnitte):
                      % (i + 1, ' class="flaeche"' if i % 2 else "", html.escape(h2), innen))
     teile.append('<section id="support">\n  <div class="artikel-text r">\n    <h2>Support</h2>\n'
                  '    <p>Fragen beantworten wir per Mail: <a href="mailto:%s">%s</a>. '
-                 'Zurück zur <a href="/hilfe/">Hilfe-Übersicht</a>.</p>\n  </div>\n</section>\n' % (KONTAKT, KONTAKT))
+                 'Zurück zur <a href="/hilfe/">Hilfe-Übersicht</a>.</p>\n%s  </div>\n</section>\n' % (KONTAKT, KONTAKT, support_liste()))
     return "".join(teile)
 
 
@@ -379,7 +385,7 @@ def erzeuge(gemeinsam, vorlage_seite, h):
           "Hilfe", "Hilfe zur App", "Antworten zu Konto, Zahlung, Kündigung, Export und Postfach. " + APP_HINWEIS,
           '<section id="themen">\n  <div class="r">\n    <h2>Themen</h2>\n  </div>\n  <div class="feat-grid r">\n%s\n  </div>\n</section>\n'
           '<section id="support" class="flaeche">\n  <div class="artikel-text r">\n    <h2>Support</h2>\n'
-          '    <p>Fragen beantworten wir per Mail: <a href="mailto:%s">%s</a>.</p>\n  </div>\n</section>\n' % (kacheln, KONTAKT, KONTAKT))
+          '    <p>Fragen beantworten wir per Mail: <a href="mailto:%s">%s</a>.</p>\n%s  </div>\n</section>\n' % (kacheln, KONTAKT, KONTAKT, support_liste()))
     for slug, name, titel, beschreibung, h1, lead, abschnitte in HILFE:
         seite((START, hilfe, (name, "/hilfe/%s/" % slug)), titel, beschreibung, "Hilfe", h1, lead + " " + APP_HINWEIS,
               _hilfe_inhalt(abschnitte))

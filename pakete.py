@@ -194,16 +194,16 @@ PAKETE = [
         "thema": "Baustein Unterlagen einfordern",
     },
     {
-        "slug": "offerten", "katalog": None, "pfad": "/offerten-nachfassen/", "name": "Offerten nachfassen", "sitemap": True,
+        "slug": "offerten", "katalog": "offerten", "pfad": "/offerten-nachfassen/", "name": "Offerten nachfassen", "sitemap": True,
         "fuer": "Architekturbüros und Bau",
-        "kurz": "Offene Offerten im Blick behalten und freundlich nachfragen, höchstens zweimal. " + NICHT_IM_KATALOG,
+        "kurz": "Offene Offerten im Blick behalten und freundlich nachfragen, höchstens zweimal.",
         "titel": "Offerten nachfassen: für Architektur und Bau | Meyssens",
-        "beschreibung": "Offene Offerten nachfassen, bevor der Auftrag woanders landet. Sie geben jede Nachricht frei. Noch nicht im Konfigurator: per Mail anfragen.",
+        "beschreibung": "Offene Offerten nachfassen, bevor der Auftrag woanders landet. Sie geben jede Nachricht frei. Bald im Konfigurator, Preis gemäss Katalog.",
         "h1": "Offerten nachfassen: keine Offerte bleibt liegen",
         "lead": "Sie sehen, welche Offerten noch offen sind. Nachfragen entstehen als Entwurf, Sie geben frei.",
         "kurzantwort": "Offerten nachfassen zeigt Ihnen, welche Offerten noch ohne Antwort sind, und bereitet nach 7 und nach 14 Tagen eine kurze, "
                        "persönliche Nachfrage als Entwurf vor; Sie prüfen und geben frei, und bei Antwort oder Auftrag hört das Nachfassen auf. "
-                       "Es ist noch nicht im Konfigurator und hat noch keinen eigenen Preis; Anfrage per Mail.",
+                       "Der Baustein ist bald im Konfigurator bestellbar, zum Monatspreis gemäss Katalog.",
         "schritte": [
             {"symbol": "daten", "titel": "Offen", "zeile": "Offerte 2027-044, 7 Tage", "text": "Offene Offerten aus Ihrer Software (zum Beispiel als Export) oder aus dem Postfach."},
             {"symbol": "eingang", "titel": "Nachfrage", "zeile": "Kurz und persönlich", "text": "Kurze Nachfrage als Entwurf zur Freigabe, höchstens zweimal."},

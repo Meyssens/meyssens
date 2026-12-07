@@ -19,6 +19,8 @@ KAT = json.loads((ROOT / "assets" / "katalog.json").read_text(encoding="utf-8"))
 START = json.loads((ROOT / "assets" / "startbereitschaft.json").read_text(encoding="utf-8"))
 VERSION = KAT["version"]
 MWST = KAT["mwst_hinweis"]
+# Supportzusage (E-59), wörtlich aus dem Katalog
+SUPPORT = [KAT["support"][x] for x in ("einrichtung", "antwort", "ansprechpartner", "gespraech")]
 ABRECHNUNG = KAT["abrechnung"]
 # Punkte in gemeinde_enthalten, die einen Speicherort nennen (nicht anzeigen)
 ORT_WORTE = re.compile(r"Schweiz|\bEU\b|EWR|Rechenzentrum|Datenhaltung|Hosting|Server", re.I)
