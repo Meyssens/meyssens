@@ -99,6 +99,7 @@ def geo_preis(art, p=None):
 
 
 PAKET_NACH_SLUG = {q["slug"]: q for q in PK.PAKETE}
+PAKET_NACH_SLUG_PFADE = {q["pfad"] for q in PK.PAKETE}
 # Je Branche nur das passende Paket (Auftrag Lionel 06.12.2026): Mahnwesen für Betriebe mit Rechnungsstellung, Anfragen für
 # Praxen und Verwaltungen mit Terminen, Wartung und Service für Garagen sowie Sanitär und Heizung, Unterlagen einfordern für Treuhand,
 # Offerten nachfassen für Architektur (Auftrag Lionel 07.12.2026). Vereine und Schulen: kein Paket.
@@ -1832,7 +1833,40 @@ def werkzeug_gespraech(w):
             % (html.escape(g["titel"]), html.escape(g["text"]), html.escape(PREIS_ABLAUF), html.escape(ziel), html.escape(g.get("knopf", "Gespräch vereinbaren")), PFEIL))
 
 
+# Unter jedem Werkzeug-Ergebnis das passende bezahlte Paket (Entscheid Lionel 07.12.2026); Schema bleibt mit Preis 0
+WERKZEUG_PAKET = {
+    "qr-rechnung": ("mahnwesen", "Rechnungen erstellen Sie hier selbst. Häufen sich offene Rechnungen, bereitet das Paket Erinnerungen und Mahnungen als Entwurf vor und gleicht Zahlungen aus dem E-Banking ab."),
+    "rechnung": ("mahnwesen", "Rechnungen erstellen Sie hier selbst. Häufen sich offene Rechnungen, bereitet das Paket Erinnerungen und Mahnungen als Entwurf vor und gleicht Zahlungen aus dem E-Banking ab."),
+    "mahnung": ("mahnwesen", "Eine Mahnung schreiben Sie hier selbst. Das Paket bereitet Erinnerungen und Mahnstufen für alle offenen Rechnungen als Entwurf vor und gleicht Zahlungen ab."),
+    "mwst-rechner": ("mahnwesen", "Den Betrag rechnen Sie hier selbst. Das Paket erstellt QR-Rechnungen und bereitet Erinnerungen und Mahnungen als Entwurf vor."),
+    "offerte": ("offerten", "Die Offerte erstellen Sie hier selbst. Das Paket zeigt, welche Offerten noch offen sind, und bereitet kurze Nachfragen als Entwurf vor."),
+    "arbeitstage": ("unterlagen", "Für Treuhandbüros mit Lohn- und Steuermandaten: Das Paket erkennt pro Mandant, welche Unterlagen fehlen, und bereitet Anfragen und Erinnerungen als Entwurf vor."),
+    "arbeitszeit": ("unterlagen", "Für Treuhandbüros mit Lohnmandaten: Das Paket erkennt pro Mandant, welche Unterlagen fehlen, und bereitet Anfragen und Erinnerungen als Entwurf vor."),
+    "ferien": ("unterlagen", "Für Treuhandbüros mit Lohnmandaten: Das Paket erkennt pro Mandant, welche Unterlagen fehlen, und bereitet Anfragen und Erinnerungen als Entwurf vor."),
+    "lohnfortzahlung": ("unterlagen", "Für Treuhandbüros mit Lohnmandaten: Das Paket erkennt pro Mandant, welche Unterlagen fehlen, und bereitet Anfragen und Erinnerungen als Entwurf vor."),
+}
+
+
+def werkzeug_paket(slug):
+    q = PAKET_NACH_SLUG[WERKZEUG_PAKET[slug][0]]
+    return ('    <div class="ccard wz-paket" style="margin-top:1.25rem">\n      <p class="s-label" style="margin:0 0 .4rem">Passendes Paket</p>\n'
+            '      <h2 style="font-size:1.15rem;margin:0 0 .4rem"><a href="%s">%s</a></h2>\n      <p style="margin:0 0 .4rem">%s Jede Nachricht geben Sie frei.</p>\n'
+            '      <p style="margin:0"><strong>Einrichtung ab %s, ab %s pro Monat.</strong> %s</p>\n    </div>\n'
+            % (q["pfad"], html.escape(q["name"]), html.escape(WERKZEUG_PAKET[slug][1]), q["einrichtung"], q["monat"],
+               html.escape(q.get("testlauf", ""))))
+
+
+def mit_paket(slug, inhalt):
+    # Kasten am Ende des Abschnitts #werkzeug, also direkt unter dem Ergebnis
+    start = inhalt.find('<section id="werkzeug"')
+    ende = inhalt.find("</section>", start)
+    if start < 0 or ende < 0:
+        raise SystemExit("Werkzeug %s: Abschnitt #werkzeug fehlt" % slug)
+    return inhalt[:ende] + werkzeug_paket(slug) + inhalt[ende:]
+
+
 def werkzeug_seite(w, inhalt, skripte, gemeinsam, bekannte_seiten):
+    inhalt = mit_paket(w["slug"], inhalt)
     bild = og_eigen("werkzeug", w["slug"], "Werkzeug von Meyssens: %s" % w["name"], OG_STANDARD)
     kopf, seitenld = seitenkopf((START, UNTERNEHMEN, ("Werkzeuge", WERKZEUGE_UEBERSICHT["pfad"]), (w["name"], w["pfad"])),
                                 w["titel"], bild)
@@ -1852,7 +1886,7 @@ def werkzeug_seite(w, inhalt, skripte, gemeinsam, bekannte_seiten):
                  {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q["frage"],
                   "acceptedAnswer": {"@type": "Answer", "text": q["antwort"]}} for q in w["faq"]]})})
     for ziel in re.findall(r'href="(/[^"#?]*)', inhalt + werte["gespraech"]):
-        if ziel not in bekannte_seiten and not (ziel.startswith(("/downloads/", "/assets/")) and (ROOT / ziel.lstrip("/")).is_file()):
+        if ziel not in bekannte_seiten and ziel not in PAKET_NACH_SLUG_PFADE and not (ziel.startswith(("/downloads/", "/assets/")) and (ROOT / ziel.lstrip("/")).is_file()):
             raise SystemExit("Werkzeug %s: interner Link auf unbekannte Seite %s" % (w["name"], ziel))
     schreibe(w["pfad"].strip("/") + "/index.html", fuelle(lies("vorlage_werkzeug.html"), werte))
 
@@ -1894,9 +1928,10 @@ BRIEF_SEITEN = [
                 '    <p>Viele Ihrer KMU-Mandanten verlieren Zeit mit Belegen, Rapporten und Rechnungen. Meyssens richtet für diese Betriebe '
                 'schlanke Abläufe ein. Sie empfehlen, wir setzen um, die Mandantenbeziehung bleibt bei Ihnen. Wir machen keine Buchhaltung, '
                 'keine Steuerberatung und keine Revision.</p>\n'
-                '    <p>Wir zahlen keine Provision, damit Ihre Empfehlung unabhängig bleibt. Mandanten, die über Ihr Büro kommen, '
-                'erhalten wie im Brief zugesagt die ersten 4 Monate ohne Monatsbetrag, Einrichtung nach Angebot; das halten wir vorher schriftlich fest. '
-                'Ihr Büro erhält Material mit Ihrem Logo.</p>\n  </div>\n</section>\n')},
+                '    <p>Wir zahlen keine Provision, damit Ihre Empfehlung unabhängig bleibt. Für Ihre Mandanten gelten dieselben '
+                'festen Preise wie für alle, siehe <a href="/preise/">Preise</a>. Ihr Büro erhält Material mit Ihrem Logo.</p>\n  </div>\n</section>\n')},
+# 07.12.2026 (Lionel): kein Angebot «4 Monate ohne Monatsbetrag»; geprüft: es wurden keine Briefe verschickt
+# (brief_auswahlliste_80.csv ohne Auswahl, Absender noch Platzhalter, nur Musterbrief)
 ]
 
 
