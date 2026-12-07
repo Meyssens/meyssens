@@ -90,7 +90,8 @@ def geo_preis(art, p=None):
     if art == "branche":
         q, einr, monat = branchen_preis(p)
         return ("Passendes Paket «%s»%s. Einrichtung ab %s, Betrieb ab %s pro Monat, Mindestlaufzeit 3 Monate, danach monatlich "
-                "kündbar. Weitere Bausteine nach Aufwand, Richtwert auf Anfrage." % (q["name"], BRANCHEN_ARGUMENT.get(p, ""), einr, monat))
+                "kündbar.%s Weitere Bausteine nach Aufwand, Richtwert auf Anfrage." % (q["name"], BRANCHEN_ARGUMENT.get(p, ""), einr, monat,
+                                                                                    " " + q["testlauf"] if q.get("testlauf") else ""))
     einr = min(PK.PAKETE, key=lambda q: chf_zahl(q["einrichtung"]))["einrichtung"]
     monat = min(PK.PAKETE, key=lambda q: chf_zahl(q["monat"]))["monat"]
     return ("Bausteine: Preis nach Aufwand, Richtwert auf Anfrage. Pakete (%s) ab %s Einrichtung und ab %s pro Monat, "
@@ -99,25 +100,38 @@ def geo_preis(art, p=None):
 
 PAKET_NACH_SLUG = {q["slug"]: q for q in PK.PAKETE}
 # Je Branche nur das passende Paket (Auftrag Lionel 06.12.2026): Mahnwesen für Betriebe mit Rechnungsstellung, Anfragen für
-# Praxen, Verwaltungen und Büros mit Terminen oder Offerten, Service-Erinnerungen für Garagen. Vereine und Schulen: kein Paket.
+# Praxen und Verwaltungen mit Terminen, Wartung und Service für Garagen sowie Sanitär und Heizung, Unterlagen einfordern für Treuhand,
+# Offerten nachfassen für Architektur (Auftrag Lionel 07.12.2026). Vereine und Schulen: kein Paket.
 BRANCHEN_PAKET = {
     "bauunternehmen": "mahnwesen", "elektro-handwerk": "mahnwesen", "transport-logistik": "mahnwesen",
     "detailhandel": "mahnwesen", "gartenbau": "mahnwesen", "reinigung-hauswartung": "mahnwesen",
     "schreinerei-holzbau": "mahnwesen", "fitness-sport": "mahnwesen",
-    "arztpraxen": "anfragen", "zahnarztpraxen": "anfragen", "physiotherapie": "anfragen", "treuhaender": "anfragen",
-    "immobilienverwaltungen": "anfragen", "architekturbueros": "anfragen", "hotels-gastronomie": "anfragen",
+    "arztpraxen": "anfragen", "zahnarztpraxen": "anfragen", "physiotherapie": "anfragen", "treuhaender": "unterlagen",
+    "immobilienverwaltungen": "anfragen", "architekturbueros": "offerten", "hotels-gastronomie": "anfragen",
     "pflegeheime-spitex": "anfragen",
-    "garagen": "garage",
+    "garagen": "wartung", "sanitaer-heizung": "wartung",
 }
-# Abweichende Preise je Branche (leer: alle Branchen zeigen die Paketpreise aus pakete.py; Garagen seit 06.12.2026 dort 2'400/190)
+# Abweichende Preise je Branche (leer: alle Branchen zeigen die Paketpreise aus pakete.py)
 BRANCHEN_PREIS = {}
 # Geschärfte Argumente (Entscheid Lionel 06.12.2026, aus der Konkurrenzanalyse konkurrenz_20261206.md)
 MAHN_ARGUMENT = (", persönliches Nachfassen statt nur Automatik: Jede Erinnerung und Mahnung liegt als Entwurf vor, Sie passen sie "
-                 "bei Bedarf an und geben sie frei; bezahlte Rechnungen fallen von selbst aus dem Mahnlauf")
+                 "bei Bedarf an und geben sie frei; bezahlte Rechnungen fallen von selbst aus dem Mahnlauf; dazu Nachfassen bei offenen Offerten und "
+                 "eine Fristenwache für das Bauhandwerkerpfandrecht (" + PK.FRISTEN_HINWEIS[:-1] + ")")
+# Gartenbau: Pfandrecht nur für Arbeiten an Bauten und Grundstücken (Fachperson-Frage 3 offen)
+MAHN_ARGUMENT_GARTEN = MAHN_ARGUMENT.replace("eine Fristenwache für das Bauhandwerkerpfandrecht",
+                                             "eine Fristenwache für das Bauhandwerkerpfandrecht bei Arbeiten an Bauten und Grundstücken")
+UNTERLAGEN_ARGUMENT = (", damit Dossiers vor dem Termin vollständig sind: Fehlendes pro Mandant erkennen, freundlich anfordern und "
+                       "nachfassen, jede Nachricht als Entwurf zur Freigabe")
+OFFERTEN_ARGUMENT = (", damit keine Offerte liegen bleibt: offene Offerten im Blick und höchstens zwei kurze Nachfragen, jede als "
+                     "Entwurf zur Freigabe")
+WARTUNG_ARGUMENT = (", als Ergänzung, wenn Ihr Programm nicht selbst erinnert: Fällige Kundinnen und Kunden erhalten eine kurze "
+                    "Erinnerung mit Terminvorschlag, jede als Entwurf zur Freigabe")
 ANFRAGEN_ARGUMENT = (", als Ergänzung zu Ihrer Fachsoftware: Antwort in Minuten, Terminbuchung durch die Interessenten selbst und "
                      "Nachfassen bei offenen Anfragen, jeweils als Entwurf zur Freigabe")
-BRANCHEN_ARGUMENT = dict([(s, MAHN_ARGUMENT) for s in ("bauunternehmen", "elektro-handwerk", "schreinerei-holzbau", "gartenbau")] +
-                         [(s, ANFRAGEN_ARGUMENT) for s in ("treuhaender", "architekturbueros", "immobilienverwaltungen", "pflegeheime-spitex")])
+BRANCHEN_ARGUMENT = dict([(s, MAHN_ARGUMENT) for s in ("bauunternehmen", "elektro-handwerk", "schreinerei-holzbau")] +
+                         [("gartenbau", MAHN_ARGUMENT_GARTEN), ("treuhaender", UNTERLAGEN_ARGUMENT), ("architekturbueros", OFFERTEN_ARGUMENT),
+                          ("garagen", WARTUNG_ARGUMENT), ("sanitaer-heizung", WARTUNG_ARGUMENT)] +
+                         [(s, ANFRAGEN_ARGUMENT) for s in ("immobilienverwaltungen", "pflegeheime-spitex")])
 
 
 def branchen_preis(slug):
@@ -224,7 +238,7 @@ def beschreibend(inhalt):
 # Der mailto-Rückfall des Formulars «Anfrage senden» steht in assets/anfrage.js (gleiche Regel).
 KONTAKT_UNTERNEHMEN = "info@meyssens.ch"
 UNTERNEHMEN_ORDNER = ("unternehmen/", "branchen/", "produkte/", "ratgeber/", "automatisierung/", "mahnwesen/", "anfragen/",
-                      "garage/", "preise/", "werkzeuge/", "treuhand/", "auftragserfassung/")
+                      "garage/", "wartung-service/", "unterlagen-einfordern/", "offerten-nachfassen/", "preise/", "werkzeuge/", "treuhand/", "auftragserfassung/")
 KONTAKT_STELLEN = ('<a href="mailto:%s" class="nav-btn nav-kontakt">Kontakt</a>',
                    '<div class="cval"><a href="mailto:%s">%s</a></div>',
                    'margin-top:.5rem">%s</p>',
@@ -371,7 +385,7 @@ ARBEITSWEISE = (("Gespräch", "Sie zeigen uns einen Ablauf, wir sagen offen, was
                 ("Umsetzung", "Wir richten den Ablauf ein und testen ihn gemeinsam mit Ihnen."),
                 ("Betrieb", "Wir betreuen den Ablauf weiter und passen ihn an, wenn sich bei Ihnen etwas ändert."))
 BRANCHEN_ZEILE = ("treuhaender", "elektro-handwerk", "bauunternehmen", "arztpraxen", "immobilienverwaltungen",
-                  "hotels-gastronomie", "garagen", "transport-logistik", "detailhandel", "gartenbau", "reinigung-hauswartung",
+                  "hotels-gastronomie", "garagen", "sanitaer-heizung", "transport-logistik", "detailhandel", "gartenbau", "reinigung-hauswartung",
                   "schreinerei-holzbau", "physiotherapie", "fitness-sport")
 GROSS_BESCHREIBUNG = ("Eine E-Mail der Beispiel Handels GmbH mit der Rechnung 2026-041 trifft ein. Der Beleg wird erkannt: Lieferant, "
                       "Datum, Mehrwertsteuer und Total CHF 432.40. Daraus entsteht die Buchung 4000 Materialaufwand an 2000 Kreditoren "
@@ -1382,6 +1396,7 @@ SYMBOLE = {
     "schreinerei-holzbau": '<path d="M3 17l11-11 4 4L7 21H3z"/><path d="M14 6l2-2 4 4-2 2"/><path d="M6 14l4 4"/>',
     "physiotherapie": '<circle cx="12" cy="4.5" r="2"/><path d="M12 7v7l-4 7M12 14l4 7"/><path d="M6 10.5h12"/>',
     "fitness-sport": '<path d="M2.5 9v6M5.5 7v10M18.5 7v10M21.5 9v6"/><path d="M5.5 12h13"/>',
+    "sanitaer-heizung": '<path d="M7 3v6a5 5 0 0 0 10 0V3"/><path d="M12 14v7M9 21h6"/><path d="M5 3h4M15 3h4"/>',
     "garagen": '<path d="M3.5 15.5v-3l2-4.5h13l2 4.5v3z"/><path d="M3.5 15.5v2.5h3v-2.5M17.5 15.5v2.5h3v-2.5"/><circle cx="7.5" cy="13" r="1"/><circle cx="16.5" cy="13" r="1"/>',
     "transport-logistik": '<path d="M2.5 6.5h11v10h-11z"/><path d="M13.5 9.5h4l3 3.5v3.5h-7"/><circle cx="6.5" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/>',
     "detailhandel": '<path d="M5 8h14l-1.2 12.5H6.2z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/>',
@@ -1939,9 +1954,9 @@ def loesung_dienst(x, url):
 
 
 def preise_inhalt():
-    # Unternehmen: drei Pakete mit «ab»-Preisen (pakete.py). Gemeinden: Festpreis nach Grösse (05.12.2026).
+    # Unternehmen: fünf Pakete mit «ab»-Preisen (pakete.py). Gemeinden: Festpreis nach Grösse (05.12.2026).
     stufen = "\n".join('      <tr><th scope="row">%s</th><td>%s</td></tr>' % (html.escape(a), html.escape(b)) for a, b in PK.GEMEINDE_STUFEN)
-    return (pakete_karten("Unternehmen: drei Pakete").replace("</section>\n", ae_streifen() + "</section>\n", 1) +
+    return (pakete_karten("Unternehmen: fünf Pakete").replace("</section>\n", ae_streifen() + "</section>\n", 1) +
             kopf_mitte("weg", "Ablauf", "So kommen Sie zu Ihrem Preis") + lz_ablauf(PK.START_WEG) +
             '  <p class="u-hinweis r">%s %s %s %s %s</p>\n'
             '  <p class="u-hinweis r">Andere Abläufe sowie Apps und Web-Anwendungen nach Mass: verbindlicher Preis nach Aufwand. '
@@ -1962,10 +1977,11 @@ def preise_inhalt():
 
 
 PREISE_FAQ = [
-    {"frage": "Was kosten die Pakete für Unternehmen?", "antwort": "Mahnwesen: Einrichtung ab CHF 3'500, ab CHF 290 pro Monat. Anfragen: Einrichtung ab CHF 4'500, ab CHF 390 pro Monat. Service-Erinnerungen für Garagen: Einrichtung ab CHF 2'400, ab CHF 190 pro Monat. Alle Preise in CHF, Endpreise, nicht MWST-pflichtig. Den verbindlichen Preis nennen wir nach einem kostenlosen Mail- oder Chat-Gespräch (20 Minuten), je nach Aufwand."},
+    {"frage": "Was kosten die Pakete für Unternehmen?", "antwort": " ".join("%s: Einrichtung ab %s, ab %s pro Monat." % (q["name"], q["einrichtung"], q["monat"]) for q in PK.PAKETE) + " Alle Preise in CHF, Endpreise, nicht MWST-pflichtig. Den verbindlichen Preis nennen wir nach einem unverbindlichen Mail- oder Chat-Gespräch (20 Minuten), je nach Aufwand."},
+    {"frage": "Gibt es einen Testlauf?", "antwort": "Ja, für vier Pakete, mit Ihren echten Daten: Mahnwesen 2 Monate für CHF 1'500, Wartung und Service 6 Wochen für CHF 900, Unterlagen einfordern und Offerten nachfassen je 4 Wochen für CHF 600. Erteilen Sie danach den Auftrag, rechnen wir den Testlauf an die Einrichtung an."},
     {"frage": "Wie lange läuft der Vertrag?", "antwort": "Für den Monatsbetrag gilt eine Mindestlaufzeit von 3 Monaten, danach ist er monatlich kündbar. Die Einrichtung bezahlen Sie einmal."},
     {"frage": "Was kostet die Anbindung an meine Software?", "antwort": "Die Anbindung an andere Software richten wir nach Aufwand ein. Der Preis steht im Vorschlag, bevor etwas läuft."},
-    {"frage": "Was kostet das erste Gespräch?", "antwort": "Nichts. Das Mail- oder Chat-Gespräch dauert rund 20 Minuten, ist kostenlos und unverbindlich. Video oder Telefon ab 5. Januar 2027."},
+    {"frage": "Was kostet das erste Gespräch?", "antwort": "Das Mail- oder Chat-Gespräch dauert rund 20 Minuten, ist unverbindlich und wird nicht verrechnet. Video oder Telefon ab 5. Januar 2027."},
     {"frage": "Was kostet die Beteiligungsplattform für Gemeinden?", "antwort": "Festpreis nach Grösse: 4'900 Euro pro Jahr bis 5'000 Einwohner, 6'900 Euro pro Jahr von 5'001 bis 15'000 Einwohnern, darüber auf Anfrage. Rechnung bei Start, 30 Tage Rückerstattung bei Nichtgefallen, Laufzeit 12 Monate, danach automatische Verlängerung, Kündigung 3 Monate vor Ablauf."},
 ]
 
@@ -2006,9 +2022,10 @@ def paket_ablauf(p, kompakt=False, schleife=False):
 def paket_preis(p, knopf=True):
     return ('    <div class="pk-preis">\n      <p class="pkt-zahl"><span>Einrichtung</span><b>ab %s</b></p>\n'
             '      <p class="pkt-zahl"><span>Betrieb</span><b>ab %s <small>pro Monat</small></b></p>\n'
-            '      <ul class="pk-bedingungen"><li>%s</li><li>%s</li><li>%s</li><li>%s</li><li>%s</li></ul>\n'
+            '      <ul class="pk-bedingungen"><li>%s</li><li>%s</li><li>%s</li><li>%s</li><li>%s</li>%s</ul>\n'
             '      <p class="pk-beispiel"><a href="%s#ablauf">Beispiel mit erfundenen Daten ansehen</a></p>\n%s    </div>\n'
             % (p["einrichtung"], p["monat"], html.escape(PK.START_HINWEIS), html.escape(PK.PREIS_HINWEIS), html.escape(PK.LAUFZEIT), html.escape(PK.ANBINDUNG), html.escape(PK.MWST),
+               "<li>%s</li>" % html.escape(p["testlauf"]) if p.get("testlauf") else "",
                p["pfad"] if not knopf else "",
                '      <a class="btn-p" href="#kontakt" data-thema="%s">Verbindlichen Preis anfragen %s</a>\n' % (html.escape(p["thema"]), PFEIL) if knopf else ""))
 
@@ -2033,8 +2050,9 @@ def paket_inhalt(p):
     return (kopf_mitte("ablauf", "Ablauf", "So läuft es ab", klasse="") +
             '  <div class="pk-buehne r">\n%s  </div>\n  <div class="feat-grid vier r">\n%s\n  </div>\n</section>\n' % (paket_ablauf(p), schritte) +
             kopf_mitte("leistungen", "Im Paket", "Was das Paket umfasst") +
-            '  <div class="feat-grid vier r">\n%s\n  </div>\n</section>\n' % "\n".join(karte("", t, x) for t, x in p["leistungen"]) +
-            paket_beispielrechnung(p) +
+            '  <div class="feat-grid vier r">\n%s\n  </div>\n%s</section>\n' % ("\n".join(karte("", t, x) for t, x in p["leistungen"]),
+                '  <p class="u-hinweis r">Passt für: %s.</p>\n' % html.escape(p["fuer"]) if p.get("fuer") else "") +
+            (paket_beispielrechnung(p) if p.get("beispiel") else "") +
             kopf_mitte("preis", "Preis", "Preis und Start", klasse="flaeche") +
             '  <div class="pk-preis-raster r">\n%s    <div class="pk-weg">\n%s    </div>\n  </div>\n</section>\n'
             % (paket_preis(p), lz_ablauf(PK.START_WEG)) +
@@ -2045,7 +2063,7 @@ def paket_inhalt(p):
             '  </div>\n  <div class="qa-list r">\n%s\n  </div>\n</section>\n' % qa_liste(p["faq"]))
 
 
-def pakete_karten(titel="Drei Pakete, nach Ergebnis", lead=""):
+def pakete_karten(titel="Fünf Pakete, nach Ergebnis", lead=""):
     karten = "\n".join(
         '    <article class="pk-karte" style="--k:%d">\n      <span class="s-label">Paket</span>\n      <h3><a href="%s">%s</a></h3>\n'
         '      <p>%s</p>\n%s%s      <p class="pk-links"><a class="btn-s" href="%s">Mehr zum Paket</a></p>\n    </article>'
@@ -2082,6 +2100,15 @@ def paket_seiten(gemeinsam, vorlage_loesung):
         })
         seite = fuelle(vorlage_loesung, werte)
         schreibe(p["pfad"].strip("/") + "/index.html", seite)
+    # Alte Adresse des Pakets «Service-Erinnerungen» (bis 06.12.2026, auch QR-Code im Serienbrief): Weiterleitung mit Suchparametern,
+    # noindex, nicht in Sitemap und llms.txt (Auftrag Lionel 07.12.2026)
+    ziel = PAKET_NACH_SLUG["wartung"]["pfad"]
+    schreibe("garage/index.html",
+             '<!DOCTYPE html>\n<html lang="de-CH">\n<head>\n<meta charset="UTF-8">\n<meta name="viewport" content="width=device-width, initial-scale=1.0">\n'
+             '<meta name="robots" content="noindex, follow">\n<title>Paket Wartung und Service | Meyssens</title>\n'
+             '<link rel="canonical" href="%s%s">\n<meta http-equiv="refresh" content="0; url=%s">\n'
+             '<script>location.replace("%s" + location.search + location.hash)</script>\n</head>\n<body>\n'
+             '<p>Diese Seite ist umgezogen: <a href="%s">Paket Wartung und Service</a>.</p>\n</body>\n</html>\n' % (DOMAIN, ziel, ziel, ziel, ziel))
 
 
 # --- ENTWURF Auftragserfassung (pakete.py AUFTRAGSERFASSUNG): noindex, nicht in der Sitemap, nirgends verlinkt -----------
@@ -2340,7 +2367,7 @@ def llms_txt(branchen, artikel):
              "> Digitale Lösungen aus der Schweiz: eine Plattform für Bürgerbeteiligung für Gemeinden und Büroautomatisierung "
              "für KMU (Entwürfe ja, automatischer Versand nein: Was den Betrieb verlässt, gibt ein Mensch frei). "
              "Sprache der Website: Deutsch (Schweiz).", "",
-             "Preise (Stand %s): Gemeinden %s. Unternehmen: %s Auftragserfassung: %s" % (datum_ch(GEO_STAND), gemeinde, preise,
+             "Preise (Stand %s): Gemeinden %s. Unternehmen: %s Auftragserfassung: %s" % (datum_ch(max(GEO_STAND, PK.PAKETE_STAND)), gemeinde, preise,
                                                                                     geo_preis("auftragserfassung")), "",
              "## Hauptseiten", "",
              zeile("Startseite", "/", "Überblick über beide Angebote."),
@@ -2893,11 +2920,11 @@ def main():
     kopf, seitenld = seitenkopf((START, ("Preise", "/preise/")), "Preise: Pakete für KMU und Gemeinden | Meyssens")
     werte = dict(gemeinsam, **kopf, **{
         "titel": "Preise: Pakete für KMU und Gemeinden | Meyssens",
-        "beschreibung": html.escape("Drei Pakete für KMU ab CHF 3'500 Einrichtung, verbindlicher Preis vorab. "
+        "beschreibung": html.escape("Fünf Pakete für KMU ab CHF 1'500 Einrichtung, verbindlicher Preis vorab. "
                                     "Gemeinden: Festpreis ab 4'900 Euro pro Jahr. Preise ansehen."),
         "url": DOMAIN + "/preise/", "seo_kopf": seo_kopf(DOMAIN + "/preise/"), "chip": "Preise",
-        "h1": h1_html("Preise: drei Pakete, verbindlich nach dem Gespräch"),
-        "lead": "Für Unternehmen gibt es drei Pakete mit Einrichtung und Monatsbetrag, als «ab»-Preise. Den verbindlichen Preis nennen wir nach "
+        "h1": h1_html("Preise: fünf Pakete, verbindlich nach dem Gespräch"),
+        "lead": "Für Unternehmen gibt es fünf Pakete mit Einrichtung und Monatsbetrag, als «ab»-Preise. Den verbindlichen Preis nennen wir nach "
                 "20 Minuten Gespräch, je nach Aufwand. Für Gemeinden: Festpreis nach Grösse.",
         "thema": "Preise: verbindlicher Preis", "haupt_knopf": "Verbindlichen Preis anfragen", "zweit_url": "#pakete", "zweit_text": "Pakete ansehen",
         "inhalt": preise_inhalt() + '<section id="fragen" class="flaeche">\n  <div class="r">\n    <span class="s-label">Fragen</span>\n    <h2>Häufige Fragen</h2>\n'

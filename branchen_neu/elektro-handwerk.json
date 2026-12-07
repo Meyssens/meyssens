@@ -47,10 +47,10 @@
   "en": "Your invoices get paid without you chasing them between jobs."
  },
  "nutzen": {
-  "de": "Ist eine Rechnung nach Ablauf der Frist offen, liegt eine freundliche Erinnerung als Entwurf bereit. Sie passen sie bei Bedarf an und geben sie frei, eingegangene Zahlungen werden zugeordnet.",
-  "fr": "Si une facture est encore ouverte à l'échéance, un rappel aimable est prêt sous forme de brouillon. Vous l'adaptez au besoin et le validez ; les paiements reçus sont rapprochés.",
-  "it": "Se una fattura è ancora aperta alla scadenza, un promemoria cordiale è pronto come bozza. Lei lo adatta se necessario e lo approva; i pagamenti ricevuti vengono abbinati.",
-  "en": "If an invoice is still open after the payment term, a friendly reminder is ready as a draft. You adjust it if needed and approve it; incoming payments are matched."
+  "de": "Offene Rechnungen und offene Offerten werden persönlich nachgefasst, und Sie verpassen keine Pfandrechtsfrist. Sie geben jede Nachricht frei.",
+  "fr": "Les factures et les offres ouvertes font l'objet d'une relance personnelle, et vous ne manquez aucun délai d'hypothèque légale. Vous validez chaque message.",
+  "it": "Fatture e offerte aperte vengono sollecitate in modo personale, e Lei non perde nessun termine dell'ipoteca legale. Lei approva ogni messaggio.",
+  "en": "Open invoices and open quotes are followed up personally, and you never miss a lien deadline. You approve every message."
  },
  "fluss": {
   "aria": {
@@ -299,44 +299,16 @@
  "paket_leistungen": [
   {
    "titel": {
-    "de": "QR-Rechnung",
-    "fr": "Facture QR",
-    "it": "Fattura QR",
-    "en": "QR-bill"
+    "de": "Erinnerung und Mahnung",
+    "fr": "Rappel et sommation",
+    "it": "Promemoria e sollecito",
+    "en": "Reminder and dunning"
    },
    "text": {
-    "de": "Rechnung mit QR-Zahlteil und Referenz, aus Ihrer Software oder neu erstellt.",
-    "fr": "Facture avec section de paiement QR et référence, de votre logiciel ou nouvelle.",
-    "it": "Fattura con sezione di pagamento QR e riferimento, dal suo software o nuova.",
-    "en": "Invoice with QR payment part and reference, from your software or newly created."
-   }
-  },
-  {
-   "titel": {
-    "de": "Erinnerung",
-    "fr": "Rappel",
-    "it": "Promemoria",
-    "en": "Reminder"
-   },
-   "text": {
-    "de": "Freundliche Erinnerung an Private, Hausverwaltungen und Firmen, als Entwurf.",
-    "fr": "Rappel aimable aux particuliers, gérances et entreprises, sous forme de brouillon.",
-    "it": "Promemoria cordiale a privati, amministrazioni immobiliari e aziende, come bozza.",
-    "en": "Friendly reminder to private clients, property managers and firms, as a draft."
-   }
-  },
-  {
-   "titel": {
-    "de": "Mahnstufen",
-    "fr": "Niveaux de relance",
-    "it": "Livelli di sollecito",
-    "en": "Dunning levels"
-   },
-   "text": {
-    "de": "Mahnung und letzte Mahnung nach Ihren Fristen, Verzugszins auf Wunsch.",
-    "fr": "Relance et dernière relance selon vos délais, intérêts moratoires sur demande.",
-    "it": "Sollecito e ultimo sollecito secondo le sue scadenze, interessi di mora su richiesta.",
-    "en": "Reminder and final notice on your deadlines, late-payment interest if you wish."
+    "de": "Erinnerung und Mahnung an Private, Hausverwaltungen und Firmen, als Entwurf zur Freigabe.",
+    "fr": "Rappel et sommation aux particuliers, gérances et entreprises, sous forme de brouillon à valider.",
+    "it": "Promemoria e sollecito a privati, amministrazioni immobiliari e aziende, come bozza da approvare.",
+    "en": "Reminder and dunning letter to private clients, property managers and companies, as a draft for your approval."
    }
   },
   {
@@ -348,9 +320,37 @@
    },
    "text": {
     "de": "Zahlungen aus dem E-Banking werden zugeordnet, bezahlte Rechnungen fallen aus dem Mahnlauf.",
-    "fr": "Les paiements de l'e-banking sont rapprochés, les factures payées sortent des relances.",
-    "it": "I pagamenti dall'e-banking vengono abbinati, le fatture pagate escono dai solleciti.",
-    "en": "Payments from e-banking are matched; paid invoices drop out of the reminder run."
+    "fr": "Les paiements de l'e-banking sont attribués, les factures payées sortent de la procédure de rappel.",
+    "it": "I pagamenti dall'e-banking vengono abbinati, le fatture pagate escono dalla procedura di sollecito.",
+    "en": "Payments from e-banking are matched, paid invoices drop out of the reminder run."
+   }
+  },
+  {
+   "titel": {
+    "de": "Offerten nachfassen",
+    "fr": "Relance des offres",
+    "it": "Sollecito delle offerte",
+    "en": "Quote follow-up"
+   },
+   "text": {
+    "de": "Offene Offerten im Blick: nach 7 und nach 14 Tagen eine kurze Nachfrage als Entwurf zur Freigabe.",
+    "fr": "Les offres ouvertes restent en vue : après 7 et après 14 jours, une brève relance sous forme de brouillon à valider.",
+    "it": "Le offerte aperte sotto controllo: dopo 7 e dopo 14 giorni una breve richiesta come bozza da approvare.",
+    "en": "Open quotes kept in view: after 7 and after 14 days a short follow-up as a draft for your approval."
+   }
+  },
+  {
+   "titel": {
+    "de": "Fristenwache Bauhandwerkerpfandrecht",
+    "fr": "Surveillance des délais de l'hypothèque légale des artisans et entrepreneurs",
+    "it": "Sorveglianza dei termini dell'ipoteca legale degli artigiani e imprenditori",
+    "en": "Deadline watch for the builders' lien"
+   },
+   "text": {
+    "de": "Sie tragen pro Baustelle das Datum der Vollendung ein; bei offener Forderung erinnern wir Sie vor Ablauf der Frist, 4 Monate nach Vollendung der Arbeiten (Art. 839 ZGB). Fristen werden überwacht, die rechtliche Prüfung bleibt beim Betrieb.",
+    "fr": "Vous saisissez par chantier la date d'achèvement ; si une créance reste ouverte, nous vous le rappelons avant l'échéance du délai, 4 mois après l'achèvement des travaux (art. 839 CC). Les délais sont surveillés, l'examen juridique reste du ressort de l'entreprise.",
+    "it": "Lei inserisce per ogni cantiere la data di ultimazione; se un credito resta aperto, glielo ricordiamo prima della scadenza del termine, 4 mesi dopo l'ultimazione dei lavori (art. 839 CC). I termini vengono sorvegliati, la verifica giuridica resta all'azienda.",
+    "en": "You enter the completion date for each site; if a claim is still open, we remind you before the deadline expires, 4 months after completion of the work (Art. 839 Swiss Civil Code). Deadlines are monitored; the legal assessment remains with the business."
    }
   }
  ],
@@ -379,10 +379,10 @@
   "en": "With Meyssens, an electrical business can keep an eye on public tenders on simap.ch, answer enquiries faster with the website chatbot and e-mail assistant, and automate office work: a due list for inspections and maintenance, material lists from quotes or orders, and a check of reports against working hours. Everything is created as a draft; the business approves prices, orders and sending itself."
  },
  "preis_text": {
-  "de_quelle": "Passendes Paket «Mahnwesen», persönliches Nachfassen statt nur Automatik: Jede Erinnerung und Mahnung liegt als Entwurf vor, Sie passen sie bei Bedarf an und geben sie frei; bezahlte Rechnungen fallen von selbst aus dem Mahnlauf. Einrichtung ab CHF 3'500, Betrieb ab CHF 290 pro Monat, Mindestlaufzeit 3 Monate, danach monatlich kündbar. Weitere Bausteine nach Aufwand, Richtwert auf Anfrage.",
-  "fr": "Forfait adapté « Gestion des rappels », un suivi personnel plutôt que de l'automatisme seul : chaque rappel et chaque relance est disponible sous forme de brouillon, vous l'adaptez au besoin et le validez ; les factures payées sortent d'elles-mêmes des relances. Mise en place dès %(einr)s, exploitation dès %(monat)s par mois, durée minimale de 3 mois, puis résiliable chaque mois. Autres modules selon l'effort, estimation sur demande.",
-  "it": "Pacchetto adatto «Gestione dei solleciti», un seguito personale invece della sola automazione: ogni promemoria e sollecito è disponibile come bozza, Lei lo adatta se necessario e lo approva; le fatture pagate escono da sole dai solleciti. Configurazione da %(einr)s, esercizio da %(monat)s al mese, durata minima 3 mesi, poi disdicibile ogni mese. Altri moduli secondo l'impegno, valore indicativo su richiesta.",
-  "en": "Suitable package “Payment reminders”, personal follow-up rather than automation alone: every reminder and dunning letter is available as a draft, you adjust it if needed and approve it; paid invoices drop out of the reminder run on their own. Setup from %(einr)s, running costs from %(monat)s per month, minimum term 3 months, then cancellable monthly. Other building blocks priced by effort, guide price on request."
+  "de_quelle": "Passendes Paket «Mahnwesen», persönliches Nachfassen statt nur Automatik: Jede Erinnerung und Mahnung liegt als Entwurf vor, Sie passen sie bei Bedarf an und geben sie frei; bezahlte Rechnungen fallen von selbst aus dem Mahnlauf; dazu Nachfassen bei offenen Offerten und eine Fristenwache für das Bauhandwerkerpfandrecht (Fristen werden überwacht, die rechtliche Prüfung bleibt beim Betrieb). Einrichtung ab CHF 3'500, Betrieb ab CHF 290 pro Monat, Mindestlaufzeit 3 Monate, danach monatlich kündbar. Testlauf 2 Monate für CHF 1'500, bei Auftrag an die Einrichtung angerechnet. Weitere Bausteine nach Aufwand, Richtwert auf Anfrage.",
+  "fr": "Forfait adapté « Gestion des rappels », un suivi personnel plutôt que de l'automatisme seul : chaque rappel et chaque relance est disponible sous forme de brouillon, vous l'adaptez au besoin et le validez ; les factures payées sortent d'elles-mêmes des relances ; s'y ajoutent la relance des offres ouvertes et une surveillance des délais pour l'hypothèque légale des artisans et entrepreneurs (les délais sont surveillés, l'examen juridique reste du ressort de l'entreprise). Mise en place dès %(einr)s, exploitation dès %(monat)s par mois, durée minimale de 3 mois, puis résiliable chaque mois. Phase d'essai de 2 mois pour CHF 1'500, imputée sur la mise en place en cas de mandat. Autres modules selon l'effort, estimation sur demande.",
+  "it": "Pacchetto adatto «Gestione dei solleciti», un seguito personale invece della sola automazione: ogni promemoria e sollecito è disponibile come bozza, Lei lo adatta se necessario e lo approva; le fatture pagate escono da sole dai solleciti; in più il sollecito delle offerte aperte e una sorveglianza dei termini per l'ipoteca legale degli artigiani e imprenditori (i termini vengono sorvegliati, la verifica giuridica resta all'azienda). Configurazione da %(einr)s, esercizio da %(monat)s al mese, durata minima 3 mesi, poi disdicibile ogni mese. Fase di prova di 2 mesi per CHF 1'500, computata nella configurazione in caso di incarico. Altri moduli secondo l'impegno, valore indicativo su richiesta.",
+  "en": "Suitable package “Payment reminders”, personal follow-up rather than automation alone: every reminder and dunning letter is available as a draft, you adjust it if needed and approve it; paid invoices drop out of the reminder run on their own; plus follow-up on open quotes and a deadline watch for the builders' lien (deadlines are monitored, the legal assessment remains with the business). Setup from %(einr)s, running costs from %(monat)s per month, minimum term 3 months, then cancellable monthly. Trial run of 2 months for CHF 1'500, credited against the setup if you go ahead. Other building blocks priced by effort, guide price on request."
  },
  "schweiz": {
   "de_quelle": "Wer elektrische Installationen erstellt, ändert oder instand stellt, braucht eine Bewilligung des Eidgenössischen Starkstrominspektorats ESTI, das auch elektronische Verzeichnisse der Installations- und Kontrollbewilligungen führt. Öffentliche Aufträge stehen auf simap.ch, der Beschaffungsplattform, die Bund und Kantone gemeinsam betreiben. Für Kundendaten gilt das nDSG. Für Personendaten gelten bei uns drei Bedingungen: Vertrag zur Auftragsbearbeitung, Hosting in der Schweiz und Datenminimierung.",

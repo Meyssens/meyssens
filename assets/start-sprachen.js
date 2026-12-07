@@ -11,7 +11,7 @@ const START_META = {
 };
 const I18N = {
   fr: {
-    "nav.gemeinden": "Pour les communes", "nav.unternehmen": "Pour les entreprises", "nav.ueberuns": "À propos", "nav.pakete": "Forfaits", "s.u.pakete": "Trois forfaits avec prix",
+    "nav.gemeinden": "Pour les communes", "nav.unternehmen": "Pour les entreprises", "nav.ueberuns": "À propos", "nav.pakete": "Forfaits", "s.u.pakete": "Cinq forfaits avec prix",
     "s.gespraech": "Prendre rendez-vous",
     "s.h1": 'Impliquer la population. <span class="hl">Automatiser les tâches répétitives.</span>',
     "s.lead": "Nous rapprochons les communes de leur population grâce à une plateforme de participation et déchargeons les entreprises des tâches répétitives.",
@@ -85,7 +85,7 @@ const I18N = {
     "s.ende.titel": "Parlons de votre projet.", "s.ende.text": "Écrivez-nous. Vous recevrez une réponse par e-mail dans un délai de trois jours ouvrables. Des entretiens par vidéo ou par téléphone sont possibles à partir du 5 janvier 2027."
   },
   it: {
-    "nav.gemeinden": "Per i comuni", "nav.unternehmen": "Per le aziende", "nav.ueberuns": "Chi siamo", "nav.pakete": "Pacchetti", "s.u.pakete": "Tre pacchetti con prezzi",
+    "nav.gemeinden": "Per i comuni", "nav.unternehmen": "Per le aziende", "nav.ueberuns": "Chi siamo", "nav.pakete": "Pacchetti", "s.u.pakete": "Cinque pacchetti con prezzi",
     "s.gespraech": "Fissare un colloquio",
     "s.h1": 'Coinvolgere la cittadinanza. <span class="hl">Automatizzare il lavoro di routine.</span>',
     "s.lead": "Avviciniamo i comuni alla loro popolazione con una piattaforma di partecipazione e togliamo alle aziende il lavoro di routine.",
@@ -159,7 +159,7 @@ const I18N = {
     "s.ende.titel": "Parliamo del vostro progetto.", "s.ende.text": "Scriveteci. Riceverete una risposta per e-mail entro tre giorni lavorativi. I colloqui in video o per telefono sono possibili dal 5 gennaio 2027."
   },
   en: {
-    "nav.gemeinden": "For municipalities", "nav.unternehmen": "For businesses", "nav.ueberuns": "About us", "nav.pakete": "Packages", "s.u.pakete": "Three packages with prices",
+    "nav.gemeinden": "For municipalities", "nav.unternehmen": "For businesses", "nav.ueberuns": "About us", "nav.pakete": "Packages", "s.u.pakete": "Five packages with prices",
     "s.gespraech": "Book a call",
     "s.h1": 'Engage citizens. <span class="hl">Automate routine work.</span>',
     "s.lead": "We bring municipalities closer to their residents with a participation platform and take routine work off businesses' hands.",

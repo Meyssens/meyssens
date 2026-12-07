@@ -132,7 +132,7 @@ def baue(b, n, allg, ctx):
     allg = dict(allg, **n.get("allgemein", {}))
     t = Texte()
     for key, werte in allg.items():
-        if key in ("b.preiszeile", "b.leiste", "b.ka.stand", "b.langtext.hinweis"):
+        if key in ("b.preiszeile", "b.leiste", "b.ka.stand", "b.langtext.hinweis") or key.startswith("b.testlauf."):
             continue
         t.setze(key, werte, roh=True)
     q, einr, monat = ctx["preis"] or (None, None, None)
@@ -145,6 +145,13 @@ def baue(b, n, allg, ctx):
         preis = {}
         preiszeile = t.setze("b.preiszeile", allg["b.preis.aufwand"], roh=True)
         leiste = t.setze("bn.leiste", allg["b.leiste.aufwand"])
+    # Testlauf des Pakets (pakete.py «testlauf», Übersetzungen in _allgemein.json b.testlauf.<paket>)
+    testlauf = ""
+    if q and q.get("testlauf"):
+        tl = allg["b.testlauf." + q["slug"]]
+        if tl["de"] != q["testlauf"]:
+            raise SystemExit("%s %s: Testlauf-Text weicht von pakete.py ab" % (DATEI, slug))
+        testlauf = '      <p class="bn-laufzeit" data-i18n="b.testlauf">%s</p>\n' % t.setze("b.testlauf", tl)
     stand_iso = ctx.get("stand") or b["aktualisiert"]
     stand_ch = datetime.date.fromisoformat(stand_iso).strftime("%d.%m.%Y")
     stand = t.setze("b.ka.stand", allg["b.ka.stand"], roh=True, fmt={"iso": stand_iso, "ch": stand_ch})
@@ -171,11 +178,11 @@ def baue(b, n, allg, ctx):
     paket_kurz = ('    <div class="bn-paket-kurz">\n'
                   '      <p class="bn-paket-titel"><span data-i18n="b.paket">Paket</span> «<span data-i18n="bn.paket_name">%s</span>»</p>\n'
                   '      <p class="bn-preis" data-i18n-html="b.preiszeile">%s</p>\n'
-                  '%s'
+                  '%s%s'
                   '      <p class="bn-aktion"><a href="#anfrage" class="btn-p bn-haupt" id="bn-haupt" data-i18n="b.anfrage">Anfrage senden</a>'
                   '<a href="#paket" class="bn-textlink" data-i18n="b.paket.mehr">Was im Paket steckt</a></p>\n'
                   '    </div>' % (paket_name, preiszeile,
-                                 '      <p class="bn-laufzeit" data-i18n="b.laufzeit">%s</p>\n' % html.escape(allg["b.laufzeit"]["de"]) if q else ""))
+                                 '      <p class="bn-laufzeit" data-i18n="b.laufzeit">%s</p>\n' % html.escape(allg["b.laufzeit"]["de"]) if q else "", testlauf))
 
     # Nutzenkarten (genau drei; Fachwort mit einer Zeile Erklärung)
     if len(n["karten"]) != 3:
@@ -218,12 +225,12 @@ def baue(b, n, allg, ctx):
              '      <h2 data-i18n="bn.paket_titel">%s</h2>\n'
              '      <p class="bn-paket-titel"><span data-i18n="b.paket">Paket</span> «<span data-i18n="bn.paket_name">%s</span>»</p>\n'
              '      <p class="bn-preis" data-i18n-html="b.preiszeile">%s</p>\n'
-             '%s'
+             '%s%s'
              '      <p><a class="bn-textlink" href="%s" data-i18n="bn.paket_link">%s</a></p>\n'
              '    </div>\n    <ul class="bn-leistungen">\n%s\n    </ul>\n  </div>'
              % (t.setze("bn.paket_titel", n["paket_titel"]), paket_name, preiszeile,
                 '      <p class="bn-laufzeit"><span data-i18n="b.laufzeit">%s</span> <span data-i18n="b.mwst">%s</span></p>\n'
-                % (html.escape(allg["b.laufzeit"]["de"]), html.escape(allg["b.mwst"]["de"])) if q else "",
+                % (html.escape(allg["b.laufzeit"]["de"]), html.escape(allg["b.mwst"]["de"])) if q else "", testlauf,
                 q["pfad"] if q else n["paket_pfad"], t.setze("bn.paket_link", n["paket_link"]), leistungen))
     weitere = []
     for s in n["weitere"]:

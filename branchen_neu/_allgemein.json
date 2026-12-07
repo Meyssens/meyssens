@@ -34,5 +34,29 @@
   "fr": "Explications détaillées, contenu vérifié le %(datum)s. Sources plus bas. Ce texte n'existe qu'en allemand.",
   "it": "Spiegazione dettagliata, contenuto verificato il %(datum)s. Fonti più in basso. Questo testo esiste solo in tedesco.",
   "en": "Explained in detail, content checked on %(datum)s. Sources further down. This text is only available in German."
+ },
+ "b.testlauf.mahnwesen": {
+  "de": "Testlauf 2 Monate für CHF 1'500, bei Auftrag an die Einrichtung angerechnet.",
+  "fr": "Essai de 2 mois pour CHF 1'500, déduit de la mise en place en cas de commande.",
+  "it": "Prova di 2 mesi per CHF 1'500, dedotta dalla configurazione in caso di incarico.",
+  "en": "2-month trial for CHF 1'500, credited against the setup if you place the order."
+ },
+ "b.testlauf.wartung": {
+  "de": "Testlauf 6 Wochen für CHF 900, bei Auftrag an die Einrichtung angerechnet.",
+  "fr": "Essai de 6 semaines pour CHF 900, déduit de la mise en place en cas de commande.",
+  "it": "Prova di 6 settimane per CHF 900, dedotta dalla configurazione in caso di incarico.",
+  "en": "6-week trial for CHF 900, credited against the setup if you place the order."
+ },
+ "b.testlauf.unterlagen": {
+  "de": "Testlauf 4 Wochen für CHF 600, bei Auftrag an die Einrichtung angerechnet.",
+  "fr": "Essai de 4 semaines pour CHF 600, déduit de la mise en place en cas de commande.",
+  "it": "Prova di 4 settimane per CHF 600, dedotta dalla configurazione in caso di incarico.",
+  "en": "4-week trial for CHF 600, credited against the setup if you place the order."
+ },
+ "b.testlauf.offerten": {
+  "de": "Testlauf 4 Wochen für CHF 600, bei Auftrag an die Einrichtung angerechnet.",
+  "fr": "Essai de 4 semaines pour CHF 600, déduit de la mise en place en cas de commande.",
+  "it": "Prova di 4 settimane per CHF 600, dedotta dalla configurazione in caso di incarico.",
+  "en": "4-week trial for CHF 600, credited against the setup if you place the order."
  }
 }

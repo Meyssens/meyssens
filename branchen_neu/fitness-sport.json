@@ -390,10 +390,10 @@
   "en": "With Meyssens, gyms, course providers and sports schools can create health insurance receipts under tariff 595 in XML 5.0 format directly from their existing membership software or bexio, request missing details via a link and reach members by newsletter, surveys and chatbot. You approve the assignment of tariff codes and the sending of receipts. From 1 January 2027, the paper membership confirmation is no longer accepted."
  },
  "preis_text": {
-  "de_quelle": "Passendes Paket «Mahnwesen». Einrichtung ab CHF 3'500, Betrieb ab CHF 290 pro Monat, Mindestlaufzeit 3 Monate, danach monatlich kündbar. Weitere Bausteine nach Aufwand, Richtwert auf Anfrage.",
-  "fr": "Forfait adapté « Gestion des rappels ». Mise en place dès %(einr)s, exploitation dès %(monat)s par mois, durée minimale de 3 mois, puis résiliable chaque mois. Autres modules selon l'effort, estimation sur demande.",
-  "it": "Pacchetto adatto «Gestione dei solleciti». Configurazione da %(einr)s, esercizio da %(monat)s al mese, durata minima 3 mesi, poi disdicibile ogni mese. Altri moduli secondo l'impegno, valore indicativo su richiesta.",
-  "en": "Suitable package “Payment reminders”. Setup from %(einr)s, running costs from %(monat)s per month, minimum term 3 months, then cancellable monthly. Other building blocks priced by effort, guide price on request."
+  "de_quelle": "Passendes Paket «Mahnwesen». Einrichtung ab CHF 3'500, Betrieb ab CHF 290 pro Monat, Mindestlaufzeit 3 Monate, danach monatlich kündbar. Testlauf 2 Monate für CHF 1'500, bei Auftrag an die Einrichtung angerechnet. Weitere Bausteine nach Aufwand, Richtwert auf Anfrage.",
+  "fr": "Forfait adapté « Gestion des rappels ». Mise en place dès %(einr)s, exploitation dès %(monat)s par mois, durée minimale de 3 mois, puis résiliable chaque mois. Phase d'essai de 2 mois pour CHF 1'500, imputée sur la mise en place en cas de mandat. Autres modules selon l'effort, estimation sur demande.",
+  "it": "Pacchetto adatto «Gestione dei solleciti». Configurazione da %(einr)s, esercizio da %(monat)s al mese, durata minima 3 mesi, poi disdicibile ogni mese. Fase di prova di 2 mesi per CHF 1'500, computata nella configurazione in caso di incarico. Altri moduli secondo l'impegno, valore indicativo su richiesta.",
+  "en": "Suitable package “Payment reminders”. Setup from %(einr)s, running costs from %(monat)s per month, minimum term 3 months, then cancellable monthly. Trial run of 2 months for CHF 1'500, credited against the setup if you go ahead. Other building blocks priced by effort, guide price on request."
  },
  "schweiz": {
   "de_quelle": "Mitgliederdaten sind Personendaten nach dem Datenschutzgesetz (DSG); die AHV-Nummer darf nur verwendet werden, wo es das Gesetz erlaubt. Für Personendaten gelten bei uns drei Bedingungen: Vertrag zur Auftragsbearbeitung, Hosting in der Schweiz und Datenminimierung.",

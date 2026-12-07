@@ -16,16 +16,16 @@
  },
  "meta": {
   "fr": {
-   "title": "Fiduciaires : répondre vite aux demandes des clients | Meyssens",
-   "desc": "Les demandes de clients et de prospects reçoivent en quelques minutes un projet de réponse, le suivi et la prise de rendez-vous sont préparés. Vous validez. Mise en place dès CHF 4'500."
+   "title": "Fiduciaires : réclamer les documents des clients | Meyssens",
+   "desc": "Pour chaque client, la liste des documents manquants est prête, les demandes et les rappels sont préparés en brouillon. Vous validez chaque message. Mise en place dès CHF 1'500."
   },
   "it": {
-   "title": "Fiduciarie: rispondere in fretta alle richieste dei clienti | Meyssens",
-   "desc": "Le richieste di clienti e interessati ricevono in pochi minuti una bozza di risposta, sollecito e prenotazione dell'appuntamento sono preparati. Lei approva. Configurazione da CHF 4'500."
+   "title": "Fiduciarie: richiedere i documenti ai clienti | Meyssens",
+   "desc": "Per ogni cliente è pronto l'elenco dei documenti mancanti, richieste e promemoria sono preparati come bozza. Lei approva ogni messaggio. Configurazione da CHF 1'500."
   },
   "en": {
-   "title": "Fiduciary firms: answer client enquiries quickly | Meyssens",
-   "desc": "Enquiries from clients and prospects get a draft reply within minutes, with follow-ups and self-service booking prepared. You approve. Setup from CHF 4,500."
+   "title": "Fiduciary firms: request client documents | Meyssens",
+   "desc": "For each client a list of missing documents is ready, with requests and reminders prepared as drafts. You approve every message. Setup from CHF 1,500."
   }
  },
  "name": {
@@ -41,79 +41,79 @@
   "en": "For fiduciary and accounting firms"
  },
  "h1": {
-  "de": "Anfragen von Mandanten und Interessenten sind in Minuten beantwortet.",
-  "fr": "Les demandes de clients et de prospects reçoivent une réponse en quelques minutes.",
-  "it": "Le richieste di clienti e interessati ricevono risposta in pochi minuti.",
-  "en": "Enquiries from clients and prospects are answered within minutes."
+  "de": "Die Unterlagen Ihrer Mandanten sind vollständig, bevor Sie anfangen.",
+  "fr": "Les documents de vos clients sont complets avant que vous ne commenciez.",
+  "it": "I documenti dei suoi clienti sono completi prima che Lei inizi.",
+  "en": "Your clients' documents are complete before you start."
  },
  "nutzen": {
-  "de": "Für jede Anfrage liegt rasch ein Antwortentwurf mit Ihren Angaben bereit, Interessenten buchen das Erstgespräch selbst. Sie lesen jede Antwort vorher und geben sie frei.",
-  "fr": "Pour chaque demande, un projet de réponse avec vos indications est vite prêt, et les prospects réservent eux-mêmes le premier entretien. Vous lisez chaque réponse avant l'envoi et la validez.",
-  "it": "Per ogni richiesta è subito pronta una bozza di risposta con le sue indicazioni, e gli interessati prenotano da soli il primo colloquio. Lei legge ogni risposta prima e la approva.",
-  "en": "Each enquiry quickly gets a draft reply with your details, and prospects book the first meeting themselves. You read every reply beforehand and approve it."
+  "de": "Für jeden Mandanten liegt eine Liste der fehlenden Unterlagen bereit, Anfragen und Erinnerungen sind vorbereitet. Sie geben jede Nachricht frei.",
+  "fr": "Pour chaque client, une liste des documents manquants est prête, les demandes et les rappels sont préparés. Vous validez chaque message.",
+  "it": "Per ogni cliente è pronto un elenco dei documenti mancanti, richieste e promemoria sono preparati. Lei approva ogni messaggio.",
+  "en": "For each client a list of missing documents is ready, and requests and reminders are prepared. You approve every message."
  },
  "fluss": {
   "aria": {
-   "de": "Beispiel mit erfundenen Daten: Die Muster GmbH fragt nach Lohnbuchhaltung, ein Antwortentwurf mit freien Terminen wird vorbereitet, Sie ergänzen und senden, und das Erstgespräch ist am Dienstag, 10.30 Uhr, gebucht.",
-   "fr": "Exemple avec des données fictives : Muster GmbH demande une offre pour la comptabilité salariale, un projet de réponse avec des créneaux libres est préparé, vous le complétez et l'envoyez, et le premier entretien est réservé mardi à 10 h 30.",
-   "it": "Esempio con dati inventati: la Muster GmbH chiede informazioni sulla contabilità salariale, viene preparata una bozza di risposta con appuntamenti liberi, Lei la completa e la invia, e il primo colloquio è prenotato martedì alle 10.30.",
-   "en": "Example with made-up data: Muster GmbH asks about payroll accounting, a draft reply with free slots is prepared, you add to it and send it, and the first meeting is booked for Tuesday at 10.30."
+   "de": "Beispiel mit erfundenen Daten: Bei der Muster GmbH fehlen die Lohnausweise 2026 und der Kontoauszug Dezember, eine Anfrage mit der Liste wird als Entwurf vorbereitet, Sie geben sie frei, und mit 2 von 2 Unterlagen ist das Dossier vollständig.",
+   "fr": "Exemple avec des données fictives : chez Muster GmbH, il manque les certificats de salaire 2026 et le relevé de compte de décembre, une demande avec la liste est préparée en brouillon, vous la validez, et avec 2 documents sur 2 le dossier est complet.",
+   "it": "Esempio con dati inventati: alla Muster GmbH mancano i certificati di salario 2026 e l'estratto conto di dicembre, viene preparata come bozza una richiesta con l'elenco, Lei la approva, e con 2 documenti su 2 il dossier è completo.",
+   "en": "Example with made-up data: Muster GmbH is missing its 2026 salary statements and the December bank statement, a request with the list is prepared as a draft, you approve it, and with 2 of 2 documents the file is complete."
   },
   "schritte": [
    {
     "titel": {
-     "de": "Anfrage",
-     "fr": "Demande",
-     "it": "Richiesta",
-     "en": "Enquiry"
+     "de": "Fehlt",
+     "fr": "Manque",
+     "it": "Manca",
+     "en": "Missing"
     },
     "text": {
-     "de": "Muster GmbH: «Machen Sie Lohnbuchhaltung für 4 Angestellte?»",
-     "fr": "Muster GmbH : « Faites-vous les salaires pour 4 employés ? »",
-     "it": "Muster GmbH: «Fate la contabilità salariale per 4 dipendenti?»",
-     "en": "Muster GmbH: “Do you do payroll for 4 employees?”"
+     "de": "Muster GmbH: Lohnausweise 2026, Kontoauszug Dezember",
+     "fr": "Muster GmbH : certificats de salaire 2026, relevé de décembre",
+     "it": "Muster GmbH: certificati di salario 2026, estratto di dicembre",
+     "en": "Muster GmbH: 2026 salary statements, December statement"
     }
    },
    {
     "titel": {
-     "de": "Antwort vorbereitet",
-     "fr": "Réponse préparée",
-     "it": "Risposta preparata",
-     "en": "Reply prepared"
+     "de": "Anfrage vorbereitet",
+     "fr": "Demande préparée",
+     "it": "Richiesta preparata",
+     "en": "Request prepared"
     },
     "text": {
-     "de": "Entwurf mit Leistung, Unterlagenliste und freien Terminen",
-     "fr": "Projet avec la prestation, la liste des documents et des créneaux",
-     "it": "Bozza con prestazione, elenco documenti e appuntamenti liberi",
-     "en": "Draft with the service, a document list and free slots"
+     "de": "Freundliche Anfrage mit der Liste, als Entwurf",
+     "fr": "Demande aimable avec la liste, en brouillon",
+     "it": "Richiesta cortese con l'elenco, come bozza",
+     "en": "Friendly request with the list, as a draft"
     }
    },
    {
     "titel": {
-     "de": "Sie ergänzen",
-     "fr": "Vous complétez",
-     "it": "Lei completa",
-     "en": "You add to it"
+     "de": "Sie geben frei",
+     "fr": "Vous validez",
+     "it": "Lei approva",
+     "en": "You approve"
     },
     "text": {
-     "de": "Ein persönlicher Satz dazu, dann senden Sie",
-     "fr": "Une phrase personnelle, puis vous envoyez",
-     "it": "Una frase personale, poi Lei invia",
-     "en": "One personal sentence, then you send it"
+     "de": "Kurz lesen, dann senden",
+     "fr": "Une lecture rapide, puis vous envoyez",
+     "it": "Una lettura veloce, poi Lei invia",
+     "en": "A quick read, then you send it"
     }
    },
    {
     "titel": {
-     "de": "Termin gebucht",
-     "fr": "Rendez-vous réservé",
-     "it": "Appuntamento prenotato",
-     "en": "Meeting booked"
+     "de": "Vollständig",
+     "fr": "Complet",
+     "it": "Completo",
+     "en": "Complete"
     },
     "text": {
-     "de": "Erstgespräch Dienstag, 10.30 Uhr, steht im Kalender",
-     "fr": "Premier entretien mardi, 10 h 30, inscrit à l'agenda",
-     "it": "Primo colloquio martedì, ore 10.30, in agenda",
-     "en": "First meeting Tuesday, 10.30, in your calendar"
+     "de": "2 von 2 eingetroffen, Dossier vollständig",
+     "fr": "2 sur 2 reçus, dossier complet",
+     "it": "2 su 2 arrivati, dossier completo",
+     "en": "2 of 2 received, file complete"
     }
    }
   ]
@@ -121,30 +121,30 @@
  "karten": [
   {
    "titel": {
-    "de": "Weniger Schreibarbeit",
-    "fr": "Moins de rédaction",
-    "it": "Meno da scrivere",
-    "en": "Less writing"
+    "de": "Sie sehen, was fehlt",
+    "fr": "Vous voyez ce qui manque",
+    "it": "Lei vede cosa manca",
+    "en": "You see what is missing"
    },
    "text": {
-    "de": "Welche Unterlagen nötig sind und bis wann: Solche Fragen kommen immer wieder. Der Antwortentwurf mit Ihrer Checkliste liegt bereit, Sie ergänzen nur noch Persönliches.",
-    "fr": "Quels documents sont nécessaires et pour quand : ces questions reviennent sans cesse. Le projet de réponse avec votre liste de contrôle est prêt, vous ajoutez seulement le côté personnel.",
-    "it": "Quali documenti servono e entro quando: sono domande che tornano sempre. La bozza di risposta con la sua lista di controllo è pronta, Lei aggiunge solo la parte personale.",
-    "en": "Which documents are needed and by when: these questions come up again and again. The draft reply with your checklist is ready; you only add the personal touch."
+    "de": "Für jeden Mandanten zeigt eine Liste, welche Unterlagen für Steuererklärung oder Abschluss noch fehlen, aus Ihrer Checkliste oder dem Vorjahr.",
+    "fr": "Pour chaque client, une liste montre quels documents manquent encore pour la déclaration d'impôt ou le bouclement, d'après votre liste de contrôle ou l'année précédente.",
+    "it": "Per ogni cliente un elenco mostra quali documenti mancano ancora per la dichiarazione d'imposta o la chiusura, in base alla sua lista di controllo o all'anno precedente.",
+    "en": "For each client a list shows which documents are still missing for the tax return or the year-end accounts, based on your checklist or the previous year."
    }
   },
   {
    "titel": {
-    "de": "Keine Anfrage bleibt liegen",
-    "fr": "Aucune demande en attente",
-    "it": "Nessuna richiesta dimenticata",
-    "en": "No enquiry left waiting"
+    "de": "Weniger nachfragen von Hand",
+    "fr": "Moins de relances à la main",
+    "it": "Meno solleciti a mano",
+    "en": "Less chasing by hand"
    },
    "text": {
-    "de": "Anfragen aus Formular und Postfach landen an einem Ort. Bleibt eine Antwort aus, liegt ein freundliches Nachfassen als Entwurf bereit, nach Tagen, die Sie festlegen.",
-    "fr": "Les demandes du formulaire et de la boîte mail arrivent au même endroit. Sans réponse, une relance aimable est prête sous forme de brouillon, après le nombre de jours que vous fixez.",
-    "it": "Le richieste dal modulo e dalla casella e-mail arrivano in un unico posto. Se una risposta non arriva, è pronto un cortese sollecito come bozza, dopo i giorni che stabilisce Lei.",
-    "en": "Enquiries from the form and the inbox land in one place. If no reply comes, a friendly follow-up is ready as a draft, after the number of days you set."
+    "de": "Anfrage und Erinnerung mit der Liste liegen als Entwurf bereit, in Abständen, die Sie festlegen. Was eintrifft, wird abgehakt, und die Erinnerungen hören auf.",
+    "fr": "La demande et le rappel avec la liste sont prêts en brouillon, aux intervalles que vous fixez. Ce qui arrive est coché, et les rappels s'arrêtent.",
+    "it": "Richiesta e promemoria con l'elenco sono pronti come bozza, agli intervalli che stabilisce Lei. Ciò che arriva viene spuntato, e i promemoria si fermano.",
+    "en": "The request and reminder with the list are ready as drafts, at intervals you set. Whatever arrives is ticked off, and the reminders stop."
    }
   },
   {
@@ -155,10 +155,10 @@
     "en": "Confidential and in your hands"
    },
    "text": {
-    "de": "Jede Antwort ist zuerst ein Entwurf, die fachliche Verantwortung bleibt beim Büro. Mandantendaten bearbeiten wir nach dem nDSG, mit Hosting in der Schweiz.",
-    "fr": "Chaque réponse est d'abord un brouillon, la responsabilité professionnelle reste à la fiduciaire. Nous traitons les données des clients selon la nLPD, avec hébergement en Suisse.",
-    "it": "Ogni risposta è prima una bozza, la responsabilità professionale resta allo studio. Trattiamo i dati dei clienti secondo la nLPD, con hosting in Svizzera.",
-    "en": "Every reply is a draft first, and professional responsibility stays with your firm. We process client data under the revised FADP, with hosting in Switzerland."
+    "de": "Jede Nachricht ist zuerst ein Entwurf, Sie geben frei. Mandantendaten bearbeiten wir nach dem nDSG, mit Hosting in der Schweiz.",
+    "fr": "Chaque message est d'abord un brouillon, vous le validez. Nous traitons les données des clients selon la nLPD, avec hébergement en Suisse.",
+    "it": "Ogni messaggio è prima una bozza, Lei lo approva. Trattiamo i dati dei clienti secondo la nLPD, con hosting in Svizzera.",
+    "en": "Every message is a draft first, and you approve it. We process client data under the revised FADP, with hosting in Switzerland."
    },
    "fachwort": {
     "de": "nDSG: das revidierte Schweizer Datenschutzgesetz.",
@@ -170,45 +170,45 @@
  ],
  "ablaeufe": [
   {
-   "id": "anfrage-erstgespraech",
+   "id": "unterlagen-einfordern",
    "paket": true,
    "titel": {
-    "de": "Anfrage: Antwort und Erstgespräch",
-    "fr": "Demande : réponse et premier entretien",
-    "it": "Richiesta: risposta e primo colloquio",
-    "en": "Enquiry: reply and first meeting"
+    "de": "Fehlende Unterlagen einfordern",
+    "fr": "Réclamer les documents manquants",
+    "it": "Richiedere i documenti mancanti",
+    "en": "Request missing documents"
    },
    "schritte": [
     {
-     "de": "Anfragen aus Formular und Postfach, nach Thema sortiert",
-     "fr": "Demandes du formulaire et de la boîte mail, triées par thème",
-     "it": "Richieste dal modulo e dalla casella e-mail, ordinate per tema",
-     "en": "Enquiries from the form and inbox, sorted by topic"
+     "de": "Vorjahr oder Ihre Checkliste zeigt, was pro Mandant fehlt",
+     "fr": "L'année précédente ou votre liste montre ce qui manque par client",
+     "it": "L'anno precedente o la sua lista mostra cosa manca per cliente",
+     "en": "The previous year or your checklist shows what each client lacks"
     },
     {
-     "de": "Antwortentwurf mit Ihren Angaben, Unterlagen und freien Terminen",
-     "fr": "Projet de réponse avec vos indications, documents et créneaux libres",
-     "it": "Bozza di risposta con le sue indicazioni, documenti e appuntamenti",
-     "en": "Draft reply with your details, documents and free slots"
+     "de": "Freundliche Anfrage mit der Liste als Entwurf, Erinnerung vorbereitet",
+     "fr": "Demande aimable avec la liste en brouillon, rappel préparé",
+     "it": "Richiesta cortese con l'elenco come bozza, promemoria preparato",
+     "en": "Friendly request with the list as a draft, reminder prepared"
     },
     {
-     "de": "Sie prüfen fachlich, ergänzen und geben frei",
-     "fr": "Vous vérifiez sur le fond, complétez et validez",
-     "it": "Lei verifica nel merito, completa e approva",
-     "en": "You check the content, add to it and approve"
+     "de": "Sie prüfen jede Nachricht und geben sie frei",
+     "fr": "Vous vérifiez chaque message et le validez",
+     "it": "Lei controlla ogni messaggio e lo approva",
+     "en": "You check each message and approve it"
     },
     {
-     "de": "Interessent bucht selbst; ohne Antwort liegt ein Nachfassen bereit",
-     "fr": "Le prospect réserve ; sans réponse, une relance est prête",
-     "it": "L'interessato prenota; senza risposta è pronto un sollecito",
-     "en": "The prospect books; if no reply comes, a follow-up is ready"
+     "de": "Eingang wird abgehakt, die Erinnerungen hören auf",
+     "fr": "Ce qui arrive est coché, les rappels s'arrêtent",
+     "it": "Ciò che arriva viene spuntato, i promemoria si fermano",
+     "en": "Incoming documents are ticked off, reminders stop"
     }
    ],
    "beispiel": {
-    "de": "Muster GmbH fragt nach Lohnbuchhaltung, nach 3 Tagen ohne Antwort liegt das Nachfassen bereit, das Erstgespräch ist am Dienstag, 10.30 Uhr, gebucht.",
-    "fr": "Muster GmbH demande une offre pour les salaires ; après 3 jours sans réponse, la relance est prête, et le premier entretien est réservé mardi à 10 h 30.",
-    "it": "La Muster GmbH chiede della contabilità salariale; dopo 3 giorni senza risposta è pronto il sollecito, e il primo colloquio è prenotato martedì alle 10.30.",
-    "en": "Muster GmbH asks about payroll; after 3 days without a reply the follow-up is ready, and the first meeting is booked for Tuesday at 10.30."
+    "de": "Muster GmbH, Steuererklärung 2026: Lohnausweise und Kontoauszug Dezember fehlen, nach 10 Tagen liegt die Erinnerung bereit, eine Woche später ist das Dossier vollständig.",
+    "fr": "Muster GmbH, déclaration d'impôt 2026 : certificats de salaire et relevé de décembre manquants, après 10 jours le rappel est prêt, une semaine plus tard le dossier est complet.",
+    "it": "Muster GmbH, dichiarazione d'imposta 2026: mancano certificati di salario ed estratto di dicembre, dopo 10 giorni il promemoria è pronto, una settimana dopo il dossier è completo.",
+    "en": "Muster GmbH, 2026 tax return: salary statements and December statement missing, after 10 days the reminder is ready, a week later the file is complete."
    }
   },
   {
@@ -299,58 +299,58 @@
  "paket_leistungen": [
   {
    "titel": {
-    "de": "Anfragen sammeln",
-    "fr": "Regrouper les demandes",
-    "it": "Raccogliere le richieste",
-    "en": "Collect enquiries"
+    "de": "Liste pro Mandant",
+    "fr": "Liste par client",
+    "it": "Elenco per cliente",
+    "en": "List per client"
    },
    "text": {
-    "de": "Anfragen aus Kontaktformular und Postfach an einem Ort, nach Thema sortiert.",
-    "fr": "Les demandes du formulaire et de la boîte mail au même endroit, triées par thème.",
-    "it": "Le richieste dal modulo e dalla casella e-mail in un unico posto, ordinate per tema.",
-    "en": "Enquiries from the contact form and inbox in one place, sorted by topic."
+    "de": "Was für Steuererklärung oder Abschluss fehlt, aus Ihrer Vorlage oder dem Vorjahr.",
+    "fr": "Ce qui manque pour la déclaration d'impôt ou le bouclement, d'après votre modèle ou l'année précédente.",
+    "it": "Ciò che manca per la dichiarazione d'imposta o la chiusura, dal suo modello o dall'anno precedente.",
+    "en": "What is missing for the tax return or year-end accounts, from your template or the previous year."
    }
   },
   {
    "titel": {
-    "de": "Antwort in Minuten",
-    "fr": "Réponse en quelques minutes",
-    "it": "Risposta in pochi minuti",
-    "en": "Reply within minutes"
+    "de": "Anfrage und Erinnerung",
+    "fr": "Demande et rappel",
+    "it": "Richiesta e promemoria",
+    "en": "Request and reminder"
    },
    "text": {
-    "de": "Entwurf mit Ihren Leistungen, Preisen und Unterlagenlisten, bereit zur Freigabe.",
-    "fr": "Brouillon avec vos prestations, vos prix et vos listes de documents, prêt à valider.",
-    "it": "Bozza con le sue prestazioni, i prezzi e gli elenchi dei documenti, pronta da approvare.",
-    "en": "Draft with your services, prices and document lists, ready for approval."
+    "de": "Freundliche Nachricht mit der Liste, als Entwurf zur Freigabe; Erinnerung in Ihren Abständen.",
+    "fr": "Message aimable avec la liste, en brouillon à valider ; rappel selon vos intervalles.",
+    "it": "Messaggio cortese con l'elenco, come bozza da approvare; promemoria ai suoi intervalli.",
+    "en": "A friendly message with the list, as a draft for approval; reminders at your intervals."
    }
   },
   {
    "titel": {
-    "de": "Nachfassen",
-    "fr": "Relance",
-    "it": "Sollecito",
-    "en": "Follow-up"
+    "de": "Übersicht",
+    "fr": "Vue d'ensemble",
+    "it": "Panoramica",
+    "en": "Overview"
    },
    "text": {
-    "de": "Freundliches Nachfassen nach Tagen, die Sie festlegen, als Entwurf.",
-    "fr": "Relance aimable après le nombre de jours que vous fixez, sous forme de brouillon.",
-    "it": "Cortese sollecito dopo i giorni che stabilisce Lei, come bozza.",
-    "en": "A friendly follow-up after the number of days you set, as a draft."
+    "de": "Welche Mandantendossiers vollständig sind und wo es hängt.",
+    "fr": "Quels dossiers clients sont complets et où ça bloque.",
+    "it": "Quali dossier dei clienti sono completi e dove si blocca.",
+    "en": "Which client files are complete and where things are stuck."
    }
   },
   {
    "titel": {
-    "de": "Terminbuchung",
-    "fr": "Prise de rendez-vous",
-    "it": "Prenotazione",
-    "en": "Booking"
+    "de": "Eingang abhaken",
+    "fr": "Cocher les arrivées",
+    "it": "Spuntare gli arrivi",
+    "en": "Tick off arrivals"
    },
    "text": {
-    "de": "Interessenten buchen das Erstgespräch selbst, aus den freien Terminen in Ihrem Kalender.",
-    "fr": "Les prospects réservent eux-mêmes le premier entretien parmi les créneaux libres de votre agenda.",
-    "it": "Gli interessati prenotano da soli il primo colloquio, tra gli appuntamenti liberi della sua agenda.",
-    "en": "Prospects book the first meeting themselves from the free slots in your calendar."
+    "de": "Eingetroffene Unterlagen werden der Liste zugeordnet, die Erinnerungen hören auf.",
+    "fr": "Les documents reçus sont rattachés à la liste, les rappels s'arrêtent.",
+    "it": "I documenti arrivati vengono assegnati all'elenco, i promemoria si fermano.",
+    "en": "Documents received are matched to the list, and the reminders stop."
    }
   }
  ],
@@ -361,10 +361,10 @@
   "en": "The package for your fiduciary firm"
  },
  "paket_name": {
-  "de": "Anfragen",
-  "fr": "Demandes",
-  "it": "Richieste",
-  "en": "Enquiries"
+  "de": "Unterlagen einfordern",
+  "fr": "Collecte des documents",
+  "it": "Richiesta dei documenti",
+  "en": "Document requests"
  },
  "paket_link": {
   "de": "Paket im Detail ansehen",
@@ -379,10 +379,10 @@
   "en": "With Meyssens, a fiduciary firm can organise its inbox with an e-mail assistant, keep clients informed via chatbot and newsletter, and automate deadline work: a deadline calendar per mandate, reminders about missing documents and a register of retention and deletion periods. All e-mails are created as drafts, nothing goes out without approval, and professional responsibility stays with the firm."
  },
  "preis_text": {
-  "de_quelle": "Passendes Paket «Anfragen», als Ergänzung zu Ihrer Fachsoftware: Antwort in Minuten, Terminbuchung durch die Interessenten selbst und Nachfassen bei offenen Anfragen, jeweils als Entwurf zur Freigabe. Einrichtung ab CHF 4'500, Betrieb ab CHF 390 pro Monat, Mindestlaufzeit 3 Monate, danach monatlich kündbar. Weitere Bausteine nach Aufwand, Richtwert auf Anfrage.",
-  "fr": "Forfait adapté « Demandes », en complément de votre logiciel métier : réponse en quelques minutes, prise de rendez-vous par les prospects eux-mêmes et relance des demandes en suspens, à chaque fois sous forme de brouillon à valider. Mise en place dès %(einr)s, exploitation dès %(monat)s par mois, durée minimale de 3 mois, puis résiliable chaque mois. Autres modules selon l'effort, estimation sur demande.",
-  "it": "Pacchetto adatto «Richieste», a complemento del suo software specialistico: risposta in pochi minuti, prenotazione dell'appuntamento da parte degli interessati stessi e sollecito delle richieste aperte, sempre come bozza da approvare. Configurazione da %(einr)s, esercizio da %(monat)s al mese, durata minima 3 mesi, poi disdicibile ogni mese. Altri moduli secondo l'impegno, valore indicativo su richiesta.",
-  "en": "Suitable package “Enquiries”, as an addition to your specialist software: a reply within minutes, booking by prospects themselves and follow-up on open enquiries, each as a draft for approval. Setup from %(einr)s, running costs from %(monat)s per month, minimum term 3 months, then cancellable monthly. Other building blocks priced by effort, guide price on request."
+  "de_quelle": "Passendes Paket «Unterlagen einfordern», damit Dossiers vor dem Termin vollständig sind: Fehlendes pro Mandant erkennen, freundlich anfordern und nachfassen, jede Nachricht als Entwurf zur Freigabe. Einrichtung ab CHF 1'500, Betrieb ab CHF 120 pro Monat, Mindestlaufzeit 3 Monate, danach monatlich kündbar. Testlauf 4 Wochen für CHF 600, bei Auftrag an die Einrichtung angerechnet. Weitere Bausteine nach Aufwand, Richtwert auf Anfrage.",
+  "fr": "Forfait adapté « Collecte des documents », pour que les dossiers soient complets avant le rendez-vous : repérer ce qui manque pour chaque client, le demander aimablement et relancer, chaque message sous forme de brouillon à valider. Mise en place dès %(einr)s, exploitation dès %(monat)s par mois, durée minimale de 3 mois, puis résiliable chaque mois. Essai de 4 semaines pour CHF 600, déduit de la mise en place en cas de commande. Autres modules selon l'effort, estimation sur demande.",
+  "it": "Pacchetto adatto «Richiesta dei documenti», perché i dossier siano completi prima dell'appuntamento: riconoscere ciò che manca per ogni cliente, richiederlo cortesemente e sollecitare, ogni messaggio come bozza da approvare. Configurazione da %(einr)s, esercizio da %(monat)s al mese, durata minima 3 mesi, poi disdicibile ogni mese. Prova di 4 settimane per CHF 600, in caso di incarico computata sulla configurazione. Altri moduli secondo l'impegno, valore indicativo su richiesta.",
+  "en": "Suitable package “Document requests”, so that files are complete before the appointment: spot what is missing for each client, request it in a friendly way and follow up, each message as a draft for approval. Setup from %(einr)s, running costs from %(monat)s per month, minimum term 3 months, then cancellable monthly. 4-week trial for CHF 600, credited against the setup if you place an order. Other building blocks priced by effort, guide price on request."
  },
  "schweiz": {
   "de_quelle": "Treuhandbüros in der Schweiz bearbeiten Mandantendaten nach dem nDSG, oft zusätzlich unter vertraglicher Verschwiegenheit. Für Personendaten gelten bei uns drei Bedingungen: Vertrag zur Auftragsbearbeitung, Hosting in der Schweiz und Datenminimierung.",
@@ -438,9 +438,9 @@
     "en": "What does automation cost for a fiduciary firm?"
    },
    "antwort": {
-    "fr": "Pour ce secteur, le forfait « Demandes » convient : mise en place dès %(einr)s, exploitation dès %(monat)s par mois (durée minimale de 3 mois, puis résiliable chaque mois). Il complète votre logiciel métier par une réponse en quelques minutes, la prise de rendez-vous par les clients eux-mêmes et la relance des demandes en suspens, à chaque fois sous forme de brouillon à valider. Les autres modules ont un prix selon l'effort ; nous indiquons une estimation sur demande.",
-    "it": "Per questo settore è adatto il pacchetto «Richieste»: configurazione da %(einr)s, esercizio da %(monat)s al mese (durata minima 3 mesi, poi disdicibile ogni mese). Completa il suo software specialistico con la risposta in pochi minuti, la prenotazione dell'appuntamento da parte dei clienti stessi e il sollecito delle richieste aperte, sempre come bozza da approvare. Gli altri moduli hanno un prezzo secondo l'impegno; indichiamo un valore indicativo su richiesta.",
-    "en": "For this industry the “Enquiries” package fits: setup from %(einr)s, running costs from %(monat)s per month (minimum term 3 months, then cancellable monthly). It adds to your specialist software a reply within minutes, booking by clients themselves and follow-up on open enquiries, each as a draft for approval. Other building blocks are priced by effort; we give a guide price on request."
+    "fr": "Pour ce secteur, le forfait « Collecte des documents » convient : mise en place dès %(einr)s, exploitation dès %(monat)s par mois (durée minimale de 3 mois, puis résiliable chaque mois). Essai de 4 semaines pour CHF 600, déduit de la mise en place en cas de commande. Pour chaque client, la liste des documents manquants est prête, les demandes et les rappels sont créés comme brouillons à valider. Les autres modules ont un prix selon l'effort ; nous indiquons une estimation sur demande.",
+    "it": "Per questo settore è adatto il pacchetto «Richiesta dei documenti»: configurazione da %(einr)s, esercizio da %(monat)s al mese (durata minima 3 mesi, poi disdicibile ogni mese). Prova di 4 settimane per CHF 600, in caso di incarico computata sulla configurazione. Per ogni cliente è pronto l'elenco dei documenti mancanti, richieste e promemoria nascono come bozza da approvare. Gli altri moduli hanno un prezzo secondo l'impegno; indichiamo un valore indicativo su richiesta.",
+    "en": "For this industry the “Document requests” package fits: setup from %(einr)s, running costs from %(monat)s per month (minimum term 3 months, then cancellable monthly). 4-week trial for CHF 600, credited against the setup if you place an order. For each client the list of missing documents is ready, and requests and reminders are created as drafts for approval. Other building blocks are priced by effort; we give a guide price on request."
    }
   },
   {
@@ -469,11 +469,6 @@
    "it": "Calendario delle scadenze e ricezione dei documenti per fiduciarie",
    "en": "Deadline calendar and document intake for fiduciary firms"
   },
-  "unterlagen-erinnerung-treuhand": {
-   "fr": "Rappel de documents pour fiduciaires",
-   "it": "Promemoria documenti per fiduciarie",
-   "en": "Document reminders for fiduciary firms"
-  },
   "aufbewahrungsregister-treuhand": {
    "fr": "Registre des délais de conservation et de suppression",
    "it": "Registro dei termini di conservazione e cancellazione",
@@ -483,6 +478,11 @@
    "fr": "Assistant e-mail",
    "it": "Assistente e-mail",
    "en": "E-mail assistant"
+  },
+  "unterlagen-erinnerung-treuhand": {
+   "fr": "Rappel de documents pour fiduciaires",
+   "it": "Promemoria documenti per fiduciarie",
+   "en": "Document reminders for fiduciary firms"
   }
  }
 }

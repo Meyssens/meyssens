@@ -1,19 +1,27 @@
-"""Pakete für Unternehmen (Entscheid Lionel, 24.11.2026): Mahnwesen, Anfragen, Service-Erinnerungen (Garage).
+"""Pakete für Unternehmen (Entscheid Lionel, 24.11.2026; 07.12.2026): Mahnwesen, Anfragen, Wartung und Service, Unterlagen einfordern, Offerten nachfassen.
 
-Preise nur als «ab»; verbindlicher Preis nach einem kostenlosen Mail- oder Chat-Gespräch (20 Minuten), je nach Aufwand. Mindestlaufzeit 3 Monate für den
+Preise nur als «ab»; verbindlicher Preis nach einem unverbindlichen Mail- oder Chat-Gespräch (20 Minuten), je nach Aufwand. Mindestlaufzeit 3 Monate für den
 Monatsbetrag, danach monatlich kündbar (Entscheid Lionel, 06.12.2026). Anbindung an andere Software: Einrichtung nach Aufwand. Vorher/Nachher sind Beispielrechnungen mit
 angenommenen Werten, keine Kundenergebnisse. Seiten baut build.py (paket_seite) mit vorlage_loesung.html.
 """
 
-PAKETE_STAND = "2026-12-06"
-PREIS_HINWEIS = "Verbindlicher Preis nach einem kostenlosen Mail- oder Chat-Gespräch (20 Minuten), je nach Aufwand."
+PAKETE_STAND = "2026-12-07"
+PREIS_HINWEIS = "Verbindlicher Preis nach einem kurzen, unverbindlichen Mail- oder Chat-Gespräch (20 Minuten), je nach Aufwand."
 START_HINWEIS = "Start nach Auftrag: Einrichtung einmalig, danach Monatsbetrag; den verbindlichen Preis erhalten Sie vorab."
 MWST = "Alle Preise in CHF, Endpreise, nicht MWST-pflichtig."
 LAUFZEIT = "Mindestlaufzeit 3 Monate für den Monatsbetrag, danach monatlich kündbar."
 ANBINDUNG = "Anbindung an andere Software: Einrichtung nach Aufwand."
+# Testläufe (Auftrag Lionel 07.12.2026): schriftliches Angebot vorab, Vertrag zur Auftragsbearbeitung vor dem ersten
+# Datenaustausch, Rechnung bei Start; bei Auftrag innert 30 Tagen an die Einrichtung angerechnet.
+MAHN_TESTLAUF = "Testlauf 2 Monate für CHF 1'500, bei Auftrag an die Einrichtung angerechnet."
+WARTUNG_TESTLAUF = "Testlauf 6 Wochen für CHF 900, bei Auftrag an die Einrichtung angerechnet."
+UNTERLAGEN_TESTLAUF = "Testlauf 4 Wochen für CHF 600, bei Auftrag an die Einrichtung angerechnet."
+OFFERTEN_TESTLAUF = "Testlauf 4 Wochen für CHF 600, bei Auftrag an die Einrichtung angerechnet."
+# Einziger Rechtshinweis zur Fristenwache (keine weiteren Erklärungen zum Pfandrecht)
+FRISTEN_HINWEIS = "Fristen werden überwacht, die rechtliche Prüfung bleibt beim Betrieb."
 
 START_WEG = [
-    {"symbol": "gespraech", "titel": "Gespräch", "text": "Kostenloses Mail- oder Chat-Gespräch (20 Minuten): Sie zeigen uns, wie es heute läuft und welche Software Sie nutzen. Video oder Telefon ab 5. Januar 2027."},
+    {"symbol": "gespraech", "titel": "Gespräch", "text": "Unverbindliches Mail- oder Chat-Gespräch (20 Minuten): Sie zeigen uns, wie es heute läuft und welche Software Sie nutzen. Video oder Telefon ab 5. Januar 2027."},
     {"symbol": "angebot", "titel": "Vorschlag", "text": "Sie erhalten einen verbindlichen Preis für Einrichtung und Monatsbetrag, je nach Aufwand."},
     {"symbol": "betrieb", "titel": "Start", "text": "Wir richten das Paket ein und prüfen es mit Ihnen an echten Fällen. Danach läuft es, Sie geben frei."},
 ]
@@ -21,12 +29,13 @@ START_WEG = [
 PAKETE = [
     {
         "slug": "mahnwesen", "pfad": "/mahnwesen/", "name": "Mahnwesen", "sitemap": True,
-        "kurz": "QR-Rechnung, Erinnerung, Mahnstufen und Zahlungsabgleich: Offene Rechnungen werden bezahlt, ohne dass Sie nachführen.",
+        "kurz": "Erinnerung, Mahnstufen, Zahlungsabgleich und Nachfassen bei offenen Offerten; für Bau und Handwerk mit Fristenwache für das Bauhandwerkerpfandrecht.",
         "titel": "Mahnwesen automatisieren: Paket für KMU | Meyssens",
         "beschreibung": "QR-Rechnung, Zahlungserinnerung, Mahnstufen und Zahlungsabgleich als Paket. Einrichtung ab CHF 3'500. Jetzt Preis anfragen.",
         "h1": "Mahnwesen: offene Rechnungen im Griff",
-        "lead": "QR-Rechnung, Erinnerung, Mahnstufen und Zahlungsabgleich in einem Ablauf. Was Ihren Betrieb verlässt, geben Sie frei.",
-        "kurzantwort": "Das Paket Mahnwesen erstellt QR-Rechnungen, bereitet nach Ablauf der Frist Erinnerungen und Mahnungen nach Ihren Stufen vor und ordnet Zahlungen aus dem E-Banking den offenen Rechnungen zu. Erinnerungen und Mahnungen entstehen als Entwurf, Sie geben sie frei. Bezahlte Rechnungen fallen aus dem Mahnlauf.",
+        "lead": "Offene Rechnungen und offene Offerten in einem Ablauf. Was Ihren Betrieb verlässt, geben Sie frei.",
+        "kurzantwort": "Das Paket Mahnwesen erstellt QR-Rechnungen, bereitet Erinnerungen, Mahnungen und Nachfragen zu offenen Offerten als Entwurf vor und ordnet Zahlungen aus dem E-Banking zu, sodass bezahlte Rechnungen aus dem Mahnlauf fallen; Sie geben jede Nachricht frei. Für Bau, Elektro, Schreinerei und Gartenbau gehört eine Fristenwache für das Bauhandwerkerpfandrecht dazu, und ein Testlauf dauert 2 Monate für CHF 1'500, der bei Auftrag angerechnet wird.",
+        "testlauf": MAHN_TESTLAUF,
         "einrichtung": "CHF 3'500", "monat": "CHF 290",
         "schritte": [
             {"symbol": "qr", "titel": "Rechnung", "zeile": "2027-018 · CHF 2 400.00", "text": "QR-Rechnung nach SIX-Standard, aus Ihrer Software oder neu erstellt."},
@@ -39,6 +48,8 @@ PAKETE = [
             ("Erinnerung", "Freundliche Zahlungserinnerung kurz nach Ablauf der Frist, als Entwurf zur Freigabe."),
             ("Mahnstufen", "Mahnung und letzte Mahnung nach Ihren Fristen; Verzugszins nach Obligationenrecht auf Wunsch."),
             ("Zahlungsabgleich", "Zahlungseingänge aus dem E-Banking (zum Beispiel als camt-Datei) werden zugeordnet; bezahlte Rechnungen fallen aus dem Mahnlauf."),
+            ("Offerten nachfassen", "Offene Offerten im Blick, nach 7 und nach 14 Tagen eine kurze Nachfrage als Entwurf zur Freigabe."),
+            ("Fristenwache Bauhandwerkerpfandrecht", "Sie tragen pro Baustelle ein, wann die Arbeiten fertig waren. Bei offener Forderung erinnern wir Sie rechtzeitig vor Ablauf der 4 Monate (Art. 839 ZGB). " + FRISTEN_HINWEIS),
         ],
         "beispiel": {
             "annahme": "Annahmen: 80 Rechnungen pro Monat, davon 16 mit Erinnerung und 5 mit Mahnung.",
@@ -47,7 +58,8 @@ PAKETE = [
             "nachher": [("Entwürfe prüfen und freigeben", "21 × 1 Min.", 21), ("Ausnahmen beim Abgleich klären", "8 × 3 Min.", 24)],
         },
         "faq": [
-            {"frage": "Was kostet das Paket Mahnwesen?", "antwort": "Einrichtung ab CHF 3'500, Betrieb ab CHF 290 pro Monat, Mindestlaufzeit 3 Monate für den Monatsbetrag, danach monatlich kündbar. Den verbindlichen Preis nennen wir nach einem kostenlosen Mail- oder Chat-Gespräch (20 Minuten), je nach Aufwand."},
+            {"frage": "Was kostet das Paket Mahnwesen?", "antwort": "Einrichtung ab CHF 3'500, Betrieb ab CHF 290 pro Monat, Mindestlaufzeit 3 Monate für den Monatsbetrag, danach monatlich kündbar. " + MAHN_TESTLAUF + " Den verbindlichen Preis nennen wir nach einem unverbindlichen Mail- oder Chat-Gespräch (20 Minuten), je nach Aufwand."},
+            {"frage": "Was ist die Fristenwache?", "antwort": "Sie tragen pro Baustelle ein, wann die Arbeiten fertig waren. Bei offener Forderung erinnern wir Sie rechtzeitig vor Ablauf der 4 Monate nach Art. 839 ZGB. " + FRISTEN_HINWEIS},
             {"frage": "Werden Mahnungen ohne mich verschickt?", "antwort": "Nein, ausser Sie wünschen es ausdrücklich. Erinnerungen und Mahnungen entstehen als Entwurf, Sie geben frei."},
             {"frage": "Funktioniert das mit meiner Buchhaltungssoftware?", "antwort": "Das prüfen wir im Gespräch. Die Anbindung an andere Software richten wir nach Aufwand ein; der Preis steht im Vorschlag."},
             {"frage": "Was ist anders als der Mahnlauf meiner Buchhaltung?", "antwort": "Viele Buchhaltungsprogramme mahnen nach festen Regeln und Vorlagen. Bei uns gilt persönliches Nachfassen statt nur Automatik: Jede Erinnerung und Mahnung liegt als Entwurf vor, Sie passen sie bei Bedarf an den Kunden und den Auftrag an und geben sie frei. Bezahlte Rechnungen fallen von selbst aus dem Mahnlauf. Besonders gefragt ist das in Bau, Elektro, Schreinerei und Gartenbau."},
@@ -82,47 +94,105 @@ PAKETE = [
             "nachher": [("Antwortentwürfe prüfen und senden", "40 × 3 Min.", 120), ("Nachfassen freigeben", "20 × 1 Min.", 20), ("Gebuchte Termine bestätigen", "15 × 1 Min.", 15)],
         },
         "faq": [
-            {"frage": "Was kostet das Paket Anfragen?", "antwort": "Einrichtung ab CHF 4'500, Betrieb ab CHF 390 pro Monat, Mindestlaufzeit 3 Monate für den Monatsbetrag, danach monatlich kündbar. Den verbindlichen Preis nennen wir nach einem kostenlosen Mail- oder Chat-Gespräch (20 Minuten), je nach Aufwand."},
+            {"frage": "Was kostet das Paket Anfragen?", "antwort": "Einrichtung ab CHF 4'500, Betrieb ab CHF 390 pro Monat, Mindestlaufzeit 3 Monate für den Monatsbetrag, danach monatlich kündbar. Den verbindlichen Preis nennen wir nach einem unverbindlichen Mail- oder Chat-Gespräch (20 Minuten), je nach Aufwand."},
             {"frage": "Antwortet ein Programm an meiner Stelle?", "antwort": "Nein. Es bereitet die Antwort vor, Sie oder Ihr Team geben frei. Auf Wunsch können einfache Eingangsbestätigungen direkt gehen."},
             {"frage": "Welcher Kalender lässt sich anbinden?", "antwort": "Das prüfen wir im Gespräch. Die Anbindung an andere Software richten wir nach Aufwand ein; der Preis steht im Vorschlag."},
-            {"frage": "Für welche Branchen eignet sich das Paket besonders?", "antwort": "Für Treuhandbüros, Architekturbüros, Immobilienverwaltungen sowie Pflegeheime und Spitex. Die Fachsoftware führt dort Mandate, Projekte, Objekte oder Pflegeleistungen; das Paket ergänzt sie um die Antwort in Minuten, die Terminbuchung durch die Interessenten selbst und das Nachfassen bei offenen Anfragen."},
+            {"frage": "Für welche Branchen eignet sich das Paket besonders?", "antwort": "Für Immobilienverwaltungen, Arztpraxen sowie Pflegeheime und Spitex. Die Fachsoftware führt dort Objekte, Patientendaten oder Pflegeleistungen; das Paket ergänzt sie um die Antwort in Minuten, die Terminbuchung durch die Interessenten selbst und das Nachfassen bei offenen Anfragen."},
             {"frage": "Was passiert mit den Daten der Interessenten?", "antwort": "Wir bearbeiten sie in Ihrem Auftrag. Vor dem Start schliessen wir einen Vertrag zur Auftragsbearbeitung ab."},
         ],
         "thema": "Paket Anfragen: verbindlicher Preis",
     },
     {
-        "slug": "garage", "pfad": "/garage/", "name": "Service-Erinnerungen", "sitemap": True,
-        "kurz": "Service, Reifenwechsel und MFK: Kundinnen und Kunden werden rechtzeitig erinnert und buchen den Termin.",
-        "titel": "Service-Erinnerungen für Garagen: Paket | Meyssens",
-        "beschreibung": "Erinnerungen an Service, Reifenwechsel und MFK für Garagen, mit Terminvorschlag. Einrichtung ab CHF 2'400. Jetzt Preis anfragen.",
-        "h1": "Service-Erinnerungen: Service, Reifen, MFK",
-        "lead": "Ihre Kundinnen und Kunden werden an Service, Reifenwechsel und MFK erinnert und erhalten einen Terminvorschlag. Sie geben frei.",
-        "kurzantwort": "Das Paket Service-Erinnerungen erinnert die Kundschaft Ihrer Garage an Service, Reifenwechsel und MFK, nach Datum oder Kilometerstand aus Ihrem Garagenprogramm. Kundinnen und Kunden wählen selbst einen freien Termin, der Werkstattplan bleibt bei Ihnen. Den Versand prüfen und geben Sie frei.",
-        "einrichtung": "CHF 2'400", "monat": "CHF 190",
+        "slug": "wartung", "pfad": "/wartung-service/", "name": "Wartung und Service", "sitemap": True,
+        "fuer": "Garagen, Sanitär und Heizung, Elektro (Service- und Wartungsverträge)",
+        "kurz": "Erinnerung an Wartung und Service mit Terminvorschlag, Reaktivierung und Bewertungsbitte: jede Nachricht als Entwurf zur Freigabe.",
+        "titel": "Wartung und Service: Erinnerungen für Betriebe | Meyssens",
+        "beschreibung": "Kundinnen und Kunden an Wartung und Service erinnern, mit Terminvorschlag. Jede Nachricht geben Sie frei. Ab CHF 1'500. Jetzt Preis anfragen.",
+        "h1": "Wartung und Service: rechtzeitig erinnert",
+        "lead": "Wer fällig ist, erhält eine kurze Nachricht mit einem Terminvorschlag. Sie geben jede Nachricht frei.",
+        "kurzantwort": "Das Paket Wartung und Service erkennt in Ihrer Kunden- oder Anlagenliste, wer fällig ist, zum Beispiel für Service, Reifenwechsel, MFK-Vorbereitung, Heizungs- oder Boilerwartung, und bereitet eine kurze Erinnerung mit Terminvorschlag per SMS oder E-Mail vor. Dazu kommen Bitten um eine Bewertung an alle Kundinnen und Kunden und, wenn Sie es bestätigen, Nachrichten an frühere Kunden; jede Nachricht geben Sie frei, jede enthält einen Abmeldelink. Einrichtung ab CHF 1'500, Betrieb ab CHF 190 pro Monat, Testlauf 6 Wochen für CHF 900, der bei Auftrag angerechnet wird.",
+        "einrichtung": "CHF 1'500", "monat": "CHF 190", "testlauf": WARTUNG_TESTLAUF,
         "schritte": [
-            {"symbol": "daten", "titel": "Fällig", "zeile": "Service, 12 Monate", "text": "Fällige Fahrzeuge aus Ihrem Garagenprogramm: Service, Reifen, MFK."},
-            {"symbol": "eingang", "titel": "Erinnerung", "zeile": "SMS oder E-Mail", "text": "Erinnerung mit Terminvorschlag, als Entwurf zur Freigabe."},
-            {"symbol": "gespraech", "titel": "Antwort", "zeile": "«Passt am Donnerstag»", "text": "Antworten landen beim Fahrzeug; Unklares legen wir Ihnen vor."},
-            {"symbol": "freigabe", "titel": "Termin gebucht", "zeile": "Do, 07:30", "text": "Der Termin steht im Werkstattplan."},
+            {"symbol": "daten", "titel": "Fällig", "zeile": "Boiler, letzte Wartung 2024", "text": "Fällige Wartungen und Services aus Ihrer Kunden- oder Anlagenliste, nach Ihren Intervallen."},
+            {"symbol": "eingang", "titel": "Erinnerung", "zeile": "Zwei Terminvorschläge", "text": "Kurze Erinnerung per SMS oder E-Mail mit Terminvorschlag, als Entwurf zur Freigabe."},
+            {"symbol": "freigabe", "titel": "Sie geben frei", "zeile": "Ein Klick", "text": "Sie lesen kurz und geben frei; jede Nachricht enthält einen Abmeldelink."},
+            {"symbol": "gespraech", "titel": "Termin bestätigt", "zeile": "Di, 08:00", "text": "Den bestätigten Termin tragen Sie wie gewohnt ein."},
         ],
         "leistungen": [
-            ("Service", "Erinnerung nach Datum oder Kilometerstand, so wie Ihr Garagenprogramm die Fälligkeit führt."),
-            ("Reifenwechsel", "Saisonale Erinnerung im Frühling und Herbst, mit freien Terminen."),
-            ("MFK", "Hinweis, wenn eine MFK ansteht, mit Angebot für die Vorbereitung."),
-            ("Terminbuchung", "Kundinnen und Kunden wählen einen freien Termin; der Werkstattplan bleibt bei Ihnen."),
+            ("Erinnerung", "Fällige Wartungen und Services nach Datum der letzten Wartung und Ihren Intervallen, mit Terminvorschlag per SMS oder E-Mail."),
+            ("Reaktivierung", "Frühere Kundinnen und Kunden erhalten eine Nachricht, aber nur, wenn Sie bestätigen, dass sie beim Kauf auf die Möglichkeit hingewiesen wurden, Werbung abzulehnen."),
+            ("Bewertungsbitte", "Nach dem Termin geht die Bitte um eine Bewertung an alle Kundinnen und Kunden, nie nur an zufriedene."),
+            ("Freigabe und Abmeldung", "Jede Nachricht liegt als Entwurf vor, Sie geben frei. Jede enthält einen Abmeldelink; wer sich abmeldet, erhält nichts mehr."),
         ],
-        "beispiel": {
-            "annahme": "Annahmen: rund 220 Erinnerungen pro Monat (Service, Reifen, MFK), Liste wöchentlich, 30 Rückfragen.",
-            "vorher": [("Liste fälliger Fahrzeuge erstellen", "4 × 30 Min.", 120), ("Kunden anrufen oder anschreiben", "220 × 4 Min.", 880)],
-            "nachher": [("Versand prüfen und freigeben", "4 × 10 Min.", 40), ("Rückfragen beantworten", "30 × 3 Min.", 90)],
-        },
         "faq": [
-            {"frage": "Was kostet das Paket Service-Erinnerungen?", "antwort": "Einrichtung ab CHF 2'400, Betrieb ab CHF 190 pro Monat, Mindestlaufzeit 3 Monate für den Monatsbetrag, danach monatlich kündbar. Den verbindlichen Preis nennen wir nach einem kostenlosen Mail- oder Chat-Gespräch (20 Minuten), je nach Aufwand."},
-            {"frage": "Dürfen wir Kunden per SMS oder E-Mail erinnern?", "antwort": "An Kundinnen und Kunden, mit denen Sie in Kontakt stehen, mit Angabe des Absenders und einer einfachen Abmeldung. Wer sich abmeldet, erhält keine Erinnerungen mehr."},
-            {"frage": "Funktioniert das mit unserem Garagenprogramm?", "antwort": "Das prüfen wir im Gespräch. Die Anbindung an andere Software richten wir nach Aufwand ein; der Preis steht im Vorschlag."},
-            {"frage": "Bucht das System MFK-Termine beim Strassenverkehrsamt?", "antwort": "Nein. Das Aufgebot kommt vom Strassenverkehrsamt. Das Paket erinnert Ihre Kundschaft und bietet die Vorbereitung bei Ihnen an."},
+            {"frage": "Was kostet das Paket Wartung und Service?", "antwort": "Einrichtung ab CHF 1'500, Betrieb ab CHF 190 pro Monat, Mindestlaufzeit 3 Monate für den Monatsbetrag, danach monatlich kündbar. " + WARTUNG_TESTLAUF + " Den verbindlichen Preis nennen wir nach einem unverbindlichen Mail- oder Chat-Gespräch (20 Minuten), je nach Aufwand."},
+            {"frage": "Welche Daten brauchen Sie?", "antwort": "Eine Liste mit Kunde, Kontakt, Fahrzeug oder Anlage und dem Datum der letzten Wartung, zum Beispiel als Excel- oder CSV-Export aus Ihrem Programm. Die Intervalle legen Sie fest."},
+            {"frage": "Wird etwas ohne mich verschickt?", "antwort": "Nein. Jede Erinnerung, Bewertungsbitte und Nachricht an frühere Kunden liegt als Entwurf vor, Sie geben frei. Jede Nachricht enthält einen Abmeldelink."},
+            {"frage": "Wen schreiben Sie an?", "antwort": "Kundinnen und Kunden, die bei Ihnen Service oder Wartung beziehen. Frühere Kunden nur, wenn Sie bestätigen, dass sie beim Kauf auf die Möglichkeit hingewiesen wurden, Werbung abzulehnen. Wer keine Nachrichten möchte, wird sofort ausgetragen."},
+            {"frage": "Wer erhält die Bitte um eine Bewertung?", "antwort": "Alle Kundinnen und Kunden nach dem Termin, nie nur die zufriedenen. Auch diese Nachricht geben Sie frei."},
+            {"frage": "Mein Programm erinnert schon. Brauche ich das?", "antwort": "Wenn Ihr Programm Erinnerungen bereits gut versendet, eher nicht. Das Paket lohnt sich, wenn Sie heute mit Excel, einem Rechnungsprogramm oder von Hand erinnern."},
         ],
-        "thema": "Paket Service-Erinnerungen: verbindlicher Preis",
+        "thema": "Paket Wartung und Service: verbindlicher Preis",
+    },
+    {
+        "slug": "unterlagen", "pfad": "/unterlagen-einfordern/", "name": "Unterlagen einfordern", "sitemap": True,
+        "fuer": "Treuhandbüros",
+        "kurz": "Fehlende Unterlagen pro Mandant erkennen, freundlich anfordern und nachfassen, bis das Dossier vollständig ist.",
+        "titel": "Unterlagen einfordern: Paket für Treuhandbüros | Meyssens",
+        "beschreibung": "Fehlende Belege freundlich anfordern und nachfassen, jede Nachricht geben Sie frei. Einrichtung ab CHF 1'500. Jetzt Preis anfragen.",
+        "h1": "Unterlagen einfordern: vollständig vor dem Termin",
+        "lead": "Für jeden Mandanten wissen Sie, was noch fehlt. Erinnerungen entstehen als Entwurf, Sie geben frei.",
+        "kurzantwort": "Das Paket Unterlagen einfordern erstellt für jeden Mandanten eine Liste der Unterlagen, die für Steuererklärung oder Abschluss noch fehlen, zum Beispiel nach dem Vorjahr, und bereitet Anfragen und Erinnerungen als Entwurf vor; Sie prüfen und geben frei. Was eintrifft, wird abgehakt, und die Erinnerungen hören auf. Einrichtung ab CHF 1'500, Betrieb ab CHF 120 pro Monat, Testlauf 4 Wochen für CHF 600, der bei Auftrag angerechnet wird.",
+        "einrichtung": "CHF 1'500", "monat": "CHF 120", "testlauf": UNTERLAGEN_TESTLAUF,
+        "schritte": [
+            {"symbol": "daten", "titel": "Fehlt", "zeile": "Lohnausweise, Kontoauszug", "text": "Der Vergleich mit dem Vorjahr oder Ihrer Checkliste zeigt, was pro Mandant noch fehlt."},
+            {"symbol": "eingang", "titel": "Anfrage", "zeile": "Nachricht mit Liste", "text": "Freundliche Anfrage mit der Liste, als Entwurf zur Freigabe."},
+            {"symbol": "freigabe", "titel": "Sie geben frei", "zeile": "Ein Klick", "text": "Sie lesen kurz und senden."},
+            {"symbol": "zahlung", "titel": "Eingetroffen", "zeile": "2 von 2, vollständig", "text": "Eingetroffene Unterlagen werden abgehakt, die Erinnerungen hören auf."},
+        ],
+        "leistungen": [
+            ("Liste pro Mandant", "Was für Steuererklärung oder Abschluss fehlt, aus Ihrer Vorlage oder dem Vorjahr."),
+            ("Anfrage und Erinnerung", "Freundliche Nachricht mit der Liste, als Entwurf zur Freigabe; Erinnerung nach Ihren Abständen."),
+            ("Übersicht", "Welche Dossiers vollständig sind und wo es hängt."),
+            ("Eingang abhaken", "Eingetroffene Unterlagen werden der Liste zugeordnet, die Erinnerungen hören auf."),
+        ],
+        "faq": [
+            {"frage": "Was kostet das Paket Unterlagen einfordern?", "antwort": "Einrichtung ab CHF 1'500, Betrieb ab CHF 120 pro Monat, Mindestlaufzeit 3 Monate für den Monatsbetrag, danach monatlich kündbar. " + UNTERLAGEN_TESTLAUF + " Den verbindlichen Preis nennen wir nach einem unverbindlichen Mail- oder Chat-Gespräch (20 Minuten), je nach Aufwand."},
+            {"frage": "Wird etwas ohne mich verschickt?", "antwort": "Nein. Jede Anfrage und Erinnerung liegt als Entwurf vor, Sie geben frei."},
+            {"frage": "Brauche ich ein neues Programm?", "antwort": "Nein. Wir arbeiten mit Ihrer Mandantenliste und Ihren Vorlagen. Ob eine Anbindung an Ihre Software sinnvoll ist, klären wir im Gespräch."},
+            {"frage": "Wo liegen die Daten?", "antwort": "Das regeln wir vor dem Start schriftlich in einem Vertrag zur Auftragsbearbeitung, vor dem ersten Datenaustausch."},
+        ],
+        "thema": "Paket Unterlagen einfordern: verbindlicher Preis",
+    },
+    {
+        "slug": "offerten", "pfad": "/offerten-nachfassen/", "name": "Offerten nachfassen", "sitemap": True,
+        "fuer": "Architekturbüros; für Bau, Elektro, Schreinerei und Gartenbau im Paket Mahnwesen enthalten",
+        "kurz": "Offene Offerten im Blick behalten und freundlich nachfragen, höchstens zweimal.",
+        "titel": "Offerten nachfassen: Paket für Architektur | Meyssens",
+        "beschreibung": "Offene Offerten nachfassen, bevor der Auftrag woanders landet. Sie geben jede Nachricht frei. Ab CHF 1'500. Jetzt Preis anfragen.",
+        "h1": "Offerten nachfassen: keine Offerte bleibt liegen",
+        "lead": "Sie sehen, welche Offerten noch offen sind. Nachfragen entstehen als Entwurf, Sie geben frei.",
+        "kurzantwort": "Das Paket Offerten nachfassen zeigt Ihnen, welche Offerten noch ohne Antwort sind, und bereitet nach 7 und nach 14 Tagen eine kurze, persönliche Nachfrage als Entwurf vor; Sie prüfen und geben frei, und bei Antwort oder Auftrag hört das Nachfassen auf. Einrichtung ab CHF 1'500, Betrieb ab CHF 120 pro Monat, Testlauf 4 Wochen für CHF 600, der bei Auftrag angerechnet wird. Für Bau, Elektro, Schreinerei und Gartenbau ist es im Paket Mahnwesen enthalten.",
+        "einrichtung": "CHF 1'500", "monat": "CHF 120", "testlauf": OFFERTEN_TESTLAUF,
+        "schritte": [
+            {"symbol": "daten", "titel": "Offen", "zeile": "Offerte 2027-044, 7 Tage", "text": "Offene Offerten aus Ihrer Software (zum Beispiel als Export) oder aus dem Postfach."},
+            {"symbol": "eingang", "titel": "Nachfrage", "zeile": "Kurz und persönlich", "text": "Kurze Nachfrage als Entwurf zur Freigabe, höchstens zweimal."},
+            {"symbol": "freigabe", "titel": "Sie geben frei", "zeile": "Ein Klick", "text": "Sie lesen kurz und senden."},
+            {"symbol": "gespraech", "titel": "Antwort", "zeile": "Auftrag erteilt", "text": "Bei Antwort, Auftrag oder Absage hört das Nachfassen auf."},
+        ],
+        "leistungen": [
+            ("Übersicht", "Offene Offerten aus Ihrer Software (zum Beispiel als Export) oder aus dem Postfach."),
+            ("Nachfrage", "Nach 7 und nach 14 Tagen, höchstens zweimal, als Entwurf zur Freigabe; Abstände nach Ihrem Wunsch."),
+            ("Stopp", "Bei Antwort, Auftrag oder Absage hört das Nachfassen auf."),
+            ("Monatsübersicht", "Offen, angenommen, abgesagt."),
+        ],
+        "faq": [
+            {"frage": "Was kostet das Paket Offerten nachfassen?", "antwort": "Einrichtung ab CHF 1'500, Betrieb ab CHF 120 pro Monat, Mindestlaufzeit 3 Monate für den Monatsbetrag, danach monatlich kündbar. " + OFFERTEN_TESTLAUF + " Im Paket Mahnwesen ist es enthalten."},
+            {"frage": "Wirkt das nicht aufdringlich?", "antwort": "Höchstens zwei kurze Nachfragen, im Ton, den Sie festlegen. Jede Nachricht geben Sie frei."},
+            {"frage": "Woher kommen die Offerten?", "antwort": "Aus Ihrer Software (zum Beispiel als Export) oder aus dem Ordner der gesendeten Offerten in Ihrem Postfach. Das klären wir im Gespräch."},
+            {"frage": "Wird etwas ohne mich verschickt?", "antwort": "Nein. Jede Nachfrage liegt als Entwurf vor, Sie geben frei."},
+        ],
+        "thema": "Paket Offerten nachfassen: verbindlicher Preis",
     },
 ]
 

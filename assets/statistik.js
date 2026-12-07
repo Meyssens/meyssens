@@ -18,7 +18,7 @@
   }
   function text(el) { return (el.textContent || "").replace(/\s+/g, " ").trim(); }
 
-  var PAKETE = { "/mahnwesen/": "mahnwesen", "/anfragen/": "anfragen", "/garage/": "garage" };
+  var PAKETE = { "/mahnwesen/": "mahnwesen", "/anfragen/": "anfragen", "/garage/": "wartung", "/wartung-service/": "wartung", "/unterlagen-einfordern/": "unterlagen", "/offerten-nachfassen/": "offerten" };
   var ABACUS = "/auftragserfassung/abacus-auftraege-importieren/";
 
   document.addEventListener("click", function (ev) {

@@ -1240,7 +1240,7 @@
   },
   {
     "slug": "treuhaender",
-    "aktualisiert": "2026-12-06",
+    "aktualisiert": "2026-12-07",
     "name": "Treuhandbüros",
     "fuer": "Treuhandbüros",
     "kurz": "Mandantenanfragen schneller beantworten und Mandanten regelmässig informieren.",
@@ -1294,7 +1294,7 @@
       },
       {
         "frage": "Was kostet die Automatisierung für ein Treuhandbüro?",
-        "antwort": "Für diese Branche passt das Paket «Anfragen»: Einrichtung ab CHF 4'500, Betrieb ab CHF 390 pro Monat (Mindestlaufzeit 3 Monate, danach monatlich kündbar). Es ergänzt Ihre Fachsoftware um Antwort in Minuten, Terminbuchung durch die Mandanten selbst und Nachfassen bei offenen Anfragen, jeweils als Entwurf zur Freigabe. Weitere Bausteine haben einen Preis nach Aufwand, den Richtwert nennen wir auf Anfrage."
+        "antwort": "Für diese Branche passt das Paket «Unterlagen einfordern»: Einrichtung ab CHF 1'500, Betrieb ab CHF 120 pro Monat (Mindestlaufzeit 3 Monate, danach monatlich kündbar). Testlauf 4 Wochen für CHF 600, bei Auftrag an die Einrichtung angerechnet. Für jeden Mandanten liegt die Liste der fehlenden Unterlagen bereit, Anfragen und Erinnerungen entstehen als Entwurf zur Freigabe. Weitere Bausteine haben einen Preis nach Aufwand, den Richtwert nennen wir auf Anfrage."
       },
       {
         "frage": "Welche Angaben braucht der Fristenkalender?",
@@ -1659,7 +1659,7 @@
   },
   {
     "slug": "garagen",
-    "aktualisiert": "2026-12-06",
+    "aktualisiert": "2026-12-07",
     "name": "Garagen",
     "fuer": "Garagen und Autowerkstätten",
     "kurz": "Werkstattaufträge mit Freigabegrenzen, MFK-Termine und Reifenwechsel vorbereiten.",
@@ -1713,7 +1713,7 @@
       },
       {
         "frage": "Was kostet die Automatisierung für eine Garage?",
-        "antwort": "Für diese Branche passt das Paket «Service-Erinnerungen»: Einrichtung ab CHF 2'400, Betrieb ab CHF 190 pro Monat (Mindestlaufzeit 3 Monate, danach monatlich kündbar). Weitere Bausteine haben einen Preis nach Aufwand, den Richtwert nennen wir auf Anfrage."
+        "antwort": "Für diese Branche passt das Paket «Wartung und Service»: Einrichtung ab CHF 1'500, Betrieb ab CHF 190 pro Monat (Mindestlaufzeit 3 Monate, danach monatlich kündbar). Testlauf 6 Wochen für CHF 900, bei Auftrag an die Einrichtung angerechnet. Jede Erinnerung liegt als Entwurf vor, Sie geben frei. Weitere Bausteine haben einen Preis nach Aufwand, den Richtwert nennen wir auf Anfrage."
       },
       {
         "frage": "Muss ich mein Garagenprogramm ersetzen?",
@@ -1729,6 +1729,84 @@
     "seo_beschreibung": "Werkstattaufträge mit Freigabegrenze, MFK-Termine und Reifenwechsel digital vorbereiten: Abläufe für Garagen in der Schweiz. Beispiele ansehen.",
     "h1": "Garage digitalisieren: Werkstattauftrag, MFK und Reifenwechsel",
     "schweiz": "Garagen in der Schweiz bearbeiten Kunden- und Fahrzeugdaten nach dem Datenschutzgesetz (DSG). Halterdaten gibt das ASTRA nicht heraus, deshalb arbeiten die Abläufe nur mit Daten, die Ihre Kunden Ihnen geben. Für Personendaten gelten bei uns drei Bedingungen: Vertrag zur Auftragsbearbeitung, Hosting in der Schweiz und Datenminimierung."
+  },
+  {
+    "slug": "sanitaer-heizung",
+    "aktualisiert": "2026-12-07",
+    "name": "Sanitär und Heizung",
+    "fuer": "Sanitär- und Heizungsbetriebe",
+    "kurz": "Wartungskunden rechtzeitig an Heizungs-, Wärmepumpen- und Boilerwartung erinnern, mit Terminvorschlag.",
+    "beschreibung": "Digitale Abläufe für Sanitär- und Heizungsbetriebe: fällige Wartungen erkennen, Kundinnen und Kunden mit Terminvorschlag erinnern, jede Nachricht freigeben.",
+    "intro": "Im Sanitär- und Heizungsbetrieb hängt viel Büroarbeit an der Wartung: Wer ist dieses Jahr fällig, wer wurde schon angerufen, wer hat noch nicht geantwortet? Oft steht das in einer Excel-Liste oder im Kopf. Die Abläufe hier erinnern Ihre Kundschaft rechtzeitig, die Intervalle legen Sie fest.",
+    "probleme": [
+      {
+        "titel": "Fälligkeiten stehen in einer Liste",
+        "text": "Welche Heizung, Wärmepumpe oder welcher Boiler zur Wartung fällig ist, muss jemand in der Liste nachsehen. In strengen Wochen bleibt das liegen."
+      },
+      {
+        "titel": "Termine per Telefon",
+        "text": "Jede Wartung braucht einen Termin. Wer anruft, erreicht die Kundschaft oft nicht beim ersten Mal."
+      },
+      {
+        "titel": "Antworten gehen verloren",
+        "text": "Rückmeldungen kommen per SMS, E-Mail oder Telefon. Ohne Übersicht ist unklar, wer schon einen Termin hat."
+      }
+    ],
+    "szenarien": [
+      {
+        "titel": "Erinnerung mit zwei Terminen",
+        "text": "Bei einer Kundin ist die Wartung der Wärmepumpe fällig. Eine kurze Nachricht mit zwei Terminvorschlägen liegt als Entwurf bereit. Sie geben frei, die Kundin wählt den Dienstag."
+      },
+      {
+        "titel": "Antwort beim richtigen Kunden",
+        "text": "Ein Kunde antwortet per SMS, dass er erst im Frühling Zeit hat. Die Antwort wird ihm zugeordnet, und die nächste Erinnerung verschiebt sich."
+      },
+      {
+        "titel": "Bitte um eine Bewertung",
+        "text": "Nach der Wartung geht an alle Kundinnen und Kunden eine kurze Bitte um eine Bewertung, nie nur an zufriedene. Auch diese Nachricht geben Sie frei."
+      }
+    ],
+    "besonderheit": {
+      "titel": "Ihr Programm bleibt",
+      "text": "Sie arbeiten weiter mit Ihrem Programm für Aufträge und Rechnungen. Wir brauchen nur regelmässig die aktuelle Kunden- oder Anlagenliste oder, wo möglich, eine Anbindung. Den bestätigten Termin tragen Sie wie gewohnt ein."
+    },
+    "faq": [
+      {
+        "frage": "Was kostet das für einen Sanitär- oder Heizungsbetrieb?",
+        "antwort": "Für diese Branche passt das Paket «Wartung und Service»: Einrichtung ab CHF 1'500, Betrieb ab CHF 190 pro Monat (Mindestlaufzeit 3 Monate, danach monatlich kündbar). Testlauf 6 Wochen für CHF 900, bei Auftrag an die Einrichtung angerechnet. Jede Erinnerung liegt als Entwurf vor, Sie geben frei. Weitere Bausteine haben einen Preis nach Aufwand, den Richtwert nennen wir auf Anfrage."
+      },
+      {
+        "frage": "Welche Daten brauchen Sie?",
+        "antwort": "Kunde, Kontakt, Anlage und das Datum der letzten Wartung, zum Beispiel als Excel- oder CSV-Liste aus Ihrem Programm. Die Intervalle pro Anlage legen Sie fest."
+      },
+      {
+        "frage": "Wer bekommt eine Erinnerung?",
+        "antwort": "Kundinnen und Kunden mit Wartungsvertrag oder regelmässiger Wartung bei Ihnen. Frühere Kunden nur, wenn Sie bestätigen, dass sie beim Kauf auf die Möglichkeit hingewiesen wurden, Werbung abzulehnen. Wer keine Nachrichten möchte, wird sofort ausgetragen."
+      },
+      {
+        "frage": "Muss ich ein neues Programm einführen?",
+        "antwort": "Nein. Sie arbeiten weiter mit Ihrem Programm. Wir brauchen nur regelmässig die aktuelle Liste oder, wo möglich, eine Anbindung."
+      },
+      {
+        "frage": "Wird etwas automatisch verschickt?",
+        "antwort": "Nein. Jede Erinnerung liegt als Entwurf vor, Sie geben frei. Jede Nachricht enthält einen Abmeldelink."
+      }
+    ],
+    "produkte": [
+      "mail-assistent",
+      "website-chatbot"
+    ],
+    "seo_titel": "Sanitär und Heizung: Wartung rechtzeitig erinnern | Meyssens",
+    "seo_beschreibung": "Kundinnen und Kunden mit Wartungsvertrag werden rechtzeitig an Heizungs- und Boilerwartung erinnert. Sie geben jede Nachricht frei. Ab CHF 1'500.",
+    "h1": "Sanitär und Heizung: Wartung rechtzeitig erinnern",
+    "kurzantwort": "Für Sanitär- und Heizungsbetriebe passt das Paket Wartung und Service: Es erkennt in Ihrer Kunden- oder Anlagenliste, welche Heizung, Wärmepumpe oder welcher Boiler zur Wartung fällig ist, und bereitet eine kurze Erinnerung mit Terminvorschlag vor. Sie prüfen jede Nachricht und geben sie frei. Einrichtung ab CHF 1'500, Betrieb ab CHF 190 pro Monat, Testlauf 6 Wochen für CHF 900.",
+    "schweiz": "Werbung per E-Mail oder SMS ohne Einwilligung ist nach Art. 3 Abs. 1 lit. o UWG nur an eigene Kundinnen und Kunden zulässig, die beim Kauf auf die Möglichkeit hingewiesen wurden, sie abzulehnen; jede Nachricht braucht einen korrekten Absender und eine einfache Abmeldung. Deshalb schreiben wir frühere Kunden nur an, wenn Sie das bestätigen, und jede Nachricht enthält einen Abmeldelink.",
+    "quellen": [
+      {
+        "titel": "Bundesgesetz gegen den unlauteren Wettbewerb (UWG), Art. 3 Abs. 1 lit. o",
+        "url": "https://www.fedlex.admin.ch/eli/cc/1988/223_223_223/de"
+      }
+    ]
   },
   {
     "slug": "transport-logistik",

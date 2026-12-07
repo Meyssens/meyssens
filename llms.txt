@@ -2,7 +2,7 @@
 
 > Digitale Lösungen aus der Schweiz: eine Plattform für Bürgerbeteiligung für Gemeinden und Büroautomatisierung für KMU (Entwürfe ja, automatischer Versand nein: Was den Betrieb verlässt, gibt ein Mensch frei). Sprache der Website: Deutsch (Schweiz).
 
-Preise (Stand 05.12.2026): Gemeinden bis 5'000 Einwohner: 4'900 Euro pro Jahr; 5'001 bis 15'000 Einwohner: 6'900 Euro pro Jahr; über 15'000 Einwohner: Preis auf Anfrage. Unternehmen: Bausteine: Preis nach Aufwand, Richtwert auf Anfrage. Pakete (Mahnwesen, Anfragen, Service-Erinnerungen) ab CHF 2'400 Einrichtung und ab CHF 190 pro Monat, Mindestlaufzeit 3 Monate, danach monatlich kündbar. Auftragserfassung: Einrichtung ab CHF 7'500, Betrieb ab CHF 490 pro Monat (bis 20 Aufträge pro Tag). Testlauf mit Ihren echten Bestellungen für CHF 1'900, bei Auftrag an die Einrichtung angerechnet.
+Preise (Stand 07.12.2026): Gemeinden bis 5'000 Einwohner: 4'900 Euro pro Jahr; 5'001 bis 15'000 Einwohner: 6'900 Euro pro Jahr; über 15'000 Einwohner: Preis auf Anfrage. Unternehmen: Bausteine: Preis nach Aufwand, Richtwert auf Anfrage. Pakete (Mahnwesen, Anfragen, Wartung und Service, Unterlagen einfordern, Offerten nachfassen) ab CHF 1'500 Einrichtung und ab CHF 120 pro Monat, Mindestlaufzeit 3 Monate, danach monatlich kündbar. Auftragserfassung: Einrichtung ab CHF 7'500, Betrieb ab CHF 490 pro Monat (bis 20 Aufträge pro Tag). Testlauf mit Ihren echten Bestellungen für CHF 1'900, bei Auftrag an die Einrichtung angerechnet.
 
 ## Hauptseiten
 
@@ -14,9 +14,11 @@ Preise (Stand 05.12.2026): Gemeinden bis 5'000 Einwohner: 4'900 Euro pro Jahr; 5
 
 ## Pakete für Unternehmen
 
-- [Paket Mahnwesen](https://meyssens.ch/mahnwesen/): QR-Rechnung, Erinnerung, Mahnstufen und Zahlungsabgleich: Offene Rechnungen werden bezahlt, ohne dass Sie nachführen.
+- [Paket Mahnwesen](https://meyssens.ch/mahnwesen/): Erinnerung, Mahnstufen, Zahlungsabgleich und Nachfassen bei offenen Offerten; für Bau und Handwerk mit Fristenwache für das Bauhandwerkerpfandrecht.
 - [Paket Anfragen](https://meyssens.ch/anfragen/): Anfrage beantworten in Minuten, Nachfassen und Terminbuchung: Interessenten erhalten rasch eine Antwort und einen Termin.
-- [Paket Service-Erinnerungen](https://meyssens.ch/garage/): Service, Reifenwechsel und MFK: Kundinnen und Kunden werden rechtzeitig erinnert und buchen den Termin.
+- [Paket Wartung und Service](https://meyssens.ch/wartung-service/): Erinnerung an Wartung und Service mit Terminvorschlag, Reaktivierung und Bewertungsbitte: jede Nachricht als Entwurf zur Freigabe.
+- [Paket Unterlagen einfordern](https://meyssens.ch/unterlagen-einfordern/): Fehlende Unterlagen pro Mandant erkennen, freundlich anfordern und nachfassen, bis das Dossier vollständig ist.
+- [Paket Offerten nachfassen](https://meyssens.ch/offerten-nachfassen/): Offene Offerten im Blick behalten und freundlich nachfragen, höchstens zweimal.
 - [Auftragserfassung](https://meyssens.ch/auftragserfassung/): Die Auftragserfassung liest Bestellungen aus E-Mails und PDF, gleicht sie mit Ihren Stammdaten ab und übergibt sie nach Freigabe durch Ihr Team als Verkaufsauftrag an Abacus (REST-Schnittstelle) oder als CSV an Ihr ERP. Unklares wird markiert, nichts wird geraten. Heute ist sie ein Prototyp, erprobt mit erfundenen Bestellungen.
 
 ## Branchen
@@ -29,6 +31,7 @@ Preise (Stand 05.12.2026): Gemeinden bis 5'000 Einwohner: 4'900 Euro pro Jahr; 5
 - [Treuhandbüros](https://meyssens.ch/branchen/treuhaender/): Digitale Werkzeuge für Treuhandbüros: Mandantenanfragen ordnen, wiederkehrende Fragen beantworten und Mandanten informieren, mit Blick auf Vertraulichkeit.
 - [Hotels und Gastronomie](https://meyssens.ch/branchen/hotels-gastronomie/): Digitale Werkzeuge für Hotels und Gastronomie: Gästefragen beantworten, Anfragen per E-Mail ordnen und Stammgäste per Newsletter informieren.
 - [Garagen](https://meyssens.ch/branchen/garagen/): Digitale Abläufe für Garagen: Zusatzarbeiten freigeben lassen, MFK-Termine koordinieren und den Reifenwechsel planen.
+- [Sanitär und Heizung](https://meyssens.ch/branchen/sanitaer-heizung/): Digitale Abläufe für Sanitär- und Heizungsbetriebe: fällige Wartungen erkennen, Kundinnen und Kunden mit Terminvorschlag erinnern, jede Nachricht freigeben.
 - [Transport und Logistik](https://meyssens.ch/branchen/transport-logistik/): Digitale Abläufe für Transportbetriebe: Downloads der Fahrtschreiber überwachen und die Aufstellung nach ARV vorbereiten.
 - [Detailhandel](https://meyssens.ch/branchen/detailhandel/): Digitale Abläufe für Läden und Onlineshops: Tagesabschluss über alle Zahlungsarten abgleichen und Retouren vorbereiten.
 - [Gartenbau](https://meyssens.ch/branchen/gartenbau/): Digitale Abläufe für Gartenbau und Landschaftsbau: Schlechtwetterentschädigung vorbereiten, Fristen und Nachweise im Blick.

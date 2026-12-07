@@ -16,16 +16,16 @@
  },
  "meta": {
   "fr": {
-   "title": "Bureaux d'architecture : répondre vite aux maîtres d'ouvrage | Meyssens",
-   "desc": "Les demandes de maîtres d'ouvrage et de prospects reçoivent en quelques minutes un projet de réponse, la relance et la prise de rendez-vous sont préparées. Vous validez. Mise en place dès CHF 4'500."
+   "title": "Bureaux d'architecture : relance des offres | Meyssens",
+   "desc": "Vous voyez quelles offres d'honoraires sont en suspens, et de courtes relances sont préparées en brouillon. Vous validez chaque message. Mise en place dès CHF 1'500."
   },
   "it": {
-   "title": "Studi di architettura: rispondere in fretta ai committenti | Meyssens",
-   "desc": "Le richieste di committenti e interessati ricevono in pochi minuti una bozza di risposta, sollecito e prenotazione dell'appuntamento sono preparati. Lei approva. Configurazione da CHF 4'500."
+   "title": "Studi di architettura: sollecito delle offerte | Meyssens",
+   "desc": "Lei vede quali offerte d'onorario sono aperte, e brevi solleciti sono preparati come bozza. Lei approva ogni messaggio. Configurazione da CHF 1'500."
   },
   "en": {
-   "title": "Architecture practices: answer client enquiries quickly | Meyssens",
-   "desc": "Enquiries from clients and prospects get a draft reply within minutes, with follow-ups and self-service booking prepared. You approve. Setup from CHF 4,500."
+   "title": "Architecture practices: quote follow-up | Meyssens",
+   "desc": "You see which fee proposals are still open, and short follow-ups are prepared as drafts. You approve every message. Setup from CHF 1,500."
   }
  },
  "name": {
@@ -41,79 +41,79 @@
   "en": "For architecture and planning practices"
  },
  "h1": {
-  "de": "Anfragen von Bauherrschaften sind rasch beantwortet, auch mitten in der Projektarbeit.",
-  "fr": "Les demandes des maîtres d'ouvrage reçoivent vite une réponse, même en plein travail de projet.",
-  "it": "Le richieste dei committenti ricevono subito risposta, anche nel pieno del lavoro di progetto.",
-  "en": "Client enquiries are answered quickly, even in the middle of project work."
+  "de": "Ihre Honorarofferten bleiben nicht unbeantwortet liegen.",
+  "fr": "Vos offres d'honoraires ne restent pas sans réponse.",
+  "it": "Le sue offerte d'onorario non restano senza risposta.",
+  "en": "Your fee proposals are not left sitting without an answer."
  },
  "nutzen": {
-  "de": "Für jede Anfrage liegt rasch ein Antwortentwurf mit Ihren Angaben bereit, Interessenten buchen das Erstgespräch selbst. Die Projektleitung liest jede Antwort vorher und versendet selbst.",
-  "fr": "Pour chaque demande, un projet de réponse avec vos indications est vite prêt, et les prospects réservent eux-mêmes le premier entretien. La direction de projet lit chaque réponse avant et l'envoie elle-même.",
-  "it": "Per ogni richiesta è subito pronta una bozza di risposta con le sue indicazioni, e gli interessati prenotano da soli il primo colloquio. La direzione del progetto legge prima ogni risposta e la invia di persona.",
-  "en": "Each enquiry quickly gets a draft reply with your details, and prospects book the first meeting themselves. The project lead reads every reply beforehand and sends it personally."
+  "de": "Sie sehen, welche Offerten offen sind, und kurze Nachfragen sind vorbereitet. Sie geben jede Nachricht frei.",
+  "fr": "Vous voyez quelles offres sont en suspens, et de courtes relances sont préparées. Vous validez chaque message.",
+  "it": "Lei vede quali offerte sono aperte, e brevi solleciti sono preparati. Lei approva ogni messaggio.",
+  "en": "You see which quotes are still open, and short follow-ups are prepared. You approve every message."
  },
  "fluss": {
   "aria": {
-   "de": "Beispiel mit erfundenen Daten: Andrea Muster fragt nach einem Umbau, ein Antwortentwurf mit Unterlagenliste und freien Terminen wird vorbereitet, Sie passen ihn an und senden, und das Erstgespräch ist am Mittwoch, 14.00 Uhr, gebucht.",
-   "fr": "Exemple avec des données fictives : Andrea Muster demande des informations pour une transformation, un projet de réponse avec une liste de documents et des créneaux libres est préparé, vous l'adaptez et l'envoyez, et le premier entretien est réservé mercredi à 14 h.",
-   "it": "Esempio con dati inventati: Andrea Muster chiede informazioni per una ristrutturazione, viene preparata una bozza di risposta con elenco dei documenti e appuntamenti liberi, Lei la adatta e la invia, e il primo colloquio è prenotato mercoledì alle 14.00.",
-   "en": "Example with made-up data: Andrea Muster asks about a conversion, a draft reply with a document list and free slots is prepared, you adjust it and send it, and the first meeting is booked for Wednesday at 14.00."
+   "de": "Beispiel mit erfundenen Daten: Die Honorarofferte für den Umbau Musterweg 5 ist seit 7 Tagen offen, eine kurze Nachfrage wird als Entwurf vorbereitet, Sie geben sie frei, und die Bauherrschaft antwortet mit einem Terminvorschlag.",
+   "fr": "Exemple avec des données fictives : l'offre d'honoraires pour la transformation Musterweg 5 est en suspens depuis 7 jours, une courte relance est préparée en brouillon, vous la validez, et le maître d'ouvrage répond en proposant une date.",
+   "it": "Esempio con dati inventati: l'offerta d'onorario per la ristrutturazione Musterweg 5 è aperta da 7 giorni, viene preparato come bozza un breve sollecito, Lei lo approva, e il committente risponde proponendo un appuntamento.",
+   "en": "Example with made-up data: the fee proposal for the Musterweg 5 conversion has been open for 7 days, a short follow-up is prepared as a draft, you approve it, and the client replies suggesting a meeting date."
   },
   "schritte": [
    {
     "titel": {
-     "de": "Anfrage",
-     "fr": "Demande",
-     "it": "Richiesta",
-     "en": "Enquiry"
+     "de": "Offen",
+     "fr": "En suspens",
+     "it": "Aperta",
+     "en": "Open"
     },
     "text": {
-     "de": "Andrea Muster: «Wir planen einen Umbau. Haben Sie Zeit?»",
-     "fr": "Andrea Muster : « Nous prévoyons une transformation. Avez-vous le temps ? »",
-     "it": "Andrea Muster: «Pensiamo a una ristrutturazione. Ha tempo?»",
-     "en": "Andrea Muster: “We’re planning a conversion. Do you have time?”"
+     "de": "Honorarofferte Umbau Musterweg 5, seit 7 Tagen offen",
+     "fr": "Offre d'honoraires Musterweg 5, en suspens depuis 7 jours",
+     "it": "Offerta d'onorario Musterweg 5, aperta da 7 giorni",
+     "en": "Fee proposal, Musterweg 5 conversion, open 7 days"
     }
    },
    {
     "titel": {
-     "de": "Antwort vorbereitet",
-     "fr": "Réponse préparée",
-     "it": "Risposta preparata",
-     "en": "Reply prepared"
+     "de": "Nachfrage vorbereitet",
+     "fr": "Relance préparée",
+     "it": "Sollecito preparato",
+     "en": "Follow-up prepared"
     },
     "text": {
-     "de": "Entwurf mit Ablauf, Unterlagenliste und freien Terminen",
-     "fr": "Projet avec déroulement, liste de documents et créneaux",
-     "it": "Bozza con procedura, elenco documenti e appuntamenti",
-     "en": "Draft with the process, a document list and free slots"
+     "de": "Kurze, persönliche Nachfrage als Entwurf",
+     "fr": "Courte relance personnelle en brouillon",
+     "it": "Breve sollecito personale come bozza",
+     "en": "Short, personal follow-up as a draft"
     }
    },
    {
     "titel": {
-     "de": "Sie passen an",
-     "fr": "Vous adaptez",
-     "it": "Lei adatta",
-     "en": "You adjust it"
+     "de": "Sie geben frei",
+     "fr": "Vous validez",
+     "it": "Lei approva",
+     "en": "You approve"
     },
     "text": {
-     "de": "Ein persönlicher Satz dazu, dann senden Sie",
-     "fr": "Une phrase personnelle, puis vous envoyez",
-     "it": "Una frase personale, poi Lei invia",
-     "en": "One personal sentence, then you send it"
+     "de": "Kurz lesen, dann senden",
+     "fr": "Une lecture rapide, puis vous envoyez",
+     "it": "Una lettura veloce, poi Lei invia",
+     "en": "A quick read, then you send it"
     }
    },
    {
     "titel": {
-     "de": "Termin gebucht",
-     "fr": "Rendez-vous réservé",
-     "it": "Appuntamento prenotato",
-     "en": "Meeting booked"
+     "de": "Antwort",
+     "fr": "Réponse",
+     "it": "Risposta",
+     "en": "Reply"
     },
     "text": {
-     "de": "Erstgespräch Mittwoch, 14.00 Uhr, steht im Kalender",
-     "fr": "Premier entretien mercredi, 14 h, inscrit à l'agenda",
-     "it": "Primo colloquio mercoledì, ore 14.00, in agenda",
-     "en": "First meeting Wednesday, 14.00, in your calendar"
+     "de": "Bauherrschaft antwortet mit Terminvorschlag",
+     "fr": "Le maître d'ouvrage répond en proposant une date",
+     "it": "Il committente risponde proponendo una data",
+     "en": "The client replies suggesting a meeting date"
     }
    }
   ]
@@ -121,94 +121,88 @@
  "karten": [
   {
    "titel": {
-    "de": "Keine Anfrage bleibt liegen",
-    "fr": "Aucune demande en attente",
-    "it": "Nessuna richiesta dimenticata",
-    "en": "No enquiry left waiting"
+    "de": "Offene Offerten im Blick",
+    "fr": "Les offres en suspens en vue",
+    "it": "Le offerte aperte sott'occhio",
+    "en": "Open quotes at a glance"
    },
    "text": {
-    "de": "Anfragen aus Kontaktformular und Postfach landen an einem Ort, nach Projekt und Thema geordnet. Auch wenn eine Eingabefrist drängt, ist der Antwortentwurf rasch bereit.",
-    "fr": "Les demandes du formulaire et de la boîte mail arrivent au même endroit, classées par projet et par thème. Même quand un délai de dépôt presse, le projet de réponse est vite prêt.",
-    "it": "Le richieste dal modulo e dalla casella e-mail arrivano in un unico posto, ordinate per progetto e tema. Anche quando un termine di inoltro incalza, la bozza di risposta è subito pronta.",
-    "en": "Enquiries from the contact form and inbox land in one place, sorted by project and topic. Even when a submission deadline is pressing, the draft reply is ready quickly."
+    "de": "Sie sehen, welche Honorarofferten noch ohne Antwort sind, aus Ihrer Software (zum Beispiel als Export) oder aus dem Postfach.",
+    "fr": "Vous voyez quelles offres d'honoraires sont encore sans réponse, à partir de votre logiciel (par exemple un export) ou de la boîte mail.",
+    "it": "Lei vede quali offerte d'onorario sono ancora senza risposta, dal suo software (per esempio come esportazione) o dalla casella e-mail.",
+    "en": "You see which fee proposals have not had an answer yet, from your software (for example as an export) or from your inbox."
    }
   },
   {
    "titel": {
-    "de": "Wiederkehrende Fragen, fertige Bausteine",
-    "fr": "Questions récurrentes, textes prêts",
-    "it": "Domande ricorrenti, testi pronti",
-    "en": "Recurring questions, ready-made text"
+    "de": "Nachfragen, ohne aufdringlich zu sein",
+    "fr": "Relancer sans insister",
+    "it": "Sollecitare senza insistere",
+    "en": "Follow up without being pushy"
    },
    "text": {
-    "de": "Fragen etwa zu den Unterlagen für die Baueingabe beantwortet ein Entwurf aus Ihren freigegebenen Textbausteinen. Fragen zu Vertrag und Verantwortung beantworten Sie persönlich.",
-    "fr": "Les questions, par exemple sur les documents pour la demande de permis, reçoivent un projet tiré de vos textes validés. Les questions de contrat et de responsabilité, vous y répondez personnellement.",
-    "it": "Alle domande, per esempio sui documenti per la domanda di costruzione, risponde una bozza basata sui suoi testi approvati. Alle domande su contratto e responsabilità risponde Lei di persona.",
-    "en": "Questions such as which documents the building application needs get a draft from your approved text blocks. Questions about contract and responsibility you answer personally."
-   },
-   "fachwort": {
-    "de": "Baueingabe: das Baugesuch mit Plänen und Unterlagen, das bei der Behörde eingereicht wird.",
-    "fr": "Demande de permis (Baueingabe) : la demande de permis de construire avec plans et documents, déposée auprès de l'autorité.",
-    "it": "Domanda di costruzione (Baueingabe): la domanda con piani e documenti presentata all'autorità.",
-    "en": "Building application (Baueingabe): the planning application with drawings and documents, submitted to the authority."
+    "de": "Nach 7 und nach 14 Tagen liegt eine kurze Nachfrage im Ton bereit, den Sie festlegen, höchstens zweimal. Bei Antwort, Auftrag oder Absage hört das Nachfassen auf.",
+    "fr": "Après 7 et après 14 jours, une courte relance est prête, sur le ton que vous fixez, deux fois au plus. En cas de réponse, de mandat ou de refus, les relances s'arrêtent.",
+    "it": "Dopo 7 e dopo 14 giorni è pronto un breve sollecito, nel tono che stabilisce Lei, al massimo due volte. In caso di risposta, incarico o rifiuto i solleciti si fermano.",
+    "en": "After 7 and after 14 days a short follow-up is ready, in the tone you set, twice at most. Once there is a reply, an order or a refusal, the follow-ups stop."
    }
   },
   {
    "titel": {
     "de": "Sie behalten das letzte Wort",
     "fr": "Vous gardez le dernier mot",
-    "it": "L'ultima parola resta sua",
-    "en": "You keep the final say"
+    "it": "L'ultima parola è sua",
+    "en": "You have the final say"
    },
    "text": {
-    "de": "Jede Antwort liegt zuerst als Entwurf bereit. Die Projektleitung prüft und versendet selbst. Ihre Fachsoftware bleibt, wie sie ist.",
-    "fr": "Chaque réponse est d'abord prête sous forme de brouillon. La direction de projet vérifie et envoie elle-même. Votre logiciel métier reste tel quel.",
-    "it": "Ogni risposta è prima pronta come bozza. La direzione del progetto verifica e invia di persona. Il suo software specialistico resta com'è.",
-    "en": "Every reply is ready as a draft first. The project lead checks it and sends it personally. Your specialist software stays as it is."
+    "de": "Jede Nachfrage liegt zuerst als Entwurf bereit, Sie geben frei. Ihre Fachsoftware bleibt, wie sie ist.",
+    "fr": "Chaque relance est d'abord prête en brouillon, vous la validez. Votre logiciel métier reste tel quel.",
+    "it": "Ogni sollecito è prima pronto come bozza, Lei lo approva. Il suo software specialistico resta com'è.",
+    "en": "Every follow-up is a draft first, and you approve it. Your specialist software stays as it is."
    }
   }
  ],
  "ablaeufe": [
   {
-   "id": "anfrage-erstgespraech",
+   "id": "offerten-nachfassen",
    "paket": true,
    "titel": {
-    "de": "Anfrage: Antwort und Erstgespräch",
-    "fr": "Demande : réponse et premier entretien",
-    "it": "Richiesta: risposta e primo colloquio",
-    "en": "Enquiry: reply and first meeting"
+    "de": "Honorarofferten freundlich nachfassen",
+    "fr": "Relancer aimablement les offres d'honoraires",
+    "it": "Sollecitare cortesemente le offerte d'onorario",
+    "en": "Follow up on fee proposals politely"
    },
    "schritte": [
     {
-     "de": "Anfragen aus Formular und Postfach, nach Projekt und Thema geordnet",
-     "fr": "Demandes du formulaire et de la boîte mail, classées par projet et thème",
-     "it": "Richieste dal modulo e dalla casella e-mail, ordinate per progetto e tema",
-     "en": "Enquiries from the form and inbox, sorted by project and topic"
+     "de": "Offene Offerten aus dem Software-Export oder dem Postfach",
+     "fr": "Offres en suspens tirées de l'export du logiciel ou de la boîte mail",
+     "it": "Offerte aperte dall'esportazione del software o dalla casella e-mail",
+     "en": "Open quotes from a software export or the inbox"
     },
     {
-     "de": "Antwortentwurf mit Ihren Textbausteinen, Unterlagen und freien Terminen",
-     "fr": "Projet de réponse avec vos textes, documents et créneaux libres",
-     "it": "Bozza di risposta con i suoi testi, documenti e appuntamenti liberi",
-     "en": "Draft reply with your text blocks, documents and free slots"
+     "de": "Nach 7 und nach 14 Tagen eine kurze Nachfrage als Entwurf",
+     "fr": "Après 7 et 14 jours, une courte relance en brouillon",
+     "it": "Dopo 7 e 14 giorni un breve sollecito come bozza",
+     "en": "After 7 and 14 days, a short follow-up as a draft"
     },
     {
-     "de": "Die Projektleitung prüft, ergänzt und sendet selbst",
-     "fr": "La direction de projet vérifie, complète et envoie elle-même",
-     "it": "La direzione del progetto verifica, completa e invia di persona",
-     "en": "The project lead checks, adds to it and sends it personally"
+     "de": "Sie prüfen den Text und geben frei, höchstens zweimal",
+     "fr": "Vous vérifiez le texte et validez, deux fois au plus",
+     "it": "Lei controlla il testo e approva, al massimo due volte",
+     "en": "You check the text and approve it, twice at most"
     },
     {
-     "de": "Interessent bucht selbst; ohne Antwort liegt ein Nachfassen bereit",
-     "fr": "Le prospect réserve ; sans réponse, une relance est prête",
-     "it": "L'interessato prenota; senza risposta è pronto un sollecito",
-     "en": "The prospect books; if no reply comes, a follow-up is ready"
+     "de": "Bei Antwort, Auftrag oder Absage hört das Nachfassen auf",
+     "fr": "En cas de réponse, mandat ou refus, les relances s'arrêtent",
+     "it": "Con risposta, incarico o rifiuto i solleciti si fermano",
+     "en": "A reply, order or refusal stops the follow-ups"
     }
    ],
    "beispiel": {
-    "de": "Beispiel AG fragt nach einem Anbau, nach 3 Tagen ohne Antwort liegt das Nachfassen bereit, das Erstgespräch ist am Mittwoch, 14.00 Uhr, gebucht.",
-    "fr": "Beispiel AG demande des informations pour une annexe ; après 3 jours sans réponse, la relance est prête, et le premier entretien est réservé mercredi à 14 h.",
-    "it": "La Beispiel AG chiede informazioni per un ampliamento; dopo 3 giorni senza risposta è pronto il sollecito, e il primo colloquio è prenotato mercoledì alle 14.00.",
-    "en": "Beispiel AG asks about an extension; after 3 days without a reply the follow-up is ready, and the first meeting is booked for Wednesday at 14.00."
+    "de": "Honorarofferte Anbau Beispiel AG: nach 7 Tagen erste Nachfrage gesendet, am 10. Tag kommt der Auftrag, die zweite Nachfrage entfällt.",
+    "fr": "Offre d'honoraires agrandissement Beispiel AG : première relance envoyée après 7 jours, le mandat arrive le 10e jour, la deuxième relance tombe.",
+    "it": "Offerta d'onorario ampliamento Beispiel AG: primo sollecito inviato dopo 7 giorni, il 10° giorno arriva l'incarico, il secondo sollecito non parte.",
+    "en": "Fee proposal for the Beispiel AG extension: first follow-up sent after 7 days, the order arrives on day 10, so the second follow-up is dropped."
    }
   },
   {
@@ -298,58 +292,58 @@
  "paket_leistungen": [
   {
    "titel": {
-    "de": "Anfragen sammeln",
-    "fr": "Regrouper les demandes",
-    "it": "Raccogliere le richieste",
-    "en": "Collect enquiries"
+    "de": "Übersicht",
+    "fr": "Vue d'ensemble",
+    "it": "Panoramica",
+    "en": "Overview"
    },
    "text": {
-    "de": "Anfragen aus Kontaktformular und Postfach an einem Ort, nach Projekt und Thema sortiert.",
-    "fr": "Les demandes du formulaire et de la boîte mail au même endroit, triées par projet et thème.",
-    "it": "Le richieste dal modulo e dalla casella e-mail in un unico posto, ordinate per progetto e tema.",
-    "en": "Enquiries from the contact form and inbox in one place, sorted by project and topic."
+    "de": "Offene Honorarofferten aus Ihrer Software (zum Beispiel als Export) oder aus dem Postfach.",
+    "fr": "Les offres d'honoraires en suspens, tirées de votre logiciel (par exemple un export) ou de la boîte mail.",
+    "it": "Le offerte d'onorario aperte, dal suo software (per esempio come esportazione) o dalla casella e-mail.",
+    "en": "Open fee proposals from your software (for example as an export) or from your inbox."
    }
   },
   {
    "titel": {
-    "de": "Antwort in Minuten",
-    "fr": "Réponse en quelques minutes",
-    "it": "Risposta in pochi minuti",
-    "en": "Reply within minutes"
-   },
-   "text": {
-    "de": "Entwurf mit Ihren Leistungen, Textbausteinen und Unterlagenlisten, bereit zur Freigabe.",
-    "fr": "Brouillon avec vos prestations, vos textes et vos listes de documents, prêt à valider.",
-    "it": "Bozza con le sue prestazioni, i testi e gli elenchi dei documenti, pronta da approvare.",
-    "en": "Draft with your services, text blocks and document lists, ready for approval."
-   }
-  },
-  {
-   "titel": {
-    "de": "Nachfassen",
+    "de": "Nachfrage",
     "fr": "Relance",
     "it": "Sollecito",
     "en": "Follow-up"
    },
    "text": {
-    "de": "Freundliches Nachfassen nach Tagen, die Sie festlegen, als Entwurf.",
-    "fr": "Relance aimable après le nombre de jours que vous fixez, sous forme de brouillon.",
-    "it": "Cortese sollecito dopo i giorni che stabilisce Lei, come bozza.",
-    "en": "A friendly follow-up after the number of days you set, as a draft."
+    "de": "Nach 7 und nach 14 Tagen, höchstens zweimal, als Entwurf zur Freigabe; Abstände nach Ihrem Wunsch.",
+    "fr": "Après 7 et après 14 jours, deux fois au plus, en brouillon à valider ; intervalles selon votre souhait.",
+    "it": "Dopo 7 e dopo 14 giorni, al massimo due volte, come bozza da approvare; intervalli a sua scelta.",
+    "en": "After 7 and after 14 days, twice at most, as a draft for approval; intervals as you wish."
    }
   },
   {
    "titel": {
-    "de": "Terminbuchung",
-    "fr": "Prise de rendez-vous",
-    "it": "Prenotazione",
-    "en": "Booking"
+    "de": "Stopp",
+    "fr": "Arrêt",
+    "it": "Stop",
+    "en": "Stop"
    },
    "text": {
-    "de": "Interessenten buchen das Erstgespräch selbst, aus den freien Terminen in Ihrem Kalender.",
-    "fr": "Les prospects réservent eux-mêmes le premier entretien parmi les créneaux libres de votre agenda.",
-    "it": "Gli interessati prenotano da soli il primo colloquio, tra gli appuntamenti liberi della sua agenda.",
-    "en": "Prospects book the first meeting themselves from the free slots in your calendar."
+    "de": "Bei Antwort, Auftrag oder Absage hört das Nachfassen auf.",
+    "fr": "En cas de réponse, de mandat ou de refus, les relances s'arrêtent.",
+    "it": "In caso di risposta, incarico o rifiuto i solleciti si fermano.",
+    "en": "A reply, an order or a refusal stops the follow-ups."
+   }
+  },
+  {
+   "titel": {
+    "de": "Monatsübersicht",
+    "fr": "Bilan mensuel",
+    "it": "Riepilogo mensile",
+    "en": "Monthly overview"
+   },
+   "text": {
+    "de": "Offen, angenommen, abgesagt: Ihre Offerten auf einen Blick.",
+    "fr": "En suspens, acceptées, refusées : vos offres d'un coup d'œil.",
+    "it": "Aperte, accettate, rifiutate: le sue offerte a colpo d'occhio.",
+    "en": "Open, accepted, declined: your quotes at a glance."
    }
   }
  ],
@@ -360,10 +354,10 @@
   "en": "The package for your architecture practice"
  },
  "paket_name": {
-  "de": "Anfragen",
-  "fr": "Demandes",
-  "it": "Richieste",
-  "en": "Enquiries"
+  "de": "Offerten nachfassen",
+  "fr": "Relance des offres",
+  "it": "Sollecito delle offerte",
+  "en": "Quote follow-up"
  },
  "paket_link": {
   "de": "Paket im Detail ansehen",
@@ -378,10 +372,10 @@
   "en": "An architecture practice can automate three tasks above all: recording time by SIA phase, with interim invoices drafted from it, drafts of fee proposals and meeting minutes, and a tender radar for suitable public contracts. The project lead checks every draft and sends it personally. For public contracts the deadline in the tender always applies, and a federal contract award can only be challenged within 20 days, with no suspension of time limits (Art. 56 PPA)."
  },
  "preis_text": {
-  "de_quelle": "Passendes Paket «Anfragen», als Ergänzung zu Ihrer Fachsoftware: Antwort in Minuten, Terminbuchung durch die Interessenten selbst und Nachfassen bei offenen Anfragen, jeweils als Entwurf zur Freigabe. Einrichtung ab CHF 4'500, Betrieb ab CHF 390 pro Monat, Mindestlaufzeit 3 Monate, danach monatlich kündbar. Weitere Bausteine nach Aufwand, Richtwert auf Anfrage.",
-  "fr": "Forfait adapté « Demandes », en complément de votre logiciel métier : réponse en quelques minutes, prise de rendez-vous par les prospects eux-mêmes et relance des demandes en suspens, à chaque fois sous forme de brouillon à valider. Mise en place dès %(einr)s, exploitation dès %(monat)s par mois, durée minimale de 3 mois, puis résiliable chaque mois. Autres modules selon l'effort, estimation sur demande.",
-  "it": "Pacchetto adatto «Richieste», a complemento del suo software specialistico: risposta in pochi minuti, prenotazione dell'appuntamento da parte degli interessati stessi e sollecito delle richieste aperte, sempre come bozza da approvare. Configurazione da %(einr)s, esercizio da %(monat)s al mese, durata minima 3 mesi, poi disdicibile ogni mese. Altri moduli secondo l'impegno, valore indicativo su richiesta.",
-  "en": "Suitable package “Enquiries”, as an addition to your specialist software: a reply within minutes, booking by prospects themselves and follow-up on open enquiries, each as a draft for approval. Setup from %(einr)s, running costs from %(monat)s per month, minimum term 3 months, then cancellable monthly. Other building blocks priced by effort, guide price on request."
+  "de_quelle": "Passendes Paket «Offerten nachfassen», damit keine Offerte liegen bleibt: offene Offerten im Blick und höchstens zwei kurze Nachfragen, jede als Entwurf zur Freigabe. Einrichtung ab CHF 1'500, Betrieb ab CHF 120 pro Monat, Mindestlaufzeit 3 Monate, danach monatlich kündbar. Testlauf 4 Wochen für CHF 600, bei Auftrag an die Einrichtung angerechnet. Weitere Bausteine nach Aufwand, Richtwert auf Anfrage.",
+  "fr": "Forfait adapté « Relance des offres », pour qu'aucune offre ne reste en suspens : les offres en suspens en vue et deux courtes relances au plus, chacune sous forme de brouillon à valider. Mise en place dès %(einr)s, exploitation dès %(monat)s par mois, durée minimale de 3 mois, puis résiliable chaque mois. Essai de 4 semaines pour CHF 600, déduit de la mise en place en cas de commande. Autres modules selon l'effort, estimation sur demande.",
+  "it": "Pacchetto adatto «Sollecito delle offerte», perché nessuna offerta resti in sospeso: le offerte aperte sott'occhio e al massimo due brevi solleciti, ognuno come bozza da approvare. Configurazione da %(einr)s, esercizio da %(monat)s al mese, durata minima 3 mesi, poi disdicibile ogni mese. Prova di 4 settimane per CHF 600, in caso di incarico computata sulla configurazione. Altri moduli secondo l'impegno, valore indicativo su richiesta.",
+  "en": "Suitable package “Quote follow-up”, so that no quote is left sitting: open quotes at a glance and no more than two short follow-ups, each as a draft for approval. Setup from %(einr)s, running costs from %(monat)s per month, minimum term 3 months, then cancellable monthly. 4-week trial for CHF 600, credited against the setup if you place an order. Other building blocks priced by effort, guide price on request."
  },
  "faq": [
   {

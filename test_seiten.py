@@ -82,13 +82,17 @@ def ziel_existiert(pfad):
 
 
 seiten = {}
+weiterleitungen = {}
 for datei in sorted(ROOT.rglob("index.html")):
     if ".git" in datei.parts:
         continue
     rel = datei.parent.relative_to(ROOT)
     url = "/" if rel == Path(".") else "/%s/" % rel.as_posix()
-    parser = Seite()
     text = datei.read_text(encoding="utf-8")
+    if 'http-equiv="refresh"' in text:
+        weiterleitungen[url] = text  # alte Adressen, z. B. /garage/ -> /wartung-service/ (07.12.2026)
+        continue
+    parser = Seite()
     parser.feed(text)
     seiten[url] = (text, parser)
 
@@ -870,9 +874,31 @@ print("GEO geprüft: %d Seiten" % len(geo_seiten))
 for url, (text, _) in seiten.items():
     if re.search(r"Mindestlaufzeit (?:von )?12", text):
         fehler.append("%s: noch Mindestlaufzeit 12 Monate" % url)
-gb = seiten["/branchen/garagen/"][0]
-if "CHF 2&#x27;400" not in gb or "CHF 190" not in gb or "CHF 3&#x27;900" in gb:
-    fehler.append("/branchen/garagen/: Preis Service-Erinnerungen nicht ab CHF 2'400 / 190")
+# Preise je Paket (Auftrag Lionel 07.12.2026): überall gleich, Seite -> (Einrichtung, Monat)
+PREIS_WAECHTER = {
+    "/branchen/garagen/": ("1&#x27;500", "190"), "/branchen/sanitaer-heizung/": ("1&#x27;500", "190"), "/wartung-service/": ("1&#x27;500", "190"),
+    "/branchen/treuhaender/": ("1&#x27;500", "120"), "/unterlagen-einfordern/": ("1&#x27;500", "120"),
+    "/branchen/architekturbueros/": ("1&#x27;500", "120"), "/offerten-nachfassen/": ("1&#x27;500", "120"),
+    "/branchen/bauunternehmen/": ("3&#x27;500", "290"), "/mahnwesen/": ("3&#x27;500", "290"),
+}
+for url, (einr, monat) in PREIS_WAECHTER.items():
+    t = seiten.get(url, ("",))[0]
+    if "CHF %s" % einr not in t or "CHF %s" % monat not in t:
+        fehler.append("%s: Preis nicht ab CHF %s / %s" % (url, einr.replace("&#x27;", "'"), monat))
+# Weiterleitungen: noindex, Ziel vorhanden, nicht in der Sitemap
+for url, text in weiterleitungen.items():
+    ziel = re.search(r'content="0; url=([^"]+)"', text)
+    if 'name="robots" content="noindex' not in text or not ziel or ziel.group(1) not in seiten:
+        fehler.append("%s: Weiterleitung ohne noindex oder ohne gültiges Ziel" % url)
+    if "https://meyssens.ch%s<" % url in (ROOT / "sitemap.xml").read_text(encoding="utf-8"):
+        fehler.append("%s: Weiterleitung steht in der Sitemap" % url)
+if "/garage/" not in weiterleitungen:
+    fehler.append("/garage/: Weiterleitung auf /wartung-service/ fehlt")
+# Nicht belegte Versprechen und alter Paketname (Garagen-Prüfung 06.12.2026)
+for url, (text, _) in seiten.items():
+    for wort in ("Kilometerstand", "Werkstattplan", "Service-Erinnerungen", "CHF 2&#x27;400"):
+        if wort in text:
+            fehler.append("%s: «%s» noch vorhanden" % (url, wort.replace("&#x27;", "'")))
 if "Mindestlaufzeit 3 Monate" not in seiten["/preise/"][0]:
     fehler.append("/preise/: Mindestlaufzeit 3 Monate fehlt")
 # Kein Google Analytics, kein Cookie-Banner (06.12.2026: nur Umami, cookielos)

@@ -18,11 +18,12 @@ PAKET = {  # Zuordnung wie BRANCHEN_PAKET in build.py
     "bauunternehmen": "mahnwesen", "elektro-handwerk": "mahnwesen", "transport-logistik": "mahnwesen",
     "detailhandel": "mahnwesen", "gartenbau": "mahnwesen", "reinigung-hauswartung": "mahnwesen",
     "schreinerei-holzbau": "mahnwesen", "fitness-sport": "mahnwesen",
-    "arztpraxen": "anfragen", "zahnarztpraxen": "anfragen", "physiotherapie": "anfragen", "treuhaender": "anfragen",
-    "immobilienverwaltungen": "anfragen", "architekturbueros": "anfragen", "hotels-gastronomie": "anfragen",
-    "pflegeheime-spitex": "anfragen",
+    "arztpraxen": "anfragen", "zahnarztpraxen": "anfragen", "physiotherapie": "anfragen", "treuhaender": "unterlagen",
+    "immobilienverwaltungen": "anfragen", "architekturbueros": "offerten", "hotels-gastronomie": "anfragen",
+    "pflegeheime-spitex": "anfragen", "garagen": "wartung", "sanitaer-heizung": "wartung",
 }
-PAKETNAME = {"mahnwesen": "Mahnwesen", "anfragen": "Anfragen"}
+PAKETNAME = {"mahnwesen": "Mahnwesen", "anfragen": "Anfragen", "wartung": "Wartung und Service",
+             "unterlagen": "Unterlagen einfordern", "offerten": "Offerten nachfassen"}
 
 
 def pruefe(slug):

@@ -254,6 +254,17 @@
     {"label": "Entwurf", "titel": "Auftrag erweitert", "zeilen": [["Zustimmung", "10.42 Uhr"]]}
    ]
   },
+  "sanitaer-heizung": {
+   "titel": "Wartung rechtzeitig erinnern",
+   "text": "Bei einer Kundin ist die Wartung der Wärmepumpe fällig. Eine kurze Nachricht mit zwei Terminvorschlägen liegt als Entwurf bereit, nach Ihrer Freigabe geht sie mit Abmeldelink hinaus.",
+   "mensch": "Sie geben die Nachricht frei und tragen den bestätigten Termin ein",
+   "baustein": "",
+   "schritte": [
+    {"label": "Liste", "titel": "Wartung fällig", "zeilen": [["Anlage", "Wärmepumpe"], ["Letzte Wartung", "Oktober 2025"]]},
+    {"label": "Automatisch", "titel": "Erinnerung", "zeilen": [["Vorschlag", "Di 08.00, Do 13.00"], ["An", "Kundin, per SMS"]]},
+    {"label": "Entwurf", "titel": "Termin bestätigt", "zeilen": [["Termin", "Dienstag, 08.00 Uhr"]]}
+   ]
+  },
   "transport-logistik": {
    "titel": "Fehlenden Download melden",
    "text": "Die Fristen für das Auslesen von Fahrerkarten und Fahrtschreibern werden überwacht. Fehlt ein Download, erhält die verantwortliche Person eine Nachricht.",

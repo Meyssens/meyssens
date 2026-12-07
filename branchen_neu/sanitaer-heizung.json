@@ -1,0 +1,468 @@
+{
+ "aufbau": 2,
+ "allgemein": {
+  "b.anfrage.lead": {
+   "de": "Schreiben Sie uns, welches Programm Sie für Aufträge und Kunden nutzen und was Sie heute von Hand machen. Wir antworten per E-Mail mit einem Vorschlag und dem verbindlichen Preis. Die Anfrage ist unverbindlich.",
+   "fr": "Indiquez-nous le logiciel que vous utilisez pour les commandes et les clients, et ce que vous faites aujourd'hui à la main. Nous répondons par e-mail avec une proposition et le prix ferme. La demande est sans engagement.",
+   "it": "Ci scriva quale programma usa per ordini e clienti e cosa fa oggi a mano. Rispondiamo per e-mail con una proposta e il prezzo vincolante. La richiesta è senza impegno.",
+   "en": "Tell us which software you use for jobs and customers and what you do by hand today. We reply by e-mail with a proposal and the binding price. The enquiry is non-binding."
+  },
+  "anf.org": {
+   "de": "Betrieb",
+   "fr": "Entreprise",
+   "it": "Azienda",
+   "en": "Business"
+  }
+ },
+ "meta": {
+  "fr": {
+   "title": "Sanitaire et chauffage : rappels d'entretien | Meyssens",
+   "desc": "Les clients sous contrat d'entretien sont rappelés à temps pour l'entretien du chauffage et du chauffe-eau. Vous validez chaque message. Dès CHF 1'500."
+  },
+  "it": {
+   "title": "Sanitari e riscaldamento: manutenzione | Meyssens",
+   "desc": "I clienti con contratto di manutenzione ricevono per tempo un promemoria per la manutenzione di riscaldamento e boiler. Lei approva ogni messaggio. Da CHF 1'500."
+  },
+  "en": {
+   "title": "Plumbing and heating: maintenance reminders | Meyssens",
+   "desc": "Customers with a maintenance contract are reminded in good time about heating and boiler servicing. You approve every message. From CHF 1,500."
+  }
+ },
+ "name": {
+  "de": "Sanitär und Heizung",
+  "fr": "Sanitaire et chauffage",
+  "it": "Sanitari e riscaldamento",
+  "en": "Plumbing and heating"
+ },
+ "chip": {
+  "de": "Für Sanitär- und Heizungsbetriebe",
+  "fr": "Pour les entreprises de sanitaire et de chauffage",
+  "it": "Per le aziende di sanitari e riscaldamento",
+  "en": "For plumbing and heating businesses"
+ },
+ "h1": {
+  "de": "Ihre Wartungskunden werden rechtzeitig erinnert, ohne dass Sie eine Liste führen.",
+  "fr": "Vos clients d'entretien sont rappelés à temps, sans que vous teniez de liste.",
+  "it": "I suoi clienti in manutenzione ricevono un promemoria per tempo, senza che Lei debba tenere una lista.",
+  "en": "Your maintenance customers are reminded in good time, without you keeping a list."
+ },
+ "nutzen": {
+  "de": "Wer fällig ist, erhält eine kurze Nachricht mit zwei Terminvorschlägen. Sie sehen jede Nachricht vorher und geben sie frei.",
+  "fr": "Les clients concernés reçoivent un court message avec deux propositions de rendez-vous. Vous voyez chaque message avant l'envoi et le validez.",
+  "it": "Chi è in scadenza riceve un breve messaggio con due proposte di appuntamento. Lei vede ogni messaggio prima e lo approva.",
+  "en": "Customers who are due get a short message with two suggested appointments. You see every message beforehand and approve it."
+ },
+ "fluss": {
+  "aria": {
+   "de": "Beispiel mit erfundenen Daten: Bei der Muster AG ist die Wartung der Wärmepumpe fällig, eine Erinnerung mit zwei Terminvorschlägen wird vorbereitet, Sie prüfen den Entwurf, und der Termin am Dienstag, 08.00 Uhr, ist bestätigt.",
+   "fr": "Exemple avec des données fictives : l'entretien de la pompe à chaleur de Muster SA est à faire, un rappel avec deux propositions de rendez-vous est préparé, vous relisez le brouillon, et le rendez-vous de mardi à 8 h 00 est confirmé.",
+   "it": "Esempio con dati inventati: per la Muster SA è in scadenza la manutenzione della pompa di calore, viene preparato un promemoria con due proposte di appuntamento, Lei controlla la bozza e l'appuntamento di martedì alle 8.00 è confermato.",
+   "en": "Example with made-up data: the heat pump at Muster Ltd is due for maintenance, a reminder with two suggested slots is prepared, you check the draft, and the appointment on Tuesday at 8.00 is confirmed."
+  },
+  "schritte": [
+   {
+    "titel": {
+     "de": "Wartung fällig",
+     "fr": "Entretien à faire",
+     "it": "Manutenzione in scadenza",
+     "en": "Maintenance due"
+    },
+    "text": {
+     "de": "Muster AG, Wärmepumpe: letzte Wartung Oktober 2025",
+     "fr": "Muster SA, pompe à chaleur : dernier entretien en octobre 2025",
+     "it": "Muster SA, pompa di calore: ultima manutenzione ottobre 2025",
+     "en": "Muster Ltd, heat pump: last serviced October 2025"
+    }
+   },
+   {
+    "titel": {
+     "de": "Erinnerung vorbereitet",
+     "fr": "Rappel préparé",
+     "it": "Promemoria preparato",
+     "en": "Reminder prepared"
+    },
+    "text": {
+     "de": "Passt Dienstag, 08.00 Uhr, oder Donnerstag, 13.00 Uhr?",
+     "fr": "Mardi à 8 h 00 ou jeudi à 13 h 00, cela vous convient ?",
+     "it": "Le va bene martedì alle 8.00 o giovedì alle 13.00?",
+     "en": "Does Tuesday at 8.00 or Thursday at 13.00 suit you?"
+    }
+   },
+   {
+    "titel": {
+     "de": "Entwurf geprüft",
+     "fr": "Brouillon relu",
+     "it": "Bozza controllata",
+     "en": "Draft checked"
+    },
+    "text": {
+     "de": "Sie lesen kurz drüber, ein Klick genügt",
+     "fr": "Vous relisez rapidement, un clic suffit",
+     "it": "Una rapida lettura, basta un clic",
+     "en": "A quick read, one click is enough"
+    }
+   },
+   {
+    "titel": {
+     "de": "Termin bestätigt",
+     "fr": "Rendez-vous confirmé",
+     "it": "Appuntamento confermato",
+     "en": "Appointment confirmed"
+    },
+    "text": {
+     "de": "Dienstag, 08.00 Uhr, Sie tragen ihn ein",
+     "fr": "Mardi, 8 h 00, vous l'inscrivez",
+     "it": "Martedì, ore 8.00, Lei lo registra",
+     "en": "Tuesday, 8.00, you enter it"
+    }
+   }
+  ]
+ },
+ "karten": [
+  {
+   "titel": {
+    "de": "Keine Liste mehr führen",
+    "fr": "Plus de liste à tenir",
+    "it": "Niente più liste da tenere",
+    "en": "No more list to keep"
+   },
+   "text": {
+    "de": "Wer fällig ist, ergibt sich aus Ihrer Kunden- oder Anlagenliste und den Intervallen, die Sie festlegen. Niemand muss mehr nachsehen.",
+    "fr": "Qui est concerné ressort de votre liste de clients ou d'installations et des intervalles que vous fixez. Personne ne doit plus vérifier.",
+    "it": "Chi è in scadenza risulta dalla sua lista di clienti o impianti e dagli intervalli che Lei stabilisce. Nessuno deve più controllare.",
+    "en": "Who is due comes from your customer or system list and the intervals you set. Nobody has to look it up any more."
+   }
+  },
+  {
+   "titel": {
+    "de": "Weniger Telefon",
+    "fr": "Moins de téléphone",
+    "it": "Meno telefonate",
+    "en": "Fewer phone calls"
+   },
+   "text": {
+    "de": "Statt jeden Kunden anzurufen, erhalten alle Fälligen eine kurze Nachricht per SMS oder E-Mail. Antworten werden dem richtigen Kunden zugeordnet.",
+    "fr": "Au lieu d'appeler chaque client, tous ceux qui sont concernés reçoivent un court message par SMS ou e-mail. Les réponses sont attribuées au bon client.",
+    "it": "Invece di chiamare ogni cliente, tutti quelli in scadenza ricevono un breve messaggio via SMS o e-mail. Le risposte vengono assegnate al cliente giusto.",
+    "en": "Instead of calling each customer, everyone who is due gets a short text or e-mail. Replies are matched to the right customer."
+   }
+  },
+  {
+   "titel": {
+    "de": "Nichts geht ohne Sie raus",
+    "fr": "Rien ne part sans vous",
+    "it": "Nulla parte senza di Lei",
+    "en": "Nothing goes out without you"
+   },
+   "text": {
+    "de": "Jede Nachricht liegt zuerst als Entwurf bereit und enthält einen Abmeldelink. Erst wenn Sie freigeben, geht sie hinaus. Ihr Programm bleibt, wie es ist.",
+    "fr": "Chaque message est d'abord prêt sous forme de brouillon et contient un lien de désinscription. Il ne part que lorsque vous le validez. Votre logiciel reste tel quel.",
+    "it": "Ogni messaggio è prima pronto come bozza e contiene un link per disiscriversi. Parte solo quando Lei lo approva. Il suo programma resta com'è.",
+    "en": "Every message is ready as a draft first and contains an unsubscribe link. It only goes out once you approve it. Your software stays as it is."
+   }
+  }
+ ],
+ "ablaeufe": [
+  {
+   "id": "wartungserinnerung",
+   "paket": true,
+   "titel": {
+    "de": "Wartung fällig: Erinnerung mit zwei Terminen",
+    "fr": "Entretien à faire : rappel avec deux rendez-vous",
+    "it": "Manutenzione in scadenza: promemoria con due appuntamenti",
+    "en": "Maintenance due: reminder with two slots"
+   },
+   "schritte": [
+    {
+     "de": "Fällige Anlagen aus Ihrer Kunden- oder Anlagenliste",
+     "fr": "Installations à échéance tirées de votre liste de clients ou d'installations",
+     "it": "Impianti in scadenza dalla sua lista di clienti o impianti",
+     "en": "Systems that are due, from your customer or system list"
+    },
+    {
+     "de": "Erinnerung mit zwei Terminvorschlägen, als Entwurf",
+     "fr": "Rappel avec deux propositions de rendez-vous, sous forme de brouillon",
+     "it": "Promemoria con due proposte di appuntamento, come bozza",
+     "en": "Reminder with two suggested slots, as a draft"
+    },
+    {
+     "de": "Sie lesen jede Nachricht und geben sie frei",
+     "fr": "Vous lisez chaque message et le validez",
+     "it": "Lei legge ogni messaggio e lo approva",
+     "en": "You read every message and approve it"
+    },
+    {
+     "de": "Die Kundin wählt, Sie tragen den Termin wie gewohnt ein",
+     "fr": "La cliente choisit, vous inscrivez le rendez-vous comme d'habitude",
+     "it": "La cliente sceglie, Lei registra l'appuntamento come di consueto",
+     "en": "The customer chooses, you enter the appointment as usual"
+    }
+   ],
+   "beispiel": {
+    "de": "Wärmepumpe bei Andrea Muster: Sie wählt Dienstag, 08.00 Uhr, und Sie tragen den Termin ein.",
+    "fr": "Pompe à chaleur chez Andrea Muster : elle choisit mardi à 8 h 00, et vous inscrivez le rendez-vous.",
+    "it": "Pompa di calore da Andrea Muster: sceglie martedì alle 8.00 e Lei registra l'appuntamento.",
+    "en": "Heat pump at Andrea Muster's: she picks Tuesday at 8.00 and you enter the appointment."
+   }
+  },
+  {
+   "id": "antwort-zuordnen",
+   "titel": {
+    "de": "Antwort beim richtigen Kunden",
+    "fr": "La réponse chez le bon client",
+    "it": "La risposta al cliente giusto",
+    "en": "Replies matched to the right customer"
+   },
+   "schritte": [
+    {
+     "de": "Ein Kunde antwortet per SMS oder E-Mail",
+     "fr": "Un client répond par SMS ou e-mail",
+     "it": "Un cliente risponde via SMS o e-mail",
+     "en": "A customer replies by text or e-mail"
+    },
+    {
+     "de": "Die Antwort wird dem richtigen Kunden zugeordnet",
+     "fr": "La réponse est attribuée au bon client",
+     "it": "La risposta viene assegnata al cliente giusto",
+     "en": "The reply is matched to the right customer"
+    },
+    {
+     "de": "Sie sehen die Antwort und bestätigen den neuen Zeitpunkt",
+     "fr": "Vous voyez la réponse et confirmez le nouveau moment",
+     "it": "Lei vede la risposta e conferma il nuovo momento",
+     "en": "You see the reply and confirm the new timing"
+    },
+    {
+     "de": "Die nächste Erinnerung verschiebt sich entsprechend",
+     "fr": "Le prochain rappel est décalé en conséquence",
+     "it": "Il prossimo promemoria viene spostato di conseguenza",
+     "en": "The next reminder moves accordingly"
+    }
+   ],
+   "beispiel": {
+    "de": "Herr Beispiel antwortet «Erst im Frühling», die nächste Erinnerung ist für März vorgesehen.",
+    "fr": "M. Exemple répond « Seulement au printemps », le prochain rappel est prévu pour mars.",
+    "it": "Il signor Esempio risponde «Solo in primavera», il prossimo promemoria è previsto per marzo.",
+    "en": "Mr Example replies “Not until spring”, the next reminder is planned for March."
+   }
+  },
+  {
+   "id": "bewertungsbitte",
+   "titel": {
+    "de": "Nach dem Termin um eine Bewertung bitten",
+    "fr": "Demander un avis après le rendez-vous",
+    "it": "Chiedere una recensione dopo l'appuntamento",
+    "en": "Ask for a review after the appointment"
+   },
+   "schritte": [
+    {
+     "de": "Die Wartung ist erledigt",
+     "fr": "L'entretien est effectué",
+     "it": "La manutenzione è conclusa",
+     "en": "The maintenance is done"
+    },
+    {
+     "de": "Kurze Bitte um eine Bewertung an alle Kunden, als Entwurf",
+     "fr": "Courte demande d'avis à tous les clients, sous forme de brouillon",
+     "it": "Breve richiesta di recensione a tutti i clienti, come bozza",
+     "en": "Short review request to all customers, as a draft"
+    },
+    {
+     "de": "Sie geben die Nachricht frei",
+     "fr": "Vous validez le message",
+     "it": "Lei approva il messaggio",
+     "en": "You approve the message"
+    },
+    {
+     "de": "Mit Abmeldelink; wer sich abmeldet, erhält nichts mehr",
+     "fr": "Avec lien de désinscription ; qui se désinscrit ne reçoit plus rien",
+     "it": "Con link per disiscriversi; chi si disiscrive non riceve più nulla",
+     "en": "With an unsubscribe link; anyone who unsubscribes gets nothing more"
+    }
+   ],
+   "beispiel": {
+    "de": "Nach der Boilerwartung bei der Beispiel GmbH geht am Folgetag die Bitte um eine Bewertung hinaus, nach Ihrer Freigabe.",
+    "fr": "Après l'entretien du chauffe-eau chez Exemple Sàrl, la demande d'avis part le lendemain, après votre validation.",
+    "it": "Dopo la manutenzione del boiler presso la Esempio Sagl, il giorno dopo parte la richiesta di recensione, dopo la sua approvazione.",
+    "en": "After the boiler service at Example Ltd, the review request goes out the next day, once you have approved it."
+   }
+  }
+ ],
+ "paket_leistungen": [
+  {
+   "titel": {
+    "de": "Erinnerung",
+    "fr": "Rappel",
+    "it": "Promemoria",
+    "en": "Reminder"
+   },
+   "text": {
+    "de": "Für Heizung, Wärmepumpe, Boiler und weitere Anlagen, nach Ihren Intervallen, mit Terminvorschlag per SMS oder E-Mail.",
+    "fr": "Pour le chauffage, la pompe à chaleur, le chauffe-eau et d'autres installations, selon vos intervalles, avec proposition de rendez-vous par SMS ou e-mail.",
+    "it": "Per riscaldamento, pompa di calore, boiler e altri impianti, secondo i suoi intervalli, con proposta di appuntamento via SMS o e-mail.",
+    "en": "For heating, heat pumps, boilers and other systems, at your intervals, with a suggested appointment by text or e-mail."
+   }
+  },
+  {
+   "titel": {
+    "de": "Reaktivierung",
+    "fr": "Réactivation",
+    "it": "Riattivazione",
+    "en": "Reactivation"
+   },
+   "text": {
+    "de": "Frühere Kunden erhalten eine Nachricht, aber nur, wenn Sie bestätigen, dass sie beim Kauf auf die Möglichkeit hingewiesen wurden, Werbung abzulehnen.",
+    "fr": "Les anciens clients reçoivent un message, mais seulement si vous confirmez qu'ils ont été informés lors de l'achat de la possibilité de refuser la publicité.",
+    "it": "I clienti precedenti ricevono un messaggio, ma solo se Lei conferma che al momento dell'acquisto sono stati informati della possibilità di rifiutare la pubblicità.",
+    "en": "Former customers get a message, but only if you confirm they were told at purchase that they can refuse advertising."
+   }
+  },
+  {
+   "titel": {
+    "de": "Bewertungsbitte",
+    "fr": "Demande d'avis",
+    "it": "Richiesta di recensione",
+    "en": "Review request"
+   },
+   "text": {
+    "de": "Nach dem Termin geht die Bitte um eine Bewertung an alle Kundinnen und Kunden, nie nur an zufriedene.",
+    "fr": "Après le rendez-vous, la demande d'avis part à toutes les clientes et tous les clients, jamais seulement aux personnes satisfaites.",
+    "it": "Dopo l'appuntamento la richiesta di recensione va a tutte le clienti e tutti i clienti, mai solo a quelli soddisfatti.",
+    "en": "After the appointment, the review request goes to all customers, never only to satisfied ones."
+   }
+  },
+  {
+   "titel": {
+    "de": "Freigabe und Abmeldung",
+    "fr": "Validation et désinscription",
+    "it": "Approvazione e disiscrizione",
+    "en": "Approval and unsubscribe"
+   },
+   "text": {
+    "de": "Jede Nachricht liegt als Entwurf vor, Sie geben frei. Jede enthält einen Abmeldelink.",
+    "fr": "Chaque message est prêt sous forme de brouillon, vous validez. Chacun contient un lien de désinscription.",
+    "it": "Ogni messaggio è pronto come bozza, Lei approva. Ognuno contiene un link per disiscriversi.",
+    "en": "Every message is a draft that you approve. Each one contains an unsubscribe link."
+   }
+  }
+ ],
+ "paket_titel": {
+  "de": "Das Paket für Ihren Betrieb",
+  "fr": "Le forfait pour votre entreprise",
+  "it": "Il pacchetto per la sua azienda",
+  "en": "The package for your business"
+ },
+ "paket_name": {
+  "de": "Wartung und Service",
+  "fr": "Entretien et service",
+  "it": "Manutenzione e assistenza",
+  "en": "Maintenance and service"
+ },
+ "paket_link": {
+  "de": "Paket im Detail ansehen",
+  "fr": "Voir le forfait en détail (en allemand)",
+  "it": "Vedere il pacchetto in dettaglio (in tedesco)",
+  "en": "See the package in detail (in German)"
+ },
+ "kurzantwort": {
+  "de_quelle": "Für Sanitär- und Heizungsbetriebe passt das Paket Wartung und Service: Es erkennt in Ihrer Kunden- oder Anlagenliste, welche Heizung, Wärmepumpe oder welcher Boiler zur Wartung fällig ist, und bereitet eine kurze Erinnerung mit Terminvorschlag vor. Sie prüfen jede Nachricht und geben sie frei. Einrichtung ab CHF 1'500, Betrieb ab CHF 190 pro Monat, Testlauf 6 Wochen für CHF 900.",
+  "fr": "Pour les entreprises de sanitaire et de chauffage, le forfait Entretien et service convient : il repère dans votre liste de clients ou d'installations quel chauffage, quelle pompe à chaleur ou quel chauffe-eau doit être entretenu, et prépare un court rappel avec une proposition de rendez-vous. Vous vérifiez chaque message et le validez. Mise en place dès CHF 1'500, exploitation dès CHF 190 par mois, essai de 6 semaines pour CHF 900.",
+  "it": "Per le aziende di sanitari e riscaldamento è adatto il pacchetto Manutenzione e assistenza: individua nella sua lista di clienti o impianti quale riscaldamento, pompa di calore o boiler è in scadenza per la manutenzione e prepara un breve promemoria con una proposta di appuntamento. Lei verifica ogni messaggio e lo approva. Configurazione da CHF 1'500, esercizio da CHF 190 al mese, prova di 6 settimane per CHF 900.",
+  "en": "For plumbing and heating businesses, the Maintenance and service package fits: it spots in your customer or system list which heating, heat pump or boiler is due for maintenance and prepares a short reminder with a suggested appointment. You check every message and approve it. Setup from CHF 1,500, running costs from CHF 190 per month, 6-week trial for CHF 900."
+ },
+ "preis_text": {
+  "de_quelle": "Passendes Paket «Wartung und Service», als Ergänzung, wenn Ihr Programm nicht selbst erinnert: Fällige Kundinnen und Kunden erhalten eine kurze Erinnerung mit Terminvorschlag, jede als Entwurf zur Freigabe. Einrichtung ab CHF 1'500, Betrieb ab CHF 190 pro Monat, Mindestlaufzeit 3 Monate, danach monatlich kündbar. Testlauf 6 Wochen für CHF 900, bei Auftrag an die Einrichtung angerechnet. Weitere Bausteine nach Aufwand, Richtwert auf Anfrage.",
+  "fr": "Forfait adapté « Entretien et service », en complément si votre logiciel n'envoie pas lui-même de rappels : les clientes et clients concernés reçoivent un court rappel avec une proposition de rendez-vous, chacun sous forme de brouillon à valider. Mise en place dès %(einr)s, exploitation dès %(monat)s par mois, durée minimale de 3 mois, puis résiliable chaque mois. Essai de 6 semaines pour CHF 900, déduit de la mise en place en cas de commande. Autres modules selon l'effort, estimation sur demande.",
+  "it": "Pacchetto adatto «Manutenzione e assistenza», come complemento se il suo programma non invia promemoria da sé: le clienti e i clienti in scadenza ricevono un breve promemoria con una proposta di appuntamento, ciascuno come bozza da approvare. Configurazione da %(einr)s, esercizio da %(monat)s al mese, durata minima 3 mesi, poi disdicibile ogni mese. Prova di 6 settimane per CHF 900, computata sulla configurazione in caso di incarico. Altri moduli secondo l'impegno, valore indicativo su richiesta.",
+  "en": "Suitable package “Maintenance and service”, as an add-on if your software does not send reminders itself: customers who are due get a short reminder with a suggested appointment, each as a draft for your approval. Setup from %(einr)s, running costs from %(monat)s per month, minimum term 3 months, then cancellable monthly. 6-week trial for CHF 900, credited towards the setup if you go ahead. Other building blocks priced by effort, guide price on request."
+ },
+ "schweiz": {
+  "de_quelle": "Werbung per E-Mail oder SMS ohne Einwilligung ist nach Art. 3 Abs. 1 lit. o UWG nur an eigene Kundinnen und Kunden zulässig, die beim Kauf auf die Möglichkeit hingewiesen wurden, sie abzulehnen; jede Nachricht braucht einen korrekten Absender und eine einfache Abmeldung. Deshalb schreiben wir frühere Kunden nur an, wenn Sie das bestätigen, und jede Nachricht enthält einen Abmeldelink.",
+  "fr": "Selon l'art. 3, al. 1, let. o LCD, la publicité par e-mail ou SMS sans consentement n'est admise qu'envers ses propres clientes et clients qui ont été informés lors de l'achat de la possibilité de la refuser ; chaque message doit indiquer correctement l'expéditeur et offrir une désinscription simple. C'est pourquoi nous n'écrivons aux anciens clients que si vous le confirmez, et chaque message contient un lien de désinscription.",
+  "it": "Secondo l'art. 3 cpv. 1 lett. o LCSl, la pubblicità via e-mail o SMS senza consenso è ammessa solo verso le proprie clienti e i propri clienti che al momento dell'acquisto sono stati informati della possibilità di rifiutarla; ogni messaggio deve indicare correttamente il mittente e offrire una disiscrizione semplice. Per questo scriviamo ai clienti precedenti solo se Lei lo conferma, e ogni messaggio contiene un link per disiscriversi.",
+  "en": "Under Art. 3 para. 1 let. o UCA, advertising by e-mail or text message without consent is only permitted to your own customers who were told at purchase that they can refuse it; every message needs a correct sender and a simple way to unsubscribe. That is why we only write to former customers if you confirm this, and every message contains an unsubscribe link."
+ },
+ "faq": [
+  {
+   "de_quelle": "Was kostet das für einen Sanitär- oder Heizungsbetrieb?",
+   "frage": {
+    "fr": "Combien cela coûte-t-il pour une entreprise de sanitaire ou de chauffage ?",
+    "it": "Quanto costa per un'azienda di sanitari o riscaldamento?",
+    "en": "What does it cost for a plumbing or heating business?"
+   },
+   "antwort": {
+    "fr": "Pour ce secteur, le forfait « Entretien et service » convient : mise en place dès %(einr)s, exploitation dès %(monat)s par mois (durée minimale de 3 mois, puis résiliable chaque mois). Essai de 6 semaines pour CHF 900, déduit de la mise en place en cas de commande. Chaque rappel est prêt sous forme de brouillon, vous validez. Les autres modules ont un prix selon l'effort ; nous indiquons une estimation sur demande.",
+    "it": "Per questo settore è adatto il pacchetto «Manutenzione e assistenza»: configurazione da %(einr)s, esercizio da %(monat)s al mese (durata minima 3 mesi, poi disdicibile ogni mese). Prova di 6 settimane per CHF 900, computata sulla configurazione in caso di incarico. Ogni promemoria è pronto come bozza, Lei approva. Gli altri moduli hanno un prezzo secondo l'impegno; indichiamo un valore indicativo su richiesta.",
+    "en": "For this industry the “Maintenance and service” package fits: setup from %(einr)s, running costs from %(monat)s per month (minimum term 3 months, then cancellable monthly). 6-week trial for CHF 900, credited towards the setup if you go ahead. Every reminder is ready as a draft and you approve it. Other building blocks are priced by effort; we give a guide price on request."
+   }
+  },
+  {
+   "de_quelle": "Welche Daten brauchen Sie?",
+   "frage": {
+    "fr": "De quelles données avez-vous besoin ?",
+    "it": "Di quali dati avete bisogno?",
+    "en": "What data do you need?"
+   },
+   "antwort": {
+    "fr": "Client, contact, installation et date du dernier entretien, par exemple sous forme de liste Excel ou CSV tirée de votre logiciel. Vous fixez les intervalles pour chaque installation.",
+    "it": "Cliente, contatto, impianto e data dell'ultima manutenzione, ad esempio come lista Excel o CSV dal suo programma. Gli intervalli per ogni impianto li stabilisce Lei.",
+    "en": "Customer, contact, system and the date of the last maintenance, for example as an Excel or CSV list from your software. You set the intervals for each system."
+   }
+  },
+  {
+   "de_quelle": "Wer bekommt eine Erinnerung?",
+   "frage": {
+    "fr": "Qui reçoit un rappel ?",
+    "it": "Chi riceve un promemoria?",
+    "en": "Who gets a reminder?"
+   },
+   "antwort": {
+    "fr": "Les clientes et clients avec un contrat d'entretien ou un entretien régulier chez vous. Les anciens clients seulement si vous confirmez qu'ils ont été informés lors de l'achat de la possibilité de refuser la publicité. Qui ne souhaite pas de messages est désinscrit immédiatement.",
+    "it": "Le clienti e i clienti con contratto di manutenzione o manutenzione regolare presso di Lei. I clienti precedenti solo se Lei conferma che al momento dell'acquisto sono stati informati della possibilità di rifiutare la pubblicità. Chi non desidera messaggi viene cancellato subito.",
+    "en": "Customers with a maintenance contract or regular maintenance with you. Former customers only if you confirm they were told at purchase that they can refuse advertising. Anyone who does not want messages is removed immediately."
+   }
+  },
+  {
+   "de_quelle": "Muss ich ein neues Programm einführen?",
+   "frage": {
+    "fr": "Dois-je introduire un nouveau logiciel ?",
+    "it": "Devo introdurre un nuovo programma?",
+    "en": "Do I have to introduce new software?"
+   },
+   "antwort": {
+    "fr": "Non. Vous continuez à travailler avec votre logiciel. Nous avons seulement besoin régulièrement de la liste à jour ou, si possible, d'une connexion.",
+    "it": "No. Lei continua a lavorare con il suo programma. Ci serve solo regolarmente la lista aggiornata o, dove possibile, un collegamento.",
+    "en": "No. You keep working with your software. We only need the current list regularly or, where possible, a connection."
+   }
+  },
+  {
+   "de_quelle": "Wird etwas automatisch verschickt?",
+   "frage": {
+    "fr": "Quelque chose est-il envoyé automatiquement ?",
+    "it": "Viene inviato qualcosa automaticamente?",
+    "en": "Is anything sent automatically?"
+   },
+   "antwort": {
+    "fr": "Non. Chaque rappel est prêt sous forme de brouillon, vous validez. Chaque message contient un lien de désinscription.",
+    "it": "No. Ogni promemoria è pronto come bozza, Lei approva. Ogni messaggio contiene un link per disiscriversi.",
+    "en": "No. Every reminder is ready as a draft and you approve it. Every message contains an unsubscribe link."
+   }
+  }
+ ],
+ "weitere": [
+  "mail-assistent",
+  "website-chatbot"
+ ],
+ "weitere_namen": {
+  "mail-assistent": {
+   "fr": "Assistant e-mail",
+   "it": "Assistente e-mail",
+   "en": "E-mail assistant"
+  },
+  "website-chatbot": {
+   "fr": "Chatbot pour site web",
+   "it": "Chatbot per il sito",
+   "en": "Website chatbot"
+  }
+ }
+}
