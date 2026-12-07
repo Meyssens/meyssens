@@ -929,6 +929,12 @@ for url, (text, _) in seiten.items():
         if 'hreflang="fr-CH"' not in text:
             fehler.append("%s: hreflang auf Sprachfassungen fehlt" % url)
 print("Sprachfassungen geprüft: %d" % len(sprachseiten))
+# Geschäftsadresse (Lionel 07.12.2026): Turnhallenstrasse 13, 4460 Gelterkinden; die alte Ortsangabe nirgends
+for url, text in list((u, t) for u, (t, _) in seiten.items()) + list(sprachseiten.items()):
+    if "Lausen" in text or "4415" in text:
+        fehler.append("%s: alte Adresse (Lausen)" % url)
+if "Turnhallenstrasse 13" not in seiten["/"][0] or "4460 Gelterkinden" not in (ROOT / "llms.txt").read_text(encoding="utf-8"):
+    fehler.append("Neue Adresse fehlt im Impressum oder in llms.txt")
 # Weiterleitungen: noindex, Ziel vorhanden, nicht in der Sitemap
 for url, text in weiterleitungen.items():
     ziel = re.search(r'content="0; url=([^"]+)"', text)

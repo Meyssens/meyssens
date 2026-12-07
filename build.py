@@ -1361,7 +1361,8 @@ def titel_branche(b):
 # Organisation und Website: auf jeder erzeugten Seite, nur belegte Angaben (Impressum), keine Bewertungen
 ORG = {"@type": "Organization", "@id": DOMAIN + "/#org", "name": "Meyssens", "url": DOMAIN + "/", "logo": DOMAIN + "/logo.png",
        "email": "lionel@meyssens.ch", "founder": {"@id": DOMAIN + "/ueber-uns/#person"},
-       "address": {"@type": "PostalAddress", "addressRegion": "BL", "addressCountry": "CH"},
+       "address": {"@type": "PostalAddress", "streetAddress": "Turnhallenstrasse 13", "postalCode": "4460",
+                   "addressLocality": "Gelterkinden", "addressRegion": "BL", "addressCountry": "CH"},
        "areaServed": {"@type": "Country", "name": "Schweiz"}, "knowsLanguage": "de-CH",
        "contactPoint": {"@type": "ContactPoint", "contactType": "customer support", "email": "lionel@meyssens.ch",
                         "availableLanguage": "de"}}
@@ -2515,7 +2516,8 @@ def llms_txt(branchen, artikel, loesungen=()):
     teile = ["# Meyssens", "",
              "> Digitale Lösungen aus der Schweiz: eine Plattform für Bürgerbeteiligung für Gemeinden und Büroautomatisierung "
              "für KMU (Entwürfe ja, automatischer Versand nein: Was den Betrieb verlässt, gibt ein Mensch frei). "
-             "Sprache der Website: Deutsch (Schweiz).", "",
+             "Sprachen der Website: Deutsch (Schweiz), Französisch, Italienisch, Englisch.", "",
+             "Anschrift: Meyssens, Einzelunternehmen, Inhaber Lionel Nickelsen, Turnhallenstrasse 13, 4460 Gelterkinden, Schweiz.", "",
              "Preise (Stand %s): Gemeinden %s. Unternehmen: %s Auftragserfassung: %s" % (datum_ch(max(GEO_STAND, PK.PAKETE_STAND)), gemeinde, preise,
                                                                                     geo_preis("auftragserfassung")), "",
              "## Hauptseiten", "",
