@@ -1725,7 +1725,7 @@ def ehrlich(produkte):
         namen = [p["name"] for p in produkte if p["status"] == stufe]
         if namen:
             teile.append("%s %s" % (liste(namen), text))
-    return ("Meyssens ist ein Einzelunternehmen. Wir haben noch keine Kunden und keine Referenzen. "
+    return ("Meyssens ist ein Schweizer Unternehmen mit Sitz in Gelterkinden. Wir haben noch keine Kunden und keine Referenzen. "
             "Stand der hier genannten Produkte: %s. "
             "Ein Werkzeug ersetzt keine rechtliche Prüfung, und am Ende entscheidet immer ein Mensch."
             % ", ".join(teile))
@@ -2115,7 +2115,7 @@ def preise_inhalt():
 
 
 PREISE_FAQ = [
-    {"frage": "Was kosten die Pakete für Unternehmen?", "antwort": " ".join("%s: Einrichtung ab %s, ab %s pro Monat." % (q["name"], q["einrichtung"], q["monat"]) for q in PK.PAKETE) + " Alle Preise in CHF, Endpreise, nicht MWST-pflichtig. Den verbindlichen Preis nennen wir nach einem unverbindlichen Mail- oder Chat-Gespräch (20 Minuten), je nach Aufwand."},
+    {"frage": "Was kosten die Pakete für Unternehmen?", "antwort": " ".join("%s: Einrichtung ab %s, ab %s pro Monat." % (q["name"], q["einrichtung"], q["monat"]) for q in PK.PAKETE) + " Alle Preise in CHF. Endpreise: Meyssens ist nicht MWST-pflichtig, es wird keine MWST verrechnet. Wird Meyssens MWST-pflichtig, werden die Preise zuzüglich der gesetzlichen MWST in Rechnung gestellt. Den verbindlichen Preis nennen wir nach einem unverbindlichen Mail- oder Chat-Gespräch (20 Minuten), je nach Aufwand."},
     {"frage": "Gibt es einen Testlauf?", "antwort": "Ja, für vier Pakete, mit Ihren echten Daten: Mahnwesen 2 Monate für CHF 1'500, Wartung und Service 6 Wochen für CHF 900, Unterlagen einfordern und Offerten nachfassen je 4 Wochen für CHF 600. Erteilen Sie danach den Auftrag, rechnen wir den Testlauf an die Einrichtung an."},
     {"frage": "Wie lange läuft der Vertrag?", "antwort": "Für den Monatsbetrag gilt eine Mindestlaufzeit von 3 Monaten, danach ist er monatlich kündbar. Die Einrichtung bezahlen Sie einmal."},
     {"frage": "Was kostet die Anbindung an meine Software?", "antwort": "Die Anbindung an andere Software richten wir nach Aufwand ein. Der Preis steht im Vorschlag, bevor etwas läuft."},
@@ -2516,7 +2516,7 @@ def llms_txt(branchen, artikel, loesungen=()):
              "> Digitale Lösungen aus der Schweiz: eine Plattform für Bürgerbeteiligung für Gemeinden und Büroautomatisierung "
              "für KMU (Entwürfe ja, automatischer Versand nein: Was den Betrieb verlässt, gibt ein Mensch frei). "
              "Sprachen der Website: Deutsch (Schweiz), Französisch, Italienisch, Englisch.", "",
-             "Anschrift: Meyssens, Einzelunternehmen, Inhaber Lionel Nickelsen, Turnhallenstrasse 13, 4460 Gelterkinden, Schweiz.", "",
+             "Anschrift: Meyssens, Lionel Nickelsen, Turnhallenstrasse 13, 4460 Gelterkinden, Schweiz.", "",
              "Preise (Stand %s): Gemeinden %s. Unternehmen: %s Auftragserfassung: %s" % (datum_ch(max(GEO_STAND, PK.PAKETE_STAND)), gemeinde, preise,
                                                                                     geo_preis("auftragserfassung")), "",
              "## Hauptseiten", "",
@@ -3182,8 +3182,8 @@ def main():
     ueber_inhalt = (
         abschnitt_html("wer", "Wer", "Wer hinter Meyssens steht",
             '  <div class="artikel-text r">\n'
-            '    <p>Meyssens ist ein Einzelunternehmen, gegründet von Lionel Nickelsen. '
-            'Die Firma ist als Einzelfirma im Handelsregister eingetragen. Wir haben noch keine Kunden und keine '
+            '    <p>Meyssens ist ein Schweizer Unternehmen mit Sitz in Gelterkinden, gegründet von Lionel Nickelsen. '
+            'Die Firma ist im Handelsregister eingetragen. Wir haben noch keine Kunden und keine '
             'Referenzen und sagen das auf unseren Seiten offen.</p>\n  </div>') + "\n" +
         abschnitt_html("angebot", "Angebot", "Was wir anbieten",
             '  <div class="artikel-text r">\n'
@@ -3217,10 +3217,10 @@ def main():
             '    <p><a class="btn-p" href="mailto:lionel@meyssens.ch">E-Mail an Lionel Nickelsen %s</a></p>\n'
             '  </div>' % PFEIL))
     uebersichten.append(((START, STUFE_UEBER), "Über uns: wer hinter Meyssens steht | Meyssens",
-        "Wer hinter Meyssens steht: Einzelunternehmen von Lionel Nickelsen, Arbeitsweise und "
+        "Wer hinter Meyssens steht: Lionel Nickelsen, Sitz in Gelterkinden, Arbeitsweise und "
         "Datenschutz-Prinzipien. Jetzt mehr lesen.",
         "Über uns", "Über <span class=\"hl\">Meyssens.</span>",
-        "Ein Einzelunternehmen: digitale Werkzeuge für Gemeinden und Unternehmen, "
+        "Ein Schweizer Unternehmen mit Sitz in Gelterkinden: digitale Werkzeuge für Gemeinden und Unternehmen, "
         "persönlich begleitet.", ueber_inhalt))
     for stufen, titel, beschreibung, chip, h1, lead, inhalt in uebersichten:
         pfad = stufen[-1][1]

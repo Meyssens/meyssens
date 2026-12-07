@@ -5,7 +5,7 @@
 <script>/* Sprachseiten (sprachseiten.py) */window.MS_SPRACHEN={"de": "/gemeinden/", "fr": "/fr/gemeinden/", "it": "/it/gemeinden/", "en": "/en/gemeinden/"};(function(){var c="en",m=window.MS_SPRACHEN;try{var l=localStorage.getItem("meyssens_lang");if(c==="de"&&l&&l!=="de"&&m[l]){location.replace(m[l]+location.search+location.hash);return}if(c!=="de")localStorage.setItem("meyssens_lang",c)}catch(e){}document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest(".lang-btn");if(!b)return;var z=b.getAttribute("data-lang");if(!m[z])return;e.preventDefault();e.stopImmediatePropagation();try{localStorage.setItem("meyssens_lang",z)}catch(x){}if(z!==c)location.href=m[z]+location.hash},true)})();</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<script>/* Gespeicherte Sprache FR/IT/EN: Inhalt bis zur Übersetzung verbergen (kein Layoutsprung) und Übersetzungen sofort vorladen */try{var l=localStorage.getItem('meyssens_lang');if(l==='fr'||l==='it'||l==='en'){document.documentElement.classList.add('sprache-laedt');var p=document.createElement('link');p.rel='preload';p.as='script';p.href='/assets/gemeinden-sprachen.js?v=1f4283c091';document.head.appendChild(p)}}catch(e){}</script>
+<script>/* Gespeicherte Sprache FR/IT/EN: Inhalt bis zur Übersetzung verbergen (kein Layoutsprung) und Übersetzungen sofort vorladen */try{var l=localStorage.getItem('meyssens_lang');if(l==='fr'||l==='it'||l==='en'){document.documentElement.classList.add('sprache-laedt');var p=document.createElement('link');p.rel='preload';p.as='script';p.href='/assets/gemeinden-sprachen.js?v=529f66142b';document.head.appendChild(p)}}catch(e){}</script>
 <title>Digital citizen participation for municipalities | Meyssens</title>
 <meta name="keywords" content="digitale Bürgerbeteiligung Schweiz, digitale Bürgerbeteiligung Deutschland, digitale Bürgerbeteiligung Österreich, Bürgerbeteiligungsplattform Gemeinde, Decidim, Online Bürgerbeteiligung, partizipatives Budget Gemeinde, digitale Partizipation Städte und Gemeinden, E-Partizipation DACH, Baden-Württemberg">
 <meta name="description" content="Digital citizen participation for municipalities in Switzerland and Germany: a platform based on Decidim, fixed price by size.">
@@ -481,7 +481,7 @@
 <p style="font-size:.875rem;color:var(--ink3);line-height:1.8;margin:0;" data-i18n="about.card">Meyssens was founded with a clear mission: to give cities and municipalities access to modern digital civic participation — without major technical overhead and at a fixed price of €4,900 per year up to 5,000 inhabitants and €6,900 per year up to 15,000 inhabitants, with no setup fees.</p>
 </div>
 </div>
-<p style="color:var(--ink3);line-height:1.8;margin-bottom:1.25rem;font-size:.975rem" data-i18n-html="about.body">We build on <a href="https://decidim.org" target="_blank" style="color:var(--blue);text-decoration:none;font-weight:500">Decidim</a>, an open-source platform used by cities worldwide. As a Swiss provider, we know the particularities of municipal administrations in the German-speaking region.</p>
+<p style="color:var(--ink3);line-height:1.8;margin-bottom:1.25rem;font-size:.975rem" data-i18n-html="about.body">We build on <a href="https://decidim.org" target="_blank" style="color:var(--blue);text-decoration:none;font-weight:500">Decidim</a>, an open-source platform used by cities worldwide. As a Swiss company, we know the particularities of municipal administrations in the German-speaking region.</p>
 <div style="display:flex;flex-direction:column;gap:10px;margin-top:1.5rem;">
 <div style="display:flex;align-items:center;gap:10px;">
 <svg width="16" height="16" viewbox="0 0 16 16" fill="none" stroke="var(--blue)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="14" height="10" rx="2"></rect><path d="M1 5.5l7 4.5 7-4.5"></path></svg>
@@ -621,9 +621,9 @@ document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',
 <div style="background:white;border-radius:16px;padding:2.5rem;max-width:520px;width:100%;max-height:80vh;overflow-y:auto;position:relative">
 <button onclick="document.getElementById('impressum-modal').style.display='none'" aria-label="Schliessen" style="position:absolute;top:1rem;right:1rem;background:none;border:none;font-size:1.5rem;cursor:pointer;color:#888">×</button>
 <h3 style="font-family:'Inter Titel','Inter Titel Ersatz',sans-serif;font-size:1.25rem;font-weight:800;margin-bottom:1.5rem;color:#040911">Impressum</h3>
-<p style="font-size:.875rem;color:#344053;line-height:1.8;margin-bottom:.75rem"><strong>Einzelunternehmen</strong><br>Meyssens<br>Inhaber: Lionel Nickelsen<br>Turnhallenstrasse 13<br>4460 Gelterkinden<br>Schweiz</p>
+<p style="font-size:.875rem;color:#344053;line-height:1.8;margin-bottom:.75rem"><strong>Meyssens</strong><br>Lionel Nickelsen<br>Turnhallenstrasse 13<br>4460 Gelterkinden<br>Schweiz</p>
 <p style="font-size:.875rem;color:#344053;line-height:1.8;margin-bottom:.75rem"><strong>Kontakt</strong><br>E-Mail: lionel@meyssens.ch</p>
-<p style="font-size:.875rem;color:#344053;line-height:1.8;margin-bottom:.75rem"><strong>Handelsregister</strong><br>Einzelfirma, eingetragen im Kanton Basel-Landschaft</p>
+<p style="font-size:.875rem;color:#344053;line-height:1.8;margin-bottom:.75rem"><strong>Handelsregister</strong><br>Eingetragen im Kanton Basel-Landschaft</p>
 <p style="font-size:.875rem;color:#344053;line-height:1.8"><strong>Haftungsausschluss</strong><br>Trotz sorgfältiger Kontrolle übernehmen wir keine Haftung für die Inhalte externer Links.</p>
 </div>
 </div>
@@ -697,7 +697,7 @@ document.querySelectorAll('form[action*="formspree.io"]:not([data-anfrage])').fo
     if(!warten){
       warten = [];
       var s = document.createElement('script');
-      s.src = '/assets/gemeinden-sprachen.js?v=1f4283c091';
+      s.src = '/assets/gemeinden-sprachen.js?v=529f66142b';
       s.onload = function(){ warten.forEach(function(f){ f(); }); };
       s.onerror = fertigGeladen;
       document.head.appendChild(s);

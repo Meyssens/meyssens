@@ -8,7 +8,7 @@ angenommenen Werten, keine Kundenergebnisse. Seiten baut build.py (paket_seite) 
 PAKETE_STAND = "2026-12-07"
 PREIS_HINWEIS = "Verbindlicher Preis nach einem kurzen, unverbindlichen Mail- oder Chat-Gespräch (20 Minuten), je nach Aufwand."
 START_HINWEIS = "Start nach Auftrag: Einrichtung einmalig, danach Monatsbetrag; den verbindlichen Preis erhalten Sie vorab."
-MWST = "Alle Preise in CHF, Endpreise, nicht MWST-pflichtig."
+MWST = "Alle Preise in CHF. Endpreise: Meyssens ist nicht MWST-pflichtig, es wird keine MWST verrechnet. Wird Meyssens MWST-pflichtig, werden die Preise zuzüglich der gesetzlichen MWST in Rechnung gestellt."
 LAUFZEIT = "Mindestlaufzeit 3 Monate für den Monatsbetrag, danach monatlich kündbar."
 ANBINDUNG = "Anbindung an andere Software: Einrichtung nach Aufwand."
 # Testläufe (Auftrag Lionel 07.12.2026): schriftliches Angebot vorab, Vertrag zur Auftragsbearbeitung vor dem ersten
