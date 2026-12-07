@@ -108,7 +108,9 @@ def fluss_html(t, key, titel_text, klasse="", aria=None, kopf=None, marke=True):
         innen = ""
         if titel:
             innen += '<strong data-i18n="%s.%d.t">%s</strong>' % (key, i, t.setze("%s.%d.t" % (key, i), titel))
-        innen += '<span data-i18n="%s.%d.x">%s</span>' % (key, i, t.setze("%s.%d.x" % (key, i), text))
+        # Nachricht an Kundinnen und Kunden (deutscher Text in «») als Chat- oder SMS-Blase, gleich mit und ohne JavaScript
+        blase = ' class="bn-blase"' if text["de"].lstrip().startswith("«") else ""
+        innen += '<span%s data-i18n="%s.%d.x">%s</span>' % (blase, key, i, t.setze("%s.%d.x" % (key, i), text))
         zeilen.append('        <li class="bn-s bn-s-%s" style="--i:%d"><span class="bn-s-ic">%s</span>'
                       '<span class="bn-s-inhalt"><i data-i18n="b.schritt.%s">%s</i>%s</span></li>'
                       % (art, i - 1, symbol(art), art, {"eingang": "Eingang", "automatik": "Automatik",
