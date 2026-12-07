@@ -10,7 +10,7 @@ Aufruf in build.py main(): saas_seiten.erzeuge(gemeinsam, vorlage_seite, {...Hel
 import html
 import re
 
-KONTAKT = "info@meyssens.ch"
+KONTAKT = "support@meyssens.ch"
 STAND = "2026-12-07"
 NOINDEX = '<meta name="robots" content="noindex, follow">\n'
 APP_HINWEIS = ("Die App app.meyssens.ch ist noch nicht in Betrieb. Diese Seite beschreibt den geplanten Ablauf.")
