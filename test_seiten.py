@@ -1123,6 +1123,19 @@ for url, text in list((u, t) for u, (t, _) in seiten.items()) + list(sprachseite
     m = re.search(r"keinen? Telefonsupport|pas de support téléphonique|nessun supporto telefonico|no phone support", text, re.I)
     if m:
         fehler.append("%s: widerspricht Supportzusage «%s»" % (url, m.group(0)))
+# Zahlart (E-70, Lionel 08.12.2026): zum Start nur Rechnung mit QR-Zahlteil. Stripe nirgends; Karte und TWINT als Zahlart
+# für Meyssens nicht auf Preis-, Bestell-, Hilfe-, Rechts-, Gemeinde- und Paketseiten (Inhalte zum Tagesabschluss im Detailhandel bleiben)
+ZAHLART = re.compile(r"TWINT|Kreditkarte|Kartenzahlung|per Karte|mit Karte|Karte oder|Kartendaten|par carte|carte bancaire|con carta|"
+                     r"carta di credito|by card|credit card", re.I)
+_zahl_seiten = ("/preise/", "/konfigurator/", "/hilfe/", "/agb/", "/datenschutz/", "/avv/", "/gemeinden/",
+                "/mahnwesen/", "/anfragen/", "/wartung-service/", "/unterlagen-einfordern/", "/offerten-nachfassen/")
+for url, text in list((u, t) for u, (t, _) in seiten.items()) + list(sprachseiten.items()):
+    if re.search(r"stripe", text, re.I):
+        fehler.append("%s: erwähnt Stripe (E-70)" % url)
+    if re.sub(r"^/(fr|it|en)/", "/", url).startswith(_zahl_seiten):
+        m = ZAHLART.search(text)
+        if m:
+            fehler.append("%s: Zahlart «%s» (nur Rechnung, E-70)" % (url, m.group(0)))
 # Ratgeber: Hauptangebot ist ein Paket aus dem Katalog oder ein Produkt, nie der Mail-Assistent (Lionel 08.12.2026);
 # Paket «bald» ohne Preis und ohne Bestellweg
 import katalog as KT_r

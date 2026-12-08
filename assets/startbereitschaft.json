@@ -77,10 +77,12 @@
   "offerten": {
    "modus": "sofort",
    "braucht": [
-    "csv_kunden",
+    "offerten",
     "postfach"
    ],
-   "optional": [],
+   "optional": [
+    "csv_kunden"
+   ],
    "stockt_nach_werktagen": 3,
    "werktage_auftrag": 5
   }

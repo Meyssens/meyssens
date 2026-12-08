@@ -2318,7 +2318,7 @@ def konfigurator_seite(gemeinsam, vorlage_seite, alle_branchen):
         # Vorwahl ?branche=<slug> (Knopf der Branchenseiten): Zuordnung aus den Branchendateien, Skript getrennt von konfigurator.js
         '<script type="application/json" id="konfigurator-vorwahl">%s</script>\n'
         '<script src="/assets/konfigurator-vorwahl.js" defer></script>\n'
-        % (html.escape(KT.VERSION), optionen, html.escape(KT.MWST + " " + KT.MWST_KLAUSEL), konfigurator_vorwahl()))
+        % (html.escape(KT.VERSION), optionen, html.escape(KT.ZAHLUNG + " " + KT.MWST + " " + KT.MWST_KLAUSEL), konfigurator_vorwahl()))
     kopf, seitenld = seitenkopf((START, ("Preise", "/preise/"), ("Konfigurator", PK.KONFIGURATOR)), "Konfigurator: Bausteine zusammenstellen | Meyssens")
     if saas_seiten.STATUS_SAAS["bestellen_moeglich"]:  # Livegang-Schalter (saas_status.json)
         inhalt = inhalt.replace("Entwurf: Die Bestellung über app.meyssens.ch ist noch nicht in Betrieb. ", "")
@@ -2374,7 +2374,7 @@ def konfig_knopf(klasse="btn-p"):
 def bedingungen_unternehmen():
     return [KT.buendel_text(), "Monatsabo monatlich kündbar. " + KT.jahres_text(),
             "Keine Einrichtungsgebühr. Auf Wunsch «Einrichtung durch uns»: %s Einmalig %s." % (KT.einrichtung_text("unternehmen"), KT.einrichtung_unternehmen_satz()),
-            PK.anbindung(), KT.MWST + " " + KT.MWST_KLAUSEL]
+            PK.anbindung(), KT.ZAHLUNG, KT.MWST + " " + KT.MWST_KLAUSEL]
 
 
 def gemeinde_tabelle():

@@ -21,6 +21,8 @@ VERSION = KAT["version"]
 MWST = KAT["mwst_hinweis"]
 # Klausel für den Fall der MWST-Pflicht (E-60), direkt nach MWST anzeigen; nie «inkl. MWST» schreiben
 MWST_KLAUSEL = KAT["mwst_klausel"]
+# Zahlart (E-70): zum Start nur Rechnung mit QR-Zahlteil, Text aus dem Katalog
+ZAHLUNG = KAT["zahlarten"]["hinweis"]
 # Supportzusage (E-59), wörtlich aus dem Katalog
 SUPPORT = [KAT["support"][x] for x in ("einrichtung", "antwort", "ansprechpartner", "gespraech")]
 ABRECHNUNG = KAT["abrechnung"]

@@ -95,9 +95,7 @@
     <div class="tabelle-wrap" style="overflow-x:auto;max-width:100%"><table style="border-collapse:collapse;min-width:0">
       <thead><tr><th scope="col">Anbieter</th><th scope="col">Zweck</th></tr></thead>
       <tbody>
-        <tr><td>cloudscale AG</td><td>Server, Sicherungen</td></tr>
-        <tr><td>Google Cloud (bis Januar 2027 Server; Vertex AI)</td><td>Testbetrieb; KI-Entwürfe</td></tr>
-        <tr><td>Stripe Payments Europe Ltd.</td><td>Zahlungen (nur Daten der Kundschaft selbst, nicht ihrer Kundinnen und Kunden)</td></tr>
+        <tr><td>Google Cloud (Google Ireland Ltd.)</td><td>Server und Sicherungen; KI-Entwürfe und Website-Chat (Vertex AI, Modell Claude von Anthropic; keine Nutzung für Training)</td></tr>
         <tr><td>Hostpoint AG</td><td>Versand von Systemmails</td></tr>
       </tbody>
     </table></div>
@@ -105,7 +103,7 @@
     <h2>5. Datensicherheit (Art. 8 DSG)</h2>
     <ul>
       <li><strong>Trennung:</strong> Mandantentrennung in der Datenbank (Row-Level-Security).</li>
-      <li><strong>Verschlüsselung:</strong> Zugangsdaten mit eigenem Schlüssel pro Mandant (AES-256), Transport per TLS, Backups mit gpg.</li>
+      <li><strong>Verschlüsselung:</strong> Zugangsdaten mit eigenem Schlüssel pro Mandant (AES-256), Transport per TLS, Backups mit gpg</li>
       <li><strong>Zugriffe:</strong> Anmeldung per Einmallink, Verwaltung mit zweitem Faktor, Protokollierung jedes Verwaltungszugriffs.</li>
       <li><strong>Sparsamkeit:</strong> Mailinhalte werden höchstens 90 Tage aufbewahrt, Logs ohne Personendaten.</li>
       <li><strong>Backups:</strong> Täglich, verschlüsselt, an einem zweiten Standort; Wiederherstellung wird wöchentlich geprüft.</li>

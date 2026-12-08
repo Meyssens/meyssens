@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "version": "2026-12-07.10",
+ "version": "2026-12-08.3",
  "gueltig_ab": "2027-01-04",
  "waehrung": "CHF",
  "mwst_hinweis": "Alle Preise in CHF. Endpreise: Meyssens ist nicht MWST-pflichtig, es wird keine MWST verrechnet.",
@@ -47,10 +47,7 @@
     "imap",
     "microsoft365"
    ],
-   "enthaelt": [],
-   "enthaelt_bald": [
-    "Fristenwache Bauhandwerkerpfandrecht (Bau, Elektro, Schreinerei, Gartenbau)"
-   ]
+   "enthaelt": []
   },
   {
    "id": "anfragen",
@@ -219,8 +216,8 @@
    "id": "chatbot",
    "zielgruppe": "unternehmen",
    "name": "Chatbot",
-   "kurz": "Website-Chat, antwortet nur aus Ihren Inhalten, Übergabe per Mail",
-   "status": "bald",
+   "kurz": "KI-Assistent auf Ihrer Website, antwortet nur aus Ihren Inhalten, Weiterleitung an einen Menschen",
+   "status": "verfuegbar",
    "einheit": "Gespräche pro Monat",
    "staffeln": [
     {
@@ -317,5 +314,22 @@
   "ansprechpartner": "Persönlicher Ansprechpartner",
   "gespraech": "Video oder Telefon ab 5. Januar 2027"
  },
- "mwst_klausel": "Wird Meyssens MWST-pflichtig, werden die Preise zuzüglich der gesetzlichen MWST in Rechnung gestellt."
+ "mwst_klausel": "Wird Meyssens MWST-pflichtig, werden die Preise zuzüglich der gesetzlichen MWST in Rechnung gestellt.",
+ "zahlarten": {
+  "unternehmen": [
+   {
+    "id": "rechnung",
+    "name": "Rechnung",
+    "text": "Rechnung mit QR-Zahlteil zu Beginn jeder Periode, zahlbar in 30 Tagen"
+   }
+  ],
+  "gemeinde": [
+   {
+    "id": "rechnung",
+    "name": "Rechnung",
+    "text": "Jahresrechnung mit QR-Zahlteil, zahlbar in 30 Tagen"
+   }
+  ],
+  "hinweis": "Zahlung auf Rechnung mit QR-Zahlteil. Start nach Zahlungseingang."
+ }
 }

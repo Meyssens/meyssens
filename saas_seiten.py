@@ -47,21 +47,24 @@ HILFE = [
          "Inhaberin oder Inhaber: darf bezahlen, kündigen und Daten exportieren.",
          "Mitarbeit: arbeitet mit den Bausteinen, darf aber nicht bezahlen, kündigen oder exportieren.",
          "Weitere Personen laden Sie per Einladung in Ihr Konto ein."]})]),
-    ("zahlung", "Zahlung", "Hilfe: Zahlung mit Karte oder Rechnung | Meyssens",
-     "Zahlung mit Karte oder auf Monatsrechnung über Stripe, monatlich oder jährlich, Belege im Kundenportal. Hilfe zur Zahlung lesen.",
+    ("zahlung", "Zahlung", "Hilfe: Zahlung auf Rechnung mit QR-Zahlteil | Meyssens",
+     "Zahlung auf Rechnung mit QR-Zahlteil, monatlich oder jährlich, zahlbar in 30 Tagen; Erinnerung, Mahnung und Pause. Hilfe lesen.",
      "Zahlung",
-     "Sie bezahlen mit Karte oder auf Rechnung, monatlich oder jährlich im Voraus.",
-     [("Karte oder Monatsrechnung", {"liste": [
-         "Karte: Die Zahlung läuft über Stripe und wird je Periode automatisch abgebucht.",
-         "Monatsrechnung: Sie erhalten eine Rechnung per Mail und bezahlen sie fristgerecht.",
-         "Ihre Kartendaten erhält nur Stripe, nicht Meyssens."]}),
+     "Sie bezahlen auf Rechnung mit QR-Zahlteil, monatlich oder jährlich im Voraus.",
+     [("Rechnung mit QR-Zahlteil", {"liste": [
+         "Sie erhalten zu Beginn jeder Periode eine Rechnung per Mail, monatlich oder als Jahresrechnung. Gemeinden zahlen per Jahresrechnung.",
+         "Die Rechnung ist in 30 Tagen zahlbar.",
+         "Bezahlen Sie mit dem QR-Zahlteil im E-Banking. Die Rechnungsnummer in der Mitteilung ordnet Ihre Zahlung automatisch zu."]}),
+      ("Wenn eine Rechnung offen bleibt", {"liste": [
+         "7 Tage nach Fälligkeit: freundliche Erinnerung per Mail.",
+         "Nach 14 Tagen: Mahnung mit dem Datum, ab dem Ihr Konto pausiert wird.",
+         "Nach 23 Tagen: Vorankündigung der Pause.",
+         "Nach 30 Tagen: Pause. Ihre Daten sind dann nur lesbar, der Datenexport bleibt möglich. Mit dem Zahlungseingang läuft alles sofort weiter."]}),
       ("Monat oder Jahr", [
          "Sie wählen monatliche oder jährliche Zahlung. Bei jährlicher Zahlung bezahlen Sie 12 Monate zum Preis von 10. "
          "Ein Wechsel der Zahlweise gilt ab der nächsten Periode. Die Preise stehen unter <a href=\"/preise/\">Preise</a>."]),
       ("Wann die Bausteine starten", [
-         "Die Bausteine werden aktiv, sobald die Zahlung bestätigt ist. Danach führt Sie das Konto durch die Einrichtung."]),
-      ("Zahlungsmittel und Belege", [
-         "Zahlungsmittel ändern und Belege herunterladen: im Kundenportal von Stripe, das Sie aus Ihrem Konto öffnen."]),
+         "Bei der ersten Bestellung starten die Bausteine, sobald Ihre Zahlung eingegangen ist. Danach führt Sie das Konto durch die Einrichtung."]),
       ("Mehr oder weniger bestellen", {"liste": [
          "Mehr: gilt sofort und wird für den Rest der laufenden Periode anteilig verrechnet.",
          "Weniger: gilt ab der nächsten Periode."]})]),
@@ -287,6 +290,55 @@ Daten werden nach Vertragsende 30 Tage zum Export bereitgehalten und dann gelös
 
 Die Kundschaft kann Auskunft über die Massnahmen verlangen. Prüfungen vor Ort nach Absprache und auf eigene Kosten.
 """
+
+# Entwürfe von web (~/ms/saas/recht/<NAME>_entwurf.md) sind die Quelle der Rechtsseiten (E-70: Fassung «nur Rechnung»).
+# Bereinigt um Titel, Hinweis-Kasten, Notizen in eckigen Klammern und Standortangaben; fehlt eine Datei, gilt die Kopie oben.
+RECHT_EINLEITUNG = {"DATENSCHUTZ": DATENSCHUTZ_MD.split("\n\n", 1)[0], "AVV": "Grundlage: Art. 9 DSG."}
+ORT_INTERN = re.compile(r"Rechenzentrum|Zürich|europe-west|Region EU|Hosting|cloudscale|Stripe|TWINT|Karte", re.I)
+
+
+def _ohne_spalte(md, spalte):
+    # Markdown-Tabellen: Spalte mit diesem Kopf entfernen (z. B. «Ort» der Unterauftragsbearbeiter)
+    aus, idx = [], None
+    for z in md.split("\n"):
+        if z.startswith("|"):
+            zellen = z.strip().strip("|").split("|")
+            if idx is None and spalte in [c.strip() for c in zellen]:
+                idx = [c.strip() for c in zellen].index(spalte)
+            if idx is not None and len(zellen) > idx:
+                del zellen[idx]
+                z = "|" + "|".join(zellen) + "|"
+        else:
+            idx = None
+        aus.append(z)
+    return "\n".join(aus)
+
+
+def aus_entwurf(name, ersatz):
+    quelle = RECHT_ORDNER / ("%s_entwurf.md" % name)
+    if not quelle.exists():
+        return ersatz
+    md = quelle.read_text(encoding="utf-8")
+    md = re.sub(r"^# .*\n", "", md, count=1)
+    md = re.sub(r"^>.*\n", "", md, flags=re.M)
+    md = md.replace("öffentlich verfügbar unter [URL – festlegen]", "öffentlich verfügbar; die Adresse folgt")
+    md = re.sub(r"[ \t]*\[[^\]\n]*\]", "", md)
+    md = _ohne_spalte(md, "Ort")
+    md = re.sub(r"(^- [^\n]*?)\n((?:  - [^\n]*\n?)+)",
+                lambda m: m.group(1) + " " + ", ".join(z.strip()[2:] for z in m.group(2).strip("\n").split("\n")) + ("\n" if m.group(2).endswith("\n") else ""),
+                md, flags=re.M)
+    md = re.sub(r"\n{3,}", "\n\n", md).strip() + "\n"
+    if name in RECHT_EINLEITUNG:
+        md = RECHT_EINLEITUNG[name] + "\n\n" + md
+    treffer = ORT_INTERN.search(md)
+    if treffer:
+        raise SystemExit("%s: «%s» darf nicht auf die Website (Standort/Zahlart, E-52/E-70)" % (quelle, treffer.group(0)))
+    return md
+
+
+AGB_MD = aus_entwurf("AGB", AGB_MD)
+DATENSCHUTZ_MD = aus_entwurf("DATENSCHUTZ", DATENSCHUTZ_MD)
+AVV_MD = aus_entwurf("AVV", AVV_MD)
 
 RECHT = [
     ("/agb/", "AGB (Entwurf)", "AGB (Entwurf, nicht in Kraft) | Meyssens",
