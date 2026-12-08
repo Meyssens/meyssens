@@ -23,6 +23,9 @@ MWST = KAT["mwst_hinweis"]
 MWST_KLAUSEL = KAT["mwst_klausel"]
 # Zahlart (E-70): zum Start nur Rechnung mit QR-Zahlteil, Text aus dem Katalog
 ZAHLUNG = KAT["zahlarten"]["hinweis"]
+# Fristen je Zielgruppe (E-72), wörtlich aus dem Katalog
+ZAHLUNG_U = KAT["zahlarten"]["unternehmen"][0]["text"]
+ZAHLUNG_G = KAT["zahlarten"]["gemeinde"][0]["text"]
 # Supportzusage (E-59), wörtlich aus dem Katalog
 SUPPORT = [KAT["support"][x] for x in ("einrichtung", "antwort", "ansprechpartner", "gespraech")]
 ABRECHNUNG = KAT["abrechnung"]
@@ -188,10 +191,19 @@ UEBERSETZT = {
         "fr": "Prêt à démarrer immédiatement : vous configurez vous-même, l'assistant vous guide pas à pas, démarrage après votre validation.",
         "it": "Subito pronto: configura Lei stesso, l'assistente La guida passo dopo passo, avvio dopo la Sua approvazione.",
         "en": "Ready to start straight away: you set it up yourself, the assistant guides you step by step, start after your approval."},
-    "Wir richten ein: innerhalb von {werktage} Werktagen nach Zahlung bzw. nach Ihren Angaben.": {
-        "fr": "Nous mettons en place : dans un délai de {werktage} jours ouvrables après le paiement ou après réception de vos indications.",
-        "it": "Configuriamo noi: entro {werktage} giorni lavorativi dal pagamento o dalle Sue indicazioni.",
-        "en": "We set it up: within {werktage} working days of payment or of receiving your details."},
+    "Wir richten ein: innerhalb von {werktage} Werktagen ab Zahlungseingang bzw. Bestellung (Gemeinden) und nach Ihren Angaben.": {
+        "fr": "Nous mettons en place : dans un délai de {werktage} jours ouvrables dès réception du paiement ou dès la commande (communes), selon vos indications.",
+        "it": "Configuriamo noi: entro {werktage} giorni lavorativi dal ricevimento del pagamento o dall'ordinazione (Comuni), secondo le Sue indicazioni.",
+        "en": "We set it up: within {werktage} working days of receiving payment or of the order (municipalities), based on your details."},
+    # E-72: Zusage wörtlich, Zahlungshinweis
+    "Einrichtung innert 5 Werktagen ab Zahlungseingang bzw. Bestellung (Gemeinden)": {
+        "fr": "Mise en place dans un délai de 5 jours ouvrables dès réception du paiement ou dès la commande (communes)",
+        "it": "Configurazione entro 5 giorni lavorativi dal ricevimento del pagamento o dall'ordinazione (Comuni)",
+        "en": "Setup within 5 working days of receiving payment or of the order (municipalities)"},
+    "Zahlung auf Rechnung mit QR-Zahlteil.": {
+        "fr": "Paiement sur facture avec section paiement QR.",
+        "it": "Pagamento su fattura con sezione di pagamento QR.",
+        "en": "Payment by invoice with QR payment part."},
     "Name, Farben, Logo, Texte, Phasen, Kategorien wählen Sie selbst im Assistenten.": {
         "fr": "Nom, couleurs, logo, textes, phases et catégories : vous les choisissez vous-même dans l'assistant.",
         "it": "Nome, colori, logo, testi, fasi e categorie li sceglie Lei stesso nell'assistente.",

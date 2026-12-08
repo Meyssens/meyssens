@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "version": "2026-12-08.3",
+ "version": "2026-12-08.5",
  "gueltig_ab": "2027-01-04",
  "waehrung": "CHF",
  "mwst_hinweis": "Alle Preise in CHF. Endpreise: Meyssens ist nicht MWST-pflichtig, es wird keine MWST verrechnet.",
@@ -186,7 +186,7 @@
    "zielgruppe": "unternehmen",
    "name": "Offerten nachfassen",
    "kurz": "Offene Offerten im Blick, Nachfass-Entwürfe nach Ihren Fristen, Rückmeldungen erfasst",
-   "status": "bald",
+   "status": "verfuegbar",
    "einheit": "Offerten pro Monat",
    "staffeln": [
     {
@@ -309,7 +309,7 @@
   }
  },
  "support": {
-  "einrichtung": "Einrichtung innert 5 Werktagen",
+  "einrichtung": "Einrichtung innert 5 Werktagen ab Zahlungseingang bzw. Bestellung (Gemeinden)",
   "antwort": "Antwort per Mail innert 1 Werktag",
   "ansprechpartner": "Persönlicher Ansprechpartner",
   "gespraech": "Video oder Telefon ab 5. Januar 2027"
@@ -320,16 +320,16 @@
    {
     "id": "rechnung",
     "name": "Rechnung",
-    "text": "Rechnung mit QR-Zahlteil zu Beginn jeder Periode, zahlbar in 30 Tagen"
+    "text": "Rechnung mit QR-Zahlteil; erste Rechnung zahlbar in 10 Tagen, die Einrichtung beginnt mit dem Zahlungseingang; weitere Rechnungen zu Beginn jeder Periode, zahlbar in 30 Tagen"
    }
   ],
   "gemeinde": [
    {
     "id": "rechnung",
     "name": "Rechnung",
-    "text": "Jahresrechnung mit QR-Zahlteil, zahlbar in 30 Tagen"
+    "text": "Jahresrechnung mit QR-Zahlteil, zahlbar in 30 Tagen; die Einrichtung beginnt mit der Bestellung"
    }
   ],
-  "hinweis": "Zahlung auf Rechnung mit QR-Zahlteil. Start nach Zahlungseingang."
+  "hinweis": "Zahlung auf Rechnung mit QR-Zahlteil."
  }
 }

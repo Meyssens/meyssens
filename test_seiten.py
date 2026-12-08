@@ -915,12 +915,11 @@ for url in ("/mahnwesen/", "/anfragen/", "/wartung-service/", "/unterlagen-einfo
     ld_ = " ".join(re.findall(r'<script type="application/ld\+json">(.*?)</script>', t_, flags=re.S))
     if '"AggregateOffer"' not in ld_ or '"unitCode": "MON"' not in ld_ or '"lowPrice"' not in ld_ or '"highPrice"' not in ld_:
         fehler.append("%s: JSON-LD ohne AggregateOffer mit Monatspreis je Staffel" % url)
-if "bald verfügbar" not in seiten.get("/unterlagen-einfordern/", ("",))[0].lower():
-    fehler.append("/unterlagen-einfordern/: «bald verfügbar» fehlt (Status bald im Katalog)")
-of = seiten.get("/offerten-nachfassen/", ("",))[0]
-# Katalog v2026-12-07.9: Offerten nachfassen ist eigener Baustein mit Status «bald» (vorher nicht im Katalog)
-if "bald verfügbar" not in of.lower() or KT.chf(KT.ab_monat("offerten")) not in of:
-    fehler.append("/offerten-nachfassen/: nicht als «bald verfügbar» mit Katalogpreis gekennzeichnet")
+# Status aus dem Katalog: «bald» steht genau dann auf der Paketseite, wenn der Baustein im Katalog «bald» ist (E-74: alle verfügbar)
+for _bid, _url in (("unterlagen", "/unterlagen-einfordern/"), ("offerten", "/offerten-nachfassen/")):
+    _t = seiten.get(_url, ("",))[0]
+    if ("bald verfügbar" in _t.lower()) != KT.bald(_bid) or KT.chf(KT.ab_monat(_bid)) not in _t:
+        fehler.append("%s: Status «bald» oder Katalogpreis passt nicht zum Katalog" % _url)
 pr = seiten["/preise/"][0]
 for b in KT.bausteine():
     for _, _, rp in KT.staffeln(b["id"]):

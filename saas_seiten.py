@@ -48,14 +48,19 @@ HILFE = [
          "Mitarbeit: arbeitet mit den Bausteinen, darf aber nicht bezahlen, kündigen oder exportieren.",
          "Weitere Personen laden Sie per Einladung in Ihr Konto ein."]})]),
     ("zahlung", "Zahlung", "Hilfe: Zahlung auf Rechnung mit QR-Zahlteil | Meyssens",
-     "Zahlung auf Rechnung mit QR-Zahlteil, monatlich oder jährlich, zahlbar in 30 Tagen; Erinnerung, Mahnung und Pause. Hilfe lesen.",
+     "Zahlung auf Rechnung mit QR-Zahlteil: erste Rechnung in 10 Tagen, weitere in 30 Tagen; Einrichtung, Erinnerung und Pause. Hilfe lesen.",
      "Zahlung",
      "Sie bezahlen auf Rechnung mit QR-Zahlteil, monatlich oder jährlich im Voraus.",
      [("Rechnung mit QR-Zahlteil", {"liste": [
-         "Sie erhalten zu Beginn jeder Periode eine Rechnung per Mail, monatlich oder als Jahresrechnung. Gemeinden zahlen per Jahresrechnung.",
-         "Die Rechnung ist in 30 Tagen zahlbar.",
+         "Unternehmen: Die erste Rechnung ist in 10 Tagen zahlbar. Die Einrichtung beginnt mit dem Zahlungseingang.",
+         "Danach erhalten Sie zu Beginn jeder Periode eine Rechnung per Mail, monatlich oder als Jahresrechnung, zahlbar in 30 Tagen.",
+         "Gemeinden zahlen per Jahresrechnung, zahlbar in 30 Tagen. Die Einrichtung beginnt mit der Bestellung.",
+         "Einrichtung innert 5 Werktagen ab Zahlungseingang bzw. Bestellung (Gemeinden).",
          "Bezahlen Sie mit dem QR-Zahlteil im E-Banking. Die Rechnungsnummer in der Mitteilung ordnet Ihre Zahlung automatisch zu."]}),
-      ("Wenn eine Rechnung offen bleibt", {"liste": [
+      ("Wenn die erste Rechnung offen bleibt (Unternehmen)", {"liste": [
+         "5 Tage nach Fälligkeit: freundliche Erinnerung per Mail.",
+         "21 Tage nach Fälligkeit verfällt die Bestellung ohne Kosten. Sie erhalten eine Mitteilung per Mail."]}),
+      ("Wenn eine spätere Rechnung offen bleibt", {"liste": [
          "7 Tage nach Fälligkeit: freundliche Erinnerung per Mail.",
          "Nach 14 Tagen: Mahnung mit dem Datum, ab dem Ihr Konto pausiert wird.",
          "Nach 23 Tagen: Vorankündigung der Pause.",
@@ -64,7 +69,8 @@ HILFE = [
          "Sie wählen monatliche oder jährliche Zahlung. Bei jährlicher Zahlung bezahlen Sie 12 Monate zum Preis von 10. "
          "Ein Wechsel der Zahlweise gilt ab der nächsten Periode. Die Preise stehen unter <a href=\"/preise/\">Preise</a>."]),
       ("Wann die Bausteine starten", [
-         "Bei der ersten Bestellung starten die Bausteine, sobald Ihre Zahlung eingegangen ist. Danach führt Sie das Konto durch die Einrichtung."]),
+         "Unternehmen: Die Bausteine starten, sobald die Zahlung der ersten Rechnung eingegangen ist. Gemeinden: Die Einrichtung beginnt mit der Bestellung. "
+         "Danach führt Sie das Konto durch die Einrichtung."]),
       ("Mehr oder weniger bestellen", {"liste": [
          "Mehr: gilt sofort und wird für den Rest der laufenden Periode anteilig verrechnet.",
          "Weniger: gilt ab der nächsten Periode."]})]),

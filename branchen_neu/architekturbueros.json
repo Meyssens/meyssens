@@ -32,15 +32,15 @@
  "meta": {
   "fr": {
    "title": "Bureaux d'architecture : relance des offres | Meyssens",
-   "desc": "Les offres d'honoraires ouvertes sous contrôle, deux courtes relances au plus, en brouillon. Vous validez. Bientôt disponible, dès %(monat)s par mois."
+   "desc": "Les offres d'honoraires ouvertes sous contrôle, deux courtes relances au plus, en brouillon. Vous validez. Dès %(monat)s par mois."
   },
   "it": {
    "title": "Studi di architettura: sollecito delle offerte | Meyssens",
-   "desc": "Offerte d'onorario aperte sott'occhio, al massimo due brevi solleciti in bozza. Lei approva. Presto disponibile, da %(monat)s al mese."
+   "desc": "Offerte d'onorario aperte sott'occhio, al massimo due brevi solleciti in bozza. Lei approva. Da %(monat)s al mese."
   },
   "en": {
    "title": "Architecture practices: quote follow-up | Meyssens",
-   "desc": "Open fee proposals in view, at most two short follow-ups as drafts. You approve. Available soon, from %(monat)s per month."
+   "desc": "Open fee proposals in view, at most two short follow-ups as drafts. You approve. From %(monat)s per month."
   }
  },
  "name": {
@@ -62,10 +62,10 @@
   "en": "No fee proposal is left lying."
  },
  "nutzen": {
-  "de": "Offene Honorarofferten bleiben im Blick, kurze Nachfragen liegen nach Ihren Fristen als Entwurf bereit, höchstens zweimal. Der Baustein ist bald verfügbar. Sie geben jede Nachricht frei.",
-  "fr": "Les offres d'honoraires ouvertes restent sous contrôle, de courtes relances sont prêtes en brouillon selon vos délais, deux fois au plus. Le module sera bientôt disponible. Vous validez chaque message.",
-  "it": "Le offerte d'onorario aperte restano sott'occhio, brevi solleciti sono pronti come bozza secondo le sue scadenze, al massimo due volte. Il modulo sarà presto disponibile. Lei approva ogni messaggio.",
-  "en": "Open fee proposals stay in view, short follow-ups are ready as drafts on your schedule, at most twice. The building block will be available soon. You approve every message."
+  "de": "Offene Honorarofferten bleiben im Blick, kurze Nachfragen liegen nach Ihren Fristen als Entwurf bereit, höchstens zweimal. Sie geben jede Nachricht frei.",
+  "fr": "Les offres d'honoraires ouvertes restent sous contrôle, de courtes relances sont prêtes en brouillon selon vos délais, deux fois au plus. Vous validez chaque message.",
+  "it": "Le offerte d'onorario aperte restano sott'occhio, brevi solleciti sono pronti come bozza secondo le sue scadenze, al massimo due volte. Lei approva ogni messaggio.",
+  "en": "Open fee proposals stay in view, short follow-ups are ready as drafts on your schedule, at most twice. You approve every message."
  },
  "fluss": {
   "aria": {
@@ -182,10 +182,10 @@
    "id": "offerten-nachfassen",
    "paket": true,
    "titel": {
-    "de": "Honorarofferten freundlich nachfassen (bald)",
-    "fr": "Relancer aimablement les offres d'honoraires (bientôt)",
-    "it": "Sollecitare cortesemente le offerte d'onorario (presto)",
-    "en": "Follow up on fee proposals politely (coming soon)"
+    "de": "Honorarofferten freundlich nachfassen",
+    "fr": "Relancer aimablement les offres d'honoraires",
+    "it": "Sollecitare cortesemente le offerte d'onorario",
+    "en": "Follow up on fee proposals politely"
    },
    "schritte": [
     {
@@ -387,10 +387,10 @@
   "en": "An architecture practice can automate three tasks above all: recording time by SIA phase, with interim invoices drafted from it, drafts of fee proposals and meeting minutes, and a tender radar for suitable public contracts. The project lead checks every draft and sends it personally. For public contracts the deadline in the tender always applies, and a federal contract award can only be challenged within 20 days, with no suspension of time limits (Art. 56 PPA)."
  },
  "preis_text": {
-  "de_quelle": "Passendes Paket «Offerten nachfassen», damit keine Offerte liegen bleibt: Offene Offerten im Blick, kurze Nachfrage nach Ihren Fristen, höchstens zweimal, jede als Entwurf zur Freigabe. Bald verfügbar, ab %(monat)s pro Monat, monatlich kündbar.",
-  "fr": "Forfait adapté « Relance des offres », pour qu'aucune offre ne reste en suspens : les offres ouvertes sous contrôle, une courte relance selon vos délais, deux fois au plus, chacune sous forme de brouillon à valider. Bientôt disponible, dès %(monat)s par mois, résiliable chaque mois.",
-  "it": "Pacchetto adatto «Sollecito delle offerte», perché nessuna offerta resti in sospeso: offerte aperte sott'occhio, un breve sollecito secondo le sue scadenze, al massimo due volte, ognuno come bozza da approvare. Presto disponibile, da %(monat)s al mese, disdicibile ogni mese.",
-  "en": "Suitable package “Quote follow-up”, so that no quote is left lying: open quotes in view, a short follow-up on your schedule, at most twice, each as a draft for approval. Available soon, from %(monat)s per month, cancellable monthly."
+  "de_quelle": "Passendes Paket «Offerten nachfassen», damit keine Offerte liegen bleibt: Offene Offerten im Blick, kurze Nachfrage nach Ihren Fristen, höchstens zweimal, jede als Entwurf zur Freigabe. Ab %(monat)s pro Monat, monatlich kündbar.",
+  "fr": "Forfait adapté « Relance des offres », pour qu'aucune offre ne reste en suspens : les offres ouvertes sous contrôle, une courte relance selon vos délais, deux fois au plus, chacune sous forme de brouillon à valider. Dès %(monat)s par mois, résiliable chaque mois.",
+  "it": "Pacchetto adatto «Sollecito delle offerte», perché nessuna offerta resti in sospeso: offerte aperte sott'occhio, un breve sollecito secondo le sue scadenze, al massimo due volte, ognuno come bozza da approvare. Da %(monat)s al mese, disdicibile ogni mese.",
+  "en": "Suitable package “Quote follow-up”, so that no quote is left lying: open quotes in view, a short follow-up on your schedule, at most twice, each as a draft for approval. From %(monat)s per month, cancellable monthly."
  },
  "faq": [
   {

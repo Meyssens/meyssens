@@ -43,7 +43,7 @@ def preis_faq(bid):
 
 START_WEG = [
     {"symbol": "angebot", "titel": "Zusammenstellen", "text": "Bausteine und Grösse wählen; der Monatspreis steht sofort daneben, mit Bündelrabatt ab dem zweiten Baustein."},
-    {"symbol": "gespraech", "titel": "Bestellen", "text": "Monatlich oder jährlich bezahlen (12 Monate zum Preis von 10), auf Wunsch mit Einrichtung durch uns."},
+    {"symbol": "gespraech", "titel": "Bestellen", "text": "Auf Rechnung mit QR-Zahlteil, monatlich oder jährlich (12 Monate zum Preis von 10); die erste Rechnung ist in 10 Tagen zahlbar. Auf Wunsch mit Einrichtung durch uns."},
     {"symbol": "betrieb", "titel": "Starten", "text": "Beim Baustein steht, ob er sofort startbereit ist oder ob wir ihn einrichten. Was Ihren Betrieb verlässt, geben Sie frei."},
 ]
 
@@ -164,15 +164,15 @@ PAKETE = [
     {
         "slug": "unterlagen", "katalog": "unterlagen", "pfad": "/unterlagen-einfordern/", "name": "Unterlagen einfordern", "sitemap": True,
         "fuer": "Treuhandbüros",
-        "kurz": "Fehlende Unterlagen pro Mandant erkennen, freundlich anfordern und nachfassen, bis das Dossier vollständig ist. Bald verfügbar.",
+        "kurz": "Fehlende Unterlagen pro Mandant erkennen, freundlich anfordern und nachfassen, bis das Dossier vollständig ist.",
         "titel": "Unterlagen einfordern: Baustein für Treuhandbüros | Meyssens",
-        "beschreibung": "Fehlende Belege freundlich anfordern und nachfassen, jede Nachricht geben Sie frei. Bald verfügbar, %s. Preis ansehen."
-                        % preis_satz("unterlagen").split(" (")[0],
+        "beschreibung": "Fehlende Belege freundlich anfordern und nachfassen, jede Nachricht geben Sie frei. %s. Preis ansehen."
+                        % preis_satz("unterlagen").split(" (")[0].replace("ab ", "Ab ", 1),
         "h1": "Unterlagen einfordern: vollständig vor dem Termin",
         "lead": "Für jeden Mandanten wissen Sie, was noch fehlt. Erinnerungen entstehen als Entwurf, Sie geben frei.",
         "kurzantwort": "Der Baustein Unterlagen einfordern erstellt für jeden Mandanten eine Liste der Unterlagen, die für Steuererklärung oder "
                        "Abschluss noch fehlen, und bereitet Anfragen mit persönlichem Hochlade-Link und Erinnerungen als Entwurf vor; Sie prüfen und "
-                       "geben frei. Er ist bald verfügbar und kostet dann %s, monatlich kündbar." % preis_satz("unterlagen"),
+                       "geben frei. Er kostet %s, monatlich kündbar." % preis_satz("unterlagen"),
         "schritte": [
             {"symbol": "daten", "titel": "Fehlt", "zeile": "Lohnausweise, Kontoauszug", "text": "Der Vergleich mit dem Vorjahr oder Ihrer Checkliste zeigt, was pro Mandant noch fehlt."},
             {"symbol": "eingang", "titel": "Anfrage", "zeile": "Nachricht mit Liste", "text": "Freundliche Anfrage mit der Liste, als Entwurf zur Freigabe."},
@@ -198,12 +198,13 @@ PAKETE = [
         "fuer": "Architekturbüros und Bau",
         "kurz": "Offene Offerten im Blick behalten und freundlich nachfragen, höchstens zweimal.",
         "titel": "Offerten nachfassen: für Architektur und Bau | Meyssens",
-        "beschreibung": "Offene Offerten nachfassen, bevor der Auftrag woanders landet. Sie geben jede Nachricht frei. Bald verfügbar: jetzt vormerken.",
+        "beschreibung": "Offene Offerten nachfassen, bevor der Auftrag woanders landet. Sie geben jede Nachricht frei. %s. Preis ansehen."
+                        % preis_satz("offerten").split(" (")[0].replace("ab ", "Ab ", 1),
         "h1": "Offerten nachfassen: keine Offerte bleibt liegen",
         "lead": "Sie sehen, welche Offerten noch offen sind. Nachfragen entstehen als Entwurf, Sie geben frei.",
         "kurzantwort": "Offerten nachfassen zeigt Ihnen, welche Offerten noch ohne Antwort sind, und bereitet nach 7 und nach 14 Tagen eine kurze, "
                        "persönliche Nachfrage als Entwurf vor; Sie prüfen und geben frei, und bei Antwort oder Auftrag hört das Nachfassen auf. "
-                       "Der Baustein ist bald im Konfigurator bestellbar, zum Monatspreis gemäss Katalog.",
+                       "Der Baustein ist im Konfigurator bestellbar, %s, monatlich kündbar." % preis_satz("offerten"),
         "schritte": [
             {"symbol": "daten", "titel": "Offen", "zeile": "Offerte 2027-044, 7 Tage", "text": "Offene Offerten aus Ihrer Software (zum Beispiel als Export) oder aus dem Postfach."},
             {"symbol": "eingang", "titel": "Nachfrage", "zeile": "Kurz und persönlich", "text": "Kurze Nachfrage als Entwurf zur Freigabe, höchstens zweimal."},
@@ -217,8 +218,7 @@ PAKETE = [
             ("Monatsübersicht", "Offen, angenommen, abgesagt."),
         ],
         "faq": [
-            {"frage": "Was kostet Offerten nachfassen?", "antwort": "Offerten nachfassen ist ein eigener Baustein im Katalog und bald verfügbar; "
-                       "er kostet dann %s, monatlich kündbar. Bis dahin können Sie ihn per Mail vormerken." % preis_satz("offerten")},
+            {"frage": "Was kostet Offerten nachfassen?", "antwort": "Offerten nachfassen ist ein eigener Baustein im Katalog und kostet %s, monatlich kündbar." % preis_satz("offerten")},
             {"frage": "Wirkt das nicht aufdringlich?", "antwort": "Höchstens zwei kurze Nachfragen, im Ton, den Sie festlegen. Jede Nachricht geben Sie frei."},
             {"frage": "Woher kommen die Offerten?", "antwort": "Aus Ihrer Software (zum Beispiel als Export) oder aus dem Ordner der gesendeten Offerten in Ihrem Postfach. Das klären wir per Mail."},
             {"frage": "Wird etwas ohne mich verschickt?", "antwort": "Nein. Jede Nachfrage liegt als Entwurf vor, Sie geben frei."},

@@ -33,19 +33,19 @@
  "meta": {
   "de": {
    "title": "Küchen- und Möbelbau: Offerten nachfassen | Meyssens",
-   "desc": "Offene Offerten für Küchen und Möbel im Blick, Nachfragen als Entwurf zur Freigabe. Bald verfügbar, ab %(monat)s pro Monat. Jetzt vormerken."
+   "desc": "Offene Offerten für Küchen und Möbel im Blick, Nachfragen als Entwurf zur Freigabe. Ab %(monat)s pro Monat. Jetzt ansehen."
   },
   "fr": {
    "title": "Cuisines et meubles : relance des offres | Meyssens",
-   "desc": "Offres de cuisines et meubles sous contrôle, deux courtes relances au plus, en brouillon. Vous validez. Bientôt disponible, dès %(monat)s par mois."
+   "desc": "Offres de cuisines et meubles sous contrôle, deux courtes relances au plus, en brouillon. Vous validez. Dès %(monat)s par mois."
   },
   "it": {
    "title": "Cucine e mobili: sollecito delle offerte | Meyssens",
-   "desc": "Offerte aperte per cucine e mobili sott'occhio, al massimo due brevi solleciti in bozza. Lei approva. Presto disponibile, da %(monat)s al mese."
+   "desc": "Offerte aperte per cucine e mobili sott'occhio, al massimo due brevi solleciti in bozza. Lei approva. Da %(monat)s al mese."
   },
   "en": {
    "title": "Kitchen and furniture makers: quote follow-up | Meyssens",
-   "desc": "Open kitchen and furniture quotes in view, at most two short follow-ups as drafts. You approve. Available soon, from %(monat)s per month."
+   "desc": "Open kitchen and furniture quotes in view, at most two short follow-ups as drafts. You approve. From %(monat)s per month."
   }
  },
  "name": {
@@ -67,10 +67,10 @@
   "en": "Your kitchen and furniture quotes don't get forgotten, without you phoning about every single one."
  },
  "nutzen": {
-  "de": "Offene Offerten bleiben im Blick: Nach Ihren Fristen liegt eine kurze Nachfrage als Entwurf bereit, höchstens zweimal. Der Baustein ist bald verfügbar; Sie geben jede Nachricht frei.",
-  "fr": "Les offres ouvertes restent sous contrôle : selon vos délais, une courte relance est prête en brouillon, deux fois au plus. Le module sera bientôt disponible ; vous validez chaque message.",
-  "it": "Le offerte aperte restano sott'occhio: secondo le sue scadenze è pronto un breve sollecito come bozza, al massimo due volte. Il modulo sarà presto disponibile; Lei approva ogni messaggio.",
-  "en": "Open quotes stay in view: on your schedule a short follow-up is ready as a draft, at most twice. The module is available soon; you approve every message."
+  "de": "Offene Offerten bleiben im Blick: Nach Ihren Fristen liegt eine kurze Nachfrage als Entwurf bereit, höchstens zweimal. Sie geben jede Nachricht frei.",
+  "fr": "Les offres ouvertes restent sous contrôle : selon vos délais, une courte relance est prête en brouillon, deux fois au plus. Vous validez chaque message.",
+  "it": "Le offerte aperte restano sott'occhio: secondo le sue scadenze è pronto un breve sollecito come bozza, al massimo due volte. Lei approva ogni messaggio.",
+  "en": "Open quotes stay in view: on your schedule a short follow-up is ready as a draft, at most twice. You approve every message."
  },
  "fluss": {
   "aria": {
@@ -187,10 +187,10 @@
    "id": "offerten-nachfassen",
    "paket": true,
    "titel": {
-    "de": "Offerten freundlich nachfassen (bald)",
-    "fr": "Relancer aimablement les offres (bientôt)",
-    "it": "Sollecitare cortesemente le offerte (presto)",
-    "en": "Follow up on quotes politely (coming soon)"
+    "de": "Offerten freundlich nachfassen",
+    "fr": "Relancer aimablement les offres",
+    "it": "Sollecitare cortesemente le offerte",
+    "en": "Follow up on quotes politely"
    },
    "schritte": [
     {
@@ -391,9 +391,9 @@
   "en": "With Meyssens, a kitchen or furniture maker will soon be able to have open quotes followed up: on your schedule, at most two short follow-ups are prepared as drafts, and a reply stops them. Answering new enquiries and payment reminders for open invoices are already available. You check and approve every draft yourself."
  },
  "preis_text": {
-  "fr": "Forfait adapté « Relance des offres », pour qu'aucune offre ne reste en suspens : les offres ouvertes sous contrôle, une courte relance selon vos délais, deux fois au plus, chacune sous forme de brouillon à valider. Bientôt disponible, dès %(monat)s par mois, résiliable chaque mois.",
-  "it": "Pacchetto adatto «Sollecito delle offerte», perché nessuna offerta resti in sospeso: offerte aperte sott'occhio, un breve sollecito secondo le sue scadenze, al massimo due volte, ognuno come bozza da approvare. Presto disponibile, da %(monat)s al mese, disdicibile ogni mese.",
-  "en": "Suitable package “Quote follow-up”, so that no quote is left lying: open quotes in view, a short follow-up on your schedule, at most twice, each as a draft for approval. Available soon, from %(monat)s per month, cancellable monthly."
+  "fr": "Forfait adapté « Relance des offres », pour qu'aucune offre ne reste en suspens : les offres ouvertes sous contrôle, une courte relance selon vos délais, deux fois au plus, chacune sous forme de brouillon à valider. Dès %(monat)s par mois, résiliable chaque mois.",
+  "it": "Pacchetto adatto «Sollecito delle offerte», perché nessuna offerta resti in sospeso: offerte aperte sott'occhio, un breve sollecito secondo le sue scadenze, al massimo due volte, ognuno come bozza da approvare. Da %(monat)s al mese, disdicibile ogni mese.",
+  "en": "Suitable package “Quote follow-up”, so that no quote is left lying: open quotes in view, a short follow-up on your schedule, at most twice, each as a draft for approval. From %(monat)s per month, cancellable monthly."
  },
  "faq": [
   {
@@ -460,10 +460,10 @@
     "en": "What does quote follow-up cost for a kitchen or furniture maker?"
    },
    "antwort": {
-    "de": "Für diese Branche passt das Paket «Offerten nachfassen»: bald verfügbar, ab %(monat)s pro Monat, monatlich kündbar, ohne Einrichtungsgebühr. Offene Offerten bleiben im Blick, höchstens zwei kurze Nachfragen, jede als Entwurf zur Freigabe. Alle Monatspreise stehen auf der Seite Preise.",
-    "fr": "Pour ce secteur, le forfait « Relance des offres » convient : bientôt disponible, dès %(monat)s par mois, résiliable chaque mois, sans frais de mise en place. Les offres ouvertes restent sous contrôle, deux courtes relances au plus, chacune en brouillon à valider. Tous les prix mensuels figurent sur la page Prix.",
-    "it": "Per questo settore è adatto il pacchetto «Sollecito delle offerte»: presto disponibile, da %(monat)s al mese, disdicibile ogni mese, senza costi di configurazione. Le offerte aperte restano sott'occhio, al massimo due brevi solleciti, ognuno come bozza da approvare. Tutti i prezzi mensili si trovano nella pagina Prezzi.",
-    "en": "For this industry the “Quote follow-up” package fits: available soon, from %(monat)s per month, cancellable monthly, with no setup fee. Open quotes stay in view, at most two short follow-ups, each as a draft for approval. All monthly prices are on the Prices page."
+    "de": "Für diese Branche passt das Paket «Offerten nachfassen»: ab %(monat)s pro Monat, monatlich kündbar, ohne Einrichtungsgebühr. Offene Offerten bleiben im Blick, höchstens zwei kurze Nachfragen, jede als Entwurf zur Freigabe. Alle Monatspreise stehen auf der Seite Preise.",
+    "fr": "Pour ce secteur, le forfait « Relance des offres » convient : dès %(monat)s par mois, résiliable chaque mois, sans frais de mise en place. Les offres ouvertes restent sous contrôle, deux courtes relances au plus, chacune en brouillon à valider. Tous les prix mensuels figurent sur la page Prix.",
+    "it": "Per questo settore è adatto il pacchetto «Sollecito delle offerte»: da %(monat)s al mese, disdicibile ogni mese, senza costi di configurazione. Le offerte aperte restano sott'occhio, al massimo due brevi solleciti, ognuno come bozza da approvare. Tutti i prezzi mensili si trovano nella pagina Prezzi.",
+    "en": "For this industry the “Quote follow-up” package fits: from %(monat)s per month, cancellable monthly, with no setup fee. Open quotes stay in view, at most two short follow-ups, each as a draft for approval. All monthly prices are on the Prices page."
    }
   }
  ],

@@ -2318,7 +2318,7 @@ def konfigurator_seite(gemeinsam, vorlage_seite, alle_branchen):
         # Vorwahl ?branche=<slug> (Knopf der Branchenseiten): Zuordnung aus den Branchendateien, Skript getrennt von konfigurator.js
         '<script type="application/json" id="konfigurator-vorwahl">%s</script>\n'
         '<script src="/assets/konfigurator-vorwahl.js" defer></script>\n'
-        % (html.escape(KT.VERSION), optionen, html.escape(KT.ZAHLUNG + " " + KT.MWST + " " + KT.MWST_KLAUSEL), konfigurator_vorwahl()))
+        % (html.escape(KT.VERSION), optionen, html.escape("%s Unternehmen: %s. Gemeinden: %s. %s %s" % (KT.ZAHLUNG, KT.ZAHLUNG_U, KT.ZAHLUNG_G, KT.MWST, KT.MWST_KLAUSEL)), konfigurator_vorwahl()))
     kopf, seitenld = seitenkopf((START, ("Preise", "/preise/"), ("Konfigurator", PK.KONFIGURATOR)), "Konfigurator: Bausteine zusammenstellen | Meyssens")
     if saas_seiten.STATUS_SAAS["bestellen_moeglich"]:  # Livegang-Schalter (saas_status.json)
         inhalt = inhalt.replace("Entwurf: Die Bestellung über app.meyssens.ch ist noch nicht in Betrieb. ", "")
@@ -2374,7 +2374,7 @@ def konfig_knopf(klasse="btn-p"):
 def bedingungen_unternehmen():
     return [KT.buendel_text(), "Monatsabo monatlich kündbar. " + KT.jahres_text(),
             "Keine Einrichtungsgebühr. Auf Wunsch «Einrichtung durch uns»: %s Einmalig %s." % (KT.einrichtung_text("unternehmen"), KT.einrichtung_unternehmen_satz()),
-            PK.anbindung(), KT.ZAHLUNG, KT.MWST + " " + KT.MWST_KLAUSEL]
+            PK.anbindung(), KT.ZAHLUNG + " " + KT.ZAHLUNG_U[0].upper() + KT.ZAHLUNG_U[1:] + ".", KT.MWST + " " + KT.MWST_KLAUSEL]
 
 
 def gemeinde_tabelle():
@@ -2409,7 +2409,8 @@ def preise_inhalt():
             % (gemeinde_tabelle(),
                "\n".join("      <li>%s</li>" % html.escape(x) for x in
                          ["Enthalten: " + "; ".join(KT.gemeinde_enthalten()) + ".", "Monatsabo monatlich kündbar. " + KT.jahres_text(),
-                          "Auf Wunsch «Einrichtung durch uns»: %s Einmalig %s." % (KT.einrichtung_text("gemeinde"), KT.chf(g_einr)), KT.MWST + " " + KT.MWST_KLAUSEL]),
+                          "Auf Wunsch «Einrichtung durch uns»: %s Einmalig %s." % (KT.einrichtung_text("gemeinde"), KT.chf(g_einr)),
+                          KT.ZAHLUNG + " " + KT.ZAHLUNG_G[0].upper() + KT.ZAHLUNG_G[1:] + ".", KT.MWST + " " + KT.MWST_KLAUSEL]),
                start_marke(dict(KT._start(KT.START["gemeinde"]["assistent"]))), start_marke(gs), PFEIL) +
             kopf_mitte("werkzeuge", "Werkzeuge", "Werkzeug und Vorlagen") +
             '  <div class="feat-grid r">\n%s\n  </div>\n</section>\n' % "\n".join((
@@ -2424,8 +2425,9 @@ def preise_faq():
     return [
         {"frage": "Was kosten die Bausteine für Unternehmen?", "antwort": " ".join(
             "%s: %s pro Monat." % (b["name"], ", ".join(KT.chf(r) for _, _, r in KT.staffeln(b["id"]))) for b in KT.bausteine())
-            + " Die Grösse richtet sich nach der Menge, zum Beispiel Rechnungen oder Anfragen pro Monat. Bald verfügbar: "
-            + " und ".join(b["name"] for b in KT.bausteine() if KT.bald(b["id"])) + ". " + KT.MWST + " " + KT.MWST_KLAUSEL},
+            + " Die Grösse richtet sich nach der Menge, zum Beispiel Rechnungen oder Anfragen pro Monat. "
+            + ("Bald verfügbar: %s. " % " und ".join(b["name"] for b in KT.bausteine() if KT.bald(b["id"]))
+               if any(KT.bald(b["id"]) for b in KT.bausteine()) else "") + KT.MWST + " " + KT.MWST_KLAUSEL},
         {"frage": "Gibt es Rabatte?", "antwort": KT.buendel_text() + " Dazu die Jahreszahlung: 12 Monate zum Preis von 10. Weitere Rabatte gibt es nicht."},
         {"frage": "Wie lange läuft das Abo?", "antwort": "Das Monatsabo ist monatlich kündbar. " + KT.jahres_text() + " Eine Einrichtungsgebühr gibt es nicht."},
         {"frage": "Was kostet die Einrichtung durch Sie?", "antwort": "Sie ist freiwillig. " + KT.einrichtung_text("unternehmen") + " Einmalig "
