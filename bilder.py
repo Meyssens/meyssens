@@ -111,6 +111,13 @@ def main():
     artikel = json.loads((ROOT / "artikel.json").read_text(encoding="utf-8"))
     eintraege = [(b["slug"], b["name"], b["kurz"]) for b in branchen]
     eintraege += [(a["slug"], a["name"], a["kurz"]) for a in artikel if a["art"] == "branche"]
+    # Neue Branchen nur als branchen_neu/<slug>.json (Name und Kurztext aus den deutschen Feldern)
+    alt = {e[0] for e in eintraege}
+    for f in sorted((ROOT / "branchen_neu").glob("*.json")):
+        n = json.loads(f.read_text(encoding="utf-8"))
+        if not f.stem.startswith("_") and f.stem not in alt and n.get("aktiv") is not False and isinstance(n.get("name"), dict):
+            kurz = n.get("kurz") or n["nutzen"]
+            eintraege.append((f.stem, n["name"]["de"], kurz["de"] if isinstance(kurz, dict) else kurz))
     (ROOT / "assets" / "og").mkdir(parents=True, exist_ok=True)
     (ROOT / "assets" / "ablauf").mkdir(parents=True, exist_ok=True)
     with sync_playwright() as p, tempfile.TemporaryDirectory() as tmp:
@@ -124,7 +131,7 @@ def main():
             seite.evaluate("document.fonts.ready")
             seite.wait_for_timeout(150)
 
-        for slug, name, kurz in (e for e in eintraege if not NUR):
+        for slug, name, kurz in (e for e in eintraege if not NUR or "branche-" + e[0] in NUR):
             groesse = 96 if len(name) <= 18 else 80 if len(name) <= 26 else 66
             zeige(OG % (STIL, groesse, "", LOGO, "Branche · Schweiz", html.escape(name), html.escape(kurz)))
             # Titel auf eine Zeile einpassen: lange Namen werden verkleinert
@@ -138,7 +145,7 @@ def main():
         produkte = json.loads((ROOT / "produkte.json").read_text(encoding="utf-8"))
         neu = {s for b in branchen if b.get("automatisierungen") for s in b["bausteine"]}
         seiten = [("ratgeber-" + a["slug"], "Ratgeber · Schweiz", a["name"], ohne_aufruf(a["beschreibung"]))
-                  for a in artikel if a["art"] == "ratgeber" and neu & set(a.get("produkte", []))]
+                  for a in artikel if a["art"] == "ratgeber" and (neu & set(a.get("produkte", [])) or a.get("paket"))]
         seiten += [("baustein-" + p["slug"], "Baustein · " + p["status"], p["name"],
                     ohne_aufruf(p["seo_beschreibung"])) for p in produkte if p["slug"] in neu]
         seiten.append(("werkzeug-qr-rechnung", "Online-Werkzeug · Schweiz", "QR-Rechnung erstellen",
