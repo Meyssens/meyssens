@@ -113,16 +113,16 @@
    },
    {
     "titel": {
-     "de": "Vorstand prüft",
-     "fr": "Le comité relit",
-     "it": "Il comitato controlla",
-     "en": "Committee checks"
+     "de": "Kassier entscheidet",
+     "fr": "Le caissier décide",
+     "it": "Il cassiere decide",
+     "en": "Treasurer decides"
     },
     "text": {
-     "de": "Kassier Reto Muster nimmt zwei Ehrenmitglieder heraus und gibt frei",
-     "fr": "Le caissier Reto Muster retire deux membres d'honneur et valide",
-     "it": "Il cassiere Reto Muster toglie due soci onorari e approva",
-     "en": "Treasurer Reto Muster removes two honorary members and approves"
+     "de": "Reto Muster nimmt zwei Ehrenmitglieder heraus und gibt 20 Erinnerungen frei",
+     "fr": "Reto Muster retire deux membres d'honneur et valide 20 rappels",
+     "it": "Reto Muster toglie due soci onorari e approva 20 promemoria",
+     "en": "Reto Muster removes two honorary members and approves 20 reminders"
     }
    },
    {
@@ -209,22 +209,22 @@
      "en": "Member list as CSV, for example from Excel"
     },
     {
-     "de": "Beitragsrechnungen mit QR-Zahlteil an alle Mitglieder",
-     "fr": "Factures de cotisation avec section paiement QR à tous les membres",
-     "it": "Fatture delle quote con sezione di pagamento QR a tutti i soci",
-     "en": "Membership invoices with a QR payment part to all members"
+     "de": "Beitragsrechnungen mit QR-Zahlteil; nach der Frist Abgleich mit der Bankdatei und Erinnerungen als Entwurf",
+     "fr": "Factures de cotisation avec section paiement QR ; après le délai, rapprochement avec le fichier bancaire et rappels en brouillon",
+     "it": "Fatture delle quote con sezione di pagamento QR; dopo il termine, abbinamento con il file bancario e promemoria come bozza",
+     "en": "Membership invoices with a QR payment part; after the deadline, matching with the bank file and reminders as drafts"
     },
     {
-     "de": "Zahlungen aus der Bankdatei zugeordnet, offene Beiträge als Liste",
-     "fr": "Paiements du fichier bancaire rapprochés, cotisations ouvertes en liste",
-     "it": "Pagamenti dal file bancario abbinati, quote aperte in elenco",
-     "en": "Payments from the bank file matched, unpaid fees listed"
+     "de": "Der Vorstand prüft Rechnungen und Erinnerungen und gibt frei",
+     "fr": "Le comité vérifie les factures et les rappels et les valide",
+     "it": "Il comitato controlla fatture e promemoria e li approva",
+     "en": "The committee checks invoices and reminders and approves them"
     },
     {
-     "de": "Erinnerung als Entwurf, der Vorstand gibt frei",
-     "fr": "Rappel en brouillon, le comité valide",
-     "it": "Promemoria come bozza, il comitato approva",
-     "en": "Reminder as a draft, the committee approves"
+     "de": "Versand an die Mitglieder; bezahlte Beiträge fallen von selbst heraus",
+     "fr": "Envoi aux membres ; les cotisations payées sont retirées automatiquement",
+     "it": "Invio ai soci; le quote pagate escono automaticamente dall'elenco",
+     "en": "Sent to members; paid fees drop out automatically"
     }
    ],
    "beispiel": {
@@ -250,22 +250,22 @@
      "en": "The committee drafts the questions, for example on the date of the club outing"
     },
     {
-     "de": "Mitglieder antworten per Link, auch auf dem Handy",
-     "fr": "Les membres répondent par lien, aussi sur le téléphone",
-     "it": "I soci rispondono tramite link, anche dal telefono",
-     "en": "Members answer via a link, also on their phone"
+     "de": "Die Umfrage mit Link für alle Mitglieder liegt als Entwurf bereit, auch fürs Handy",
+     "fr": "Le sondage avec lien pour tous les membres est prêt en brouillon, aussi pour le téléphone",
+     "it": "Il sondaggio con link per tutti i soci è pronto come bozza, anche per il telefono",
+     "en": "The survey with a link for all members is ready as a draft, also for phones"
     },
     {
-     "de": "Die Antworten werden automatisch gezählt",
-     "fr": "Les réponses sont comptées automatiquement",
-     "it": "Le risposte vengono contate automaticamente",
-     "en": "Answers are counted automatically"
+     "de": "Der Vorstand prüft die Fragen und gibt die Umfrage frei",
+     "fr": "Le comité vérifie les questions et valide le sondage",
+     "it": "Il comitato controlla le domande e approva il sondaggio",
+     "en": "The committee checks the questions and approves the survey"
     },
     {
-     "de": "Das Ergebnis liegt für die Einladung zur Versammlung bereit",
-     "fr": "Le résultat est prêt pour la convocation à l'assemblée",
-     "it": "Il risultato è pronto per la convocazione all'assemblea",
-     "en": "The result is ready for the invitation to the meeting"
+     "de": "Mitglieder antworten per Link, die Antworten werden automatisch gezählt, das Ergebnis liegt für die Einladung bereit",
+     "fr": "Les membres répondent par lien, les réponses sont comptées automatiquement et le résultat est prêt pour la convocation",
+     "it": "I soci rispondono tramite link, le risposte vengono contate automaticamente e il risultato è pronto per la convocazione",
+     "en": "Members answer via the link, answers are counted automatically and the result is ready for the invitation"
     }
    ],
    "beispiel": {
@@ -497,5 +497,35 @@
    "it": "Sondaggi e votazioni",
    "en": "Surveys and votes"
   }
- }
+ },
+ "quellen": [
+  {
+   "titel": {
+    "de": "Fedlex: Zivilgesetzbuch, Art. 60–79 (Vereine)",
+    "fr": "Fedlex : Code civil, art. 60 à 79 (associations)",
+    "it": "Fedlex: Codice civile, art. 60–79 (associazioni)",
+    "en": "Fedlex: Swiss Civil Code, Art. 60–79 (associations; English translation, not legally binding)"
+   },
+   "url": {
+    "de": "https://www.fedlex.admin.ch/eli/cc/24/233_245_233/de#art_60",
+    "fr": "https://www.fedlex.admin.ch/eli/cc/24/233_245_233/fr#art_60",
+    "it": "https://www.fedlex.admin.ch/eli/cc/24/233_245_233/it#art_60",
+    "en": "https://www.fedlex.admin.ch/eli/cc/24/233_245_233/en#art_60"
+   }
+  },
+  {
+   "titel": {
+    "de": "Fedlex: Datenschutzgesetz (DSG)",
+    "fr": "Fedlex : loi fédérale sur la protection des données (LPD)",
+    "it": "Fedlex: legge federale sulla protezione dei dati (LPD)",
+    "en": "Fedlex: Federal Act on Data Protection (FADP; English translation, not legally binding)"
+   },
+   "url": {
+    "de": "https://www.fedlex.admin.ch/eli/cc/2022/491/de",
+    "fr": "https://www.fedlex.admin.ch/eli/cc/2022/491/fr",
+    "it": "https://www.fedlex.admin.ch/eli/cc/2022/491/it",
+    "en": "https://www.fedlex.admin.ch/eli/cc/2022/491/en"
+   }
+  }
+ ]
 }

@@ -97,10 +97,10 @@
      "en": "Draft checked"
     },
     "text": {
-     "de": "Sie lesen kurz drüber, ein Klick genügt",
-     "fr": "Vous relisez rapidement, un clic suffit",
-     "it": "Una rapida lettura, basta un clic",
-     "en": "A quick read, one click is enough"
+     "de": "Sie lesen kurz drüber und geben mit einem Klick frei",
+     "fr": "Vous relisez rapidement et validez d'un clic",
+     "it": "Una rapida lettura e Lei approva con un clic",
+     "en": "You read it quickly and approve with one click"
     }
    },
    {
@@ -229,22 +229,22 @@
      "en": "Job with an agreed spending limit"
     },
     {
-     "de": "Zusätzlicher Befund mit Foto und Betrag geht als Link an den Kunden",
-     "fr": "Constat supplémentaire avec photo et montant envoyé au client par lien",
-     "it": "Riscontro aggiuntivo con foto e importo inviato al cliente tramite link",
-     "en": "Extra finding with photo and price goes to the customer as a link"
+     "de": "Zusätzlicher Befund mit Foto und Betrag, Link für den Kunden als Entwurf",
+     "fr": "Constat supplémentaire avec photo et montant, lien pour le client en brouillon",
+     "it": "Riscontro aggiuntivo con foto e importo, link per il cliente come bozza",
+     "en": "Extra finding with photo and price, link for the customer as a draft"
     },
     {
-     "de": "Ihr Fachpersonal entscheidet, ob die Arbeit nötig ist",
-     "fr": "Votre personnel décide si le travail est nécessaire",
-     "it": "Il suo personale decide se il lavoro è necessario",
-     "en": "Your mechanics decide whether the work is needed"
+     "de": "Ihr Fachpersonal entscheidet, ob die Arbeit nötig ist, und gibt den Link an den Kunden frei",
+     "fr": "Votre personnel décide si le travail est nécessaire et valide l'envoi du lien au client",
+     "it": "Il suo personale decide se il lavoro è necessario e approva l'invio del link al cliente",
+     "en": "Your mechanics decide whether the work is needed and approve sending the link to the customer"
     },
     {
-     "de": "Zustimmung mit Uhrzeit beim Auftrag gespeichert",
-     "fr": "Accord enregistré avec l'heure dans l'ordre",
-     "it": "Consenso salvato con l'ora nell'ordine",
-     "en": "Consent saved with the time on the job"
+     "de": "Der Kunde stimmt per Link zu, die Zustimmung wird mit Uhrzeit beim Auftrag gespeichert",
+     "fr": "Le client donne son accord par lien, l'accord est enregistré avec l'heure dans l'ordre",
+     "it": "Il cliente acconsente tramite link, il consenso viene salvato con l'ora nell'ordine",
+     "en": "The customer agrees via the link, the consent is stored with the time on the job"
     }
    ],
    "beispiel": {
@@ -277,16 +277,16 @@
      "en": "The date is read and a preparation slot is suggested"
     },
     {
-     "de": "Sie bestätigen; den Prüftermin buchen Sie im Portal des Kantons",
-     "fr": "Vous confirmez ; vous réservez l'expertise sur le portail du canton",
-     "it": "Lei conferma; il collaudo lo prenota nel portale del cantone",
-     "en": "You confirm; you book the inspection on the canton's portal"
+     "de": "Sie bestätigen den Vorbereitungstermin",
+     "fr": "Vous confirmez le rendez-vous de préparation",
+     "it": "Lei conferma l'appuntamento di preparazione",
+     "en": "You confirm the preparation appointment"
     },
     {
-     "de": "Terminliste, nach der Prüfung Kostenvoranschlag für Mängel",
-     "fr": "Liste des rendez-vous, devis pour les défauts après l'expertise",
-     "it": "Elenco appuntamenti, dopo il collaudo preventivo per i difetti",
-     "en": "Appointment list, quote for any defects after the inspection"
+     "de": "Terminliste; den Prüftermin buchen Sie im Portal des Kantons, nach der Prüfung Kostenvoranschlag für Mängel",
+     "fr": "Liste des rendez-vous ; vous réservez l'expertise sur le portail du canton, devis pour les défauts après l'expertise",
+     "it": "Elenco appuntamenti; il collaudo lo prenota nel portale del cantone, dopo il collaudo preventivo per i difetti",
+     "en": "Appointment list; you book the inspection on the canton's portal, quote for any defects after the inspection"
     }
    ],
    "beispiel": {
@@ -473,5 +473,21 @@
    "it": "Chatbot per il sito",
    "en": "Website chatbot"
   }
- }
+ },
+ "quellen": [
+  {
+   "titel": {
+    "de": "Fedlex: Datenschutzgesetz (DSG)",
+    "fr": "Fedlex : loi fédérale sur la protection des données (LPD)",
+    "it": "Fedlex: legge federale sulla protezione dei dati (LPD)",
+    "en": "Fedlex: Federal Act on Data Protection (FADP; English translation, not legally binding)"
+   },
+   "url": {
+    "de": "https://www.fedlex.admin.ch/eli/cc/2022/491/de",
+    "fr": "https://www.fedlex.admin.ch/eli/cc/2022/491/fr",
+    "it": "https://www.fedlex.admin.ch/eli/cc/2022/491/it",
+    "en": "https://www.fedlex.admin.ch/eli/cc/2022/491/en"
+   }
+  }
+ ]
 }

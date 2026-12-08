@@ -491,5 +491,35 @@
    "it": "Sondaggi e votazioni",
    "en": "Surveys and votes"
   }
- }
+ },
+ "quellen": [
+  {
+   "titel": {
+    "de": "Fedlex: Datenschutzgesetz (DSG)",
+    "fr": "Fedlex : loi fédérale sur la protection des données (LPD)",
+    "it": "Fedlex: legge federale sulla protezione dei dati (LPD)",
+    "en": "Fedlex: Federal Act on Data Protection (FADP; English translation, not legally binding)"
+   },
+   "url": {
+    "de": "https://www.fedlex.admin.ch/eli/cc/2022/491/de",
+    "fr": "https://www.fedlex.admin.ch/eli/cc/2022/491/fr",
+    "it": "https://www.fedlex.admin.ch/eli/cc/2022/491/it",
+    "en": "https://www.fedlex.admin.ch/eli/cc/2022/491/en"
+   }
+  },
+  {
+   "titel": {
+    "de": "Kanton Basel-Landschaft: Informations- und Datenschutzgesetz (IDG)",
+    "fr": "Canton de Bâle-Campagne : loi sur l'information et la protection des données (IDG, en allemand)",
+    "it": "Cantone di Basilea Campagna: legge sull'informazione e sulla protezione dei dati (IDG, in tedesco)",
+    "en": "Canton of Basel-Landschaft: Information and Data Protection Act (IDG, in German)"
+   },
+   "url": {
+    "de": "https://bl.clex.ch/app/de/texts_of_law/162",
+    "fr": "https://bl.clex.ch/app/de/texts_of_law/162",
+    "it": "https://bl.clex.ch/app/de/texts_of_law/162",
+    "en": "https://bl.clex.ch/app/de/texts_of_law/162"
+   }
+  }
+ ]
 }

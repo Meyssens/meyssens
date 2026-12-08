@@ -117,7 +117,7 @@ def eintrag_aus_json(slug, n):
     """Eintrag im Format von branchen.json für eine Branche, die nur als branchen_neu/<slug>.json existiert.
 
     Deutsche Texte kommen aus den Feldern «de» (kurzantwort.de, faq[].frage.de/antwort.de, schweiz.de, meta.de);
-    optional: kurz {de}, beschreibung {de}, quellen [{titel, url}]. Die Felder de_quelle werden hier gesetzt,
+    optional: kurz {de}, beschreibung {de}; quellen [{titel {de,fr,it,en}, url {de,fr,it,en}}] rendert baue(). Die Felder de_quelle werden hier gesetzt,
     weil es keine zweite deutsche Quelle gibt."""
     fehlt = [k for k in NUR_JSON_FELDER if not n.get(k)]
     fehlt += [k for k in ("kurzantwort",) if not n.get(k, {}).get("de")]
@@ -139,7 +139,7 @@ def eintrag_aus_json(slug, n):
          "szenarien": [{"titel": de(a["titel"]), "text": de(a["beispiel"])} for a in n["ablaeufe"]],
          "produkte": list(n["weitere"][:3]), "kurzantwort": n["kurzantwort"]["de"],
          "faq": [{"frage": f["frage"]["de"], "antwort": f["antwort"]["de"]} for f in n["faq"]],
-         "aktualisiert": n["aktualisiert"], "quellen": n.get("quellen", []), "nur_json": True}
+         "aktualisiert": n["aktualisiert"], "quellen": [], "nur_json": True}  # Quellen rendert baue() je Sprache
     if n.get("schweiz", {}).get("de"):
         b["schweiz"] = n["schweiz"]["de"]
         n["schweiz"]["de_quelle"] = b["schweiz"]
@@ -440,8 +440,17 @@ def baue(b, n, allg, ctx):
         faq.append('    <div class="bn-frage">\n      <h3 data-i18n="bn.f%d.q">%s</h3>\n      <p data-i18n="bn.f%d.a">%s</p>\n    </div>'
                    % (i, html.escape(f["frage"]), i, html.escape(f["antwort"])))
 
-    quellen = "\n".join('    <li><a href="%s" target="_blank" rel="noopener">%s</a></li>' % (html.escape(x["url"]), html.escape(x["titel"]))
-                        for x in ctx["quellen"])
+    quellen_li = ['    <li><a href="%s" target="_blank" rel="noopener">%s</a></li>' % (html.escape(x["url"]), html.escape(x["titel"]))
+                  for x in ctx["quellen"]]
+    # Quellen aus branchen_neu/<slug>.json: Titel und Adresse je Sprache {de, fr, it, en} (fedlex u. a. haben Sprachfassungen)
+    for i, x in enumerate(n.get("quellen", []), 1):
+        def a(s, x=x):
+            if not x["url"][s].startswith("https://"):
+                raise SystemExit("%s/%s.json: Quelle %s nur mit https" % (ORDNER, slug, x["url"][s]))
+            return '<a href="%s" target="_blank" rel="noopener">%s</a>' % (html.escape(x["url"][s]), html.escape(x["titel"][s]))
+        t.nur_uebersetzung("bn.quelle%d" % i, {s: a(s) for s in SPRACHEN})
+        quellen_li.append('    <li data-i18n-html="bn.quelle%d">%s</li>' % (i, a("de")))
+    quellen = "\n".join(quellen_li)
     weiterlesen = ('  <p class="bn-weiterlesen"><strong data-i18n="b.weiterlesen">Weiterlesen:</strong> %s</p>'
                    % " · ".join('<a href="%s">%s</a>' % (u, html.escape(name)) for u, name in ctx["weiterlesen"])
                    if ctx["weiterlesen"] else "")
