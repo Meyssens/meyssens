@@ -1,0 +1,501 @@
+{
+ "aufbau": 2,
+ "paket": "mahnwesen",
+ "argument": {
+  "de": "Beitragsrechnungen als CSV hochladen, Zahlungen aus der Bankdatei (camt) zuordnen; offene Beiträge erhalten eine Erinnerung, jede als Entwurf zur Freigabe durch den Vorstand",
+  "fr": "Importer les factures de cotisation en CSV, rapprocher les paiements du fichier bancaire (camt) ; les cotisations ouvertes reçoivent un rappel, chacun comme brouillon validé par le comité.",
+  "it": "Caricare le fatture delle quote come CSV, abbinare i pagamenti dal file bancario (camt); per le quote aperte parte un promemoria, ognuno come bozza approvata dal comitato.",
+  "en": "Upload membership invoices as CSV, match payments from the bank file (camt); unpaid fees get a reminder, each as a draft approved by the committee."
+ },
+ "rechner": {
+  "stunden_monat": 3,
+  "stundensatz": 50,
+  "taetigkeit": {
+   "de": "Bezahlte Beiträge abgleichen und Säumige erinnern",
+   "fr": "Rapprocher les cotisations payées et relancer les retardataires",
+   "it": "Abbinare le quote pagate e sollecitare i ritardatari",
+   "en": "Matching paid fees and reminding members who are late"
+  }
+ },
+ "icon": "<circle cx=\"9\" cy=\"8\" r=\"3\"/><path d=\"M3 19.5a6 6 0 0 1 12 0\"/><circle cx=\"17\" cy=\"9\" r=\"2.5\"/><path d=\"M16 14.2a5 5 0 0 1 5 5.3\"/>",
+ "aktualisiert": "2026-12-08",
+ "allgemein": {
+  "b.anfrage.lead": {
+   "de": "Schreiben Sie uns, wie viele Mitglieder Ihr Verein hat, wie Sie die Beiträge heute verrechnen und womit Sie die Mitgliederliste führen. Wir antworten per E-Mail mit einem Vorschlag. Die Anfrage ist unverbindlich.",
+   "fr": "Indiquez-nous combien de membres compte votre association, comment vous facturez les cotisations aujourd'hui et avec quel outil vous tenez la liste des membres. Nous répondons par e-mail avec une proposition. La demande est sans engagement.",
+   "it": "Ci scriva quanti soci ha la sua associazione, come fattura oggi le quote e con che cosa gestisce l'elenco dei soci. Rispondiamo per e-mail con una proposta. La richiesta è senza impegno.",
+   "en": "Tell us how many members your club has, how you invoice the fees today and what you use to keep the membership list. We reply by e-mail with a proposal. The enquiry is non-binding."
+  },
+  "anf.org": {
+   "de": "Verein",
+   "fr": "Association",
+   "it": "Associazione",
+   "en": "Club or association"
+  }
+ },
+ "meta": {
+  "de": {
+   "title": "Vereine: Mitgliederbeiträge erinnern | Meyssens",
+   "desc": "Offene Mitgliederbeiträge erinnern, Zahlungen aus der Bankdatei zuordnen, jede Erinnerung als Entwurf. Ab %(monat)s pro Monat. Jetzt ansehen."
+  },
+  "fr": {
+   "title": "Associations : rappels de cotisations | Meyssens",
+   "desc": "Rappeler les cotisations impayées, rapprocher les paiements du fichier bancaire, chaque rappel en brouillon pour le comité. Dès %(monat)s par mois."
+  },
+  "it": {
+   "title": "Associazioni: promemoria per le quote | Meyssens",
+   "desc": "Ricordare le quote non pagate, abbinare i pagamenti dal file bancario, ogni promemoria come bozza per il comitato. Da %(monat)s al mese."
+  },
+  "en": {
+   "title": "Clubs: reminders for membership fees | Meyssens",
+   "desc": "Remind members of unpaid fees, match payments from the bank file, every reminder a draft for the committee. From %(monat)s per month."
+  }
+ },
+ "name": {
+  "de": "Vereine",
+  "fr": "Associations",
+  "it": "Associazioni",
+  "en": "Clubs and associations"
+ },
+ "chip": {
+  "de": "Für Vereine mit Mitgliederbeiträgen",
+  "fr": "Pour les associations avec cotisations",
+  "it": "Per associazioni con quote sociali",
+  "en": "For clubs with membership fees"
+ },
+ "h1": {
+  "de": "Offene Mitgliederbeiträge werden freundlich erinnert, ohne dass der Vorstand nachrechnen muss.",
+  "fr": "Les cotisations impayées sont rappelées aimablement, sans que le comité doive faire les comptes.",
+  "it": "Le quote non pagate vengono ricordate con cortesia, senza che il comitato debba fare i conti.",
+  "en": "Unpaid membership fees are reminded politely, without the committee having to check the accounts."
+ },
+ "nutzen": {
+  "de": "Beitragsrechnungen mit QR-Zahlteil, Zahlungen aus der Bankdatei zugeordnet, offene Beiträge freundlich erinnert. Der Vorstand gibt jede Nachricht frei.",
+  "fr": "Factures de cotisation avec section paiement QR, paiements du fichier bancaire rapprochés, cotisations ouvertes rappelées aimablement. Le comité valide chaque message.",
+  "it": "Fatture delle quote con sezione di pagamento QR, pagamenti dal file bancario abbinati, quote aperte ricordate con cortesia. Il comitato approva ogni messaggio.",
+  "en": "Membership invoices with a QR payment part, payments from the bank file matched, unpaid fees reminded politely. The committee approves every message."
+ },
+ "fluss": {
+  "aria": {
+   "de": "Beispiel mit erfundenen Daten: Ein Verein mit 140 Mitgliedern hat die Beitragsrechnungen verschickt, nach dem Abgleich der Bankdatei sind 22 Beiträge offen, die Erinnerungen entstehen als Entwurf, Kassier Reto Muster prüft und gibt frei, und zwei Wochen später sind 19 davon bezahlt.",
+   "fr": "Exemple avec des données fictives : une association de 140 membres a envoyé les factures de cotisation, après le rapprochement du fichier bancaire 22 cotisations sont ouvertes, les rappels sont préparés en brouillon, le caissier Reto Muster les relit et les valide, et deux semaines plus tard 19 sont payées.",
+   "it": "Esempio con dati inventati: un'associazione con 140 soci ha inviato le fatture delle quote, dopo l'abbinamento del file bancario 22 quote sono aperte, i promemoria nascono come bozza, il cassiere Reto Muster li controlla e li approva, e due settimane dopo 19 sono pagate.",
+   "en": "Example with made-up data: a club with 140 members has sent the membership invoices, after matching the bank file 22 fees are unpaid, the reminders are prepared as drafts, treasurer Reto Muster checks and approves them, and two weeks later 19 of them are paid."
+  },
+  "schritte": [
+   {
+    "titel": {
+     "de": "Beiträge verrechnet",
+     "fr": "Cotisations facturées",
+     "it": "Quote fatturate",
+     "en": "Fees invoiced"
+    },
+    "text": {
+     "de": "140 Beitragsrechnungen à CHF 80, Mitgliederliste als CSV",
+     "fr": "140 factures de cotisation à CHF 80, liste des membres en CSV",
+     "it": "140 fatture delle quote da CHF 80, elenco soci in CSV",
+     "en": "140 membership invoices of CHF 80, member list as CSV"
+    }
+   },
+   {
+    "titel": {
+     "de": "Abgleich",
+     "fr": "Rapprochement",
+     "it": "Abbinamento",
+     "en": "Matching"
+    },
+    "text": {
+     "de": "Bankdatei camt.054: 118 bezahlt, 22 offen; Erinnerungen als Entwurf",
+     "fr": "Fichier bancaire camt.054 : 118 payées, 22 ouvertes ; rappels en brouillon",
+     "it": "File bancario camt.054: 118 pagate, 22 aperte; promemoria come bozza",
+     "en": "Bank file camt.054: 118 paid, 22 open; reminders as drafts"
+    }
+   },
+   {
+    "titel": {
+     "de": "Vorstand prüft",
+     "fr": "Le comité relit",
+     "it": "Il comitato controlla",
+     "en": "Committee checks"
+    },
+    "text": {
+     "de": "Kassier Reto Muster nimmt zwei Ehrenmitglieder heraus und gibt frei",
+     "fr": "Le caissier Reto Muster retire deux membres d'honneur et valide",
+     "it": "Il cassiere Reto Muster toglie due soci onorari e approva",
+     "en": "Treasurer Reto Muster removes two honorary members and approves"
+    }
+   },
+   {
+    "titel": {
+     "de": "Ergebnis",
+     "fr": "Résultat",
+     "it": "Risultato",
+     "en": "Result"
+    },
+    "text": {
+     "de": "Zwei Wochen später: 19 Beiträge bezahlt, ohne Telefonrunde",
+     "fr": "Deux semaines plus tard : 19 cotisations payées, sans tournée d'appels",
+     "it": "Due settimane dopo: 19 quote pagate, senza giro di telefonate",
+     "en": "Two weeks later: 19 fees paid, without a round of phone calls"
+    }
+   }
+  ]
+ },
+ "karten": [
+  {
+   "titel": {
+    "de": "Keine Liste mehr von Hand",
+    "fr": "Plus de liste à la main",
+    "it": "Niente più elenco a mano",
+    "en": "No more lists by hand"
+   },
+   "text": {
+    "de": "Wer bezahlt hat, wird aus der Bankdatei erkannt. Der Kassier muss Kontoauszug und Mitgliederliste nicht mehr Zeile für Zeile vergleichen.",
+    "fr": "Qui a payé est reconnu dans le fichier bancaire. Le caissier n'a plus à comparer ligne par ligne le relevé et la liste des membres.",
+    "it": "Chi ha pagato viene riconosciuto dal file bancario. Il cassiere non deve più confrontare riga per riga estratto conto ed elenco soci.",
+    "en": "Who has paid is recognised from the bank file. The treasurer no longer compares the statement and the member list line by line."
+   },
+   "fachwort": {
+    "de": "camt.054: die Datei mit Ihren Zahlungseingängen, die Ihr E-Banking bereitstellt.",
+    "fr": "camt.054 : le fichier de vos paiements reçus que fournit votre e-banking.",
+    "it": "camt.054: il file con i suoi pagamenti in entrata che fornisce il suo e-banking.",
+    "en": "camt.054: the file of your incoming payments that your e-banking provides."
+   }
+  },
+  {
+   "titel": {
+    "de": "Freundlich statt peinlich",
+    "fr": "Aimable plutôt que gênant",
+    "it": "Cortese invece che imbarazzante",
+    "en": "Friendly, not awkward"
+   },
+   "text": {
+    "de": "Eine sachliche Erinnerung aus dem Verein ist für Mitglieder angenehmer als ein Anruf von jemandem aus dem Vorstand, den man vom Training kennt.",
+    "fr": "Un rappel sobre de l'association est plus agréable pour les membres qu'un appel d'un membre du comité que l'on connaît de l'entraînement.",
+    "it": "Un promemoria sobrio dell'associazione è più piacevole per i soci di una telefonata di qualcuno del comitato che si conosce dall'allenamento.",
+    "en": "A plain reminder from the club is more pleasant for members than a call from a committee member they know from training."
+   }
+  },
+  {
+   "titel": {
+    "de": "Der Vorstand entscheidet",
+    "fr": "Le comité décide",
+    "it": "Decide il comitato",
+    "en": "The committee decides"
+   },
+   "text": {
+    "de": "Jede Erinnerung liegt zuerst als Entwurf vor. Ehrenmitglieder, Härtefälle oder Austritte nimmt der Vorstand vor der Freigabe heraus.",
+    "fr": "Chaque rappel est d'abord un brouillon. Le comité retire avant la validation les membres d'honneur, les cas difficiles ou les démissions.",
+    "it": "Ogni promemoria è prima una bozza. Soci onorari, casi di difficoltà o dimissioni li toglie il comitato prima dell'approvazione.",
+    "en": "Every reminder is a draft first. The committee removes honorary members, hardship cases or resignations before approving."
+   }
+  }
+ ],
+ "ablaeufe": [
+  {
+   "id": "mahnwesen",
+   "paket": true,
+   "titel": {
+    "de": "Mitgliederbeiträge: Rechnung, Abgleich, Erinnerung",
+    "fr": "Cotisations : facture, rapprochement, rappel",
+    "it": "Quote sociali: fattura, abbinamento, promemoria",
+    "en": "Membership fees: invoice, matching, reminder"
+   },
+   "schritte": [
+    {
+     "de": "Mitgliederliste als CSV, zum Beispiel aus Excel",
+     "fr": "Liste des membres en CSV, par exemple depuis Excel",
+     "it": "Elenco soci in CSV, per esempio da Excel",
+     "en": "Member list as CSV, for example from Excel"
+    },
+    {
+     "de": "Beitragsrechnungen mit QR-Zahlteil an alle Mitglieder",
+     "fr": "Factures de cotisation avec section paiement QR à tous les membres",
+     "it": "Fatture delle quote con sezione di pagamento QR a tutti i soci",
+     "en": "Membership invoices with a QR payment part to all members"
+    },
+    {
+     "de": "Zahlungen aus der Bankdatei zugeordnet, offene Beiträge als Liste",
+     "fr": "Paiements du fichier bancaire rapprochés, cotisations ouvertes en liste",
+     "it": "Pagamenti dal file bancario abbinati, quote aperte in elenco",
+     "en": "Payments from the bank file matched, unpaid fees listed"
+    },
+    {
+     "de": "Erinnerung als Entwurf, der Vorstand gibt frei",
+     "fr": "Rappel en brouillon, le comité valide",
+     "it": "Promemoria come bozza, il comitato approva",
+     "en": "Reminder as a draft, the committee approves"
+    }
+   ],
+   "beispiel": {
+    "de": "Turnverein mit 140 Mitgliedern: 22 Beiträge nach der Frist offen, 20 Erinnerungen freigegeben, 19 Zahlungen zwei Wochen später zugeordnet.",
+    "fr": "Société de gymnastique de 140 membres : 22 cotisations ouvertes après le délai, 20 rappels validés, 19 paiements rapprochés deux semaines plus tard.",
+    "it": "Società di ginnastica con 140 soci: 22 quote aperte dopo il termine, 20 promemoria approvati, 19 pagamenti abbinati due settimane dopo.",
+    "en": "Gym club with 140 members: 22 fees unpaid after the deadline, 20 reminders approved, 19 payments matched two weeks later."
+   }
+  },
+  {
+   "id": "umfrage",
+   "titel": {
+    "de": "Umfrage vor der Generalversammlung",
+    "fr": "Sondage avant l'assemblée générale",
+    "it": "Sondaggio prima dell'assemblea generale",
+    "en": "Survey before the general meeting"
+   },
+   "schritte": [
+    {
+     "de": "Der Vorstand formuliert die Fragen, etwa zum Datum des Vereinsausflugs",
+     "fr": "Le comité formule les questions, par exemple sur la date de la sortie",
+     "it": "Il comitato formula le domande, per esempio sulla data della gita",
+     "en": "The committee drafts the questions, for example on the date of the club outing"
+    },
+    {
+     "de": "Mitglieder antworten per Link, auch auf dem Handy",
+     "fr": "Les membres répondent par lien, aussi sur le téléphone",
+     "it": "I soci rispondono tramite link, anche dal telefono",
+     "en": "Members answer via a link, also on their phone"
+    },
+    {
+     "de": "Die Antworten werden automatisch gezählt",
+     "fr": "Les réponses sont comptées automatiquement",
+     "it": "Le risposte vengono contate automaticamente",
+     "en": "Answers are counted automatically"
+    },
+    {
+     "de": "Das Ergebnis liegt für die Einladung zur Versammlung bereit",
+     "fr": "Le résultat est prêt pour la convocation à l'assemblée",
+     "it": "Il risultato è pronto per la convocazione all'assemblea",
+     "en": "The result is ready for the invitation to the meeting"
+    }
+   ],
+   "beispiel": {
+    "de": "Fussballclub: 63 von 90 Mitgliedern wählen per Link den Samstag im Juni für den Ausflug.",
+    "fr": "Club de football : 63 membres sur 90 choisissent par lien le samedi de juin pour la sortie.",
+    "it": "Club di calcio: 63 soci su 90 scelgono tramite link il sabato di giugno per la gita.",
+    "en": "Football club: 63 of 90 members pick the Saturday in June for the outing via a link."
+   }
+  },
+  {
+   "id": "mitgliederinfo",
+   "titel": {
+    "de": "Mitglieder informieren",
+    "fr": "Informer les membres",
+    "it": "Informare i soci",
+    "en": "Keeping members informed"
+   },
+   "schritte": [
+    {
+     "de": "Anlässe und Neuigkeiten aus dem Vorstand sammeln",
+     "fr": "Rassembler les événements et les nouvelles du comité",
+     "it": "Raccogliere eventi e novità dal comitato",
+     "en": "Collect events and news from the committee"
+    },
+    {
+     "de": "Newsletter als Entwurf, mit Abmeldelink",
+     "fr": "Newsletter en brouillon, avec lien de désinscription",
+     "it": "Newsletter come bozza, con link di disiscrizione",
+     "en": "Newsletter as a draft, with an unsubscribe link"
+    },
+    {
+     "de": "Der Vorstand prüft und gibt frei",
+     "fr": "Le comité relit et valide",
+     "it": "Il comitato controlla e approva",
+     "en": "The committee checks and approves"
+    },
+    {
+     "de": "Versand an die Mitgliederliste",
+     "fr": "Envoi à la liste des membres",
+     "it": "Invio all'elenco dei soci",
+     "en": "Sent to the member list"
+    }
+   ],
+   "beispiel": {
+    "de": "Chor mit 45 Mitgliedern: Einladung zum Konzert und zum Helfereinsatz in einem Newsletter.",
+    "fr": "Chœur de 45 membres : invitation au concert et à l'aide bénévole dans une seule newsletter.",
+    "it": "Coro con 45 soci: invito al concerto e al servizio volontario in un'unica newsletter.",
+    "en": "Choir with 45 members: invitation to the concert and the volunteer shift in one newsletter."
+   }
+  }
+ ],
+ "paket_leistungen": [
+  {
+   "titel": {
+    "de": "Beitragsrechnung mit QR",
+    "fr": "Facture de cotisation QR",
+    "it": "Fattura delle quote con QR",
+    "en": "Membership invoice with QR"
+   },
+   "text": {
+    "de": "Rechnungen für Mitgliederbeiträge mit QR-Zahlteil, aus Ihrer Liste erstellt.",
+    "fr": "Factures de cotisation avec section paiement QR, établies depuis votre liste.",
+    "it": "Fatture delle quote con sezione di pagamento QR, create dal suo elenco.",
+    "en": "Membership fee invoices with a QR payment part, created from your list."
+   }
+  },
+  {
+   "titel": {
+    "de": "Zahlungsabgleich",
+    "fr": "Rapprochement des paiements",
+    "it": "Abbinamento dei pagamenti",
+    "en": "Payment matching"
+   },
+   "text": {
+    "de": "Zahlungen aus der Bankdatei (camt) werden den Beiträgen zugeordnet.",
+    "fr": "Les paiements du fichier bancaire (camt) sont rapprochés des cotisations.",
+    "it": "I pagamenti dal file bancario (camt) vengono abbinati alle quote.",
+    "en": "Payments from the bank file (camt) are matched to the fees."
+   }
+  },
+  {
+   "titel": {
+    "de": "Erinnerung",
+    "fr": "Rappel",
+    "it": "Promemoria",
+    "en": "Reminder"
+   },
+   "text": {
+    "de": "Freundliche Erinnerung nach Ablauf der Frist, als Entwurf zur Freigabe.",
+    "fr": "Rappel aimable après l'échéance, en brouillon à valider.",
+    "it": "Promemoria cortese dopo la scadenza, come bozza da approvare.",
+    "en": "Friendly reminder after the deadline, as a draft to approve."
+   }
+  },
+  {
+   "titel": {
+    "de": "Mahnstufen auf Wunsch",
+    "fr": "Niveaux de relance sur demande",
+    "it": "Livelli di sollecito su richiesta",
+    "en": "Dunning stages if you wish"
+   },
+   "text": {
+    "de": "Eine zweite Erinnerung nach Ihren Fristen; bezahlte Beiträge fallen von selbst heraus.",
+    "fr": "Un deuxième rappel selon vos délais ; les cotisations payées sortent d'elles-mêmes.",
+    "it": "Un secondo promemoria secondo i suoi termini; le quote pagate escono da sole.",
+    "en": "A second reminder by your deadlines; paid fees drop out by themselves."
+   }
+  }
+ ],
+ "paket_titel": {
+  "de": "Das Paket für Ihren Verein",
+  "fr": "Le forfait pour votre association",
+  "it": "Il pacchetto per la sua associazione",
+  "en": "The package for your club"
+ },
+ "paket_name": {
+  "de": "Mahnwesen",
+  "fr": "Gestion des rappels",
+  "it": "Gestione dei solleciti",
+  "en": "Payment reminders"
+ },
+ "paket_link": {
+  "de": "Paket im Detail ansehen",
+  "fr": "Voir le forfait en détail (en allemand)",
+  "it": "Vedere il pacchetto in dettaglio (in tedesco)",
+  "en": "See the package in detail (in German)"
+ },
+ "kurzantwort": {
+  "de": "Ein Verein kann mit Meyssens die Mitgliederbeiträge einfacher einziehen: Beitragsrechnungen mit QR-Zahlteil entstehen aus der Mitgliederliste, Zahlungen aus der Bankdatei (camt) werden zugeordnet, und für offene Beiträge liegt eine Erinnerung als Entwurf bereit. Die Mitgliederliste kann aus Excel kommen (CSV). Jede Erinnerung prüft der Vorstand und gibt sie selbst frei.",
+  "fr": "Avec Meyssens, une association encaisse plus simplement les cotisations : les factures avec section paiement QR sont établies depuis la liste des membres, les paiements du fichier bancaire (camt) sont rapprochés, et un rappel en brouillon est prêt pour les cotisations ouvertes. La liste des membres peut venir d'Excel (CSV). Le comité relit et valide lui-même chaque rappel.",
+  "it": "Con Meyssens un'associazione incassa più facilmente le quote sociali: le fatture con sezione di pagamento QR nascono dall'elenco dei soci, i pagamenti dal file bancario (camt) vengono abbinati e per le quote aperte è pronto un promemoria come bozza. L'elenco dei soci può venire da Excel (CSV). Ogni promemoria lo controlla e lo approva il comitato.",
+  "en": "With Meyssens, a club collects membership fees more easily: invoices with a QR payment part are created from the member list, payments from the bank file (camt) are matched, and a reminder is ready as a draft for unpaid fees. The member list can come from Excel (CSV). The committee checks and approves every reminder itself."
+ },
+ "preis_text": {
+  "fr": "Forfait adapté « Gestion des rappels », importer les factures de cotisation en CSV, rapprocher les paiements du fichier bancaire (camt) ; les cotisations ouvertes reçoivent un rappel, chacun comme brouillon validé par le comité. Dès %(monat)s par mois, résiliable chaque mois.",
+  "it": "Pacchetto adatto «Gestione dei solleciti», caricare le fatture delle quote come CSV, abbinare i pagamenti dal file bancario (camt); per le quote aperte parte un promemoria, ognuno come bozza approvata dal comitato. Da %(monat)s al mese, disdicibile ogni mese.",
+  "en": "Suitable package “Payment reminders”: upload membership invoices as CSV, match payments from the bank file (camt); unpaid fees get a reminder, each as a draft approved by the committee. From %(monat)s per month, cancellable monthly."
+ },
+ "schweiz": {
+  "de": "Vereine sind im Zivilgesetzbuch geregelt (Art. 60 bis 79 ZGB). Mitgliederbeiträge können verlangt werden, wenn die Statuten das vorsehen (Art. 71 ZGB); Höhe und Fälligkeit beschliesst in der Regel die Generalversammlung. Für die Mitgliederliste gilt das Datenschutzgesetz (DSG). Für Personendaten gelten bei uns zwei Bedingungen: Vertrag zur Auftragsbearbeitung und Datenminimierung.",
+  "fr": "Les associations sont régies par le Code civil (art. 60 à 79 CC). Des cotisations peuvent être exigées si les statuts le prévoient (art. 71 CC) ; le montant et l'échéance sont en général fixés par l'assemblée générale. La liste des membres relève de la loi sur la protection des données (LPD). Pour les données personnelles, deux conditions s'appliquent chez nous : contrat de sous-traitance et minimisation des données.",
+  "it": "Le associazioni sono disciplinate dal Codice civile (art. 60-79 CC). Le quote sociali possono essere richieste se lo statuto lo prevede (art. 71 CC); importo e scadenza li decide di regola l'assemblea generale. Per l'elenco dei soci vale la legge sulla protezione dei dati (LPD). Per i dati personali da noi valgono due condizioni: contratto per il trattamento su incarico e minimizzazione dei dati.",
+  "en": "Clubs and associations are governed by the Swiss Civil Code (Art. 60 to 79 CC). Membership fees can be charged if the articles of association provide for them (Art. 71 CC); the amount and due date are usually set by the general meeting. The member list is subject to the Data Protection Act (FADP). For personal data we apply two conditions: a data processing agreement and data minimisation."
+ },
+ "faq": [
+  {
+   "frage": {
+    "de": "Funktioniert das mit unserer Excel-Mitgliederliste?",
+    "fr": "Est-ce que cela fonctionne avec notre liste de membres Excel ?",
+    "it": "Funziona con il nostro elenco soci in Excel?",
+    "en": "Does this work with our Excel member list?"
+   },
+   "antwort": {
+    "de": "Ja. Sie speichern die Liste aus Excel als CSV-Datei, mit Name, Adresse, E-Mail und Beitrag. Eine eigene Vereinssoftware braucht es nicht; führen Sie schon eine, genügt deren CSV-Export.",
+    "fr": "Oui. Vous enregistrez la liste depuis Excel en fichier CSV, avec nom, adresse, e-mail et cotisation. Un logiciel d'association n'est pas nécessaire ; si vous en avez un, son export CSV suffit.",
+    "it": "Sì. Salva l'elenco da Excel come file CSV, con nome, indirizzo, e-mail e quota. Non serve un software per associazioni; se ne usa già uno, basta la sua esportazione CSV.",
+    "en": "Yes. You save the list from Excel as a CSV file, with name, address, e-mail and fee. You do not need club software; if you already use one, its CSV export is enough."
+   }
+  },
+  {
+   "frage": {
+    "de": "Wie werden die Zahlungen zugeordnet?",
+    "fr": "Comment les paiements sont-ils rapprochés ?",
+    "it": "Come vengono abbinati i pagamenti?",
+    "en": "How are payments matched?"
+   },
+   "antwort": {
+    "de": "Über die Datei camt.054, die Sie im E-Banking herunterladen. Die Referenz im QR-Zahlteil verbindet jede Zahlung mit dem richtigen Beitrag. Was sich nicht eindeutig zuordnen lässt, erscheint auf einer Liste für den Kassier.",
+    "fr": "Grâce au fichier camt.054 que vous téléchargez dans l'e-banking. La référence de la section paiement QR relie chaque paiement à la bonne cotisation. Ce qui ne peut pas être attribué clairement apparaît sur une liste pour le caissier.",
+    "it": "Tramite il file camt.054 che scarica dall'e-banking. Il riferimento nella sezione di pagamento QR collega ogni pagamento alla quota giusta. Ciò che non si può abbinare con certezza compare in un elenco per il cassiere.",
+    "en": "Through the camt.054 file you download from e-banking. The reference in the QR payment part links each payment to the right fee. Anything that cannot be matched clearly appears on a list for the treasurer."
+   }
+  },
+  {
+   "frage": {
+    "de": "Geht eine Erinnerung ohne Freigabe hinaus?",
+    "fr": "Un rappel part-il sans validation ?",
+    "it": "Un promemoria parte senza approvazione?",
+    "en": "Does a reminder go out without approval?"
+   },
+   "antwort": {
+    "de": "Nein. Jede Erinnerung ist ein Entwurf, den der Vorstand prüft und freigibt. So nehmen Sie Ehrenmitglieder, Austritte oder Härtefälle vorher heraus.",
+    "fr": "Non. Chaque rappel est un brouillon que le comité relit et valide. Vous retirez ainsi auparavant les membres d'honneur, les démissions ou les cas difficiles.",
+    "it": "No. Ogni promemoria è una bozza che il comitato controlla e approva. Così toglie prima soci onorari, dimissioni o casi di difficoltà.",
+    "en": "No. Every reminder is a draft that the committee checks and approves. That way you remove honorary members, resignations or hardship cases beforehand."
+   }
+  },
+  {
+   "frage": {
+    "de": "Welche Paketgrösse braucht unser Verein?",
+    "fr": "Quelle taille de forfait faut-il à notre association ?",
+    "it": "Di quale dimensione di pacchetto ha bisogno la nostra associazione?",
+    "en": "Which package size does our club need?"
+   },
+   "antwort": {
+    "de": "Die Grösse richtet sich nach der Anzahl offener Rechnungen pro Monat. Die Stufen und Preise stehen im Katalog auf der Seite Preise. Mehr bestellen gilt sofort, weniger ab der nächsten Periode.",
+    "fr": "La taille dépend du nombre de factures ouvertes par mois. Les niveaux et les prix figurent dans le catalogue sur la page Prix. Commander plus s'applique tout de suite, moins dès la période suivante.",
+    "it": "La dimensione dipende dal numero di fatture aperte al mese. Livelli e prezzi si trovano nel catalogo alla pagina Prezzi. Ordinare di più vale subito, di meno dal periodo successivo.",
+    "en": "The size depends on the number of open invoices per month. The tiers and prices are in the catalogue on the Prices page. Ordering more applies immediately, less from the next period."
+   }
+  },
+  {
+   "frage": {
+    "de": "Was kostet das Mahnwesen für einen Verein?",
+    "fr": "Combien coûte la gestion des rappels pour une association ?",
+    "it": "Quanto costa la gestione dei solleciti per un'associazione?",
+    "en": "What do payment reminders cost for a club?"
+   },
+   "antwort": {
+    "de": "Für Vereine passt das Paket «Mahnwesen»: ab %(monat)s pro Monat, monatlich kündbar, ohne Einrichtungsgebühr. Jede Erinnerung liegt als Entwurf vor, der Vorstand gibt sie frei. Alle Monatspreise stehen auf der Seite Preise.",
+    "fr": "Pour les associations, le forfait « Gestion des rappels » convient : dès %(monat)s par mois, résiliable chaque mois, sans frais de mise en place. Chaque rappel est prêt en brouillon, le comité le valide. Tous les prix mensuels figurent sur la page Prix.",
+    "it": "Per le associazioni è adatto il pacchetto «Gestione dei solleciti»: da %(monat)s al mese, disdicibile ogni mese, senza costi di configurazione. Ogni promemoria è pronto come bozza, il comitato lo approva. Tutti i prezzi mensili si trovano nella pagina Prezzi.",
+    "en": "For clubs the “Payment reminders” package fits: from %(monat)s per month, cancellable monthly, with no setup fee. Every reminder is ready as a draft, the committee approves it. All monthly prices are on the Prices page."
+   }
+  }
+ ],
+ "weitere": [
+  "website-fuer-vereine",
+  "umfragen-abstimmungen"
+ ],
+ "weitere_namen": {
+  "website-fuer-vereine": {
+   "fr": "Site web pour associations",
+   "it": "Sito web per associazioni",
+   "en": "Website for clubs"
+  },
+  "umfragen-abstimmungen": {
+   "fr": "Sondages et votes",
+   "it": "Sondaggi e votazioni",
+   "en": "Surveys and votes"
+  }
+ }
+}

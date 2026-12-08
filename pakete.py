@@ -90,25 +90,25 @@ PAKETE = [
     },
     {
         "slug": "anfragen", "katalog": "anfragen", "pfad": "/anfragen/", "name": "Anfragen", "sitemap": True,
-        "kurz": "Anfrage beantworten in Minuten, Nachfassen und Terminbuchung: Interessenten erhalten rasch eine Antwort und einen Termin.",
+        "kurz": "Antwortentwürfe aus Ihren Vorlagen, Nachfassen und Terminbuchung: Interessenten erhalten rasch eine Antwort und einen Termin.",
         "titel": "Anfragen beantworten: Baustein für KMU | Meyssens",
-        "beschreibung": "Anfragen in Minuten beantworten, nachfassen und Termine buchen lassen, im Monatsabo %s. Preis ansehen."
+        "beschreibung": "Anfragen mit Entwürfen aus Ihren Vorlagen beantworten, nachfassen und Termine buchen lassen, im Monatsabo %s. Preis ansehen."
                         % preis_satz("anfragen").split(" (")[0],
-        "h1": "Anfragen: Antwort in Minuten",
-        "lead": "Jede Anfrage erhält rasch eine passende Antwort, offene Anfragen werden nachgefasst, und Interessenten buchen selbst einen Termin. Sie geben frei.",
-        "kurzantwort": "Der Baustein Anfragen sammelt Anfragen aus Kontaktformular und Postfach, bereitet in Minuten eine Antwort mit Ihren Angaben "
-                       "und Preisen vor und fasst offene Anfragen nach; Interessenten buchen selbst einen freien Termin aus Ihrem Kalender. Antworten "
+        "h1": "Anfragen: Antwort aus Ihren Vorlagen",
+        "lead": "Aus Ihren Textvorlagen entsteht zu jeder Anfrage ein Antwortentwurf mit Name, Datum und Anliegen; Sie ergänzen und geben frei. Offene Anfragen werden nachgefasst, und Interessenten buchen selbst einen Termin.",
+        "kurzantwort": "Der Baustein Anfragen sammelt Anfragen aus Kontaktformular und Postfach, bereitet aus Ihren Vorlagen einen Antwortentwurf "
+                       "mit Platzhaltern wie Name, Datum und Anliegen vor und fasst offene Anfragen nach; Interessenten buchen selbst einen freien Termin aus Ihrem Kalender. Antworten "
                        "und Nachfassen entstehen als Entwurf, Sie geben frei. Der Baustein kostet %s, monatlich kündbar und ohne Einrichtungsgebühr."
                        % preis_satz("anfragen"),
         "schritte": [
             {"symbol": "eingang", "titel": "Anfrage", "zeile": "Website, 14:02", "text": "Anfragen aus Formular und E-Mail landen an einem Ort."},
-            {"symbol": "vorschlag", "titel": "Antwort", "zeile": "Entwurf bereit, 14:04", "text": "Antwortentwurf mit den passenden Angaben, in Minuten bereit zur Freigabe."},
+            {"symbol": "vorschlag", "titel": "Antwort", "zeile": "Entwurf bereit, 14:04", "text": "Antwortentwurf aus Ihrer Vorlage, Name und Anliegen eingesetzt, bereit zur Freigabe."},
             {"symbol": "gespraech", "titel": "Nachfassen", "zeile": "Nach 3 Tagen", "text": "Bleibt die Antwort aus, liegt ein Nachfass-Entwurf bereit."},
             {"symbol": "freigabe", "titel": "Termin gebucht", "zeile": "Di, 10:30", "text": "Interessenten wählen selbst einen freien Termin aus Ihrem Kalender."},
         ],
         "leistungen": [
-            ("Anfragen sammeln", "Anfragen aus dem Kontaktformular und aus dem Postfach an einem Ort, nach Thema sortiert."),
-            ("Antwort in Minuten", "Antwortentwurf mit Ihren Angaben, Preisen und Unterlagen, bereit zur Freigabe."),
+            ("Anfragen sammeln", "Anfragen aus dem Kontaktformular und aus dem Postfach an einem Ort."),
+            ("Antwort aus Vorlagen", "Antwortentwurf aus Ihren Textvorlagen mit Platzhaltern (Name, Datum, Anliegen); Sie ergänzen und geben frei."),
             ("Nachfassen", "Freundliches Nachfassen nach Tagen, die Sie festlegen, als Entwurf."),
             ("Terminbuchung", "Freie Termine aus Ihrem Kalender, die Interessenten selbst buchen."),
         ],
@@ -121,7 +121,7 @@ PAKETE = [
             {"frage": "Was kostet der Baustein Anfragen?", "antwort": preis_faq("anfragen")},
             {"frage": "Antwortet ein Programm an meiner Stelle?", "antwort": "Nein. Es bereitet die Antwort vor, Sie oder Ihr Team geben frei. Auf Wunsch können einfache Eingangsbestätigungen direkt gehen."},
             {"frage": "Welche Postfächer und Kalender lassen sich anbinden?", "antwort": "Das Postfach verbinden Sie über Microsoft 365 oder per IMAP mit App-Passwort. " + anbindung()},
-            {"frage": "Für welche Branchen eignet sich der Baustein besonders?", "antwort": "Für Immobilienverwaltungen, Arztpraxen sowie Pflegeheime und Spitex. Die Fachsoftware führt dort Objekte, Patientendaten oder Pflegeleistungen; der Baustein ergänzt sie um die Antwort in Minuten, die Terminbuchung durch die Interessenten selbst und das Nachfassen bei offenen Anfragen."},
+            {"frage": "Für welche Branchen eignet sich der Baustein besonders?", "antwort": "Für Immobilienverwaltungen, Arztpraxen sowie Pflegeheime und Spitex. Die Fachsoftware führt dort Objekte, Patientendaten oder Pflegeleistungen; der Baustein ergänzt sie um Antwortentwürfe aus Vorlagen, die Terminbuchung durch die Interessenten selbst und das Nachfassen bei offenen Anfragen."},
             {"frage": "Was passiert mit den Daten der Interessenten?", "antwort": "Wir bearbeiten sie in Ihrem Auftrag. Vor dem Start schliessen wir einen Vertrag zur Auftragsbearbeitung ab."},
         ],
         "thema": "Baustein Anfragen",

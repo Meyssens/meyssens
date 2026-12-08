@@ -186,10 +186,10 @@
    },
    "schritte": [
     {
-     "de": "Anfragen aus Formular und Postfach, nach Anlass sortiert",
-     "fr": "Demandes du formulaire et de la boîte mail, triées par occasion",
-     "it": "Richieste dal modulo e dalla casella e-mail, ordinate per occasione",
-     "en": "Enquiries from the form and inbox, sorted by occasion"
+     "de": "Anfragen aus Formular und Postfach",
+     "fr": "Demandes du formulaire et de la boîte mail",
+     "it": "Richieste dal modulo e dalla casella e-mail",
+     "en": "Enquiries from the form and inbox"
     },
     {
      "de": "Antwortentwurf mit Ihren Angaben zu Räumen und Ablauf",
@@ -311,10 +311,10 @@
     "en": "Collect enquiries"
    },
    "text": {
-    "de": "Anfragen aus Kontaktformular und Postfach an einem Ort, nach Anlass sortiert.",
-    "fr": "Les demandes du formulaire et de la boîte mail au même endroit, triées par occasion.",
-    "it": "Le richieste dal modulo e dalla casella e-mail in un unico posto, ordinate per occasione.",
-    "en": "Enquiries from the contact form and inbox in one place, sorted by occasion."
+    "de": "Anfragen aus Kontaktformular und Postfach an einem Ort.",
+    "fr": "Les demandes du formulaire et de la boîte mail au même endroit.",
+    "it": "Le richieste dal modulo e dalla casella e-mail in un unico posto.",
+    "en": "Enquiries from the contact form and inbox in one place."
    }
   },
   {
@@ -379,10 +379,10 @@
   "en": "See the package in detail (in German)"
  },
  "kurzantwort": {
-  "de_quelle": "Hotels und Restaurants können mit Meyssens Gästefragen per Website-Chatbot beantworten, Antwortentwürfe für E-Mails vorbereiten und Büroarbeit automatisieren: Meldescheine und Kurtaxe aus den Buchungen, Trinkgeldverteilung, Arbeitsplan und Monatsabschluss, Allergenlisten aus den Rezepten sowie Reservationen mit Warteliste. Alles entsteht als Entwurf, Ihr Team prüft und gibt frei. Verbindliche Reservationen bleiben in Ihrem bestehenden System.",
-  "fr": "Avec Meyssens, les hôtels et restaurants peuvent répondre aux questions des clients par un chatbot sur le site web, préparer des projets de réponse aux e-mails et automatiser le travail administratif : bulletins d'arrivée et taxe de séjour à partir des réservations, répartition des pourboires, planning de travail et clôture mensuelle, listes d'allergènes à partir des recettes ainsi que réservations avec liste d'attente. Tout est créé sous forme de brouillon, votre équipe vérifie et valide. Les réservations fermes restent dans votre système actuel.",
-  "it": "Con Meyssens hotel e ristoranti possono rispondere alle domande degli ospiti tramite un chatbot sul sito, preparare bozze di risposta alle e-mail e automatizzare il lavoro d'ufficio: schede di notifica e tassa di soggiorno dalle prenotazioni, ripartizione delle mance, piano di lavoro e chiusura mensile, elenchi degli allergeni dalle ricette e prenotazioni con lista d'attesa. Tutto nasce come bozza, il suo team controlla e approva. Le prenotazioni vincolanti restano nel suo sistema attuale.",
-  "en": "With Meyssens, hotels and restaurants can answer guest questions with a website chatbot, prepare draft replies to e-mails and automate office work: guest registration forms and visitor's tax from the bookings, tip distribution, rota and month-end closing, allergen lists from the recipes, and reservations with a waiting list. Everything is created as a draft; your team checks and approves it. Firm reservations stay in your existing system."
+  "de_quelle": "Hotels und Restaurants können mit Meyssens Gästeanfragen mit Antwortentwürfen aus eigenen Vorlagen beantworten und Büroarbeit automatisieren: Meldescheine und Kurtaxe aus den Buchungen, Trinkgeldverteilung, Arbeitsplan und Monatsabschluss, Allergenlisten aus den Rezepten sowie Reservationen mit Warteliste. Alles entsteht als Entwurf, Ihr Team prüft und gibt frei. Verbindliche Reservationen bleiben in Ihrem bestehenden System.",
+  "fr": "Avec Meyssens, les hôtels et restaurants peuvent répondre aux demandes des clients par des brouillons issus de leurs propres modèles et automatiser le travail administratif : bulletins d'arrivée et taxe de séjour à partir des réservations, répartition des pourboires, planning de travail et clôture mensuelle, listes d'allergènes à partir des recettes ainsi que réservations avec liste d'attente. Tout est créé sous forme de brouillon, votre équipe vérifie et valide. Les réservations fermes restent dans votre système actuel.",
+  "it": "Con Meyssens hotel e ristoranti possono rispondere alle richieste degli ospiti con bozze dai propri modelli e automatizzare il lavoro d'ufficio: schede di notifica e tassa di soggiorno dalle prenotazioni, ripartizione delle mance, piano di lavoro e chiusura mensile, elenchi degli allergeni dalle ricette e prenotazioni con lista d'attesa. Tutto nasce come bozza, il suo team controlla e approva. Le prenotazioni vincolanti restano nel suo sistema attuale.",
+  "en": "With Meyssens, hotels and restaurants can answer guest enquiries with drafts from their own templates and automate office work: guest registration forms and visitor's tax from the bookings, tip distribution, rota and month-end closing, allergen lists from the recipes, and reservations with a waiting list. Everything is created as a draft; your team checks and approves it. Firm reservations stay in your existing system."
  },
  "preis_text": {
   "de_quelle": "Passendes Paket «Anfragen». Ab %(monat)s pro Monat, monatlich kündbar.",

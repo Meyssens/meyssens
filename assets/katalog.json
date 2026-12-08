@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "version": "2026-12-08.6",
+ "version": "2026-12-08.7",
  "gueltig_ab": "2027-01-04",
  "waehrung": "CHF",
  "mwst_hinweis": "Alle Preise in CHF. Endpreise: Meyssens ist nicht MWST-pflichtig, es wird keine MWST verrechnet.",
@@ -53,7 +53,7 @@
    "id": "anfragen",
    "zielgruppe": "unternehmen",
    "name": "Anfragen",
-   "kurz": "Antwortentwurf in Minuten, Nachfassen, Terminbuchung",
+   "kurz": "Antwortentwürfe aus Ihren Vorlagen mit Platzhaltern (Name, Datum, Anliegen) zur Freigabe, Nachfassen, Terminbuchung",
    "status": "verfuegbar",
    "einheit": "Anfragen pro Monat",
    "staffeln": [
@@ -80,7 +80,8 @@
    ],
    "enthaelt": [
     "Newsletter an die eigene Kundenliste (mit Abmeldelink)"
-   ]
+   ],
+   "hinweis": "Die Entwürfe entstehen aus Ihren Textvorlagen; Sie ergänzen und geben frei. KI-formulierte Entwürfe folgen später."
   },
   {
    "id": "wartung",
@@ -125,7 +126,7 @@
    "zielgruppe": "unternehmen",
    "name": "Mail-Assistent",
    "kurz": "Ordnet Mails nach Ihren Regeln, erkennt Fristen, schlägt Antworten vor (nur Entwürfe)",
-   "status": "verfuegbar",
+   "status": "bald",
    "einheit": "Postfächer",
    "staffeln": [
     {
@@ -148,7 +149,8 @@
    "verbindungen": [
     "imap",
     "microsoft365"
-   ]
+   ],
+   "bald_text": "bald verfügbar"
   },
   {
    "id": "unterlagen",
@@ -217,7 +219,7 @@
    "zielgruppe": "unternehmen",
    "name": "Chatbot",
    "kurz": "KI-Assistent auf Ihrer Website, antwortet nur aus Ihren Inhalten, Weiterleitung an einen Menschen",
-   "status": "verfuegbar",
+   "status": "bald",
    "einheit": "Gespräche pro Monat",
    "staffeln": [
     {
@@ -237,7 +239,8 @@
     }
    ],
    "braucht": [],
-   "verbindungen": []
+   "verbindungen": [],
+   "bald_text": "bald verfügbar"
   }
  ],
  "gemeinde_pakete": [

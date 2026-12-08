@@ -934,6 +934,26 @@ for g in KT.gemeinde_pakete():
 for muss in (KT.buendel_text(), KT.jahres_text(), KT.einrichtung_text("unternehmen"), "Zusammenstellen und Preis sehen"):
     if muss not in html.unescape(pr):
         fehler.append("/preise/: «%s» fehlt" % muss)
+# E-77 (08.12.2026): Bausteine mit Katalogstatus «bald» (Mail-Assistent, Chatbot bis Vertex steht) sind nirgends bestellbar:
+# kein Branchenpaket, auf der Produktseite «Bald verfügbar» und keine Startbereitschaft
+for _f in sorted((ROOT / "branchen_neu").glob("[a-z]*.json")):
+    _p = json.loads(_f.read_text(encoding="utf-8")).get("paket")
+    if _p and KT.bald(_p):
+        fehler.append("branchen_neu/%s: Paket %s ist «bald» und nicht bestellbar" % (_f.name, _p))
+for _slug, _bid in (("mail-assistent", "mailassistent"), ("website-chatbot", "chatbot")):
+    _t = html.unescape(seiten.get("/produkte/%s/" % _slug, ("",))[0])
+    if KT.bald(_bid) and ("Bald verfügbar" not in _t or "Sofort startbereit" in _t or "Wir richten ein" in _t):
+        fehler.append("/produkte/%s/: «bald», aber nicht so gekennzeichnet oder mit Startbereitschaft" % _slug)
+# E-77: Anfragen ohne KI-Versprechen (Entwürfe aus Vorlagen mit Platzhaltern)
+# Navigation «KI-Automatisierung» und der Auftragserfassungs-Hinweis «Anbieter des KI-Modells» sind kein Anfragen-Versprechen
+KI_VERSPRECHEN = re.compile(r"(?i)\bKI\b(?!-automatisierung|-modell)|künstliche intelligenz|\bintelligent|versteht|nach (Thema|Anlass|Art des Termins) sortiert")
+for _url in ["/anfragen/"] + ["/branchen/%s/" % _f.stem for _f in sorted((ROOT / "branchen_neu").glob("[a-z]*.json"))
+                              if json.loads(_f.read_text(encoding="utf-8")).get("paket") == "anfragen"]:
+    # Verkaufsteil der Seite; Fragen, Hintergrund (Rechtslage zu KI-Anwendungen) und Quellen sind kein Versprechen
+    _t = re.sub(r'<section id="(fragen|hintergrund|quellen)".*?</section>', " ", seiten.get(_url, ("",))[0], flags=re.S)
+    _m = KI_VERSPRECHEN.search(sichtbar_text(_t))
+    if _m:
+        fehler.append("%s: KI-Versprechen bei Anfragen («%s»)" % (_url, _m.group(0)))
 # Gemeinden nur Jahresrechnung (Lionel 08.12.2026, E-75): /gemeinden/ in allen Sprachen ohne Monatspreis, Monatsabo oder «monatlich kündbar»
 GEMEINDE_MONAT = re.compile(r"(?i)monatlich kündbar|Monatspreis|Monatsabo|pro Monat|par mois|prix mensuel|abonnement mensuel|résiliable chaque mois|"
                             r"al mese|prezzo mensile|abbonamento mensile|disdicibile ogni mese|per month|monthly")

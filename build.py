@@ -45,6 +45,7 @@ Quellen:
 import datetime
 import hashlib
 import html
+import collections
 import json
 import re
 from pathlib import Path
@@ -95,7 +96,10 @@ def produkt_stufe(p):
     stufe = dict(STUFEN[p["status"]])
     bid = PRODUKT_KATALOG.get(p["slug"])
     if bid:
-        stufe.update(badge="Bald verfügbar" if KT.bald(bid) else "Baustein im Monatsabo", text=KT.start(bid)["text"], knopf="Anfrage senden")
+        # E-77: Mail-Assistent und Chatbot «bald» bis Vertex steht: keine Startbereitschaft zeigen, nicht bestellbar
+        stufe.update(badge="Bald verfügbar" if KT.bald(bid) else "Baustein im Monatsabo",
+                     text=("Bald verfügbar, noch nicht bestellbar. Schreiben Sie uns, wenn Sie den Baustein vormerken möchten." if KT.bald(bid)
+                           else KT.start(bid)["text"]), knopf="Anfrage senden")
     elif p["slug"] in PRODUKT_TEIL_VON:
         stufe.update(badge="Teil der Bausteine Anfragen und Wartung und Service", text=PRODUKT_TEIL_VON[p["slug"]], knopf="Anfrage senden")
     return stufe
@@ -1654,7 +1658,7 @@ def branchen_ratgeber_liste(b, ratgeber):
     url = "/branchen/%s/" % b["slug"]
     passend = [r for r in ratgeber if set(r["produkte"]) & eigene or any(l["url"] == url for l in r["weiterlesen"])
                or b.get("automatisierungen", {}).get("ratgeber") == r["slug"]]
-    if url not in VEREINS_SEITEN:
+    if url not in VEREINS_NAH:
         passend = [r for r in passend if r["slug"] not in VEREINS_RATGEBER]
     return passend
 
@@ -1689,7 +1693,7 @@ def verwandte(netz, info, url, anzahl=3):
     wunsch = {"branche": ("baustein", "ratgeber", "produkt", "branche"), "baustein": ("branche", "ratgeber", "baustein", "produkt"),
               "ratgeber": ("branche", "baustein", "produkt", "ratgeber")}[info[url]["typ"]]
     eigene = set(netz.get(url, []))
-    ausser = set() if url in VEREINS_SEITEN else VEREINS_SEITEN
+    ausser = set() if url in VEREINS_NAH else VEREINS_SEITEN
     # Ähnlichste Nachbarn zuerst: Anteil gemeinsamer Verknüpfungen (Jaccard), bei Gleichstand Reihenfolge der Daten
     def aehnlich(n):
         andere = set(netz.get(n, []))
@@ -1811,9 +1815,12 @@ UNTERNEHMEN = ("Unternehmen", "/unternehmen/")
 VEREINS_RATGEBER = {"online-abstimmung-verein", "website-verein-erstellen", "generalversammlung-verein", "newsletter-verein-datenschutz"}
 SCHUL_RATGEBER = {"elternkommunikation-datenschutz", "fotos-kinder-schule-einwilligung", "elternumfrage-durchfuehren"}
 VEREINS_PRODUKTE = {"website-fuer-vereine", "umfragen-abstimmungen", "newsletter"}
-VEREINS_SEITEN = ({"/branchen/vereine/", "/produkte/website-fuer-vereine/"} |
+# /branchen/vereine/ ist seit E-77 (08.12.2026) eine normale Branchenseite mit Paket Mahnwesen (branchen_neu/vereine.json)
+VEREINS_SEITEN = ({"/produkte/website-fuer-vereine/"} |
                   {"/ratgeber/%s/" % s for s in VEREINS_RATGEBER})
 VEREINS_ZURUECK = ("/unternehmen/#vereine", "Zurück zu «Auch für Vereine»")
+# Seiten, die Vereins-Ratgeber verlinken dürfen: der Vereinsbereich und die Branchenseite Vereine
+VEREINS_NAH = VEREINS_SEITEN | {"/branchen/vereine/"}
 
 # Gratis-Werkzeug QR-Rechnung (/werkzeuge/qr-rechnung/): Inhalt in werkzeug_qr_rechnung.html, Vorlage vorlage_werkzeug.html
 # (strenge Content Security Policy: keine Verbindungen nach aussen), Logik in assets/qr-rechnung.js und assets/qrcode.js
@@ -1912,7 +1919,7 @@ WERKZEUG_PAKET = {
     "rechnung": ("mahnwesen", "Rechnungen erstellen Sie hier selbst. Häufen sich offene Rechnungen, bereitet das Paket Erinnerungen und Mahnungen als Entwurf vor und gleicht Zahlungen aus dem E-Banking ab."),
     "mahnung": ("mahnwesen", "Eine Mahnung schreiben Sie hier selbst. Das Paket bereitet Erinnerungen und Mahnstufen für alle offenen Rechnungen als Entwurf vor und gleicht Zahlungen ab."),
     "mwst-rechner": ("mahnwesen", "Den Betrag rechnen Sie hier selbst. Das Paket erstellt QR-Rechnungen und bereitet Erinnerungen und Mahnungen als Entwurf vor."),
-    "offerte": ("anfragen", "Die Offerte erstellen Sie hier selbst. Der Baustein Anfragen beantwortet Anfragen in Minuten als Entwurf und fasst offene Anfragen nach."),
+    "offerte": ("anfragen", "Die Offerte erstellen Sie hier selbst. Der Baustein Anfragen bereitet Antworten aus Ihren Vorlagen als Entwurf vor und fasst offene Anfragen nach."),
     "arbeitstage": ("unterlagen", "Für Treuhandbüros mit Lohn- und Steuermandaten: Das Paket erkennt pro Mandant, welche Unterlagen fehlen, und bereitet Anfragen und Erinnerungen als Entwurf vor."),
     "arbeitszeit": ("unterlagen", "Für Treuhandbüros mit Lohnmandaten: Das Paket erkennt pro Mandant, welche Unterlagen fehlen, und bereitet Anfragen und Erinnerungen als Entwurf vor."),
     "ferien": ("unterlagen", "Für Treuhandbüros mit Lohnmandaten: Das Paket erkennt pro Mandant, welche Unterlagen fehlen, und bereitet Anfragen und Erinnerungen als Entwurf vor."),
@@ -3147,13 +3154,16 @@ def main():
         if "ohne_branche" not in RG_CACHE:
             ueberall = {u for bu in info if info[bu]["typ"] == "branche" for u, _, _, _ in verwandte(netz, info, bu)}
             RG_CACHE["ohne_branche"] = [r for r in ratgeber if "/ratgeber/%s/" % r["slug"] not in ueberall]
+            zaehl = collections.Counter(u for bu in info if info[bu]["typ"] == "branche" for u, _, _, _ in verwandte(netz, info, bu))
+            RG_CACHE["mehrfach"] = {u for u, n_ in zaehl.items() if n_ > 1}
         for r in RG_CACHE["ohne_branche"]:
             ru = "/ratgeber/%s/" % r["slug"]
             if any(l["url"] == burl for l in r["weiterlesen"]) and ru not in {u for u, _ in weiter}:
-                for i in range(len(weiter) - 1, -1, -1):
-                    if not weiter[i][0].startswith("/ratgeber/"):
-                        weiter[i] = (ru, r["name"])
-                        break
+                # sonst einen Ratgeber, den auch eine andere Branchenseite verlinkt (z. B. /branchen/vereine/, E-77)
+                ersetzbar = ([i for i in range(len(weiter)) if not weiter[i][0].startswith("/ratgeber/")]
+                             or [i for i in range(len(weiter)) if weiter[i][0] in RG_CACHE["mehrfach"]])
+                if ersetzbar:
+                    weiter[ersetzbar[-1]] = (ru, r["name"])
         ba = branchen_ablaeufe.get(b["slug"], {"ablaeufe": [], "quellen": []})
         if not all(x["url"].startswith("https://") for x in ba["quellen"] + quellen_b):
             raise SystemExit("Branche %s: Quellen nur mit https" % b["slug"])
@@ -3213,7 +3223,7 @@ def main():
             "ablauf_kopf": ABLAUF_KOPF,
             "ablauf_beispiel": ablauf_beispiel(b["slug"], ablaeufe, nach_slug),
             "branchen_ablaeufe": branchen_ablaeufe_html(b["slug"], branchen_ablaeufe),
-            "kurzantwort": geo_kasten(b["kurzantwort"], geo_preis("verein") if burl in VEREINS_SEITEN or b["slug"] == "kindergaerten-schulen"
+            "kurzantwort": geo_kasten(b["kurzantwort"], geo_preis("verein") if burl in VEREINS_SEITEN
                                        else geo_preis("branche", b["slug"]), b["aktualisiert"]),
             "titel": html.escape(b.get("seo_titel") or titel_branche(b)),
             "beschreibung": html.escape(b.get("seo_beschreibung") or b["beschreibung"]),
@@ -3451,7 +3461,7 @@ def main():
                            % (a["slug"], anker, html.escape(a["name"]), "\n".join(zeilen)))
         return "\n".join(gruppen)
 
-    vereins_links = [(u, info[u]["name"] if u.startswith("/ratgeber/") else "Branchenseite " + info[u]["name"]) for u in sorted(VEREINS_SEITEN - {"/produkte/%s/" % s for s in VEREINS_PRODUKTE},
+    vereins_links = [(u, info[u]["name"] if u.startswith("/ratgeber/") else "Branchenseite " + info[u]["name"]) for u in sorted((VEREINS_SEITEN | {"/branchen/vereine/"}) - {"/produkte/%s/" % s for s in VEREINS_PRODUKTE},
                                                           key=lambda u: (not u.startswith("/ratgeber/"), info[u]["name"]))]
     kopf, seitenld = seitenkopf((START, UNTERNEHMEN), "Büroautomatisierung: acht Abläufe für KMU | Meyssens")
     werte = dict(gemeinsam, **kopf, **{"kurzantwort": kurz_deutsch("unternehmen"),

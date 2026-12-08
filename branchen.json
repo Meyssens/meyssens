@@ -358,7 +358,7 @@
     "kurz": "Aufträge finden, Kundenanfragen ordnen und Offerten vorbereiten.",
     "beschreibung": "Digitale Werkzeuge für Elektro-Handwerksbetriebe: Anfragen ordnen, Ausschreibungen finden, Fragen auf der Website beantworten. Mit Beispielszenarien.",
     "intro": "Aufträge für Elektroinstallationen kommen auf zwei Wegen in den Betrieb: als Anfragen von Privaten, Hausverwaltungen und Firmen per Telefon, E-Mail oder Website und als öffentliche Ausschreibungen von Gemeinden und Kantonen auf simap.ch. Elektroinstallateure sind dabei meist bei der Kundschaft vor Ort unterwegs. Wer Anfragen schnell einordnet, passende Ausschreibungen rechtzeitig sieht und Offerten nicht jedes Mal neu zusammensucht, kann besser planen und verliert weniger Aufträge. Es geht nicht darum, den persönlichen Kontakt zu ersetzen, sondern Routinearbeit im Büro zu verringern, ob die Offerte heute in Excel oder in einer Branchensoftware entsteht.",
-    "kurzantwort": "Ein Elektrobetrieb kann mit Meyssens öffentliche Ausschreibungen auf simap.ch im Blick behalten, Anfragen per Website-Chatbot und Mail-Assistent schneller beantworten und Büroarbeit automatisieren: eine Fälligkeitsliste für Kontrollen und Wartungen, Materiallisten aus Offerte oder Auftrag und den Zeitabgleich zwischen Rapporten und Arbeitszeit. Alles entsteht als Entwurf, Preise, Bestellungen und Versand gibt der Betrieb selbst frei.",
+    "kurzantwort": "Ein Elektrobetrieb kann mit Meyssens öffentliche Ausschreibungen auf simap.ch im Blick behalten, Anfragen mit Antwortentwürfen aus eigenen Vorlagen schneller beantworten und Büroarbeit automatisieren: eine Fälligkeitsliste für Kontrollen und Wartungen, Materiallisten aus Offerte oder Auftrag und den Zeitabgleich zwischen Rapporten und Arbeitszeit. Alles entsteht als Entwurf, Preise, Bestellungen und Versand gibt der Betrieb selbst frei.",
     "probleme": [
       {
         "titel": "Alles im selben Postfach",
@@ -720,171 +720,6 @@
     ]
   },
   {
-    "slug": "kindergaerten-schulen",
-    "aktualisiert": "2026-12-07",
-    "name": "Kindergärten und Schulen",
-    "fuer": "Kindergärten und Schulen",
-    "kurz": "Eltern befragen und informieren, mit besonderer Sorgfalt beim Datenschutz.",
-    "beschreibung": "Digitale Werkzeuge für Kindergärten und Schulen: Eltern befragen und informieren, mit Sorgfalt beim Datenschutz von Kindern. Mit Beispielszenarien.",
-    "intro": "Kindergärten und Schulen stehen in ständigem Austausch mit Eltern: Elternabende, Ausflüge, Anlässe, Rückmeldungen. Dafür werden oft Zettel, Rundmails und verschiedene Apps gleichzeitig genutzt. Gerade hier ist Sorgfalt gefragt, denn es geht um Daten von Kindern. Digitale Werkzeuge können den Aufwand verringern, wenn sie wenige Daten benötigen und für Eltern einfach zu bedienen sind.",
-    "kurzantwort": "Kindergärten und Schulen können mit Meyssens Terminabfragen und Elternbefragungen online durchführen, die Antworten automatisch auswerten lassen und Eltern per Newsletter informieren. Aus einer Elternumfrage entsteht zum Beispiel ein Elternbrief als Entwurf, den die Lehrperson prüft und selbst versendet. Für öffentliche Schulen gilt das kantonale Datenschutzrecht, für private Kitas das nDSG.",
-    "probleme": [
-      {
-        "titel": "Rücklaufzettel und Nachfragen",
-        "text": "Für Ausflüge, Anlässe oder Terminabfragen werden Zettel verteilt und wieder eingesammelt. Fehlende Rückmeldungen müssen einzeln nachgefragt werden. Das kostet Lehrpersonen Zeit, die im Unterricht fehlt."
-      },
-      {
-        "titel": "Informationen auf vielen Kanälen",
-        "text": "Eltern erhalten Informationen per Brief, E-Mail und Chat. Was wo stand, ist später schwer nachzuvollziehen, und nicht alle Familien werden gleich gut erreicht. Für Familien mit wenig Zeit oder anderen Sprachen ist das zusätzlich erschwert."
-      },
-      {
-        "titel": "Meinungen einholen ist aufwendig",
-        "text": "Wenn Schulleitung oder Elternrat wissen möchten, wie Eltern zu einem Thema stehen, etwa zu Betreuungszeiten, ist eine Befragung auf Papier mühsam auszuwerten. Deshalb wird oft gar nicht erst gefragt, obwohl die Rückmeldungen wertvoll wären."
-      }
-    ],
-    "szenarien": [
-      {
-        "titel": "Terminabfrage für den Elternabend",
-        "text": "Die Lehrperson verschickt einen Link mit mehreren möglichen Terminen. Die Eltern wählen online aus, die Auswertung entsteht automatisch, und niemand muss Zettel einsammeln. Namen der Kinder werden dafür nicht benötigt."
-      },
-      {
-        "titel": "Befragung zu den Betreuungszeiten",
-        "text": "Der Elternrat möchte wissen, ob Bedarf an längeren Betreuungszeiten besteht. Die Befragung läuft anonym, und das Ergebnis wird übersichtlich dargestellt, ohne dass einzelne Familien erkennbar sind. Die Fragen hat der Elternrat vorher mit der Schulleitung abgestimmt."
-      },
-      {
-        "titel": "Regelmässige Elterninformation",
-        "text": "Statt einzelner Rundmails erscheint ein Newsletter mit den wichtigsten Terminen und Hinweisen. Eltern melden sich mit ihrer E-Mail-Adresse an und können sich jederzeit wieder abmelden. Die Adressen werden nur für diesen Zweck verwendet."
-      }
-    ],
-    "besonderheit": {
-      "titel": "Datenschutz bei Kindern",
-      "text": "Daten über Kinder verdienen besonderen Schutz. Für Befragungen und Mitteilungen sollten nur die Angaben erhoben werden, die wirklich nötig sind, und Namen oder Fotos von Kindern gehören nicht ohne Einwilligung der Eltern in digitale Werkzeuge. Welche Regeln im Einzelnen gelten, hängt vom Kanton und von den Vorgaben der Schulträgerschaft ab. Diese Vorgaben gehen jedem Werkzeug vor. Im Zweifel gilt: lieber eine Angabe weniger erheben."
-    },
-    "faq": [
-      {
-        "frage": "Können Befragungen anonym durchgeführt werden?",
-        "antwort": "Das ist so vorgesehen: Bei Umfragen & Abstimmungen soll sich festlegen lassen, ob die Teilnahme anonym oder namentlich erfolgt. Für das Produkt gibt es eine Demo mit erfundenen Daten."
-      },
-      {
-        "frage": "Brauchen Kinder einen eigenen Zugang?",
-        "antwort": "Nein. Die beschriebenen Szenarien richten sich an Eltern, Lehrpersonen und Schulleitungen. Kinder müssen keine Daten eingeben."
-      },
-      {
-        "frage": "Dürfen wir das ohne Rücksprache mit dem Schulträger einsetzen?",
-        "antwort": "Das hängt von Ihren Vorgaben ab. Häufig ist vor dem Einsatz neuer digitaler Werkzeuge eine Abklärung mit dem Schulträger oder der zuständigen Stelle nötig. Wir unterstützen Sie gern mit Informationen für diese Abklärung."
-      },
-      {
-        "frage": "Was kostet die Automatisierung für Kindergärten und Schulen?",
-        "antwort": "Jeder Baustein hat einen Preis nach Aufwand, den Richtwert nennen wir auf Anfrage."
-      },
-      {
-        "frage": "Brauchen wir für eine Terminabfrage die Namen der Kinder?",
-        "antwort": "Nein, für eine Terminabfrage zum Elternabend werden die Namen der Kinder nicht benötigt. Grundsätzlich erheben wir nur die nötigen Angaben, und Namen oder Fotos von Kindern gehören nicht ohne Einwilligung der Eltern in digitale Werkzeuge."
-      }
-    ],
-    "produkte": [
-      "umfragen-abstimmungen",
-      "newsletter"
-    ],
-    "seo_titel": "Kindergarten und Schule: Elternrückmeldung online | Meyssens",
-    "seo_beschreibung": "Umfragen an Eltern laufen über einen Link und werden ausgewertet, den Elternbrief prüft die Lehrperson als Entwurf. Preis nach Aufwand. Jetzt anfragen.",
-    "h1": "Kita und Schule: Eltern digital befragen und informieren",
-    "schweiz": "In der Schweiz regeln die Kantone das Schulwesen, und für öffentliche Schulen gilt das kantonale Datenschutzrecht, für private Kitas das nDSG. Für Personendaten gelten bei uns zwei Bedingungen: Vertrag zur Auftragsbearbeitung und Datenminimierung."
-  },
-  {
-    "slug": "vereine",
-    "aktualisiert": "2026-12-07",
-    "demo": {
-      "titel": "Beispielplattform ansehen",
-      "text": "Wie digitale Mitwirkung im Verein aussehen kann, zeigt unsere Beispielplattform des erfundenen FC Rheinstadt Basel: eine Ideenkarte für Anliegen rund um Platz und Clubhaus, eine Abstimmung zum Vereinsausflug, eine Übersicht der Anlässe und Helfereinsätze, für die sich Mitglieder eintragen können. Die Plattform ist eine Vorschau der Möglichkeiten, kein fertiges Produkt.",
-      "url": "https://fc-rheinstadt.demo.meyssens.ch/",
-      "hinweis": "Frei erfundener Beispielverein. Alle Inhalte sind Beispiele und haben keinen Bezug zu bestehenden Vereinen."
-    },
-    "name": "Vereine",
-    "fuer": "Vereine",
-    "kurz": "Website, Mitgliederinformation und Umfragen für den Vereinsalltag.",
-    "beschreibung": "Digitale Werkzeuge für Vereine: Vereinswebsite, Newsletter für Mitglieder und Online-Umfragen. Mit Hinweisen zum Vereinsrecht und Beispielszenarien.",
-    "intro": "Eine Website für Vereine zeigt Interessierten, was der Verein macht, wann der nächste Anlass stattfindet und wie man Mitglied wird. Gepflegt wird sie meist ehrenamtlich, abends und am Wochenende. Die Vereinshomepage muss deshalb einfach zu bedienen sein, einen Vorstandswechsel überstehen und für Mitglieder jeden Alters ohne Hürden funktionieren. Auf dieser Seite finden Sie, was auf eine Vereinswebsite gehört, was Datenschutz und Vereinsrecht dafür bedeuten und welche Werkzeuge wir auf Anfrage einrichten.",
-    "kurzantwort": "Ein Verein kann mit Meyssens eine Vereinswebsite betreiben, die der Vorstand ohne Vorkenntnisse pflegt, Umfragen und Abstimmungen online durchführen und Mitglieder per Newsletter informieren. Anmeldungen zu Anlässen landen direkt in der Teilnehmerliste, J+S-Anwesenheiten werden ohne Doppelerfassung vorbereitet. Erinnerungen entstehen als Entwurf, die der Vorstand prüft und versendet; verbindliche Beschlüsse regeln Statuten und Vereinsrecht.",
-    "probleme": [
-      {
-        "titel": "Die Website ist veraltet",
-        "text": "Oft weiss nur eine Person, wie die Vereinswebsite aktualisiert wird. Anlässe fehlen oder sind längst vorbei. Wer neu in den Verein kommt oder sich für eine Mitgliedschaft interessiert, findet so kaum aktuelle Informationen."
-      },
-      {
-        "titel": "Mitglieder sind schwer erreichbar",
-        "text": "Einladungen und Informationen gehen per Rundmail, Brief oder Chatgruppe hinaus. Nicht alle lesen alles, und die Adresslisten sind selten aktuell. Gerade jüngere Mitglieder fühlen sich von Briefen kaum angesprochen, ältere nicht von jeder App."
-      },
-      {
-        "titel": "Entscheidungen zwischen den Versammlungen",
-        "text": "Manche Fragen können nicht bis zur nächsten Versammlung warten, etwa ein Termin für einen Anlass oder die Wahl zwischen zwei Angeboten. Eine schnelle Umfrage per E-Mail endet oft in einem unübersichtlichen Antwortverlauf. Am Ende entscheidet dann doch der Vorstand allein, obwohl die Meinung der Mitglieder gefragt war."
-      }
-    ],
-    "szenarien": [
-      {
-        "titel": "Anlässe pflegen ohne Fachwissen",
-        "text": "Die Aktuarin trägt das Sommerfest auf der Vereinswebsite ein. Es erscheint automatisch in der Anlassübersicht und verschwindet nach dem Fest von selbst. Beim Vorstandswechsel wird der Zugang einfach weitergegeben. Wer den Zugang hat, legt der Vorstand fest."
-      },
-      {
-        "titel": "Umfrage zum Vereinsausflug",
-        "text": "Der Vorstand stellt mehrere Ziele zur Auswahl und verschickt den Link an alle Mitglieder. Nach Ablauf der Frist liegt das Ergebnis vor, ohne dass jemand Antworten zählen musste. Das Ergebnis dient dem Vorstand als Meinungsbild."
-      },
-      {
-        "titel": "Vereinsnachrichten statt Rundmail",
-        "text": "Regelmässig erscheint ein Newsletter mit Rückblick, Terminen und Hinweisen aus dem Vorstand. Neue Mitglieder melden sich über die Website an, Abmeldungen werden automatisch berücksichtigt. Der Vorstand entscheidet, was hineinkommt."
-      }
-    ],
-    "besonderheit": {
-      "titel": "Was auf eine Website für Vereine gehört",
-      "text": "Fünf Inhalte beantworten die meisten Fragen von Interessierten und Mitgliedern: erstens Zweck und Angebot des Vereins; zweitens die nächsten Anlässe, Trainings- oder Probezeiten; drittens Kontakt und Vorstand; viertens der Weg zur Mitgliedschaft mit Beitrag und Anmeldung; fünftens Dokumente wie Statuten und Jahresprogramm. Beschafft der Verein über die Website Personendaten, etwa mit einem Kontakt- oder Anmeldeformular, muss er die betroffenen Personen angemessen darüber informieren (Art. 19 DSG); dafür dient in der Regel die Datenschutzerklärung. Ob Beschlüsse online gefasst werden dürfen, regeln die Statuten und das Vereinsrecht, nicht die Website."
-    },
-    "faq": [
-      {
-        "frage": "Was gehört auf eine Website für Vereine?",
-        "antwort": "Zweck und Angebot des Vereins, aktuelle Anlässe, Kontakt und Vorstand, der Weg zur Mitgliedschaft sowie Dokumente wie die Statuten. Werden über die Website Personendaten beschafft, etwa mit einem Anmeldeformular, gehört eine Datenschutzerklärung dazu."
-      },
-      {
-        "frage": "Braucht eine Vereinswebsite eine Datenschutzerklärung?",
-        "antwort": "In der Regel ja, sobald der Verein über die Website Personendaten beschafft, zum Beispiel mit einem Kontakt- oder Anmeldeformular. Nach Art. 19 DSG muss er die betroffenen Personen angemessen informieren, mindestens über Identität und Kontaktdaten des Verantwortlichen, den Bearbeitungszweck und gegebenenfalls die Empfänger der Daten. Der EDÖB empfiehlt zudem Angaben zur Aufbewahrungsdauer, zu eingebundenen Diensten Dritter und eine Kontaktadresse für Fragen und Auskunftsbegehren."
-      },
-      {
-        "frage": "Ersetzt eine Online-Abstimmung die Mitgliederversammlung?",
-        "antwort": "Nicht automatisch. Vereinsbeschlüsse fasst nach Art. 66 ZGB die Vereinsversammlung; gleichgestellt ist die schriftliche Zustimmung aller Mitglieder zu einem Antrag. Ob die Statuten weitere Formen wie eine elektronische Abstimmung zulassen, sollten Sie vor einem verbindlichen Beschluss prüfen. Für Meinungsbilder und organisatorische Fragen eignet sich eine Online-Umfrage gut."
-      },
-      {
-        "frage": "Was kostet die Automatisierung für einen Verein?",
-        "antwort": "Jeder Baustein hat einen Preis nach Aufwand, den Richtwert nennen wir auf Anfrage."
-      },
-      {
-        "frage": "Können wir J+S-Anwesenheiten ohne Doppelerfassung melden?",
-        "antwort": "Ja, der Ablauf erstellt aus Präsenzlisten und Trainingsplan Importdateien für die NDS und überwacht die Fristen für Anmeldung und Abschluss. Den Abschluss in der NDS macht der J+S-Coach selbst."
-      }
-    ],
-    "produkte": [
-      "website-fuer-vereine",
-      "umfragen-abstimmungen",
-      "newsletter"
-    ],
-    "seo_titel": "Website für Vereine: Inhalte, Datenschutz | Meyssens",
-    "seo_beschreibung": "Website für Vereine in der Schweiz: was auf die Vereinshomepage gehört, Datenschutzerklärung nach DSG, Online-Umfragen. Beispiel ansehen und anfragen.",
-    "h1": "Website für Vereine: Anlässe, Mitglieder und Umfragen an einem Ort",
-    "schweiz": "Vereine nach Art. 60 ff. ZGB brauchen schriftliche Statuten, die über Zweck, Mittel und Organisation Aufschluss geben. Oberstes Organ ist die Versammlung der Mitglieder (Art. 64 ZGB). Für Mitgliederdaten gilt das DSG, bei der Beschaffung mit der Informationspflicht nach Art. 19. Für Personendaten gelten bei uns zwei Bedingungen: Vertrag zur Auftragsbearbeitung und Datenminimierung.",
-    "quellen": [
-      {
-        "titel": "Schweizerisches Zivilgesetzbuch (ZGB, SR 210), Art. 60 ff. Vereine",
-        "url": "https://www.fedlex.admin.ch/eli/cc/24/233_245_233/de"
-      },
-      {
-        "titel": "Bundesgesetz über den Datenschutz (DSG, SR 235.1), Art. 19 Informationspflicht",
-        "url": "https://www.fedlex.admin.ch/eli/cc/2022/491/de"
-      },
-      {
-        "titel": "EDÖB, Datenschutzerklärungen im Internet",
-        "url": "https://www.edoeb.admin.ch/de/datenschutzerklaerungen-im-internet"
-      }
-    ]
-  },
-  {
     "slug": "arztpraxen",
     "aktualisiert": "2026-12-07",
     "name": "Arztpraxen",
@@ -892,7 +727,7 @@
     "kurz": "Allgemeine Fragen beantworten und das Praxisteam entlasten, ohne Patientendaten preiszugeben.",
     "beschreibung": "Digitale Werkzeuge für Arztpraxen: allgemeine Fragen auf der Website beantworten und das Praxisteam entlasten, mit Rücksicht auf die Schweigepflicht.",
     "intro": "In Arztpraxen ist das Telefon oft der Engpass. Das Praxisteam beantwortet zwischen Empfang, Terminen und Administration laufend dieselben allgemeinen Fragen. Digitale Werkzeuge können hier entlasten, aber nur dort, wo keine Gesundheitsdaten im Spiel sind. Wer digitale Helfer in der Praxis einsetzt, muss die Grenze zwischen allgemeiner Auskunft und medizinischer Beratung klar ziehen.",
-    "kurzantwort": "Eine Arztpraxis kann mit Meyssens allgemeine Fragen per Website-Chatbot beantworten, organisatorische E-Mails vorsortieren und Abläufe ohne Krankengeschichte automatisieren: Online-Terminanfragen ohne medizinische Details, Dienstplan und Materialbestellung sowie Mahnentwürfe. Termine, Mahnungen und Bestellungen gibt immer das Praxisteam frei. Weil das Berufsgeheimnis nach Art. 321 StGB gilt, gelangen möglichst keine Patientendaten in die Werkzeuge.",
+    "kurzantwort": "Eine Arztpraxis kann mit Meyssens organisatorische Anfragen als Entwurf aus eigenen Vorlagen beantworten und Abläufe ohne Krankengeschichte automatisieren: Online-Terminanfragen ohne medizinische Details, Dienstplan und Materialbestellung sowie Mahnentwürfe. Termine, Mahnungen und Bestellungen gibt immer das Praxisteam frei. Weil das Berufsgeheimnis nach Art. 321 StGB gilt, gelangen möglichst keine Patientendaten in die Werkzeuge.",
     "probleme": [
       {
         "titel": "Das Telefon steht nicht still",
@@ -1246,7 +1081,7 @@
     "kurz": "Mandantenanfragen schneller beantworten und Mandanten regelmässig informieren.",
     "beschreibung": "Digitale Werkzeuge für Treuhandbüros: Mandantenanfragen ordnen, wiederkehrende Fragen beantworten und Mandanten informieren, mit Blick auf Vertraulichkeit.",
     "intro": "Treuhandbüros arbeiten mit Fristen, Unterlagen und vielen Rückfragen. Besonders in intensiven Phasen, etwa rund um Steuererklärungen und Jahresabschlüsse, wächst das Postfach schneller, als es abgearbeitet werden kann. Gleichzeitig ist Vertraulichkeit selbstverständlich. Digitale Helfer können Routinearbeit verringern, solange die fachliche Verantwortung beim Büro bleibt.",
-    "kurzantwort": "Ein Treuhandbüro kann mit Meyssens das Postfach mit einem Mail-Assistenten ordnen, Mandanten per Chatbot und Newsletter informieren und Fristenarbeit automatisieren: einen Fristenkalender pro Mandat, Erinnerungen an fehlende Unterlagen und ein Register für Aufbewahrungs- und Löschfristen. Alle Mails entstehen als Entwurf, nichts geht ohne Freigabe hinaus, und die fachliche Verantwortung bleibt beim Büro.",
+    "kurzantwort": "Ein Treuhandbüro kann mit Meyssens Mandanten per Newsletter informieren und Fristenarbeit automatisieren: einen Fristenkalender pro Mandat, Erinnerungen an fehlende Unterlagen und ein Register für Aufbewahrungs- und Löschfristen. Alle Mails entstehen als Entwurf, nichts geht ohne Freigabe hinaus, und die fachliche Verantwortung bleibt beim Büro.",
     "probleme": [
       {
         "titel": "Wiederkehrende Rückfragen",
@@ -1592,7 +1427,7 @@
     "kurz": "Gästefragen auf der Website beantworten, Anfragen ordnen und Stammgäste informieren.",
     "beschreibung": "Digitale Werkzeuge für Hotels und Gastronomie: Gästefragen beantworten, Anfragen per E-Mail ordnen und Stammgäste per Newsletter informieren.",
     "intro": "In Hotels und Restaurants kommen Fragen zu jeder Tageszeit: zu Öffnungszeiten, Parkplätzen, Allergien, Gruppenreservationen oder Anlässen. Das Team ist dann meist mit den Gästen vor Ort beschäftigt. Digitale Werkzeuge können einen Teil dieser Kommunikation abfangen, ohne den persönlichen Kontakt zu ersetzen. Gerade kleinere Betriebe ohne eigene Reservationsabteilung spüren diesen Aufwand im Alltag deutlich.",
-    "kurzantwort": "Hotels und Restaurants können mit Meyssens Gästefragen per Website-Chatbot beantworten, Antwortentwürfe für E-Mails vorbereiten und Büroarbeit automatisieren: Meldescheine und Kurtaxe aus den Buchungen, Trinkgeldverteilung, Arbeitsplan und Monatsabschluss, Allergenlisten aus den Rezepten sowie Reservationen mit Warteliste. Alles entsteht als Entwurf, Ihr Team prüft und gibt frei. Verbindliche Reservationen bleiben in Ihrem bestehenden System.",
+    "kurzantwort": "Hotels und Restaurants können mit Meyssens Gästeanfragen mit Antwortentwürfen aus eigenen Vorlagen beantworten und Büroarbeit automatisieren: Meldescheine und Kurtaxe aus den Buchungen, Trinkgeldverteilung, Arbeitsplan und Monatsabschluss, Allergenlisten aus den Rezepten sowie Reservationen mit Warteliste. Alles entsteht als Entwurf, Ihr Team prüft und gibt frei. Verbindliche Reservationen bleiben in Ihrem bestehenden System.",
     "probleme": [
       {
         "titel": "Fragen zur Unzeit",
@@ -1888,7 +1723,7 @@
     "kurz": "Tagesabschluss mit Kasse, TWINT und Karten abgleichen und Retouren im Onlineshop abwickeln.",
     "beschreibung": "Digitale Abläufe für Läden und Onlineshops: Tagesabschluss über alle Zahlungsarten abgleichen und Retouren vorbereiten.",
     "intro": "Im Laden kommt das Geld auf vielen Wegen: bar, mit Karte, mit TWINT oder über den Onlineshop. Jeder Weg hat eigene Abrechnungen, Perioden und Gebühren, und die Bank schreibt oft Sammelbeträge gut. Wer daneben einen Onlineshop betreibt, kennt zudem die Arbeit mit Retouren, die laut einer Befragung der Hochschule Luzern für viele Shops ein Kostenfaktor sind.",
-    "kurzantwort": "Ein Laden oder Onlineshop kann mit Meyssens den Tagesabschluss automatisieren: Kasse, TWINT, Kartenzahlungen und Bankgutschriften werden abgeglichen, Buchungsvorschläge und eine Differenzliste entstehen. Dazu kommen Retouren mit vorbereiteter Gutschrift sowie Chatbot, Newsletter und Mail-Assistent. Buchungen und Rückzahlungen geben Sie oder Ihre Treuhänderin frei, Bargeld und Kassensturz bleiben bei Ihnen.",
+    "kurzantwort": "Ein Laden oder Onlineshop kann mit Meyssens den Tagesabschluss automatisieren: Kasse, TWINT, Kartenzahlungen und Bankgutschriften werden abgeglichen, Buchungsvorschläge und eine Differenzliste entstehen. Dazu kommen Retouren mit vorbereiteter Gutschrift und der Newsletter; Chatbot und Mail-Assistent folgen später. Buchungen und Rückzahlungen geben Sie oder Ihre Treuhänderin frei, Bargeld und Kassensturz bleiben bei Ihnen.",
     "probleme": [
       {
         "titel": "Zahlungen auf vielen Wegen",
@@ -1961,7 +1796,7 @@
     "kurz": "Schlechtwetterentschädigung mit Fristen vorbereiten und Nachweise im Team im Blick behalten.",
     "beschreibung": "Digitale Abläufe für Gartenbau und Landschaftsbau: Schlechtwetterentschädigung vorbereiten, Fristen und Nachweise im Blick.",
     "intro": "Im Garten- und Landschaftsbau hängt viel am Wetter, und damit auch die Büroarbeit. Fällt Arbeit wetterbedingt aus, kann der Betrieb Schlechtwetterentschädigung beantragen, mit Meldung bis zum 5. des Folgemonats und einem unterschriebenen Rapport je Arbeitsort. Dazu kommen Nachweise wie die Fachbewilligung für Pflanzenschutzmittel, die ab 2027 für Kauf und Anwendung nötig ist.",
-    "kurzantwort": "Ein Gartenbaubetrieb kann mit Meyssens die Schlechtwetterentschädigung Monat für Monat vorbereiten: Meldung und Rapport je Arbeitsort werden aus Zeiterfassung oder Rapporten vorausgefüllt, die Frist bis zum 5. des Folgemonats wird überwacht. Dazu kommen Mail-Assistent und Website-Chatbot. Welche Tage wetterbedingt sind, entscheiden Sie, unterschreiben und einreichen tun Sie und Ihre Mitarbeitenden selbst.",
+    "kurzantwort": "Ein Gartenbaubetrieb kann mit Meyssens die Schlechtwetterentschädigung Monat für Monat vorbereiten: Meldung und Rapport je Arbeitsort werden aus Zeiterfassung oder Rapporten vorausgefüllt, die Frist bis zum 5. des Folgemonats wird überwacht. Mail-Assistent und Website-Chatbot folgen später. Welche Tage wetterbedingt sind, entscheiden Sie, unterschreiben und einreichen tun Sie und Ihre Mitarbeitenden selbst.",
     "probleme": [
       {
         "titel": "Schlechtwetter ist Papierarbeit",
@@ -2033,7 +1868,7 @@
     "kurz": "Arbeitszeiten je Objekt nach GAV prüfen, Zeitkonten monatlich ausweisen und Lohnstunden vorbereiten.",
     "beschreibung": "Digitale Abläufe für Reinigung und Hauswartung: Arbeitszeit je Objekt nach GAV prüfen und den Monatsabschluss vorbereiten.",
     "intro": "In der Reinigung arbeiten viele Mitarbeitende im Stundenlohn an wechselnden Objekten. Der Gesamtarbeitsvertrag 2026 bis 2029 verlangt eine genaue Erfassung der Arbeitszeit je Tag und Person, mit Einsatzort, Beginn, Ende und Pausen, und eine monatliche Bekanntgabe des Zeitkontos. Bei Verstössen drohen Konventionalstrafen.",
-    "kurzantwort": "Eine Reinigungsfirma oder Hauswartung kann mit Meyssens den Monatsabschluss der Arbeitszeit automatisieren: Zeiten je Objekt werden nach den Regeln des GAV geprüft, jede Person erhält ihren Zeitkonto-Auszug, und die Lohnstunden liegen für die Lohnbuchhaltung bereit. Dazu kommen Mail-Assistent und Website-Chatbot. Korrekturen und den Monatsabschluss geben Sie vor der Lohnzahlung frei.",
+    "kurzantwort": "Eine Reinigungsfirma oder Hauswartung kann mit Meyssens den Monatsabschluss der Arbeitszeit automatisieren: Zeiten je Objekt werden nach den Regeln des GAV geprüft, jede Person erhält ihren Zeitkonto-Auszug, und die Lohnstunden liegen für die Lohnbuchhaltung bereit. Mail-Assistent und Website-Chatbot folgen später. Korrekturen und den Monatsabschluss geben Sie vor der Lohnzahlung frei.",
     "probleme": [
       {
         "titel": "Erfassung nach GAV",
@@ -2178,7 +2013,7 @@
     "kurz": "Krankenkassenbelege nach Tarif 595 vorbereiten und Fristen für Verordnungen und Kostengutsprachen überwachen.",
     "beschreibung": "Digitale Abläufe für Physiotherapiepraxen: Belege nach Tarif 595 und Fristen für Verordnungen und Kostengutsprachen vorbereiten.",
     "intro": "In der Physiotherapie entsteht viel Arbeit, die nicht abgerechnet werden kann: Kostengutsprachen, Rechnungskontrolle, Kommunikation mit Versicherern und Terminplanung. Eine Leistungsdatenerhebung zeigt, dass Physiotherapeutinnen und Physiotherapeuten für rund 15 Prozent ihrer Arbeitszeit mit dem heutigen Tarif nicht entschädigt werden. Ab 2027 kommt für Präventions- und Trainingsangebote der neue Tarif 595 dazu.",
-    "kurzantwort": "Eine Physiotherapiepraxis kann mit Meyssens Krankenkassenbelege nach Tarif 595 im Format XML 5.0 erstellen, Fristen für Verordnungen und Kostengutsprachen überwachen und Anfragen als Entwurf vorbereiten lassen, ergänzt durch Website-Chatbot und Mail-Assistent. Tarifcodes, Belege und jede Anfrage gibt die Praxis frei. Gesundheitsdaten sind besonders schützenswert und unterstehen dem Berufsgeheimnis.",
+    "kurzantwort": "Eine Physiotherapiepraxis kann mit Meyssens Krankenkassenbelege nach Tarif 595 im Format XML 5.0 erstellen, Fristen für Verordnungen und Kostengutsprachen überwachen und Anfragen als Entwurf vorbereiten lassen. Tarifcodes, Belege und jede Anfrage gibt die Praxis frei. Gesundheitsdaten sind besonders schützenswert und unterstehen dem Berufsgeheimnis.",
     "probleme": [
       {
         "titel": "Viel Arbeit ohne Vergütung",
@@ -2250,7 +2085,7 @@
     "kurz": "Krankenkassenbelege nach Tarif 595 aus der bestehenden Mitgliederverwaltung erstellen.",
     "beschreibung": "Digitale Abläufe für Fitnesscenter und Sportschulen: Krankenkassenbelege nach Tarif 595 aus Ihrer Verwaltung vorbereiten.",
     "intro": "Viele Mitglieder lassen sich einen Teil ihres Abos von der Zusatzversicherung vergüten. Bisher genügte dafür eine Abonnementsbestätigung auf Papier. Ab 1. Januar 2027 ist sie nicht mehr zulässig, verlangt wird ein Beleg nach Tarif 595 im Format XML 5.0. Wer dafür nicht gleich die ganze Software wechseln will, braucht eine Brücke von der bestehenden Verwaltung zum neuen Beleg.",
-    "kurzantwort": "Fitnesscenter, Kurs- und Sportschulen können mit Meyssens Krankenkassenbelege nach Tarif 595 im Format XML 5.0 direkt aus der bestehenden Mitgliederverwaltung oder bexio erstellen, fehlende Angaben per Link einholen und Mitglieder per Newsletter, Umfragen und Chatbot erreichen. Die Zuordnung der Tarifcodes und den Versand der Belege geben Sie frei. Ab 1. Januar 2027 ist die Abonnementsbestätigung auf Papier nicht mehr zulässig.",
+    "kurzantwort": "Fitnesscenter, Kurs- und Sportschulen können mit Meyssens Krankenkassenbelege nach Tarif 595 im Format XML 5.0 direkt aus der bestehenden Mitgliederverwaltung oder bexio erstellen, fehlende Angaben per Link einholen und Mitglieder per Newsletter und Umfragen erreichen. Die Zuordnung der Tarifcodes und den Versand der Belege geben Sie frei. Ab 1. Januar 2027 ist die Abonnementsbestätigung auf Papier nicht mehr zulässig.",
     "probleme": [
       {
         "titel": "Neuer Beleg ab 2027",

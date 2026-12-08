@@ -1,7 +1,16 @@
 {
  "aufbau": 2,
  "paket": "wartung",
- "rechner": null,
+ "rechner": {
+  "stunden_monat": 4,
+  "stundensatz": 75,
+  "taetigkeit": {
+   "de": "Fällige Services und Reifenwechsel heraussuchen und Kundinnen und Kunden erinnern",
+   "fr": "Repérer les services et changements de pneus échus et les rappeler aux clients",
+   "it": "Individuare tagliandi e cambi gomme in scadenza e ricordarli ai clienti",
+   "en": "Finding services and tyre changes that are due and reminding customers"
+  }
+ },
  "argument": {
   "de": "als Ergänzung, wenn Ihr Programm nicht selbst erinnert: Fällige Kundinnen und Kunden erhalten eine kurze Erinnerung mit Terminvorschlag, jede als Entwurf zur Freigabe"
  },
