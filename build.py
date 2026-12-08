@@ -3643,7 +3643,7 @@ def main():
         abschnitt_html("kontakt", "Kontakt", "Kontakt",
             '  <div class="artikel-text r">\n'
             '    <p>Meyssens, Schweiz<br>E-Mail: <a href="mailto:info@meyssens.ch">info@meyssens.ch</a></p>\n'
-            '    <p><a class="btn-p" href="mailto:info@meyssens.ch">E-Mail an Lionel Nickelsen %s</a></p>\n'
+            '    <p><a class="btn-p" href="mailto:info@meyssens.ch">E-Mail schreiben %s</a></p>\n'
             '  </div>' % PFEIL))
     uebersichten.append(((START, STUFE_UEBER), "Über uns: wer hinter Meyssens steht | Meyssens",
         "Wer hinter Meyssens steht: Lionel Nickelsen, Sitz in Gelterkinden, Arbeitsweise und "
