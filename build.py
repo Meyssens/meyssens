@@ -1742,8 +1742,11 @@ def pruefe_artikel(a, nach_slug):
         fehlt.append("faq (mindestens 3)")
     if not a.get("quellen"):
         fehlt.append("quellen")
-    if not 1 <= len(a.get("produkte", [])) <= 4:
-        fehlt.append("produkte (1 bis 4)")
+    # Ratgeber nennen ein Paket aus dem Katalog (Feld "paket", Auftrag Lionel 08.12.2026); "produkte" ist dann optional
+    if a.get("paket") is not None and a["paket"] not in {q["katalog"] for q in PK.KATALOG_PAKETE}:
+        fehlt.append("paket (Katalog-Paket mit Paketseite)")
+    if not (0 if a.get("paket") else 1) <= len(a.get("produkte", [])) <= 4:
+        fehlt.append("produkte (1 bis 4, mit Paket 0 bis 4)")
     if fehlt:
         raise SystemExit("Artikel %s: %s" % (a.get("slug", "?"), ", ".join(fehlt)))
     unbekannt = [s for s in a["produkte"] if s not in nach_slug]
@@ -1755,11 +1758,42 @@ def pruefe_artikel(a, nach_slug):
         raise SystemExit("Artikel %s: Quellen brauchen https-Links" % a["slug"])
 
 
-def ehrlich(produkte):
-    # Ehrlichkeitsvermerk aus dem Status der Produkte auf der Seite (produkte.json)
+def artikel_paket(bid):
+    # Paket aus dem Katalog für eine Ratgeberseite (pakete.py: Seite, Name; katalog.json: Kurztext, Status, Preis)
+    q = next(q for q in PK.KATALOG_PAKETE if q["katalog"] == bid)
+    return {"pfad": q["pfad"], "name": q["name"], "kurz": KT.baustein(bid)["kurz"], "bald": KT.bald(bid),
+            "ab": KT.chf(KT.ab_monat(bid))}
+
+
+def paket_karte(pk):
+    # Angebotskarte für ein Katalog-Paket: verfügbar mit Preis ab, MWST-Hinweis und Weg zum Konfigurator;
+    # Status «bald» ohne Preis und ohne Bestellweg, nur Paketseite (dort vormerken)
+    if pk["bald"]:
+        chip, preis, links = "Bald verfügbar", "", '<a class="mehr" href="%s">Paket ansehen und vormerken %s</a>' % (pk["pfad"], PFEIL)
+    else:
+        chip = "Paket im Monatsabo"
+        preis = '        <p class="angebot-preis">Ab %s pro Monat. %s</p>\n' % (pk["ab"], html.escape(KT.MWST + " " + KT.MWST_KLAUSEL))
+        links = ('<a class="mehr" href="%s">Paket ansehen %s</a><a class="mehr" href="%s">Im Konfigurator zusammenstellen %s</a>'
+                 % (pk["pfad"], PFEIL, PK.KONFIGURATOR, PFEIL))
+    return ('    <article class="angebot-karte r">\n'
+            '      <div class="geraet-leiste"><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i>'
+            '<span class="geraet-titel">%s</span></div>\n'
+            '      <div class="angebot-inhalt">\n'
+            '        <span class="status-chip">%s</span>\n'
+            '        <h3><a href="%s">%s</a></h3>\n'
+            '        <p>%s</p>\n%s'
+            '        <div class="angebot-links">%s</div>\n'
+            '      </div>\n'
+            '    </article>' % (html.escape(pk["name"]), chip, pk["pfad"], html.escape(pk["name"]), html.escape(pk["kurz"]), preis, links))
+
+
+def ehrlich(produkte, pk=None):
+    # Ehrlichkeitsvermerk aus dem Status der Produkte auf der Seite (produkte.json) und dem Paket aus dem Katalog
     def liste(namen):
         return " und ".join([", ".join(namen[:-1]), namen[-1]] if len(namen) > 1 else namen)
     teile = []
+    if pk:
+        teile.append("Paket «%s» %s" % (pk["name"], "bald verfügbar, noch nicht bestellbar" if pk["bald"] else "im Monatsabo"))
     for stufe, text in (("Demo verfügbar", "mit Demo"), ("Individuell auf Anfrage", "individuell auf Anfrage")):
         namen = [p["name"] for p in produkte if p["status"] == stufe]
         if namen:
@@ -3278,8 +3312,9 @@ def main():
                                      '      <span class="way-go">Weiterlesen %s</span>\n    </a>'
                                      % (l["url"], html.escape(l["titel"]), html.escape(l["grund"]), PFEIL)
                                      for l in a["weiterlesen"]),
-            "ehrlich": html.escape(ehrlich([nach_slug[s] for s in a["produkte"]])),
-            "produkte": "\n".join(angebot(nach_slug[s]) for s in a["produkte"]),
+            "ehrlich": html.escape(ehrlich([nach_slug[s] for s in a["produkte"]], artikel_paket(a["paket"]) if a.get("paket") else None)),
+            "produkte": "\n".join(([paket_karte(artikel_paket(a["paket"]))] if a.get("paket") else [])
+                                  + [angebot(nach_slug[s]) for s in a["produkte"]]),
             "quellen": "\n".join('      <li><a href="%s" target="_blank" rel="noopener">%s</a></li>'
                                  % (html.escape(q["url"]), html.escape(q["titel"])) for q in a["quellen"]),
             "zurueck_url": (VEREINS_ZURUECK if a["slug"] in VEREINS_RATGEBER else art["zurueck"])[0],

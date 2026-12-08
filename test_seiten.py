@@ -1123,6 +1123,27 @@ for url, text in list((u, t) for u, (t, _) in seiten.items()) + list(sprachseite
     m = re.search(r"keinen? Telefonsupport|pas de support téléphonique|nessun supporto telefonico|no phone support", text, re.I)
     if m:
         fehler.append("%s: widerspricht Supportzusage «%s»" % (url, m.group(0)))
+# Ratgeber: Hauptangebot ist ein Paket aus dem Katalog oder ein Produkt, nie der Mail-Assistent (Lionel 08.12.2026);
+# Paket «bald» ohne Preis und ohne Bestellweg
+import katalog as KT_r
+import pakete as PK_r
+for a in (a for a in artikel if a["art"] == "ratgeber"):
+    url = "/ratgeber/%s/" % a["slug"]
+    teil = zwischen(seiten[url][0], '<section id="angebot"', "</section>")
+    erste = re.search(r'<article class="angebot-karte[^"]*">.*?<h3><a href="([^"]+)"', teil, flags=re.S)
+    if not erste or erste.group(1) == "/produkte/mail-assistent/":
+        fehler.append("%s: Hauptangebot fehlt oder ist der Mail-Assistent" % url)
+        continue
+    if a.get("paket"):
+        q = next(q for q in PK_r.KATALOG_PAKETE if q["katalog"] == a["paket"])
+        karte = teil[:teil.find("</article>")]
+        if erste.group(1) != q["pfad"]:
+            fehler.append("%s: erste Angebotskarte ist nicht das Paket %s" % (url, q["pfad"]))
+        elif KT_r.bald(a["paket"]):
+            if "CHF" in karte or PK_r.KONFIGURATOR in karte or "Bald verfügbar" not in karte:
+                fehler.append("%s: Paket «bald» mit Preis oder Bestellweg" % url)
+        elif "Ab %s pro Monat. %s" % (KT_r.chf(KT_r.ab_monat(a["paket"])), html.escape(KT_r.MWST + " " + KT_r.MWST_KLAUSEL)) not in karte:
+            fehler.append("%s: Paketkarte ohne Katalogpreis und MWST-Hinweis" % url)
 if "Turnhallenstrasse 13" not in seiten["/"][0] or "4460 Gelterkinden" not in (ROOT / "llms.txt").read_text(encoding="utf-8"):
     fehler.append("Neue Adresse fehlt im Impressum oder in llms.txt")
 # Weiterleitungen: noindex, Ziel vorhanden, nicht in der Sitemap
