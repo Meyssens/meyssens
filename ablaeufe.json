@@ -287,6 +287,52 @@
     {"label": "Entwurf", "titel": "Buchungsvorschlag", "zeilen": [["Status", "zur Prüfung"]]}
    ]
   },
+  "malerei-gipserei": {
+   "titel": "Offene Rechnung nachfassen",
+   "text": "Eine Rechnung ist seit 10 Tagen fällig. Eine freundliche Erinnerung mit QR-Zahlteil liegt als Entwurf bereit. Geht die Zahlung ein, wird sie über die Referenz der Rechnung zugeordnet und der Mahnlauf stoppt.",
+   "mensch": "Sie prüfen die Erinnerung und geben sie frei",
+   "baustein": "",
+   "schritte": [
+    {
+     "label": "Liste",
+     "titel": "Rechnung offen",
+     "zeilen": [
+      [
+       "Nr.",
+       "2027-041"
+      ],
+      [
+       "Betrag",
+       "CHF 1 860.00"
+      ]
+     ]
+    },
+    {
+     "label": "Automatisch",
+     "titel": "Fälligkeit",
+     "zeilen": [
+      [
+       "Fällig seit",
+       "10 Tagen"
+      ],
+      [
+       "Stufe",
+       "Erinnerung"
+      ]
+     ]
+    },
+    {
+     "label": "Entwurf",
+     "titel": "Erinnerung",
+     "zeilen": [
+      [
+       "Mit",
+       "QR-Zahlteil"
+      ]
+     ]
+    }
+   ]
+  },
   "gartenbau": {
    "titel": "Schlechtwetter-Meldung vorbereiten",
    "text": "Nach wetterbedingten Ausfalltagen ist die Meldung je Baustelle vorausgefüllt, eine Erinnerung kommt vor dem 5. des Folgemonats.",

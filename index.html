@@ -4,7 +4,7 @@
 <script>/* Sprachseiten (sprachseiten.py) */window.MS_SPRACHEN={"de": "/", "fr": "/fr/", "it": "/it/", "en": "/en/"};(function(){var c="de",m=window.MS_SPRACHEN;try{var l=localStorage.getItem("meyssens_lang");if(c==="de"&&l&&l!=="de"&&m[l]){location.replace(m[l]+location.search+location.hash);return}if(c!=="de")localStorage.setItem("meyssens_lang",c)}catch(e){}document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest(".lang-btn");if(!b)return;var z=b.getAttribute("data-lang");if(!m[z])return;e.preventDefault();e.stopImmediatePropagation();try{localStorage.setItem("meyssens_lang",z)}catch(x){}if(z!==c)location.href=m[z]+location.hash},true)})();</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<script>/* Gespeicherte Sprache FR/IT/EN: Inhalt bis zur Übersetzung verbergen (kein Layoutsprung) und Übersetzungen sofort vorladen */try{var l=localStorage.getItem('meyssens_lang');if(l==='fr'||l==='it'||l==='en'){document.documentElement.classList.add('sprache-laedt');var p=document.createElement('link');p.rel='preload';p.as='script';p.href='/assets/start-sprachen.js?v=49d4bfef10';document.head.appendChild(p)}}catch(e){}</script>
+<script>/* Gespeicherte Sprache FR/IT/EN: Inhalt bis zur Übersetzung verbergen (kein Layoutsprung) und Übersetzungen sofort vorladen */try{var l=localStorage.getItem('meyssens_lang');if(l==='fr'||l==='it'||l==='en'){document.documentElement.classList.add('sprache-laedt');var p=document.createElement('link');p.rel='preload';p.as='script';p.href='/assets/start-sprachen.js?v=ed9ce141eb';document.head.appendChild(p)}}catch(e){}</script>
 <title>Beteiligung für Gemeinden, KMU-Automatisierung | Meyssens</title>
 <meta name="description" content="Gemeinden: Beteiligungsplattform mit Monatspreis nach Einwohnerzahl. KMU: Mahnwesen, Anfragen, Wartung und Service im Monatsabo. Beispiele ansehen.">
 <meta property="og:title" content="Bürgerbeteiligung für Gemeinden, Automatisierung für KMU">
@@ -221,21 +221,21 @@
   <div class="abl-block st-beispiel">
     <div class="abl-text r">
       <span class="s-label" data-i18n="s.u.titel">Für Unternehmen</span>
-      <h3 data-i18n="s.bsp.u.titel">TWINT-Gutschrift zuordnen</h3>
-      <p data-i18n="s.bsp.u.text">Die Bank schreibt eine Sammelgutschrift von TWINT gut. Sie wird den Tagesumsätzen zugeordnet, die Gebühren werden ausgewiesen, der Buchungsvorschlag liegt bereit.</p>
-      <p class="abl-mensch"><strong data-i18n="s.bsp.u.sie">Sie entscheiden:</strong> <span data-i18n="s.bsp.u.mensch">Sie prüfen den Vorschlag und übernehmen ihn in die Buchhaltung.</span></p>
-      <p><a href="/branchen/detailhandel/#ablauf-beispiel" class="st-link"><span data-i18n="s.u.knopf">Beispiele ansehen</span> <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
+      <h3 data-i18n="s.bsp.u.titel">Offene Rechnung nachfassen</h3>
+      <p data-i18n="s.bsp.u.text">Eine Rechnung ist seit 10 Tagen fällig. Eine freundliche Erinnerung mit QR-Zahlteil liegt als Entwurf bereit. Geht die Zahlung ein, wird sie über die Referenz der Rechnung zugeordnet und der Mahnlauf stoppt.</p>
+      <p class="abl-mensch"><strong data-i18n="s.bsp.u.sie">Sie entscheiden:</strong> <span data-i18n="s.bsp.u.mensch">Sie prüfen die Erinnerung und geben sie frei.</span></p>
+      <p><a href="/branchen/malerei-gipserei/#ablauf-beispiel" class="st-link"><span data-i18n="s.u.knopf">Beispiele ansehen</span> <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
     </div>
     <figure class="abl-geraet r" data-abl-beispiel>
-  <div class="geraet-leiste"><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><span class="geraet-titel">TWINT-Gutschrift zuordnen</span><span class="beispiel">Beispiel</span><button type="button" class="abl-knopf" hidden>Abspielen</button></div>
-  <div class="abl-buehne abl-mini" role="img" aria-label="Beispiel mit erfundenen Daten: 1. Bank: Sammelgutschrift (TWINT CHF 2 296.10). 2. Automatisch: Zuordnung (Umsätze CHF 2 314.50; Gebühren CHF 18.40). 3. Entwurf: Buchungsvorschlag (Status zur Prüfung). 4. Sie prüfen den Vorschlag und übernehmen ihn in die Buchhaltung.">
+  <div class="geraet-leiste"><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><span class="geraet-titel">Offene Rechnung nachfassen</span><span class="beispiel">Beispiel</span><button type="button" class="abl-knopf" hidden>Abspielen</button></div>
+  <div class="abl-buehne abl-mini" role="img" aria-label="Beispiel mit erfundenen Daten: 1. Liste: Rechnung offen (Nr. 2027-041; Betrag CHF 1 860.00). 2. Automatisch: Fälligkeit (Fällig seit 10 Tagen; Stufe Erinnerung). 3. Entwurf: Erinnerung (Mit QR-Zahlteil). 4. Sie prüfen die Erinnerung und geben sie frei.">
 <div class="abl-inhalt" aria-hidden="true">
-<div class="abl-karte" data-ab="1"><span class="abl-klein">Bank</span><b>Sammelgutschrift</b><span class="abl-zeile"><i>TWINT</i><i>CHF 2 296.10</i></span></div>
+<div class="abl-karte" data-ab="1"><span class="abl-klein">Liste</span><b>Rechnung offen</b><span class="abl-zeile"><i>Nr.</i><i>2027-041</i></span><span class="abl-zeile"><i>Betrag</i><i>CHF 1 860.00</i></span></div>
 <i class="abl-pfeil" data-ab="2"></i>
-<div class="abl-karte" data-ab="2"><span class="abl-klein">Automatisch</span><b>Zuordnung</b><span class="abl-zeile"><i>Umsätze</i><i>CHF 2 314.50</i></span><span class="abl-zeile"><i>Gebühren</i><i>CHF 18.40</i></span></div>
+<div class="abl-karte" data-ab="2"><span class="abl-klein">Automatisch</span><b>Fälligkeit</b><span class="abl-zeile"><i>Fällig seit</i><i>10 Tagen</i></span><span class="abl-zeile"><i>Stufe</i><i>Erinnerung</i></span></div>
 <i class="abl-pfeil" data-ab="3"></i>
-<div class="abl-karte" data-ab="3"><span class="abl-klein">Entwurf</span><b>Buchungsvorschlag</b><span class="abl-zeile"><i>Status</i><i>zur Prüfung</i></span></div>
-<span class="abl-freigabe abl-breit" data-ab="4">Sie prüfen den Vorschlag und übernehmen ihn in die Buchhaltung</span>
+<div class="abl-karte" data-ab="3"><span class="abl-klein">Entwurf</span><b>Erinnerung</b><span class="abl-zeile"><i>Mit</i><i>QR-Zahlteil</i></span></div>
+<span class="abl-freigabe abl-breit" data-ab="4">Sie prüfen die Erinnerung und geben sie frei</span>
 </div>
   </div>
   <figcaption class="abl-hinweis">Beispiel mit erfundenen Daten</figcaption>
@@ -444,7 +444,7 @@ document.addEventListener('keydown', function(e){
     if(!warten){
       warten = [];
       var s = document.createElement('script');
-      s.src = '/assets/start-sprachen.js?v=49d4bfef10';
+      s.src = '/assets/start-sprachen.js?v=ed9ce141eb';
       s.onload = function(){ warten.forEach(function(f){ f(); }); };
       s.onerror = fertigGeladen;
       document.head.appendChild(s);

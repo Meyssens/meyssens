@@ -614,7 +614,7 @@ def startseite_unternehmen(branchen_namen, branchen_daten):
         '<a href="/preise/" data-i18n="s.br.preise">Preise</a></p>'])
 
 
-START_BEISPIEL = "detailhandel"  # Startseite: Beispiel für Unternehmen (Mini-Beispiel aus ablaeufe.json "branchen")
+START_BEISPIEL = "malerei-gipserei"  # Startseite (seit 08.12.2026 Mahnwesen statt TWINT, E-70): Beispiel für Unternehmen (Mini-Beispiel aus ablaeufe.json "branchen")
 
 
 def start_beispiel(daten):
