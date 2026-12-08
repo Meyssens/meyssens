@@ -1680,6 +1680,9 @@ def verwandt_abschnitt(links):
             % "\n".join(link_kachel(u, art, name, text, "Mehr zu " + html.escape(name)) for u, art, name, text in links))
 
 
+RG_CACHE = {}
+
+
 def verwandte(netz, info, url, anzahl=3):
     # Thematisch passende Seiten aus den Verknüpfungen der Daten: zuerst je eine andere Seitenart
     # (Branche, Baustein oder Produkt, Ratgeber), dann weitere direkte Nachbarn, dann Nachbarn der Nachbarn
@@ -3020,9 +3023,15 @@ def main():
         for z in ziele:
             if z in info:
                 verbinde(url_a, z)
+    # Allgemeine Produkte (in mehr als 5 Branchen, z. B. Mail-Assistent) verbinden Ratgeber nicht mit jeder Branche
+    zaehler = {}
+    for b in branchen:
+        for x in set(b["produkte"] + b.get("bausteine", [])):
+            zaehler[x] = zaehler.get(x, 0) + 1
+    allgemein_p = {x for x, n in zaehler.items() if n > 5}
     for r in ratgeber:
         for b in branchen:
-            if set(r["produkte"]) & set(b["produkte"] + b.get("bausteine", [])) or \
+            if (set(r["produkte"]) - allgemein_p) & set(b["produkte"] + b.get("bausteine", [])) or \
                     b.get("automatisierungen", {}).get("ratgeber") == r["slug"]:
                 verbinde("/ratgeber/%s/" % r["slug"], "/branchen/%s/" % b["slug"])
     ZIELNAMEN.update({u: x["name"] for u, x in info.items()})
@@ -3089,6 +3098,18 @@ def main():
         # Neuer Aufbau (Auftrag Lionel 06.12.2026): branche_neu.py, vorlage_branche_neu.html; Branchen und Langtext-Branchen
         n = branchen_neu["branchen"][b["slug"]]
         weiter = [(u, name) for u, _, name, _ in verwandte(netz, info, burl)]
+        # Ratgeber, die sonst auf keiner Branchenseite stehen und ausdrücklich auf diese Branche verweisen (Feld weiterlesen),
+        # ersetzen den letzten Link, der kein Ratgeber ist (genau 3 Links bleiben)
+        if "ohne_branche" not in RG_CACHE:
+            ueberall = {u for bu in info if info[bu]["typ"] == "branche" for u, _, _, _ in verwandte(netz, info, bu)}
+            RG_CACHE["ohne_branche"] = [r for r in ratgeber if "/ratgeber/%s/" % r["slug"] not in ueberall]
+        for r in RG_CACHE["ohne_branche"]:
+            ru = "/ratgeber/%s/" % r["slug"]
+            if any(l["url"] == burl for l in r["weiterlesen"]) and ru not in {u for u, _ in weiter}:
+                for i in range(len(weiter) - 1, -1, -1):
+                    if not weiter[i][0].startswith("/ratgeber/"):
+                        weiter[i] = (ru, r["name"])
+                        break
         ba = branchen_ablaeufe.get(b["slug"], {"ablaeufe": [], "quellen": []})
         if not all(x["url"].startswith("https://") for x in ba["quellen"] + quellen_b):
             raise SystemExit("Branche %s: Quellen nur mit https" % b["slug"])
@@ -3198,6 +3219,8 @@ def main():
     bekannte_seiten |= {w["pfad"] for w in WERKZEUGE}
     bekannte_seiten |= {"/produkte/%s/" % s for s in slugs} | {"/branchen/%s/" % s for s in bslugs}
     bekannte_seiten |= {"/%s/%s/" % (ARTEN[a["art"]]["ordner"], a["slug"]) for a in artikel}
+    # Paketseiten der Katalog-Bausteine und Preise (Ratgeber verlinken den passenden Baustein, Auftrag Lionel 08.12.2026)
+    bekannte_seiten |= {q["pfad"] for q in PK.PAKETE} | {"/preise/"}
 
     vorlage_artikel = lies("vorlage_artikel.html")
     for a in artikel:

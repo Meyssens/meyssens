@@ -1,0 +1,480 @@
+{
+ "aufbau": 2,
+ "paket": "wartung",
+ "argument": {
+  "de": "als Ergänzung zu Ihrer Service-Software: Kundinnen und Kunden mit Wartungsvertrag erhalten zur Fälligkeit eine Erinnerung mit Terminvorschlag, jede als Entwurf zur Freigabe"
+ },
+ "rechner": {
+  "stunden_monat": 6,
+  "stundensatz": 80,
+  "taetigkeit": {
+   "de": "Fällige Wartungen aus den Verträgen heraussuchen und Termine mit der Kundschaft abstimmen",
+   "fr": "Repérer les entretiens échus dans les contrats et convenir des rendez-vous avec les clients",
+   "it": "Individuare le manutenzioni in scadenza nei contratti e concordare gli appuntamenti con i clienti",
+   "en": "Finding services due under the contracts and arranging appointments with customers"
+  }
+ },
+ "icon": "<path d=\"M3 8h10a3 3 0 1 0-3-3\"/><path d=\"M3 12h15a3 3 0 1 1-3 3\"/><path d=\"M3 16h7\"/>",
+ "aktualisiert": "2026-12-08",
+ "allgemein": {
+  "anf.org": {
+   "de": "Gebäudetechnik-Betrieb",
+   "fr": "Entreprise de technique du bâtiment",
+   "it": "Azienda di tecnica della costruzione",
+   "en": "Building services firm"
+  }
+ },
+ "meta": {
+  "de": {
+   "title": "Gebäudetechnik: Wartungen rechtzeitig | Meyssens",
+   "desc": "Erinnerung mit Terminvorschlag für Lüftungs-, Klima- und Kälteanlagen mit Wartungsvertrag, als Entwurf zur Freigabe. Ab %(monat)s pro Monat. Jetzt ansehen."
+  },
+  "fr": {
+   "title": "Technique du bâtiment : entretiens à temps | Meyssens",
+   "desc": "Rappels avec proposition de rendez-vous pour ventilation, climatisation et froid sous contrat, en brouillon. Dès %(monat)s par mois."
+  },
+  "it": {
+   "title": "Tecnica della costruzione: manutenzioni | Meyssens",
+   "desc": "Promemoria con proposta di appuntamento per impianti di ventilazione, clima e freddo con contratto, in bozza. Da %(monat)s al mese."
+  },
+  "en": {
+   "title": "Building services: maintenance on time | Meyssens",
+   "desc": "Reminders with a suggested appointment for ventilation, air-con and refrigeration under contract, as drafts. From %(monat)s per month."
+  }
+ },
+ "name": {
+  "de": "Gebäudetechnik",
+  "fr": "Technique du bâtiment",
+  "it": "Tecnica della costruzione",
+  "en": "Building services"
+ },
+ "chip": {
+  "de": "Für Betriebe in Lüftung, Klima, Kälte und Gebäudeautomation",
+  "fr": "Pour les entreprises de ventilation, climatisation, froid et automatisation du bâtiment",
+  "it": "Per aziende di ventilazione, climatizzazione, refrigerazione e automazione degli edifici",
+  "en": "For ventilation, air-conditioning, refrigeration and building automation firms"
+ },
+ "h1": {
+  "de": "Jede Anlage mit Wartungsvertrag wird rechtzeitig gewartet, ohne dass Sie Listen durchgehen.",
+  "fr": "Chaque installation sous contrat est entretenue à temps, sans que vous parcouriez des listes.",
+  "it": "Ogni impianto con contratto di manutenzione viene mantenuto per tempo, senza che Lei debba scorrere liste.",
+  "en": "Every system under a maintenance contract is serviced on time, without you going through lists."
+ },
+ "nutzen": {
+  "de": "Kundinnen und Kunden mit Wartungsvertrag erhalten eine Erinnerung mit Terminvorschlag, sobald ihre Anlage fällig ist. Sie geben jede Nachricht frei.",
+  "fr": "Les clientes et clients sous contrat d'entretien reçoivent un rappel avec une proposition de rendez-vous dès que leur installation est à échéance. Vous validez chaque message.",
+  "it": "Le clienti e i clienti con contratto di manutenzione ricevono un promemoria con una proposta di appuntamento appena il loro impianto è in scadenza. Lei approva ogni messaggio.",
+  "en": "Customers with a maintenance contract get a reminder with a suggested appointment as soon as their system is due. You approve every message."
+ },
+ "fluss": {
+  "aria": {
+   "de": "Beispiel mit erfundenen Daten: Die Lüftungsanlage der Muster GmbH ist laut Wartungsvertrag im März fällig, die Erinnerung mit zwei Terminvorschlägen ist als Entwurf bereit, Sie prüfen und geben frei, und die Kundin wählt einen Termin.",
+   "fr": "Exemple avec des données fictives : selon le contrat, la ventilation de Muster SA doit être entretenue en mars, le rappel avec deux propositions de rendez-vous est prêt en brouillon, vous le relisez et le validez, et la cliente choisit un rendez-vous.",
+   "it": "Esempio con dati inventati: secondo il contratto, l'impianto di ventilazione di Muster SA va mantenuto a marzo, il promemoria con due proposte di appuntamento è pronto come bozza, Lei lo controlla e lo approva, e la cliente sceglie un appuntamento.",
+   "en": "Example with made-up data: under the contract, Muster Ltd's ventilation system is due in March, the reminder with two suggested slots is ready as a draft, you check and approve it, and the customer picks a slot."
+  },
+  "schritte": [
+   {
+    "titel": {
+     "de": "Wartung fällig",
+     "fr": "Entretien à échéance",
+     "it": "Manutenzione in scadenza",
+     "en": "Service due"
+    },
+    "text": {
+     "de": "Muster GmbH, Lüftungsanlage Büro, Vertrag: jährlich im März",
+     "fr": "Muster SA, ventilation des bureaux, contrat : chaque année en mars",
+     "it": "Muster SA, ventilazione uffici, contratto: ogni anno a marzo",
+     "en": "Muster Ltd, office ventilation, contract: every March"
+    }
+   },
+   {
+    "titel": {
+     "de": "Erinnerung vorbereitet",
+     "fr": "Rappel préparé",
+     "it": "Promemoria preparato",
+     "en": "Reminder prepared"
+    },
+    "text": {
+     "de": "Zwei Terminvorschläge, als Entwurf",
+     "fr": "Deux propositions de rendez-vous, en brouillon",
+     "it": "Due proposte di appuntamento, come bozza",
+     "en": "Two suggested slots, as a draft"
+    }
+   },
+   {
+    "titel": {
+     "de": "Sie prüfen",
+     "fr": "Vous relisez",
+     "it": "Lei controlla",
+     "en": "You check"
+    },
+    "text": {
+     "de": "Ein Hinweis zum Zugang zur Technikzentrale, dann ein Klick",
+     "fr": "Une remarque sur l'accès au local technique, puis un clic",
+     "it": "Una nota sull'accesso al locale tecnico, poi un clic",
+     "en": "Add a note on access to the plant room, then one click"
+    }
+   },
+   {
+    "titel": {
+     "de": "Termin gewählt",
+     "fr": "Rendez-vous choisi",
+     "it": "Appuntamento scelto",
+     "en": "Slot chosen"
+    },
+    "text": {
+     "de": "Mittwoch, 07.30 Uhr: Sie tragen ihn wie gewohnt ein",
+     "fr": "Mercredi, 7 h 30 : vous l'inscrivez comme d'habitude",
+     "it": "Mercoledì, ore 7.30: Lei lo registra come di consueto",
+     "en": "Wednesday, 7.30: you enter it as usual"
+    }
+   }
+  ]
+ },
+ "karten": [
+  {
+   "titel": {
+    "de": "Keine Wartung rutscht durch",
+    "fr": "Aucun entretien n'est oublié",
+    "it": "Nessuna manutenzione dimenticata",
+    "en": "No service slips through"
+   },
+   "text": {
+    "de": "Die fälligen Anlagen kommen aus Ihrer Kunden- oder Anlagenliste. Sie müssen nicht mehr selbst nachsehen, welcher Vertrag in diesem Monat fällig ist.",
+    "fr": "Les installations à échéance proviennent de votre liste de clients ou d'installations. Vous n'avez plus à vérifier vous-même quel contrat arrive à échéance ce mois-ci.",
+    "it": "Gli impianti in scadenza provengono dalla sua lista di clienti o impianti. Non deve più controllare Lei quale contratto scade questo mese.",
+    "en": "Systems that are due come from your customer or system list. You no longer have to check yourself which contract is due this month."
+   }
+  },
+  {
+   "titel": {
+    "de": "Ihr Ton, Ihre Entscheidung",
+    "fr": "Votre ton, votre décision",
+    "it": "Il suo tono, la sua decisione",
+    "en": "Your tone, your decision"
+   },
+   "text": {
+    "de": "Jede Erinnerung liegt zuerst als Entwurf vor. Sie ergänzen einen Hinweis zum Zugang oder zur Abschaltung, erst nach Ihrer Freigabe geht sie hinaus.",
+    "fr": "Chaque rappel est d'abord un brouillon. Vous ajoutez une remarque sur l'accès ou la mise à l'arrêt ; il ne part qu'après votre validation.",
+    "it": "Ogni promemoria è prima una bozza. Lei aggiunge una nota sull'accesso o sullo spegnimento; parte solo dopo la sua approvazione.",
+    "en": "Every reminder is a draft first. You add a note on access or shutdown; it only goes out once you approve it."
+   }
+  },
+  {
+   "titel": {
+    "de": "Nur Kunden mit Vertrag",
+    "fr": "Seulement les clients sous contrat",
+    "it": "Solo clienti con contratto",
+    "en": "Only customers with a contract"
+   },
+   "text": {
+    "de": "Die Erinnerungen gehen nur an Kundinnen und Kunden mit Wartungsvertrag oder einer Anlage in Ihrer Liste. Welche Kontrollen vorgeschrieben sind, legen Sie selbst fest.",
+    "fr": "Les rappels ne vont qu'aux clientes et clients sous contrat d'entretien ou ayant une installation dans votre liste. C'est vous qui définissez quels contrôles sont obligatoires.",
+    "it": "I promemoria vanno solo a clienti con contratto di manutenzione o con un impianto nella sua lista. Quali controlli sono obbligatori lo stabilisce Lei.",
+    "en": "Reminders only go to customers with a maintenance contract or a system on your list. You decide which inspections are required."
+   }
+  }
+ ],
+ "ablaeufe": [
+  {
+   "id": "wartung",
+   "paket": true,
+   "titel": {
+    "de": "Wartung fällig: Erinnerung mit zwei Terminen",
+    "fr": "Entretien à faire : rappel avec deux rendez-vous",
+    "it": "Manutenzione in scadenza: promemoria con due appuntamenti",
+    "en": "Service due: reminder with two slots"
+   },
+   "schritte": [
+    {
+     "de": "Fällige Anlagen aus Ihrer Kunden- oder Anlagenliste",
+     "fr": "Installations à échéance tirées de votre liste de clients ou d'installations",
+     "it": "Impianti in scadenza dalla sua lista di clienti o impianti",
+     "en": "Systems that are due, from your customer or system list"
+    },
+    {
+     "de": "Erinnerung mit zwei Terminvorschlägen, als Entwurf",
+     "fr": "Rappel avec deux propositions de rendez-vous, sous forme de brouillon",
+     "it": "Promemoria con due proposte di appuntamento, come bozza",
+     "en": "Reminder with two suggested slots, as a draft"
+    },
+    {
+     "de": "Sie lesen jede Nachricht und geben sie frei",
+     "fr": "Vous lisez chaque message et le validez",
+     "it": "Lei legge ogni messaggio e lo approva",
+     "en": "You read every message and approve it"
+    },
+    {
+     "de": "Die Kundin wählt, Sie tragen den Termin wie gewohnt ein",
+     "fr": "La cliente choisit, vous inscrivez le rendez-vous comme d'habitude",
+     "it": "La cliente sceglie, Lei registra l'appuntamento come di consueto",
+     "en": "The customer chooses, you enter the appointment as usual"
+    }
+   ],
+   "beispiel": {
+    "de": "Klimagerät im Serverraum der Beispiel AG: Die Kundin wählt Mittwoch, 07.30 Uhr, und Sie tragen den Termin ein.",
+    "fr": "Climatiseur de la salle des serveurs d'Exemple SA : la cliente choisit mercredi à 7 h 30, et vous inscrivez le rendez-vous.",
+    "it": "Climatizzatore della sala server di Esempio SA: la cliente sceglie mercoledì alle 7.30, e Lei registra l'appuntamento.",
+    "en": "Server-room air-conditioner at Example Ltd: the customer picks Wednesday at 7.30, and you enter the appointment."
+   }
+  },
+  {
+   "id": "anlagenliste",
+   "titel": {
+    "de": "Anlagenliste aktuell halten",
+    "fr": "Tenir à jour la liste des installations",
+    "it": "Tenere aggiornata la lista degli impianti",
+    "en": "Keeping the system list up to date"
+   },
+   "schritte": [
+    {
+     "de": "Kunden- oder Anlagenliste als CSV-Datei aus Ihrer Software",
+     "fr": "Liste de clients ou d'installations en fichier CSV depuis votre logiciel",
+     "it": "Lista di clienti o impianti come file CSV dal suo software",
+     "en": "Customer or system list as a CSV file from your software"
+    },
+    {
+     "de": "Neue Verträge und Intervalle kommen mit dem nächsten Import dazu",
+     "fr": "Les nouveaux contrats et intervalles s'ajoutent à la prochaine importation",
+     "it": "Nuovi contratti e intervalli si aggiungono con la prossima importazione",
+     "en": "New contracts and intervals are added with the next import"
+    },
+    {
+     "de": "Gekündigte Verträge nehmen Sie aus der Liste",
+     "fr": "Vous retirez de la liste les contrats résiliés",
+     "it": "Lei toglie dalla lista i contratti disdetti",
+     "en": "You remove cancelled contracts from the list"
+    },
+    {
+     "de": "Die fälligen Anlagen erscheinen jeden Monat neu",
+     "fr": "Les installations à échéance apparaissent chaque mois",
+     "it": "Gli impianti in scadenza compaiono ogni mese",
+     "en": "The systems due appear afresh each month"
+    }
+   ],
+   "beispiel": {
+    "de": "Import im Januar: 3 neue Wartungsverträge mit halbjährlichem Intervall, die erste Erinnerung folgt im Juli.",
+    "fr": "Importation en janvier : 3 nouveaux contrats d'entretien semestriels, le premier rappel suit en juillet.",
+    "it": "Importazione a gennaio: 3 nuovi contratti di manutenzione semestrali, il primo promemoria segue a luglio.",
+    "en": "Import in January: 3 new maintenance contracts with a six-monthly interval; the first reminder follows in July."
+   }
+  },
+  {
+   "id": "kundeninformation",
+   "titel": {
+    "de": "Information an die eigene Kundenliste",
+    "fr": "Information à votre propre liste de clients",
+    "it": "Informazione alla propria lista di clienti",
+    "en": "Information to your own customer list"
+   },
+   "schritte": [
+    {
+     "de": "Sie notieren kurz, worum es geht, etwa Betriebsferien oder Pikettdienst",
+     "fr": "Vous notez brièvement le sujet, par exemple vacances d'entreprise ou service de piquet",
+     "it": "Lei annota brevemente il tema, ad esempio ferie aziendali o servizio di picchetto",
+     "en": "You note the topic briefly, such as company holidays or on-call service"
+    },
+    {
+     "de": "Entwurf an Ihre Kundenliste, mit Abmeldelink",
+     "fr": "Brouillon pour votre liste de clients, avec lien de désinscription",
+     "it": "Bozza per la sua lista di clienti, con link di disiscrizione",
+     "en": "Draft to your customer list, with an unsubscribe link"
+    },
+    {
+     "de": "Sie prüfen und geben frei",
+     "fr": "Vous relisez et validez",
+     "it": "Lei controlla e approva",
+     "en": "You check and approve"
+    },
+    {
+     "de": "Wer sich abmeldet, erhält keine weiteren Informationen",
+     "fr": "Qui se désinscrit ne reçoit plus d'informations",
+     "it": "Chi si disiscrive non riceve altre informazioni",
+     "en": "Anyone who unsubscribes gets no further information"
+    }
+   ],
+   "beispiel": {
+    "de": "Hinweis zu den Betriebsferien vom 24. Dezember bis 2. Januar und zur Pikettnummer, freigegeben am 10. Dezember.",
+    "fr": "Avis sur les vacances d'entreprise du 24 décembre au 2 janvier et sur le numéro de piquet, validé le 10 décembre.",
+    "it": "Avviso sulle ferie aziendali dal 24 dicembre al 2 gennaio e sul numero di picchetto, approvato il 10 dicembre.",
+    "en": "Notice of company holidays from 24 December to 2 January and of the on-call number, approved on 10 December."
+   }
+  }
+ ],
+ "paket_leistungen": [
+  {
+   "titel": {
+    "de": "Fälligkeitsliste",
+    "fr": "Liste des échéances",
+    "it": "Elenco delle scadenze",
+    "en": "List of services due"
+   },
+   "text": {
+    "de": "Fällige Anlagen aus Ihrer Kunden- oder Anlagenliste, Monat für Monat.",
+    "fr": "Installations à échéance tirées de votre liste, mois après mois.",
+    "it": "Impianti in scadenza dalla sua lista, mese per mese.",
+    "en": "Systems due from your customer or system list, month by month."
+   }
+  },
+  {
+   "titel": {
+    "de": "Erinnerung",
+    "fr": "Rappel",
+    "it": "Promemoria",
+    "en": "Reminder"
+   },
+   "text": {
+    "de": "Für Lüftung, Klima, Kälte und weitere Anlagen, nach Ihren Intervallen, mit Terminvorschlag per E-Mail.",
+    "fr": "Pour la ventilation, la climatisation, le froid et d'autres installations, selon vos intervalles, avec proposition de rendez-vous par e-mail.",
+    "it": "Per ventilazione, clima, freddo e altri impianti, secondo i suoi intervalli, con proposta di appuntamento via e-mail.",
+    "en": "For ventilation, air-conditioning, refrigeration and other systems, at your intervals, with a suggested appointment by e-mail."
+   }
+  },
+  {
+   "titel": {
+    "de": "Freigabe",
+    "fr": "Validation",
+    "it": "Approvazione",
+    "en": "Approval"
+   },
+   "text": {
+    "de": "Jede Erinnerung wartet als Entwurf auf Ihre Freigabe.",
+    "fr": "Chaque rappel attend votre validation sous forme de brouillon.",
+    "it": "Ogni promemoria attende la sua approvazione come bozza.",
+    "en": "Every reminder waits as a draft for your approval."
+   }
+  },
+  {
+   "titel": {
+    "de": "Kundeninformation",
+    "fr": "Information aux clients",
+    "it": "Informazione ai clienti",
+    "en": "Customer information"
+   },
+   "text": {
+    "de": "Kurze Information an Ihre eigene Kundenliste, mit Abmeldelink.",
+    "fr": "Courte information à votre propre liste de clients, avec lien de désinscription.",
+    "it": "Breve informazione alla sua lista di clienti, con link di disiscrizione.",
+    "en": "Short information to your own customer list, with an unsubscribe link."
+   }
+  }
+ ],
+ "paket_titel": {
+  "de": "Das Paket für Ihren Gebäudetechnik-Betrieb",
+  "fr": "Le forfait pour votre entreprise de technique du bâtiment",
+  "it": "Il pacchetto per la sua azienda di tecnica della costruzione",
+  "en": "The package for your building services firm"
+ },
+ "paket_name": {
+  "de": "Wartung und Service",
+  "fr": "Entretien et service",
+  "it": "Manutenzione e assistenza",
+  "en": "Maintenance and service"
+ },
+ "paket_link": {
+  "de": "Paket im Detail ansehen",
+  "fr": "Voir le forfait en détail (en allemand)",
+  "it": "Vedere il pacchetto in dettaglio (in tedesco)",
+  "en": "See the package in detail (in German)"
+ },
+ "kurzantwort": {
+  "de": "Ein Betrieb der Gebäudetechnik kann mit Meyssens die Wartungserinnerungen für Lüftungs-, Klima- und Kälteanlagen vorbereiten: Aus Ihrer Kunden- oder Anlagenliste entstehen zur Fälligkeit Erinnerungen mit zwei Terminvorschlägen, jede als Entwurf zur Freigabe. Erinnert werden nur Kundinnen und Kunden mit Wartungsvertrag oder einer Anlage in Ihrer Liste. Die Wartung selbst, die Protokolle und vorgeschriebene Kontrollen bleiben bei Ihnen.",
+  "fr": "Avec Meyssens, une entreprise de technique du bâtiment peut préparer les rappels d'entretien pour la ventilation, la climatisation et le froid : à partir de votre liste de clients ou d'installations, des rappels avec deux propositions de rendez-vous sont prêts à l'échéance, chacun sous forme de brouillon à valider. Seuls les clients sous contrat d'entretien ou ayant une installation dans votre liste reçoivent un rappel. L'entretien lui-même, les procès-verbaux et les contrôles obligatoires restent de votre ressort.",
+  "it": "Con Meyssens un'azienda di tecnica della costruzione può preparare i promemoria di manutenzione per impianti di ventilazione, clima e freddo: dalla sua lista di clienti o impianti nascono alla scadenza promemoria con due proposte di appuntamento, ciascuno come bozza da approvare. Ricevono un promemoria solo clienti con contratto di manutenzione o con un impianto nella sua lista. La manutenzione stessa, i verbali e i controlli obbligatori restano compito suo.",
+  "en": "With Meyssens, a building services firm can prepare maintenance reminders for ventilation, air-conditioning and refrigeration systems: from your customer or system list, reminders with two suggested slots are ready when a service is due, each as a draft for your approval. Only customers with a maintenance contract or a system on your list are reminded. The servicing itself, the reports and any required inspections stay with you."
+ },
+ "preis_text": {
+  "fr": "Forfait adapté « Entretien et service », en complément de votre logiciel de service : les clientes et clients sous contrat d'entretien reçoivent à l'échéance un rappel avec une proposition de rendez-vous, chacun sous forme de brouillon à valider. Dès %(monat)s par mois, résiliable chaque mois.",
+  "it": "Pacchetto adatto «Manutenzione e assistenza», come complemento al suo software di assistenza: le clienti e i clienti con contratto di manutenzione ricevono alla scadenza un promemoria con una proposta di appuntamento, ciascuno come bozza da approvare. Da %(monat)s al mese, disdicibile ogni mese.",
+  "en": "Suitable package “Maintenance and service”, as an add-on to your service software: customers with a maintenance contract get a reminder with a suggested appointment when it is due, each as a draft for your approval. From %(monat)s per month, cancellable monthly."
+ },
+ "faq": [
+  {
+   "frage": {
+    "de": "Plant Meyssens meine Monteure ein?",
+    "fr": "Meyssens planifie-t-il mes monteurs ?",
+    "it": "Meyssens pianifica i miei montatori?",
+    "en": "Does Meyssens schedule my technicians?"
+   },
+   "antwort": {
+    "de": "Nein. Die Kundin wählt einen der vorgeschlagenen Termine, Sie tragen ihn wie gewohnt in Ihre Planung ein.",
+    "fr": "Non. La cliente choisit l'un des rendez-vous proposés, vous l'inscrivez comme d'habitude dans votre planification.",
+    "it": "No. La cliente sceglie uno degli appuntamenti proposti, Lei lo registra come di consueto nella sua pianificazione.",
+    "en": "No. The customer picks one of the suggested slots, and you enter it in your schedule as usual."
+   }
+  },
+  {
+   "frage": {
+    "de": "Woher weiss Meyssens, welche Anlage fällig ist?",
+    "fr": "Comment Meyssens sait-il quelle installation est à échéance ?",
+    "it": "Come fa Meyssens a sapere quale impianto è in scadenza?",
+    "en": "How does Meyssens know which system is due?"
+   },
+   "antwort": {
+    "de": "Aus Ihrer Kunden- oder Anlagenliste mit Intervall oder letztem Wartungsdatum, als CSV-Datei aus Ihrer Software.",
+    "fr": "De votre liste de clients ou d'installations avec l'intervalle ou la date du dernier entretien, en fichier CSV depuis votre logiciel.",
+    "it": "Dalla sua lista di clienti o impianti con l'intervallo o la data dell'ultima manutenzione, come file CSV dal suo software.",
+    "en": "From your customer or system list with the interval or the last service date, as a CSV file from your software."
+   }
+  },
+  {
+   "frage": {
+    "de": "Erinnert der Baustein an vorgeschriebene Kontrollen?",
+    "fr": "Le module rappelle-t-il les contrôles obligatoires ?",
+    "it": "Il modulo ricorda i controlli obbligatori?",
+    "en": "Does the building block remind me of required inspections?"
+   },
+   "antwort": {
+    "de": "Nur, wenn Sie das Intervall in Ihrer Liste führen. Welche Kontrollen vorgeschrieben sind, prüfen Sie selbst; der Baustein kennt die Vorschriften nicht.",
+    "fr": "Seulement si vous gérez l'intervalle dans votre liste. Quels contrôles sont obligatoires, c'est à vous de le vérifier ; le module ne connaît pas les prescriptions.",
+    "it": "Solo se Lei registra l'intervallo nella sua lista. Quali controlli sono obbligatori lo verifica Lei; il modulo non conosce le prescrizioni.",
+    "en": "Only if you keep the interval in your list. You check which inspections are required; the building block does not know the regulations."
+   }
+  },
+  {
+   "frage": {
+    "de": "Was kostet die Automatisierung für einen Gebäudetechnik-Betrieb?",
+    "fr": "Combien coûte l'automatisation pour une entreprise de technique du bâtiment ?",
+    "it": "Quanto costa l'automazione per un'azienda di tecnica della costruzione?",
+    "en": "What does automation cost for a building services firm?"
+   },
+   "antwort": {
+    "de": "Für diese Branche passt das Paket «Wartung und Service»: ab %(monat)s pro Monat, monatlich kündbar, ohne Einrichtungsgebühr. Kundinnen und Kunden mit Wartungsvertrag erhalten zur Fälligkeit eine Erinnerung mit Terminvorschlag, jede als Entwurf zur Freigabe. Alle Monatspreise stehen auf der Seite Preise.",
+    "fr": "Pour ce secteur, le forfait « Entretien et service » convient : dès %(monat)s par mois, résiliable chaque mois, sans frais de mise en place. Les clients sous contrat d'entretien reçoivent à l'échéance un rappel avec une proposition de rendez-vous, chacun en brouillon à valider. Tous les prix mensuels figurent sur la page Prix.",
+    "it": "Per questo settore è adatto il pacchetto «Manutenzione e assistenza»: da %(monat)s al mese, disdicibile ogni mese, senza costi di configurazione. I clienti con contratto di manutenzione ricevono alla scadenza un promemoria con una proposta di appuntamento, ciascuno come bozza da approvare. Tutti i prezzi mensili si trovano nella pagina Prezzi.",
+    "en": "For this industry the “Maintenance and service” package fits: from %(monat)s per month, cancellable monthly, with no setup fee. Customers with a maintenance contract get a reminder with a suggested appointment when due, each as a draft for your approval. All monthly prices are on the Prices page."
+   }
+  },
+  {
+   "frage": {
+    "de": "Geht eine Nachricht ohne meine Freigabe hinaus?",
+    "fr": "Un message part-il sans ma validation ?",
+    "it": "Un messaggio parte senza la mia approvazione?",
+    "en": "Does a message go out without my approval?"
+   },
+   "antwort": {
+    "de": "Nein. Jede Nachricht liegt zuerst als Entwurf vor und geht erst nach Ihrer Freigabe hinaus, ausser Sie schalten den automatischen Versand ausdrücklich ein.",
+    "fr": "Non. Chaque message est d'abord un brouillon et ne part qu'après votre validation, sauf si vous activez expressément l'envoi automatique.",
+    "it": "No. Ogni messaggio è prima una bozza e parte solo dopo la sua approvazione, a meno che Lei non attivi espressamente l'invio automatico.",
+    "en": "No. Every message is a draft first and only goes out once you approve it, unless you expressly switch on automatic sending."
+   }
+  }
+ ],
+ "weitere": [
+  "mail-assistent",
+  "website-chatbot"
+ ],
+ "weitere_namen": {
+  "mail-assistent": {
+   "fr": "Assistant e-mail",
+   "it": "Assistente e-mail",
+   "en": "E-mail assistant"
+  },
+  "website-chatbot": {
+   "fr": "Chatbot pour site web",
+   "it": "Chatbot per il sito",
+   "en": "Website chatbot"
+  }
+ }
+}

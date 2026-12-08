@@ -623,6 +623,13 @@ for b in json.loads((ROOT / "branchen.json").read_text(encoding="utf-8")):
 for a in artikel:
     if a["art"] == "branche":
         alle_b.append((a["slug"], a["name"], a["kurz"], a["automatisierung"]["bausteine"][:3], a["automatisierung"]["kette"]))
+# Neue Branche nur als branchen_neu/<slug>.json (wie build.py: Eintrag aus der Datei)
+import branche_neu as BN_hub
+_alt = {x[0] for x in alle_b}
+for _s, _n in sorted(BN_hub.lade(ROOT)["branchen"].items()):
+    if _s not in _alt:
+        _e = BN_hub.eintrag_aus_json(_s, json.loads(json.dumps(_n)))
+        alle_b.append((_e["slug"], _e["name"], _e["kurz"], _e["produkte"][:3], None))
 # 07.12.2026: Vereine stehen in der Branchenübersicht (SEO-Prüfung 06.12.2026, Befund 10)
 alle_b.sort(key=lambda x: x[1])
 zeilen = re.findall(r'<a class="bliste-link" id="bl-([^"]+)" href="/branchen/([^/]+)/" data-branche="\1">'

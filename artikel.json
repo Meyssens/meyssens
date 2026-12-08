@@ -4664,5 +4664,474 @@
     "url": "https://www.fedlex.admin.ch/eli/cc/2022/491/de"
    }
   ]
+ },
+ {
+  "slug": "zahlungserinnerung-schreiben",
+  "name": "Zahlungserinnerung schreiben",
+  "titel": "Zahlungserinnerung schreiben: Vorlage Schweiz | Meyssens",
+  "beschreibung": "Zahlungserinnerung in der Schweiz: was hineingehört, ab wann Verzug besteht und eine Vorlage zum Kopieren. Mit Gesetzesquellen. Jetzt lesen.",
+  "h1": "Zahlungserinnerung schreiben: so geht es in der Schweiz",
+  "lead": "Eine Rechnung ist fällig, das Geld fehlt. Meist genügt eine freundliche Erinnerung. Dieser Ratgeber zeigt, was in die Zahlungserinnerung gehört, was sie rechtlich bewirken kann und wann Sie sie schicken, mit Vorlage zum Kopieren.",
+  "kurzantwort": "Eine Zahlungserinnerung nennt Rechnungsnummer, Datum, offenen Betrag und ein konkretes Zahlungsdatum und legt die Rechnung nochmals bei. Das Obligationenrecht unterscheidet nicht zwischen Erinnerung und Mahnung: Eine klare Zahlungsaufforderung kann den Schuldner bereits in Verzug setzen (Art. 102 OR), ab dann sind fünf Prozent Verzugszins pro Jahr geschuldet (Art. 104 OR). Vorgeschrieben ist die Erinnerung nicht, das KMU-Portal des Bundes empfiehlt sie aber.",
+  "produkte": [
+   "mail-assistent"
+  ],
+  "faq": [
+   {
+    "frage": "Ist eine Zahlungserinnerung rechtlich schon eine Mahnung?",
+    "antwort": "Das Obligationenrecht kennt nur die Mahnung (Art. 102 OR). Fordert eine Erinnerung klar zur Zahlung auf, kann sie diese Wirkung haben. Im Einzelfall ist das eine Frage der Auslegung."
+   },
+   {
+    "frage": "Muss ich vor der Betreibung eine Zahlungserinnerung schicken?",
+    "antwort": "Nein, eine Pflicht gibt es nicht. Das KMU-Portal des Bundes bezeichnet die Mahnung aber als unbedingt zu empfehlen, und auch ch.ch hält fest, dass Gläubiger nicht dazu verpflichtet sind."
+   },
+   {
+    "frage": "Darf ich in der Zahlungserinnerung Gebühren verlangen?",
+    "antwort": "Mahngebühren nennt das Obligationenrecht nicht. Verlangen Sie sie nur, wenn sie mit der Kundin vereinbart sind. Verzugszins von fünf Prozent pro Jahr ist ab Verzug geschuldet (Art. 104 OR)."
+   },
+   {
+    "frage": "Unterbricht die Zahlungserinnerung die Verjährung?",
+    "antwort": "Nein. Unterbrochen wird die Verjährung unter anderem durch eine Anerkennung der Forderung, etwa eine Abschlagszahlung, oder durch eine Betreibung (Art. 135 OR)."
+   },
+   {
+    "frage": "Wann schicke ich die Zahlungserinnerung am besten?",
+    "antwort": "Ein gesetzlicher Zeitpunkt besteht nicht. Sinnvoll ist kurz nach Ablauf der Zahlungsfrist, nachdem Sie die Zahlungseingänge geprüft haben."
+   }
+  ],
+  "weiterlesen": [
+   {
+    "url": "/ratgeber/mahnung-muster-fristen/",
+    "titel": "Mahnung: Muster und Fristen",
+    "grund": "Mahnstufen, Muster für Mahnung und letzte Mahnung, Verjährung."
+   },
+   {
+    "url": "/ratgeber/verzugszins-schweiz/",
+    "titel": "Verzugszins in der Schweiz",
+    "grund": "Ab wann fünf Prozent laufen und wie Sie den Zins rechnen."
+   },
+   {
+    "url": "/ratgeber/betreibung-ablauf-kosten/",
+    "titel": "Betreibung: Ablauf und Kosten",
+    "grund": "Was nach der letzten Mahnung kommt, mit den Gebühren des Bundes."
+   },
+   {
+    "url": "/branchen/malerei-gipserei/",
+    "titel": "Malerei und Gipserei",
+    "grund": "Wie ein Malerbetrieb Erinnerungen und Mahnungen als Entwurf vorbereitet und selbst freigibt."
+   }
+  ],
+  "quellen": [
+   {
+    "titel": "Obligationenrecht (OR), SR 220, Art. 69, 75, 85 bis 87, 102, 104, 127, 128, 135, 137",
+    "url": "https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de"
+   },
+   {
+    "titel": "KMU-Portal (SECO), Was tun bei Zahlungsverzug und Zahlungsausfällen?",
+    "url": "https://www.kmu.admin.ch/de/was-tun-bei-zahlungsverzug-und-zahlungsausfaellen"
+   },
+   {
+    "titel": "KMU-Portal (SECO), Betreibungsbegehren: ein wirksames Mittel bei Zahlungsausfällen",
+    "url": "https://www.kmu.admin.ch/de/betreibungsbegehren-ein-wirksames-mittel-bei-zahlungsausfaellen"
+   },
+   {
+    "titel": "ch.ch, Betreibung: Zahlungsbefehl, Rechtsvorschlag, Pfändung",
+    "url": "https://www.ch.ch/de/betreibungen/"
+   },
+   {
+    "titel": "Bundesgesetz über Schuldbetreibung und Konkurs (SchKG), SR 281.1, Art. 82",
+    "url": "https://www.fedlex.admin.ch/eli/cc/11/529_488_529/de"
+   },
+   {
+    "titel": "KMU-Portal (SECO), Ablösung Einzahlungsscheine am 30.09.2022: QR-Rechnung oder eBill",
+    "url": "https://www.kmu.admin.ch/de/abloesung-einzahlungsscheine-am-30092022-jetzt-umstellen-auf-qr-rechnung-oder-ebill"
+   }
+  ],
+  "art": "ratgeber",
+  "geprueft": "2026-12-08",
+  "veroeffentlicht": "2026-12-08",
+  "aktualisiert": "2026-12-08"
+ },
+ {
+  "slug": "mahnung-muster-fristen",
+  "name": "Mahnung: Muster und Fristen",
+  "titel": "Mahnung Schweiz: Muster, Stufen und Fristen | Meyssens",
+  "beschreibung": "Mahnung in der Schweiz: Stufen, Inhalt, Verzugszins, Mahngebühren und Verjährung. Muster für Mahnung und letzte Mahnung zum Kopieren. Jetzt lesen.",
+  "h1": "Mahnung schreiben: Muster, Stufen und Fristen",
+  "lead": "Nach der Zahlungserinnerung folgt die Mahnung. Wie viele Stufen es braucht, welche Fristen gelten und was in eine letzte Mahnung gehört, regelt das Gesetz nur teilweise. Dieser Ratgeber trennt, was vorgeschrieben ist und was sich bewährt hat, mit Mustern zum Kopieren.",
+  "kurzantwort": "Die Mahnung setzt den Schuldner einer fälligen Forderung in Verzug (Art. 102 OR); ab dann sind fünf Prozent Verzugszins pro Jahr geschuldet (Art. 104 OR). Anzahl und Fristen der Mahnstufen schreibt das Gesetz nicht vor; das KMU-Portal des Bundes empfiehlt eine Nachfrage und ein bis drei Mahnschreiben vor der Betreibung. Mahngebühren nennt das OR nicht, sie brauchen eine Vereinbarung, und eine Mahnung unterbricht die Verjährung nicht (Art. 135 OR).",
+  "produkte": [
+   "mail-assistent"
+  ],
+  "faq": [
+   {
+    "frage": "Wie viele Mahnungen muss ich schicken?",
+    "antwort": "Keine bestimmte Anzahl. Das Gesetz verlangt vor der Betreibung keine Mahnung. Das KMU-Portal des Bundes empfiehlt eine Nachfrage und ein bis drei Mahnschreiben."
+   },
+   {
+    "frage": "Welche Frist setze ich in der Mahnung?",
+    "antwort": "Das Gesetz schreibt keine Frist vor. Wichtig ist ein konkretes Datum statt «sofort» und dass Sie angekündigte Schritte danach auch ausführen."
+   },
+   {
+    "frage": "Darf ich Mahngebühren verlangen?",
+    "antwort": "Das OR nennt im Verzugsrecht Zins und Schadenersatz (Art. 103 bis 106 OR), aber keine pauschalen Mahngebühren. Eine Gebühr setzt eine Vereinbarung voraus, etwa in den Geschäftsbedingungen."
+   },
+   {
+    "frage": "Muss die Mahnung eingeschrieben sein?",
+    "antwort": "Das Gesetz schreibt keine Form vor. Für den Nachweis ist eine schriftliche Mahnung mit Datum sinnvoll, bei der letzten Mahnung je nach Betrag auch eingeschrieben."
+   },
+   {
+    "frage": "Wann verjährt eine offene Rechnung?",
+    "antwort": "Forderungen aus Handwerksarbeit und Kleinverkauf von Waren nach fünf Jahren (Art. 128 Ziff. 3 OR), die meisten übrigen nach zehn Jahren (Art. 127 OR), jeweils ab Fälligkeit (Art. 130 OR)."
+   }
+  ],
+  "weiterlesen": [
+   {
+    "url": "/ratgeber/zahlungserinnerung-schreiben/",
+    "titel": "Zahlungserinnerung schreiben",
+    "grund": "Der erste, freundliche Schritt mit Vorlage zum Kopieren."
+   },
+   {
+    "url": "/ratgeber/verzugszins-schweiz/",
+    "titel": "Verzugszins in der Schweiz",
+    "grund": "Ab wann fünf Prozent laufen und wie Sie den Zins rechnen."
+   },
+   {
+    "url": "/ratgeber/betreibung-ablauf-kosten/",
+    "titel": "Betreibung: Ablauf und Kosten",
+    "grund": "Was nach der letzten Mahnung kommt, mit den Gebühren des Bundes."
+   },
+   {
+    "url": "/branchen/dachdecker-spengler/",
+    "titel": "Dachdecker und Spengler",
+    "grund": "Offene Rechnungen im Dach- und Spenglerbetrieb persönlich nachfassen, mit Mahnstufen nach Ihren Fristen."
+   }
+  ],
+  "quellen": [
+   {
+    "titel": "Obligationenrecht (OR), SR 220, Art. 102 bis 107, 127, 128, 130, 135, 137, 160, 161, 163",
+    "url": "https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de"
+   },
+   {
+    "titel": "Bundesgesetz über Schuldbetreibung und Konkurs (SchKG), SR 281.1, Art. 67, 68, 232",
+    "url": "https://www.fedlex.admin.ch/eli/cc/11/529_488_529/de"
+   },
+   {
+    "titel": "KMU-Portal (SECO), Was tun bei Zahlungsverzug und Zahlungsausfällen?",
+    "url": "https://www.kmu.admin.ch/de/was-tun-bei-zahlungsverzug-und-zahlungsausfaellen"
+   },
+   {
+    "titel": "KMU-Portal (SECO), Betreibungsbegehren: ein wirksames Mittel bei Zahlungsausfällen",
+    "url": "https://www.kmu.admin.ch/de/betreibungsbegehren-ein-wirksames-mittel-bei-zahlungsausfaellen"
+   }
+  ],
+  "art": "ratgeber",
+  "geprueft": "2026-12-08",
+  "veroeffentlicht": "2026-12-08",
+  "aktualisiert": "2026-12-08"
+ },
+ {
+  "slug": "betreibung-ablauf-kosten",
+  "name": "Betreibung: Ablauf und Kosten",
+  "titel": "Betreibung Schweiz: Ablauf, Fristen und Kosten | Meyssens",
+  "beschreibung": "Betreibung in der Schweiz: Betreibungsbegehren, Zahlungsbefehl, Rechtsvorschlag, Fristen und Gebühren nach GebV SchKG. Jetzt lesen.",
+  "h1": "Betreibung einleiten: Ablauf, Fristen und Kosten",
+  "lead": "Bleibt eine Rechnung trotz Mahnungen offen, ist die Betreibung der gesetzliche Weg zum Geld. Dieser Ratgeber zeigt den Ablauf vom Betreibungsbegehren bis zur Pfändung, die wichtigsten Fristen und die Gebühren, die der Bund festlegt.",
+  "kurzantwort": "Die Betreibung beginnt mit dem Betreibungsbegehren an das Betreibungsamt am Wohnsitz oder Sitz der Schuldnerin (Art. 46 und 67 SchKG). Der Zahlungsbefehl gibt 20 Tage zum Zahlen und 10 Tage für den Rechtsvorschlag (Art. 69 und 74 SchKG); ohne Rechtsvorschlag kann der Gläubiger frühestens nach 20 Tagen und höchstens ein Jahr lang die Fortsetzung verlangen (Art. 88 SchKG). Die Kosten schiesst der Gläubiger vor, tragen muss sie die Schuldnerin (Art. 68 SchKG); der Zahlungsbefehl kostet je nach Forderung 7 bis 400 Franken (Art. 16 GebV SchKG).",
+  "produkte": [
+   "mail-assistent"
+  ],
+  "faq": [
+   {
+    "frage": "Wo reiche ich das Betreibungsbegehren ein?",
+    "antwort": "Beim Betreibungsamt am Wohnsitz der Schuldnerin; im Handelsregister eingetragene Firmen werden an ihrem Sitz betrieben (Art. 46 SchKG). Laut KMU-Portal lässt sich das Begehren über EasyGov.swiss erstellen."
+   },
+   {
+    "frage": "Was kostet ein Zahlungsbefehl?",
+    "antwort": "Nach Art. 16 GebV SchKG zum Beispiel 20 Franken bei einer Forderung über 100 bis 500 Franken und 60 Franken über 1'000 bis 10'000 Franken, zuzüglich Auslagen wie Posttaxen. Die Kosten schiesst der Gläubiger vor."
+   },
+   {
+    "frage": "Was passiert nach einem Rechtsvorschlag?",
+    "antwort": "Die Betreibung wird eingestellt (Art. 78 SchKG). Der Gläubiger muss Rechtsöffnung verlangen oder im Zivilprozess klagen (Art. 79 bis 82 SchKG). Für die provisorische Rechtsöffnung braucht es eine unterschriebene Schuldanerkennung."
+   },
+   {
+    "frage": "Wie lange kann ich mit dem Fortsetzungsbegehren warten?",
+    "antwort": "Frühestens 20 Tage nach Zustellung des Zahlungsbefehls, spätestens ein Jahr danach (Art. 88 SchKG). Bei einem Gerichtsverfahren wegen Rechtsvorschlag steht die Frist still."
+   },
+   {
+    "frage": "Lohnt sich eine Betreibung bei kleinen Beträgen?",
+    "antwort": "Das KMU-Portal des Bundes rät zu Pragmatismus: Ist das Verfahren teurer als die Forderung, lohnt es sich meist nicht. Eine Ratenvereinbarung kann der bessere Weg sein."
+   }
+  ],
+  "weiterlesen": [
+   {
+    "url": "/ratgeber/mahnung-muster-fristen/",
+    "titel": "Mahnung: Muster und Fristen",
+    "grund": "Mahnstufen, Muster für Mahnung und letzte Mahnung, Verjährung."
+   },
+   {
+    "url": "/ratgeber/verzugszins-schweiz/",
+    "titel": "Verzugszins in der Schweiz",
+    "grund": "Ab wann fünf Prozent laufen und wie Sie den Zins rechnen."
+   },
+   {
+    "url": "/ratgeber/zahlungserinnerung-schreiben/",
+    "titel": "Zahlungserinnerung schreiben",
+    "grund": "Der erste, freundliche Schritt mit Vorlage zum Kopieren."
+   },
+   {
+    "url": "/branchen/schlosserei-metallbau/",
+    "titel": "Schlosserei und Metallbau",
+    "grund": "Mahnwesen für Metallbaubetriebe: damit es seltener bis zur Betreibung kommt."
+   }
+  ],
+  "quellen": [
+   {
+    "titel": "Bundesgesetz über Schuldbetreibung und Konkurs (SchKG), SR 281.1, Art. 8a, 33a, 38, 39, 46, 50 bis 52, 56, 63, 64, 67 bis 69, 74, 75, 78 bis 80, 82, 84, 88, 149, 149a",
+    "url": "https://www.fedlex.admin.ch/eli/cc/11/529_488_529/de"
+   },
+   {
+    "titel": "Gebührenverordnung zum SchKG (GebV SchKG), SR 281.35, Art. 12a, 13, 16, 20, 48 (Stand 1.1.2026)",
+    "url": "https://www.fedlex.admin.ch/eli/cc/1996/2937_2937_2937/de"
+   },
+   {
+    "titel": "Zivilprozessordnung (ZPO), SR 272, Art. 251",
+    "url": "https://www.fedlex.admin.ch/eli/cc/2010/262/de"
+   },
+   {
+    "titel": "Obligationenrecht (OR), SR 220, Art. 128, 135, 138",
+    "url": "https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de"
+   },
+   {
+    "titel": "KMU-Portal (SECO), Was tun bei Zahlungsverzug und Zahlungsausfällen?",
+    "url": "https://www.kmu.admin.ch/de/was-tun-bei-zahlungsverzug-und-zahlungsausfaellen"
+   },
+   {
+    "titel": "KMU-Portal (SECO), Betreibungsbegehren: ein wirksames Mittel bei Zahlungsausfällen",
+    "url": "https://www.kmu.admin.ch/de/betreibungsbegehren-ein-wirksames-mittel-bei-zahlungsausfaellen"
+   },
+   {
+    "titel": "ch.ch, Betreibung: Zahlungsbefehl, Rechtsvorschlag, Pfändung",
+    "url": "https://www.ch.ch/de/betreibungen/"
+   }
+  ],
+  "art": "ratgeber",
+  "geprueft": "2026-12-08",
+  "veroeffentlicht": "2026-12-08",
+  "aktualisiert": "2026-12-08"
+ },
+ {
+  "slug": "offerte-nachfassen",
+  "name": "Offerte nachfassen",
+  "titel": "Offerte nachfassen: Vorlagen und Regeln | Meyssens",
+  "beschreibung": "Offerte nachfassen ohne aufdringlich zu sein: Zeitpunkt, Vorlagen zum Kopieren und die Grenze zur Werbung nach UWG. Jetzt lesen.",
+  "h1": "Offerte nachfassen: freundlich nachfragen, bevor sie abläuft",
+  "lead": "Nach dem Versand einer Offerte bleibt es oft still. Eine kurze, persönliche Nachfrage klärt, woran Sie sind. Dieser Ratgeber zeigt, wie Sie das Nachfassen an der Gültigkeit der Offerte ausrichten, mit drei Vorlagen zum Kopieren und einem Blick auf die Grenze zur Werbung.",
+  "kurzantwort": "Fassen Sie eine Offerte am besten einmal mit Abstand vor Ablauf ihrer Gültigkeit nach: Bis dahin sind Sie an sie gebunden (Art. 3 OR), danach entscheiden Sie neu. Bleiben Sie in der Nachfrage bei der angefragten Offerte und hängen Sie keine weitere Werbung an; für Massenwerbung ohne Bezug zu einer Anfrage gelten die Regeln von Art. 3 Abs. 1 lit. o UWG. Eine «optimale» Anzahl oder Frist für das Nachfassen ist nicht belegt.",
+  "produkte": [
+   "mail-assistent"
+  ],
+  "faq": [
+   {
+    "frage": "Wann fasse ich eine Offerte nach?",
+    "antwort": "Eine gesetzliche Frist gibt es nicht. Sinnvoll ist, das Nachfassen an die Gültigkeit der Offerte zu knüpfen: einmal mit Abstand vor Ablauf, damit die Kundin noch zu den offerierten Bedingungen annehmen kann."
+   },
+   {
+    "frage": "Wie oft darf ich nachfassen?",
+    "antwort": "Eine Zahl schreibt das Gesetz nicht vor. Nach unserer Einschätzung genügen wenige persönliche Nachrichten; nach einer Absage fassen Sie nicht weiter nach."
+   },
+   {
+    "frage": "Ist Nachfassen Werbung nach UWG?",
+    "antwort": "Art. 3 Abs. 1 lit. o UWG regelt Massenwerbung ohne direkten Zusammenhang mit einem angeforderten Inhalt. Eine persönliche Nachfrage zu einer angefragten Offerte hängt mit der Anfrage zusammen; wie weit das genügt, ist im Einzelfall zu prüfen."
+   },
+   {
+    "frage": "Was gilt, wenn die Offerte keine Frist hat?",
+    "antwort": "Bei einer schriftlichen Offerte ohne Frist bleiben Sie gebunden, bis Sie den Eingang einer rechtzeitig abgesandten Antwort erwarten dürfen (Art. 5 OR). Ein Datum «gültig bis» schafft Klarheit."
+   }
+  ],
+  "weiterlesen": [
+   {
+    "url": "/ratgeber/offertanfragen-beantworten/",
+    "titel": "Offertanfragen schneller beantworten",
+    "grund": "Was eine Offerte rechtlich bedeutet und wie lange sie bindet."
+   },
+   {
+    "url": "/ratgeber/offerte-elektroinstallation/",
+    "titel": "Offerte für Elektroinstallationen",
+    "grund": "Aufbau einer Offerte am Beispiel einer Branche."
+   },
+   {
+    "url": "/ratgeber/ndsg-kmu-checkliste/",
+    "titel": "nDSG für KMU: Checkliste",
+    "grund": "Die Pflichten aus dem Datenschutzgesetz im Überblick."
+   },
+   {
+    "url": "/branchen/kuechenbau-moebelbau/",
+    "titel": "Küchen- und Möbelbau",
+    "grund": "Offerten für Küchen und Möbel nachfassen, jede Nachricht als Entwurf zur Freigabe."
+   }
+  ],
+  "quellen": [
+   {
+    "titel": "Obligationenrecht (OR), SR 220, Art. 1, 3, 4, 5, 9",
+    "url": "https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de"
+   },
+   {
+    "titel": "Bundesgesetz gegen den unlauteren Wettbewerb (UWG), SR 241, Art. 3 Abs. 1 lit. o",
+    "url": "https://www.fedlex.admin.ch/eli/cc/1988/223_223_223/de"
+   },
+   {
+    "titel": "Datenschutzgesetz (DSG), SR 235.1, Art. 5, 6, 19",
+    "url": "https://www.fedlex.admin.ch/eli/cc/2022/491/de"
+   }
+  ],
+  "art": "ratgeber",
+  "geprueft": "2026-12-08",
+  "veroeffentlicht": "2026-12-08",
+  "aktualisiert": "2026-12-08"
+ },
+ {
+  "slug": "verzugszins-schweiz",
+  "name": "Verzugszins in der Schweiz",
+  "titel": "Verzugszins Schweiz: 5 % nach Art. 104 OR | Meyssens",
+  "beschreibung": "Verzugszins in der Schweiz: ab wann 5 % pro Jahr gelten, was nicht erlaubt ist und wie Sie ihn berechnen, mit Beispielen. Jetzt lesen.",
+  "h1": "Verzugszins in der Schweiz: ab wann und wie viel?",
+  "lead": "Wer zu spät zahlt, schuldet Zins. Wie hoch er ist, ab wann er läuft und was nicht erlaubt ist, regelt das Obligationenrecht in wenigen Artikeln. Dieser Ratgeber erklärt sie mit einer Beispielrechnung und einer Vorlage für die Mahnung.",
+  "kurzantwort": "Der Verzugszins für Geldschulden beträgt in der Schweiz fünf Prozent pro Jahr (Art. 104 Abs. 1 OR); vertraglich vereinbarte höhere Zinsen gelten auch im Verzug. Er läuft ab Verzug, also in der Regel ab der Mahnung oder ab Ablauf eines verabredeten Verfalltags (Art. 102 OR). Zinseszins ist verboten (Art. 105 Abs. 3 OR), und Mahngebühren sind kein Zins.",
+  "produkte": [
+   "mail-assistent"
+  ],
+  "faq": [
+   {
+    "frage": "Wie hoch ist der Verzugszins in der Schweiz?",
+    "antwort": "Fünf Prozent pro Jahr (Art. 104 Abs. 1 OR). Sind vertraglich höhere Zinsen vereinbart, gelten diese auch während des Verzugs (Art. 104 Abs. 2 OR)."
+   },
+   {
+    "frage": "Ab wann darf ich Verzugszins verlangen?",
+    "antwort": "Ab Verzug: in der Regel ab der Mahnung (Art. 102 Abs. 1 OR), bei einem verabredeten Verfalltag ab dessen Ablauf (Art. 102 Abs. 2 OR)."
+   },
+   {
+    "frage": "Darf ich Zins auf den Verzugszins verlangen?",
+    "antwort": "Nein. Von Verzugszinsen dürfen keine Verzugszinsen berechnet werden (Art. 105 Abs. 3 OR)."
+   },
+   {
+    "frage": "Wie rechne ich den Verzugszins aus?",
+    "antwort": "Betrag × 5 % × Tage im Verzug ÷ 365. Art. 104 OR nennt nur den Jahreszins; eine Methode für die Tageszählung schreibt er nicht vor."
+   },
+   {
+    "frage": "Muss ich den Zins im Betreibungsbegehren angeben?",
+    "antwort": "Ja, bei verzinslichen Forderungen den Zinsfuss und den Tag, seit dem der Zins gefordert wird (Art. 67 Abs. 1 Ziff. 3 SchKG)."
+   },
+   {
+    "frage": "Was gilt bei Teilzahlungen im Verzug?",
+    "antwort": "Eine Teilzahlung wird zuerst an aufgelaufene Zinsen und Kosten angerechnet und erst dann an den Rechnungsbetrag (Art. 85 Abs. 1 OR). Der Zins läuft danach auf dem offenen Rest weiter, ohne Zinseszins."
+   }
+  ],
+  "weiterlesen": [
+   {
+    "url": "/ratgeber/mahnung-muster-fristen/",
+    "titel": "Mahnung: Muster und Fristen",
+    "grund": "Mahnstufen, Muster für Mahnung und letzte Mahnung, Verjährung."
+   },
+   {
+    "url": "/ratgeber/zahlungserinnerung-schreiben/",
+    "titel": "Zahlungserinnerung schreiben",
+    "grund": "Der erste, freundliche Schritt mit Vorlage zum Kopieren."
+   },
+   {
+    "url": "/ratgeber/betreibung-ablauf-kosten/",
+    "titel": "Betreibung: Ablauf und Kosten",
+    "grund": "Was nach der letzten Mahnung kommt, mit den Gebühren des Bundes."
+   },
+   {
+    "url": "/branchen/transport-logistik/",
+    "titel": "Transport und Logistik",
+    "grund": "Offene Rechnungen für Transporte nachfassen, Verzugszins auf Wunsch in der Mahnung."
+   }
+  ],
+  "quellen": [
+   {
+    "titel": "Obligationenrecht (OR), SR 220, Art. 75, 85, 102, 104 bis 106, 160, 163",
+    "url": "https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de"
+   },
+   {
+    "titel": "Bundesgesetz über Schuldbetreibung und Konkurs (SchKG), SR 281.1, Art. 67, 149",
+    "url": "https://www.fedlex.admin.ch/eli/cc/11/529_488_529/de"
+   }
+  ],
+  "art": "ratgeber",
+  "geprueft": "2026-12-08",
+  "veroeffentlicht": "2026-12-08",
+  "aktualisiert": "2026-12-08"
+ },
+ {
+  "slug": "unterlagen-einfordern-kunden",
+  "name": "Unterlagen von Kunden einfordern",
+  "titel": "Unterlagen von Kunden einfordern: Vorlagen | Meyssens",
+  "beschreibung": "Unterlagen von Kunden einfordern: klare Liste, sicherer Upload, drei Vorlagen zum Kopieren und was gilt, wenn Unterlagen ausbleiben. Jetzt lesen.",
+  "h1": "Unterlagen von Kunden einfordern, ohne nachzutelefonieren",
+  "lead": "Pläne, Masse, Verträge, Belege: Viele Aufträge können erst beginnen, wenn die Kundin etwas liefert. Dieser Ratgeber zeigt, wie eine gute Unterlagenliste aussieht, wie Sie Unterlagen sicher entgegennehmen und wie Sie freundlich erinnern, mit drei Vorlagen zum Kopieren.",
+  "kurzantwort": "Fordern Sie Unterlagen mit einer konkreten Liste an: was, wozu, in welcher Form und bis wann, und nur, was Sie für den Auftrag wirklich brauchen (Art. 6 DSG). Nehmen Sie vertrauliche Unterlagen über einen geschützten Weg entgegen (Art. 8 DSG) und erinnern Sie mit einer Liste der fehlenden Punkte. Verweigert die Kundin eine nötige Mitwirkung ungerechtfertigt, kann sie selbst in Verzug geraten (Art. 91 OR); die Folgen regelt am besten schon der Vertrag.",
+  "produkte": [
+   "unterlagen-erinnerung-treuhand",
+   "mail-assistent"
+  ],
+  "faq": [
+   {
+    "frage": "Was gilt, wenn die Kundin die Unterlagen nicht liefert?",
+    "antwort": "Verweigert sie eine Vorbereitungshandlung, ohne die Sie nicht erfüllen können, ungerechtfertigt, kommt sie in Gläubigerverzug (Art. 91 OR). Die Folgen für Termine und Mehraufwand halten Sie am besten im Vertrag fest."
+   },
+   {
+    "frage": "Darf ich Unterlagen per E-Mail verlangen?",
+    "antwort": "Ja. Für vertrauliche Unterlagen ist ein geschützter Upload-Link sicherer als ein offener Anhang; das DSG verlangt eine dem Risiko angemessene Datensicherheit (Art. 8 DSG)."
+   },
+   {
+    "frage": "Welche Unterlagen darf ich verlangen?",
+    "antwort": "Nur solche, die Sie für den Auftrag brauchen. Personendaten müssen verhältnismässig und für einen erkennbaren Zweck bearbeitet werden (Art. 6 DSG)."
+   },
+   {
+    "frage": "Wie lange bewahre ich Kundenunterlagen auf?",
+    "antwort": "Personendaten werden gelöscht oder anonymisiert, sobald sie für den Zweck nicht mehr nötig sind (Art. 6 Abs. 4 DSG). Eigene Geschäftsbücher und Buchungsbelege bewahren Sie zehn Jahre auf (Art. 958f OR)."
+   },
+   {
+    "frage": "Muss ich Originale der Kundin zurückgeben?",
+    "antwort": "Im Auftrag muss der Beauftragte alles erstatten, was ihm aus dem Auftrag zugekommen ist, auf Verlangen jederzeit (Art. 400 Abs. 1 OR). Im Werkvertrag ist von der Bestellerin geliefertes Material sorgfältig zu behandeln und ein Rest zurückzugeben (Art. 365 Abs. 2 OR)."
+   }
+  ],
+  "weiterlesen": [
+   {
+    "url": "/ratgeber/steuerunterlagen-einsammeln/",
+    "titel": "Steuerunterlagen einsammeln",
+    "grund": "Unterlagen einfordern im Treuhandbüro, mit Vorlagen."
+   },
+   {
+    "url": "/ratgeber/jahresabschluss-unterlagen-checkliste/",
+    "titel": "Jahresabschluss: Unterlagen vom Kunden, Checkliste",
+    "grund": "Welche Unterlagen das Treuhandbüro für den Abschluss braucht."
+   },
+   {
+    "url": "/ratgeber/ndsg-kmu-checkliste/",
+    "titel": "nDSG für KMU: Checkliste",
+    "grund": "Die Pflichten aus dem Datenschutzgesetz im Überblick."
+   },
+   {
+    "url": "/branchen/treuhaender/",
+    "titel": "Treuhandbüros",
+    "grund": "Unterlagen von Mandantinnen und Mandanten einfordern, mit Liste der fehlenden Belege."
+   }
+  ],
+  "quellen": [
+   {
+    "titel": "Obligationenrecht (OR), SR 220, Art. 91, 365, 400, 958f",
+    "url": "https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de"
+   },
+   {
+    "titel": "Datenschutzgesetz (DSG), SR 235.1, Art. 5, 6, 8, 9, 19, 24",
+    "url": "https://www.fedlex.admin.ch/eli/cc/2022/491/de"
+   }
+  ],
+  "art": "ratgeber",
+  "geprueft": "2026-12-08",
+  "veroeffentlicht": "2026-12-08",
+  "aktualisiert": "2026-12-08"
  }
 ]

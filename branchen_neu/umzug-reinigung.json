@@ -1,0 +1,480 @@
+{
+ "aufbau": 2,
+ "paket": "anfragen",
+ "argument": {
+  "de": "als Ergänzung zu Ihrem Offertprogramm: Antwortentwurf in Minuten, Besichtigung durch die Kundschaft selbst gebucht und Nachfassen bei offenen Anfragen, jeweils als Entwurf zur Freigabe"
+ },
+ "rechner": {
+  "stunden_monat": 8,
+  "stundensatz": 60,
+  "taetigkeit": {
+   "de": "Umzugsanfragen beantworten, Besichtigungen abstimmen und offene Anfragen nachfassen",
+   "fr": "Répondre aux demandes de déménagement, convenir des visites et relancer les demandes en suspens",
+   "it": "Rispondere alle richieste di trasloco, concordare i sopralluoghi e sollecitare le richieste aperte",
+   "en": "Answering removal enquiries, arranging survey visits and following up open enquiries"
+  }
+ },
+ "icon": "<path d=\"M3 7h11v9H3z\"/><path d=\"M14 10h4l3 3v3h-7\"/><path d=\"M7 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4z\"/><path d=\"M17 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4z\"/>",
+ "aktualisiert": "2026-12-08",
+ "allgemein": {
+  "anf.org": {
+   "de": "Umzugsfirma",
+   "fr": "Entreprise de déménagement",
+   "it": "Ditta di traslochi",
+   "en": "Removal firm"
+  }
+ },
+ "meta": {
+  "de": {
+   "title": "Umzugsfirmen: Anfragen rasch beantworten | Meyssens",
+   "desc": "Antwortentwurf in Minuten auf Umzugs- und Reinigungsanfragen, Besichtigung selbst gebucht. Sie geben frei. Ab %(monat)s pro Monat. Jetzt ansehen."
+  },
+  "fr": {
+   "title": "Déménagement : répondre vite aux demandes | Meyssens",
+   "desc": "Brouillon de réponse en quelques minutes aux demandes de déménagement, visite réservée par le client. Vous validez. Dès %(monat)s par mois."
+  },
+  "it": {
+   "title": "Traslochi: rispondere presto alle richieste | Meyssens",
+   "desc": "Bozza di risposta in pochi minuti alle richieste di trasloco, sopralluogo prenotato dal cliente. Lei approva. Da %(monat)s al mese."
+  },
+  "en": {
+   "title": "Removal firms: reply to enquiries fast | Meyssens",
+   "desc": "Draft replies within minutes to removal and cleaning enquiries, survey visits booked by the customer. You approve. From %(monat)s per month."
+  }
+ },
+ "name": {
+  "de": "Umzug und Reinigung",
+  "fr": "Déménagement et nettoyage",
+  "it": "Traslochi e pulizie",
+  "en": "Removals and cleaning"
+ },
+ "chip": {
+  "de": "Für Umzugsfirmen mit Umzugsreinigung",
+  "fr": "Pour les entreprises de déménagement avec nettoyage de fin de bail",
+  "it": "Per ditte di traslochi con pulizia di fine locazione",
+  "en": "For removal firms with end-of-tenancy cleaning"
+ },
+ "h1": {
+  "de": "Jede Umzugsanfrage bekommt rasch eine Antwort, auch wenn Sie gerade auf einem Umzug sind.",
+  "fr": "Chaque demande de déménagement reçoit vite une réponse, même quand vous êtes en plein déménagement.",
+  "it": "Ogni richiesta di trasloco riceve presto una risposta, anche quando Lei è nel mezzo di un trasloco.",
+  "en": "Every removal enquiry gets a quick reply, even while you are out on a job."
+ },
+ "nutzen": {
+  "de": "Anfragen aus Formular und Postfach erhalten einen Antwortentwurf mit Ihren Rückfragen und freien Besichtigungsterminen; offene Anfragen werden nachgefasst. Sie geben jede Nachricht frei.",
+  "fr": "Les demandes du formulaire et de la boîte mail reçoivent un projet de réponse avec vos questions et des créneaux de visite libres ; les demandes en suspens sont relancées. Vous validez chaque message.",
+  "it": "Le richieste dal modulo e dalla casella e-mail ricevono una bozza di risposta con le sue domande e appuntamenti liberi per il sopralluogo; le richieste aperte vengono sollecitate. Lei approva ogni messaggio.",
+  "en": "Enquiries from the form and inbox get a draft reply with your questions and free survey slots; open enquiries are followed up. You approve every message."
+ },
+ "fluss": {
+  "aria": {
+   "de": "Beispiel mit erfundenen Daten: Eine Anfrage für einen Umzug mit Endreinigung kommt am Abend herein, der Antwortentwurf ist in Minuten bereit, Sie prüfen und geben frei, und die Kundin bucht die Besichtigung selbst.",
+   "fr": "Exemple avec des données fictives : une demande de déménagement avec nettoyage de fin de bail arrive le soir, le projet de réponse est prêt en quelques minutes, vous le relisez et le validez, et la cliente réserve elle-même la visite.",
+   "it": "Esempio con dati inventati: una richiesta di trasloco con pulizia finale arriva la sera, la bozza di risposta è pronta in pochi minuti, Lei la controlla e la approva, e la cliente prenota da sola il sopralluogo.",
+   "en": "Example with made-up data: an enquiry for a move with end-of-tenancy cleaning comes in during the evening, the draft reply is ready within minutes, you check and approve it, and the customer books the survey visit herself."
+  },
+  "schritte": [
+   {
+    "titel": {
+     "de": "Anfrage da",
+     "fr": "Demande reçue",
+     "it": "Richiesta arrivata",
+     "en": "Enquiry in"
+    },
+    "text": {
+     "de": "Andrea Muster, 3½ Zimmer, Umzug mit Endreinigung, 30. April",
+     "fr": "Andrea Muster, 3½ pièces, déménagement avec nettoyage, 30 avril",
+     "it": "Andrea Muster, 3½ locali, trasloco con pulizia finale, 30 aprile",
+     "en": "Andrea Muster, 3½ rooms, move with final cleaning, 30 April"
+    }
+   },
+   {
+    "titel": {
+     "de": "Entwurf bereit",
+     "fr": "Brouillon prêt",
+     "it": "Bozza pronta",
+     "en": "Draft ready"
+    },
+    "text": {
+     "de": "Rückfragen zu Etage und Lift, zwei Besichtigungstermine",
+     "fr": "Questions sur l'étage et l'ascenseur, deux créneaux de visite",
+     "it": "Domande su piano e ascensore, due date per il sopralluogo",
+     "en": "Questions about floor and lift, two survey slots"
+    }
+   },
+   {
+    "titel": {
+     "de": "Sie prüfen",
+     "fr": "Vous relisez",
+     "it": "Lei controlla",
+     "en": "You check"
+    },
+    "text": {
+     "de": "Ein Satz zur Wohnungsabgabe, dann ein Klick",
+     "fr": "Une phrase sur la remise du logement, puis un clic",
+     "it": "Una frase sulla riconsegna dell'appartamento, poi un clic",
+     "en": "Add a line about the handover, then one click"
+    }
+   },
+   {
+    "titel": {
+     "de": "Besichtigung gebucht",
+     "fr": "Visite réservée",
+     "it": "Sopralluogo prenotato",
+     "en": "Visit booked"
+    },
+    "text": {
+     "de": "Donnerstag, 17.30 Uhr: Besichtigung für die Offerte",
+     "fr": "Jeudi, 17 h 30 : visite pour l'offre",
+     "it": "Giovedì, ore 17.30: sopralluogo per l'offerta",
+     "en": "Thursday, 17.30: survey visit for the quote"
+    }
+   }
+  ]
+ },
+ "karten": [
+  {
+   "titel": {
+    "de": "Antwort, auch während der Arbeit",
+    "fr": "Une réponse, même pendant le travail",
+    "it": "Una risposta, anche durante il lavoro",
+    "en": "A reply, even while you work"
+   },
+   "text": {
+    "de": "Viele Anfragen kommen, während Sie auf einem Umzug sind. Ein Antwortentwurf liegt in Minuten bereit, Sie geben ihn frei, sobald Sie kurz Zeit haben.",
+    "fr": "Beaucoup de demandes arrivent pendant que vous êtes sur un déménagement. Un projet de réponse est prêt en quelques minutes ; vous le validez dès que vous avez un moment.",
+    "it": "Molte richieste arrivano mentre Lei è su un trasloco. Una bozza di risposta è pronta in pochi minuti; la approva appena ha un momento.",
+    "en": "Many enquiries arrive while you are on a move. A draft reply is ready within minutes, and you approve it as soon as you have a moment."
+   }
+  },
+  {
+   "titel": {
+    "de": "Die richtigen Rückfragen",
+    "fr": "Les bonnes questions",
+    "it": "Le domande giuste",
+    "en": "The right questions"
+   },
+   "text": {
+    "de": "Der Entwurf fragt nach, was Sie für die Offerte brauchen: Zimmerzahl, Etage, Lift, Datum und ob eine Reinigung dazukommt.",
+    "fr": "Le brouillon demande ce dont vous avez besoin pour l'offre : nombre de pièces, étage, ascenseur, date et si un nettoyage s'y ajoute.",
+    "it": "La bozza chiede ciò che Le serve per l'offerta: numero di locali, piano, ascensore, data e se si aggiunge una pulizia.",
+    "en": "The draft asks for what you need for the quote: number of rooms, floor, lift, date and whether cleaning is included."
+   }
+  },
+  {
+   "titel": {
+    "de": "Besichtigung ohne Telefonieren",
+    "fr": "Une visite sans téléphoner",
+    "it": "Sopralluogo senza telefonate",
+    "en": "Survey visits without phone calls"
+   },
+   "text": {
+    "de": "Die Kundschaft wählt einen freien Besichtigungstermin aus Ihrem Kalender. Bleibt eine Anfrage offen, liegt nach Ihren Tagen ein freundliches Nachfassen bereit.",
+    "fr": "Le client choisit un créneau de visite libre dans votre agenda. Si une demande reste en suspens, une relance aimable est prête après le nombre de jours que vous fixez.",
+    "it": "Il cliente sceglie un appuntamento libero per il sopralluogo nella sua agenda. Se una richiesta resta aperta, dopo i giorni che stabilisce Lei è pronto un cortese sollecito.",
+    "en": "The customer picks a free survey slot from your calendar. If an enquiry stays open, a friendly follow-up is ready after the number of days you set."
+   }
+  }
+ ],
+ "ablaeufe": [
+  {
+   "id": "anfragen",
+   "paket": true,
+   "titel": {
+    "de": "Umzugsanfrage: Antwort und Besichtigung",
+    "fr": "Demande de déménagement : réponse et visite",
+    "it": "Richiesta di trasloco: risposta e sopralluogo",
+    "en": "Removal enquiry: reply and survey visit"
+   },
+   "schritte": [
+    {
+     "de": "Anfragen aus Formular und Postfach an einem Ort",
+     "fr": "Demandes du formulaire et de la boîte mail au même endroit",
+     "it": "Richieste dal modulo e dalla casella e-mail in un unico posto",
+     "en": "Enquiries from the form and inbox in one place"
+    },
+    {
+     "de": "Antwortentwurf mit Rückfragen und freien Besichtigungsterminen",
+     "fr": "Projet de réponse avec questions et créneaux de visite libres",
+     "it": "Bozza di risposta con domande e appuntamenti liberi per il sopralluogo",
+     "en": "Draft reply with questions and free survey slots"
+    },
+    {
+     "de": "Sie prüfen, ergänzen und geben frei",
+     "fr": "Vous vérifiez, complétez et validez",
+     "it": "Lei verifica, completa e approva",
+     "en": "You check, add to it and approve"
+    },
+    {
+     "de": "Die Kundschaft bucht die Besichtigung selbst",
+     "fr": "Le client réserve lui-même la visite",
+     "it": "Il cliente prenota da solo il sopralluogo",
+     "en": "The customer books the survey visit"
+    }
+   ],
+   "beispiel": {
+    "de": "Anfrage von Andrea Muster am Montag um 19.12 Uhr, Entwurf um 19.15 Uhr bereit, Besichtigung am Donnerstag um 17.30 Uhr gebucht.",
+    "fr": "Demande d'Andrea Muster lundi à 19 h 12, brouillon prêt à 19 h 15, visite réservée jeudi à 17 h 30.",
+    "it": "Richiesta di Andrea Muster lunedì alle 19.12, bozza pronta alle 19.15, sopralluogo prenotato giovedì alle 17.30.",
+    "en": "Enquiry from Andrea Muster on Monday at 19.12, draft ready at 19.15, survey visit booked for Thursday at 17.30."
+   }
+  },
+  {
+   "id": "nachfassen",
+   "titel": {
+    "de": "Offene Anfragen nachfassen",
+    "fr": "Relancer les demandes en suspens",
+    "it": "Sollecitare le richieste aperte",
+    "en": "Following up open enquiries"
+   },
+   "schritte": [
+    {
+     "de": "Anfrage beantwortet, aber noch kein Termin gebucht",
+     "fr": "Demande traitée, mais pas encore de rendez-vous réservé",
+     "it": "Richiesta evasa, ma nessun appuntamento ancora prenotato",
+     "en": "Enquiry answered, but no appointment booked yet"
+    },
+    {
+     "de": "Nach den Tagen, die Sie festlegen, liegt ein Nachfassen bereit",
+     "fr": "Après le nombre de jours que vous fixez, une relance est prête",
+     "it": "Dopo i giorni che stabilisce Lei, è pronto un sollecito",
+     "en": "After the number of days you set, a follow-up is ready"
+    },
+    {
+     "de": "Sie passen den Text an und geben frei",
+     "fr": "Vous adaptez le texte et le validez",
+     "it": "Lei adatta il testo e lo approva",
+     "en": "You adjust the wording and approve it"
+    },
+    {
+     "de": "Bucht die Kundin oder antwortet sie, endet das Nachfassen",
+     "fr": "Si la cliente réserve ou répond, la relance s'arrête",
+     "it": "Se la cliente prenota o risponde, il sollecito si ferma",
+     "en": "If the customer books or replies, the follow-up stops"
+    }
+   ],
+   "beispiel": {
+    "de": "Anfrage der Beispiel AG für einen Büroumzug: Die Besichtigung ist nach 4 Tagen noch nicht gebucht, ein kurzes Nachfassen liegt bereit.",
+    "fr": "Demande d'Exemple SA pour un déménagement de bureaux : après 4 jours, la visite n'est pas encore réservée, une courte relance est prête.",
+    "it": "Richiesta di Esempio SA per un trasloco d'ufficio: dopo 4 giorni il sopralluogo non è ancora prenotato, è pronto un breve sollecito.",
+    "en": "Enquiry from Example Ltd for an office move: after 4 days the survey visit is still not booked, and a short follow-up is ready."
+   }
+  },
+  {
+   "id": "rueckfragen",
+   "titel": {
+    "de": "Rückfragen vor dem Umzugstag",
+    "fr": "Questions avant le jour du déménagement",
+    "it": "Domande prima del giorno del trasloco",
+    "en": "Questions before moving day"
+   },
+   "schritte": [
+    {
+     "de": "Die Kundin fragt per E-Mail nach Kartons oder dem Ablauf",
+     "fr": "La cliente demande par e-mail des cartons ou le déroulement",
+     "it": "La cliente chiede per e-mail scatoloni o lo svolgimento",
+     "en": "The customer asks by e-mail about boxes or the schedule"
+    },
+    {
+     "de": "Antwortentwurf aus Ihren Textbausteinen und den Angaben zum Auftrag",
+     "fr": "Projet de réponse à partir de vos modèles de texte et des données de la commande",
+     "it": "Bozza di risposta dai suoi testi standard e dai dati dell'incarico",
+     "en": "Draft reply from your standard texts and the job details"
+    },
+    {
+     "de": "Sie prüfen, ergänzen und geben frei",
+     "fr": "Vous vérifiez, complétez et validez",
+     "it": "Lei verifica, completa e approva",
+     "en": "You check, add to it and approve"
+    },
+    {
+     "de": "Die Antwort geht aus Ihrem Postfach hinaus",
+     "fr": "La réponse part de votre boîte mail",
+     "it": "La risposta parte dalla sua casella e-mail",
+     "en": "The reply goes out from your inbox"
+    }
+   ],
+   "beispiel": {
+    "de": "Andrea Muster fragt, ob Sie Kartons bringen: Der Entwurf nennt Anzahl und Liefertag aus Ihren Textbausteinen, Sie ergänzen das Datum.",
+    "fr": "Andrea Muster demande si vous apportez des cartons : le brouillon indique le nombre et le jour de livraison tirés de vos modèles, vous ajoutez la date.",
+    "it": "Andrea Muster chiede se porta degli scatoloni: la bozza indica numero e giorno di consegna dai suoi testi standard, Lei aggiunge la data.",
+    "en": "Andrea Muster asks whether you bring boxes: the draft gives the number and delivery day from your standard texts, and you add the date."
+   }
+  }
+ ],
+ "paket_leistungen": [
+  {
+   "titel": {
+    "de": "Anfragen sammeln",
+    "fr": "Regrouper les demandes",
+    "it": "Raccogliere le richieste",
+    "en": "Collect enquiries"
+   },
+   "text": {
+    "de": "Anfragen von Privaten und Firmen aus Formular und Postfach an einem Ort.",
+    "fr": "Les demandes de particuliers et d'entreprises, du formulaire et de la boîte mail, au même endroit.",
+    "it": "Le richieste di privati e aziende, dal modulo e dalla casella e-mail, in un unico posto.",
+    "en": "Enquiries from private customers and businesses from the form and inbox, in one place."
+   }
+  },
+  {
+   "titel": {
+    "de": "Antwort in Minuten",
+    "fr": "Réponse en quelques minutes",
+    "it": "Risposta in pochi minuti",
+    "en": "Reply within minutes"
+   },
+   "text": {
+    "de": "Entwurf mit Ihren Rückfragen für die Offerte und Ihren Textbausteinen, bereit zur Freigabe.",
+    "fr": "Brouillon avec vos questions pour l'offre et vos modèles de texte, prêt à valider.",
+    "it": "Bozza con le sue domande per l'offerta e i suoi testi standard, pronta da approvare.",
+    "en": "Draft with your questions for the quote and your standard texts, ready for approval."
+   }
+  },
+  {
+   "titel": {
+    "de": "Nachfassen",
+    "fr": "Relance",
+    "it": "Sollecito",
+    "en": "Follow-up"
+   },
+   "text": {
+    "de": "Freundliches Nachfassen bei offenen Anfragen nach Tagen, die Sie festlegen, als Entwurf.",
+    "fr": "Relance aimable des demandes en suspens après le nombre de jours que vous fixez, sous forme de brouillon.",
+    "it": "Cortese sollecito delle richieste aperte dopo i giorni che stabilisce Lei, come bozza.",
+    "en": "A friendly follow-up on open enquiries after the number of days you set, as a draft."
+   }
+  },
+  {
+   "titel": {
+    "de": "Terminbuchung",
+    "fr": "Prise de rendez-vous",
+    "it": "Prenotazione",
+    "en": "Booking"
+   },
+   "text": {
+    "de": "Die Kundschaft bucht die Besichtigung selbst, aus den freien Terminen in Ihrem Kalender.",
+    "fr": "Le client réserve lui-même la visite parmi les créneaux libres de votre agenda.",
+    "it": "Il cliente prenota da solo il sopralluogo, tra gli appuntamenti liberi della sua agenda.",
+    "en": "Customers book the survey visit themselves from the free slots in your calendar."
+   }
+  }
+ ],
+ "paket_titel": {
+  "de": "Das Paket für Ihre Umzugsfirma",
+  "fr": "Le forfait pour votre entreprise de déménagement",
+  "it": "Il pacchetto per la sua ditta di traslochi",
+  "en": "The package for your removal firm"
+ },
+ "paket_name": {
+  "de": "Anfragen",
+  "fr": "Demandes",
+  "it": "Richieste",
+  "en": "Enquiries"
+ },
+ "paket_link": {
+  "de": "Paket im Detail ansehen",
+  "fr": "Voir le forfait en détail (en allemand)",
+  "it": "Vedere il pacchetto in dettaglio (in tedesco)",
+  "en": "See the package in detail (in German)"
+ },
+ "kurzantwort": {
+  "de": "Eine Umzugsfirma kann mit Meyssens Anfragen für Umzug und Umzugsreinigung schneller beantworten: Aus Formular und Postfach entsteht in Minuten ein Antwortentwurf mit den Rückfragen für die Offerte und freien Besichtigungsterminen, die die Kundschaft selbst bucht. Offene Anfragen werden nach den Tagen, die Sie festlegen, nachgefasst. Jede Nachricht geben Sie frei; Offerte und Preis bestimmen Sie selbst.",
+  "fr": "Avec Meyssens, une entreprise de déménagement peut répondre plus vite aux demandes de déménagement et de nettoyage de fin de bail : à partir du formulaire et de la boîte mail, un projet de réponse est prêt en quelques minutes, avec les questions nécessaires pour l'offre et des créneaux de visite que le client réserve lui-même. Les demandes en suspens sont relancées après le nombre de jours que vous fixez. Vous validez chaque message ; l'offre et le prix, c'est vous qui les fixez.",
+  "it": "Con Meyssens una ditta di traslochi può rispondere più in fretta alle richieste di trasloco e di pulizia finale: dal modulo e dalla casella e-mail nasce in pochi minuti una bozza di risposta con le domande per l'offerta e appuntamenti liberi per il sopralluogo, che il cliente prenota da solo. Le richieste aperte vengono sollecitate dopo i giorni che stabilisce Lei. Ogni messaggio lo approva Lei; offerta e prezzo li stabilisce Lei.",
+  "en": "With Meyssens, a removal firm can answer enquiries for moves and end-of-tenancy cleaning faster: from the form and the inbox, a draft reply is ready within minutes, with the questions needed for the quote and free survey slots that the customer books. Open enquiries are followed up after the number of days you set. You approve every message; you set the quote and the price yourself."
+ },
+ "preis_text": {
+  "fr": "Forfait adapté « Demandes », en complément de votre logiciel d'offres : projet de réponse en quelques minutes, visite réservée par le client lui-même et relance des demandes en suspens, chaque fois sous forme de brouillon à valider. Dès %(monat)s par mois, résiliable chaque mois.",
+  "it": "Pacchetto adatto «Richieste», come complemento al suo programma per le offerte: bozza di risposta in pochi minuti, sopralluogo prenotato dal cliente stesso e sollecito delle richieste aperte, ogni volta come bozza da approvare. Da %(monat)s al mese, disdicibile ogni mese.",
+  "en": "Suitable package “Enquiries”, as an add-on to your quoting software: a draft reply within minutes, survey visits booked by the customer and follow-up on open enquiries, each as a draft for your approval. From %(monat)s per month, cancellable monthly."
+ },
+ "faq": [
+  {
+   "frage": {
+    "de": "Schreibt Meyssens die Offerte für den Umzug?",
+    "fr": "Meyssens rédige-t-il l'offre de déménagement ?",
+    "it": "Meyssens scrive l'offerta per il trasloco?",
+    "en": "Does Meyssens write the removal quote?"
+   },
+   "antwort": {
+    "de": "Nein. Der Entwurf sammelt die Angaben und schlägt einen Besichtigungstermin vor. Die Offerte und den Preis erstellen Sie wie bisher.",
+    "fr": "Non. Le brouillon rassemble les informations et propose un rendez-vous de visite. L'offre et le prix, vous les établissez comme jusqu'ici.",
+    "it": "No. La bozza raccoglie i dati e propone un appuntamento per il sopralluogo. Offerta e prezzo li prepara Lei come finora.",
+    "en": "No. The draft gathers the details and suggests a survey appointment. You prepare the quote and the price as before."
+   }
+  },
+  {
+   "frage": {
+    "de": "Woher kommen die freien Besichtigungstermine?",
+    "fr": "D'où viennent les créneaux de visite libres ?",
+    "it": "Da dove vengono gli appuntamenti liberi per il sopralluogo?",
+    "en": "Where do the free survey slots come from?"
+   },
+   "antwort": {
+    "de": "Aus Ihrem Kalender. Die Kundschaft sieht nur freie Zeiten, nicht Ihre Einträge.",
+    "fr": "De votre agenda. Le client ne voit que les créneaux libres, pas vos rendez-vous.",
+    "it": "Dalla sua agenda. Il cliente vede solo gli orari liberi, non i suoi impegni.",
+    "en": "From your calendar. Customers only see free times, not your entries."
+   }
+  },
+  {
+   "frage": {
+    "de": "Geht eine Nachricht ohne meine Freigabe hinaus?",
+    "fr": "Un message part-il sans ma validation ?",
+    "it": "Un messaggio parte senza la mia approvazione?",
+    "en": "Does a message go out without my approval?"
+   },
+   "antwort": {
+    "de": "Nein. Jede Nachricht liegt zuerst als Entwurf vor und geht erst nach Ihrer Freigabe hinaus, ausser Sie schalten den automatischen Versand ausdrücklich ein.",
+    "fr": "Non. Chaque message est d'abord un brouillon et ne part qu'après votre validation, sauf si vous activez expressément l'envoi automatique.",
+    "it": "No. Ogni messaggio è prima una bozza e parte solo dopo la sua approvazione, a meno che Lei non attivi espressamente l'invio automatico.",
+    "en": "No. Every message is a draft first and only goes out once you approve it, unless you expressly switch on automatic sending."
+   }
+  },
+  {
+   "frage": {
+    "de": "Was kostet die Automatisierung für eine Umzugsfirma?",
+    "fr": "Combien coûte l'automatisation pour une entreprise de déménagement ?",
+    "it": "Quanto costa l'automazione per una ditta di traslochi?",
+    "en": "What does automation cost for a removal firm?"
+   },
+   "antwort": {
+    "de": "Für diese Branche passt das Paket «Anfragen»: ab %(monat)s pro Monat, monatlich kündbar, ohne Einrichtungsgebühr. Antwortentwurf in Minuten, Besichtigung durch die Kundschaft selbst gebucht und Nachfassen bei offenen Anfragen, jeweils als Entwurf zur Freigabe. Alle Monatspreise stehen auf der Seite Preise.",
+    "fr": "Pour ce secteur, le forfait « Demandes » convient : dès %(monat)s par mois, résiliable chaque mois, sans frais de mise en place. Projet de réponse en quelques minutes, visite réservée par le client lui-même et relance des demandes en suspens, chaque fois en brouillon à valider. Tous les prix mensuels figurent sur la page Prix.",
+    "it": "Per questo settore è adatto il pacchetto «Richieste»: da %(monat)s al mese, disdicibile ogni mese, senza costi di configurazione. Bozza di risposta in pochi minuti, sopralluogo prenotato dal cliente stesso e sollecito delle richieste aperte, ogni volta come bozza da approvare. Tutti i prezzi mensili si trovano nella pagina Prezzi.",
+    "en": "For this industry the “Enquiries” package fits: from %(monat)s per month, cancellable monthly, with no setup fee. A draft reply within minutes, survey visits booked by the customer and follow-up on open enquiries, each as a draft for your approval. All monthly prices are on the Prices page."
+   }
+  },
+  {
+   "frage": {
+    "de": "Muss ich ein neues Programm einführen?",
+    "fr": "Dois-je introduire un nouveau logiciel ?",
+    "it": "Devo introdurre un nuovo programma?",
+    "en": "Do I have to introduce new software?"
+   },
+   "antwort": {
+    "de": "Nein. Sie arbeiten weiter mit Ihrem Postfach und Ihrer Agenda. Verbunden wird das Postfach über IMAP oder Microsoft 365.",
+    "fr": "Non. Vous continuez à travailler avec votre boîte mail et votre agenda. La boîte mail est connectée via IMAP ou Microsoft 365.",
+    "it": "No. Lei continua a lavorare con la sua casella e-mail e la sua agenda. La casella viene collegata tramite IMAP o Microsoft 365.",
+    "en": "No. You keep working with your inbox and calendar. The inbox is connected via IMAP or Microsoft 365."
+   }
+  }
+ ],
+ "weitere": [
+  "mail-assistent",
+  "website-chatbot"
+ ],
+ "weitere_namen": {
+  "mail-assistent": {
+   "fr": "Assistant e-mail",
+   "it": "Assistente e-mail",
+   "en": "E-mail assistant"
+  },
+  "website-chatbot": {
+   "fr": "Chatbot pour site web",
+   "it": "Chatbot per il sito",
+   "en": "Website chatbot"
+  }
+ }
+}

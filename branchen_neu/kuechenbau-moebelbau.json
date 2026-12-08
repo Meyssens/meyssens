@@ -1,0 +1,486 @@
+{
+ "aufbau": 2,
+ "paket": "offerten",
+ "argument": {
+  "de": "damit keine Offerte liegen bleibt: Offene Offerten im Blick, kurze Nachfrage nach Ihren Fristen, höchstens zweimal, jede als Entwurf zur Freigabe"
+ },
+ "rechner": {
+  "stunden_monat": 3,
+  "stundensatz": 80,
+  "taetigkeit": {
+   "de": "Offene Offerten im Blick behalten und nachfragen",
+   "fr": "Suivre les offres ouvertes et relancer",
+   "it": "Seguire le offerte aperte e sollecitare",
+   "en": "Keeping track of open quotes and following up"
+  }
+ },
+ "icon": "<rect x=\"3\" y=\"4\" width=\"18\" height=\"16\" rx=\"1\"/><path d=\"M3 10h18M12 10v10\"/><path d=\"M9 14v2M15 14v2M8 7h8\"/>",
+ "aktualisiert": "2026-12-08",
+ "allgemein": {
+  "b.anfrage.lead": {
+   "de": "Schreiben Sie uns, welches Programm Sie für Aufträge und Kunden nutzen und was Sie heute von Hand machen. Wir antworten per E-Mail mit einem Vorschlag. Die Anfrage ist unverbindlich.",
+   "fr": "Indiquez-nous le logiciel que vous utilisez pour les commandes et les clients, et ce que vous faites aujourd'hui à la main. Nous répondons par e-mail avec une proposition. La demande est sans engagement.",
+   "it": "Ci scriva quale programma usa per ordini e clienti e cosa fa oggi a mano. Rispondiamo per e-mail con una proposta. La richiesta è senza impegno.",
+   "en": "Tell us which software you use for jobs and customers and what you do by hand today. We reply by e-mail with a proposal. The enquiry is non-binding."
+  },
+  "anf.org": {
+   "de": "Küchen- oder Möbelbaubetrieb",
+   "fr": "Entreprise de cuisines ou de meubles",
+   "it": "Azienda di cucine o mobili",
+   "en": "Kitchen or furniture business"
+  }
+ },
+ "meta": {
+  "de": {
+   "title": "Küchen- und Möbelbau: Offerten nachfassen | Meyssens",
+   "desc": "Offene Offerten für Küchen und Möbel im Blick, Nachfragen als Entwurf zur Freigabe. Bald verfügbar, ab %(monat)s pro Monat. Jetzt vormerken."
+  },
+  "fr": {
+   "title": "Cuisines et meubles : relance des offres | Meyssens",
+   "desc": "Offres de cuisines et meubles sous contrôle, deux courtes relances au plus, en brouillon. Vous validez. Bientôt disponible, dès %(monat)s par mois."
+  },
+  "it": {
+   "title": "Cucine e mobili: sollecito delle offerte | Meyssens",
+   "desc": "Offerte aperte per cucine e mobili sott'occhio, al massimo due brevi solleciti in bozza. Lei approva. Presto disponibile, da %(monat)s al mese."
+  },
+  "en": {
+   "title": "Kitchen and furniture makers: quote follow-up | Meyssens",
+   "desc": "Open kitchen and furniture quotes in view, at most two short follow-ups as drafts. You approve. Available soon, from %(monat)s per month."
+  }
+ },
+ "name": {
+  "de": "Küchen- und Möbelbau",
+  "fr": "Cuisines et meubles sur mesure",
+  "it": "Cucine e mobili su misura",
+  "en": "Kitchen and furniture making"
+ },
+ "chip": {
+  "de": "Für Küchenbauer und Möbelschreinereien",
+  "fr": "Pour cuisinistes et fabricants de meubles",
+  "it": "Per costruttori di cucine e mobilifici",
+  "en": "For kitchen fitters and furniture makers"
+ },
+ "h1": {
+  "de": "Ihre Offerten für Küchen und Möbel bleiben nicht liegen, ohne dass Sie jeder einzelnen nachtelefonieren.",
+  "fr": "Vos offres de cuisines et de meubles ne restent pas en suspens, sans que vous deviez relancer chacune par téléphone.",
+  "it": "Le sue offerte per cucine e mobili non restano in sospeso, senza che Lei debba telefonare per ognuna.",
+  "en": "Your kitchen and furniture quotes don't get forgotten, without you phoning about every single one."
+ },
+ "nutzen": {
+  "de": "Offene Offerten bleiben im Blick: Nach Ihren Fristen liegt eine kurze Nachfrage als Entwurf bereit, höchstens zweimal. Der Baustein ist bald verfügbar; Sie geben jede Nachricht frei.",
+  "fr": "Les offres ouvertes restent sous contrôle : selon vos délais, une courte relance est prête en brouillon, deux fois au plus. Le module sera bientôt disponible ; vous validez chaque message.",
+  "it": "Le offerte aperte restano sott'occhio: secondo le sue scadenze è pronto un breve sollecito come bozza, al massimo due volte. Il modulo sarà presto disponibile; Lei approva ogni messaggio.",
+  "en": "Open quotes stay in view: on your schedule a short follow-up is ready as a draft, at most twice. The module is available soon; you approve every message."
+ },
+ "fluss": {
+  "aria": {
+   "de": "Beispiel mit erfundenen Daten: Eine Offerte für eine Küche ist seit 10 Tagen ohne Antwort, eine kurze Nachfrage wird als Entwurf vorbereitet, Sie prüfen und geben sie frei, und am Freitag ist ein Termin im Ausstellungsraum vereinbart.",
+   "fr": "Exemple avec des données fictives : une offre pour une cuisine est sans réponse depuis 10 jours, une courte relance est préparée comme brouillon, vous la relisez et la validez, et vendredi un rendez-vous à l'exposition est fixé.",
+   "it": "Esempio con dati inventati: un'offerta per una cucina è senza risposta da 10 giorni, un breve sollecito viene preparato come bozza, Lei lo controlla e lo approva, e venerdì è fissato un appuntamento in esposizione.",
+   "en": "Example with made-up data: a quote for a kitchen has had no reply for 10 days, a short follow-up is prepared as a draft, you check and approve it, and on Friday a showroom appointment is agreed."
+  },
+  "schritte": [
+   {
+    "titel": {
+     "de": "Offerte offen",
+     "fr": "Offre ouverte",
+     "it": "Offerta aperta",
+     "en": "Quote open"
+    },
+    "text": {
+     "de": "Familie Muster, Küche mit Kochinsel, Offerte 2027-033, CHF 28 400.00",
+     "fr": "Famille Muster, cuisine avec îlot, offre 2027-033, CHF 28 400.00",
+     "it": "Famiglia Muster, cucina con isola, offerta 2027-033, CHF 28 400.00",
+     "en": "Muster family, kitchen with island, quote 2027-033, CHF 28,400.00"
+    }
+   },
+   {
+    "titel": {
+     "de": "Nachfrage vorbereitet",
+     "fr": "Relance préparée",
+     "it": "Sollecito preparato",
+     "en": "Follow-up prepared"
+    },
+    "text": {
+     "de": "Seit 10 Tagen ohne Antwort: kurze Nachfrage als Entwurf",
+     "fr": "Sans réponse depuis 10 jours : courte relance en brouillon",
+     "it": "Senza risposta da 10 giorni: breve sollecito come bozza",
+     "en": "No reply for 10 days: short follow-up as a draft"
+    }
+   },
+   {
+    "titel": {
+     "de": "Sie prüfen",
+     "fr": "Vous relisez",
+     "it": "Lei controlla",
+     "en": "You check"
+    },
+    "text": {
+     "de": "Ein persönlicher Satz dazu, dann ein Klick",
+     "fr": "Une phrase personnelle en plus, puis un clic",
+     "it": "Una frase personale in più, poi un clic",
+     "en": "Add a personal line, then one click"
+    }
+   },
+   {
+    "titel": {
+     "de": "Antwort da",
+     "fr": "Réponse reçue",
+     "it": "Risposta arrivata",
+     "en": "Reply in"
+    },
+    "text": {
+     "de": "Freitag: Termin im Ausstellungsraum vereinbart, Nachfassen gestoppt",
+     "fr": "Vendredi : rendez-vous à l'exposition fixé, relances arrêtées",
+     "it": "Venerdì: appuntamento in esposizione fissato, solleciti fermati",
+     "en": "Friday: showroom appointment agreed, follow-ups stopped"
+    }
+   }
+  ]
+ },
+ "karten": [
+  {
+   "titel": {
+    "de": "Keine Offerte geht vergessen",
+    "fr": "Aucune offre n'est oubliée",
+    "it": "Nessuna offerta dimenticata",
+    "en": "No quote forgotten"
+   },
+   "text": {
+    "de": "Grosse Offerten brauchen oft Bedenkzeit. Offene Offerten bleiben im Blick, und nach Ihrer Frist liegt eine kurze Nachfrage bereit.",
+    "fr": "Les offres importantes demandent souvent un temps de réflexion. Les offres ouvertes restent sous contrôle et, après votre délai, une courte relance est prête.",
+    "it": "Le offerte importanti richiedono spesso tempo per decidere. Le offerte aperte restano sott'occhio e, dopo la sua scadenza, è pronto un breve sollecito.",
+    "en": "Large quotes often need time for thought. Open quotes stay in view, and after your deadline a short follow-up is ready."
+   }
+  },
+  {
+   "titel": {
+    "de": "Höchstens zweimal, nie aufdringlich",
+    "fr": "Deux fois au plus, jamais insistant",
+    "it": "Al massimo due volte, mai invadente",
+    "en": "Twice at most, never pushy"
+   },
+   "text": {
+    "de": "Sie legen fest, wann nachgefragt wird. Nach höchstens zwei Nachfragen ist Schluss, und jede geben Sie vorher frei.",
+    "fr": "Vous fixez quand relancer. Après deux relances au plus, c'est terminé, et vous validez chacune avant l'envoi.",
+    "it": "Lei stabilisce quando sollecitare. Dopo al massimo due solleciti ci si ferma, e ognuno lo approva Lei prima.",
+    "en": "You decide when to follow up. After two follow-ups at most it stops, and you approve each one beforehand."
+   }
+  },
+  {
+   "titel": {
+    "de": "Eine Antwort stoppt das Nachfassen",
+    "fr": "Une réponse arrête les relances",
+    "it": "Una risposta ferma i solleciti",
+    "en": "A reply stops the follow-ups"
+   },
+   "text": {
+    "de": "Kommt eine Antwort, ein Auftrag oder eine Absage, hört das Nachfassen auf. Die Rückmeldung wird bei der Offerte festgehalten.",
+    "fr": "En cas de réponse, de commande ou de refus, les relances s'arrêtent. Le retour est noté avec l'offre.",
+    "it": "Se arriva una risposta, un ordine o un rifiuto, i solleciti si fermano. Il riscontro viene annotato con l'offerta.",
+    "en": "If a reply, an order or a refusal comes in, the follow-ups stop. The response is recorded with the quote."
+   }
+  }
+ ],
+ "ablaeufe": [
+  {
+   "id": "offerten-nachfassen",
+   "paket": true,
+   "titel": {
+    "de": "Offerten freundlich nachfassen (bald)",
+    "fr": "Relancer aimablement les offres (bientôt)",
+    "it": "Sollecitare cortesemente le offerte (presto)",
+    "en": "Follow up on quotes politely (coming soon)"
+   },
+   "schritte": [
+    {
+     "de": "Offene Offerten aus dem Software-Export oder dem Postfach",
+     "fr": "Offres en suspens tirées de l'export du logiciel ou de la boîte mail",
+     "it": "Offerte aperte dall'esportazione del software o dalla casella e-mail",
+     "en": "Open quotes from a software export or the inbox"
+    },
+    {
+     "de": "Nach den Tagen, die Sie festlegen, eine kurze Nachfrage als Entwurf",
+     "fr": "Après le nombre de jours que vous fixez, une courte relance en brouillon",
+     "it": "Dopo i giorni che stabilisce Lei, un breve sollecito come bozza",
+     "en": "After the number of days you set, a short follow-up as a draft"
+    },
+    {
+     "de": "Sie prüfen den Text und geben frei, höchstens zweimal",
+     "fr": "Vous vérifiez le texte et validez, deux fois au plus",
+     "it": "Lei controlla il testo e approva, al massimo due volte",
+     "en": "You check the text and approve it, twice at most"
+    },
+    {
+     "de": "Bei Antwort, Auftrag oder Absage hört das Nachfassen auf",
+     "fr": "En cas de réponse, mandat ou refus, les relances s'arrêtent",
+     "it": "Con risposta, incarico o rifiuto i solleciti si fermano",
+     "en": "A reply, order or refusal stops the follow-ups"
+    }
+   ],
+   "beispiel": {
+    "de": "Offerte 2027-033 an Familie Muster für die Küche mit Kochinsel: nach 10 Tagen erste Nachfrage gesendet, am 13. Tag kommt die Zusage, die zweite Nachfrage entfällt.",
+    "fr": "Offre 2027-033 à la famille Muster pour la cuisine avec îlot : première relance envoyée après 10 jours, l'accord arrive le 13e jour, la deuxième relance est supprimée.",
+    "it": "Offerta 2027-033 alla famiglia Muster per la cucina con isola: primo sollecito inviato dopo 10 giorni, il 13° giorno arriva la conferma, il secondo sollecito decade.",
+    "en": "Quote 2027-033 to the Muster family for the kitchen with island: first follow-up sent after 10 days, acceptance arrives on day 13, the second follow-up is dropped."
+   }
+  },
+  {
+   "id": "anfragen",
+   "titel": {
+    "de": "Anfragen rasch beantworten",
+    "fr": "Répondre rapidement aux demandes",
+    "it": "Rispondere rapidamente alle richieste",
+    "en": "Answer enquiries quickly"
+   },
+   "schritte": [
+    {
+     "de": "Eine Anfrage kommt ins verbundene Postfach",
+     "fr": "Une demande arrive dans la boîte mail connectée",
+     "it": "Una richiesta arriva nella casella e-mail collegata",
+     "en": "An enquiry arrives in the connected mailbox"
+    },
+    {
+     "de": "In wenigen Minuten liegt ein Antwortentwurf bereit",
+     "fr": "En quelques minutes, un projet de réponse est prêt",
+     "it": "In pochi minuti è pronta una bozza di risposta",
+     "en": "Within minutes a draft reply is ready"
+    },
+    {
+     "de": "Sie ergänzen Termin oder Rückfragen und senden ab",
+     "fr": "Vous complétez la date ou les questions et envoyez",
+     "it": "Lei completa appuntamento o domande e invia",
+     "en": "You add an appointment or questions and send it"
+    },
+    {
+     "de": "Ohne Rückmeldung folgt eine Nachfrage als Entwurf",
+     "fr": "Sans réponse, une relance suit en brouillon",
+     "it": "Senza risposta segue un sollecito come bozza",
+     "en": "With no reply, a follow-up comes as a draft"
+    }
+   ],
+   "beispiel": {
+    "de": "Anfrage «Einbauschrank im Dachzimmer»: Antwortentwurf mit Rückfrage zu den Massen und Terminvorschlag für das Aufmass nach 5 Minuten, von Ihnen ergänzt und gesendet.",
+    "fr": "Demande « armoire encastrée sous les combles » : projet de réponse avec question sur les dimensions et proposition de date pour le relevé après 5 minutes, complété et envoyé par vous.",
+    "it": "Richiesta «armadio a muro in mansarda»: bozza di risposta con domanda sulle misure e proposta di data per il rilievo dopo 5 minuti, completata e inviata da Lei.",
+    "en": "Enquiry “built-in wardrobe in the attic room”: draft reply asking for dimensions and suggesting a date for measuring after 5 minutes, completed and sent by you."
+   }
+  },
+  {
+   "id": "mahnwesen",
+   "titel": {
+    "de": "Offene Rechnungen: Erinnerung, Mahnung, Abgleich",
+    "fr": "Factures ouvertes : rappel, relance, rapprochement",
+    "it": "Fatture aperte: promemoria, sollecito, abbinamento",
+    "en": "Open invoices: reminder, dunning, matching"
+   },
+   "schritte": [
+    {
+     "de": "QR-Rechnung für Ihre Arbeiten, aus Ihrer Software oder neu erstellt",
+     "fr": "Facture QR pour vos travaux, depuis votre logiciel ou nouvelle",
+     "it": "Fattura QR per i suoi lavori, dal suo software o creata da zero",
+     "en": "QR-bill for your work, from your software or newly created"
+    },
+    {
+     "de": "Nach Fristablauf Erinnerung, später Mahnung nach Ihren Stufen",
+     "fr": "Après l'échéance, rappel, puis relance selon vos niveaux",
+     "it": "Dopo la scadenza promemoria, poi sollecito secondo i suoi livelli",
+     "en": "After the deadline a reminder, later dunning by your stages"
+    },
+    {
+     "de": "Sie prüfen jeden Entwurf, passen ihn an und geben frei",
+     "fr": "Vous relisez chaque brouillon, l'adaptez et le validez",
+     "it": "Lei controlla ogni bozza, la adatta e la approva",
+     "en": "You check each draft, adjust it and approve it"
+    },
+    {
+     "de": "Zahlung aus dem E-Banking zugeordnet, Mahnlauf gestoppt",
+     "fr": "Paiement de l'e-banking attribué, relances arrêtées",
+     "it": "Pagamento dall'e-banking abbinato, solleciti fermati",
+     "en": "Payment from e-banking matched, reminders stopped"
+    }
+   ],
+   "beispiel": {
+    "de": "Schlussrechnung 2027-019 an die Muster GmbH für eine Büroeinrichtung, CHF 12 600.00: Erinnerung am 12. Tag freigegeben, Zahlung eine Woche später abgeglichen.",
+    "fr": "Facture finale 2027-019 à Muster SA pour un aménagement de bureau, CHF 12 600.00 : rappel validé le 12e jour, paiement rapproché une semaine plus tard.",
+    "it": "Fattura finale 2027-019 a Muster SA per un arredamento d'ufficio, CHF 12 600.00: promemoria approvato il 12° giorno, pagamento abbinato una settimana dopo.",
+    "en": "Final invoice 2027-019 to Muster Ltd for office furniture, CHF 12,600.00: reminder approved on day 12, payment matched a week later."
+   }
+  }
+ ],
+ "paket_leistungen": [
+  {
+   "titel": {
+    "de": "Offene Offerten",
+    "fr": "Offres ouvertes",
+    "it": "Offerte aperte",
+    "en": "Open quotes"
+   },
+   "text": {
+    "de": "Aus dem Software-Export oder dem Postfach, mit Datum und Betrag.",
+    "fr": "Depuis l'export du logiciel ou la boîte mail, avec date et montant.",
+    "it": "Dall'esportazione del software o dalla casella di posta, con data e importo.",
+    "en": "From your software export or mailbox, with date and amount."
+   }
+  },
+  {
+   "titel": {
+    "de": "Fristen nach Ihrer Wahl",
+    "fr": "Délais à votre choix",
+    "it": "Scadenze a sua scelta",
+    "en": "Your own schedule"
+   },
+   "text": {
+    "de": "Sie legen fest, nach wie vielen Tagen nachgefragt wird.",
+    "fr": "Vous fixez après combien de jours une relance est faite.",
+    "it": "Lei stabilisce dopo quanti giorni sollecitare.",
+    "en": "You decide after how many days to follow up."
+   }
+  },
+  {
+   "titel": {
+    "de": "Entwurf zur Freigabe",
+    "fr": "Brouillon à valider",
+    "it": "Bozza da approvare",
+    "en": "Draft for approval"
+   },
+   "text": {
+    "de": "Höchstens zwei kurze Nachfragen, jede geben Sie frei.",
+    "fr": "Deux courtes relances au plus, vous validez chacune.",
+    "it": "Al massimo due brevi solleciti, ognuno lo approva Lei.",
+    "en": "At most two short follow-ups, you approve each one."
+   }
+  },
+  {
+   "titel": {
+    "de": "Stopp bei Antwort",
+    "fr": "Arrêt en cas de réponse",
+    "it": "Stop alla risposta",
+    "en": "Stops on reply"
+   },
+   "text": {
+    "de": "Bei Antwort, Auftrag oder Absage hört das Nachfassen auf.",
+    "fr": "En cas de réponse, de mandat ou de refus, la relance s'arrête.",
+    "it": "In caso di risposta, mandato o rifiuto il sollecito si ferma.",
+    "en": "When there is a reply, a contract or a refusal, the follow-up stops."
+   }
+  }
+ ],
+ "paket_titel": {
+  "de": "Das Paket für Ihren Küchen- und Möbelbau",
+  "fr": "Le forfait pour vos cuisines et meubles",
+  "it": "Il pacchetto per le sue cucine e i suoi mobili",
+  "en": "The package for your kitchen and furniture business"
+ },
+ "paket_name": {
+  "de": "Offerten nachfassen",
+  "fr": "Relance des offres",
+  "it": "Sollecito delle offerte",
+  "en": "Quote follow-up"
+ },
+ "paket_link": {
+  "de": "Paket im Detail ansehen",
+  "fr": "Voir le forfait en détail (en allemand)",
+  "it": "Vedere il pacchetto in dettaglio (in tedesco)",
+  "en": "See the package in detail (in German)"
+ },
+ "kurzantwort": {
+  "de": "Ein Küchen- oder Möbelbauer kann mit Meyssens bald offene Offerten nachfassen lassen: Nach Ihren Fristen entstehen höchstens zwei kurze Nachfragen als Entwurf, eine Antwort stoppt das Nachfassen. Antworten auf neue Anfragen und das Mahnwesen für offene Rechnungen sind schon verfügbar. Jeden Entwurf prüfen Sie und geben ihn selbst frei.",
+  "fr": "Avec Meyssens, un cuisiniste ou un fabricant de meubles pourra bientôt faire relancer ses offres ouvertes : selon vos délais, deux courtes relances au plus sont préparées comme brouillons, et une réponse arrête les relances. Les réponses aux nouvelles demandes et la gestion des rappels pour les factures ouvertes sont déjà disponibles. Vous relisez et validez vous-même chaque brouillon.",
+  "it": "Con Meyssens un costruttore di cucine o di mobili potrà presto far sollecitare le offerte aperte: secondo le sue scadenze nascono al massimo due brevi solleciti come bozza, e una risposta ferma i solleciti. Le risposte alle nuove richieste e la gestione dei solleciti per le fatture aperte sono già disponibili. Ogni bozza la controlla e la approva Lei.",
+  "en": "With Meyssens, a kitchen or furniture maker will soon be able to have open quotes followed up: on your schedule, at most two short follow-ups are prepared as drafts, and a reply stops them. Answering new enquiries and payment reminders for open invoices are already available. You check and approve every draft yourself."
+ },
+ "preis_text": {
+  "fr": "Forfait adapté « Relance des offres », pour qu'aucune offre ne reste en suspens : les offres ouvertes sous contrôle, une courte relance selon vos délais, deux fois au plus, chacune sous forme de brouillon à valider. Bientôt disponible, dès %(monat)s par mois, résiliable chaque mois.",
+  "it": "Pacchetto adatto «Sollecito delle offerte», perché nessuna offerta resti in sospeso: offerte aperte sott'occhio, un breve sollecito secondo le sue scadenze, al massimo due volte, ognuno come bozza da approvare. Presto disponibile, da %(monat)s al mese, disdicibile ogni mese.",
+  "en": "Suitable package “Quote follow-up”, so that no quote is left lying: open quotes in view, a short follow-up on your schedule, at most twice, each as a draft for approval. Available soon, from %(monat)s per month, cancellable monthly."
+ },
+ "faq": [
+  {
+   "frage": {
+    "de": "Geht eine Nachfrage ohne meine Freigabe hinaus?",
+    "fr": "Une relance part-elle sans ma validation ?",
+    "it": "Un sollecito parte senza la mia approvazione?",
+    "en": "Does a follow-up go out without my approval?"
+   },
+   "antwort": {
+    "de": "Nein. Jede Nachfrage liegt zuerst als Entwurf vor. Automatisch versendet wird nur, wenn Sie das ausdrücklich einschalten.",
+    "fr": "Non. Chaque relance est d'abord prête sous forme de brouillon. L'envoi automatique n'a lieu que si vous l'activez expressément.",
+    "it": "No. Ogni sollecito è prima pronto come bozza. L'invio automatico avviene solo se Lei lo attiva espressamente.",
+    "en": "No. Every follow-up is a draft first. Automatic sending only happens if you explicitly switch it on."
+   }
+  },
+  {
+   "frage": {
+    "de": "Woher kommen die offenen Offerten?",
+    "fr": "D'où viennent les offres ouvertes ?",
+    "it": "Da dove arrivano le offerte aperte?",
+    "en": "Where do the open quotes come from?"
+   },
+   "antwort": {
+    "de": "Aus einem Export Ihrer Branchensoftware, zum Beispiel als CSV-Datei, oder aus dem verbundenen Postfach, jeweils mit Datum und Betrag.",
+    "fr": "D'un export de votre logiciel de branche, par exemple en fichier CSV, ou de la boîte mail connectée, avec date et montant.",
+    "it": "Da un'esportazione del suo software di settore, per esempio come file CSV, o dalla casella e-mail collegata, con data e importo.",
+    "en": "From an export of your industry software, for example as a CSV file, or from the connected mailbox, each with date and amount."
+   }
+  },
+  {
+   "frage": {
+    "de": "Wie oft wird nachgefasst?",
+    "fr": "Combien de relances y a-t-il ?",
+    "it": "Quante volte si sollecita?",
+    "en": "How often is there a follow-up?"
+   },
+   "antwort": {
+    "de": "Höchstens zweimal, nach den Fristen, die Sie festlegen. Bei Antwort, Auftrag oder Absage hört das Nachfassen auf.",
+    "fr": "Deux fois au plus, selon les délais que vous fixez. En cas de réponse, de commande ou de refus, les relances s'arrêtent.",
+    "it": "Al massimo due volte, secondo le scadenze che stabilisce Lei. Con risposta, ordine o rifiuto i solleciti si fermano.",
+    "en": "Twice at most, on the schedule you set. A reply, order or refusal stops the follow-ups."
+   }
+  },
+  {
+   "frage": {
+    "de": "Kann ich auch offene Rechnungen mahnen?",
+    "fr": "Puis-je aussi relancer les factures ouvertes ?",
+    "it": "Posso anche sollecitare le fatture aperte?",
+    "en": "Can I also chase open invoices?"
+   },
+   "antwort": {
+    "de": "Ja, mit dem Baustein «Mahnwesen»: Erinnerungen und Mahnungen entstehen als Entwurf, Zahlungen aus dem E-Banking werden den Rechnungen zugeordnet.",
+    "fr": "Oui, avec le module « Gestion des rappels » : rappels et relances sont préparés comme brouillons, les paiements de l'e-banking sont attribués aux factures.",
+    "it": "Sì, con il modulo «Gestione dei solleciti»: promemoria e solleciti nascono come bozza, i pagamenti dall'e-banking vengono abbinati alle fatture.",
+    "en": "Yes, with the “Payment reminders” module: reminders and dunning letters are prepared as drafts, and payments from e-banking are matched to the invoices."
+   }
+  },
+  {
+   "frage": {
+    "de": "Was kostet das Nachfassen von Offerten für einen Küchen- oder Möbelbauer?",
+    "fr": "Combien coûte la relance des offres pour un cuisiniste ou un fabricant de meubles ?",
+    "it": "Quanto costa il sollecito delle offerte per un costruttore di cucine o di mobili?",
+    "en": "What does quote follow-up cost for a kitchen or furniture maker?"
+   },
+   "antwort": {
+    "de": "Für diese Branche passt das Paket «Offerten nachfassen»: bald verfügbar, ab %(monat)s pro Monat, monatlich kündbar, ohne Einrichtungsgebühr. Offene Offerten bleiben im Blick, höchstens zwei kurze Nachfragen, jede als Entwurf zur Freigabe. Alle Monatspreise stehen auf der Seite Preise.",
+    "fr": "Pour ce secteur, le forfait « Relance des offres » convient : bientôt disponible, dès %(monat)s par mois, résiliable chaque mois, sans frais de mise en place. Les offres ouvertes restent sous contrôle, deux courtes relances au plus, chacune en brouillon à valider. Tous les prix mensuels figurent sur la page Prix.",
+    "it": "Per questo settore è adatto il pacchetto «Sollecito delle offerte»: presto disponibile, da %(monat)s al mese, disdicibile ogni mese, senza costi di configurazione. Le offerte aperte restano sott'occhio, al massimo due brevi solleciti, ognuno come bozza da approvare. Tutti i prezzi mensili si trovano nella pagina Prezzi.",
+    "en": "For this industry the “Quote follow-up” package fits: available soon, from %(monat)s per month, cancellable monthly, with no setup fee. Open quotes stay in view, at most two short follow-ups, each as a draft for approval. All monthly prices are on the Prices page."
+   }
+  }
+ ],
+ "weitere": [
+  "mail-assistent",
+  "website-chatbot"
+ ],
+ "weitere_namen": {
+  "mail-assistent": {
+   "fr": "Assistant e-mail",
+   "it": "Assistente e-mail",
+   "en": "E-mail assistant"
+  },
+  "website-chatbot": {
+   "fr": "Chatbot pour site web",
+   "it": "Chatbot per il sito",
+   "en": "Website chatbot"
+  }
+ }
+}
