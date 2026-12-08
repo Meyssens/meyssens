@@ -127,7 +127,7 @@ AGB_MD = """## 1. Anbieter und Geltung
 
 3.3 **Verfügbarkeit:** Meyssens bemüht sich um eine Verfügbarkeit von 99 % im Monatsmittel, ohne angekündigte Wartungsfenster.
 
-3.4 **Support** läuft per Mail an support@meyssens.ch. Antwort in der Regel innert eines Werktags. Es gibt keinen Telefonsupport.
+3.4 **Support:** Antwort per Mail an support@meyssens.ch innert 1 Werktag, persönlicher Ansprechpartner, Einrichtung innert 5 Werktagen. Gespräche per Video oder Telefon ab 5. Januar 2027 nach Vereinbarung.
 
 ## 4. Pflichten der Kundschaft
 
@@ -139,9 +139,11 @@ AGB_MD = """## 1. Anbieter und Geltung
 
 ## 5. Preise und Zahlung
 
-5.1 Die Preise sind Monatspreise in CHF. Meyssens ist nicht MWST-pflichtig. {mwst_klausel} Es gibt keine Einrichtungsgebühr.
+5.1 Die Preise sind Endpreise in CHF pro Monat (bei Jahreszahlung pro Jahr). Meyssens ist nicht MWST-pflichtig; es wird keine MWST verrechnet. Eine Einrichtungsgebühr fällt nur an, wenn «Einrichtung durch uns» bestellt wird.
 
-5.2 Die Zahlung erfolgt monatlich im Voraus per Karte oder auf Monatsrechnung, zahlbar innert 10 Tagen.
+5.1a {mwst_klausel} Meyssens kündigt dies mindestens 30 Tage im Voraus per Mail an; die Kundschaft kann bis zum Inkrafttreten auf Ende der bezahlten Periode kündigen.
+
+5.2 Die Zahlung erfolgt im Voraus per Karte oder auf Rechnung mit QR-Code, zahlbar innert 30 Tagen.
 
 5.3 **Erweiterungen** gelten sofort und werden anteilig verrechnet. **Reduktionen** gelten ab der nächsten Periode.
 

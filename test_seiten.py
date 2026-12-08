@@ -1112,6 +1112,10 @@ for url, text in list((u, t) for u, (t, _) in seiten.items()) + list(sprachseite
     m = RECHTSFORM.search(text)
     if m:
         fehler.append("%s: Rechtsformwort «%s»" % (url, m.group(0)))
+    # Supportzusage (E-59): Video/Telefon ab 5.1.2027, nie «kein Telefonsupport»
+    m = re.search(r"keinen? Telefonsupport|pas de support téléphonique|nessun supporto telefonico|no phone support", text, re.I)
+    if m:
+        fehler.append("%s: widerspricht Supportzusage «%s»" % (url, m.group(0)))
 if "Turnhallenstrasse 13" not in seiten["/"][0] or "4460 Gelterkinden" not in (ROOT / "llms.txt").read_text(encoding="utf-8"):
     fehler.append("Neue Adresse fehlt im Impressum oder in llms.txt")
 # Weiterleitungen: noindex, Ziel vorhanden, nicht in der Sitemap
