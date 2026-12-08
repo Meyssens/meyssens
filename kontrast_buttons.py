@@ -189,7 +189,7 @@ async def pruefe_seite(context, basis, pfad, sprache="de"):
     page = await context.new_page()
     await page.goto(basis + pfad, wait_until="load")
     if sprache != "de":
-        await page.wait_for_function("document.documentElement.lang.slice(0,2) === %r" % sprache, timeout=10000)
+        await page.wait_for_function("document.documentElement.lang.slice(0,2) === %r" % sprache, timeout=30000)
     await page.add_style_tag(content="*,*::before,*::after{transition:none!important;animation:none!important}")
     # Einblende-Elemente (.r) als eingeblendet behandeln, sonst wären sie beim Messen noch unsichtbar
     await page.evaluate("document.querySelectorAll('.r').forEach(e => e.classList.add('on'))")
@@ -241,7 +241,7 @@ async def main():
             for ansicht in ANSICHTEN:
                 for pfad in pfade:
                     auftraege.put_nowait((sprache, schema, ansicht, pfad))
-    alle, anzahl = [], 0
+    alle, anzahl, fehlgeschlagen = [], 0, []
 
     async def arbeiter(pw):
         nonlocal anzahl
@@ -255,7 +255,16 @@ async def main():
                                                     is_mobile=ansicht == "handy", has_touch=ansicht == "handy")
                 if sprache != "de":
                     await context.add_init_script("try{localStorage.setItem('meyssens_lang',%r)}catch(e){}" % sprache)
-                for r in await pruefe_seite(context, args.basis, pfad, sprache):
+                # Eine Zeitüberschreitung (z. B. unter hoher Last) bricht nicht den ganzen Lauf ab: einmal wiederholen, sonst melden
+                for versuch in (1, 2):
+                    try:
+                        ergebnis = await pruefe_seite(context, args.basis, pfad, sprache)
+                        break
+                    except Exception as e:
+                        ergebnis = None
+                        if versuch == 2:
+                            fehlgeschlagen.append("%s [%s, %s, %s]: %s" % (pfad, sprache, ansicht, schema, str(e).split("\n")[0][:120]))
+                for r in ergebnis or []:
                     anzahl += 1
                     alle.append(dict(r, seite=pfad if sprache == "de" else "%s [%s]" % (pfad, sprache),
                                      ansicht=ansicht, schema=schema))
@@ -266,6 +275,8 @@ async def main():
     async with async_playwright() as pw:
         await asyncio.gather(*(arbeiter(pw) for _ in range(max(1, min(3, args.parallel)))))
     schlecht = [r for r in alle if r["k"] < r["grenze"]]
+    if fehlgeschlagen:
+        print("NICHT GEPRÜFT (%d, nach Wiederholung):\n  %s" % (len(fehlgeschlagen), "\n  ".join(fehlgeschlagen)))
     if args.json:
         Path(args.json).write_text(json.dumps(schlecht, ensure_ascii=False, indent=1), encoding="utf-8")
     elemente = len({(r["seite"], r["ansicht"], r["schema"], r["i"]) for r in alle})

@@ -989,7 +989,8 @@ ALT_BEGRIFF = re.compile(r"Mindestlaufzeit|Testlauf|\bkostenlos\w*|\bgratis\b|\b
 STANDORT = re.compile(r"in der Schweiz gehostet|gehostet in der Schweiz|Hosting in der Schweiz|Hosting in Zürich|Rechenzentrum|Datenhaltung in der Schweiz|"
                       r"Server in der Schweiz|Daten in der Schweiz|hébergement en Suisse|hébergé en Suisse|hosting in Svizzera|hosted in Switzerland", re.I)
 # Einzige Ausnahme Standort: Datenschutzerklärung der Website zur Besucherstatistik (eigene VM, Rechtsangabe zur Website selbst)
-STANDORT_ERLAUBT = ("virtuelle Maschine bei Google Cloud im Rechenzentrum Zürich", "machine virtuelle", "macchina virtuale", "virtual machine")
+STANDORT_ERLAUBT = ("virtuelle Maschine bei Google Cloud im Rechenzentrum Zürich", "Verlust des ganzen Rechenzentrums",  # AVV 5: Grenze der Sicherungen, kein Ort (E-84)
+                    "machine virtuelle", "macchina virtuale", "virtual machine")
 STANDORT_ORDNER_AUS = ("/ratgeber/",)  # Ratgeber: Rat an Leser («Prüfen Sie, wo die Daten gehostet werden»), keine Aussage über uns
 
 
@@ -1087,8 +1088,10 @@ for url in ["/hilfe/", "/hilfe/konto/", "/hilfe/zahlung/", "/hilfe/kuendigung/",
     t_ = seiten.get(url, ("",))[0]
     if 'name="robots" content="noindex' not in t_ or "<loc>https://meyssens.ch%s</loc>" % url in sitemap:
         fehler.append("%s: fehlt, nicht noindex oder in der Sitemap" % url)
-    if url in ("/agb/", "/datenschutz/", "/avv/") and "Entwurf, nicht in Kraft" not in t_:
-        fehler.append("%s: Hinweis «Entwurf, nicht in Kraft» fehlt" % url)
+    # Vor dem Livegang (saas_status.json recht_freigegeben=false): Hinweis «noch nicht in Kraft» (E-84, vorher «Entwurf, nicht in Kraft»)
+    if url in ("/agb/", "/datenschutz/", "/avv/") and not json.loads((ROOT / "saas_status.json").read_text(encoding="utf-8"))["recht_freigegeben"] \
+            and "noch nicht in Kraft" not in t_:
+        fehler.append("%s: Hinweis «noch nicht in Kraft» fehlt" % url)
 # Sprachfassungen /fr/, /it/, /en/ (07.12.2026): Sprache, canonical, hreflang auf alle Varianten, Titel/Beschreibung,
 # keine Angebotswörter, interne Links gültig, in der Sitemap; jede deutsche Seite mit Sprachwahl hat drei Fassungen
 HREF_SPRACHE = {"fr": "fr-CH", "it": "it-CH", "en": "en"}
@@ -1248,6 +1251,28 @@ for datei in sorted((ROOT / "assets").glob("*-sprachen.js")):
         wert = m.group(1) or m.group(2) or m.group(3) or ""
         angebot_pruefen("assets/" + datei.name, html.unescape(re.sub(r"<[^>]+>", " ", wert.replace('\\"', '"'))))
 angebot_pruefen("llms.txt", (ROOT / "llms.txt").read_text(encoding="utf-8"))
+
+# E-84 (Rechtsprüfung 08.12.2026): keine unbelegten Aussagen, Anbieterangabe, feste Fassungsadressen
+E84_VERBOTEN = [(r"Fristenwache[^.<]{0,80}(kommt bald|bald dazu|kommt bald dazu)", "Fristenwache «kommt bald»"),
+                (r"in Deutschland offen|Schweiz und (in )?Deutschland", "Angebot für Deutschland"),
+                (r"Die KI erkennt, worum es geht", "KI-Aussage /automatisierung/ ohne «geplant»"),
+                (r"Auf Wunsch fasst eine KI", "KI-Aussage /gemeinden/ ohne «geplant»"),
+                (r"anwaltlich geprüft", "«anwaltlich geprüft»"),
+                (r"Eingetragen im Kanton", "Handelsregister-Eintrag (nicht eingetragen)"),
+                (r"zweiten Standort|höchstens 12 Monate", "alter Rechtsentwurf")]
+for _url, (_text, _d) in seiten.items():
+    for _muster, _was in E84_VERBOTEN:
+        if re.search(_muster, _text):
+            fehler.append("%s: %s (E-84)" % (_url, _was))
+    if 'id="impressum-modal"' in _text and "Lionel Nickelsen, Geschäftsbezeichnung «Meyssens»" not in _text:
+        fehler.append("%s: Impressum ohne Anbieterangabe «Lionel Nickelsen, Geschäftsbezeichnung «Meyssens»» (E-84)" % _url)
+for _name, _pfad in (("AGB", "agb"), ("AVV", "avv")):
+    for _ablage in sorted((ROOT / "recht_fassungen").glob(_name + "_*.md")):
+        _f = _ablage.stem.split("_", 1)[1]
+        if not (ROOT / _pfad / _f / "index.html").exists():
+            fehler.append("/%s/%s/ fehlt (feste Adresse der Fassung, E-84)" % (_pfad, _f))
+if "/automatisierung/buchhaltung/" in seiten and '"@type": "Service"' in seiten["/automatisierung/buchhaltung/"][0]:
+    fehler.append("/automatisierung/buchhaltung/: als Leistung (Service) ausgezeichnet (E-84)")
 
 # E-81 (Entscheid Lionel 08.12.2026): einzige Kontaktadresse ist info@meyssens.ch, überall (Seiten, Skripte, JSON-LD, llms.txt)
 for datei in sorted(ROOT.rglob("*")):

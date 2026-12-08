@@ -2118,11 +2118,16 @@ def loesung_inhalt(x, schnipsel, info):
     buehne = teil(schnipsel, "buehne-" + b["buehne"])
     if not buehne:
         raise SystemExit("ablaeufe.html: buehne-%s fehlt (%s)" % (b["buehne"], x["pfad"]))
+    # Info-Seite («info_hinweis», E-84): keine Leistung von Meyssens, deshalb kein Gesprächs-Link und kein Service im JSON-LD
+    if x.get("info_hinweis"):
+        teile.insert(0, '<section id="hinweis">\n  <div class="artikel-text r">\n    <div class="note">%s</div>\n  </div>\n</section>\n'
+                     % html.escape(x["info_hinweis"]))
+    aktion = ("" if x.get("info_hinweis") else
+              '  <p class="u-hinweis r"><a href="#kontakt" data-thema="%s">Unverbindliches Mail- oder Chat-Gespräch anfragen %s</a></p>\n'
+              % (html.escape(x["thema"]), PFEIL))
     teile.append(kopf_mitte("beispiel", "Beispiel", b["h2"], b["lead"]) +
-                 '  <div class="u-beispiel">\n%s\n  </div>\n  <p class="u-hinweis r"><a href="#kontakt" data-thema="%s">'
-                 'Unverbindliches Mail- oder Chat-Gespräch anfragen %s</a></p>\n</section>\n%s\n'
-                 % (ablauf_geraet(b["geraet"], buehne, b.get("klasse", "abl-" + b["buehne"]), b["beschreibung"]),
-                    html.escape(x["thema"]), PFEIL, ABLAUF_SKRIPT))
+                 '  <div class="u-beispiel">\n%s\n  </div>\n%s</section>\n%s\n'
+                 % (ablauf_geraet(b["geraet"], buehne, b.get("klasse", "abl-" + b["buehne"]), b["beschreibung"]), aktion, ABLAUF_SKRIPT))
     # Vorher und nachher
     teile.append(vorher_nachher(x["vorher_nachher"]))
     # Nutzen
@@ -3515,11 +3520,11 @@ def main():
         werte = dict(gemeinsam, **kopf, **{
             "titel": html.escape(x["titel"]), "beschreibung": html.escape(x["beschreibung"]), "url": url, "seo_kopf": seo_kopf(url),
             "chip": html.escape(x["chip"]), "h1": h1_html(x["h1"]), "lead": html.escape(x["lead"]), "thema": html.escape(x["thema"]),
-            "haupt_knopf": "Gespräch vereinbaren", "zweit_url": "#pakete" if leit else "#beispiel", "zweit_text": "Pakete ansehen" if leit else "Beispiel ansehen",
+            "haupt_knopf": x.get("haupt_knopf", "Gespräch vereinbaren"), "zweit_url": "#pakete" if leit else "#beispiel", "zweit_text": "Pakete ansehen" if leit else "Beispiel ansehen",
             "inhalt": (pakete_karten().replace("</section>\n", ae_streifen() + "</section>\n", 1) if leit else "") + loesung_inhalt(x, schnipsel_ablaeufe, info), "ablauf_kopf": PAKET_KOPF if leit else ABLAUF_KOPF,
-            "kontakt_titel": "Unverbindliches Mail- oder Chat-Gespräch anfragen" if leit else "%s: Gespräch vereinbaren" % x["name"],
+            "kontakt_titel": "Unverbindliches Mail- oder Chat-Gespräch anfragen" if leit else x.get("kontakt_titel", "%s: Gespräch vereinbaren" % x["name"]),
             "anfrage": anfrage_formular("Unternehmen", "Unternehmen / Organisation", False, "Bitte geben Sie Ihr Unternehmen oder Ihre Organisation an."),
-            "ld": ld(*seitenld, loesung_dienst(x, url), faq_ld(x["faq"])),
+            "ld": ld(*seitenld, *([] if x.get("info_hinweis") else [loesung_dienst(x, url)]), faq_ld(x["faq"])),
         })
         schreibe(x["pfad"].strip("/") + "/index.html", fuelle(vorlage_loesung, werte))
     kopf, seitenld = seitenkopf((START, ("Preise", "/preise/")), "Preise: Bausteine im Monatsabo | Meyssens")
@@ -3721,7 +3726,7 @@ def main():
          "operatingSystem": "Web", "url": DOMAIN + "/gemeinden/", "publisher": {"@id": DOMAIN + "/#org"},
          "description": "Beteiligungsplattform für Städte und Gemeinden auf Basis von Decidim: Beteiligungsprozesse, Karten-Umfragen, "
                         "Abstimmungen, Bürgerhaushalt, Veranstaltungen.",
-         "areaServed": [{"@type": "Country", "name": n} for n in ("Schweiz", "Deutschland", "Österreich")],
+         "areaServed": [{"@type": "Country", "name": "Schweiz"}],  # nur Schweiz, bis Deutschland rechtlich geklärt ist (E-84)
          "availableLanguage": ["de", "fr", "it", "en"], "offers": angebote}))
     kasten_g, js_g = kurz_mehrsprachig("gemeinden", gemeinde_preise_js())
     neu_g = setze_auto(neu_g, "kurz", kasten_g)

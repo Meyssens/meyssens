@@ -54,9 +54,9 @@
     "beispiel": {
       "buehne": "posteingang",
       "geraet": "Posteingang",
-      "h2": "Beispiel: der Posteingang sortiert sich selbst",
-      "lead": "Drei E-Mails treffen ein. Die KI erkennt, worum es geht, und schreibt einen Antwortentwurf. Gesendet wird erst nach Ihrer Freigabe.",
-      "beschreibung": "Drei E-Mails treffen ein und werden als Offerte, Termin und Reklamation markiert. Für die Offertanfrage erscheint ein Antwortentwurf, der erst nach Ihrer Freigabe gesendet wird."
+      "h2": "Geplant: der Posteingang sortiert sich selbst",
+      "lead": "Geplant, noch nicht verfügbar: Eine KI erkennt, worum es in einer E-Mail geht, und schreibt einen Antwortentwurf. Heute entstehen Antwortentwürfe aus Ihren Vorlagen (Baustein Anfragen). Gesendet wird immer erst nach Ihrer Freigabe.",
+      "beschreibung": "Geplanter Ablauf mit erfundenen Daten: drei E-Mails treffen ein und werden als Offerte, Termin und Reklamation markiert. Für die Offertanfrage erscheint ein Antwortentwurf, der erst nach Ihrer Freigabe gesendet wird."
     },
     "karten_titel": "Die wichtigsten Abläufe",
     "karten": [
@@ -67,8 +67,8 @@
       },
       {
         "url": "/automatisierung/buchhaltung/",
-        "titel": "Buchhaltung automatisieren",
-        "text": "Belege auslesen, Konten vorschlagen, Zahlungen zuordnen. Die Buchung bleibt Ihr Entscheid."
+        "titel": "Ratgeber: Buchhaltung automatisieren",
+        "text": "Was Buchhaltungsprogramme beim Auslesen von Belegen heute können. Meyssens bietet das nicht selbst an."
       },
       {
         "url": "/automatisierung/belege-digitalisieren/",
@@ -155,11 +155,11 @@
     "pfad": "/automatisierung/buchhaltung/",
     "name": "Buchhaltung automatisieren",
     "eltern": "/automatisierung/",
-    "titel": "Buchhaltung automatisieren mit KI: KMU Schweiz | Meyssens",
-    "beschreibung": "Belege auslesen, Konten vorschlagen, Zahlungen zuordnen: Ihre Buchhaltung als Entwurf, Sie buchen. Für Schweizer KMU und Treuhandbüros. Jetzt anfragen.",
-    "chip": "Buchhaltung",
-    "h1": "Buchhaltung automatisieren: Belege rein, Buchung als Entwurf",
-    "lead": "Rechnungen kommen per E-Mail, Quittungen als Foto, Zahlungen über die Bank. Die Automatisierung liest alles aus, schlägt Konten vor und ordnet Zahlungen zu. Sie prüfen und buchen.",
+    "titel": "Buchhaltung automatisieren: was heute geht | Meyssens",
+    "beschreibung": "Belege auslesen, Konten vorschlagen, Zahlungen zuordnen: was Buchhaltungsprogramme heute können und was bei Ihnen bleibt. Jetzt lesen.",
+    "chip": "Ratgeber",
+    "h1": "Buchhaltung automatisieren: was heute möglich ist",
+    "lead": "Rechnungen kommen per E-Mail, Quittungen als Foto, Zahlungen über die Bank. Viele Buchhaltungsprogramme lesen Belege heute selbst aus, schlagen Konten vor und ordnen Zahlungen zu. Diese Seite zeigt, wie das funktioniert und was bei Ihnen bleibt.",
     "thema": "Buchhaltung automatisieren",
     "nutzen_titel": "Was Sie davon haben",
     "nutzen": [
@@ -177,7 +177,7 @@
       },
       {
         "titel": "Ihre Software bleibt",
-        "text": "Die Vorschläge landen dort, wo Sie heute buchen, sofern eine geprüfte Schnittstelle besteht."
+        "text": "Die Auslesefunktion steckt oft schon in Ihrer Buchhaltungssoftware oder lässt sich dort zuschalten."
       }
     ],
     "ablauf_titel": "Der Ablauf in vier Schritten",
@@ -229,7 +229,7 @@
         "h2": "Für KMU und für Treuhandbüros",
         "absaetze": [
           "Ein KMU spart vor allem Erfassungszeit und sucht keine Belege mehr zusammen. Ein Treuhandbüro bekommt die Unterlagen seiner Mandanten geordnet und vollständig und kann sich auf Beratung und Kontrolle konzentrieren.",
-          "Wir ersetzen weder Ihre Buchhaltungssoftware noch Ihre Treuhänderin oder Ihren Treuhänder. Die Automatisierung bereitet vor, die fachliche Verantwortung bleibt, wo sie heute ist."
+          "Eine solche Automatisierung ersetzt weder die Buchhaltungssoftware noch die Treuhänderin oder den Treuhänder. Sie bereitet vor, die fachliche Verantwortung bleibt, wo sie heute ist."
         ]
       }
     ],
@@ -254,7 +254,7 @@
       },
       {
         "frage": "Funktioniert das mit meiner Buchhaltungssoftware?",
-        "antwort": "Wenn Ihre Software eine Schnittstelle hat, prüfen wir sie und binden sie nach Absprache an. Eine Anbindung sagen wir erst nach dieser Prüfung zu. Sonst entsteht ein Entwurf zum Übernehmen."
+        "antwort": "Das hängt vom Programm ab. Viele Buchhaltungsprogramme lesen Belege selbst aus oder bieten eine Anbindung an einen Belegdienst. Fragen Sie Ihren Softwareanbieter."
       },
       {
         "frage": "Welche Belege werden erkannt?",
@@ -262,7 +262,7 @@
       },
       {
         "frage": "Was kostet das?",
-        "antwort": "Der Preis richtet sich nach dem Aufwand. Die Bausteine und ihre Monatspreise stehen auf der Preisseite. Belegerfassung bieten wir nicht als eigenes Angebot an, sondern als Teil eines Bausteins (Mahnwesen, Anfragen, Wartung und Service oder Unterlagen einfordern); viele Buchhaltungsprogramme lesen Belege heute selbst aus."
+        "antwort": "Das hängt von Ihrem Buchhaltungsprogramm ab; viele enthalten das Auslesen von Belegen bereits. Meyssens bietet keine Belegerfassung und keine Buchhaltung an. Unsere Bausteine, etwa Mahnwesen und Unterlagen einfordern, und ihre Monatspreise stehen auf der Seite Preise."
       },
       {
         "frage": "Wie lange muss ich Belege aufbewahren?",
@@ -282,7 +282,10 @@
         "Zahlungen sind zugeordnet, Unklares ist markiert",
         "Die Liste der fehlenden Belege liegt bereit"
       ]
-    }
+    },
+    "info_hinweis": "Hinweis: Meyssens bietet keine Buchhaltung und keine Belegerfassung an. Diese Seite ist ein Ratgeber. Unsere Bausteine stehen auf der Seite Preise, zum Beispiel Mahnwesen und Unterlagen einfordern.",
+    "haupt_knopf": "Fragen stellen",
+    "kontakt_titel": "Fragen zu unseren Bausteinen"
   },
   {
     "pfad": "/automatisierung/belege-digitalisieren/",

@@ -79,8 +79,7 @@ PAKETE = [
         },
         "faq": [
             {"frage": "Was kostet der Baustein Mahnwesen?", "antwort": preis_faq("mahnwesen")},
-            {"frage": "Gibt es eine Fristenwache für das Bauhandwerkerpfandrecht?", "antwort": "Noch nicht. Sie ist für den Baustein geplant und kommt bald: "
-                       + "; ".join(KT.baustein("mahnwesen").get("enthaelt_bald", [])) + ". " + FRISTEN_HINWEIS},
+            # Frage zur Fristenwache gestrichen (E-84: kein Katalogangebot, kein «kommt bald»)
             {"frage": "Werden Mahnungen ohne mich verschickt?", "antwort": "Nein, ausser Sie wünschen es ausdrücklich. Erinnerungen und Mahnungen entstehen als Entwurf, Sie geben frei."},
             {"frage": "Funktioniert das mit meiner Buchhaltungssoftware?", "antwort": "Der Baustein arbeitet mit einer Kundenliste als CSV-Datei und mit Zahlungsdateien aus dem E-Banking (camt). " + anbindung()},
             {"frage": "Was ist anders als der Mahnlauf meiner Buchhaltung?", "antwort": "Viele Buchhaltungsprogramme mahnen nach festen Regeln und Vorlagen. Bei uns gilt persönliches Nachfassen statt nur Automatik: Jede Erinnerung und Mahnung liegt als Entwurf vor, Sie passen sie bei Bedarf an den Kunden und den Auftrag an und geben sie frei. Bezahlte Rechnungen fallen von selbst aus dem Mahnlauf. Besonders gefragt ist das in Bau, Elektro, Schreinerei und Gartenbau."},

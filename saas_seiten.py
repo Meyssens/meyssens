@@ -2,9 +2,9 @@
 
 Alle Seiten: noindex, nicht in Sitemap und llms.txt, gebaut mit vorlage_seite.html wie die Übersichtsseiten.
 Hilfe: nur, was ~/ms/saas/SCHNITTSTELLEN.md belegt (Stand 07.12.2026); kein Serverstandort, keine Beträge.
-Recht: Texte aus ~/ms/saas/recht/*_entwurf.md (Stand 07.12.2026), hier als Daten übernommen, damit der Build nicht von
-~/ms abhängt. Weggelassen: Sätze und Angaben zum Serverstandort (AGB 7.2 erster Satz, AVV-Spalte «Ort» und «Region EU»,
-Datenschutz «Schweiz»/«Region EU» bei den Dienstleistern) sowie interne Prüfnotizen für die Fachperson ([Fachperson: …]).
+Recht (E-84): Texte aus ~/ms/saas/recht/<NAME>_entwurf.md bzw. <NAME>.md, jede Fassung abgelegt in recht_fassungen/
+(Rückfall, wenn ~/ms fehlt; feste Adressen /agb/<Fassung>/ und /avv/<Fassung>/). Weggelassen: Spalte «Ort» und Notizen
+in eckigen Klammern; Standort- und Zahlart-Wörter brechen den Build ab.
 Aufruf in build.py main(): saas_seiten.erzeuge(gemeinsam, vorlage_seite, {...Helfer...}).
 """
 import html
@@ -26,8 +26,8 @@ RECHT_ORDNER = Path.home() / "ms" / "saas" / "recht"
 RECHT_DATEI = {"/agb/": "AGB", "/datenschutz/": "DATENSCHUTZ", "/avv/": "AVV"}
 NOINDEX = '<meta name="robots" content="noindex, follow">\n'
 APP_HINWEIS = ("Die App app.meyssens.ch ist noch nicht in Betrieb. Diese Seite beschreibt den geplanten Ablauf.")
-ENTWURF_HINWEIS = ("Entwurf, nicht in Kraft. Dieser Text wird noch von einer Fachperson geprüft und gilt erst, "
-                   "wenn er hier ohne diesen Hinweis steht. Stand 07.12.2026.")
+# Vor dem Livegang (E-84): Fassung geprüft und gegengelesen, aber noch nicht in Kraft. Nie «anwaltlich geprüft».
+ENTWURF_HINWEIS = "Noch nicht in Kraft. Diese Fassung gilt ab dem Start der Bestellungen auf app.meyssens.ch."
 
 # --- Hilfe ---------------------------------------------------------------------------------------------------------
 # Jede Unterseite: (slug, Name, Titel, Beschreibung, H1, Lead, Abschnitte [(H2, [Absätze] | {"liste": [...]})])
@@ -113,194 +113,17 @@ HILFE = [
          "erlaubt, auch dort widerrufen. Zugangsdaten speichern wir nur verschlüsselt."])]),
 ]
 
-# --- Rechts-Entwürfe (Markdown, bereinigt) -------------------------------------------------------------------------
-AGB_MD = """## 1. Anbieter und Geltung
-
-1.1 **Anbieter** ist Meyssens, Lionel Nickelsen, Turnhallenstrasse 13, 4460 Gelterkinden, Schweiz, info@meyssens.ch («Meyssens»).
-
-1.2 Diese AGB gelten für alle Abos von Meyssens: Bausteine für Unternehmen und Beteiligungsplattformen für Gemeinden. Kundinnen und Kunden sind Unternehmen, Organisationen und Gemeinwesen, nicht Konsumentinnen und Konsumenten.
-
-1.3 Abweichende Bedingungen der Kundschaft gelten nur, wenn Meyssens sie schriftlich annimmt.
-
-## 2. Vertragsschluss
-
-2.1 Der Vertrag entsteht mit der Bestellung im Konto unter app.meyssens.ch («Kostenpflichtig bestellen») und der Bestätigung der ersten Zahlung.
-
-2.2 Leistungsumfang, Staffeln und Preise ergeben sich aus der Bestellung und dem bei Bestellung gültigen Preiskatalog.
-
-## 3. Leistungen
-
-3.1 **Unternehmen:** Meyssens stellt die gewählten Bausteine als Software über das Internet bereit. Erinnerungen, Mahnungen, Antworten und Newsletter entstehen als Entwurf und werden erst nach Freigabe durch die Kundschaft versandt, ausser die Kundschaft schaltet den automatischen Versand ausdrücklich ein.
-
-3.2 **Gemeinden:** Meyssens betreibt eine Beteiligungsplattform auf Basis der Open-Source-Software Decidim. Inhalt, Moderation und Verfahren verantwortet die Gemeinde.
-
-3.3 **Verfügbarkeit:** Meyssens bemüht sich um eine Verfügbarkeit von 99 % im Monatsmittel, ohne angekündigte Wartungsfenster.
-
-3.4 **Support:** Antwort per Mail an info@meyssens.ch innert 1 Werktag, persönlicher Ansprechpartner, Einrichtung innert 5 Werktagen. Gespräche per Video oder Telefon ab 5. Januar 2027 nach Vereinbarung.
-
-## 4. Pflichten der Kundschaft
-
-4.1 Die Kundschaft hält ihre Zugangsdaten geheim und verbindet nur Postfächer und Datenbestände, über die sie verfügen darf.
-
-4.2 Die Kundschaft prüft Entwürfe vor der Freigabe und ist für den Inhalt versandter Nachrichten verantwortlich. Das gilt auch für die Rechtmässigkeit von Mahnungen und Newslettern, etwa die Einwilligung nach Art. 3 Abs. 1 lit. o UWG.
-
-4.3 Rechtswidrige Inhalte sowie Massenwerbung ohne Einwilligung sind verboten.
-
-## 5. Preise und Zahlung
-
-5.1 Die Preise sind Endpreise in CHF pro Monat (bei Jahreszahlung pro Jahr). Meyssens ist nicht MWST-pflichtig; es wird keine MWST verrechnet. Eine Einrichtungsgebühr fällt nur an, wenn «Einrichtung durch uns» bestellt wird.
-
-5.1a {mwst_klausel} Meyssens kündigt dies mindestens 30 Tage im Voraus per Mail an; die Kundschaft kann bis zum Inkrafttreten auf Ende der bezahlten Periode kündigen.
-
-5.2 Die Zahlung erfolgt im Voraus per Karte oder auf Rechnung mit QR-Code, zahlbar innert 30 Tagen.
-
-5.3 **Erweiterungen** gelten sofort und werden anteilig verrechnet. **Reduktionen** gelten ab der nächsten Periode.
-
-5.4 **Zahlungsverzug:** Ist eine Zahlung 14 Tage nach Fälligkeit offen, darf Meyssens den Dienst auf «nur lesen» setzen; der Datenexport bleibt möglich.
-
-## 6. Laufzeit und Kündigung
-
-6.1 Das Abo läuft unbefristet. Beide Seiten können es jederzeit auf das Ende der laufenden, bezahlten Monatsperiode kündigen, die Kundschaft direkt im Konto.
-
-6.2 Nach Vertragsende kann die Kundschaft ihre Daten noch 30 Tage exportieren. Danach löscht Meyssens die Daten. Ausgenommen sind Buchungsbelege, die nach Gesetz aufzubewahren sind (Art. 958f OR). Gesicherte Kopien werden spätestens mit Ablauf der Backup-Aufbewahrung von höchstens 12 Monaten gelöscht.
-
-6.3 Das Recht zur fristlosen Kündigung aus wichtigem Grund bleibt vorbehalten.
-
-## 7. Daten und Datenschutz
-
-7.1 Die Daten gehören der Kundschaft. Meyssens bearbeitet Personendaten der Kundschaft nur als Auftragsbearbeiterin nach der Vereinbarung über die Auftragsbearbeitung (AVV), die Bestandteil dieser AGB ist.
-
-7.2 Die Unterauftragsbearbeiter sind in der AVV aufgeführt.
-
-## 8. Rechte an der Software
-
-8.1 Die Kundschaft erhält für die Dauer des Abos ein nicht übertragbares Nutzungsrecht.
-
-8.2 Decidim untersteht der AGPL-3.0. Der Quellcode und eigene Änderungen daran sind öffentlich verfügbar; die Adresse folgt.
-
-## 9. Haftung
-
-9.1 Meyssens haftet für Schäden aus Vorsatz und grober Fahrlässigkeit. Die Haftung für leichte Fahrlässigkeit wird im gesetzlich zulässigen Rahmen auf die in den letzten 12 Monaten bezahlten Abobeträge begrenzt. Ausgeschlossen ist die Haftung für indirekte Schäden und entgangenen Gewinn.
-
-9.2 Für Inhalte und Versand freigegebener Entwürfe haftet die Kundschaft.
-
-## 10. Höhere Gewalt
-
-Bei Ereignissen ausserhalb des Einflussbereichs von Meyssens ruhen die Leistungspflichten für die Dauer des Ereignisses.
-
-## 11. Vertraulichkeit
-
-Beide Seiten behandeln nicht öffentliche Informationen der anderen Seite vertraulich, auch nach Vertragsende.
-
-## 12. Änderungen der AGB und Preise
-
-12.1 Meyssens kündigt Änderungen mindestens 60 Tage im Voraus per Mail an. Die Kundschaft kann bis zum Inkrafttreten ohne Kosten kündigen.
-
-12.2 Für Gemeinden gelten Änderungen nur mit ihrer Zustimmung; ohne Zustimmung gelten die bisherigen Bedingungen bis zum Ende des Abos.
-
-## 13. Recht und Gerichtsstand
-
-Es gilt Schweizer Recht unter Ausschluss des UN-Kaufrechts. Gerichtsstand ist Liestal, für Gemeinden deren Sitz, wenn zwingend.
-"""
-
-DATENSCHUTZ_MD = """Diese Erklärung gilt für das Kundenkonto und die Bestellung unter app.meyssens.ch (Grundlage: Art. 19 DSG). Für die Bearbeitung von Daten der Kundinnen und Kunden unserer Kundschaft gilt die Vereinbarung über die Auftragsbearbeitung (AVV). Die Plattformen der Gemeinden brauchen je eine eigene Erklärung der Gemeinde.
-
-## Verantwortlich
-
-Meyssens, Lionel Nickelsen, Turnhallenstrasse 13, 4460 Gelterkinden, Schweiz, info@meyssens.ch
-
-## Welche Daten wir bearbeiten
-
-- **Konto:** Mailadresse, Name des Betriebs oder der Gemeinde, Rolle. Wir speichern kein Passwort; die Anmeldung läuft über einen Link.
-- **Bestellung und Abo:** gewählte Bausteine, Beträge, Zahlungsstatus. Kartendaten erhält nur Stripe, nicht wir.
-- **Technisch:** IP-Adresse für die Missbrauchsabwehr (Anfragelimits). Sitzungscookie `ms_sitzung`, technisch nötig; keine Werbe- und keine Tracking-Cookies.
-- **Support:** Inhalt Ihrer Mails an info@meyssens.ch.
-
-## Zwecke
-
-Vertrag erfüllen, Zahlungen abwickeln, Sicherheit, gesetzliche Aufbewahrung (Art. 958f OR).
-
-## Empfänger
-
-- **Dienstleister:** Stripe (Zahlung), cloudscale (Server), Hostpoint (Mailversand), Google Cloud (Testbetrieb und KI).
-- **Ausland:** Bekanntgabe nur in Länder mit angemessenem Schutz nach Anhang 1 DSV oder mit Garantien nach Art. 16 Abs. 2 DSG.
-
-## Aufbewahrung
-
-- **Konto:** bis 30 Tage nach Abo-Ende.
-- **Buchungsbelege:** 10 Jahre.
-- **Logs:** höchstens 90 Tage.
-- **Backups:** höchstens 12 Monate.
-
-## Ihre Rechte
-
-Auskunft, Berichtigung, Löschung, Herausgabe (Export im Konto), Widerspruch. Anfrage an info@meyssens.ch. Beschwerde beim EDÖB.
-
-## Änderungen
-
-Aktuelle Fassung unter meyssens.ch/datenschutz/.
-"""
-
-AVV_MD = """Grundlage: Art. 9 DSG.
-
-## 1. Gegenstand
-
-Meyssens (Auftragsbearbeiterin) bearbeitet Personendaten im Auftrag der Kundschaft (Verantwortliche), und zwar nur für den Betrieb der bestellten Bausteine oder der Beteiligungsplattform.
-
-## 2. Art der Daten und betroffene Personen
-
-| Baustein | Daten | Betroffene |
-|---|---|---|
-| Mahnwesen, Wartung, Newsletter | Name, Adresse, Mail, Telefon, Rechnungs- und Fahrzeug- oder Anlagedaten, Zahlungseingänge | Kundinnen und Kunden der Kundschaft |
-| Anfragen, Mail-Assistent | Inhalte von Mails im verbundenen Postfach, Absender | Personen, die der Kundschaft schreiben |
-| Chatbot | Chatverläufe | Besucherinnen und Besucher der Website |
-| Beteiligungsplattform | Konto, Beiträge, Kommentare, Abstimmungen | Teilnehmende |
-
-## 3. Weisungen
-
-- **Weisungen:** Meyssens bearbeitet die Daten nur nach dokumentierter Weisung der Kundschaft. Als Weisung gelten die Einstellungen im Konto.
-- **Kein eigener Zweck:** Meyssens nutzt die Daten nicht für eigene Zwecke und nicht zum Training von KI-Modellen.
-
-## 4. Unterauftragsbearbeiter
-
-| Anbieter | Zweck |
-|---|---|
-| cloudscale AG | Server, Sicherungen |
-| Google Cloud (bis Januar 2027 Server; Vertex AI) | Testbetrieb; KI-Entwürfe |
-| Stripe Payments Europe Ltd. | Zahlungen (nur Daten der Kundschaft selbst, nicht ihrer Kundinnen und Kunden) |
-| Hostpoint AG | Versand von Systemmails |
-
-Neue Unterauftragsbearbeiter kündigt Meyssens 30 Tage im Voraus an. Die Kundschaft kann widersprechen und kündigen.
-
-## 5. Datensicherheit (Art. 8 DSG)
-
-- **Trennung:** Mandantentrennung in der Datenbank (Row-Level-Security).
-- **Verschlüsselung:** Zugangsdaten mit eigenem Schlüssel pro Mandant (AES-256), Transport per TLS, Backups mit gpg.
-- **Zugriffe:** Anmeldung per Einmallink, Verwaltung mit zweitem Faktor, Protokollierung jedes Verwaltungszugriffs.
-- **Sparsamkeit:** Mailinhalte werden höchstens 90 Tage aufbewahrt, Logs ohne Personendaten.
-- **Backups:** Täglich, verschlüsselt, an einem zweiten Standort; Wiederherstellung wird wöchentlich geprüft.
-
-## 6. Unterstützungspflichten
-
-Meyssens unterstützt die Kundschaft bei Auskunftsbegehren, Berichtigung, Löschung und Herausgabe. Den Export kann die Kundschaft selbst im Konto auslösen.
-
-## 7. Verletzungen der Datensicherheit
-
-Meyssens meldet Verletzungen der Datensicherheit der Kundschaft so rasch wie möglich, spätestens innert 48 Stunden nach Kenntnis (Art. 24 Abs. 3 DSG).
-
-## 8. Ende des Auftrags
-
-Daten werden nach Vertragsende 30 Tage zum Export bereitgehalten und dann gelöscht. Backups werden spätestens nach 12 Monaten überschrieben.
-
-## 9. Kontrolle
-
-Die Kundschaft kann Auskunft über die Massnahmen verlangen. Prüfungen vor Ort nach Absprache und auf eigene Kosten.
-"""
-
-# Entwürfe von web (~/ms/saas/recht/<NAME>_entwurf.md) sind die Quelle der Rechtsseiten (E-70: Fassung «nur Rechnung»).
-# Bereinigt um Titel, Hinweis-Kasten, Notizen in eckigen Klammern und Standortangaben; fehlt eine Datei, gilt die Kopie oben.
-RECHT_EINLEITUNG = {"DATENSCHUTZ": DATENSCHUTZ_MD.split("\n\n", 1)[0], "AVV": "Grundlage: Art. 9 DSG."}
-ORT_INTERN = re.compile(r"Rechenzentrum|Zürich|europe-west|Region EU|Hosting|cloudscale|Stripe|TWINT|Karte", re.I)
+# --- Recht (E-84, Fassung 2026-12-08) ------------------------------------------------------------------------------
+# Quelle: ~/ms/saas/recht/<NAME>_entwurf.md (vor dem Livegang) bzw. <NAME>.md (nach «Bestellen möglich», legt web an).
+# Jede Fassung wird unverändert in recht_fassungen/<NAME>_<Fassung>.md abgelegt (Teil des Repos). Daraus entstehen die
+# festen Adressen /agb/<Fassung>/ und /avv/<Fassung>/, auf welche die Bestellbestätigung verweist; sie bleiben auch nach
+# einer neuen Fassung bestehen. Ändert sich ein Text ohne neues Fassungsdatum, bricht der Build ab.
+# Fehlt die Quelle in ~/ms, gilt die neueste abgelegte Fassung (keine veraltete Kopie im Code).
+FASSUNGEN = Path(__file__).resolve().parent / "recht_fassungen"
+FASSUNG_RE = re.compile(r"^Fassung (\d{4}-\d{2}-\d{2})", re.M)
+# Keine Standort- oder Zahlart-Angaben auf der Website (E-52/E-70). «Rechenzentrum» allein nennt keinen Ort (AVV 5, E-84).
+ORT_INTERN = re.compile(r"Zürich|europe-west|Region EU|Hosting|cloudscale|Stripe|TWINT|Karte", re.I)
+FESTE_FASSUNG = ("AGB", "AVV")
 
 
 def _ohne_spalte(md, spalte):
@@ -320,46 +143,66 @@ def _ohne_spalte(md, spalte):
     return "\n".join(aus)
 
 
-def aus_entwurf(name, ersatz):
-    quelle = RECHT_ORDNER / ("%s_entwurf.md" % name)
-    if not quelle.exists():
-        # Ersatzkopie nur, wenn sie keine Standort- oder Zahlart-Wörter enthält (sonst Abbruch statt veralteter Text)
-        treffer = ORT_INTERN.search(ersatz)
-        if treffer:
-            raise SystemExit("%s fehlt, und die Ersatzkopie enthält «%s»" % (quelle, treffer.group(0)))
-        return ersatz
-    md = quelle.read_text(encoding="utf-8")
-    md = re.sub(r"^# .*\n", "", md, count=1)
+def fassung(roh, wo):
+    m = FASSUNG_RE.search(roh)
+    if not m:
+        raise SystemExit("%s: Zeile «Fassung JJJJ-MM-TT» fehlt" % wo)
+    return m.group(1)
+
+
+def ablegen(name, roh, wo):
+    # Fassung unverändert ablegen; gleiche Fassung mit anderem Text ist ein Fehler
+    f = fassung(roh, wo)
+    FASSUNGEN.mkdir(exist_ok=True)
+    ziel = FASSUNGEN / ("%s_%s.md" % (name, f))
+    if ziel.exists() and ziel.read_text(encoding="utf-8") != roh:
+        raise SystemExit("%s: Text geändert, aber Fassung %s gleich (neues Fassungsdatum nötig, %s)" % (wo, f, ziel.name))
+    if not ziel.exists():
+        ziel.write_text(roh, encoding="utf-8")
+    return f
+
+
+def quelle(name, freigegeben):
+    datei = RECHT_ORDNER / ("%s.md" % name if freigegeben else "%s_entwurf.md" % name)
+    if datei.exists():
+        roh = datei.read_text(encoding="utf-8")
+        return roh, ablegen(name, roh, datei)
+    if freigegeben:
+        raise SystemExit("saas_status.json: recht_freigegeben, aber %s fehlt" % datei)
+    alle = sorted(FASSUNGEN.glob("%s_*.md" % name))
+    if not alle:
+        raise SystemExit("%s fehlt, und keine Fassung in %s" % (datei, FASSUNGEN))
+    roh = alle[-1].read_text(encoding="utf-8")
+    return roh, fassung(roh, alle[-1])
+
+
+def fuer_website(roh, wo):
+    # Titel und Hinweis-Kästen weg, interne Notizen in eckigen Klammern weg, Spalte «Ort» weg, Unterlisten zusammenziehen
+    md = re.sub(r"^# .*\n", "", roh, count=1)
+    md = re.sub(r"^Fassung \d{4}-\d{2}-\d{2}\.?[ \t]*\n?", "", md.lstrip("\n"), count=1)
     md = re.sub(r"^>.*\n", "", md, flags=re.M)
-    md = md.replace("öffentlich verfügbar unter [URL – festlegen]", "öffentlich verfügbar; die Adresse folgt")
     md = re.sub(r"[ \t]*\[[^\]\n]*\]", "", md)
     md = _ohne_spalte(md, "Ort")
     md = re.sub(r"(^- [^\n]*?)\n((?:  - [^\n]*\n?)+)",
                 lambda m: m.group(1) + " " + ", ".join(z.strip()[2:] for z in m.group(2).strip("\n").split("\n")) + ("\n" if m.group(2).endswith("\n") else ""),
                 md, flags=re.M)
     md = re.sub(r"\n{3,}", "\n\n", md).strip() + "\n"
-    if name in RECHT_EINLEITUNG:
-        md = RECHT_EINLEITUNG[name] + "\n\n" + md
     treffer = ORT_INTERN.search(md)
     if treffer:
-        raise SystemExit("%s: «%s» darf nicht auf die Website (Standort/Zahlart, E-52/E-70)" % (quelle, treffer.group(0)))
+        raise SystemExit("%s: «%s» darf nicht auf die Website (Standort/Zahlart, E-52/E-70)" % (wo, treffer.group(0)))
     return md
 
-
-AGB_MD = aus_entwurf("AGB", AGB_MD)
-DATENSCHUTZ_MD = aus_entwurf("DATENSCHUTZ", DATENSCHUTZ_MD)
-AVV_MD = aus_entwurf("AVV", AVV_MD)
-
 RECHT = [
-    ("/agb/", "AGB (Entwurf)", "AGB (Entwurf, nicht in Kraft) | Meyssens",
-     "Entwurf der Allgemeinen Geschäftsbedingungen für die Abos von Meyssens, noch nicht in Kraft. Entwurf lesen.",
-     "Allgemeine Geschäftsbedingungen (Entwurf)", AGB_MD),
-    ("/datenschutz/", "Datenschutz App (Entwurf)", "Datenschutz App (Entwurf, nicht in Kraft) | Meyssens",
-     "Entwurf der Datenschutzerklärung für Konto und Bestellung unter app.meyssens.ch, noch nicht in Kraft. Entwurf lesen.",
-     "Datenschutzerklärung für app.meyssens.ch (Entwurf)", DATENSCHUTZ_MD),
-    ("/avv/", "AVV (Entwurf)", "AVV (Entwurf, nicht in Kraft) | Meyssens",
-     "Entwurf der Vereinbarung über die Auftragsbearbeitung (AVV) für die Abos von Meyssens, noch nicht in Kraft. Entwurf lesen.",
-     "Vereinbarung über die Auftragsbearbeitung (Entwurf)", AVV_MD),
+    # (Pfad, Datei, Name, Titel, Beschreibung, H1)
+    ("/agb/", "AGB", "AGB", "AGB von Meyssens",
+     "Allgemeine Geschäftsbedingungen für die Abos von Meyssens: Vertragsschluss, Preise, Zahlung, Kündigung, Haftung. Jetzt lesen.",
+     "Allgemeine Geschäftsbedingungen"),
+    ("/datenschutz/", "DATENSCHUTZ", "Datenschutz", "Datenschutzerklärung",
+     "Wie Meyssens Personendaten auf meyssens.ch und im Kundenkonto auf app.meyssens.ch bearbeitet. Jetzt lesen.",
+     "Datenschutzerklärung"),
+    ("/avv/", "AVV", "AVV", "AVV von Meyssens",
+     "Vereinbarung über die Auftragsbearbeitung (AVV) für die Abos von Meyssens, Bestandteil der AGB. Jetzt lesen.",
+     "Vereinbarung über die Auftragsbearbeitung"),
 ]
 
 
@@ -466,18 +309,26 @@ def erzeuge(gemeinsam, vorlage_seite, h):
         seite((START, hilfe, (name, "/hilfe/%s/" % slug)), titel, beschreibung, "Hilfe", h1, lead + " " + APP_HINWEIS,
               _hilfe_inhalt(abschnitte))
     freigegeben = STATUS_SAAS["recht_freigegeben"]
-    for pfad, name, titel, beschreibung, h1, md in RECHT:
-        if freigegeben:
-            # Freigegebene Fassung aus ~/ms/saas/recht/<NAME>.md (ohne «_entwurf»), sonst Abbruch
-            quelle = RECHT_ORDNER / (RECHT_DATEI[pfad] + ".md")
-            if not quelle.exists():
-                raise SystemExit("saas_status.json: recht_freigegeben, aber %s fehlt" % quelle)
-            md = quelle.read_text(encoding="utf-8")
-            name, titel, h1 = (x.replace(" (Entwurf, nicht in Kraft)", "").replace(" (Entwurf)", "") for x in (name, titel, h1))
-            beschreibung = beschreibung.replace("Entwurf der ", "").replace(", noch nicht in Kraft. Entwurf lesen.", ". Jetzt lesen.")
-        inhalt = ('<section id="text">\n  <div class="artikel-text r">\n%s%s\n  </div>\n</section>\n'
-                  % ("" if freigegeben else _hinweis(ENTWURF_HINWEIS), markdown(md.replace("{mwst_klausel}", _mwst_klausel()))))
-        seite((START, (name, pfad)), titel, beschreibung, "Rechtliches" if freigegeben else "Entwurf, nicht in Kraft", h1,
-              "Gültig ab Bestellung." if freigegeben else
-              "Entwurf, nicht in Kraft. Gültig wird der Text erst nach Prüfung durch eine Fachperson und Freigabe.", inhalt)
+
+    def rechtsseite(stufen, titel, beschreibung, h1, md, f, fest):
+        hinweis = "" if freigegeben else _hinweis(ENTWURF_HINWEIS)
+        zeile = ('    <p class="klein">Feste Adresse dieser Fassung: <a href="%s">meyssens.ch%s</a></p>\n' % (fest, fest) if fest else "")
+        inhalt = ('<section id="text">\n  <div class="artikel-text r">\n%s%s%s\n  </div>\n</section>\n'
+                  % (hinweis, zeile, markdown(md.replace("{mwst_klausel}", _mwst_klausel()))))
+        seite(stufen, titel, beschreibung, "Rechtliches" if freigegeben else "Noch nicht in Kraft", h1,
+              "Fassung vom %s." % h["datum_ch"](f), inhalt)
+
+    for pfad, datei, name, titel, beschreibung, h1 in RECHT:
+        roh, f = quelle(datei, freigegeben)
+        zusatz = "" if freigegeben else " (noch nicht in Kraft)"
+        fest = "%s%s/" % (pfad, f) if datei in FESTE_FASSUNG else None
+        rechtsseite((START, (name, pfad)), titel + zusatz + " | Meyssens", beschreibung, h1,
+                    fuer_website(roh, datei), f, fest)
+        if datei in FESTE_FASSUNG:
+            # Jede abgelegte Fassung unter fester Adresse (Bestellbestätigung verweist darauf)
+            for ablage in sorted(FASSUNGEN.glob("%s_*.md" % datei)):
+                rf = fassung(ablage.read_text(encoding="utf-8"), ablage)
+                rechtsseite((START, (name, pfad), ("Fassung %s" % rf, "%s%s/" % (pfad, rf))),
+                            "%s, Fassung %s%s | Meyssens" % (name, rf, zusatz), beschreibung.replace(" Jetzt lesen.", ", Fassung %s. Jetzt lesen." % rf),
+                            "%s, Fassung %s" % (h1, h["datum_ch"](rf)), fuer_website(ablage.read_text(encoding="utf-8"), ablage.name), rf, None)
     return pfade
