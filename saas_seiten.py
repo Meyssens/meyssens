@@ -317,6 +317,10 @@ def _ohne_spalte(md, spalte):
 def aus_entwurf(name, ersatz):
     quelle = RECHT_ORDNER / ("%s_entwurf.md" % name)
     if not quelle.exists():
+        # Ersatzkopie nur, wenn sie keine Standort- oder Zahlart-Wörter enthält (sonst Abbruch statt veralteter Text)
+        treffer = ORT_INTERN.search(ersatz)
+        if treffer:
+            raise SystemExit("%s fehlt, und die Ersatzkopie enthält «%s»" % (quelle, treffer.group(0)))
         return ersatz
     md = quelle.read_text(encoding="utf-8")
     md = re.sub(r"^# .*\n", "", md, count=1)
