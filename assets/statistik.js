@@ -26,7 +26,6 @@
     if (!el) return;
     var href = el.getAttribute("href") || "", t = text(el), thema = el.getAttribute("data-thema") || "";
     if (/^mailto:/i.test(href)) melde("mailto-link");
-    else if (/^tel:/i.test(href)) melde("telefon-link");
     if (t.indexOf("Gespräch vereinbaren") !== -1) melde("gespraech-vereinbaren", thema ? { thema: thema } : undefined);
     if (t.indexOf("Demo ansehen") !== -1) melde("demo-ansehen");
     if (t.indexOf("Beispiele ansehen") !== -1) melde("beispiele-ansehen");

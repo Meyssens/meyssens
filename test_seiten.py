@@ -941,6 +941,12 @@ for url, text in list((u, t) for u, (t, _) in seiten.items()) + list(sprachseite
     m = STANDORT.search(text)
     if m:
         fehler.append("%s: Standortangabe «%s»" % (url, m.group(0)))
+# Telefonnummer bis 5.1.2027 nicht auf der Website (Entscheid Lionel 08.12.2026): keine Nummer, kein tel:-Link
+TELEFON = re.compile(r"\+41\s?78\s?864|\+41788643|078\s?864\s?3[67]|href=\"tel:", re.I)
+for url, text in list((u, t) for u, (t, _) in seiten.items()) + list(sprachseiten.items()):
+    m = TELEFON.search(text)
+    if m:
+        fehler.append("%s: Telefonnummer oder tel:-Link «%s»" % (url, m.group(0)))
 # Bezeichnung (Lionel 07.12.2026): kein Rechtsformwort für Meyssens, sondern «Schweizer Unternehmen mit Sitz in Gelterkinden»
 RECHTSFORM = re.compile(r"Meyssens ist ein Einzelunternehmen|Einzelfirma|Inhaber: Lionel|Entreprise individuelle|Ditta individuale|"
                         r"Sole proprietorship|<strong>Einzelunternehmen</strong>")
