@@ -386,10 +386,10 @@ def beschreibend(inhalt):
     return GENERISCH.sub(ergaenze, inhalt)
 
 
-# Kontaktadresse für Unternehmen (Entscheid Lionel 26.11.2026): info@ statt lionel@ in Navigation, Kontaktkasten und Fusszeile.
-# Nicht betroffen: Startseite, /gemeinden/, /ueber-uns/, 404, Impressum, Datenschutz, JSON-LD und Formspree.
-# Der mailto-Rückfall des Formulars «Anfrage senden» steht in assets/anfrage.js (gleiche Regel).
-KONTAKT_UNTERNEHMEN = "info@meyssens.ch"
+# Kontaktadresse (E-81, Entscheid Lionel 08.12.2026): überall info@meyssens.ch, auch Gemeinden, Impressum, Datenschutz, JSON-LD.
+# Eine Variable für build.py; saas_seiten.KONTAKT und assets/anfrage.js nennen dieselbe Adresse (test_seiten prüft: keine andere).
+KONTAKT_MAIL = "info@meyssens.ch"
+KONTAKT_UNTERNEHMEN = KONTAKT_MAIL
 UNTERNEHMEN_ORDNER = ("unternehmen/", "branchen/", "produkte/", "ratgeber/", "automatisierung/", "mahnwesen/", "anfragen/",
                       "garage/", "wartung-service/", "unterlagen-einfordern/", "offerten-nachfassen/", "preise/", "werkzeuge/", "treuhand/", "auftragserfassung/")
 KONTAKT_STELLEN = ('<a href="mailto:%s" class="nav-btn nav-kontakt">Kontakt</a>',
@@ -406,7 +406,7 @@ def kontakt_unternehmen(pfad, inhalt):
         return inhalt
     for stelle in KONTAKT_STELLEN:
         n = stelle.count("%s")
-        inhalt = inhalt.replace(stelle % (("lionel@meyssens.ch",) * n), stelle % ((KONTAKT_UNTERNEHMEN,) * n))
+        inhalt = inhalt.replace(stelle % (("info@meyssens.ch",) * n), stelle % ((KONTAKT_UNTERNEHMEN,) * n))
     return inhalt
 
 
@@ -582,7 +582,7 @@ QR_HINWEIS = ('  <p class="u-hinweis r">Online-Werkzeug: <a href="/werkzeuge/qr-
 
 # Kopf: index.html enthält für die Startseite Sprachwahl und den Knopf «Gespräch vereinbaren» (zwischen nur-start-Markern);
 # alle anderen Seiten behalten den Knopf «Kontakt»
-KONTAKT_KNOPF = '  <a href="mailto:lionel@meyssens.ch" class="nav-btn nav-kontakt">Kontakt</a>'
+KONTAKT_KNOPF = '  <a href="mailto:%s" class="nav-btn nav-kontakt">Kontakt</a>' % KONTAKT_MAIL
 
 
 def kopf_allgemein(kopf):
@@ -1412,11 +1412,11 @@ def titel_branche(b):
 
 # Organisation und Website: auf jeder erzeugten Seite, nur belegte Angaben (Impressum), keine Bewertungen
 ORG = {"@type": "Organization", "@id": DOMAIN + "/#org", "name": "Meyssens", "url": DOMAIN + "/", "logo": DOMAIN + "/logo.png",
-       "email": "lionel@meyssens.ch", "founder": {"@id": DOMAIN + "/ueber-uns/#person"},
+       "email": KONTAKT_MAIL, "founder": {"@id": DOMAIN + "/ueber-uns/#person"},
        "address": {"@type": "PostalAddress", "streetAddress": "Turnhallenstrasse 13", "postalCode": "4460",
                    "addressLocality": "Gelterkinden", "addressRegion": "BL", "addressCountry": "CH"},
        "areaServed": {"@type": "Country", "name": "Schweiz"}, "knowsLanguage": "de-CH",
-       "contactPoint": {"@type": "ContactPoint", "contactType": "customer support", "email": "lionel@meyssens.ch",
+       "contactPoint": {"@type": "ContactPoint", "contactType": "customer support", "email": KONTAKT_MAIL,
                         "availableLanguage": "de"}}
 WEBSITE = {"@type": "WebSite", "@id": DOMAIN + "/#website", "name": "Meyssens", "url": DOMAIN + "/", "inLanguage": "de-CH",
            "publisher": {"@id": DOMAIN + "/#org"}}
@@ -2881,7 +2881,8 @@ def llms_txt(branchen, artikel, loesungen=()):
              "> Digitale Lösungen aus der Schweiz: eine Plattform für Bürgerbeteiligung für Gemeinden und Büroautomatisierung "
              "für KMU (Entwürfe ja, automatischer Versand nein: Was den Betrieb verlässt, gibt ein Mensch frei). "
              "Sprachen der Website: Deutsch (Schweiz), Französisch, Italienisch, Englisch.", "",
-             "Anschrift: Meyssens, Lionel Nickelsen, Turnhallenstrasse 13, 4460 Gelterkinden, Schweiz.", "",
+             "Anschrift: Meyssens, Lionel Nickelsen, Turnhallenstrasse 13, 4460 Gelterkinden, Schweiz.",
+             "Kontakt: " + KONTAKT_MAIL + " (Anfragen, Support, Rechnungen).", "",
              "Preise (Katalog %s, Stand %s, %s): Gemeinden pro Jahr %s Unternehmen: %s Auftragserfassung (nicht im Katalog): %s"
              % (KT.VERSION, datum_ch(max(GEO_STAND, PK.PAKETE_STAND)), KT.MWST.rstrip("."), gemeinde, preise, geo_preis("auftragserfassung")), "",
              "## Hauptseiten", "",
@@ -3641,8 +3642,8 @@ def main():
             'Datenschutzerklärung</a>.</p>\n  </div>' % ", ".join(BEDINGUNGEN), "flaeche") + "\n" +
         abschnitt_html("kontakt", "Kontakt", "Kontakt",
             '  <div class="artikel-text r">\n'
-            '    <p>Meyssens, Schweiz<br>E-Mail: <a href="mailto:lionel@meyssens.ch">lionel@meyssens.ch</a></p>\n'
-            '    <p><a class="btn-p" href="mailto:lionel@meyssens.ch">E-Mail an Lionel Nickelsen %s</a></p>\n'
+            '    <p>Meyssens, Schweiz<br>E-Mail: <a href="mailto:info@meyssens.ch">info@meyssens.ch</a></p>\n'
+            '    <p><a class="btn-p" href="mailto:info@meyssens.ch">E-Mail an Lionel Nickelsen %s</a></p>\n'
             '  </div>' % PFEIL))
     uebersichten.append(((START, STUFE_UEBER), "Über uns: wer hinter Meyssens steht | Meyssens",
         "Wer hinter Meyssens steht: Lionel Nickelsen, Sitz in Gelterkinden, Arbeitsweise und "

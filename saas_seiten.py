@@ -12,7 +12,7 @@ from pathlib import Path
 import json
 import re
 
-KONTAKT = "support@meyssens.ch"
+KONTAKT = "info@meyssens.ch"
 
 
 def _mwst_klausel():
@@ -116,7 +116,7 @@ HILFE = [
 # --- Rechts-Entwürfe (Markdown, bereinigt) -------------------------------------------------------------------------
 AGB_MD = """## 1. Anbieter und Geltung
 
-1.1 **Anbieter** ist Meyssens, Lionel Nickelsen, Turnhallenstrasse 13, 4460 Gelterkinden, Schweiz, lionel@meyssens.ch («Meyssens»).
+1.1 **Anbieter** ist Meyssens, Lionel Nickelsen, Turnhallenstrasse 13, 4460 Gelterkinden, Schweiz, info@meyssens.ch («Meyssens»).
 
 1.2 Diese AGB gelten für alle Abos von Meyssens: Bausteine für Unternehmen und Beteiligungsplattformen für Gemeinden. Kundinnen und Kunden sind Unternehmen, Organisationen und Gemeinwesen, nicht Konsumentinnen und Konsumenten.
 
@@ -136,7 +136,7 @@ AGB_MD = """## 1. Anbieter und Geltung
 
 3.3 **Verfügbarkeit:** Meyssens bemüht sich um eine Verfügbarkeit von 99 % im Monatsmittel, ohne angekündigte Wartungsfenster.
 
-3.4 **Support:** Antwort per Mail an support@meyssens.ch innert 1 Werktag, persönlicher Ansprechpartner, Einrichtung innert 5 Werktagen. Gespräche per Video oder Telefon ab 5. Januar 2027 nach Vereinbarung.
+3.4 **Support:** Antwort per Mail an info@meyssens.ch innert 1 Werktag, persönlicher Ansprechpartner, Einrichtung innert 5 Werktagen. Gespräche per Video oder Telefon ab 5. Januar 2027 nach Vereinbarung.
 
 ## 4. Pflichten der Kundschaft
 
@@ -207,14 +207,14 @@ DATENSCHUTZ_MD = """Diese Erklärung gilt für das Kundenkonto und die Bestellun
 
 ## Verantwortlich
 
-Meyssens, Lionel Nickelsen, Turnhallenstrasse 13, 4460 Gelterkinden, Schweiz, lionel@meyssens.ch
+Meyssens, Lionel Nickelsen, Turnhallenstrasse 13, 4460 Gelterkinden, Schweiz, info@meyssens.ch
 
 ## Welche Daten wir bearbeiten
 
 - **Konto:** Mailadresse, Name des Betriebs oder der Gemeinde, Rolle. Wir speichern kein Passwort; die Anmeldung läuft über einen Link.
 - **Bestellung und Abo:** gewählte Bausteine, Beträge, Zahlungsstatus. Kartendaten erhält nur Stripe, nicht wir.
 - **Technisch:** IP-Adresse für die Missbrauchsabwehr (Anfragelimits). Sitzungscookie `ms_sitzung`, technisch nötig; keine Werbe- und keine Tracking-Cookies.
-- **Support:** Inhalt Ihrer Mails an support@meyssens.ch.
+- **Support:** Inhalt Ihrer Mails an info@meyssens.ch.
 
 ## Zwecke
 
@@ -234,7 +234,7 @@ Vertrag erfüllen, Zahlungen abwickeln, Sicherheit, gesetzliche Aufbewahrung (Ar
 
 ## Ihre Rechte
 
-Auskunft, Berichtigung, Löschung, Herausgabe (Export im Konto), Widerspruch. Anfrage an lionel@meyssens.ch. Beschwerde beim EDÖB.
+Auskunft, Berichtigung, Löschung, Herausgabe (Export im Konto), Widerspruch. Anfrage an info@meyssens.ch. Beschwerde beim EDÖB.
 
 ## Änderungen
 

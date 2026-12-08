@@ -1249,6 +1249,13 @@ for datei in sorted((ROOT / "assets").glob("*-sprachen.js")):
         angebot_pruefen("assets/" + datei.name, html.unescape(re.sub(r"<[^>]+>", " ", wert.replace('\\"', '"'))))
 angebot_pruefen("llms.txt", (ROOT / "llms.txt").read_text(encoding="utf-8"))
 
+# E-81 (Entscheid Lionel 08.12.2026): einzige Kontaktadresse ist info@meyssens.ch, überall (Seiten, Skripte, JSON-LD, llms.txt)
+for datei in sorted(ROOT.rglob("*")):
+    if datei.is_file() and datei.suffix in (".html", ".js", ".json", ".txt", ".xml", ".md") and ".git" not in datei.parts:
+        for adr in sorted(set(re.findall(r"[A-Za-z0-9._%+-]+@meyssens\.ch", datei.read_text(encoding="utf-8", errors="ignore")))):
+            if adr != "info@meyssens.ch":
+                fehler.append("%s: Adresse %s statt info@meyssens.ch (E-81)" % (datei.relative_to(ROOT).as_posix(), adr))
+
 print("\n%d Seiten, %d interne Links geprüft" % (len(seiten), geprueft))
 if fehler:
     print("\nFEHLER:\n" + "\n".join(fehler))
