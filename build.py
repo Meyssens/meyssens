@@ -245,7 +245,7 @@ def setze_auto(text, name, inhalt):
 
 
 # Kurzantworten oben auf Übersichtsseiten (SEO-Prüfung 06.12.2026, Befund 5), Preise aus pakete.py
-KURZ_STAND = "2026-12-07"
+KURZ_STAND = "2026-12-08"
 
 
 GEMEINDE_STAFFEL_TEXT = {"de": ("%s bis %s Einwohner", "darüber Anfrage per Mail"),
@@ -258,7 +258,7 @@ def gemeinde_staffeln_text(sprache):
     muster, darueber = GEMEINDE_STAFFEL_TEXT[sprache]
     zahl = (lambda n: "{:,}".format(n)) if sprache == "en" else KT.tausender
     sep = " ; " if sprache == "fr" else "; "
-    return sep.join(muster % (KT.chf(g["preis_monat_rappen"]), zahl(g["bis_einwohner"])) for g in KT.gemeinde_pakete()) + sep + darueber
+    return sep.join(muster % (KT.chf(KT.gemeinde_jahr(g)), zahl(g["bis_einwohner"])) for g in KT.gemeinde_pakete()) + sep + darueber
 
 
 def preis_kurz():
@@ -275,24 +275,24 @@ KURZ_RAHMEN = {
 }
 KURZ_MEHRSPRACHIG = {
     "start": {
-        "text": {"de": "Meyssens bietet Gemeinden eine Plattform für digitale Bürgerbeteiligung im Monatsabo nach Einwohnerzahl und Unternehmen Bausteine im Monatsabo, die wiederkehrende Büroarbeit als Entwurf vorbereiten, etwa Mahnwesen, Anfragen, Wartung und Service oder den Mail-Assistenten. Was den Betrieb verlässt, geben Sie frei.",
-                 "fr": "Meyssens propose aux communes une plateforme de participation citoyenne numérique en abonnement mensuel selon le nombre d'habitants, et aux entreprises des modules en abonnement mensuel qui préparent le travail de bureau répétitif sous forme de brouillons, par exemple les rappels de paiement, les demandes, l'entretien et le service ou l'assistant e-mail. Ce qui quitte l'entreprise, c'est vous qui le validez.",
-                 "it": "Meyssens offre ai comuni una piattaforma di partecipazione digitale in abbonamento mensile secondo il numero di abitanti e alle aziende moduli in abbonamento mensile che preparano come bozza il lavoro d'ufficio ricorrente, per esempio solleciti, richieste, manutenzione e assistenza o l'assistente e-mail. Ciò che lascia l'azienda lo approva Lei.",
-                 "en": "Meyssens offers municipalities a digital citizen participation platform on a monthly subscription by population, and businesses building blocks on a monthly subscription that prepare recurring office work as drafts, such as payment reminders, enquiries, maintenance and service or the e-mail assistant. Whatever leaves your business, you approve."},
-        "preis": {"de": "Gemeinden ab %(g1)s pro Monat nach Einwohnerzahl; Unternehmen ab %(monat)s pro Monat je Baustein. Monatlich kündbar, ohne Einrichtungsgebühr.",
-                  "fr": "Communes dès %(g1)s par mois selon le nombre d'habitants ; entreprises dès %(monat)s par mois et par module. Résiliable chaque mois, sans frais de mise en place.",
-                  "it": "Comuni da %(g1)s al mese secondo il numero di abitanti; aziende da %(monat)s al mese per modulo. Disdicibile ogni mese, senza costi di configurazione.",
-                  "en": "Municipalities from %(g1)s per month by population; businesses from %(monat)s per month per building block. Cancellable monthly, no setup fee."},
+        "text": {"de": "Meyssens bietet Gemeinden eine Plattform für digitale Bürgerbeteiligung im Jahresabo nach Einwohnerzahl und Unternehmen Bausteine im Monatsabo, die wiederkehrende Büroarbeit als Entwurf vorbereiten, etwa Mahnwesen, Anfragen, Wartung und Service oder den Mail-Assistenten. Was den Betrieb verlässt, geben Sie frei.",
+                 "fr": "Meyssens propose aux communes une plateforme de participation citoyenne numérique en abonnement annuel selon le nombre d'habitants, et aux entreprises des modules en abonnement mensuel qui préparent le travail de bureau répétitif sous forme de brouillons, par exemple les rappels de paiement, les demandes, l'entretien et le service ou l'assistant e-mail. Ce qui quitte l'entreprise, c'est vous qui le validez.",
+                 "it": "Meyssens offre ai comuni una piattaforma di partecipazione digitale in abbonamento annuale secondo il numero di abitanti e alle aziende moduli in abbonamento mensile che preparano come bozza il lavoro d'ufficio ricorrente, per esempio solleciti, richieste, manutenzione e assistenza o l'assistente e-mail. Ciò che lascia l'azienda lo approva Lei.",
+                 "en": "Meyssens offers municipalities a digital citizen participation platform on an annual subscription by population, and businesses building blocks on a monthly subscription that prepare recurring office work as drafts, such as payment reminders, enquiries, maintenance and service or the e-mail assistant. Whatever leaves your business, you approve."},
+        "preis": {"de": "Gemeinden ab %(g1)s pro Jahr nach Einwohnerzahl, kündbar auf Ende des bezahlten Jahres; Unternehmen ab %(monat)s pro Monat je Baustein, monatlich kündbar. Ohne Einrichtungsgebühr.",
+                  "fr": "Communes dès %(g1)s par an selon le nombre d'habitants, résiliable pour la fin de l'année payée ; entreprises dès %(monat)s par mois et par module, résiliable chaque mois. Sans frais de mise en place.",
+                  "it": "Comuni da %(g1)s all'anno secondo il numero di abitanti, disdicibile alla fine dell'anno pagato; aziende da %(monat)s al mese per modulo, disdicibile ogni mese. Senza costi di configurazione.",
+                  "en": "Municipalities from %(g1)s per year by population, cancellable at the end of the paid year; businesses from %(monat)s per month per building block, cancellable monthly. No setup fee."},
     },
     "gemeinden": {
-        "text": {"de": "Meyssens betreibt für Gemeinden eine Plattform für digitale Bürgerbeteiligung auf Basis der Open-Source-Software Decidim, als verwalteten Dienst mit Updates, Backups und Sicherheit. Der Monatspreis richtet sich nach der Einwohnerzahl; die Gemeinde zahlt monatlich oder jährlich mit 12 Monaten zum Preis von 10.",
-                 "fr": "Meyssens exploite pour les communes une plateforme de participation citoyenne numérique basée sur le logiciel libre Decidim, en tant que service géré avec mises à jour, sauvegardes et sécurité. Le prix mensuel dépend du nombre d'habitants ; la commune paie chaque mois ou à l'année, 12 mois au prix de 10.",
-                 "it": "Meyssens gestisce per i comuni una piattaforma di partecipazione digitale basata sul software open source Decidim, come servizio gestito con aggiornamenti, backup e sicurezza. Il prezzo mensile dipende dal numero di abitanti; il comune paga ogni mese o annualmente, 12 mesi al prezzo di 10.",
-                 "en": "Meyssens runs a digital citizen participation platform for municipalities based on the open-source software Decidim, as a managed service with updates, backups and security. The monthly price depends on the population; the municipality pays monthly or yearly, 12 months for the price of 10."},
-        "preis": {"de": "Pro Monat: %(gs_de)s. Monatlich kündbar.",
-                  "fr": "Par mois : %(gs_fr)s. Résiliable chaque mois.",
-                  "it": "Al mese: %(gs_it)s. Disdicibile ogni mese.",
-                  "en": "Per month: %(gs_en)s. Cancellable monthly."},
+        "text": {"de": "Meyssens betreibt für Gemeinden eine Plattform für digitale Bürgerbeteiligung auf Basis der Open-Source-Software Decidim, als verwalteten Dienst mit Updates, Backups und Sicherheit. Der Jahrespreis richtet sich nach der Einwohnerzahl; die Gemeinde zahlt per Jahresrechnung.",
+                 "fr": "Meyssens exploite pour les communes une plateforme de participation citoyenne numérique basée sur le logiciel libre Decidim, en tant que service géré avec mises à jour, sauvegardes et sécurité. Le prix annuel dépend du nombre d'habitants ; la commune paie sur facture annuelle.",
+                 "it": "Meyssens gestisce per i comuni una piattaforma di partecipazione digitale basata sul software open source Decidim, come servizio gestito con aggiornamenti, backup e sicurezza. Il prezzo annuale dipende dal numero di abitanti; il comune paga con fattura annuale.",
+                 "en": "Meyssens runs a digital citizen participation platform for municipalities based on the open-source software Decidim, as a managed service with updates, backups and security. The annual price depends on the population; the municipality pays by annual invoice."},
+        "preis": {"de": "Pro Jahr: %(gs_de)s. Kündbar auf Ende des bezahlten Jahres.",
+                  "fr": "Par an : %(gs_fr)s. Résiliable pour la fin de l'année payée.",
+                  "it": "All'anno: %(gs_it)s. Disdicibile alla fine dell'anno pagato.",
+                  "en": "Per year: %(gs_en)s. Cancellable at the end of the paid year."},
     },
 }
 
@@ -323,7 +323,7 @@ def kurz_deutsch(name, anzahl_branchen=0):
     verfuegbar = [b["name"] for b in KT.bausteine() if not KT.bald(b["id"])]
     texte = {
         "preise": "Unternehmen stellen Bausteine im Monatsabo zusammen: %s, dazu bald %s; jeder Baustein hat drei Grössen mit festem "
-                  "Monatspreis, ohne Einrichtungsgebühr, monatlich kündbar. Gemeinden zahlen einen Monatspreis nach Einwohnerzahl; "
+                  "Monatspreis, ohne Einrichtungsgebühr, monatlich kündbar. Gemeinden zahlen einen Jahrespreis nach Einwohnerzahl per Jahresrechnung; "
                   "Bündelrabatt, Jahreszahlung und die Einrichtung durch uns stehen unten." % (
                       ", ".join(verfuegbar[:-1]) + " und " + verfuegbar[-1],
                       " und ".join(b["name"] for b in KT.bausteine() if KT.bald(b["id"]))),
@@ -2178,17 +2178,18 @@ def start_marke(s, zusatz=""):
 
 
 GEMEINDE_RAHMEN = {
-    "gp.titel": {"de": "Monatspreis nach Einwohnerzahl", "fr": "Prix mensuel selon le nombre d'habitants",
-                 "it": "Prezzo mensile secondo il numero di abitanti", "en": "Monthly price by population"},
+    "gp.titel": {"de": "Jahrespreis nach Einwohnerzahl", "fr": "Prix annuel selon le nombre d'habitants",
+                 "it": "Prezzo annuale secondo il numero di abitanti", "en": "Annual price by population"},
     "gp.sp.ew": {"de": "Einwohnerzahl", "fr": "Nombre d'habitants", "it": "Numero di abitanti", "en": "Population"},
     "gp.sp.preis": {"de": "Preis", "fr": "Prix", "it": "Prezzo", "en": "Price"},
-    "gp.pm": {"de": "pro Monat", "fr": "par mois", "it": "al mese", "en": "per month"},
+    "gp.pm": {"de": "pro Jahr", "fr": "par an", "it": "all'anno", "en": "per year"},
     "gp.bis": {"de": "bis %s Einwohner", "fr": "jusqu'à %s habitants", "it": "fino a %s abitanti", "en": "up to %s inhabitants"},
     "gp.mehr": {"de": "mehr als %s Einwohner", "fr": "plus de %s habitants", "it": "oltre %s abitanti", "en": "more than %s inhabitants"},
     "gp.anfrage": {"de": "Anfrage per Mail", "fr": "Demande par e-mail", "it": "Richiesta per e-mail", "en": "Enquire by e-mail"},
     "gp.enthalten": {"de": "Enthalten:", "fr": "Compris\u00a0:", "it": "Compreso:", "en": "Included:"},
-    "gp.abo": {"de": "Monatsabo monatlich kündbar.", "fr": "Abonnement mensuel résiliable chaque mois.", "it": "Abbonamento mensile disdicibile ogni mese.",
-               "en": "Monthly subscription, cancellable monthly."},
+    "gp.abo": {"de": "Jahresabo per Jahresrechnung, kündbar auf Ende des bezahlten Jahres.", "fr": "Abonnement annuel sur facture annuelle, résiliable pour la fin de l'année payée.",
+               "it": "Abbonamento annuale con fattura annuale, disdicibile alla fine dell'anno pagato.",
+               "en": "Annual subscription by annual invoice, cancellable at the end of the paid year."},
     "gp.einr": {"de": "Auf Wunsch «Einrichtung durch uns» für %s:", "fr": "Sur demande, «\u00a0mise en place par nos soins\u00a0» pour %s\u00a0:",
                 "it": "Su richiesta «configurazione da parte nostra» per %s:", "en": "On request, “set-up by us” for %s:"},
 }
@@ -2216,7 +2217,6 @@ def gemeinde_texte():
     texte["gp.mehr"] = {s: _gp("gp.mehr", s, zahl(KT.gemeinde_pakete()[-1]["bis_einwohner"], s)) for s in sp}
     enth = [KT.uebersetze(x) for x in KT.gemeinde_enthalten()]
     texte["gp.enth"] = {s: ("\u00a0; " if s == "fr" else "; ").join(e[s] for e in enth) + "." for s in sp}
-    texte["gp.jahr"] = KT.uebersetze(KT.jahres_text())
     tx = KT.uebersetze(KT.einrichtung_text("gemeinde"))
     texte["gp.einr"] = {s: _gp("gp.einr", s, KT.chf(g_einr)) + " " + tx[s] for s in sp}
     a, i_ = KT.START["gemeinde"]["assistent"], KT.START["gemeinde"]["instanz"]
@@ -2233,7 +2233,7 @@ def gemeinde_preise_html():
     x = gemeinde_texte()
     d = lambda k: '<span data-i18n="%s">%s</span>' % (k, html.escape(x[k]["de"]))
     zeilen = "\n".join('        <tr><th scope="row">%s</th><td>%s <small>%s</small></td></tr>'
-                       % (d("gp.z%d" % i), KT.chf(g["preis_monat_rappen"]), d("gp.pm")) for i, g in enumerate(KT.gemeinde_pakete(), 1))
+                       % (d("gp.z%d" % i), KT.chf(KT.gemeinde_jahr(g)), d("gp.pm")) for i, g in enumerate(KT.gemeinde_pakete(), 1))
     start = lambda k, modus: ('      <p class="start-marke start-%s" data-i18n="%s">%s</p>'
                              % (modus.replace("_", "-"), k, html.escape(x[k]["de"])))
     return ('      <p class="gp-titel" data-i18n="gp.titel">%s</p>\n'
@@ -2241,12 +2241,12 @@ def gemeinde_preise_html():
             '        <thead><tr><th scope="col" data-i18n="gp.sp.ew">%s</th><th scope="col" data-i18n="gp.sp.preis">%s</th></tr></thead>\n'
             '        <tbody>\n%s\n        <tr><th scope="row">%s</th><td>%s</td></tr>\n        </tbody>\n      </table>\n'
             '      <p class="gp-text"><strong data-i18n="gp.enthalten">%s</strong> <span data-i18n="gp.enth">%s</span></p>\n'
-            '      <p class="gp-text"><span data-i18n="gp.abo">%s</span> <span data-i18n="gp.jahr">%s</span></p>\n'
+            '      <p class="gp-text"><span data-i18n="gp.abo">%s</span></p>\n'
             '      <p class="gp-text" data-i18n="gp.einr">%s</p>\n%s\n%s\n'
             '      <p class="gp-text gp-klein" data-i18n="gp.mwst">%s</p>'
             % (html.escape(x["gp.titel"]["de"]), html.escape(x["gp.titel"]["de"]), html.escape(x["gp.sp.ew"]["de"]), html.escape(x["gp.sp.preis"]["de"]),
                zeilen, d("gp.mehr"), d("gp.anfrage"), html.escape(x["gp.enthalten"]["de"]), html.escape(x["gp.enth"]["de"]),
-               html.escape(x["gp.abo"]["de"]), html.escape(x["gp.jahr"]["de"]), html.escape(x["gp.einr"]["de"]),
+               html.escape(x["gp.abo"]["de"]), html.escape(x["gp.einr"]["de"]),
                start("gp.start1", KT.START["gemeinde"]["assistent"]["modus"]), start("gp.start2", KT.START["gemeinde"]["instanz"]["modus"]),
                html.escape(x["gp.mwst"]["de"])))
 
@@ -2256,13 +2256,13 @@ def gemeinde_preise_js():
 
 
 def gemeinde_angebot_ld():
-    # Gemeinden: AggregateOffer in CHF pro Monat je Einwohnerstaffel (Katalog)
+    # Gemeinden: AggregateOffer in CHF pro Jahr je Einwohnerstaffel (Katalog; nur Jahresrechnung, Lionel 08.12.2026)
     pakete = KT.gemeinde_pakete()
     return {"@type": "AggregateOffer", "name": "Beteiligungsplattform für Gemeinden", "url": DOMAIN + "/gemeinden/", "priceCurrency": "CHF",
-            "lowPrice": min(g["preis_monat_rappen"] for g in pakete) // 100, "highPrice": max(g["preis_monat_rappen"] for g in pakete) // 100,
+            "lowPrice": min(KT.gemeinde_jahr(g) for g in pakete) // 100, "highPrice": max(KT.gemeinde_jahr(g) for g in pakete) // 100,
             "offerCount": len(pakete), "availability": "https://schema.org/InStock",
-            "priceSpecification": [monat_spez(g["name"], g["preis_monat_rappen"]) for g in pakete],
-            "description": "Monatspreis nach Einwohnerzahl, monatlich kündbar. " + KT.jahres_text()}
+            "priceSpecification": [jahr_spez(g["name"], KT.gemeinde_jahr(g)) for g in pakete],
+            "description": "Jahrespreis nach Einwohnerzahl, per Jahresrechnung, kündbar auf Ende des bezahlten Jahres."}
 
 
 def konfigurator_vorwahl():
@@ -2299,7 +2299,8 @@ def konfigurator_seite(gemeinsam, vorlage_seite, alle_branchen):
         '    <label for="g-einwohner">Einwohnerzahl</label><input id="g-einwohner" type="number" inputmode="numeric" min="1">\n'
         '    <p id="g-label" class="klein"></p>\n'
         '  </section>\n\n'
-        '  <fieldset class="wahl"><legend>Zahlweise</legend>\n'
+        '  <p id="zahlweise-gemeinde" class="klein" hidden>Zahlweise: Jahresrechnung mit QR-Zahlteil, kündbar auf Ende des bezahlten Jahres.</p>\n'
+        '  <fieldset class="wahl" id="zahlweise-wahl"><legend>Zahlweise</legend>\n'
         '    <label><input type="radio" name="zahlweise" value="monat" checked> Monatlich, monatlich kündbar</label>\n'
         '    <label><input type="radio" name="zahlweise" value="jahr"> Jährlich: 12 Monate zum Preis von 10</label>\n'
         '  </fieldset>\n'
@@ -2378,16 +2379,16 @@ def bedingungen_unternehmen():
 
 
 def gemeinde_tabelle():
-    zeilen = "\n".join('      <tr><th scope="row">bis %s Einwohner</th><td>%s <small>pro Monat</small></td></tr>'
-                       % (KT.tausender(g["bis_einwohner"]), KT.chf(g["preis_monat_rappen"])) for g in KT.gemeinde_pakete())
-    return ('    <table class="pz-stufen"><caption class="sr-only">Monatspreise für Gemeinden nach Einwohnerzahl</caption>\n'
+    zeilen = "\n".join('      <tr><th scope="row">bis %s Einwohner</th><td>%s <small>pro Jahr</small></td></tr>'
+                       % (KT.tausender(g["bis_einwohner"]), KT.chf(KT.gemeinde_jahr(g))) for g in KT.gemeinde_pakete())
+    return ('    <table class="pz-stufen"><caption class="sr-only">Jahrespreise für Gemeinden nach Einwohnerzahl</caption>\n'
             '      <thead><tr><th scope="col">Einwohnerzahl</th><th scope="col">Preis</th></tr></thead>\n    <tbody>\n%s\n'
             '      <tr><th scope="row">mehr als %s Einwohner</th><td>Anfrage per Mail</td></tr>\n    </tbody></table>\n'
             % (zeilen, KT.tausender(KT.gemeinde_pakete()[-1]["bis_einwohner"])))
 
 
 def preise_inhalt():
-    # Unternehmen: Katalog-Bausteine mit Staffeln; Gemeinden: Monatspreis nach Einwohnerzahl; alles aus katalog.py (07.12.2026)
+    # Unternehmen: Katalog-Bausteine mit Staffeln; Gemeinden: Jahrespreis nach Einwohnerzahl; alles aus katalog.py (07.12.2026)
     g_einr, _ = KT.einrichtung_preise()
     gs = KT.gemeinde_start()
     return (kopf_mitte("bausteine", "Unternehmen", "Bausteine für Unternehmen im Monatsabo",
@@ -2403,12 +2404,12 @@ def preise_inhalt():
             '  <p class="u-hinweis r">Preise gemäss Katalog, Stand %s.</p>\n</section>\n' % datum_ch(PK.PAKETE_STAND) +
             kopf_mitte("weg", "Ablauf", "So kommen Sie zu Ihrem Abo") + lz_ablauf(PK.START_WEG) +
             '  <p class="u-hinweis r">%s</p>\n</section>\n' % konfig_knopf("btn-s") +
-            kopf_mitte("gemeinden", "Gemeinden", "Bürgerbeteiligung für Gemeinden: Monatspreis nach Einwohnerzahl", klasse="") +
+            kopf_mitte("gemeinden", "Gemeinden", "Bürgerbeteiligung für Gemeinden: Jahrespreis nach Einwohnerzahl", klasse="") +
             '  <div class="pz-gemeinde r">\n%s    <ul>\n%s\n    </ul>\n    %s\n    %s\n'
             '    <a class="btn-s" href="/gemeinden/#plattform">Demo-Plattform und Beispiele ansehen %s</a>\n  </div>\n</section>\n'
             % (gemeinde_tabelle(),
                "\n".join("      <li>%s</li>" % html.escape(x) for x in
-                         ["Enthalten: " + "; ".join(KT.gemeinde_enthalten()) + ".", "Monatsabo monatlich kündbar. " + KT.jahres_text(),
+                         ["Enthalten: " + "; ".join(KT.gemeinde_enthalten()) + ".", "Jahresabo per Jahresrechnung, kündbar auf Ende des bezahlten Jahres.",
                           "Auf Wunsch «Einrichtung durch uns»: %s Einmalig %s." % (KT.einrichtung_text("gemeinde"), KT.chf(g_einr)),
                           KT.ZAHLUNG + " " + KT.ZAHLUNG_G[0].upper() + KT.ZAHLUNG_G[1:] + ".", KT.MWST + " " + KT.MWST_KLAUSEL]),
                start_marke(dict(KT._start(KT.START["gemeinde"]["assistent"]))), start_marke(gs), PFEIL) +
@@ -2433,9 +2434,9 @@ def preise_faq():
         {"frage": "Was kostet die Einrichtung durch Sie?", "antwort": "Sie ist freiwillig. " + KT.einrichtung_text("unternehmen") + " Einmalig "
                    + KT.einrichtung_unternehmen_satz() + ". Für Gemeinden: " + KT.chf(g_einr) + "."},
         {"frage": "Was kostet die Anbindung an meine Software?", "antwort": PK.anbindung()},
-        {"frage": "Was kostet die Beteiligungsplattform für Gemeinden?", "antwort": "Monatspreis nach Einwohnerzahl: "
-                   + "; ".join("%s bis %s Einwohner" % (KT.chf(g["preis_monat_rappen"]), KT.tausender(g["bis_einwohner"])) for g in KT.gemeinde_pakete())
-                   + "; darüber Anfrage per Mail. Monatlich kündbar. " + KT.jahres_text()},
+        {"frage": "Was kostet die Beteiligungsplattform für Gemeinden?", "antwort": "Jahrespreis nach Einwohnerzahl: "
+                   + "; ".join("%s bis %s Einwohner" % (KT.chf(KT.gemeinde_jahr(g)), KT.tausender(g["bis_einwohner"])) for g in KT.gemeinde_pakete())
+                   + "; darüber Anfrage per Mail. Gemeinden zahlen per Jahresrechnung; kündbar auf Ende des bezahlten Jahres."},
     ]
 
 
@@ -2546,6 +2547,13 @@ def monat_spez(name, rappen):
     franken = rappen / 100
     return {"@type": "UnitPriceSpecification", "name": name, "price": int(franken) if franken == int(franken) else franken,
             "priceCurrency": "CHF", "unitCode": "MON", "referenceQuantity": {"@type": "QuantitativeValue", "value": 1, "unitCode": "MON"}}
+
+
+def jahr_spez(name, rappen):
+    s = monat_spez(name, rappen)
+    s["unitCode"] = "ANN"
+    s["referenceQuantity"]["unitCode"] = "ANN"
+    return s
 
 
 def angebot_ld(p):
@@ -2861,17 +2869,17 @@ def llms_txt(branchen, artikel, loesungen=()):
         return "- [%s](%s%s): %s" % (titel, DOMAIN, pfad, text)
     preise = geo_preis("betrieb") + " " + " ".join(
         "%s: %s pro Monat." % (b["name"], ", ".join(KT.chf(r) for _, _, r in KT.staffeln(b["id"]))) for b in KT.bausteine())
-    gemeinde = gemeinde_staffeln_text("de") + ". Monatlich kündbar. " + KT.jahres_text()
+    gemeinde = gemeinde_staffeln_text("de") + ". Nur Jahresrechnung, kündbar auf Ende des bezahlten Jahres."
     teile = ["# Meyssens", "",
              "> Digitale Lösungen aus der Schweiz: eine Plattform für Bürgerbeteiligung für Gemeinden und Büroautomatisierung "
              "für KMU (Entwürfe ja, automatischer Versand nein: Was den Betrieb verlässt, gibt ein Mensch frei). "
              "Sprachen der Website: Deutsch (Schweiz), Französisch, Italienisch, Englisch.", "",
              "Anschrift: Meyssens, Lionel Nickelsen, Turnhallenstrasse 13, 4460 Gelterkinden, Schweiz.", "",
-             "Preise (Katalog %s, Stand %s, %s): Gemeinden pro Monat %s Unternehmen: %s Auftragserfassung (nicht im Katalog): %s"
+             "Preise (Katalog %s, Stand %s, %s): Gemeinden pro Jahr %s Unternehmen: %s Auftragserfassung (nicht im Katalog): %s"
              % (KT.VERSION, datum_ch(max(GEO_STAND, PK.PAKETE_STAND)), KT.MWST.rstrip("."), gemeinde, preise, geo_preis("auftragserfassung")), "",
              "## Hauptseiten", "",
              zeile("Startseite", "/", "Überblick über beide Angebote."),
-             zeile("Gemeinden", "/gemeinden/", "Plattform für Umfragen, Abstimmungen und Mitwirkung; Monatspreis nach Einwohnerzahl."),
+             zeile("Gemeinden", "/gemeinden/", "Plattform für Umfragen, Abstimmungen und Mitwirkung; Jahrespreis nach Einwohnerzahl."),
              zeile("Unternehmen", "/unternehmen/", "Büroautomatisierung für Schweizer KMU."),
              zeile("Preise", "/preise/", "Alle Preise und Bedingungen."),
              zeile("Über uns", "/ueber-uns/", "Wer hinter Meyssens steht."), "",
@@ -3507,12 +3515,12 @@ def main():
     faq_p = preise_faq()
     werte = dict(gemeinsam, **kopf, **{
         "titel": "Preise: Bausteine im Monatsabo | Meyssens", "kurzantwort": kurz_deutsch("preise"),
-        "beschreibung": html.escape("Bausteine für KMU ab %s pro Monat, ohne Einrichtungsgebühr, monatlich kündbar. Gemeinden ab %s pro Monat. "
+        "beschreibung": html.escape("Bausteine für KMU ab %s pro Monat, ohne Einrichtungsgebühr, monatlich kündbar. Gemeinden ab %s pro Jahr. "
                                     "Preise ansehen." % (KT.chf(KT.kleinster_monat()), KT.chf(KT.gemeinde_ab()))),
         "url": DOMAIN + "/preise/", "seo_kopf": seo_kopf(DOMAIN + "/preise/"), "chip": "Preise",
         "h1": h1_html("Preise: Bausteine im Monatsabo"),
         "lead": "Für Unternehmen: Bausteine mit festem Monatspreis je Grösse, ohne Einrichtungsgebühr und monatlich kündbar. "
-                "Für Gemeinden: Monatspreis nach Einwohnerzahl.",
+                "Für Gemeinden: Jahrespreis nach Einwohnerzahl, per Jahresrechnung.",
         "thema": "Preise: Frage", "haupt_knopf": "Fragen per Mail", "zweit_url": PK.KONFIGURATOR, "zweit_text": PK.KONFIG_KNOPF,
         "inhalt": preise_inhalt() + '<section id="fragen" class="flaeche">\n  <div class="r">\n    <span class="s-label">Fragen</span>\n    <h2>Häufige Fragen</h2>\n'
                   '  </div>\n  <div class="qa-list r">\n%s\n  </div>\n</section>\n' % qa_liste(faq_p),

@@ -50,11 +50,11 @@ HILFE = [
     ("zahlung", "Zahlung", "Hilfe: Zahlung auf Rechnung mit QR-Zahlteil | Meyssens",
      "Zahlung auf Rechnung mit QR-Zahlteil: erste Rechnung in 10 Tagen, weitere in 30 Tagen; Einrichtung, Erinnerung und Pause. Hilfe lesen.",
      "Zahlung",
-     "Sie bezahlen auf Rechnung mit QR-Zahlteil, monatlich oder jährlich im Voraus.",
+     "Sie bezahlen auf Rechnung mit QR-Zahlteil im Voraus: Unternehmen monatlich oder jährlich, Gemeinden jährlich.",
      [("Rechnung mit QR-Zahlteil", {"liste": [
          "Unternehmen: Die erste Rechnung ist in 10 Tagen zahlbar. Die Einrichtung beginnt mit dem Zahlungseingang.",
-         "Danach erhalten Sie zu Beginn jeder Periode eine Rechnung per Mail, monatlich oder als Jahresrechnung, zahlbar in 30 Tagen.",
-         "Gemeinden zahlen per Jahresrechnung, zahlbar in 30 Tagen. Die Einrichtung beginnt mit der Bestellung.",
+         "Danach erhalten Unternehmen zu Beginn jeder Periode eine Rechnung per Mail, monatlich oder als Jahresrechnung, zahlbar in 30 Tagen.",
+         "Gemeinden zahlen nur per Jahresrechnung, zahlbar in 30 Tagen; ein Monatsabo gibt es für Gemeinden nicht. Die Einrichtung beginnt mit der Bestellung.",
          "Einrichtung innert 5 Werktagen ab Zahlungseingang bzw. Bestellung (Gemeinden).",
          "Bezahlen Sie mit dem QR-Zahlteil im E-Banking. Die Rechnungsnummer in der Mitteilung ordnet Ihre Zahlung automatisch zu."]}),
       ("Wenn die erste Rechnung offen bleibt (Unternehmen)", {"liste": [
@@ -66,8 +66,8 @@ HILFE = [
          "Nach 23 Tagen: Vorankündigung der Pause.",
          "Nach 30 Tagen: Pause. Ihre Daten sind dann nur lesbar, der Datenexport bleibt möglich. Mit dem Zahlungseingang läuft alles sofort weiter."]}),
       ("Monat oder Jahr", [
-         "Sie wählen monatliche oder jährliche Zahlung. Bei jährlicher Zahlung bezahlen Sie 12 Monate zum Preis von 10. "
-         "Ein Wechsel der Zahlweise gilt ab der nächsten Periode. Die Preise stehen unter <a href=\"/preise/\">Preise</a>."]),
+         "Unternehmen wählen monatliche oder jährliche Zahlung. Bei jährlicher Zahlung bezahlen Sie 12 Monate zum Preis von 10. "
+         "Ein Wechsel der Zahlweise gilt ab der nächsten Periode. Gemeinden zahlen immer jährlich. Die Preise stehen unter <a href=\"/preise/\">Preise</a>."]),
       ("Wann die Bausteine starten", [
          "Unternehmen: Die Bausteine starten, sobald die Zahlung der ersten Rechnung eingegangen ist. Gemeinden: Die Einrichtung beginnt mit der Bestellung. "
          "Danach führt Sie das Konto durch die Einrichtung."]),
@@ -80,7 +80,7 @@ HILFE = [
      "Sie kündigen im Konto. Das Abo läuft bis zum Ende der bezahlten Periode.",
      [("So kündigen Sie", [
          "Die Inhaberin oder der Inhaber kündigt direkt im Konto; ein Grund ist freiwillig. Das Monatsabo endet am Ende des "
-         "bezahlten Monats, das Jahresabo am Ende des bezahlten Jahres."]),
+         "bezahlten Monats, das Jahresabo am Ende des bezahlten Jahres. Gemeinden haben immer ein Jahresabo; es ist auf Ende des bezahlten Jahres kündbar."]),
       ("Kündigung rückgängig machen", [
          "Bis zum Ende der bezahlten Periode können Sie die Kündigung im Konto zurücknehmen; das Abo läuft dann weiter."]),
       ("Nach dem Ende", [

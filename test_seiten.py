@@ -929,11 +929,21 @@ for b in KT.bausteine():
         fehler.append("/preise/: %s nicht als bald verfügbar gekennzeichnet" % b["name"])
 for g in KT.gemeinde_pakete():
     for url in ("/preise/", "/gemeinden/"):
-        if KT.chf(g["preis_monat_rappen"]) not in seiten[url][0]:
-            fehler.append("%s: Gemeindepreis %s fehlt" % (url, KT.chf(g["preis_monat_rappen"])))
+        if KT.chf(KT.gemeinde_jahr(g)) not in seiten[url][0]:
+            fehler.append("%s: Gemeinde-Jahrespreis %s fehlt" % (url, KT.chf(KT.gemeinde_jahr(g))))
 for muss in (KT.buendel_text(), KT.jahres_text(), KT.einrichtung_text("unternehmen"), "Zusammenstellen und Preis sehen"):
     if muss not in html.unescape(pr):
         fehler.append("/preise/: «%s» fehlt" % muss)
+# Gemeinden nur Jahresrechnung (Lionel 08.12.2026, E-75): /gemeinden/ in allen Sprachen ohne Monatspreis, Monatsabo oder «monatlich kündbar»
+GEMEINDE_MONAT = re.compile(r"(?i)monatlich kündbar|Monatspreis|Monatsabo|pro Monat|par mois|prix mensuel|abonnement mensuel|résiliable chaque mois|"
+                            r"al mese|prezzo mensile|abbonamento mensile|disdicibile ogni mese|per month|monthly")
+for url, text in [("/gemeinden/", seiten["/gemeinden/"][0])] + [(u, x) for u, x in sprachseiten.items() if u.endswith("/gemeinden/")]:
+    m = GEMEINDE_MONAT.search(sichtbar_text(text))
+    if m:
+        fehler.append("%s: Gemeinden zahlen nur jährlich, gefunden «%s»" % (url, m.group(0)))
+for g in KT.gemeinde_pakete():
+    if KT.chf(g["preis_monat_rappen"]) + " pro Monat" in html.unescape(seiten["/preise/"][0]):
+        fehler.append("/preise/: Gemeinde-Monatspreis %s" % KT.chf(g["preis_monat_rappen"]))
 # Kennzeichnung bei jedem Baustein (Paketseiten, Branchenseiten mit Paket, /preise/) nur aus startbereitschaft.json
 for url, (text, _) in seiten.items():
     if "data-branche-neu=" in text and 'data-i18n="b.start"' in text:
@@ -988,7 +998,7 @@ for url, text in alle:
     teil = re.sub(r'<div class="(?:bn-frage|qa)">\s*<h3[^>]*>(?:(?!</h3>).)*</h3>.*?</div>',
                   lambda m: m.group(0) if re.search(r"kost|Preis|Abo|co[uû]t|prix|cost|price", m.group(0).split("</h3>")[0], re.I) else " ", teil, flags=re.S)
     roh = sichtbar_und_ld(re.sub(r'<script type="application/ld\+json">.*?</script>', " ", teil, flags=re.S))
-    roh += " " + " ".join(re.findall(r'<meta name="description" content="([^"]*)"', text))
+    roh += " " + " ".join(html.unescape(x) for x in re.findall(r'<meta name="description" content="([^"]*)"', text))
     for satz in re.split(r"(?<=[.!?;])\s+", roh):
         for m in BETRAG.finditer(satz):
             if (de in GANZE_SEITE or de.startswith("/hilfe/") or PREIS_SATZ.search(satz)) and betrag_rappen(m) not in KATALOG_BETRAEGE:

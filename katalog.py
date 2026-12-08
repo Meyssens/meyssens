@@ -81,8 +81,13 @@ def gemeinde_pakete():
     return sorted(KAT["gemeinde_pakete"], key=lambda p: p["bis_einwohner"])
 
 
+def gemeinde_jahr(g):
+    # Gemeinden zahlen nur jährlich (Entscheid Lionel 08.12.2026): Jahrespreis aus dem Katalog, sonst 12 Monate zum Preis von 10
+    return g.get("preis_jahr_rappen") or g["preis_monat_rappen"] * (12 - KAT["jahreszahlung"]["rabatt_monate"])
+
+
 def gemeinde_ab():
-    return min(p["preis_monat_rappen"] for p in KAT["gemeinde_pakete"])
+    return min(gemeinde_jahr(p) for p in KAT["gemeinde_pakete"])
 
 
 def gemeinde_enthalten():
@@ -157,7 +162,7 @@ def betraege():
     r = set()
     for b in KAT["bausteine"]:
         r |= {s["preis_monat_rappen"] for s in b["staffeln"]}
-    r |= {p["preis_monat_rappen"] for p in KAT["gemeinde_pakete"]}
+    r |= {gemeinde_jahr(p) for p in KAT["gemeinde_pakete"]}
     g, st = einrichtung_preise()
     r |= {g} | {s["preis_rappen"] for s in st}
     return r

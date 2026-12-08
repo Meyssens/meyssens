@@ -27,7 +27,7 @@
   }
   function konfiguration() {
     const k = {schema: 1, katalog_version: KAT.version, zielgruppe: zg(), bausteine: [], gemeinde: null, quelle: "website/konfigurator",
-               zahlweise: W.querySelector('input[name="zahlweise"]:checked').value, einrichtung: $("#einrichtung").checked};
+               zahlweise: zg() === "gemeinde" ? "jahr" : W.querySelector('input[name="zahlweise"]:checked').value, einrichtung: $("#einrichtung").checked};
     if (k.zielgruppe === "unternehmen") {
       k.branche = $("#branche").value || null;
       W.querySelectorAll("input[data-id]:checked").forEach(c => k.bausteine.push({id: c.dataset.id, staffel: W.querySelector(`[data-staffel="${c.dataset.id}"]`).value}));
@@ -40,16 +40,23 @@
   }
   function rechnen() {
     $("#teil-unternehmen").hidden = zg() !== "unternehmen"; $("#teil-gemeinde").hidden = zg() !== "gemeinde";
+    $("#zahlweise-wahl").hidden = zg() === "gemeinde"; $("#zahlweise-gemeinde").hidden = zg() !== "gemeinde";   // E-75: Gemeinden nur Jahresrechnung
     const k = konfiguration(), weiter = $("#weiter"), m = $("#meldung");
     const e = KAT.einrichtung_durch_uns || {};
     $("#einrichtung-preis").textContent = zg() === "gemeinde" ? MeyssensPreis.chf(e.gemeinde.preis_rappen)
       : "ab " + MeyssensPreis.chf(e.unternehmen.staffeln[0].preis_rappen) + " (je nach Anzahl Bausteine)";
     try {
       const a = MeyssensPreis.angebot(KAT, k); m.textContent = "";
-      let z = a.positionen.map(p => `<tr><td>${esc(p.text)}</td><td class="zahl">${MeyssensPreis.chf(p.preis_monat_rappen)}</td></tr>`).join("");
-      if (a.rabatt_prozent) z += `<tr><td>Bündelrabatt ${a.rabatt_prozent} %</td><td class="zahl">− ${MeyssensPreis.chf(a.rabatt_rappen)}</td></tr>`;
-      z += `<tr><td><strong>Pro Monat</strong></td><td class="zahl"><strong>${MeyssensPreis.chf(a.total_monat_rappen)}</strong></td></tr>`;
-      if (a.total_jahr_rappen) z += `<tr><td>Jährlich bezahlt</td><td class="zahl">${MeyssensPreis.chf(a.total_jahr_rappen)}</td></tr>`;
+      let z;
+      if (zg() === "gemeinde") {   // nur Jahrespreis
+        z = a.positionen.map(p => `<tr><td>${esc(p.text)}</td><td class="zahl">${MeyssensPreis.chf(a.total_jahr_rappen)}</td></tr>`).join("");
+        z += `<tr><td><strong>Pro Jahr</strong></td><td class="zahl"><strong>${MeyssensPreis.chf(a.total_jahr_rappen)}</strong></td></tr>`;
+      } else {
+        z = a.positionen.map(p => `<tr><td>${esc(p.text)}</td><td class="zahl">${MeyssensPreis.chf(p.preis_monat_rappen)}</td></tr>`).join("");
+        if (a.rabatt_prozent) z += `<tr><td>Bündelrabatt ${a.rabatt_prozent} %</td><td class="zahl">− ${MeyssensPreis.chf(a.rabatt_rappen)}</td></tr>`;
+        z += `<tr><td><strong>Pro Monat</strong></td><td class="zahl"><strong>${MeyssensPreis.chf(a.total_monat_rappen)}</strong></td></tr>`;
+        if (a.total_jahr_rappen) z += `<tr><td>Jährlich bezahlt</td><td class="zahl">${MeyssensPreis.chf(a.total_jahr_rappen)}</td></tr>`;
+      }
       if (a.einmalig_rappen) z += `<tr><td>Einrichtung durch uns, einmalig</td><td class="zahl">${MeyssensPreis.chf(a.einmalig_rappen)}</td></tr>`;
       $("#positionen").innerHTML = `<table>${z}</table><p class="klein">${a.hinweise.map(esc).join(" ")}</p>`;
       weiter.href = `${APP}/start?k=${b64url(JSON.stringify(k))}`; weiter.setAttribute("aria-disabled", "false");

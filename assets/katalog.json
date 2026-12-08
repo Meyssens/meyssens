@@ -1,10 +1,10 @@
 {
  "schema": 1,
- "version": "2026-12-08.5",
+ "version": "2026-12-08.6",
  "gueltig_ab": "2027-01-04",
  "waehrung": "CHF",
  "mwst_hinweis": "Alle Preise in CHF. Endpreise: Meyssens ist nicht MWST-pflichtig, es wird keine MWST verrechnet.",
- "abrechnung": "monatlich oder jährlich im Voraus; Monatsabo monatlich kündbar, Jahresabo auf Ende des bezahlten Jahres; keine Pflicht-Einrichtungsgebühr",
+ "abrechnung": "Unternehmen: monatlich oder jährlich im Voraus; Monatsabo monatlich kündbar, Jahresabo auf Ende des bezahlten Jahres. Gemeinden: nur Jahresrechnung, kündbar auf Ende des bezahlten Jahres. Keine Pflicht-Einrichtungsgebühr.",
  "buendel_rabatt": [
   {
    "ab_bausteine": 2,
@@ -245,31 +245,36 @@
    "id": "g_2000",
    "name": "Beteiligungsplattform bis 2'000 Einwohner",
    "bis_einwohner": 2000,
-   "preis_monat_rappen": 19000
+   "preis_monat_rappen": 19000,
+   "preis_jahr_rappen": 190000
   },
   {
    "id": "g_5000",
    "name": "Beteiligungsplattform bis 5'000 Einwohner",
    "bis_einwohner": 5000,
-   "preis_monat_rappen": 32000
+   "preis_monat_rappen": 32000,
+   "preis_jahr_rappen": 320000
   },
   {
    "id": "g_10000",
    "name": "Beteiligungsplattform bis 10'000 Einwohner",
    "bis_einwohner": 10000,
-   "preis_monat_rappen": 49000
+   "preis_monat_rappen": 49000,
+   "preis_jahr_rappen": 490000
   },
   {
    "id": "g_30000",
    "name": "Beteiligungsplattform bis 30'000 Einwohner",
    "bis_einwohner": 30000,
-   "preis_monat_rappen": 79000
+   "preis_monat_rappen": 79000,
+   "preis_jahr_rappen": 790000
   },
   {
    "id": "g_100000",
    "name": "Beteiligungsplattform bis 100'000 Einwohner",
    "bis_einwohner": 100000,
-   "preis_monat_rappen": 119000
+   "preis_monat_rappen": 119000,
+   "preis_jahr_rappen": 1190000
   }
  ],
  "gemeinde_enthalten": [
@@ -283,7 +288,11 @@
  ],
  "jahreszahlung": {
   "rabatt_monate": 2,
-  "text": "Jahreszahlung: 12 Monate zum Preis von 10, kündbar auf Ende des bezahlten Jahres."
+  "text": "Jahreszahlung: 12 Monate zum Preis von 10, kündbar auf Ende des bezahlten Jahres.",
+  "gemeinde": "Gemeinden zahlen nur per Jahresrechnung (Jahrespreis = 10 Monatspreise); kein Monatsabo.",
+  "nur_jahr_zielgruppen": [
+   "gemeinde"
+  ]
  },
  "einrichtung_durch_uns": {
   "gemeinde": {

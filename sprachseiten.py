@@ -36,11 +36,11 @@ OG_LOCALE = {"fr": "fr_CH", "it": "it_CH", "en": "en_GB"}
 # /gemeinden/ hat keine Meta-Übersetzungen in der Sprachdatei: hier, mit denselben Aussagen wie die deutsche Beschreibung
 GEMEINDEN_META = {
     "fr": {"title": "Participation citoyenne numérique pour les communes | Meyssens",
-           "desc": "Participation citoyenne numérique pour les communes en Suisse et en Allemagne : plateforme basée sur Decidim, prix mensuel selon le nombre d'habitants."},
+           "desc": "Participation citoyenne numérique pour les communes en Suisse et en Allemagne : plateforme basée sur Decidim, prix annuel selon le nombre d'habitants."},
     "it": {"title": "Partecipazione digitale per i comuni | Meyssens",
-           "desc": "Partecipazione digitale dei cittadini per i comuni in Svizzera e in Germania: piattaforma basata su Decidim, prezzo mensile secondo il numero di abitanti."},
+           "desc": "Partecipazione digitale dei cittadini per i comuni in Svizzera e in Germania: piattaforma basata su Decidim, prezzo annuale secondo il numero di abitanti."},
     "en": {"title": "Digital citizen participation for municipalities | Meyssens",
-           "desc": "Digital citizen participation for municipalities in Switzerland and Germany: a platform based on Decidim, monthly price by population."},
+           "desc": "Digital citizen participation for municipalities in Switzerland and Germany: a platform based on Decidim, annual price by population."},
 }
 LESEN = r"""async (quelle) => {
   const s = document.createElement('script'); s.textContent = quelle + `

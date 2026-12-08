@@ -15,6 +15,10 @@
     if (zahlweise !== "monat" && zahlweise !== "jahr") throw fehler("zahlweise", "Zahlweise ist «monat» oder «jahr».", "zahlweise");
     var zg = konf.zielgruppe;
     if (zg !== "unternehmen" && zg !== "gemeinde") throw fehler("zielgruppe", "Zielgruppe fehlt.", "zielgruppe");
+    if (zg === "gemeinde") {   // E-75: Gemeinden nur Jahresrechnung, kein Monatsabo
+      if (konf.zahlweise === "monat") throw fehler("gemeinde_nur_jahr", "Gemeinden zahlen per Jahresrechnung; ein Monatsabo gibt es nicht.", "zahlweise");
+      zahlweise = "jahr";
+    }
     var nachId = {}; kat.bausteine.forEach(function (b) { nachId[b.id] = b; });
     var pos = [], ids = [], gesehen = {};
     if (zg === "gemeinde") {
