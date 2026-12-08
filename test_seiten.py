@@ -1123,6 +1123,12 @@ for url, text in list((u, t) for u, (t, _) in seiten.items()) + list(sprachseite
     m = re.search(r"keinen? Telefonsupport|pas de support téléphonique|nessun supporto telefonico|no phone support", text, re.I)
     if m:
         fehler.append("%s: widerspricht Supportzusage «%s»" % (url, m.group(0)))
+# Telefonnummer bis 5.1.2027 nicht auf der Website (Entscheid Lionel 08.12.2026): keine Nummer, kein tel:-Link
+TELEFON = re.compile(r"\+41\s?78\s?864|\+41788643|078\s?864\s?3[67]|href=\"tel:", re.I)
+for url, text in list((u, t) for u, (t, _) in seiten.items()) + list(sprachseiten.items()):
+    m = TELEFON.search(text)
+    if m:
+        fehler.append("%s: Telefonnummer oder tel:-Link «%s»" % (url, m.group(0)))
 # Zahlart (E-70, Lionel 08.12.2026): zum Start nur Rechnung mit QR-Zahlteil. Stripe nirgends; Karte und TWINT als Zahlart
 # für Meyssens nicht auf Preis-, Bestell-, Hilfe-, Rechts-, Gemeinde- und Paketseiten (Inhalte zum Tagesabschluss im Detailhandel bleiben)
 ZAHLART = re.compile(r"TWINT|Kreditkarte|Kartenzahlung|per Karte|mit Karte|Karte oder|Kartendaten|par carte|carte bancaire|con carta|"

@@ -89,7 +89,7 @@ const I18N = {
     "s.v3.titel": "Protection des données selon les exigences du RGPD", "s.v3.text": "L'UE reconnaît la protection des données suisse comme équivalente.",
     "s.v4.titel": "Contrat de sous-traitance sur demande", "s.v4.text": "Nous réglons par écrit la manière dont nous traitons vos données.",
     "s.v5.titel": "Résiliable chaque mois", "s.v5.text": "L'abonnement mensuel est résiliable pour la fin de la période payée, l'abonnement annuel pour la fin de l'année payée. Pour les communes : prix mensuel selon le nombre d'habitants.",
-    "s.ende.titel": "Parlons de votre projet.", "s.ende.text": "Écrivez-nous. Vous recevrez une réponse par e-mail dans un délai de trois jours ouvrables. Entretiens : vidéo ou téléphone dès le 5 janvier 2027."
+    "s.formular": "Formulaire de contact", "s.ende.titel": "Parlons de votre projet.", "s.ende.text": "Écrivez-nous par e-mail ou via le formulaire de contact. Vous recevrez une réponse dans un délai de trois jours ouvrables. Entretiens par vidéo ou téléphone dès le 5 janvier 2027, sur rendez-vous."
   },
   it: {
     /* auto:kurz:start */
@@ -170,7 +170,7 @@ const I18N = {
     "s.v3.titel": "Protezione dei dati secondo i requisiti del RGPD", "s.v3.text": "L'UE riconosce la protezione dei dati svizzera come equivalente.",
     "s.v4.titel": "Contratto per il trattamento dei dati su richiesta", "s.v4.text": "Regoliamo per iscritto come trattiamo i vostri dati.",
     "s.v5.titel": "Disdicibile ogni mese", "s.v5.text": "L'abbonamento mensile è disdicibile alla fine del periodo pagato, quello annuale alla fine dell'anno pagato. Per i comuni: prezzo mensile secondo il numero di abitanti.",
-    "s.ende.titel": "Parliamo del vostro progetto.", "s.ende.text": "Scriveteci. Riceverete una risposta per e-mail entro tre giorni lavorativi. Colloqui: video o telefono dal 5 gennaio 2027."
+    "s.formular": "Modulo di contatto", "s.ende.titel": "Parliamo del vostro progetto.", "s.ende.text": "Scriveteci per e-mail o tramite il modulo di contatto. Riceverete una risposta entro tre giorni lavorativi. Colloqui in video o per telefono dal 5 gennaio 2027, su appuntamento."
   },
   en: {
     /* auto:kurz:start */
@@ -251,7 +251,7 @@ const I18N = {
     "s.v3.titel": "Data protection in line with GDPR requirements", "s.v3.text": "The EU recognises Swiss data protection as equivalent.",
     "s.v4.titel": "Data processing agreement on request", "s.v4.text": "We set out in writing how we process your data.",
     "s.v5.titel": "Cancellable monthly", "s.v5.text": "The monthly subscription can be cancelled at the end of the paid period, the annual subscription at the end of the paid year. For municipalities: monthly price by population.",
-    "s.ende.titel": "Let's talk about your project.", "s.ende.text": "Write to us. You will receive a reply by e-mail within three working days. Calls: video or phone from 5 January 2027."
+    "s.formular": "Contact form", "s.ende.titel": "Let's talk about your project.", "s.ende.text": "Write to us by e-mail or through the contact form. You will receive a reply within three working days. Video or phone calls from 5 January 2027 by appointment."
   }
 };
 
