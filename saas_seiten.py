@@ -10,6 +10,7 @@ Aufruf in build.py main(): saas_seiten.erzeuge(gemeinsam, vorlage_seite, {...Hel
 import html
 from pathlib import Path
 import json
+import os
 import re
 
 KONTAKT = "info@meyssens.ch"
@@ -22,7 +23,9 @@ def _mwst_klausel():
 STAND = "2026-12-07"
 # Livegang-Schalter (saas_status.json, Entscheid Lionel 07.12.2026)
 STATUS_SAAS = json.loads((Path(__file__).resolve().parent / "saas_status.json").read_text(encoding="utf-8"))
-RECHT_ORDNER = Path.home() / "ms" / "saas" / "recht"
+# MEYSSENS_RECHT_ORDNER=<leerer Ordner>: nur die abgelegten Fassungen verwenden (wenn ein Entwurf unter gleichem Datum
+# geändert wurde und web noch nicht geklärt hat, welche Fassung gilt).
+RECHT_ORDNER = Path(os.environ["MEYSSENS_RECHT_ORDNER"]) if os.environ.get("MEYSSENS_RECHT_ORDNER") else Path.home() / "ms" / "saas" / "recht"
 RECHT_DATEI = {"/agb/": "AGB", "/datenschutz/": "DATENSCHUTZ", "/avv/": "AVV"}
 NOINDEX = '<meta name="robots" content="noindex, follow">\n'
 APP_HINWEIS = ("Die App app.meyssens.ch ist noch nicht in Betrieb. Diese Seite beschreibt den geplanten Ablauf.")

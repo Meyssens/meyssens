@@ -2,7 +2,11 @@
 // (statistik_einbinden) vor dem Umami-Skript.
 // - Eigene Besuche ausschliessen: einmal pro Browser https://meyssens.ch/?statistik=aus aufrufen (setzt umami.disabled im
 //   lokalen Speicher dieses Browsers; Umami zählt dann nichts mehr). Wieder einschalten: ?statistik=an
-// - Ereignisse: nur der Name der Aktion und ggf. Paket, Branche oder Thema. Keine Formularinhalte, keine E-Mail-Adressen.
+// - Ereignisse: nur der Name der Aktion und ggf. Paket, Branche, Thema, Prozent oder Zieldomain. Keine Formularinhalte,
+//   keine E-Mail-Adressen, keine IDs. Alle Ereignisnamen und ihr Zweck: MESSKONZEPT.md (Messkonzept 09.12.2026).
+// - Feste Knöpfe (Branchenseiten, Sprachwahl) tragen data-umami-event-Attribute aus build.py (statistik_attribute);
+//   dieses Skript meldet nur, was sich nicht als Attribut ausdrücken lässt (Konfigurator-Schritte, Scrolltiefe, Ratgeber,
+//   Herkunft, Mini-Rechner, ausgehende Links). konfigurator.js bleibt unverändert: hier wird nur zugehört.
 (function () {
   "use strict";
   try {
@@ -11,10 +15,18 @@
     else if (q === "an") localStorage.removeItem("umami.disabled");
   } catch (e) { /* ohne lokalen Speicher kein Ausschluss */ }
 
+  // Ereignisse vor dem Laden des Umami-Skripts (z. B. «herkunft» direkt beim Seitenaufruf) warten höchstens 10 s
+  var warten = [], versuche = 0;
+  function senden(name, daten) {
+    try { window.umami.track(name, daten); } catch (e) { /* Statistik darf die Seite nie stören */ }
+  }
   function melde(name, daten) {
-    try {
-      if (window.umami && typeof window.umami.track === "function") window.umami.track(name, daten);
-    } catch (e) { /* Statistik darf die Seite nie stören */ }
+    if (window.umami && typeof window.umami.track === "function") return senden(name, daten);
+    warten.push([name, daten]);
+    if (warten.length === 1) (function nochmals() {
+      if (window.umami && typeof window.umami.track === "function") { while (warten.length) senden.apply(null, warten.shift()); return; }
+      if (++versuche < 40) setTimeout(nochmals, 250); else warten = [];
+    })();
   }
   function text(el) { return (el.textContent || "").replace(/\s+/g, " ").trim(); }
 
@@ -46,6 +58,113 @@
     if (typeof f.checkValidity === "function" && !f.checkValidity()) return;
     var knopf = f.querySelector('button[type="submit"], button:not([type]), input[type="submit"]');
     var pilot = f.hasAttribute("data-anfrage") || /Pilot/.test(knopf ? (knopf.value || text(knopf)) : "");
-    melde(pilot ? "pilotformular-abgeschickt" : "anfrage-abgeschickt");
+    melde(pilot ? "pilotformular-abgeschickt" : "anfrage-abgeschickt", { bereich: bereich() });
   }, true);
+
+  // ---- Messkonzept 09.12.2026 ----
+  // Eigenschaftswerte nur aus festen Listen oder bereinigt (Kleinbuchstaben, Ziffern, . _ -, höchstens 40 Zeichen)
+  function wert(v) { return String(v || "").toLowerCase().replace(/[^a-z0-9._-]/g, "").slice(0, 40); }
+  function bereich() { var t = location.pathname.split("/").filter(Boolean); if (/^(fr|it|en)$/.test(t[0])) t.shift(); return wert(t[0] || "start"); }
+  function einmal(merker, schluessel) { if (merker[schluessel]) return false; merker[schluessel] = 1; return true; }
+
+  // (4) Herkunft: einmal pro Besuch (sessionStorage), aus utm_* der Adresse oder der verweisenden Domain. Nur die Domain,
+  // nie der Pfad der verweisenden Seite. Umami erfasst utm_* und Verweise zusätzlich selbst bei jedem Seitenaufruf.
+  try {
+    if (!sessionStorage.getItem("meyssens_herkunft")) {
+      sessionStorage.setItem("meyssens_herkunft", "1");
+      var q = new URLSearchParams(location.search), h = {};
+      var ref = "";
+      try { ref = document.referrer ? new URL(document.referrer).hostname.replace(/^www\./, "") : ""; } catch (e) { ref = ""; }
+      if (ref && /(^|\.)meyssens\.ch$/.test(ref) && ref !== "app.meyssens.ch" && ref !== "demo.meyssens.ch") ref = "";
+      if (q.get("utm_source") || q.get("utm_medium") || q.get("utm_campaign")) {
+        h = { quelle: wert(q.get("utm_source")) || "unbekannt", medium: wert(q.get("utm_medium")) || "unbekannt", kampagne: wert(q.get("utm_campaign")) || "keine" };
+      } else if (ref) {
+        h = { quelle: wert(ref), medium: /(google|bing|duckduckgo|ecosia|yahoo|startpage|qwant)\./.test(ref) ? "suche" : "verweis", kampagne: "keine" };
+      } else {
+        h = { quelle: "direkt", medium: "keins", kampagne: "keine" };
+      }
+      h.einstieg = bereich();
+      melde("herkunft", h);
+    }
+  } catch (e) { /* ohne sessionStorage keine Herkunftsmeldung */ }
+
+  // (5) Ausgehende Links: nur die Zieldomain (http/https, andere Domain als diese Seite)
+  document.addEventListener("click", function (ev) {
+    var a = ev.target && ev.target.closest ? ev.target.closest("a[href]") : null;
+    if (!a || !/^https?:$/.test(a.protocol) || a.hostname === location.hostname) return;
+    melde("ausgehend", { ziel: wert(a.hostname.replace(/^www\./, "")), bereich: bereich() });
+  }, true);
+
+  // (3) Scrolltiefe 25/50/75/100 % je Seitenaufruf, Ratgeber gelesen (75 % und mindestens 30 s sichtbar)
+  var tiefe = {}, sichtbarMs = 0, seit = document.visibilityState === "visible" ? Date.now() : 0;
+  document.addEventListener("visibilitychange", function () {
+    if (document.visibilityState === "visible") seit = Date.now();
+    else if (seit) { sichtbarMs += Date.now() - seit; seit = 0; }
+  });
+  function gesehen() { return sichtbarMs + (seit ? Date.now() - seit : 0); }
+  var artikel = (/^\/(?:(?:fr|it|en)\/)?(?:ratgeber\/([a-z0-9-]+)\/|artikel\/([a-z0-9-]+)\.html)$/.exec(location.pathname) || []);
+  var artikelName = wert(artikel[1] || artikel[2] || "");
+  var geplant = false, gelesen = false, groesste = 0;
+  function messen() {
+    geplant = false;
+    var d = document.documentElement, hoehe = Math.max(d.scrollHeight, document.body ? document.body.scrollHeight : 0);
+    if (hoehe <= 0) return;
+    var p = Math.min(100, Math.round((window.scrollY + window.innerHeight) / hoehe * 100));
+    if (p > groesste) groesste = p;
+    [25, 50, 75, 100].forEach(function (s) {
+      if (groesste >= (s === 100 ? 98 : s) && einmal(tiefe, s)) melde("scrolltiefe", { prozent: String(s), bereich: bereich() });
+    });
+    pruefeGelesen();
+  }
+  function pruefeGelesen() {
+    if (!artikelName || gelesen || groesste < 75 || gesehen() < 30000) return;
+    gelesen = true;
+    melde("ratgeber-gelesen", { artikel: artikelName });
+  }
+  window.addEventListener("scroll", function () {
+    if (!geplant) { geplant = true; (window.requestAnimationFrame || setTimeout)(messen); }
+  }, { passive: true });
+  if (artikelName) setInterval(pruefeGelesen, 5000);
+
+  // (2) Mini-Rechner auf den Branchenseiten: erste Eingabe von Hand (Werte werden nicht gesendet)
+  document.addEventListener("input", function (ev) {
+    if (!ev.isTrusted || !ev.target || !ev.target.closest) return;
+    var r = ev.target.closest("[data-rechner]"), m = document.querySelector("[data-branche-neu]");
+    if (r && einmal(tiefe, "rechner")) melde("branche-rechner", { branche: wert(m ? m.getAttribute("data-branche-neu") : "") });
+  }, true);
+
+  // (1) Konfigurator-Trichter. Nur Auswahlwerte aus dem Katalog (Branche, Paket-Kennung des Katalogs), nie Name oder
+  // Einwohnerzahl der Gemeinde. «vorwahl: ja», wenn die Auswahl von der Branchenseite übernommen wurde (kein Klick).
+  var W = document.getElementById("konfigurator");
+  if (W) {
+    var schritte = {};
+    var vw = function (ev) { return ev.isTrusted ? "nein" : "ja"; };
+    W.addEventListener("change", function (ev) {
+      var el = ev.target;
+      if (!el) return;
+      if (el.id === "branche" && el.value) {
+        if (einmal(schritte, "branche:" + el.value)) melde("konfigurator-1-branche", { branche: wert(el.value), vorwahl: vw(ev) });
+      } else if (el.name === "zielgruppe" && el.checked && el.value === "gemeinde") {
+        if (einmal(schritte, "gemeinde")) melde("konfigurator-1-gemeinde", { vorwahl: vw(ev) });
+      } else if (el.type === "checkbox" && el.getAttribute("data-id") && el.checked) {
+        if (einmal(schritte, "paket:" + el.getAttribute("data-id"))) melde("konfigurator-2-paket", { paket: wert(el.getAttribute("data-id")), vorwahl: vw(ev) });
+      } else if (el.id === "einrichtung" && el.checked) {
+        if (einmal(schritte, "einrichtung")) melde("konfigurator-3-zusatz", { zusatz: "einrichtung" });
+      } else if (el.name === "zahlweise" && el.checked && el.value === "jahr") {
+        if (einmal(schritte, "jahr")) melde("konfigurator-3-zusatz", { zusatz: "jahreszahlung" });
+      } else if (el.hasAttribute && el.hasAttribute("data-staffel") && ev.isTrusted) {
+        if (einmal(schritte, "staffel")) melde("konfigurator-3-zusatz", { zusatz: "groesse" });
+      }
+    }, true);
+    var weiter = document.getElementById("weiter");
+    if (weiter && window.MutationObserver) {
+      new MutationObserver(function () {
+        if (weiter.getAttribute("aria-disabled") === "false" && einmal(schritte, "zusammenfassung")) melde("konfigurator-4-zusammenfassung");
+      }).observe(weiter, { attributes: true, attributeFilter: ["aria-disabled"] });
+    }
+    document.addEventListener("click", function (ev) {
+      var a = ev.target && ev.target.closest ? ev.target.closest("#weiter") : null;
+      if (a && a.getAttribute("aria-disabled") === "false") melde("konfigurator-5-bestellen");
+    }, true);
+  }
 })();

@@ -87,7 +87,9 @@ def kopf_skript(pfad, lang, alle):
             'if(c!=="de")localStorage.setItem("meyssens_lang",c)}catch(e){}'
             'document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest(".lang-btn");if(!b)return;'
             'var z=b.getAttribute("data-lang");if(!m[z])return;e.preventDefault();e.stopImmediatePropagation();'
-            'try{localStorage.setItem("meyssens_lang",z)}catch(x){}if(z!==c)location.href=m[z]+location.hash},true)})();</script>'
+            'try{localStorage.setItem("meyssens_lang",z)}catch(x){}'
+            # Messkonzept: Umami sieht diesen Klick nicht (stopImmediatePropagation), daher hier melden (fetch mit keepalive)
+            'if(z!==c){try{window.umami&&umami.track("sprache-wechseln",{sprache:z})}catch(x){}location.href=m[z]+location.hash}},true)})();</script>'
             % (json.dumps(karte), json.dumps(lang)))
 
 

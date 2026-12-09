@@ -1281,6 +1281,36 @@ for datei in sorted(ROOT.rglob("*")):
             if adr != "info@meyssens.ch":
                 fehler.append("%s: Adresse %s statt info@meyssens.ch (E-81)" % (datei.relative_to(ROOT).as_posix(), adr))
 
+# Messkonzept (Lionel 09.12.2026, MESSKONZEPT.md): nur dokumentierte Ereignisse und Eigenschaften, keine Personendaten
+MESS_EREIGNISSE = {"konfigurator-1-branche", "konfigurator-1-gemeinde", "konfigurator-2-paket", "konfigurator-3-zusatz",
+                   "konfigurator-4-zusammenfassung", "konfigurator-5-bestellen", "anfrage-abgeschickt", "branche-einrichten",
+                   "branche-preise", "branche-anfrage", "branche-rechner", "scrolltiefe", "ratgeber-gelesen", "herkunft",
+                   "sprache-wechseln", "ausgehend", "mailto-link", "gespraech-vereinbaren", "demo-ansehen",
+                   "beispiele-ansehen", "paket-klick", "branche-klick", "abacus-anfrage", "abacus-seite-klick",
+                   "pilotformular-abgeschickt"}
+MESS_EIGENSCHAFTEN = {"branche", "ort", "sprache"}
+_konzept = (ROOT / "MESSKONZEPT.md").read_text(encoding="utf-8")
+for _e in sorted(MESS_EREIGNISSE):
+    if "`%s`" % _e not in _konzept:
+        fehler.append("MESSKONZEPT.md: Ereignis %s nicht beschrieben" % _e)
+_js = (ROOT / "assets" / "statistik.js").read_text(encoding="utf-8")
+for _e in set(re.findall(r'melde\("([a-z0-9-]+)"', _js)) - MESS_EREIGNISSE:
+    fehler.append("assets/statistik.js: Ereignis %s nicht im Messkonzept" % _e)
+if re.search(r"g-name|g-einwohner|\.value\s*\)?\s*[,}].*melde|email|mail\.value", _js.split("Messkonzept 09.12.2026")[-1].replace("melde(\"konfigurator-1-branche\", { branche: wert(el.value)", "")):
+    fehler.append("assets/statistik.js: Formularwerte im Messkonzept-Teil (nur Auswahlwerte erlaubt)")
+for _url, _text in list(seiten.items()) + list(sprachseiten.items()):
+    _html = _text[0] if isinstance(_text, tuple) else _text
+    for _e in set(re.findall(r'data-umami-event="([^"]*)"', _html)) - MESS_EREIGNISSE:
+        fehler.append("%s: Ereignis %s nicht im Messkonzept" % (_url, _e))
+    for _k in set(re.findall(r'data-umami-event-([a-z]+)=', _html)) - MESS_EIGENSCHAFTEN:
+        fehler.append("%s: Eigenschaft %s nicht erlaubt" % (_url, _k))
+    _b = re.match(r"^/(?:(?:fr|it|en)/)?branchen/([a-z0-9-]+)/$", _url)
+    if _b and "/konfigurator/?branche=" in _html:
+        if 'data-umami-event="branche-einrichten" data-umami-event-branche="%s"' % _b.group(1) not in _html:
+            fehler.append("%s: Einrichten-Knopf ohne Ereignis branche-einrichten" % _url)
+    if 'class="lang-btn' in _html and 'data-umami-event="sprache-wechseln"' not in _html:
+        fehler.append("%s: Sprachwahl ohne Ereignis sprache-wechseln" % _url)
+
 print("\n%d Seiten, %d interne Links geprüft" % (len(seiten), geprueft))
 if fehler:
     print("\nFEHLER:\n" + "\n".join(fehler))

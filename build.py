@@ -3961,6 +3961,31 @@ def statistik_ausnahmen():
     return aus
 
 
+# Messkonzept (Auftrag Lionel 09.12.2026, MESSKONZEPT.md): feste Knöpfe bekommen data-umami-event-Attribute, die das
+# Umami-Skript beim Klick selbst meldet. Nur Branche, Ort des Knopfs und Sprache als Eigenschaft, keine IDs.
+STATISTIK_ATTR = re.compile(r'\s+data-umami-event(?:-[a-z]+)?="[^"]*"')
+BRANCHE_KNOPF = re.compile(r'<a href="(/konfigurator/\?branche=[a-z0-9-]+|/preise/|#anfrage)"([^>]*)>')
+
+
+def statistik_attribute(text, rel):
+    text = STATISTIK_ATTR.sub("", text)
+    text = re.sub(r'(<button class="lang-btn[^"]*" data-lang="(de|fr|it|en)")',
+                  r'\1 data-umami-event="sprache-wechseln" data-umami-event-sprache="\2"', text)
+    m = re.match(r"(?:(?:fr|it|en)/)?branchen/([a-z0-9-]+)/index\.html$", rel)
+    i = text.find("<main")
+    if not m or i < 0:
+        return text
+    slug = m.group(1)
+
+    def knopf(k):
+        href, rest = k.group(1), k.group(2)
+        name = "branche-einrichten" if href.startswith("/konfigurator/") else "branche-preise" if href == "/preise/" else "branche-anfrage"
+        ort = "oben" if "bn-haupt" in rest else "leiste" if "bn-leiste-knopf" in rest else "seite"
+        return ('<a href="%s"%s data-umami-event="%s" data-umami-event-branche="%s" data-umami-event-ort="%s">'
+                % (href, rest, name, slug, ort))
+    return text[:i] + BRANCHE_KNOPF.sub(knopf, text[i:])
+
+
 def statistik_einbinden():
     aus = statistik_ausnahmen()
     n = 0
@@ -3972,6 +3997,7 @@ def statistik_einbinden():
         text = STATISTIK_MARKER.sub("", alt)
         if "Content-Security-Policy" not in text and "</head>" in text:
             text = text.replace("</head>", STATISTIK_BLOCK + "</head>", 1)
+            text = statistik_attribute(text, rel)
             n += 1
         if text != alt:
             datei.write_text(text, encoding="utf-8")
