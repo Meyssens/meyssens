@@ -47,10 +47,10 @@
   "en": "Your invoices get paid without you writing reminders in the evening."
  },
  "nutzen": {
-  "de": "Offene Rechnungen und offene Offerten werden persönlich nachgefasst, und Sie verpassen keine Pfandrechtsfrist. Sie geben jede Nachricht frei.",
-  "fr": "Les factures et les offres ouvertes font l'objet d'une relance personnelle, et vous ne manquez aucun délai d'hypothèque légale. Vous validez chaque message.",
-  "it": "Fatture e offerte aperte vengono sollecitate in modo personale, e Lei non perde nessun termine dell'ipoteca legale. Lei approva ogni messaggio.",
-  "en": "Open invoices and open quotes are followed up personally, and you never miss a lien deadline. You approve every message."
+  "de": "Offene Rechnungen und offene Offerten werden persönlich nachgefasst. Sie geben jede Nachricht frei.",
+  "fr": "Les factures et les offres ouvertes font l'objet d'une relance personnelle. Vous validez chaque message.",
+  "it": "Fatture e offerte aperte vengono sollecitate in modo personale. Lei approva ogni messaggio.",
+  "en": "Open invoices and open quotes are followed up personally. You approve every message."
  },
  "fluss": {
   "aria": {
@@ -219,12 +219,12 @@
   },
   {
    "id": "pfandrecht",
-   "de_quelle": "Fristwächter Bauhandwerkerpfandrecht",
+   "de_quelle": "Bauhandwerkerpfandrecht: offene Objekte mit Belegen",
    "titel": {
-    "de": "Pfandrecht-Frist bei unbezahlten Objekten im Blick",
-    "fr": "Garder un œil sur le délai d'hypothèque légale",
-    "it": "Tenere d'occhio il termine dell'ipoteca legale",
-    "en": "Keep an eye on the builders' lien deadline"
+    "de": "Pfandrecht: offene Objekte mit Belegen",
+    "fr": "Hypothèque légale : objets impayés avec justificatifs",
+    "it": "Ipoteca legale: oggetti non pagati con documenti",
+    "en": "Builders' lien: unpaid sites with records"
    },
    "schritte": [
     {
@@ -234,10 +234,10 @@
      "en": "Open invoices per site and date of the last work"
     },
     {
-     "de": "Frist von vier Monaten je Einheit und Parzelle, Belege gesammelt",
-     "fr": "Délai de quatre mois par unité et parcelle, pièces réunies",
-     "it": "Termine di quattro mesi per unità e particella, giustificativi raccolti",
-     "en": "Four-month deadline per unit and plot, documents collected"
+     "de": "Offene Objekte je Einheit und Parzelle aufgelistet, Belege gesammelt",
+     "fr": "Objets ouverts listés par unité et parcelle, justificatifs rassemblés",
+     "it": "Oggetti aperti elencati per unità e particella, documenti raccolti",
+     "en": "Open sites listed by unit and plot, records collected"
     },
     {
      "de": "Sie bestätigen das Datum, ein Gesuch klären Sie mit Rechtsberatung",
@@ -246,17 +246,17 @@
      "en": "You confirm the date; any application you decide with legal advice"
     },
     {
-     "de": "Wöchentliche Fristenliste mit Belegdossier",
-     "fr": "Liste hebdomadaire des délais avec dossier de pièces",
-     "it": "Elenco settimanale delle scadenze con dossier dei giustificativi",
-     "en": "Weekly deadline list with a file of documents"
+     "de": "Wöchentliche Liste offener Objekte mit Belegdossier",
+     "fr": "Liste hebdomadaire des objets ouverts avec dossier de justificatifs",
+     "it": "Elenco settimanale degli oggetti aperti con dossier dei documenti",
+     "en": "Weekly list of open sites with a records file"
     }
    ],
    "beispiel": {
-    "de": "Objekt Beispielweg 7: CHF 18 400 offen, letzte Arbeit am 02.09., das Objekt steht oben auf der Fristenliste.",
-    "fr": "Objet Beispielweg 7 : CHF 18 400 ouverts, dernier travail le 02.09, l'objet figure en tête de la liste des délais.",
-    "it": "Oggetto Beispielweg 7: CHF 18 400 aperti, ultimo lavoro il 02.09, l'oggetto è in cima all'elenco delle scadenze.",
-    "en": "Site Beispielweg 7: CHF 18,400 open, last work on 2 Sept, the site is at the top of the deadline list."
+    "de": "Objekt Beispielweg 7: CHF 18 400 offen, letzte Arbeit am 02.09., das Objekt steht oben auf der Liste.",
+    "fr": "Objet Beispielweg 7 : CHF 18 400 ouverts, dernier travail le 02.09, l'objet figure en tête de la liste.",
+    "it": "Oggetto Beispielweg 7: CHF 18 400 aperti, ultimo lavoro il 02.09, l'oggetto è in cima all'elenco.",
+    "en": "Site Beispielweg 7: CHF 18,400 open, last work on 2 Sept, the site is at the top of the list."
    }
   },
   {
@@ -288,10 +288,10 @@
      "en": "You decide which days were due to the weather"
     },
     {
-     "de": "Formulare zum Unterschreiben und Fristenkalender, Sie reichen ein",
-     "fr": "Formulaires à signer et calendrier des délais, vous déposez",
-     "it": "Moduli da firmare e calendario delle scadenze, Lei inoltra",
-     "en": "Forms to sign and a deadline calendar; you submit"
+     "de": "Formulare zum Unterschreiben, Sie reichen ein",
+     "fr": "Formulaires à signer, vous les déposez",
+     "it": "Moduli da firmare, Lei li inoltra",
+     "en": "Forms to sign, you submit them"
     }
    ],
    "beispiel": {
@@ -347,16 +347,16 @@
   },
   {
    "titel": {
-    "de": "Fristenwache Bauhandwerkerpfandrecht",
-    "fr": "Surveillance des délais de l'hypothèque légale des artisans et entrepreneurs",
-    "it": "Sorveglianza dei termini dell'ipoteca legale degli artigiani e imprenditori",
-    "en": "Deadline watch for the builders' lien"
+    "de": "Zahlungsabgleich",
+    "fr": "Rapprochement des paiements",
+    "it": "Abbinamento dei pagamenti",
+    "en": "Payment matching"
    },
    "text": {
-    "de": "Sie tragen pro Baustelle das Datum der Vollendung ein; bei offener Forderung erinnern wir Sie vor Ablauf der Frist, 4 Monate nach Vollendung der Arbeiten (Art. 839 ZGB). Fristen werden überwacht, die rechtliche Prüfung bleibt beim Betrieb.",
-    "fr": "Vous saisissez par chantier la date d'achèvement ; si une créance reste ouverte, nous vous le rappelons avant l'échéance du délai, 4 mois après l'achèvement des travaux (art. 839 CC). Les délais sont surveillés, l'examen juridique reste du ressort de l'entreprise.",
-    "it": "Lei inserisce per ogni cantiere la data di ultimazione; se un credito resta aperto, glielo ricordiamo prima della scadenza del termine, 4 mesi dopo l'ultimazione dei lavori (art. 839 CC). I termini vengono sorvegliati, la verifica giuridica resta all'azienda.",
-    "en": "You enter the completion date for each site; if a claim is still open, we remind you before the deadline expires, 4 months after completion of the work (Art. 839 Swiss Civil Code). Deadlines are monitored; the legal assessment remains with the business."
+    "de": "Zahlungen aus dem E-Banking werden zugeordnet, Bezahltes fällt aus dem Mahnlauf.",
+    "fr": "Les paiements de l'e-banking sont attribués, ce qui est payé sort des relances.",
+    "it": "I pagamenti dall'e-banking vengono abbinati, ciò che è pagato esce dai solleciti.",
+    "en": "Payments from e-banking are matched; paid invoices leave the reminder run."
    }
   }
  ],
@@ -385,10 +385,10 @@
   "en": "With Meyssens, a construction company can have suitable public tenders found, prepare draft replies to enquiries from clients and automate office work such as importing bills of quantities, ordering materials, the subcontractor file and the defect list with deadlines. The building blocks create drafts; approving and sending is always done by a person in the business. Since 1 January 2026, the period for giving notice of defects under contracts for construction work has been at least 60 days."
  },
  "preis_text": {
-  "de_quelle": "Passendes Paket «Mahnwesen», persönliches Nachfassen statt nur Automatik: Jede Erinnerung und Mahnung liegt als Entwurf vor, Sie passen sie bei Bedarf an und geben sie frei; bezahlte Rechnungen fallen von selbst aus dem Mahnlauf; dazu Nachfassen bei offenen Offerten und eine Fristenwache für das Bauhandwerkerpfandrecht (Fristen werden überwacht, die rechtliche Prüfung bleibt beim Betrieb). Einrichtung ab CHF 3'500, Betrieb ab CHF 290 pro Monat, Mindestlaufzeit 3 Monate, danach monatlich kündbar. Testlauf 2 Monate für CHF 1'500, bei Auftrag an die Einrichtung angerechnet. Weitere Bausteine nach Aufwand, Richtwert auf Anfrage.",
-  "fr": "Forfait adapté « Gestion des rappels », un suivi personnel plutôt que de l'automatisme seul : chaque rappel et chaque sommation est prêt sous forme de brouillon, vous l'adaptez si besoin et le validez ; les factures payées sortent d'elles-mêmes de la procédure de rappel ; s'y ajoutent la relance des offres ouvertes et une surveillance des délais pour l'hypothèque légale des artisans et entrepreneurs (les délais sont surveillés, l'examen juridique reste du ressort de l'entreprise). Mise en place dès %(einr)s, exploitation dès %(monat)s par mois, durée minimale de 3 mois, puis résiliable chaque mois. Phase d'essai de 2 mois pour CHF 1'500, imputée sur la mise en place en cas de mandat. Autres modules selon l'effort, estimation sur demande.",
-  "it": "Pacchetto adatto «Gestione dei solleciti», un follow-up personale invece del solo automatismo: ogni promemoria e sollecito è pronto come bozza, Lei lo adatta se necessario e lo approva; le fatture pagate escono da sole dalla procedura di sollecito; in più il sollecito delle offerte aperte e una sorveglianza dei termini per l'ipoteca legale degli artigiani e imprenditori (i termini vengono sorvegliati, la verifica giuridica resta all'azienda). Configurazione da %(einr)s, esercizio da %(monat)s al mese, durata minima 3 mesi, poi disdicibile ogni mese. Fase di prova di 2 mesi per CHF 1'500, computata nella configurazione in caso di incarico. Altri moduli secondo l'impegno, valore indicativo su richiesta.",
-  "en": "Suitable package “Payment reminders”, personal follow-up rather than automation alone: every reminder and dunning letter is ready as a draft, you adapt it if needed and approve it; paid invoices drop out of the reminder run by themselves; plus follow-up on open quotes and a deadline watch for the builders' lien (deadlines are monitored, the legal assessment remains with the business). Setup from %(einr)s, running costs from %(monat)s per month, minimum term 3 months, then cancellable monthly. Trial run of 2 months for CHF 1'500, credited against the setup if you go ahead. Other building blocks priced by effort, guide price on request."
+  "de_quelle": "Passendes Paket «Mahnwesen», persönliches Nachfassen statt nur Automatik: Jede Erinnerung und Mahnung liegt als Entwurf vor, Sie passen sie bei Bedarf an und geben sie frei; bezahlte Rechnungen fallen von selbst aus dem Mahnlauf; dazu Nachfassen bei offenen Offerten. Einrichtung ab CHF 3'500, Betrieb ab CHF 290 pro Monat, kündbar auf Ende der laufenden Abrechnungsperiode. Weitere Bausteine nach Aufwand, Richtwert auf Anfrage.",
+  "fr": "Forfait adapté « Gestion des rappels », un suivi personnel plutôt que de l'automatisme seul : chaque rappel et chaque sommation est prêt sous forme de brouillon, vous l'adaptez si besoin et le validez ; les factures payées sortent d'elles-mêmes de la procédure de rappel ; s'y ajoutent la relance des offres ouvertes. Mise en place dès %(einr)s, exploitation dès %(monat)s par mois, résiliable pour la fin de la période de facturation en cours. Autres modules selon l'effort, estimation sur demande.",
+  "it": "Pacchetto adatto «Gestione dei solleciti», un follow-up personale invece del solo automatismo: ogni promemoria e sollecito è pronto come bozza, Lei lo adatta se necessario e lo approva; le fatture pagate escono da sole dalla procedura di sollecito; in più il sollecito delle offerte aperte. Configurazione da %(einr)s, esercizio da %(monat)s al mese, disdicibile per la fine del periodo di fatturazione in corso. Altri moduli secondo l'impegno, valore indicativo su richiesta.",
+  "en": "Suitable package “Payment reminders”, personal follow-up rather than automation alone: every reminder and dunning letter is ready as a draft, you adapt it if needed and approve it; paid invoices drop out of the reminder run by themselves; plus follow-up on open quotes. Setup from %(einr)s, running costs from %(monat)s per month, cancellable at the end of the current billing period. Other building blocks priced by effort, guide price on request."
  },
  "schweiz": {
   "de_quelle": "Öffentliche Aufträge von Bund, Kantonen und Gemeinden werden in der Schweiz grösstenteils auf simap.ch publiziert, die Regeln stehen im BöB und in der IVöB. Für Personendaten gelten bei uns zwei Bedingungen: Vertrag zur Auftragsbearbeitung und Datenminimierung.",
@@ -444,9 +444,9 @@
     "en": "What does automation cost for a construction company?"
    },
    "antwort": {
-    "fr": "Pour ce secteur, le forfait « Gestion des rappels » convient : mise en place dès %(einr)s, exploitation dès %(monat)s par mois (durée minimale de 3 mois, puis résiliable chaque mois). Un suivi personnel plutôt que de l'automatisme seul : chaque rappel et chaque sommation est prêt sous forme de brouillon, vous l'adaptez si besoin et le validez. Les autres modules ont un prix selon l'effort ; nous indiquons une estimation sur demande.",
-    "it": "Per questo settore è adatto il pacchetto «Gestione dei solleciti»: configurazione da %(einr)s, esercizio da %(monat)s al mese (durata minima 3 mesi, poi disdicibile ogni mese). Un follow-up personale invece del solo automatismo: ogni promemoria e sollecito è pronto come bozza, Lei lo adatta se necessario e lo approva. Gli altri moduli hanno un prezzo secondo l'impegno; indichiamo un valore indicativo su richiesta.",
-    "en": "For this industry the “Payment reminders” package fits: setup from %(einr)s, running costs from %(monat)s per month (minimum term 3 months, then cancellable monthly). Personal follow-up rather than automation alone: every reminder and dunning letter is ready as a draft, you adapt it if needed and approve it. Other building blocks are priced by effort; we give a guide price on request."
+    "fr": "Pour ce secteur, le forfait « Gestion des rappels » convient : mise en place dès %(einr)s, exploitation dès %(monat)s par mois (résiliable pour la fin de la période de facturation en cours). Un suivi personnel plutôt que de l'automatisme seul : chaque rappel et chaque sommation est prêt sous forme de brouillon, vous l'adaptez si besoin et le validez. Les autres modules ont un prix selon l'effort ; nous indiquons une estimation sur demande.",
+    "it": "Per questo settore è adatto il pacchetto «Gestione dei solleciti»: configurazione da %(einr)s, esercizio da %(monat)s al mese (disdicibile per la fine del periodo di fatturazione in corso). Un follow-up personale invece del solo automatismo: ogni promemoria e sollecito è pronto come bozza, Lei lo adatta se necessario e lo approva. Gli altri moduli hanno un prezzo secondo l'impegno; indichiamo un valore indicativo su richiesta.",
+    "en": "For this industry the “Payment reminders” package fits: setup from %(einr)s, running costs from %(monat)s per month (cancellable at the end of the current billing period). Personal follow-up rather than automation alone: every reminder and dunning letter is ready as a draft, you adapt it if needed and approve it. Other building blocks are priced by effort; we give a guide price on request."
    }
   },
   {

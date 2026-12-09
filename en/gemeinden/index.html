@@ -5,16 +5,16 @@
 <script>/* Sprachseiten (sprachseiten.py) */window.MS_SPRACHEN={"de": "/gemeinden/", "fr": "/fr/gemeinden/", "it": "/it/gemeinden/", "en": "/en/gemeinden/"};(function(){var c="en",m=window.MS_SPRACHEN;try{var l=localStorage.getItem("meyssens_lang");if(c==="de"&&l&&l!=="de"&&m[l]){location.replace(m[l]+location.search+location.hash);return}if(c!=="de")localStorage.setItem("meyssens_lang",c)}catch(e){}document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest(".lang-btn");if(!b)return;var z=b.getAttribute("data-lang");if(!m[z])return;e.preventDefault();e.stopImmediatePropagation();try{localStorage.setItem("meyssens_lang",z)}catch(x){}if(z!==c)location.href=m[z]+location.hash},true)})();</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<script>/* Gespeicherte Sprache FR/IT/EN: Inhalt bis zur Übersetzung verbergen (kein Layoutsprung) und Übersetzungen sofort vorladen */try{var l=localStorage.getItem('meyssens_lang');if(l==='fr'||l==='it'||l==='en'){document.documentElement.classList.add('sprache-laedt');var p=document.createElement('link');p.rel='preload';p.as='script';p.href='/assets/gemeinden-sprachen.js?v=9231e4f9a0';document.head.appendChild(p)}}catch(e){}</script>
+<script>/* Gespeicherte Sprache FR/IT/EN: Inhalt bis zur Übersetzung verbergen (kein Layoutsprung) und Übersetzungen sofort vorladen */try{var l=localStorage.getItem('meyssens_lang');if(l==='fr'||l==='it'||l==='en'){document.documentElement.classList.add('sprache-laedt');var p=document.createElement('link');p.rel='preload';p.as='script';p.href='/assets/gemeinden-sprachen.js?v=6718b99581';document.head.appendChild(p)}}catch(e){}</script>
 <title>Digital citizen participation for municipalities | Meyssens</title>
-<meta name="keywords" content="digitale Bürgerbeteiligung Schweiz, digitale Bürgerbeteiligung Deutschland, digitale Bürgerbeteiligung Österreich, Bürgerbeteiligungsplattform Gemeinde, Decidim, Online Bürgerbeteiligung, partizipatives Budget Gemeinde, digitale Partizipation Städte und Gemeinden, E-Partizipation DACH, Baden-Württemberg">
-<meta name="description" content="Digital citizen participation for municipalities in Switzerland and Germany: a platform based on Decidim, fixed price by size.">
+<meta name="keywords" content="digitale Bürgerbeteiligung Schweiz, Bürgerbeteiligungsplattform Gemeinde, Decidim, Online Bürgerbeteiligung, partizipatives Budget Gemeinde, digitale Partizipation Städte und Gemeinden">
+<meta name="description" content="Digital citizen participation for municipalities in Switzerland: a platform based on Decidim, annual price based on population.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://meyssens.ch/og-image.png">
 <meta name="twitter:title" content="Digital citizen participation for municipalities | Meyssens">
-<meta name="twitter:description" content="Digital citizen participation for municipalities in Switzerland and Germany: a platform based on Decidim, fixed price by size.">
+<meta name="twitter:description" content="Digital citizen participation for municipalities in Switzerland: a platform based on Decidim, annual price based on population.">
 <meta property="og:title" content="Digital citizen participation for municipalities | Meyssens">
-<meta property="og:description" content="Digital citizen participation for municipalities in Switzerland and Germany: a platform based on Decidim, fixed price by size.">
+<meta property="og:description" content="Digital citizen participation for municipalities in Switzerland: a platform based on Decidim, annual price based on population.">
 <meta property="og:url" content="https://meyssens.ch/en/gemeinden/">
 <meta property="og:type" content="website">
 <link rel="icon" type="image/x-icon" href="/favicon.ico?v=2" sizes="16x16 32x32 48x48">
@@ -47,7 +47,7 @@
 <link rel="preload" href="/assets/schriften/inter-800-latin.woff2" as="font" type="font/woff2" crossorigin="">
 <link rel="preload" href="/assets/schriften/inter-latin.woff2" as="font" type="font/woff2" crossorigin="">
 <link rel="stylesheet" href="/assets/site.css?v=1879708b63">
-<link rel="stylesheet" href="/assets/stil.css?v=a7362bb3b6">
+<link rel="stylesheet" href="/assets/stil.css?v=1f802a5271">
 
 <!-- statistik --><script src="/assets/statistik.js?v=23cee2ee69" defer=""></script><script defer="" src="https://stats.meyssens.ch/script.js" data-website-id="e69aec4e-b2ad-44fa-8d90-60411696ad18" data-domains="meyssens.ch" data-do-not-track="true"></script><!-- /statistik -->
 </head>
@@ -83,9 +83,9 @@
 <main id="main">
 <section class="hero">
 <div class="hero-l">
-<div class="chip"><span class="chip-dot"></span><span data-i18n="hero.chip2">Fixed price by size, from €4,900 per year</span></div>
+<div class="chip"><span class="chip-dot"></span><span data-i18n="hero.chip2">Annual price based on population, on request</span></div>
 <h1 data-i18n-html="hero.title">Digital participation<br>for <span class="hl">your municipality.</span></h1>
-<p class="lead" data-i18n="hero.lead">Meyssens brings cities and municipalities a ready-to-use civic participation platform — launch usually within a few weeks, personally supported, fixed price of €4,900 per year up to 5,000 inhabitants and €6,900 per year up to 15,000 inhabitants, with no setup fees.</p>
+<p class="lead" data-i18n="hero.lead">Meyssens brings cities and municipalities a ready-to-use civic participation platform — launch usually within a few weeks, personally supported, annual price based on population on request, with no setup fees.</p>
 <div class="btns">
 <a href="#anfrage" class="btn-p"><span data-i18n="pilot.cta">Request an offer</span> <svg width="14" height="14" viewbox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></a>
 <a href="https://demo.meyssens.ch" target="_blank" rel="noopener" class="btn-s"><span data-i18n="hero.btn1">Watch live demo</span><span class="sr-only"> (öffnet in neuem Fenster)</span></a>
@@ -143,8 +143,8 @@
 </div>
 <div class="hcard">
 <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem">
-<div><div class="hcard-label" data-i18n="hero.hosting.label">Hosting</div><div style="font-family:'Inter Titel','Inter Titel Ersatz',sans-serif;font-size:1.1rem;font-weight:800;color:var(--blue);line-height:1"><span data-zaehl="100">100</span>%</div><div class="hcard-sub" data-i18n="hero.hosting.sub">Switzerland</div></div>
-<div><div class="hcard-label" data-i18n="hero.cancel.label">Refund</div><div style="font-family:'Inter Titel','Inter Titel Ersatz',sans-serif;font-size:1.1rem;font-weight:800;color:var(--blue);line-height:1.1;font-size:clamp(.95rem,4vw,1.1rem)" data-i18n="hero.cancel.val">30 days</div><div class="hcard-sub" data-i18n="hero.cancel.sub">if not satisfied</div></div>
+<div><div class="hcard-label" data-i18n="hero.hosting.label">Data export</div><div style="font-family:'Inter Titel','Inter Titel Ersatz',sans-serif;font-size:1.1rem;font-weight:800;color:var(--blue);line-height:1" data-i18n="hero.hosting.val">Any time</div><div class="hcard-sub" data-i18n="hero.hosting.sub">your data</div></div>
+<div><div class="hcard-label" data-i18n="hero.cancel.label">Term</div><div style="font-family:'Inter Titel','Inter Titel Ersatz',sans-serif;font-size:1.1rem;font-weight:800;color:var(--blue);line-height:1.1;font-size:clamp(.95rem,4vw,1.1rem)" data-i18n="hero.cancel.val">12 months</div><div class="hcard-sub" data-i18n="hero.cancel.sub">invoice at launch</div></div>
 <div><div class="hcard-label" data-i18n="hero.support.label">Support</div><div style="font-family:'Inter Titel','Inter Titel Ersatz',sans-serif;font-size:1.1rem;font-weight:800;color:var(--blue);line-height:1" data-i18n="hero.support.val">Personal</div><div class="hcard-sub" data-i18n="hero.support.sub">direct contact</div></div>
 <div><div class="hcard-label" data-i18n="hero.langs.label">Languages</div><div style="font-family:'Inter Titel','Inter Titel Ersatz',sans-serif;font-size:1.1rem;font-weight:800;color:var(--blue);line-height:1">DE/FR/IT</div><div class="hcard-sub" data-i18n="hero.langs.sub">multilingual</div></div>
 </div>
@@ -156,8 +156,8 @@
 <section class="kurz-oben" aria-labelledby="ka-titel-gemeinden">
 <div class="kurzantwort" id="kurz-gesagt">
 <p class="ka-titel" id="ka-titel-gemeinden" data-i18n="ka.titel">In short</p>
-<p class="ka-text" data-i18n="ka.text">Meyssens runs a digital citizen participation platform for municipalities based on the open-source software Decidim, as a managed service with hosting, updates, backups and security. The price is fixed and depends on the size of the municipality, with a refund within 30 days if you are not satisfied.</p>
-<p class="ka-preis"><strong data-i18n="ka.preis.label">What Meyssens costs:</strong> <span data-i18n="ka.preis">4'900 euros per year up to 5,000 inhabitants, 6'900 euros per year up to 15,000 inhabitants, above that on request.</span></p>
+<p class="ka-text" data-i18n="ka.text">Meyssens runs a digital citizen participation platform for municipalities based on the open-source software Decidim, as a managed service with hosting, updates, backups and security. The price depends on the size of the municipality and is paid by annual invoice.</p>
+<p class="ka-preis"><strong data-i18n="ka.preis.label">What Meyssens costs:</strong> <span data-i18n="ka.preis">Annual price based on population, on request.</span></p>
 <p class="ka-stand"><span data-i18n="ka.stand.label">Last updated on</span> <time datetime="2026-12-07">07.12.2026</time></p>
 </div>
 </section>
@@ -288,16 +288,16 @@
 <div class="feat">
 <div class="feat-tag-row" data-i18n="funk.f10.tag">AI analysis</div>
 <div class="feat-icon-box"><svg width="18" height="18" viewbox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2l1.4 3.6L14 7l-3.6 1.4L9 12 7.6 8.4 4 7l3.6-1.4z"></path><path d="M14 12l.6 1.4L16 14l-1.4.6L14 16l-.6-1.4L12 14l1.4-.6z"></path></svg></div>
-<h3 data-i18n="funk.f10.h">AI-assisted analysis</h3>
-<p data-i18n="funk.f10.p">Many contributions, little time: on request, an AI summarises feedback, groups it into themes and shows the overall mood. Personal data is removed beforehand and the administration keeps the decision. On request, as an optional add-on module.</p>
-<div class="tag-row"><span class="tag" data-i18n="funk.f10.t1">Themes &amp; mood</span><span class="tag" data-i18n="funk.f10.t2">Optional</span></div>
+<h3 data-i18n="funk.f10.h">AI-assisted analysis (planned)</h3>
+<p data-i18n="funk.f10.p">Planned, not yet available: an AI is to summarise feedback, group it into themes and show the overall mood. Personal data would be removed beforehand and the administration keeps the decision.</p>
+<div class="tag-row"><span class="tag" data-i18n="funk.f10.t1">Themes &amp; mood</span><span class="tag" data-i18n="funk.f10.t2">Planned</span></div>
 </div>
 <div class="feat wide w2">
 <div class="feat-tag-row" data-i18n="funk.f7.tag">Privacy &amp; security</div>
 <div class="feat-icon-box"><svg width="18" height="18" viewbox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 1.5L15.5 4v5c0 4-3 6.5-6.5 7.5C5.5 15.5 2.5 13 2.5 9V4L9 1.5z"></path><path d="M6.5 9l2 2 3.5-3.5"></path></svg></div>
-<h3 data-i18n="funk.f7.h">Open source · Data protection in line with GDPR requirements, data processing agreement on request</h3>
-<p data-i18n-html="funk.f7.p">Meyssens is built on <a href="https://decidim.org" target="_blank" style="color:var(--blue);text-decoration:none;font-weight:500">Decidim</a> — open source, vetted and aligned with the Federal Council's <a href="https://digital.swiss/de/" target="_blank" style="color:var(--blue);text-decoration:none;font-weight:500">Digital Switzerland 2026 Strategy</a>, which explicitly promotes open-source software in public administration.</p>
-<div class="tag-row"><span class="tag">Open-Source</span><span class="tag">DSGVO</span><span class="tag">Schweizer Hosting</span><span class="tag">Strategie Digitale CH 2026</span></div>
+<h3 data-i18n="funk.f7.h">Open source · Data protection under Swiss law, data processing agreement (AVV) in every order · data minimisation</h3>
+<p data-i18n-html="funk.f7.p">Meyssens is built on <a href="https://decidim.org" target="_blank" style="color:var(--blue);text-decoration:none;font-weight:500">Decidim</a>, open-source software for participation. The Federal Council's <a href="https://digital.swiss/en/" target="_blank" style="color:var(--blue);text-decoration:none;font-weight:500">Digital Switzerland Strategy</a> promotes open-source software in public administration.</p>
+<div class="tag-row"><span class="tag">Open-Source</span><span class="tag">AVV</span></div>
 </div>
 <div class="feat">
 <div class="feat-tag-row" data-i18n="funk.f8.tag">Support</div>
@@ -397,17 +397,17 @@
 <div class="pilot-raster">
 <div class="r">
 <span class="s-label" data-i18n="pilot.label">Price</span>
-<h2 data-i18n="pilot.title">Fixed price based on the size of your municipality</h2>
-<p class="s-lead" data-i18n="pilot.lead">€4,900 per year up to 5,000 inhabitants, €6,900 per year from 5,001 to 15,000 inhabitants, above that price on request. We invoice at launch.</p>
-<p class="pilot-danach" data-i18n="pilot.after">Fixed price with no setup fees, not subject to VAT. 30-day refund if not satisfied. Term 12 months, then automatic renewal, cancellation 3 months before expiry. Possible later as an extension: workflows for the administration, for example building permits or room bookings.</p>
+<h2 data-i18n="pilot.title">Annual price based on the size of your municipality</h2>
+<p class="s-lead" data-i18n="pilot.lead">The annual price depends on population; we give the price for your municipality on request. We invoice at launch.</p>
+<p class="pilot-danach" data-i18n="pilot.after">No setup fees, not subject to VAT. Term 12 months, then renewed automatically, notice 3 months before the end of the term. Possible later as an extension: workflows for the administration, for example building permit applications or room reservations.</p>
 </div>
 <div class="pilot-karte r">
-<p class="pk-gross"><span class="pk-zahl">30</span><span data-i18n-html="pilot.k.gross">days<br>refund</span></p>
-<p class="pk-zusatz" data-i18n="pilot.k.zusatz">if not satisfied</p>
+<p class="pk-gross"><span class="pk-zahl">12</span><span data-i18n-html="pilot.k.gross">months<br>term</span></p>
+<p class="pk-zusatz" data-i18n="pilot.k.zusatz">then renewed automatically</p>
 <ul class="pk-liste">
 <li><span class="haken" aria-hidden="true"><svg width="24" height="24" viewbox="0 0 24 24" focusable="false"><path d="M7.5 12.4l3 3 6-6.3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></span><span><b data-i18n="pilot.f1.h">Setup included</b> <span data-i18n="pilot.f1.p">We set up your logo, topics and a first project with no setup fees.</span></span></li>
 <li><span class="haken" aria-hidden="true"><svg width="24" height="24" viewbox="0 0 24 24" focusable="false"><path d="M7.5 12.4l3 3 6-6.3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></span><span><b data-i18n="pilot.f2.h">Personal support</b> <span data-i18n="pilot.f2.p">We personally support your first process.</span></span></li>
-<li><span class="haken" aria-hidden="true"><svg width="24" height="24" viewbox="0 0 24 24" focusable="false"><path d="M7.5 12.4l3 3 6-6.3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></span><span><b data-i18n="pilot.f3.h">12-month term</b> <span data-i18n="pilot.f3.p">Invoice at launch, 30-day refund if not satisfied.</span></span></li>
+<li><span class="haken" aria-hidden="true"><svg width="24" height="24" viewbox="0 0 24 24" focusable="false"><path d="M7.5 12.4l3 3 6-6.3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></span><span><b data-i18n="pilot.f3.h">12-month term</b> <span data-i18n="pilot.f3.p">Invoice at launch, then yearly.</span></span></li>
 </ul>
 <a href="#anfrage" class="btn-p pk-knopf"><span data-i18n="pilot.cta">Request an offer</span> <svg width="14" height="14" viewbox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></a>
 </div>
@@ -451,17 +451,15 @@
 <h2 class="r d1" data-i18n="faq.title">Frequently asked questions</h2>
 <p class="s-lead r d2" style="margin:0 auto 3rem;text-align:center" data-i18n="faq.lead">Answers to the most important questions about Meyssens and digital civic participation.</p>
 <div class="faq-list">
-<div class="faq-item r"><button class="faq-q" aria-expanded="false"><span data-i18n="faq.q0">What does the platform cost, and can we end it?</span><span class="faq-icon"><svg width="12" height="12" viewbox="0 0 12 12" fill="none" stroke="var(--blue)" stroke-width="2" stroke-linecap="round"><path d="M6 2v8M2 6h8"></path></svg></span></button><div class="faq-a" role="region"><p class="faq-a-inner" data-i18n="faq.a0">Fixed price by size: €4,900 per year up to 5,000 inhabitants, €6,900 per year from 5,001 to 15,000 inhabitants, above that price on request; no setup fees, not subject to VAT. Invoice at launch, 30-day refund if not satisfied. Term 12 months, then automatic renewal, cancellation 3 months before expiry. Possible later as an extension: workflows for the administration, for example building permits or room bookings.</p></div></div>
+<div class="faq-item r"><button class="faq-q" aria-expanded="false"><span data-i18n="faq.q0">What does the platform cost, and can we end it?</span><span class="faq-icon"><svg width="12" height="12" viewbox="0 0 12 12" fill="none" stroke="var(--blue)" stroke-width="2" stroke-linecap="round"><path d="M6 2v8M2 6h8"></path></svg></span></button><div class="faq-a" role="region"><p class="faq-a-inner" data-i18n="faq.a0">The annual price depends on population; we give the price for your municipality on request. No setup fees, not subject to VAT. Invoice at launch. Term 12 months, then renewed automatically, notice 3 months before the end of the term. Possible later as an extension: workflows for the administration, for example building permit applications or room reservations.</p></div></div>
 <div class="faq-item r d1"><button class="faq-q" aria-expanded="false"><span data-i18n="faq.q1">Do we need our own IT infrastructure?</span><span class="faq-icon"><svg width="12" height="12" viewbox="0 0 12 12" fill="none" stroke="var(--blue)" stroke-width="2" stroke-linecap="round"><path d="M6 2v8M2 6h8"></path></svg></span></button><div class="faq-a" role="region"><p class="faq-a-inner" data-i18n="faq.a1">No. Meyssens is a fully managed service. We take care of hosting, updates, backups and security. Your municipality needs no server infrastructure of its own and no in-house IT expertise.</p></div></div>
 <div class="faq-item r d2"><button class="faq-q" aria-expanded="false"><span data-i18n="faq.q2">Is a public tender required?</span><span class="faq-icon"><svg width="12" height="12" viewbox="0 0 12 12" fill="none" stroke="var(--blue)" stroke-width="2" stroke-linecap="round"><path d="M6 2v8M2 6h8"></path></svg></span></button><div class="faq-a" role="region"><p class="faq-a-inner" data-i18n="faq.a2">For small contracts, direct award is often possible; the thresholds depend on your municipality and your country, and we are happy to clarify this with you in a conversation.</p></div></div>
 <div class="faq-item r d3"><button class="faq-q" aria-expanded="false"><span data-i18n="faq.q3">What is Decidim, and why does Meyssens build on it?</span><span class="faq-icon"><svg width="12" height="12" viewbox="0 0 12 12" fill="none" stroke="var(--blue)" stroke-width="2" stroke-linecap="round"><path d="M6 2v8M2 6h8"></path></svg></span></button><div class="faq-a" role="region"><p class="faq-a-inner" data-i18n="faq.a3">Meyssens is based on Decidim, an open-source platform used by cities worldwide. The source code is open, there is no vendor lock-in, and your data can be exported at any time.</p></div></div>
 <div class="faq-item r"><button class="faq-q" aria-expanded="false"><span data-i18n="faq.q4">How long does setup take?</span><span class="faq-icon"><svg width="12" height="12" viewbox="0 0 12 12" fill="none" stroke="var(--blue)" stroke-width="2" stroke-linecap="round"><path d="M6 2v8M2 6h8"></path></svg></span></button><div class="faq-a" role="region"><p class="faq-a-inner" data-i18n="faq.a4">Launch usually takes place within a few weeks. After a consultation call, we set up the platform with your logo, colours and content. We then train your team and support you through the official launch.</p></div></div>
 <div class="faq-item r"><button class="faq-q" aria-expanded="false"><span data-i18n="faq.q5">Which languages are supported?</span><span class="faq-icon"><svg width="12" height="12" viewbox="0 0 12 12" fill="none" stroke="var(--blue)" stroke-width="2" stroke-linecap="round"><path d="M6 2v8M2 6h8"></path></svg></span></button><div class="faq-a" role="region"><p class="faq-a-inner" data-i18n="faq.a5">The platform supports German, French and Italian. Multilingual municipalities can run the platform entirely in several languages.</p></div></div>
-<div class="faq-item r"><button class="faq-q" aria-expanded="false"><span data-i18n="faq.q6">How secure is our residents' data?</span><span class="faq-icon"><svg width="12" height="12" viewbox="0 0 12 12" fill="none" stroke="var(--blue)" stroke-width="2" stroke-linecap="round"><path d="M6 2v8M2 6h8"></path></svg></span></button><div class="faq-a" role="region"><p class="faq-a-inner" data-i18n="faq.a6">Data protection in line with GDPR requirements, data processing agreement on request. The platform complies with the Swiss Data Protection Act (DSG). Data is never passed to third parties or used for advertising.</p></div></div>
+<div class="faq-item r"><button class="faq-q" aria-expanded="false"><span data-i18n="faq.q6">How secure is our residents' data?</span><span class="faq-icon"><svg width="12" height="12" viewbox="0 0 12 12" fill="none" stroke="var(--blue)" stroke-width="2" stroke-linecap="round"><path d="M6 2v8M2 6h8"></path></svg></span></button><div class="faq-a" role="region"><p class="faq-a-inner" data-i18n="faq.a6">Data protection under Swiss law, data processing agreement (AVV) in every order. We only process the data the platform needs (data minimisation).</p></div></div>
 <div class="faq-item r"><button class="faq-q" aria-expanded="false"><span data-i18n="faq.q7">What happens to our data if we cancel?</span><span class="faq-icon"><svg width="12" height="12" viewbox="0 0 12 12" fill="none" stroke="var(--blue)" stroke-width="2" stroke-linecap="round"><path d="M6 2v8M2 6h8"></path></svg></span></button><div class="faq-a" role="region"><p class="faq-a-inner" data-i18n="faq.a7">You receive all your data in a standardised format (export). Since Decidim is open source, you can keep running the platform yourself or switch providers at any time. There is no lock-in.</p></div></div>
 <div class="faq-item r"><button class="faq-q" aria-expanded="false"><span data-i18n="faq.q8">How many residents is the platform suitable for?</span><span class="faq-icon"><svg width="12" height="12" viewbox="0 0 12 12" fill="none" stroke="var(--blue)" stroke-width="2" stroke-linecap="round"><path d="M6 2v8M2 6h8"></path></svg></span></button><div class="faq-a" role="region"><p class="faq-a-inner" data-i18n="faq.a8">Meyssens suits municipalities of any size — from small municipalities with under 5,000 residents to cities and cantons.</p></div></div>
-<div class="faq-item r"><button class="faq-q" aria-expanded="false"><span data-i18n="faq.q9">Do you also work with cities and municipalities in Germany?</span><span class="faq-icon"><svg width="12" height="12" viewbox="0 0 12 12" fill="none" stroke="var(--blue)" stroke-width="2" stroke-linecap="round"><path d="M6 2v8M2 6h8"></path></svg></span></button><div class="faq-a" role="region"><p class="faq-a-inner" data-i18n="faq.a9">Yes. Meyssens was developed in Switzerland and is open to cities and municipalities in Germany, currently especially in Baden-Württemberg. Billing is in euros.</p></div></div>
-<div class="faq-item r"><button class="faq-q" aria-expanded="false"><span data-i18n="faq.q10">Does the GDPR apply to German municipalities?</span><span class="faq-icon"><svg width="12" height="12" viewbox="0 0 12 12" fill="none" stroke="var(--blue)" stroke-width="2" stroke-linecap="round"><path d="M6 2v8M2 6h8"></path></svg></span></button><div class="faq-a" role="region"><p class="faq-a-inner" data-i18n="faq.a10">Data protection in line with GDPR requirements, data processing agreement on request. We are happy to clarify details in a conversation.</p></div></div>
 </div>
 </section>
 <section id="ueber-uns">
@@ -478,7 +476,7 @@
 </div>
 </div>
 <div style="border-top:1px solid var(--line);padding-top:1rem;">
-<p style="font-size:.875rem;color:var(--ink3);line-height:1.8;margin:0;" data-i18n="about.card">Meyssens was founded with a clear mission: to give cities and municipalities access to modern digital civic participation — without major technical overhead and at a fixed price of €4,900 per year up to 5,000 inhabitants and €6,900 per year up to 15,000 inhabitants, with no setup fees.</p>
+<p style="font-size:.875rem;color:var(--ink3);line-height:1.8;margin:0;" data-i18n="about.card">Meyssens was founded with a clear mission: to give cities and municipalities access to modern digital civic participation — without major technical overhead and at an annual price based on population, with no setup fees.</p>
 </div>
 </div>
 <p style="color:var(--ink3);line-height:1.8;margin-bottom:1.25rem;font-size:.975rem" data-i18n-html="about.body">We build on <a href="https://decidim.org" target="_blank" style="color:var(--blue);text-decoration:none;font-weight:500">Decidim</a>, an open-source platform used by cities worldwide. As a Swiss company, we know the particularities of municipal administrations in the German-speaking region.</p>
@@ -493,12 +491,11 @@
 <div class="acard">
 <div class="acard-top">
 <div><div class="astat-label" data-i18n="about.stat1.label">Setup</div><div class="astat-val" data-i18n="about.stat1.val">A few weeks</div><div class="astat-sub" data-i18n="about.stat1.sub">to launch</div></div>
-<div><div class="astat-label" data-i18n="about.stat2.label">Hosting</div><div class="astat-val"><span data-zaehl="100">100</span>%</div><div class="astat-sub" data-i18n="about.stat2.sub">Switzerland</div></div>
+<div><div class="astat-label" data-i18n="about.stat2.label">Data export</div><div class="astat-val" data-i18n="about.stat2.val">Any time</div><div class="astat-sub" data-i18n="about.stat2.sub">your data</div></div>
 </div>
 <div class="acard-body">
 <div class="tech-row"><span class="tech-name"><a href="https://decidim.org" target="_blank" style="color:var(--ink);text-decoration:none">Decidim (Open-Source)</a></span><span class="tech-pill" data-i18n="about.tech.decidim.pill">Foundation</span></div>
-<div class="tech-row"><span class="tech-name" data-i18n="about.tech.dsgvo">Data protection in line with GDPR requirements, data processing agreement on request</span><span class="tech-pill" data-i18n="about.tech.dsgvo.pill">Data protection</span></div>
-<div class="tech-row"><span class="tech-name"><a href="https://digital.swiss/de/" target="_blank" style="color:var(--ink);text-decoration:none">Strategie Digitale CH 2026</a></span><span class="tech-pill" data-i18n="about.tech.strategie.pill">Compliant</span></div>
+<div class="tech-row"><span class="tech-name" data-i18n="about.tech.dsgvo">Data protection under Swiss law, data processing agreement (AVV) in every order</span><span class="tech-pill" data-i18n="about.tech.dsgvo.pill">Data protection</span></div>
 <div class="tech-row"><span class="tech-name" data-i18n="about.tech.hosting">Managed operation with updates and backups</span><span class="tech-pill" data-i18n="about.tech.hosting.pill">Infrastructure</span></div>
 <div class="tech-row"><span class="tech-name" data-i18n="about.tech.langs">Multilingual DE / FR / IT</span><span class="tech-pill" data-i18n="about.tech.langs.pill">Languages</span></div>
 </div>
@@ -538,7 +535,7 @@
 <div class="fgrp"><label class="flabel" for="anf-email"><span data-i18n="anf.email">Email</span> <span class="anfrage-stern" aria-hidden="true">*</span></label><input class="finput" id="anf-email" name="email" type="email" autocomplete="email" required="" aria-describedby="anf-email-fehler"><p class="ffehler" id="anf-email-fehler" hidden=""></p></div>
 <div class="fgrp"><label class="flabel" for="anf-thema"><span data-i18n="anf.thema">Topic or request (optional)</span></label><textarea class="ftextarea" id="anf-thema" name="thema"></textarea></div>
 <div class="anfrage-hp" aria-hidden="true"><label for="anf-hp">Dieses Feld bitte leer lassen</label><input id="anf-hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off"></div>
-<div class="fgrp anfrage-einw"><input type="checkbox" id="anf-einwilligung" name="einwilligung" value="ja" required="" aria-describedby="anf-einwilligung-fehler"><label for="anf-einwilligung" data-i18n-html="anf.einw">I agree that Meyssens may process my details to handle this request. More information in the <a href="#datenschutz" onclick="document.getElementById('datenschutz-modal').style.display='flex'">privacy policy</a>.</label><p class="ffehler" id="anf-einwilligung-fehler" hidden=""></p></div>
+<div class="fgrp anfrage-einw"><input type="checkbox" id="anf-einwilligung" name="einwilligung" value="ja" required="" aria-describedby="anf-einwilligung-fehler"><label for="anf-einwilligung" data-i18n-html="anf.einw">I agree that Meyssens may process my details to handle this request. More information in the <a href="/datenschutz/">privacy policy</a>.</label><p class="ffehler" id="anf-einwilligung-fehler" hidden=""></p></div>
 <button type="submit" class="btn-p anfrage-senden"><span data-i18n="anf.senden">Send request</span> <svg width="14" height="14" viewbox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
 <p class="anfrage-status" role="status" aria-live="polite"></p>
 </form>
@@ -553,7 +550,7 @@
 <div class="footer-top">
 <div class="footer-brand">
 <a href="/en/" class="flogo"><img src="/logo-web.png" width="701" height="96" alt="Bürgerbeteiligung für Städte und Gemeinden – Meyssens"></a>
-<p data-i18n="hero.lead">Meyssens brings cities and municipalities a ready-to-use civic participation platform — launch usually within a few weeks, personally supported, fixed price of €4,900 per year up to 5,000 inhabitants and €6,900 per year up to 15,000 inhabitants, with no setup fees.</p>
+<p data-i18n="hero.lead">Meyssens brings cities and municipalities a ready-to-use civic participation platform — launch usually within a few weeks, personally supported, annual price based on population on request, with no setup fees.</p>
 <p style="color:rgba(255,255,255,0.7);font-size:.85rem;margin-top:.5rem">lionel@meyssens.ch</p>
 </div>
 <div class="footer-col">
@@ -570,7 +567,7 @@
 <a href="https://decidim.org" target="_blank">Decidim Open-Source</a>
 <a href="https://digital.swiss/de/" target="_blank" data-i18n="footer.strategie">Digital Switzerland Strategy</a>
 <a href="#impressum" onclick="document.getElementById('impressum-modal').style.display='flex'" data-i18n="footer.impressum">Legal notice</a>
-<a href="#datenschutz" onclick="document.getElementById('datenschutz-modal').style.display='flex'" data-i18n="footer.datenschutz">Privacy policy</a>
+<a href="/datenschutz/" data-i18n="footer.datenschutz">Privacy policy</a>
 </div>
 </div>
 <div class="footer-bottom">
@@ -578,7 +575,7 @@
 <p class="fcopy" data-i18n="footer.copy">© 2026 Meyssens · Switzerland</p>
 <div class="footer-legal">
 <a href="#impressum" onclick="document.getElementById('impressum-modal').style.display='flex'" data-i18n="footer.impressum">Legal notice</a>
-<a href="#datenschutz" onclick="document.getElementById('datenschutz-modal').style.display='flex'" data-i18n="footer.datenschutz">Privacy policy</a>
+<a href="/datenschutz/" data-i18n="footer.datenschutz">Privacy policy</a>
 </div>
 </div>
 </footer>
@@ -627,29 +624,12 @@ document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',
 <p style="font-size:.875rem;color:#344053;line-height:1.8"><strong>Haftungsausschluss</strong><br>Trotz sorgfältiger Kontrolle übernehmen wir keine Haftung für die Inhalte externer Links.</p>
 </div>
 </div>
-<div id="datenschutz-modal" role="dialog" aria-modal="true" aria-label="Datenschutzerklärung" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:200;align-items:center;justify-content:center;padding:1rem">
-<div style="background:white;border-radius:16px;padding:2.5rem;max-width:520px;width:100%;max-height:80vh;overflow-y:auto;position:relative">
-<button onclick="document.getElementById('datenschutz-modal').style.display='none'" aria-label="Schliessen" style="position:absolute;top:1rem;right:1rem;background:none;border:none;font-size:1.5rem;cursor:pointer;color:#888">×</button>
-<h3 style="font-family:'Inter Titel','Inter Titel Ersatz',sans-serif;font-size:1.25rem;font-weight:800;margin-bottom:1.5rem;color:#040911">Datenschutzerklärung</h3>
-<p style="font-size:.875rem;color:#344053;line-height:1.8;margin-bottom:.75rem"><strong>Verantwortliche Stelle</strong><br>Lionel Nickelsen, Geschäftsbezeichnung «Meyssens», Turnhallenstrasse 13, 4460 Gelterkinden, Schweiz<br>E-Mail: info@meyssens.ch</p>
-<p style="font-size:.875rem;color:#344053;line-height:1.8;margin-bottom:.75rem"><strong>Datenerhebung</strong><br>Wir erheben nur die Daten, die für den Betrieb der Website notwendig sind. Die Website wird über GitHub Pages (GitHub, Inc., USA) ausgeliefert. Dabei wird Ihre IP-Adresse übermittelt.</p>
-<p style="font-size:.875rem;color:#344053;line-height:1.8;margin-bottom:.75rem"><strong>Schriftarten</strong><br>Die Website verwendet die Schriftart Inter. Sie wird zusammen mit der Website ausgeliefert; eine Verbindung zu Google Fonts oder anderen Drittanbietern findet dabei nicht statt.</p>
-<p style="font-size:.875rem;color:#344053;line-height:1.8;margin-bottom:.75rem"><strong>Besucherstatistik (Umami, ohne Cookies)</strong><br>Um zu sehen, welche Seiten gelesen werden und welche Wege zu Anfragen führen, nutzen wir die quelloffene Statistiksoftware Umami. Sie läuft auf unserem eigenen Server unter stats.meyssens.ch (eine von uns gemietete virtuelle Maschine bei Google Cloud). Die Daten werden nicht an Dritte weitergegeben und nicht für Werbung genutzt. Umami setzt keine Cookies und speichert nichts auf Ihrem Gerät. Erfasst werden die aufgerufene Seite, die verweisende Seite, Kampagnenangaben aus der Adresse, Browser, Betriebssystem, Gerätetyp, Bildschirmgrösse und Sprache, das ungefähre Land, die Region und der Ort sowie Klicks auf einzelne Knöpfe und Links (zum Beispiel «Gespräch vereinbaren», E-Mail- und Telefonlinks und das Absenden eines Formulars, ohne dessen Inhalt). Ihre IP-Adresse wird nur verwendet, um den ungefähren Standort und eine pseudonyme Besuchskennung zu bilden, und nicht gespeichert. Ist in Ihrem Browser «Do Not Track» eingeschaltet, wird nichts erfasst. Rechtsgrundlage ist unser berechtigtes Interesse an einer verständlichen und nützlichen Website (Art. 6 Abs. 1 lit. f DSGVO). Die Daten werden nach 12 Monaten automatisch gelöscht. Weil Umami keine Cookies setzt und nichts auf Ihrem Gerät speichert, braucht es dafür keine Einwilligung und kein Cookie-Banner.</p>
-<p style="font-size:.875rem;color:#344053;line-height:1.8;margin-bottom:.75rem"><strong>Cookies</strong><br>Diese Website setzt keine Cookies und bindet keine Analyse- oder Werbedienste von Dritten ein. Wählen Sie oben eine andere Sprache, merkt sich Ihr Browser diese Wahl lokal; sie wird nicht an uns übertragen.</p>
-<p style="font-size:.875rem;color:#344053;line-height:1.8;margin-bottom:.75rem"><strong>Anfrageformulare zu Branchen, Produkten und Ratgebern</strong><br>Wenn Sie eines dieser Formulare nutzen, verarbeiten wir Ihre Angaben (Vorname, Nachname, Organisation, E-Mail-Adresse, je nach Formular Branche, Produkt, Baustein oder Thema und, falls angegeben, Ihre Nachricht), um Ihre Anfrage zu beantworten. Beim Formular zu einem Ablauf sind es Name, E-Mail-Adresse, der gewählte Ablauf und, falls angegeben, Ihre Nachricht. In diesen Formularen und im Formular «Anfrage senden» auf den Seiten für Unternehmen können Sie freiwillig angeben, wie Sie von uns erfahren haben; kommen Sie über einen Link mit Kampagnenangabe (zum Beispiel aus einem Brief oder einer Anzeige), wird diese Angabe aus der Adresse mitgesendet. Wir nutzen das nur, um zu sehen, welche Wege zu Anfragen führen. Die Formulare werden über Formspree (Formspree, Inc., USA) als E-Mail an uns weitergeleitet. Rechtsgrundlage ist die Anbahnung eines Vertrags und unser berechtigtes Interesse (Art. 6 Abs. 1 lit. b und f DSGVO). Wir speichern die Angaben, solange es für die Bearbeitung nötig ist.</p>
-<p style="font-size:.875rem;color:#344053;line-height:1.8;margin-bottom:.75rem"><strong>Anfrageformulare «Anfrage senden» und «Angebot anfragen»</strong><br>Wenn Sie das Formular «Angebot anfragen» auf der Seite für Gemeinden oder «Anfrage senden» auf den Seiten für Unternehmen nutzen, verarbeiten wir Ihre Angaben (Gemeinde oder Organisation, Name, E-Mail-Adresse und, falls angegeben, Ihr Thema oder Anliegen), um Ihre Anfrage zu beantworten. Auf den Seiten für Unternehmen enthält das Formular zusätzlich das freiwillige Feld «Wie haben Sie von uns erfahren?»; kommen Sie über einen Link mit Kampagnenangabe (zum Beispiel über den QR-Code eines Briefs), wird diese Angabe aus der Adresse mitgesendet. Zum Versand des Formulars nutzen wir den Dienst Formspree der Formspree, Inc., USA. Ihre Angaben werden über die Server von Formspree an uns weitergeleitet und dabei in den USA verarbeitet. Formspree handelt dabei in unserem Auftrag. Wir verwenden die Angaben nur, um Ihre Anfrage zu beantworten. Wer keine Daten über Formspree senden möchte, schreibt uns direkt an info@meyssens.ch. Rechtsgrundlage ist Ihre Einwilligung und die Anbahnung eines Vertrags (Art. 6 Abs. 1 lit. a und b DSGVO). Sie können Ihre Einwilligung jederzeit per E-Mail an info@meyssens.ch widerrufen. Wir speichern die Angaben, solange es für die Bearbeitung nötig ist.</p>
-<p style="font-size:.875rem;color:#344053;line-height:1.8;margin-bottom:.75rem"><strong>Online-Werkzeuge (QR-Rechnung, Arbeitstage, Mahnung, Rechnung, Offerte, MWST-Rechner, Arbeitszeit, Ferien, Lohnfortzahlung)</strong><br>Die Werkzeugseiten unter /werkzeuge/ verwenden keine Cookies und übertragen keine Eingaben. Berechnungen und PDF-Dateien entstehen vollständig in Ihrem Browser; Die Besucherstatistik ist auf diesen Seiten nicht eingebunden.</p>
-<p style="font-size:.875rem;color:#344053;line-height:1.8;margin-bottom:.75rem"><strong>Bestellungen im Testlauf der Auftragserfassung</strong><br>Vereinbart ein Unternehmen mit uns einen Testlauf der Auftragserfassung, bearbeiten wir die Bestellungen, die es uns dafür übergibt (zum Beispiel Namen, Adressen, Artikel, Mengen und Konditionen seiner Kunden), nur in seinem Auftrag und nur, um daraus eine geprüfte Liste (Excel oder CSV) zum Vergleich mit seiner eigenen Erfassung zu erstellen. Verantwortlich für diese Daten bleibt das Unternehmen; wir sind Auftragsbearbeiter (Art. 9 DSG, Art. 28 DSGVO). Vor dem Testlauf schliessen wir mit dem Unternehmen einen Vertrag zur Auftragsbearbeitung ab. Darin stehen der Anbieter des KI-Modells, der die Bestelldaten zum Lesen erhält, der Ort der Bearbeitung und, falls dieser ausserhalb der Schweiz und des EWR liegt, die Garantien für die Übermittlung. Eingangsdokumente und Ergebnisse löschen wir spätestens 30 Tage nach Abschluss der jeweiligen Verarbeitung, sofern im Vertrag nichts anderes vereinbart ist. Über die Formulare dieser Website werden keine Bestellungen übermittelt.</p>
-<p style="font-size:.875rem;color:#344053;line-height:1.8;margin-bottom:.75rem"><strong>Ihre Rechte</strong><br>Sie haben das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch. Schreiben Sie uns dazu an info@meyssens.ch. Sie können sich ausserdem bei der zuständigen Datenschutzbehörde beschweren (in der Schweiz der EDÖB, in Deutschland die Aufsichtsbehörde Ihres Bundeslandes).</p>
-<p style="font-size:.875rem;color:#344053;line-height:1.8"><strong>Kontakt</strong><br>Bei Fragen zum Datenschutz: info@meyssens.ch</p>
-</div>
-</div>
 <script>
 
 // --- Dialoge mit Escape schliessen ---
 document.addEventListener('keydown', function(e){
   if(e.key === 'Escape'){
-    ['impressum-modal','datenschutz-modal'].forEach(function(id){
+    ['impressum-modal'].forEach(function(id){
       var m = document.getElementById(id);
       if(m) m.style.display = 'none';
     });
@@ -697,7 +677,7 @@ document.querySelectorAll('form[action*="formspree.io"]:not([data-anfrage])').fo
     if(!warten){
       warten = [];
       var s = document.createElement('script');
-      s.src = '/assets/gemeinden-sprachen.js?v=9231e4f9a0';
+      s.src = '/assets/gemeinden-sprachen.js?v=6718b99581';
       s.onload = function(){ warten.forEach(function(f){ f(); }); };
       s.onerror = fertigGeladen;
       document.head.appendChild(s);

@@ -86,10 +86,10 @@
       "en": "Setup from <strong>%(einr)s</strong> · from <strong>%(monat)s</strong> per month"
     },
     "b.laufzeit": {
-      "de": "Mindestlaufzeit 3 Monate, danach monatlich kündbar.",
-      "fr": "Durée minimale de 3 mois, puis résiliable chaque mois.",
-      "it": "Durata minima 3 mesi, poi disdicibile ogni mese.",
-      "en": "Minimum term 3 months, then cancellable monthly."
+      "de": "Kündbar auf Ende der laufenden Abrechnungsperiode.",
+      "fr": "Résiliable pour la fin de la période de facturation en cours.",
+      "it": "Disdicibile per la fine del periodo di fatturazione in corso.",
+      "en": "Cancellable at the end of the current billing period."
     },
     "b.mwst": {
       "de": "Endpreise in CHF, nicht MWST-pflichtig.",
@@ -308,10 +308,10 @@
       "en": "Topic or request (optional)"
     },
     "anf.einw": {
-      "de": "Ich bin einverstanden, dass Meyssens meine Angaben zur Bearbeitung dieser Anfrage verarbeitet. Mehr dazu in der <a href=\"#datenschutz\" onclick=\"document.getElementById('datenschutz-modal').style.display='flex'\">Datenschutzerklärung</a>.",
-      "fr": "J'accepte que Meyssens traite mes données pour répondre à cette demande. Plus d'informations dans la <a href=\"#datenschutz\" onclick=\"document.getElementById('datenschutz-modal').style.display='flex'\">déclaration de protection des données</a> (en allemand).",
-      "it": "Accetto che Meyssens tratti i miei dati per evadere questa richiesta. Maggiori informazioni nella <a href=\"#datenschutz\" onclick=\"document.getElementById('datenschutz-modal').style.display='flex'\">dichiarazione sulla protezione dei dati</a> (in tedesco).",
-      "en": "I agree that Meyssens processes my details to handle this enquiry. More in the <a href=\"#datenschutz\" onclick=\"document.getElementById('datenschutz-modal').style.display='flex'\">privacy policy</a> (in German)."
+      "de": "Ich bin einverstanden, dass Meyssens meine Angaben zur Bearbeitung dieser Anfrage verarbeitet. Mehr dazu in der <a href=\"/datenschutz/\">Datenschutzerklärung</a>.",
+      "fr": "J'accepte que Meyssens traite mes données pour répondre à cette demande. Plus d'informations dans la <a href=\"/datenschutz/\">déclaration de protection des données</a> (en allemand).",
+      "it": "Accetto che Meyssens tratti i miei dati per evadere questa richiesta. Maggiori informazioni nella <a href=\"/datenschutz/\">dichiarazione sulla protezione dei dati</a> (in tedesco).",
+      "en": "I agree that Meyssens processes my details to handle this enquiry. More in the <a href=\"/datenschutz/\">privacy policy</a> (in German)."
     },
     "anf.senden": {
       "de": "Anfrage senden",

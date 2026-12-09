@@ -89,13 +89,13 @@ def geo_preis(art, p=None):
         return "Preis nach Aufwand, Richtwert auf Anfrage; den verbindlichen Preis nennen wir vor dem Start."
     if art == "branche":
         q, einr, monat = branchen_preis(p)
-        return ("Passendes Paket «%s»%s. Einrichtung ab %s, Betrieb ab %s pro Monat, Mindestlaufzeit 3 Monate, danach monatlich "
-                "kündbar.%s Weitere Bausteine nach Aufwand, Richtwert auf Anfrage." % (q["name"], BRANCHEN_ARGUMENT.get(p, ""), einr, monat,
+        return ("Passendes Paket «%s»%s. Einrichtung ab %s, Betrieb ab %s pro Monat, kündbar auf Ende der laufenden "
+                "Abrechnungsperiode.%s Weitere Bausteine nach Aufwand, Richtwert auf Anfrage." % (q["name"], BRANCHEN_ARGUMENT.get(p, ""), einr, monat,
                                                                                     " " + q["testlauf"] if q.get("testlauf") else ""))
     einr = min(PK.PAKETE, key=lambda q: chf_zahl(q["einrichtung"]))["einrichtung"]
     monat = min(PK.PAKETE, key=lambda q: chf_zahl(q["monat"]))["monat"]
     return ("Bausteine: Preis nach Aufwand, Richtwert auf Anfrage. Pakete (%s) ab %s Einrichtung und ab %s pro Monat, "
-            "Mindestlaufzeit 3 Monate, danach monatlich kündbar." % (", ".join(q["name"] for q in PK.PAKETE), einr, monat))
+            "kündbar auf Ende der laufenden Abrechnungsperiode." % (", ".join(q["name"] for q in PK.PAKETE), einr, monat))
 
 
 PAKET_NACH_SLUG = {q["slug"]: q for q in PK.PAKETE}
@@ -116,11 +116,9 @@ BRANCHEN_PAKET = {
 BRANCHEN_PREIS = {}
 # Geschärfte Argumente (Entscheid Lionel 06.12.2026, aus der Konkurrenzanalyse konkurrenz_20261206.md)
 MAHN_ARGUMENT = (", persönliches Nachfassen statt nur Automatik: Jede Erinnerung und Mahnung liegt als Entwurf vor, Sie passen sie "
-                 "bei Bedarf an und geben sie frei; bezahlte Rechnungen fallen von selbst aus dem Mahnlauf; dazu Nachfassen bei offenen Offerten und "
-                 "eine Fristenwache für das Bauhandwerkerpfandrecht (" + PK.FRISTEN_HINWEIS[:-1] + ")")
+                 "bei Bedarf an und geben sie frei; bezahlte Rechnungen fallen von selbst aus dem Mahnlauf; dazu Nachfassen bei offenen Offerten")
 # Gartenbau: Pfandrecht nur für Arbeiten an Bauten und Grundstücken (Fachperson-Frage 3 offen)
-MAHN_ARGUMENT_GARTEN = MAHN_ARGUMENT.replace("eine Fristenwache für das Bauhandwerkerpfandrecht",
-                                             "eine Fristenwache für das Bauhandwerkerpfandrecht bei Arbeiten an Bauten und Grundstücken")
+MAHN_ARGUMENT_GARTEN = MAHN_ARGUMENT  # E-103: keine Fristenwache mehr
 UNTERLAGEN_ARGUMENT = (", damit Dossiers vor dem Termin vollständig sind: Fehlendes pro Mandant erkennen, freundlich anfordern und "
                        "nachfassen, jede Nachricht als Entwurf zur Freigabe")
 OFFERTEN_ARGUMENT = (", damit keine Offerte liegen bleibt: offene Offerten im Blick und höchstens zwei kurze Nachfragen, jede als "
@@ -159,7 +157,7 @@ def branchen_preis_pruefung(slug, faq):
         raise SystemExit("%s: Preisfrage fehlt" % slug)
     for a in antworten:
         andere = [o["name"] for o in PK.PAKETE if o is not q and "«%s»" % o["name"] in a]
-        if einr not in a or monat not in a or andere or "Mindestlaufzeit 3 Monate" not in a:
+        if einr not in a or monat not in a or andere or "kündbar auf Ende der laufenden Abrechnungsperiode" not in a:
             raise SystemExit("%s: Preisfrage nennt nicht nur das Paket «%s» mit seinen Preisen" % (slug, q["name"]))
 
 
@@ -219,9 +217,7 @@ KURZ_STAND = "2026-12-07"
 def preis_kurz():
     einr = min(PK.PAKETE, key=lambda q: chf_zahl(q["einrichtung"]))["einrichtung"]
     monat = min(PK.PAKETE, key=lambda q: chf_zahl(q["monat"]))["monat"]
-    g = [re.sub(r"\D", "", b)[:4] for _, b in PK.GEMEINDE_STUFEN[:2]]
-    g = ["%s'%s" % (x[0], x[1:]) for x in g]
-    return {"einr": einr, "monat": monat, "g1": g[0], "g2": g[1], "n": len(PK.PAKETE)}
+    return {"einr": einr, "monat": monat, "n": len(PK.PAKETE)}  # E-103: Gemeindepreise ohne Zahl
 
 
 KURZ_RAHMEN = {
@@ -235,20 +231,20 @@ KURZ_MEHRSPRACHIG = {
                  "fr": "Meyssens propose aux communes une plateforme de participation citoyenne numérique à prix fixe selon la taille, et aux entreprises cinq forfaits qui préparent le travail de bureau répétitif sous forme de brouillons : rappels de paiement, demandes, entretien et service, collecte des documents et relance des offres. Ce qui quitte l'entreprise, c'est vous qui le validez.",
                  "it": "Meyssens offre ai comuni una piattaforma di partecipazione digitale a prezzo fisso secondo la dimensione e alle aziende cinque pacchetti che preparano come bozza il lavoro d'ufficio ricorrente: solleciti, richieste, manutenzione e assistenza, richiesta dei documenti e sollecito delle offerte. Ciò che lascia l'azienda lo approva Lei.",
                  "en": "Meyssens offers municipalities a digital citizen participation platform at a fixed price by size, and businesses five packages that prepare recurring office work as drafts: payment reminders, enquiries, maintenance and service, document requests and quote follow-up. Whatever leaves your business, you approve."},
-        "preis": {"de": "Gemeinden ab %(g1)s Euro pro Jahr; Unternehmen ab %(einr)s Einrichtung und ab %(monat)s pro Monat.",
-                  "fr": "Communes dès %(g1)s euros par an ; entreprises dès %(einr)s de mise en place et dès %(monat)s par mois.",
-                  "it": "Comuni da %(g1)s euro all'anno; aziende da %(einr)s di configurazione e da %(monat)s al mese.",
-                  "en": "Municipalities from %(g1)s euros per year; businesses from %(einr)s setup and from %(monat)s per month."},
+        "preis": {"de": "Gemeinden: Jahrespreis nach Einwohnerzahl, auf Anfrage; Unternehmen ab %(einr)s Einrichtung und ab %(monat)s pro Monat.",
+                  "fr": "Communes : prix annuel selon le nombre d'habitants, sur demande ; entreprises dès %(einr)s de mise en place et dès %(monat)s par mois.",
+                  "it": "Comuni: prezzo annuo secondo il numero di abitanti, su richiesta; aziende da %(einr)s di configurazione e da %(monat)s al mese.",
+                  "en": "Municipalities: annual price based on population, on request; businesses from %(einr)s setup and from %(monat)s per month."},
     },
     "gemeinden": {
-        "text": {"de": "Meyssens betreibt für Gemeinden eine Plattform für digitale Bürgerbeteiligung auf Basis der Open-Source-Software Decidim, als verwalteten Dienst mit Hosting, Updates, Backups und Sicherheit. Der Preis ist fest und richtet sich nach der Grösse der Gemeinde, mit 30 Tagen Rückerstattung bei Nichtgefallen.",
-                 "fr": "Meyssens exploite pour les communes une plateforme de participation citoyenne numérique basée sur le logiciel libre Decidim, en tant que service géré avec hébergement, mises à jour, sauvegardes et sécurité. Le prix est fixe et dépend de la taille de la commune, avec remboursement dans les 30 jours en cas d'insatisfaction.",
-                 "it": "Meyssens gestisce per i comuni una piattaforma di partecipazione digitale basata sul software open source Decidim, come servizio gestito con hosting, aggiornamenti, backup e sicurezza. Il prezzo è fisso e dipende dalla dimensione del comune, con rimborso entro 30 giorni in caso di insoddisfazione.",
-                 "en": "Meyssens runs a digital citizen participation platform for municipalities based on the open-source software Decidim, as a managed service with hosting, updates, backups and security. The price is fixed and depends on the size of the municipality, with a refund within 30 days if you are not satisfied."},
-        "preis": {"de": "%(g1)s Euro pro Jahr bis 5'000 Einwohner, %(g2)s Euro pro Jahr bis 15'000 Einwohner, darüber auf Anfrage.",
-                  "fr": "%(g1)s euros par an jusqu'à 5'000 habitants, %(g2)s euros par an jusqu'à 15'000 habitants, au-delà sur demande.",
-                  "it": "%(g1)s euro all'anno fino a 5'000 abitanti, %(g2)s euro all'anno fino a 15'000 abitanti, oltre su richiesta.",
-                  "en": "%(g1)s euros per year up to 5,000 inhabitants, %(g2)s euros per year up to 15,000 inhabitants, above that on request."},
+        "text": {"de": "Meyssens betreibt für Gemeinden eine Plattform für digitale Bürgerbeteiligung auf Basis der Open-Source-Software Decidim, als verwalteten Dienst mit Hosting, Updates, Backups und Sicherheit. Der Preis richtet sich nach der Grösse der Gemeinde und wird per Jahresrechnung bezahlt.",
+                 "fr": "Meyssens exploite pour les communes une plateforme de participation citoyenne numérique basée sur le logiciel libre Decidim, en tant que service géré avec hébergement, mises à jour, sauvegardes et sécurité. Le prix dépend de la taille de la commune et est payé par facture annuelle.",
+                 "it": "Meyssens gestisce per i comuni una piattaforma di partecipazione digitale basata sul software open source Decidim, come servizio gestito con hosting, aggiornamenti, backup e sicurezza. Il prezzo dipende dalla dimensione del comune ed è pagato con fattura annuale.",
+                 "en": "Meyssens runs a digital citizen participation platform for municipalities based on the open-source software Decidim, as a managed service with hosting, updates, backups and security. The price depends on the size of the municipality and is paid by annual invoice."},
+        "preis": {"de": "Jahrespreis nach Einwohnerzahl, Preis auf Anfrage.",
+                  "fr": "Prix annuel selon le nombre d'habitants, sur demande.",
+                  "it": "Prezzo annuo secondo il numero di abitanti, su richiesta.",
+                  "en": "Annual price based on population, on request."},
     },
 }
 
@@ -275,9 +271,8 @@ def kurz_deutsch(name, anzahl_branchen=0):
     namen = [q["name"] for q in PK.PAKETE]
     liste = ", ".join(namen[:-1]) + " und " + namen[-1]
     texte = {
-        "preise": "Für Unternehmen gibt es %d Pakete mit Einrichtung und Monatsbetrag: %s. Für %s gibt es einen bezahlten "
-                  "Testlauf, der bei Auftrag an die Einrichtung angerechnet wird; Gemeinden erhalten die Beteiligungsplattform "
-                  "zum Festpreis nach Grösse." % (len(namen), liste, ", ".join(q["name"] for q in PK.PAKETE if q.get("testlauf"))),
+        "preise": "Für Unternehmen gibt es %d Pakete mit Einrichtung und Monatsbetrag: %s. Gemeinden erhalten die Beteiligungsplattform "
+                  "zum Festpreis nach Grösse." % (len(namen), liste),
         "unternehmen": "Meyssens automatisiert wiederkehrende Büroarbeit für Schweizer KMU: Erinnerungen, Mahnungen, Antworten auf "
                        "Anfragen, Anfragen nach Unterlagen und Nachfragen zu Offerten entstehen als Entwurf, und was den Betrieb "
                        "verlässt, geben Sie frei. Dafür gibt es %d Pakete mit «ab»-Preis (%s); andere Abläufe richten wir nach "
@@ -562,7 +557,7 @@ def startseite_unternehmen(branchen_namen, branchen_daten):
         startseite_karten(branchen_daten, branchen_namen, START_ANZAHL, i18n=True),
         '  <p class="u-hinweis r"><a href="/branchen/" data-i18n="s.br.alle">Alle Branchen</a> · '
         '<a href="/unternehmen/#branchen" data-i18n="s.br.unternehmen">Die besten Abläufe je Branche</a> · '
-        '<a href="/automatisierung/" data-i18n="s.br.ki">KI-Automatisierung für KMU</a> · '
+        '<a href="/automatisierung/" data-i18n="s.br.ki">Automatisierung für KMU</a> · '
         '<a href="/preise/" data-i18n="s.br.preise">Preise</a></p>'])
 
 
@@ -809,7 +804,7 @@ def anfrage_formular(seite, org_label, i18n, org_leer=None):
                 '<p class="ffehler" id="anf-%s-fehler" hidden></p></div>\n'
                 % (name, k(schluessel), label, stern, name, name, typ, auto, name, name))
     einw = ('Ich bin einverstanden, dass Meyssens meine Angaben zur Bearbeitung dieser Anfrage verarbeitet. Mehr dazu in der '
-            '<a href="#datenschutz" onclick="document.getElementById(\'datenschutz-modal\').style.display=\'flex\'">Datenschutzerklärung</a>.')
+            '<a href="/datenschutz/">Datenschutzerklärung</a>.')
     return ('<div class="anfrage" id="anfrage">\n'
             '  <form class="anfrage-form" data-anfrage action="%s" method="post" novalidate aria-labelledby="anfrage-titel">\n'
             '    <h3 class="anfrage-titel" id="anfrage-titel"%s>Anfrage senden</h3>\n'
@@ -1425,7 +1420,7 @@ OG_STANDARD = ("/og-image.png", "Meyssens – Digitale Infrastruktur für Organi
 # Stand der Seiten ohne eigenes Prüfdatum (Startseite, Übersichten, Über uns, Produkte): bei inhaltlichen Änderungen anpassen
 # Formspree-Ziel und Einwilligung der Produkt-, Baustein- und Branchenformulare (vorher aus dem Gemeinden-Formular gelesen)
 FORMULAR_ZIEL = "https://formspree.io/f/xlgpzzew"
-EINWILLIGUNG = '<div class="fgrp"><label style="display:flex;gap:.6rem;align-items:flex-start;font-size:.8rem;line-height:1.6;color:var(--ink3);cursor:pointer"><input type="checkbox" name="datenschutz-gelesen" required style="margin-top:.25rem;flex:none"><span data-i18n-html="contact.form.consent">Ich habe die <a href="#datenschutz" onclick="document.getElementById(\'datenschutz-modal\').style.display=\'flex\'" style="color:var(--blue)">Datenschutzerklärung</a> gelesen und bin mit der Verarbeitung meiner Angaben zur Bearbeitung der Anfrage einverstanden.</span></label></div>'
+EINWILLIGUNG = '<div class="fgrp"><label style="display:flex;gap:.6rem;align-items:flex-start;font-size:.8rem;line-height:1.6;color:var(--ink3);cursor:pointer"><input type="checkbox" name="datenschutz-gelesen" required style="margin-top:.25rem;flex:none"><span data-i18n-html="contact.form.consent">Ich habe die <a href="/datenschutz/" style="color:var(--blue)">Datenschutzerklärung</a> gelesen und bin mit der Verarbeitung meiner Angaben zur Bearbeitung der Anfrage einverstanden.</span></label></div>'
 
 SEITEN_STAND = "2026-11-13"
 # Übersichten, die seither geändert wurden (lastmod in der Sitemap)
@@ -1968,7 +1963,7 @@ def brief_zielseiten(gemeinsam, vorlage_seite, ablaeufe, bekannte_seiten):
 
 
 # --- Kaufseiten «Automatisierung» (loesungen.json, SEO 24.11.2026) und Preisseite -------------------------------
-STUFE_AUTO = ("KI-Automatisierung", "/automatisierung/")
+STUFE_AUTO = ("Automatisierung", "/automatisierung/")
 LOESUNGEN_STAND = "2026-11-24"
 
 
@@ -2037,11 +2032,16 @@ def loesung_inhalt(x, schnipsel, info):
     buehne = teil(schnipsel, "buehne-" + b["buehne"])
     if not buehne:
         raise SystemExit("ablaeufe.html: buehne-%s fehlt (%s)" % (b["buehne"], x["pfad"]))
+    # Info-Seite («info_hinweis», E-84/E-103): keine Leistung von Meyssens, deshalb kein Gesprächs-Link und kein Service im JSON-LD
+    if x.get("info_hinweis"):
+        teile.insert(0, '<section id="hinweis">\n  <div class="artikel-text r">\n    <div class="note">%s</div>\n  </div>\n</section>\n'
+                     % html.escape(x["info_hinweis"]))
+    aktion = ("" if x.get("info_hinweis") else
+              '  <p class="u-hinweis r"><a href="#kontakt" data-thema="%s">Unverbindliches Mail- oder Chat-Gespräch anfragen %s</a></p>\n'
+              % (html.escape(x["thema"]), PFEIL))
     teile.append(kopf_mitte("beispiel", "Beispiel", b["h2"], b["lead"]) +
-                 '  <div class="u-beispiel">\n%s\n  </div>\n  <p class="u-hinweis r"><a href="#kontakt" data-thema="%s">'
-                 'Unverbindliches Mail- oder Chat-Gespräch anfragen %s</a></p>\n</section>\n%s\n'
-                 % (ablauf_geraet(b["geraet"], buehne, b.get("klasse", "abl-" + b["buehne"]), b["beschreibung"]),
-                    html.escape(x["thema"]), PFEIL, ABLAUF_SKRIPT))
+                 '  <div class="u-beispiel">\n%s\n  </div>\n%s</section>\n%s\n'
+                 % (ablauf_geraet(b["geraet"], buehne, b.get("klasse", "abl-" + b["buehne"]), b["beschreibung"]), aktion, ABLAUF_SKRIPT))
     # Vorher und nachher
     teile.append(vorher_nachher(x["vorher_nachher"]))
     # Nutzen
@@ -2116,11 +2116,10 @@ def preise_inhalt():
 
 PREISE_FAQ = [
     {"frage": "Was kosten die Pakete für Unternehmen?", "antwort": " ".join("%s: Einrichtung ab %s, ab %s pro Monat." % (q["name"], q["einrichtung"], q["monat"]) for q in PK.PAKETE) + " Alle Preise in CHF. Endpreise: Meyssens ist nicht MWST-pflichtig, es wird keine MWST verrechnet. Wird Meyssens MWST-pflichtig, werden die Preise zuzüglich der gesetzlichen MWST in Rechnung gestellt. Den verbindlichen Preis nennen wir nach einem unverbindlichen Mail- oder Chat-Gespräch (20 Minuten), je nach Aufwand."},
-    {"frage": "Gibt es einen Testlauf?", "antwort": "Ja, für vier Pakete, mit Ihren echten Daten: Mahnwesen 2 Monate für CHF 1'500, Wartung und Service 6 Wochen für CHF 900, Unterlagen einfordern und Offerten nachfassen je 4 Wochen für CHF 600. Erteilen Sie danach den Auftrag, rechnen wir den Testlauf an die Einrichtung an."},
-    {"frage": "Wie lange läuft der Vertrag?", "antwort": "Für den Monatsbetrag gilt eine Mindestlaufzeit von 3 Monaten, danach ist er monatlich kündbar. Die Einrichtung bezahlen Sie einmal."},
+    {"frage": "Wie lange läuft der Vertrag?", "antwort": "Der Monatsbetrag ist kündbar auf Ende der laufenden Abrechnungsperiode. Die Einrichtung bezahlen Sie einmal."},
     {"frage": "Was kostet die Anbindung an meine Software?", "antwort": "Die Anbindung an andere Software richten wir nach Aufwand ein. Der Preis steht im Vorschlag, bevor etwas läuft."},
     {"frage": "Was kostet das erste Gespräch?", "antwort": "Das Mail- oder Chat-Gespräch dauert rund 20 Minuten, ist unverbindlich und wird nicht verrechnet. Video oder Telefon ab 5. Januar 2027."},
-    {"frage": "Was kostet die Beteiligungsplattform für Gemeinden?", "antwort": "Festpreis nach Grösse: 4'900 Euro pro Jahr bis 5'000 Einwohner, 6'900 Euro pro Jahr von 5'001 bis 15'000 Einwohnern, darüber auf Anfrage. Rechnung bei Start, 30 Tage Rückerstattung bei Nichtgefallen, Laufzeit 12 Monate, danach automatische Verlängerung, Kündigung 3 Monate vor Ablauf."},
+    {"frage": "Was kostet die Beteiligungsplattform für Gemeinden?", "antwort": "Der Jahrespreis richtet sich nach der Einwohnerzahl; den Preis für Ihre Gemeinde nennen wir auf Anfrage. Rechnung bei Start, Laufzeit 12 Monate, danach automatische Verlängerung, Kündigung 3 Monate vor Ablauf."},
 ]
 
 
@@ -3092,18 +3091,18 @@ def main():
         werte = dict(gemeinsam, **kopf, **{
             "titel": html.escape(x["titel"]), "beschreibung": html.escape(x["beschreibung"]), "url": url, "seo_kopf": seo_kopf(url),
             "chip": html.escape(x["chip"]), "h1": h1_html(x["h1"]), "lead": html.escape(x["lead"]), "thema": html.escape(x["thema"]),
-            "haupt_knopf": "Gespräch vereinbaren", "zweit_url": "#pakete" if leit else "#beispiel", "zweit_text": "Pakete ansehen" if leit else "Beispiel ansehen",
+            "haupt_knopf": x.get("haupt_knopf", "Gespräch vereinbaren"), "zweit_url": "#pakete" if leit else "#beispiel", "zweit_text": "Pakete ansehen" if leit else "Beispiel ansehen",
             "inhalt": (pakete_karten().replace("</section>\n", ae_streifen() + "</section>\n", 1) if leit else "") + loesung_inhalt(x, schnipsel_ablaeufe, info), "ablauf_kopf": PAKET_KOPF if leit else ABLAUF_KOPF,
-            "kontakt_titel": "Unverbindliches Mail- oder Chat-Gespräch anfragen" if leit else "%s: Gespräch vereinbaren" % x["name"],
+            "kontakt_titel": "Unverbindliches Mail- oder Chat-Gespräch anfragen" if leit else x.get("kontakt_titel", "%s: Gespräch vereinbaren" % x["name"]),
             "anfrage": anfrage_formular("Unternehmen", "Unternehmen / Organisation", False, "Bitte geben Sie Ihr Unternehmen oder Ihre Organisation an."),
-            "ld": ld(*seitenld, loesung_dienst(x, url), faq_ld(x["faq"])),
+            "ld": ld(*seitenld, *([] if x.get("info_hinweis") else [loesung_dienst(x, url)]), faq_ld(x["faq"])),
         })
         schreibe(x["pfad"].strip("/") + "/index.html", fuelle(vorlage_loesung, werte))
     kopf, seitenld = seitenkopf((START, ("Preise", "/preise/")), "Preise: Pakete für KMU und Gemeinden | Meyssens")
     werte = dict(gemeinsam, **kopf, **{
         "titel": "Preise: Pakete für KMU und Gemeinden | Meyssens", "kurzantwort": kurz_deutsch("preise"),
         "beschreibung": html.escape("Fünf Pakete für KMU ab CHF 1'500 Einrichtung, verbindlicher Preis vorab. "
-                                    "Gemeinden: Festpreis ab 4'900 Euro pro Jahr. Preise ansehen."),
+                                    "Gemeinden: Jahrespreis nach Einwohnerzahl. Preise ansehen."),
         "url": DOMAIN + "/preise/", "seo_kopf": seo_kopf(DOMAIN + "/preise/"), "chip": "Preise",
         "h1": h1_html("Preise: fünf Pakete, verbindlich nach dem Gespräch"),
         "lead": "Für Unternehmen gibt es fünf Pakete mit Einrichtung und Monatsbetrag, als «ab»-Preise. Den verbindlichen Preis nennen wir nach "
@@ -3130,7 +3129,7 @@ def main():
         if 'id="automatisierung-links"' in text or '<section id="verwandt">' not in text:
             continue
         block = ('<section id="automatisierung-links" class="u-auto-links">\n  <p class="u-hinweis r">Automatisierung: %s</p>\n</section>\n\n'
-                 % " · ".join('<a href="%s">%s</a>' % (x["pfad"], html.escape(x["name"] if x["pfad"] != STUFE_AUTO[1] else "KI-Automatisierung für KMU"))
+                 % " · ".join('<a href="%s">%s</a>' % (x["pfad"], html.escape(x["name"] if x["pfad"] != STUFE_AUTO[1] else "Automatisierung für KMU"))
                               for x in liste))
         schreibe(datei, text.replace('<section id="verwandt">', block + '<section id="verwandt">', 1))
 
@@ -3182,8 +3181,8 @@ def main():
     ueber_inhalt = (
         abschnitt_html("wer", "Wer", "Wer hinter Meyssens steht",
             '  <div class="artikel-text r">\n'
-            '    <p>Meyssens ist ein Schweizer Unternehmen mit Sitz in Gelterkinden, gegründet von Lionel Nickelsen. '
-            'Die Firma ist im Handelsregister eingetragen. Wir haben noch keine Kunden und keine '
+            '    <p>Meyssens ist die Geschäftsbezeichnung des Einzelunternehmens von Lionel Nickelsen in Gelterkinden. '
+            'Es ist nicht im Handelsregister eingetragen. Wir haben noch keine Kunden und keine '
             'Referenzen und sagen das auf unseren Seiten offen.</p>\n  </div>') + "\n" +
         abschnitt_html("angebot", "Angebot", "Was wir anbieten",
             '  <div class="artikel-text r">\n'
@@ -3209,7 +3208,7 @@ def main():
             '    <p>Für Personendaten in '
             'unseren Bausteinen gelten zwei Bedingungen: %s.</p>\n'
             '    <p>Diese Website selbst wird über GitHub Pages (GitHub, Inc., USA) ausgeliefert. Die Einzelheiten stehen in der '
-            '<a href="#datenschutz" onclick="document.getElementById(\'datenschutz-modal\').style.display=\'flex\'">'
+            '<a href="/datenschutz/">'
             'Datenschutzerklärung</a>.</p>\n  </div>' % ", ".join(BEDINGUNGEN), "flaeche") + "\n" +
         abschnitt_html("kontakt", "Kontakt", "Kontakt",
             '  <div class="artikel-text r">\n'
@@ -3275,7 +3274,7 @@ def main():
             teil(ansichten, "gemeinden-ablauf-%d" % i), '<span data-i18n="g.beispielansicht">Beispielansicht</span>'))
     neu_g = setze_auto(neu_g, "anfrage", anfrage_formular("Gemeinden", "Gemeinde / Organisation", True))
     # JSON-LD der Gemeinden-Seite (SEO-Prüfung 06.12.2026, Befund 8): dieselbe Organisation wie auf allen Seiten,
-    # Angebote in Euro pro Jahr aus pakete.py GEMEINDE_STUFEN; DE und AT nur beim Angebot der Plattform
+    # Angebote aus pakete.py GEMEINDE_STUFEN (E-103: ohne Zahl, daher keine Offer-Einträge)
     angebote = []
     for stufe, preis in PK.GEMEINDE_STUFEN:
         zahl = re.sub(r"\D", "", preis)
@@ -3294,8 +3293,8 @@ def main():
          "operatingSystem": "Web", "url": DOMAIN + "/gemeinden/", "publisher": {"@id": DOMAIN + "/#org"},
          "description": "Beteiligungsplattform für Städte und Gemeinden auf Basis von Decidim: Beteiligungsprozesse, Karten-Umfragen, "
                         "Abstimmungen, Bürgerhaushalt, Veranstaltungen.",
-         "areaServed": [{"@type": "Country", "name": n} for n in ("Schweiz", "Deutschland", "Österreich")],
-         "availableLanguage": ["de", "fr", "it", "en"], "offers": angebote}))
+         "areaServed": [{"@type": "Country", "name": "Schweiz"}],  # E-103: nur Schweiz
+         "availableLanguage": ["de", "fr", "it", "en"], **({"offers": angebote} if angebote else {})}))
     kasten_g, js_g = kurz_mehrsprachig("gemeinden")
     neu_g = setze_auto(neu_g, "kurz", kasten_g)
     alt_js = lies("assets/gemeinden-sprachen.js")

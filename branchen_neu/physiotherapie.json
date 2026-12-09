@@ -219,12 +219,12 @@
   },
   {
    "id": "verordnungen",
-   "de_quelle": "Fristen für Verordnungen und Kostengutsprachen",
+   "de_quelle": "Verordnungen und Kostengutsprachen anfragen",
    "titel": {
-    "de": "Verordnungen und Kostengutsprachen rechtzeitig anfragen",
-    "fr": "Demander à temps ordonnances et garanties de prise en charge",
-    "it": "Chiedere per tempo prescrizioni e garanzie dei costi",
-    "en": "Request prescriptions and cost approvals in time"
+    "de": "Verordnungen und Kostengutsprachen anfragen",
+    "fr": "Demander ordonnances et garanties de prise en charge",
+    "it": "Chiedere prescrizioni e garanzie dei costi",
+    "en": "Request prescriptions and cost approvals"
    },
    "schritte": [
     {
@@ -234,10 +234,10 @@
      "en": "Prescription as a scan or PDF, plus the session count"
     },
     {
-     "de": "Pflichtangaben geprüft, Fristen und Schwellen überwacht",
-     "fr": "Mentions obligatoires vérifiées, délais et seuils surveillés",
-     "it": "Dati obbligatori controllati, scadenze e soglie sorvegliate",
-     "en": "Required details checked, deadlines and thresholds monitored"
+     "de": "Pflichtangaben geprüft, Sitzungen gezählt",
+     "fr": "Mentions obligatoires vérifiées, séances comptées",
+     "it": "Dati obbligatori controllati, sedute contate",
+     "en": "Required details checked, sessions counted"
     },
     {
      "de": "Sie geben jede Anfrage frei; das Gesuch stellt die Ärztin oder der Arzt",
@@ -246,10 +246,10 @@
      "en": "You approve every request; the doctor submits the application"
     },
     {
-     "de": "Pendenzenliste zeigt offene Gesuche, bevor die Schwelle erreicht ist",
-     "fr": "La liste des tâches montre les requêtes ouvertes avant le seuil",
-     "it": "L'elenco delle pendenze mostra le domande aperte prima della soglia",
-     "en": "The to-do list shows open applications before the threshold is reached"
+     "de": "Pendenzenliste mit offenen Gesuchen",
+     "fr": "Liste des tâches avec les requêtes ouvertes",
+     "it": "Elenco delle pendenze con le domande aperte",
+     "en": "To-do list with open applications"
     }
    ],
    "beispiel": {
@@ -385,10 +385,10 @@
   "en": "With Meyssens, a physiotherapy practice can create health insurance receipts under tariff 595 in XML 5.0 format, monitor deadlines for prescriptions and cost approvals, and have requests prepared as drafts, supplemented by a website chatbot and an e-mail assistant. The practice approves tariff codes, receipts and every request. Health data is particularly sensitive and subject to professional secrecy."
  },
  "preis_text": {
-  "de_quelle": "Passendes Paket «Anfragen». Einrichtung ab CHF 4'500, Betrieb ab CHF 390 pro Monat, Mindestlaufzeit 3 Monate, danach monatlich kündbar. Weitere Bausteine nach Aufwand, Richtwert auf Anfrage.",
-  "fr": "Forfait adapté « Demandes ». Mise en place dès %(einr)s, exploitation dès %(monat)s par mois, durée minimale de 3 mois, puis résiliable chaque mois. Autres modules selon l'effort, estimation sur demande.",
-  "it": "Pacchetto adatto «Richieste». Configurazione da %(einr)s, esercizio da %(monat)s al mese, durata minima 3 mesi, poi disdicibile ogni mese. Altri moduli secondo l'impegno, valore indicativo su richiesta.",
-  "en": "Suitable package “Enquiries”. Setup from %(einr)s, running costs from %(monat)s per month, minimum term 3 months, then cancellable monthly. Other building blocks priced by effort, guide price on request."
+  "de_quelle": "Passendes Paket «Anfragen». Einrichtung ab CHF 4'500, Betrieb ab CHF 390 pro Monat, kündbar auf Ende der laufenden Abrechnungsperiode. Weitere Bausteine nach Aufwand, Richtwert auf Anfrage.",
+  "fr": "Forfait adapté « Demandes ». Mise en place dès %(einr)s, exploitation dès %(monat)s par mois, résiliable pour la fin de la période de facturation en cours. Autres modules selon l'effort, estimation sur demande.",
+  "it": "Pacchetto adatto «Richieste». Configurazione da %(einr)s, esercizio da %(monat)s al mese, disdicibile per la fine del periodo di fatturazione in corso. Altri moduli secondo l'impegno, valore indicativo su richiesta.",
+  "en": "Suitable package “Enquiries”. Setup from %(einr)s, running costs from %(monat)s per month, cancellable at the end of the current billing period. Other building blocks priced by effort, guide price on request."
  },
  "schweiz": {
   "de_quelle": "Gesundheitsdaten sind nach dem Datenschutzgesetz (DSG) besonders schützenswert und unterstehen dem Berufsgeheimnis. Für Personendaten gelten bei uns zwei Bedingungen: Vertrag zur Auftragsbearbeitung und Datenminimierung.",
@@ -444,9 +444,9 @@
     "en": "What does automation cost for a physiotherapy practice?"
    },
    "antwort": {
-    "fr": "Pour ce secteur, le forfait « Demandes » convient : mise en place dès %(einr)s, exploitation dès %(monat)s par mois (durée minimale de 3 mois, puis résiliable chaque mois). Les autres modules ont un prix selon l'effort ; nous indiquons une estimation sur demande.",
-    "it": "Per questo settore è adatto il pacchetto «Richieste»: configurazione da %(einr)s, esercizio da %(monat)s al mese (durata minima 3 mesi, poi disdicibile ogni mese). Gli altri moduli hanno un prezzo secondo l'impegno; indichiamo un valore indicativo su richiesta.",
-    "en": "For this industry the “Enquiries” package fits: setup from %(einr)s, running costs from %(monat)s per month (minimum term 3 months, then cancellable monthly). Other building blocks are priced by effort; we give a guide price on request."
+    "fr": "Pour ce secteur, le forfait « Demandes » convient : mise en place dès %(einr)s, exploitation dès %(monat)s par mois (résiliable pour la fin de la période de facturation en cours). Les autres modules ont un prix selon l'effort ; nous indiquons une estimation sur demande.",
+    "it": "Per questo settore è adatto il pacchetto «Richieste»: configurazione da %(einr)s, esercizio da %(monat)s al mese (disdicibile per la fine del periodo di fatturazione in corso). Gli altri moduli hanno un prezzo secondo l'impegno; indichiamo un valore indicativo su richiesta.",
+    "en": "For this industry the “Enquiries” package fits: setup from %(einr)s, running costs from %(monat)s per month (cancellable at the end of the current billing period). Other building blocks are priced by effort; we give a guide price on request."
    }
   },
   {

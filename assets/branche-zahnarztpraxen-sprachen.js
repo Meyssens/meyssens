@@ -1,7 +1,7 @@
 /* Erzeugt von build.py aus branchen_neu.json (zahnarztpraxen), nicht von Hand ändern. Deutsch steht im HTML. */
 window.BN_SPRACHEN = {
 "en": {
-"anf.einw": "I agree that Meyssens processes my details to handle this enquiry. More in the <a href=\"#datenschutz\" onclick=\"document.getElementById('datenschutz-modal').style.display='flex'\">privacy policy</a> (in German).",
+"anf.einw": "I agree that Meyssens processes my details to handle this enquiry. More in the <a href=\"/datenschutz/\">privacy policy</a> (in German).",
 "anf.email": "E-mail",
 "anf.name": "Name",
 "anf.org": "Practice",
@@ -29,7 +29,7 @@ window.BN_SPRACHEN = {
 "b.krumen.start": "Home",
 "b.langtext.hinweis": "Explained in detail, content checked on 25.10.2026. Sources further down. This text is only available in German.",
 "b.langtext.label": "Background",
-"b.laufzeit": "Minimum term 3 months, then cancellable monthly.",
+"b.laufzeit": "Cancellable at the end of the current billing period.",
 "b.leiste.aufwand": "Priced by effort",
 "b.mwst": "All prices in CHF. Final prices: Meyssens is not registered for VAT, no VAT is charged. If Meyssens becomes liable for VAT, prices will be invoiced plus statutory VAT.",
 "b.nutzen.label": "What you get",
@@ -100,7 +100,7 @@ window.BN_SPRACHEN = {
 "bn.k3.t": "Only the data that is needed",
 "bn.k3.x": "The form deliberately has no field for symptoms. External service providers only take part under a data processing agreement.",
 "bn.ka": "Yes: a dental practice can have appointment requests, lab and material orders and replies by phone and e-mail prepared digitally, provided the practice approves every message itself and external service providers are only involved under a contract as per Art. 9 FADP that no duty of confidentiality stands against. For this, Meyssens sets up the online appointment request, the orders and text templates, later also appointment reminders and recall with consent; nothing is sent automatically. Professional secrecy under Art. 321 of the Swiss Criminal Code also applies to the practice assistants.",
-"bn.ka.preis": "Suitable package “Enquiries”. Setup from CHF 4'500, running costs from CHF 390 per month, minimum term 3 months, then cancellable monthly. Other building blocks priced by effort, guide price on request.",
+"bn.ka.preis": "Suitable package “Enquiries”. Setup from CHF 4'500, running costs from CHF 390 per month, cancellable at the end of the current billing period. Other building blocks priced by effort, guide price on request.",
 "bn.l1.t": "Collecting requests",
 "bn.l1.x": "Appointment requests from the form and the practice inbox in one place, sorted by type of appointment.",
 "bn.l2.t": "Reply in minutes",
@@ -137,7 +137,7 @@ window.BN_SPRACHEN = {
 "q.waehlen": "Please choose"
 },
 "fr": {
-"anf.einw": "J'accepte que Meyssens traite mes données pour répondre à cette demande. Plus d'informations dans la <a href=\"#datenschutz\" onclick=\"document.getElementById('datenschutz-modal').style.display='flex'\">déclaration de protection des données</a> (en allemand).",
+"anf.einw": "J'accepte que Meyssens traite mes données pour répondre à cette demande. Plus d'informations dans la <a href=\"/datenschutz/\">déclaration de protection des données</a> (en allemand).",
 "anf.email": "E-mail",
 "anf.name": "Nom",
 "anf.org": "Cabinet",
@@ -165,7 +165,7 @@ window.BN_SPRACHEN = {
 "b.krumen.start": "Accueil",
 "b.langtext.hinweis": "Explications détaillées, contenu vérifié le 25.10.2026. Sources plus bas. Ce texte n'existe qu'en allemand.",
 "b.langtext.label": "Contexte",
-"b.laufzeit": "Durée minimale de 3 mois, puis résiliable chaque mois.",
+"b.laufzeit": "Résiliable pour la fin de la période de facturation en cours.",
 "b.leiste.aufwand": "Prix selon l'effort",
 "b.mwst": "Tous les prix en CHF. Prix finaux : Meyssens n'est pas assujetti à la TVA, aucune TVA n'est facturée. Si Meyssens devient assujetti à la TVA, les prix seront facturés TVA légale en sus.",
 "b.nutzen.label": "Ce que vous y gagnez",
@@ -236,7 +236,7 @@ window.BN_SPRACHEN = {
 "bn.k3.t": "Seulement les données nécessaires",
 "bn.k3.x": "Le formulaire n'a volontairement pas de champ pour les symptômes. Les prestataires externes n'interviennent qu'avec un contrat de sous-traitance.",
 "bn.ka": "Oui : un cabinet dentaire peut faire préparer numériquement les demandes de rendez-vous, les commandes au laboratoire et de matériel ainsi que les réponses au téléphone et par e-mail, à condition que le cabinet valide lui-même chaque message et que les prestataires externes ne soient impliqués qu'avec un contrat selon l'art. 9 LPD auquel aucune obligation de secret ne s'oppose. Meyssens met en place à cet effet la demande de rendez-vous en ligne, les commandes et les modèles de texte, plus tard aussi le rappel de rendez-vous et le recall avec consentement ; rien n'est envoyé automatiquement. Le secret professionnel selon l'art. 321 CP s'applique aussi à l'assistance du cabinet.",
-"bn.ka.preis": "Forfait adapté « Demandes ». Mise en place dès CHF 4'500, exploitation dès CHF 390 par mois, durée minimale de 3 mois, puis résiliable chaque mois. Autres modules selon l'effort, estimation sur demande.",
+"bn.ka.preis": "Forfait adapté « Demandes ». Mise en place dès CHF 4'500, exploitation dès CHF 390 par mois, résiliable pour la fin de la période de facturation en cours. Autres modules selon l'effort, estimation sur demande.",
 "bn.l1.t": "Collecter les demandes",
 "bn.l1.x": "Demandes de rendez-vous du formulaire et de la boîte e-mail au même endroit, triées par type de rendez-vous.",
 "bn.l2.t": "Réponse en quelques minutes",
@@ -273,7 +273,7 @@ window.BN_SPRACHEN = {
 "q.waehlen": "Veuillez choisir"
 },
 "it": {
-"anf.einw": "Accetto che Meyssens tratti i miei dati per evadere questa richiesta. Maggiori informazioni nella <a href=\"#datenschutz\" onclick=\"document.getElementById('datenschutz-modal').style.display='flex'\">dichiarazione sulla protezione dei dati</a> (in tedesco).",
+"anf.einw": "Accetto che Meyssens tratti i miei dati per evadere questa richiesta. Maggiori informazioni nella <a href=\"/datenschutz/\">dichiarazione sulla protezione dei dati</a> (in tedesco).",
 "anf.email": "E-mail",
 "anf.name": "Nome",
 "anf.org": "Studio",
@@ -301,7 +301,7 @@ window.BN_SPRACHEN = {
 "b.krumen.start": "Pagina iniziale",
 "b.langtext.hinweis": "Spiegazione dettagliata, contenuto verificato il 25.10.2026. Fonti più in basso. Questo testo esiste solo in tedesco.",
 "b.langtext.label": "Contesto",
-"b.laufzeit": "Durata minima 3 mesi, poi disdicibile ogni mese.",
+"b.laufzeit": "Disdicibile per la fine del periodo di fatturazione in corso.",
 "b.leiste.aufwand": "Prezzo secondo l'impegno",
 "b.mwst": "Tutti i prezzi in CHF. Prezzi finali: Meyssens non è assoggettata all'IVA, non viene addebitata alcuna IVA. Se Meyssens diventa assoggettata all'IVA, i prezzi saranno fatturati con l'aggiunta dell'IVA legale.",
 "b.nutzen.label": "Cosa ci guadagna",
@@ -372,7 +372,7 @@ window.BN_SPRACHEN = {
 "bn.k3.t": "Solo i dati necessari",
 "bn.k3.x": "Il modulo non ha volutamente un campo per i disturbi. I fornitori esterni collaborano solo con un contratto di elaborazione su mandato.",
 "bn.ka": "Sì: uno studio dentistico può far preparare in digitale le richieste di appuntamento, le ordinazioni al laboratorio e di materiale e le risposte al telefono e per e-mail, se lo studio approva personalmente ogni messaggio e i fornitori esterni sono coinvolti solo con un contratto secondo l'art. 9 LPD a cui non si oppone alcun obbligo di segretezza. Meyssens configura a tal fine la richiesta di appuntamento online, le ordinazioni e i testi standard, in seguito anche il promemoria degli appuntamenti e il richiamo (recall) con consenso; nulla viene inviato automaticamente. Il segreto professionale secondo l'art. 321 CP vale anche per l'assistenza di studio.",
-"bn.ka.preis": "Pacchetto adatto «Richieste». Configurazione da CHF 4'500, esercizio da CHF 390 al mese, durata minima 3 mesi, poi disdicibile ogni mese. Altri moduli secondo l'impegno, valore indicativo su richiesta.",
+"bn.ka.preis": "Pacchetto adatto «Richieste». Configurazione da CHF 4'500, esercizio da CHF 390 al mese, disdicibile per la fine del periodo di fatturazione in corso. Altri moduli secondo l'impegno, valore indicativo su richiesta.",
 "bn.l1.t": "Raccogliere le richieste",
 "bn.l1.x": "Richieste di appuntamento dal modulo e dalla casella e-mail in un unico posto, ordinate per tipo di appuntamento.",
 "bn.l2.t": "Risposta in pochi minuti",

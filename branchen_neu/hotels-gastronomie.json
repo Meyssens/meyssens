@@ -373,10 +373,10 @@
   "en": "With Meyssens, hotels and restaurants can answer guest questions with a website chatbot, prepare draft replies to e-mails and automate office work: guest registration forms and visitor's tax from the bookings, tip distribution, rota and month-end closing, allergen lists from the recipes, and reservations with a waiting list. Everything is created as a draft; your team checks and approves it. Firm reservations stay in your existing system."
  },
  "preis_text": {
-  "de_quelle": "Passendes Paket «Anfragen». Einrichtung ab CHF 4'500, Betrieb ab CHF 390 pro Monat, Mindestlaufzeit 3 Monate, danach monatlich kündbar. Weitere Bausteine nach Aufwand, Richtwert auf Anfrage.",
-  "fr": "Forfait adapté « Demandes ». Mise en place dès %(einr)s, exploitation dès %(monat)s par mois, durée minimale de 3 mois, puis résiliable chaque mois. Autres modules selon l'effort, estimation sur demande.",
-  "it": "Pacchetto adatto «Richieste». Configurazione da %(einr)s, esercizio da %(monat)s al mese, durata minima 3 mesi, poi disdicibile ogni mese. Altri moduli secondo l'impegno, valore indicativo su richiesta.",
-  "en": "Suitable package “Enquiries”. Setup from %(einr)s, running costs from %(monat)s per month, minimum term 3 months, then cancellable monthly. Other building blocks priced by effort, guide price on request."
+  "de_quelle": "Passendes Paket «Anfragen». Einrichtung ab CHF 4'500, Betrieb ab CHF 390 pro Monat, kündbar auf Ende der laufenden Abrechnungsperiode. Weitere Bausteine nach Aufwand, Richtwert auf Anfrage.",
+  "fr": "Forfait adapté « Demandes ». Mise en place dès %(einr)s, exploitation dès %(monat)s par mois, résiliable pour la fin de la période de facturation en cours. Autres modules selon l'effort, estimation sur demande.",
+  "it": "Pacchetto adatto «Richieste». Configurazione da %(einr)s, esercizio da %(monat)s al mese, disdicibile per la fine del periodo di fatturazione in corso. Altri moduli secondo l'impegno, valore indicativo su richiesta.",
+  "en": "Suitable package “Enquiries”. Setup from %(einr)s, running costs from %(monat)s per month, cancellable at the end of the current billing period. Other building blocks priced by effort, guide price on request."
  },
  "schweiz": {
   "de_quelle": "Hotels und Restaurants in der Schweiz bearbeiten Gästedaten nach dem revidierten Datenschutzgesetz (nDSG). Für Personendaten gelten bei uns zwei Bedingungen: Vertrag zur Auftragsbearbeitung und Datenminimierung.",
@@ -432,9 +432,9 @@
     "en": "What does automation cost for hotels and restaurants?"
    },
    "antwort": {
-    "fr": "Pour ce secteur, le forfait « Demandes » convient : mise en place dès %(einr)s, exploitation dès %(monat)s par mois (durée minimale de 3 mois, puis résiliable chaque mois). Les autres modules ont un prix selon l'effort ; nous indiquons une estimation sur demande.",
-    "it": "Per questo settore è adatto il pacchetto «Richieste»: configurazione da %(einr)s, esercizio da %(monat)s al mese (durata minima 3 mesi, poi disdicibile ogni mese). Gli altri moduli hanno un prezzo secondo l'impegno; indichiamo un valore indicativo su richiesta.",
-    "en": "For this industry the “Enquiries” package fits: setup from %(einr)s, running costs from %(monat)s per month (minimum term 3 months, then cancellable monthly). Other building blocks are priced by effort; we give a guide price on request."
+    "fr": "Pour ce secteur, le forfait « Demandes » convient : mise en place dès %(einr)s, exploitation dès %(monat)s par mois (résiliable pour la fin de la période de facturation en cours). Les autres modules ont un prix selon l'effort ; nous indiquons une estimation sur demande.",
+    "it": "Per questo settore è adatto il pacchetto «Richieste»: configurazione da %(einr)s, esercizio da %(monat)s al mese (disdicibile per la fine del periodo di fatturazione in corso). Gli altri moduli hanno un prezzo secondo l'impegno; indichiamo un valore indicativo su richiesta.",
+    "en": "For this industry the “Enquiries” package fits: setup from %(einr)s, running costs from %(monat)s per month (cancellable at the end of the current billing period). Other building blocks are priced by effort; we give a guide price on request."
    }
   },
   {

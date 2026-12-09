@@ -409,11 +409,11 @@ html:not(.js) [data-abstimmen],html:not(.js) [data-markieren]{display:none}
 .stil .dunkel .angebot-karte .status-chip{background:var(--blue-8);border-color:var(--blue-20);color:var(--blue)}
 
 /* Impressum und Datenschutz (Dialoge mit Inline-Stilen) */
-.stil #impressum-modal,.stil #datenschutz-modal{background:rgba(4,9,17,.55)!important;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
-.stil #impressum-modal > div,.stil #datenschutz-modal > div{border-radius:26px!important;padding:clamp(1.75rem,4vw,3rem)!important;max-width:620px!important;box-shadow:0 40px 100px -40px rgba(0,0,0,.6);animation:aufklappen .35s var(--weich)}
-.stil #impressum-modal h3,.stil #datenschutz-modal h3{font-size:clamp(1.5rem,3vw,2rem)!important;letter-spacing:-.045em}
-.stil #impressum-modal > div > button,.stil #datenschutz-modal > div > button{width:44px;height:44px;border-radius:50%!important;color:#4f5866!important}
-.stil #impressum-modal > div > button:hover,.stil #datenschutz-modal > div > button:hover{background:var(--grau)!important}
+.stil #impressum-modal{background:rgba(4,9,17,.55)!important;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.stil #impressum-modal > div{border-radius:26px!important;padding:clamp(1.75rem,4vw,3rem)!important;max-width:620px!important;box-shadow:0 40px 100px -40px rgba(0,0,0,.6);animation:aufklappen .35s var(--weich)}
+.stil #impressum-modal h3{font-size:clamp(1.5rem,3vw,2rem)!important;letter-spacing:-.045em}
+.stil #impressum-modal > div > button{width:44px;height:44px;border-radius:50%!important;color:#4f5866!important}
+.stil #impressum-modal > div > button:hover{background:var(--grau)!important}
 
 @media (prefers-reduced-motion:reduce){
   .buehne .geraet,.held-karte{transform:none!important}

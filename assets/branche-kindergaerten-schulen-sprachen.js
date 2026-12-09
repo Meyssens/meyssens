@@ -1,7 +1,7 @@
 /* Erzeugt von build.py aus branchen_neu.json (kindergaerten-schulen), nicht von Hand ändern. Deutsch steht im HTML. */
 window.BN_SPRACHEN = {
 "en": {
-"anf.einw": "I agree that Meyssens processes my details to handle this enquiry. More in the <a href=\"#datenschutz\" onclick=\"document.getElementById('datenschutz-modal').style.display='flex'\">privacy policy</a> (in German).",
+"anf.einw": "I agree that Meyssens processes my details to handle this enquiry. More in the <a href=\"/datenschutz/\">privacy policy</a> (in German).",
 "anf.email": "E-mail",
 "anf.name": "Name",
 "anf.org": "School / kindergarten",
@@ -28,7 +28,7 @@ window.BN_SPRACHEN = {
 "b.krumen.branchen": "Industries",
 "b.krumen.start": "Home",
 "b.langtext.label": "Background",
-"b.laufzeit": "Minimum term 3 months, then cancellable monthly.",
+"b.laufzeit": "Cancellable at the end of the current billing period.",
 "b.leiste.aufwand": "Priced by effort",
 "b.mwst": "All prices in CHF. Final prices: Meyssens is not registered for VAT, no VAT is charged. If Meyssens becomes liable for VAT, prices will be invoiced plus statutory VAT.",
 "b.nutzen.label": "What you get",
@@ -134,7 +134,7 @@ window.BN_SPRACHEN = {
 "q.waehlen": "Please choose"
 },
 "fr": {
-"anf.einw": "J'accepte que Meyssens traite mes données pour répondre à cette demande. Plus d'informations dans la <a href=\"#datenschutz\" onclick=\"document.getElementById('datenschutz-modal').style.display='flex'\">déclaration de protection des données</a> (en allemand).",
+"anf.einw": "J'accepte que Meyssens traite mes données pour répondre à cette demande. Plus d'informations dans la <a href=\"/datenschutz/\">déclaration de protection des données</a> (en allemand).",
 "anf.email": "E-mail",
 "anf.name": "Nom",
 "anf.org": "École / école enfantine",
@@ -161,7 +161,7 @@ window.BN_SPRACHEN = {
 "b.krumen.branchen": "Secteurs",
 "b.krumen.start": "Accueil",
 "b.langtext.label": "Contexte",
-"b.laufzeit": "Durée minimale de 3 mois, puis résiliable chaque mois.",
+"b.laufzeit": "Résiliable pour la fin de la période de facturation en cours.",
 "b.leiste.aufwand": "Prix selon l'effort",
 "b.mwst": "Tous les prix en CHF. Prix finaux : Meyssens n'est pas assujetti à la TVA, aucune TVA n'est facturée. Si Meyssens devient assujetti à la TVA, les prix seront facturés TVA légale en sus.",
 "b.nutzen.label": "Ce que vous y gagnez",
@@ -267,7 +267,7 @@ window.BN_SPRACHEN = {
 "q.waehlen": "Veuillez choisir"
 },
 "it": {
-"anf.einw": "Accetto che Meyssens tratti i miei dati per evadere questa richiesta. Maggiori informazioni nella <a href=\"#datenschutz\" onclick=\"document.getElementById('datenschutz-modal').style.display='flex'\">dichiarazione sulla protezione dei dati</a> (in tedesco).",
+"anf.einw": "Accetto che Meyssens tratti i miei dati per evadere questa richiesta. Maggiori informazioni nella <a href=\"/datenschutz/\">dichiarazione sulla protezione dei dati</a> (in tedesco).",
 "anf.email": "E-mail",
 "anf.name": "Nome",
 "anf.org": "Scuola / scuola dell'infanzia",
@@ -294,7 +294,7 @@ window.BN_SPRACHEN = {
 "b.krumen.branchen": "Settori",
 "b.krumen.start": "Pagina iniziale",
 "b.langtext.label": "Contesto",
-"b.laufzeit": "Durata minima 3 mesi, poi disdicibile ogni mese.",
+"b.laufzeit": "Disdicibile per la fine del periodo di fatturazione in corso.",
 "b.leiste.aufwand": "Prezzo secondo l'impegno",
 "b.mwst": "Tutti i prezzi in CHF. Prezzi finali: Meyssens non è assoggettata all'IVA, non viene addebitata alcuna IVA. Se Meyssens diventa assoggettata all'IVA, i prezzi saranno fatturati con l'aggiunta dell'IVA legale.",
 "b.nutzen.label": "Cosa ci guadagna",

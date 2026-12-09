@@ -1,7 +1,7 @@
 /* Erzeugt von build.py aus branchen_neu.json (pflegeheime-spitex), nicht von Hand ändern. Deutsch steht im HTML. */
 window.BN_SPRACHEN = {
 "en": {
-"anf.einw": "I agree that Meyssens processes my details to handle this enquiry. More in the <a href=\"#datenschutz\" onclick=\"document.getElementById('datenschutz-modal').style.display='flex'\">privacy policy</a> (in German).",
+"anf.einw": "I agree that Meyssens processes my details to handle this enquiry. More in the <a href=\"/datenschutz/\">privacy policy</a> (in German).",
 "anf.email": "E-mail",
 "anf.name": "Name",
 "anf.org": "Care home / home care",
@@ -29,7 +29,7 @@ window.BN_SPRACHEN = {
 "b.krumen.start": "Home",
 "b.langtext.hinweis": "Explained in detail, content checked on 25.10.2026. Sources further down. This text is only available in German.",
 "b.langtext.label": "Background",
-"b.laufzeit": "Minimum term 3 months, then cancellable monthly.",
+"b.laufzeit": "Cancellable at the end of the current billing period.",
 "b.leiste.aufwand": "Priced by effort",
 "b.mwst": "All prices in CHF. Final prices: Meyssens is not registered for VAT, no VAT is charged. If Meyssens becomes liable for VAT, prices will be invoiced plus statutory VAT.",
 "b.nutzen.label": "What you get",
@@ -100,7 +100,7 @@ window.BN_SPRACHEN = {
 "bn.k3.t": "You keep the final say",
 "bn.k3.x": "Every reply and every follow-up is ready as a draft first. No health details are asked for, and your care software stays as it is.",
 "bn.ka": "With Meyssens, care homes and home care organisations can digitise working time recording, the booking of viewings and information meetings, and the pre-check of service billing; care decisions stay outside, and a person must always approve. The most important limit is professional secrecy under Art. 321 of the Swiss Criminal Code: relatives only receive information with explicit consent, and no building block gives information about individual people.",
-"bn.ka.preis": "Suitable package “Enquiries”, as an addition to your specialist software: a reply within minutes, booking by prospects themselves and follow-up on open enquiries, each as a draft for approval. Setup from CHF 4'500, running costs from CHF 390 per month, minimum term 3 months, then cancellable monthly. Other building blocks priced by effort, guide price on request.",
+"bn.ka.preis": "Suitable package “Enquiries”, as an addition to your specialist software: a reply within minutes, booking by prospects themselves and follow-up on open enquiries, each as a draft for approval. Setup from CHF 4'500, running costs from CHF 390 per month, cancellable at the end of the current billing period. Other building blocks priced by effort, guide price on request.",
 "bn.l1.t": "Collect enquiries",
 "bn.l1.x": "Questions about viewings, admission and services from the form and inbox in one place.",
 "bn.l2.t": "Reply within minutes",
@@ -137,7 +137,7 @@ window.BN_SPRACHEN = {
 "q.waehlen": "Please choose"
 },
 "fr": {
-"anf.einw": "J'accepte que Meyssens traite mes données pour répondre à cette demande. Plus d'informations dans la <a href=\"#datenschutz\" onclick=\"document.getElementById('datenschutz-modal').style.display='flex'\">déclaration de protection des données</a> (en allemand).",
+"anf.einw": "J'accepte que Meyssens traite mes données pour répondre à cette demande. Plus d'informations dans la <a href=\"/datenschutz/\">déclaration de protection des données</a> (en allemand).",
 "anf.email": "E-mail",
 "anf.name": "Nom",
 "anf.org": "EMS / soins à domicile",
@@ -165,7 +165,7 @@ window.BN_SPRACHEN = {
 "b.krumen.start": "Accueil",
 "b.langtext.hinweis": "Explications détaillées, contenu vérifié le 25.10.2026. Sources plus bas. Ce texte n'existe qu'en allemand.",
 "b.langtext.label": "Contexte",
-"b.laufzeit": "Durée minimale de 3 mois, puis résiliable chaque mois.",
+"b.laufzeit": "Résiliable pour la fin de la période de facturation en cours.",
 "b.leiste.aufwand": "Prix selon l'effort",
 "b.mwst": "Tous les prix en CHF. Prix finaux : Meyssens n'est pas assujetti à la TVA, aucune TVA n'est facturée. Si Meyssens devient assujetti à la TVA, les prix seront facturés TVA légale en sus.",
 "b.nutzen.label": "Ce que vous y gagnez",
@@ -236,7 +236,7 @@ window.BN_SPRACHEN = {
 "bn.k3.t": "Vous gardez le dernier mot",
 "bn.k3.x": "Chaque réponse et chaque relance sont d'abord prêtes sous forme de brouillon. Aucune donnée de santé n'est demandée, votre logiciel de soins reste tel quel.",
 "bn.ka": "Avec Meyssens, les EMS et les organisations de soins à domicile peuvent numériser la saisie du temps de travail, la réservation de visites et d'entretiens d'information et le contrôle préalable de la facturation des prestations ; les décisions de soins restent en dehors, et c'est toujours un être humain qui doit valider. La limite la plus importante est le secret professionnel selon l'art. 321 CP : les proches ne reçoivent des renseignements qu'avec un consentement exprès, et aucun module ne donne de renseignements sur des personnes individuelles.",
-"bn.ka.preis": "Forfait adapté « Demandes », en complément de votre logiciel métier : réponse en quelques minutes, prise de rendez-vous par les prospects eux-mêmes et relance des demandes en suspens, à chaque fois sous forme de brouillon à valider. Mise en place dès CHF 4'500, exploitation dès CHF 390 par mois, durée minimale de 3 mois, puis résiliable chaque mois. Autres modules selon l'effort, estimation sur demande.",
+"bn.ka.preis": "Forfait adapté « Demandes », en complément de votre logiciel métier : réponse en quelques minutes, prise de rendez-vous par les prospects eux-mêmes et relance des demandes en suspens, à chaque fois sous forme de brouillon à valider. Mise en place dès CHF 4'500, exploitation dès CHF 390 par mois, résiliable pour la fin de la période de facturation en cours. Autres modules selon l'effort, estimation sur demande.",
 "bn.l1.t": "Regrouper les demandes",
 "bn.l1.x": "Questions sur les visites, l'admission et les offres, du formulaire et de la boîte mail, au même endroit.",
 "bn.l2.t": "Réponse en quelques minutes",
@@ -273,7 +273,7 @@ window.BN_SPRACHEN = {
 "q.waehlen": "Veuillez choisir"
 },
 "it": {
-"anf.einw": "Accetto che Meyssens tratti i miei dati per evadere questa richiesta. Maggiori informazioni nella <a href=\"#datenschutz\" onclick=\"document.getElementById('datenschutz-modal').style.display='flex'\">dichiarazione sulla protezione dei dati</a> (in tedesco).",
+"anf.einw": "Accetto che Meyssens tratti i miei dati per evadere questa richiesta. Maggiori informazioni nella <a href=\"/datenschutz/\">dichiarazione sulla protezione dei dati</a> (in tedesco).",
 "anf.email": "E-mail",
 "anf.name": "Nome",
 "anf.org": "Casa di cura / Spitex",
@@ -301,7 +301,7 @@ window.BN_SPRACHEN = {
 "b.krumen.start": "Pagina iniziale",
 "b.langtext.hinweis": "Spiegazione dettagliata, contenuto verificato il 25.10.2026. Fonti più in basso. Questo testo esiste solo in tedesco.",
 "b.langtext.label": "Contesto",
-"b.laufzeit": "Durata minima 3 mesi, poi disdicibile ogni mese.",
+"b.laufzeit": "Disdicibile per la fine del periodo di fatturazione in corso.",
 "b.leiste.aufwand": "Prezzo secondo l'impegno",
 "b.mwst": "Tutti i prezzi in CHF. Prezzi finali: Meyssens non è assoggettata all'IVA, non viene addebitata alcuna IVA. Se Meyssens diventa assoggettata all'IVA, i prezzi saranno fatturati con l'aggiunta dell'IVA legale.",
 "b.nutzen.label": "Cosa ci guadagna",
@@ -372,7 +372,7 @@ window.BN_SPRACHEN = {
 "bn.k3.t": "L'ultima parola resta sua",
 "bn.k3.x": "Ogni risposta e ogni sollecito sono prima pronti come bozza. Non vengono chiesti dati sulla salute, il suo software per le cure resta com'è.",
 "bn.ka": "Con Meyssens le case di cura e le organizzazioni Spitex possono digitalizzare la rilevazione delle ore di lavoro, la prenotazione di visite e colloqui informativi e la verifica preliminare della fatturazione delle prestazioni; le decisioni di cura restano escluse, e ad approvare deve sempre essere una persona. Il limite più importante è il segreto professionale secondo l'art. 321 CP: i familiari ricevono informazioni solo con un consenso esplicito, e nessun modulo fornisce informazioni su singole persone.",
-"bn.ka.preis": "Pacchetto adatto «Richieste», a complemento del suo software specialistico: risposta in pochi minuti, prenotazione dell'appuntamento da parte degli interessati stessi e sollecito delle richieste aperte, sempre come bozza da approvare. Configurazione da CHF 4'500, esercizio da CHF 390 al mese, durata minima 3 mesi, poi disdicibile ogni mese. Altri moduli secondo l'impegno, valore indicativo su richiesta.",
+"bn.ka.preis": "Pacchetto adatto «Richieste», a complemento del suo software specialistico: risposta in pochi minuti, prenotazione dell'appuntamento da parte degli interessati stessi e sollecito delle richieste aperte, sempre come bozza da approvare. Configurazione da CHF 4'500, esercizio da CHF 390 al mese, disdicibile per la fine del periodo di fatturazione in corso. Altri moduli secondo l'impegno, valore indicativo su richiesta.",
 "bn.l1.t": "Raccogliere le richieste",
 "bn.l1.x": "Domande su visite, ammissione e offerte, dal modulo e dalla casella e-mail, in un unico posto.",
 "bn.l2.t": "Risposta in pochi minuti",

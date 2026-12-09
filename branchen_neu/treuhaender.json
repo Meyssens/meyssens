@@ -215,10 +215,10 @@
    "id": "transparenzregister",
    "de_quelle": "Transparenzregister für alle Mandanten",
    "titel": {
-    "de": "Transparenzregister: Fristen für jede Gesellschaft",
-    "fr": "Registre de transparence : délais pour chaque société",
-    "it": "Registro della trasparenza: termini per ogni società",
-    "en": "Transparency register: deadlines for every company"
+    "de": "Transparenzregister: Angaben für jede Gesellschaft",
+    "fr": "Registre de transparence : données pour chaque société",
+    "it": "Registro della trasparenza: dati per ogni società",
+    "en": "Transparency register: details for every company"
    },
    "schritte": [
     {
@@ -228,10 +228,10 @@
      "en": "Client list, share register and commercial register changes"
     },
     {
-     "de": "Frist je Gesellschaft berechnet, Angaben per Link beim Mandanten abgefragt",
-     "fr": "Délai calculé par société, données demandées au client par lien",
-     "it": "Termine calcolato per società, dati richiesti al cliente tramite link",
-     "en": "Deadline worked out per company, details requested from the client by link"
+     "de": "Meldepflichtige Gesellschaften aufgelistet, Angaben per Link beim Mandanten abgefragt",
+     "fr": "Sociétés soumises à l'annonce listées, données demandées au client par lien",
+     "it": "Società soggette a notifica elencate, dati richiesti al cliente tramite link",
+     "en": "Companies required to report listed, details requested from the client by link"
     },
     {
      "de": "Der Mandant gibt seine Angaben frei, Zweifelsfälle beurteilen Sie",
@@ -247,10 +247,10 @@
     }
    ],
    "beispiel": {
-    "de": "Beispiel AG, ohne ordentliche Revision: Meldung bis 1. März 2027, Angaben des Mandanten fehlen noch.",
-    "fr": "Beispiel AG, sans contrôle ordinaire : annonce jusqu'au 1er mars 2027, les données du client manquent encore.",
-    "it": "Beispiel AG, senza revisione ordinaria: notifica entro il 1° marzo 2027, mancano ancora i dati del cliente.",
-    "en": "Beispiel AG, no ordinary audit: report due by 1 March 2027, the client's details are still missing."
+    "de": "Beispiel AG, ohne ordentliche Revision: Meldung vorbereitet, Angaben des Mandanten fehlen noch.",
+    "fr": "Beispiel AG, sans contrôle ordinaire : annonce préparée, les données du client manquent encore.",
+    "it": "Beispiel AG, senza revisione ordinaria: notifica preparata, mancano ancora i dati del cliente.",
+    "en": "Beispiel AG, no ordinary audit: report prepared, the client's details are still missing."
    }
   },
   {
@@ -379,10 +379,10 @@
   "en": "With Meyssens, a fiduciary firm can organise its inbox with an e-mail assistant, keep clients informed via chatbot and newsletter, and automate deadline work: a deadline calendar per mandate, reminders about missing documents and a register of retention and deletion periods. All e-mails are created as drafts, nothing goes out without approval, and professional responsibility stays with the firm."
  },
  "preis_text": {
-  "de_quelle": "Passendes Paket «Unterlagen einfordern», damit Dossiers vor dem Termin vollständig sind: Fehlendes pro Mandant erkennen, freundlich anfordern und nachfassen, jede Nachricht als Entwurf zur Freigabe. Einrichtung ab CHF 1'500, Betrieb ab CHF 120 pro Monat, Mindestlaufzeit 3 Monate, danach monatlich kündbar. Testlauf 4 Wochen für CHF 600, bei Auftrag an die Einrichtung angerechnet. Weitere Bausteine nach Aufwand, Richtwert auf Anfrage.",
-  "fr": "Forfait adapté « Collecte des documents », pour que les dossiers soient complets avant le rendez-vous : repérer ce qui manque pour chaque client, le demander aimablement et relancer, chaque message sous forme de brouillon à valider. Mise en place dès %(einr)s, exploitation dès %(monat)s par mois, durée minimale de 3 mois, puis résiliable chaque mois. Essai de 4 semaines pour CHF 600, déduit de la mise en place en cas de commande. Autres modules selon l'effort, estimation sur demande.",
-  "it": "Pacchetto adatto «Richiesta dei documenti», perché i dossier siano completi prima dell'appuntamento: riconoscere ciò che manca per ogni cliente, richiederlo cortesemente e sollecitare, ogni messaggio come bozza da approvare. Configurazione da %(einr)s, esercizio da %(monat)s al mese, durata minima 3 mesi, poi disdicibile ogni mese. Prova di 4 settimane per CHF 600, in caso di incarico computata sulla configurazione. Altri moduli secondo l'impegno, valore indicativo su richiesta.",
-  "en": "Suitable package “Document requests”, so that files are complete before the appointment: spot what is missing for each client, request it in a friendly way and follow up, each message as a draft for approval. Setup from %(einr)s, running costs from %(monat)s per month, minimum term 3 months, then cancellable monthly. 4-week trial for CHF 600, credited against the setup if you place an order. Other building blocks priced by effort, guide price on request."
+  "de_quelle": "Passendes Paket «Unterlagen einfordern», damit Dossiers vor dem Termin vollständig sind: Fehlendes pro Mandant erkennen, freundlich anfordern und nachfassen, jede Nachricht als Entwurf zur Freigabe. Einrichtung ab CHF 1'500, Betrieb ab CHF 120 pro Monat, kündbar auf Ende der laufenden Abrechnungsperiode. Weitere Bausteine nach Aufwand, Richtwert auf Anfrage.",
+  "fr": "Forfait adapté « Collecte des documents », pour que les dossiers soient complets avant le rendez-vous : repérer ce qui manque pour chaque client, le demander aimablement et relancer, chaque message sous forme de brouillon à valider. Mise en place dès %(einr)s, exploitation dès %(monat)s par mois, résiliable pour la fin de la période de facturation en cours. Autres modules selon l'effort, estimation sur demande.",
+  "it": "Pacchetto adatto «Richiesta dei documenti», perché i dossier siano completi prima dell'appuntamento: riconoscere ciò che manca per ogni cliente, richiederlo cortesemente e sollecitare, ogni messaggio come bozza da approvare. Configurazione da %(einr)s, esercizio da %(monat)s al mese, disdicibile per la fine del periodo di fatturazione in corso. Altri moduli secondo l'impegno, valore indicativo su richiesta.",
+  "en": "Suitable package “Document requests”, so that files are complete before the appointment: spot what is missing for each client, request it in a friendly way and follow up, each message as a draft for approval. Setup from %(einr)s, running costs from %(monat)s per month, cancellable at the end of the current billing period. Other building blocks priced by effort, guide price on request."
  },
  "schweiz": {
   "de_quelle": "Treuhandbüros in der Schweiz bearbeiten Mandantendaten nach dem nDSG, oft zusätzlich unter vertraglicher Verschwiegenheit. Für Personendaten gelten bei uns zwei Bedingungen: Vertrag zur Auftragsbearbeitung und Datenminimierung.",
@@ -438,9 +438,9 @@
     "en": "What does automation cost for a fiduciary firm?"
    },
    "antwort": {
-    "fr": "Pour ce secteur, le forfait « Collecte des documents » convient : mise en place dès %(einr)s, exploitation dès %(monat)s par mois (durée minimale de 3 mois, puis résiliable chaque mois). Essai de 4 semaines pour CHF 600, déduit de la mise en place en cas de commande. Pour chaque client, la liste des documents manquants est prête, les demandes et les rappels sont créés comme brouillons à valider. Les autres modules ont un prix selon l'effort ; nous indiquons une estimation sur demande.",
-    "it": "Per questo settore è adatto il pacchetto «Richiesta dei documenti»: configurazione da %(einr)s, esercizio da %(monat)s al mese (durata minima 3 mesi, poi disdicibile ogni mese). Prova di 4 settimane per CHF 600, in caso di incarico computata sulla configurazione. Per ogni cliente è pronto l'elenco dei documenti mancanti, richieste e promemoria nascono come bozza da approvare. Gli altri moduli hanno un prezzo secondo l'impegno; indichiamo un valore indicativo su richiesta.",
-    "en": "For this industry the “Document requests” package fits: setup from %(einr)s, running costs from %(monat)s per month (minimum term 3 months, then cancellable monthly). 4-week trial for CHF 600, credited against the setup if you place an order. For each client the list of missing documents is ready, and requests and reminders are created as drafts for approval. Other building blocks are priced by effort; we give a guide price on request."
+    "fr": "Pour ce secteur, le forfait « Collecte des documents » convient : mise en place dès %(einr)s, exploitation dès %(monat)s par mois (résiliable pour la fin de la période de facturation en cours). Pour chaque client, la liste des documents manquants est prête, les demandes et les rappels sont créés comme brouillons à valider. Les autres modules ont un prix selon l'effort ; nous indiquons une estimation sur demande.",
+    "it": "Per questo settore è adatto il pacchetto «Richiesta dei documenti»: configurazione da %(einr)s, esercizio da %(monat)s al mese (disdicibile per la fine del periodo di fatturazione in corso). Per ogni cliente è pronto l'elenco dei documenti mancanti, richieste e promemoria nascono come bozza da approvare. Gli altri moduli hanno un prezzo secondo l'impegno; indichiamo un valore indicativo su richiesta.",
+    "en": "For this industry the “Document requests” package fits: setup from %(einr)s, running costs from %(monat)s per month (cancellable at the end of the current billing period). For each client the list of missing documents is ready, and requests and reminders are created as drafts for approval. Other building blocks are priced by effort; we give a guide price on request."
    }
   },
   {

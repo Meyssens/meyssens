@@ -841,7 +841,7 @@ for url in neue:
         fehler.append("%s: erster Bildschirm nicht mit genau einem Hauptknopf" % url)
     if held.count('class="bn-s ') != 4 or "Beispiel mit erfundenen Daten" not in held:
         fehler.append("%s: Ablauf im ersten Bildschirm nicht mit 4 Stationen und Beispiel-Hinweis" % url)
-    if not ("Mindestlaufzeit 3 Monate" in held and re.search(r"CHF \d", held)) and \
+    if not ("kündbar auf ende der laufenden abrechnungsperiode" in held.lower() and re.search(r"CHF \d", held)) and \
             not ("Preis nach Aufwand" in held and "kurzantwort" in text and "Preis nach Aufwand" in zwischen(text, '<div class="kurzantwort', "</div>")):
         fehler.append("%s: Paket mit Preis und Laufzeit (oder Preis nach Aufwand ohne Paket) fehlt im ersten Bildschirm" % url)
     # Aufbau 2 (Auftrag Lionel 06.12.2026): «Kurz gesagt» direkt unter dem ersten Bildschirm; Garagen passt Lionel selbst an
@@ -970,16 +970,41 @@ for url, (text, _) in seiten.items():
     for wort in ("Kilometerstand", "Werkstattplan", "Service-Erinnerungen", "CHF 2&#x27;400"):
         if wort in text:
             fehler.append("%s: «%s» noch vorhanden" % (url, wort.replace("&#x27;", "'")))
-if "Mindestlaufzeit 3 Monate" not in seiten["/preise/"][0]:
-    fehler.append("/preise/: Mindestlaufzeit 3 Monate fehlt")
+if "kündbar auf ende der laufenden abrechnungsperiode" not in seiten["/preise/"][0].lower():  # E-103
+    fehler.append("/preise/: Kündigung auf Ende der laufenden Abrechnungsperiode fehlt")
 # Kein Google Analytics, kein Cookie-Banner (06.12.2026: nur Umami, cookielos)
 for url, (text, _) in seiten.items():
     for merkmal in ("googletagmanager", "gtag(", "dataLayer", "cookie-banner", "meyssens_cookie_consent"):
         if merkmal in text:
             fehler.append("%s: «%s» (Google Analytics oder Cookie-Banner) noch vorhanden" % (url, merkmal))
-ds = seiten["/"][0]
-if "keine Einwilligung" not in ds or "Google Analytics" in ds:
-    fehler.append("/: Datenschutzerklärung nicht auf Umami ohne Einwilligung angepasst")
+# E-103 (09.12.2026): kein altes Datenschutz-Fenster mehr; jede Seite verlinkt /datenschutz/, die dort Umami beschreibt
+for url, (text, _) in seiten.items():
+    if "datenschutz-modal" in text:
+        fehler.append("%s: altes Datenschutz-Fenster noch vorhanden" % url)
+    if url != "/datenschutz/" and 'href="/datenschutz/"' not in text:
+        fehler.append("%s: Link auf /datenschutz/ fehlt" % url)
+_ds = (ROOT / "datenschutz" / "index.html").read_text(encoding="utf-8")
+if "Umami" not in _ds or "höchstens 14 Tage" not in _ds:
+    fehler.append("/datenschutz/: Umami oder Aufbewahrung der Webserver-Protokolle fehlt")
+
+# E-103 (Freigabe Lionel 09.12.2026, Restrisiko A1): beanstandete Aussagen dürfen auf main nicht wiederkommen
+E103_VERBOTEN = [
+    (r"KI-Automatisierung|Die KI erkennt|fasst eine KI|Künstliche Intelligenz liest|KI liest Belege|automatisieren mit KI", "KI als vorhandene Leistung (Punkt 1)"),
+    (r"Fristenwache|Fristwächter|Fristen werden überwacht|Fristen melden sich|Pfandrechtsfrist|Download-Fristen überwach|Frist je Gesellschaft berechn|lien deadline|Deadline watch|Surveillance des délais|Sorveglianza dei termini", "Fristenüberwachung (Punkt 2)"),
+    (r"100 ?%</?\w*>? ?Schweiz|Schweizer Hosting|Rückerstattung bei Nichtgefallen|Tage Rückerstattung|Strategie Digitale CH 2026</a></span><span class=\"tech-pill\"|nie an Dritte|entspricht dem Schweizer Datenschutzgesetz|DSGVO-Anforderungen|exigences du RGPD|requisiti del RGPD|GDPR requirements|AVV auf Wunsch|Auftragsverarbeitungsvertrag auf Wunsch|\bEuro\b|\beuros?\b|€|in Deutschland|en Allemagne|in Germania|and Germany", "Gemeinden (Punkt 3)"),
+    (r"Mindestlaufzeit 3|Testlauf \d|durée minimale|durata minima|minimum term|\d-(?:month|week) trial|Essai de \d|Prova di \d|Phase d'essai|Fase di prova|Trial run", "Laufzeit/Testlauf (Punkt 4)"),
+    (r"Firma ist im Handelsregister eingetragen", "Handelsregister (Punkt 5)"),
+]
+_e103 = [(u, t if isinstance(t, str) else t[0]) for u, t in seiten.items()]
+_e103 += [("assets/" + f.name, f.read_text(encoding="utf-8")) for f in sorted((ROOT / "assets").glob("*-sprachen.js"))]
+_e103 += [("llms.txt", (ROOT / "llms.txt").read_text(encoding="utf-8"))]
+for _u, _t in _e103:
+    if _u.startswith(("/ratgeber/", "/artikel/", "/werkzeuge/")):
+        continue  # Ratgeber und Werkzeuge zitieren Gesetz und Währungen, keine Leistungsaussagen
+    for _m, _was in E103_VERBOTEN:
+        _h = re.search(_m, _t)
+        if _h:
+            fehler.append("%s: «%s» (E-103, %s)" % (_u, _h.group(0), _was))
 
 # Kein «Pilot», «gratis», «kostenlos» (auch FR/IT/EN) im sichtbaren Text, Titel, Beschreibung, JSON-LD, alt-Texten,
 # Übersetzungen und llms.txt (Regel Lionel 07.12.2026). Interne Namen (Klassen, Schlüssel, URLs) zählen nicht.

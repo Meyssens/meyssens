@@ -1,7 +1,7 @@
 /* Erzeugt von build.py aus branchen_neu.json (immobilienverwaltungen), nicht von Hand ändern. Deutsch steht im HTML. */
 window.BN_SPRACHEN = {
 "en": {
-"anf.einw": "I agree that Meyssens processes my details to handle this enquiry. More in the <a href=\"#datenschutz\" onclick=\"document.getElementById('datenschutz-modal').style.display='flex'\">privacy policy</a> (in German).",
+"anf.einw": "I agree that Meyssens processes my details to handle this enquiry. More in the <a href=\"/datenschutz/\">privacy policy</a> (in German).",
 "anf.email": "E-mail",
 "anf.name": "Name",
 "anf.org": "Management firm",
@@ -29,7 +29,7 @@ window.BN_SPRACHEN = {
 "b.krumen.start": "Home",
 "b.langtext.hinweis": "Explained in detail, content checked on 25.10.2026. Sources further down. This text is only available in German.",
 "b.langtext.label": "Background",
-"b.laufzeit": "Minimum term 3 months, then cancellable monthly.",
+"b.laufzeit": "Cancellable at the end of the current billing period.",
 "b.leiste.aufwand": "Priced by effort",
 "b.mwst": "All prices in CHF. Final prices: Meyssens is not registered for VAT, no VAT is charged. If Meyssens becomes liable for VAT, prices will be invoiced plus statutory VAT.",
 "b.nutzen.label": "What you get",
@@ -100,7 +100,7 @@ window.BN_SPRACHEN = {
 "bn.k3.t": "The decisions stay with you",
 "bn.k3.x": "Every reply only goes out once you approve it. You decide who gets the flat; nobody is rejected automatically. Terminations stay on the official form.",
 "bn.ka": "With Meyssens, a property management firm can digitise damage reports with triage, viewing appointments and a digital handover report, and have e-mails prepared as draft replies; the management firm decides who gets a flat and who is awarded a job. Terminations are explicitly not a case for automation: they require the official form and a handwritten signature, otherwise they are void (Art. 266l and 266o CO).",
-"bn.ka.preis": "Suitable package “Enquiries”, as an addition to your specialist software: a reply within minutes, booking by prospects themselves and follow-up on open enquiries, each as a draft for approval. Setup from CHF 4'500, running costs from CHF 390 per month, minimum term 3 months, then cancellable monthly. Other building blocks priced by effort, guide price on request.",
+"bn.ka.preis": "Suitable package “Enquiries”, as an addition to your specialist software: a reply within minutes, booking by prospects themselves and follow-up on open enquiries, each as a draft for approval. Setup from CHF 4'500, running costs from CHF 390 per month, cancellable at the end of the current billing period. Other building blocks priced by effort, guide price on request.",
 "bn.l1.t": "Collect enquiries",
 "bn.l1.x": "Enquiries from tenants and prospects, from the form and inbox, in one place and sorted by topic.",
 "bn.l2.t": "Reply within minutes",
@@ -137,7 +137,7 @@ window.BN_SPRACHEN = {
 "q.waehlen": "Please choose"
 },
 "fr": {
-"anf.einw": "J'accepte que Meyssens traite mes données pour répondre à cette demande. Plus d'informations dans la <a href=\"#datenschutz\" onclick=\"document.getElementById('datenschutz-modal').style.display='flex'\">déclaration de protection des données</a> (en allemand).",
+"anf.einw": "J'accepte que Meyssens traite mes données pour répondre à cette demande. Plus d'informations dans la <a href=\"/datenschutz/\">déclaration de protection des données</a> (en allemand).",
 "anf.email": "E-mail",
 "anf.name": "Nom",
 "anf.org": "Gérance",
@@ -165,7 +165,7 @@ window.BN_SPRACHEN = {
 "b.krumen.start": "Accueil",
 "b.langtext.hinweis": "Explications détaillées, contenu vérifié le 25.10.2026. Sources plus bas. Ce texte n'existe qu'en allemand.",
 "b.langtext.label": "Contexte",
-"b.laufzeit": "Durée minimale de 3 mois, puis résiliable chaque mois.",
+"b.laufzeit": "Résiliable pour la fin de la période de facturation en cours.",
 "b.leiste.aufwand": "Prix selon l'effort",
 "b.mwst": "Tous les prix en CHF. Prix finaux : Meyssens n'est pas assujetti à la TVA, aucune TVA n'est facturée. Si Meyssens devient assujetti à la TVA, les prix seront facturés TVA légale en sus.",
 "b.nutzen.label": "Ce que vous y gagnez",
@@ -236,7 +236,7 @@ window.BN_SPRACHEN = {
 "bn.k3.t": "Les décisions restent les vôtres",
 "bn.k3.x": "Chaque réponse ne part qu'après votre validation. C'est vous qui décidez qui obtient le logement, personne n'est refusé automatiquement. Les résiliations restent sur la formule officielle.",
 "bn.ka": "Avec Meyssens, une gérance immobilière peut numériser les annonces de dégâts avec triage, les rendez-vous de visite et un procès-verbal de remise numérique, et faire préparer les e-mails sous forme de projets de réponse ; c'est la gérance qui décide qui obtient un logement et qui reçoit un mandat. Les résiliations ne sont expressément pas un cas d'automatisation : elles exigent la formule officielle et une signature manuscrite, faute de quoi elles sont nulles (art. 266l et 266o CO).",
-"bn.ka.preis": "Forfait adapté « Demandes », en complément de votre logiciel métier : réponse en quelques minutes, prise de rendez-vous par les intéressés eux-mêmes et relance des demandes en suspens, à chaque fois sous forme de brouillon à valider. Mise en place dès CHF 4'500, exploitation dès CHF 390 par mois, durée minimale de 3 mois, puis résiliable chaque mois. Autres modules selon l'effort, estimation sur demande.",
+"bn.ka.preis": "Forfait adapté « Demandes », en complément de votre logiciel métier : réponse en quelques minutes, prise de rendez-vous par les intéressés eux-mêmes et relance des demandes en suspens, à chaque fois sous forme de brouillon à valider. Mise en place dès CHF 4'500, exploitation dès CHF 390 par mois, résiliable pour la fin de la période de facturation en cours. Autres modules selon l'effort, estimation sur demande.",
 "bn.l1.t": "Regrouper les demandes",
 "bn.l1.x": "Les demandes de locataires et d'intéressés, du formulaire et de la boîte mail, au même endroit et triées par thème.",
 "bn.l2.t": "Réponse en quelques minutes",
@@ -273,7 +273,7 @@ window.BN_SPRACHEN = {
 "q.waehlen": "Veuillez choisir"
 },
 "it": {
-"anf.einw": "Accetto che Meyssens tratti i miei dati per evadere questa richiesta. Maggiori informazioni nella <a href=\"#datenschutz\" onclick=\"document.getElementById('datenschutz-modal').style.display='flex'\">dichiarazione sulla protezione dei dati</a> (in tedesco).",
+"anf.einw": "Accetto che Meyssens tratti i miei dati per evadere questa richiesta. Maggiori informazioni nella <a href=\"/datenschutz/\">dichiarazione sulla protezione dei dati</a> (in tedesco).",
 "anf.email": "E-mail",
 "anf.name": "Nome",
 "anf.org": "Amministrazione",
@@ -301,7 +301,7 @@ window.BN_SPRACHEN = {
 "b.krumen.start": "Pagina iniziale",
 "b.langtext.hinweis": "Spiegazione dettagliata, contenuto verificato il 25.10.2026. Fonti più in basso. Questo testo esiste solo in tedesco.",
 "b.langtext.label": "Contesto",
-"b.laufzeit": "Durata minima 3 mesi, poi disdicibile ogni mese.",
+"b.laufzeit": "Disdicibile per la fine del periodo di fatturazione in corso.",
 "b.leiste.aufwand": "Prezzo secondo l'impegno",
 "b.mwst": "Tutti i prezzi in CHF. Prezzi finali: Meyssens non è assoggettata all'IVA, non viene addebitata alcuna IVA. Se Meyssens diventa assoggettata all'IVA, i prezzi saranno fatturati con l'aggiunta dell'IVA legale.",
 "b.nutzen.label": "Cosa ci guadagna",
@@ -372,7 +372,7 @@ window.BN_SPRACHEN = {
 "bn.k3.t": "Le decisioni restano a Lei",
 "bn.k3.x": "Ogni risposta parte solo dopo la sua approvazione. Chi ottiene l'appartamento lo decide Lei, nessuno viene escluso automaticamente. Le disdette restano sul modulo ufficiale.",
 "bn.ka": "Con Meyssens un'amministrazione immobiliare può digitalizzare le segnalazioni di danni con triage, gli appuntamenti per le visite e un verbale di consegna digitale, e far preparare le e-mail come bozze di risposta; chi ottiene un appartamento e chi riceve un incarico lo decide l'amministrazione. Le disdette non sono espressamente un caso per l'automazione: richiedono il modulo ufficiale e una firma autografa, altrimenti sono nulle (art. 266l e 266o CO).",
-"bn.ka.preis": "Pacchetto adatto «Richieste», a complemento del suo software specialistico: risposta in pochi minuti, prenotazione dell'appuntamento da parte degli interessati stessi e sollecito delle richieste aperte, sempre come bozza da approvare. Configurazione da CHF 4'500, esercizio da CHF 390 al mese, durata minima 3 mesi, poi disdicibile ogni mese. Altri moduli secondo l'impegno, valore indicativo su richiesta.",
+"bn.ka.preis": "Pacchetto adatto «Richieste», a complemento del suo software specialistico: risposta in pochi minuti, prenotazione dell'appuntamento da parte degli interessati stessi e sollecito delle richieste aperte, sempre come bozza da approvare. Configurazione da CHF 4'500, esercizio da CHF 390 al mese, disdicibile per la fine del periodo di fatturazione in corso. Altri moduli secondo l'impegno, valore indicativo su richiesta.",
 "bn.l1.t": "Raccogliere le richieste",
 "bn.l1.x": "Le richieste di inquilini e interessati, dal modulo e dalla casella e-mail, in un unico posto e ordinate per tema.",
 "bn.l2.t": "Risposta in pochi minuti",
