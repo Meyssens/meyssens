@@ -1637,3 +1637,19 @@ html:not(.js) [data-abstimmen],html:not(.js) [data-markieren]{display:none}
 .gp-klein{font-size:.82rem}
 .pilot-karte .start-marke{margin:0 0 .6rem}
 .pilot-karte .pk-knopf{margin-top:.75rem}
+
+/* Startseite: Kontakt-Abschnitt hell wie die übrigen Abschnitte (Lionel 09.12.2026), Karte im Stil der Ablauf-Karten */
+.st-kontakt-raster{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(1.5rem,4vw,3.5rem);align-items:center}
+.st-kontakt-text h2{margin:0 0 1rem}
+.st-kontakt-text p{margin:0;max-width:34em;font-size:1.05rem;line-height:1.65;color:var(--ink2)}
+.st-kontakt .held-knoepfe{margin-top:1.75rem;justify-content:flex-start}
+.stil.start .st-kontakt .btn-s{background:#fff;color:var(--blue);border:1.5px solid var(--blue);font-weight:500}
+.stil.start .st-kontakt .btn-s:hover{background:var(--blue-hell);color:var(--blue-h);border-color:var(--blue-h)}
+.st-kontakt-karte{padding:1.5rem 1.5rem 1.6rem}
+.stil .st-kontakt-karte h3{margin:0 0 1rem}
+.st-kontakt-liste{list-style:none;margin:0;padding:0;display:grid;gap:.85rem}
+.st-kontakt-liste li{display:flex;align-items:center;gap:.85rem;font-size:.95rem;line-height:1.5;color:var(--ink2)}
+.st-kontakt-liste .st-ic{flex:none;width:40px;height:40px;margin:0}
+.st-kontakt-liste a{color:var(--blue);font-weight:500;text-decoration:underline;text-underline-offset:3px}
+.st-kontakt-liste a:hover{color:var(--blue-h)}
+@media(max-width:800px){.st-kontakt-raster{grid-template-columns:1fr}.st-kontakt .held-knoepfe .btn-p,.st-kontakt .held-knoepfe .btn-s{flex:1 1 220px;justify-content:center}}

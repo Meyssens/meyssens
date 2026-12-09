@@ -85,11 +85,12 @@ const I18N = {
     "k.fitness-sport.s2": "Attribuer le code tarifaire, demander les données manquantes par lien, créer le justificatif au format XML 5.0",
     "k.fitness-sport.s3": "Justificatif en PDF et XML pour vos membres",
     "s.v.label": "Confiance", "s.v.titel": "Un accompagnement personnel, des données protégées",
-    "s.v1.titel": "Un interlocuteur direct", "s.v1.text": "Entreprise suisse basée à Gelterkinden. Vous parlez directement avec Lionel Nickelsen.",
+    "s.v1.titel": "Un interlocuteur direct", "s.v1.text": "Entreprise suisse basée à Gelterkinden. Vous avez un interlocuteur personnel.",
     "s.v2.titel": "Minimisation des données", "s.v2.text": "Nous ne traitons que les données nécessaires au processus. Vous pouvez exporter vos données à tout moment.",
     "s.v3.titel": "Protection des données selon le droit suisse", "s.v3.text": "Contrat de sous-traitance (AVV) dans chaque commande.",
     "s.v4.titel": "Minimisation des données", "s.v4.text": "Nous ne traitons que les données dont le processus a vraiment besoin.",
     "s.v5.titel": "Résiliable chaque mois", "s.v5.text": "L'abonnement mensuel est résiliable pour la fin de la période payée, l'abonnement annuel pour la fin de l'année de facturation en cours. Pour les communes : abonnement annuel selon le nombre d'habitants, résiliable pour la fin de l'année de facturation en cours.",
+    "s.kontakt.label": "Contact", "s.kontakt.karte": "Comment nous joindre", "s.kontakt.antwort": "Réponse en règle générale dans un délai d'un jour ouvrable", "s.kontakt.sitz": "Entreprise suisse dont le siège est à Gelterkinden",
     "s.formular": "Formulaire de contact", "s.ende.titel": "Parlons de votre projet.", "s.ende.text": "Écrivez-nous par e-mail ou via le formulaire de contact. Vous recevrez une réponse en règle générale dans un délai d'un jour ouvrable. Entretiens par vidéo ou téléphone, sur rendez-vous."
   },
   it: {
@@ -167,11 +168,12 @@ const I18N = {
     "k.fitness-sport.s2": "Attribuire il codice tariffale, chiedere i dati mancanti tramite link, creare il giustificativo in formato XML 5.0",
     "k.fitness-sport.s3": "Giustificativo in PDF e XML per i vostri membri",
     "s.v.label": "Fiducia", "s.v.titel": "Accompagnamento personale, dati protetti",
-    "s.v1.titel": "Un referente diretto", "s.v1.text": "Impresa svizzera con sede a Gelterkinden. Parlate direttamente con Lionel Nickelsen.",
+    "s.v1.titel": "Un referente diretto", "s.v1.text": "Impresa svizzera con sede a Gelterkinden. Avete un referente personale.",
     "s.v2.titel": "Minimizzazione dei dati", "s.v2.text": "Trattiamo solo i dati necessari al processo. Lei può esportare i suoi dati in qualsiasi momento.",
     "s.v3.titel": "Protezione dei dati secondo il diritto svizzero", "s.v3.text": "Accordo sul trattamento dei dati (AVV) in ogni ordinazione.",
     "s.v4.titel": "Minimizzazione dei dati", "s.v4.text": "Trattiamo solo i dati di cui il processo ha davvero bisogno.",
     "s.v5.titel": "Disdicibile ogni mese", "s.v5.text": "L'abbonamento mensile è disdicibile alla fine del periodo pagato, quello annuale alla fine dell'anno di fatturazione in corso. Per i comuni: abbonamento annuale secondo il numero di abitanti, disdicibile alla fine dell'anno di fatturazione in corso.",
+    "s.kontakt.label": "Contatto", "s.kontakt.karte": "Come raggiungerci", "s.kontakt.antwort": "Risposta di regola entro 1 giorno lavorativo", "s.kontakt.sitz": "Azienda svizzera con sede a Gelterkinden",
     "s.formular": "Modulo di contatto", "s.ende.titel": "Parliamo del vostro progetto.", "s.ende.text": "Scriveteci per e-mail o tramite il modulo di contatto. Riceverete una risposta di regola entro 1 giorno lavorativo. Colloqui in video o per telefono, su appuntamento."
   },
   en: {
@@ -249,11 +251,12 @@ const I18N = {
     "k.fitness-sport.s2": "Assign the tariff code, request missing details via a link, create the receipt in XML 5.0 format",
     "k.fitness-sport.s3": "Receipt as PDF and XML for your members",
     "s.v.label": "Trust", "s.v.titel": "Personal support, protected data",
-    "s.v1.titel": "A direct contact", "s.v1.text": "Swiss company based in Gelterkinden. You speak directly with Lionel Nickelsen.",
+    "s.v1.titel": "A direct contact", "s.v1.text": "Swiss company based in Gelterkinden. You have a personal point of contact.",
     "s.v2.titel": "Data minimisation", "s.v2.text": "We process only the data the workflow needs. You can export your data at any time.",
     "s.v3.titel": "Data protection under Swiss law", "s.v3.text": "Data processing agreement (AVV) in every order.",
     "s.v4.titel": "Data minimisation", "s.v4.text": "We only process the data the process really needs.",
     "s.v5.titel": "Cancellable monthly", "s.v5.text": "The monthly subscription can be cancelled at the end of the paid period, the annual subscription at the end of the current billing year. For municipalities: annual subscription by population, cancellable at the end of the current billing year.",
+    "s.kontakt.label": "Contact", "s.kontakt.karte": "How to reach us", "s.kontakt.antwort": "Reply usually within 1 working day", "s.kontakt.sitz": "Swiss company based in Gelterkinden",
     "s.formular": "Contact form", "s.ende.titel": "Let's talk about your project.", "s.ende.text": "Write to us by e-mail or through the contact form. You will receive a reply usually within 1 working day. Video or phone calls by appointment."
   }
 };
