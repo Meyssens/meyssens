@@ -39,3 +39,66 @@
 .konf .knopf:hover{background:var(--blue-h,#0044aa)}
 .konf .knopf[aria-disabled="true"]{background:#c9d2de;color:#1f2937;pointer-events:none}
 @media(max-width:480px){.konf fieldset{padding:.6rem .75rem .85rem}.konf .knopf{width:100%;justify-content:center}}
+
+/* E-123: Bestellung in 4 Schritten (Schritte 1–2 hier, 3–4 auf app.meyssens.ch/start, gleiche Klassen wie die App).
+   Fläche var(--surface), weisse Karten (16px, --shadow-sm), Knöpfe wie .btn-p/.btn-s, 375 px ohne seitliches Scrollen. */
+#konfigurieren{background:var(--surface,#f6f9fc)}
+.konf{max-width:1120px}
+.schritte{margin:0 0 1.5rem}
+.schritte-text{margin:0 0 .6rem;font-size:.9rem;font-weight:600;color:var(--ink2)}
+.schritte ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.5rem;counter-reset:none}
+.schritte li{position:relative;padding-top:.7rem;font-size:.88rem;line-height:1.35;color:var(--ink3)}
+.schritte li::before{content:"";position:absolute;top:0;left:0;right:0;height:5px;border-radius:3px;background:#dfe5ee}
+.schritte li.fertig::before,.schritte li.aktiv::before{background:var(--blue)}
+.schritte li.aktiv{color:var(--ink);font-weight:600}
+.schritte li.fertig{color:var(--ink2)}
+.schritte-nr{display:inline-flex;align-items:center;justify-content:center;width:1.5rem;height:1.5rem;margin-right:.25rem;border-radius:50%;
+  font-size:.8rem;font-weight:700;background:#e6ebf3;color:var(--ink2)}
+.schritte li.aktiv .schritte-nr,.schritte li.fertig .schritte-nr{background:var(--blue);color:#fff}
+.schritte-knopf{display:inline;padding:0;margin:0;border:0;background:none;font:inherit;color:var(--blue);text-align:left;cursor:pointer;
+  text-decoration:underline;text-underline-offset:3px;min-height:24px}
+.schritte-knopf:hover{color:var(--blue-h,#0044aa)}
+.schritt-meldung{margin:0 0 1rem;padding:.75rem 1rem;border-radius:12px;background:#fdecec;border:1px solid #f3c2c2}
+.schritt-meldung:empty{display:none}
+.feld-fehler{margin:.3rem 0 .4rem;font-size:.92rem}
+.konf input[aria-invalid="true"]{border-color:#a4161a;box-shadow:0 0 0 1px #a4161a}
+.bestell-raster{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);gap:clamp(1rem,3vw,2rem);align-items:start}
+.bestell-inhalt>.schritt{background:#fff;border-radius:var(--r-lg,16px);box-shadow:var(--shadow-sm);border:1px solid var(--surface3,#e6ebf3);padding:clamp(1rem,3vw,1.75rem)}
+.konf .schritt-titel{margin:0 0 1rem;font-size:clamp(1.35rem,2.6vw,1.75rem)}
+.konf .schritt-titel:focus{outline:none}
+.konf h3{font-family:'Inter Titel','Inter Titel Ersatz',sans-serif;font-weight:800;font-size:1.15rem;letter-spacing:-.02em;margin:1.5rem 0 .6rem;color:var(--ink)}
+.zusammenfassung{position:sticky;top:94px}  /* Kopfzeile (bis 78 px) + 16 px */
+.konf .zusammenfassung .total{margin-top:0}
+.einrichtung-wahl{border:0!important;padding:0!important;margin:0!important;background:none!important;display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+.konf .wahlkarte{display:flex;align-items:flex-start;gap:.75rem;margin:0;padding:1.1rem 1.2rem;border:1.5px solid var(--surface3,#e6ebf3);border-radius:var(--r-lg,16px);
+  background:#fff;box-shadow:var(--shadow-sm);cursor:pointer;font-weight:400}
+.konf .wahlkarte:has(input:checked){border-color:var(--blue);background:var(--blue-hell,#e8f0fc)}
+.wahlkarte-text{display:flex;flex-direction:column;gap:.25rem}
+.wahlkarte-text strong{font-size:1.05rem;color:var(--ink)}
+.wahlkarte-preis{font-weight:600;color:var(--blue-dunkel,#00337f)}
+.wahlkarte-preis:empty{display:none}
+.knopfleiste{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:.75rem;margin-top:1.5rem}
+.knopfleiste .btn-p,.knopfleiste .btn-s{border-radius:999px;min-height:44px;font:inherit;font-weight:500;cursor:pointer;justify-content:center}
+.knopfleiste .btn-p{border:0}
+.knopfleiste .btn-s{background:#fff;color:var(--blue);border:1.5px solid var(--blue)}
+.knopfleiste .btn-s:hover{background:var(--blue-hell,#e8f0fc)}
+.knopfleiste .btn-s[hidden]{display:none}
+@media(max-width:860px){
+  .bestell-raster{grid-template-columns:minmax(0,1fr)}
+  .zusammenfassung{position:static}
+}
+@media(max-width:560px){
+  .schritte ol{gap:.3rem}
+  .schritte-name{display:block;font-size:.78rem;margin-top:.2rem;overflow-wrap:anywhere}
+  .schritte-nr{margin-right:0}
+  .knopfleiste{flex-direction:column-reverse}
+  .knopfleiste .btn-p,.knopfleiste .btn-s{width:100%}
+}
+.konf .zusammenfassung table{min-width:0;width:100%;table-layout:auto}
+.konf td.zahl strong{display:inline;font:inherit;font-weight:700;letter-spacing:normal;color:inherit}  /* globale Kennzahl-Regel .zahl strong (stil.css) nicht in der Preistabelle */
+.konf .zusammenfassung td.zahl{padding-left:.75rem}
+.konf .schritt[hidden],.konf [hidden]{display:none!important}
+.konf section#teil-unternehmen,.konf section#teil-gemeinde{padding-left:0;padding-right:0}
+.konf .zusammenfassung section.total{padding:1rem 1.2rem 1.2rem}
+.konf .konf-mwst{margin-top:1.5rem}
+.konf section#teil-unternehmen,.konf section#teil-gemeinde{padding-top:0;padding-bottom:0;margin:0}
