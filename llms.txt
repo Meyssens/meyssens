@@ -22,10 +22,6 @@ Preise (Katalog 2026-12-09.1, Alle Preise in CHF. Endpreise: Meyssens ist nicht 
 - [Baustein Wartung und Service](https://meyssens.ch/wartung-service/): Erinnerung an Wartung und Service mit Terminvorschlag: jede Nachricht als Entwurf zur Freigabe.
 - [Baustein Unterlagen einfordern](https://meyssens.ch/unterlagen-einfordern/): Fehlende Unterlagen pro Mandant erkennen, freundlich anfordern und nachfassen, bis das Dossier vollständig ist.
 - [Baustein Offerten nachfassen](https://meyssens.ch/offerten-nachfassen/): Offene Offerten im Blick behalten und freundlich nachfragen, höchstens zweimal.
-- [Auftragserfassung](https://meyssens.ch/auftragserfassung/): Die Auftragserfassung liest Bestellungen aus E-Mails und PDF, gleicht sie mit Ihren Stammdaten ab und übergibt sie nach Freigabe durch Ihr Team als Verkaufsauftrag an Abacus (REST-Schnittstelle) oder als CSV an Ihr ERP. Unklares wird markiert, nichts wird geraten. Heute ist sie ein Prototyp, erprobt mit erfundenen Bestellungen.
-- [Bestellungen automatisch erfassen](https://meyssens.ch/auftragserfassung/bestellungen-automatisch-erfassen/): Bestellungen per E-Mail und PDF automatisch erfassen: Ablauf in vier Schritten, typische Fehlerquellen und ein Beispiel. Jetzt lesen.
-- [Aufträge an Abacus übergeben](https://meyssens.ch/auftragserfassung/abacus-auftraege-importieren/): Verkaufsaufträge über die Abacus-Schnittstelle (REST) anlegen: Lizenz «Abacus API», Freigabe, Einheiten, Doppelversand. Jetzt lesen.
-- [Kosten der manuellen Erfassung](https://meyssens.ch/auftragserfassung/kosten-manuelle-auftragserfassung/): Was kostet die manuelle Auftragserfassung? Rechenweg mit Ihren eigenen Zahlen, versteckte Kosten und wie Sie messen. Jetzt lesen.
 
 ## Branchen
 

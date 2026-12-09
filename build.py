@@ -2866,7 +2866,7 @@ def entwurf_auftragserfassung(gemeinsam, vorlage_loesung):
     werte = dict(gemeinsam, **kopf, **{
         "titel": html.escape(a["titel"]), "beschreibung": html.escape(a["beschreibung"]), "url": url,
         "seo_kopf": ae_robots() + seo_kopf(url),
-        "chip": "Entwurf · Auftragserfassung" if not PK.AE_SCHALTER["index"] else "Grosshandel und Industrie", "h1": h1_html(a["h1"]), "lead": html.escape(a["lead"]), "thema": html.escape(a["thema"]),
+        "chip": "Grosshandel und Industrie", "h1": h1_html(a["h1"]), "lead": html.escape(a["lead"]), "thema": html.escape(a["thema"]),
         "haupt_knopf": "Anfrage senden", "zweit_url": "#vorher-nachher", "zweit_text": "Vorher und nachher",
         "kurzantwort": geo_kasten(a["kurzantwort"], geo_preis("auftragserfassung"), PK.AE_STAND),
         "inhalt": ae_inhalt(a), "ablauf_kopf": PAKET_KOPF, "kontakt_titel": "Auftragserfassung: Anfrage senden",

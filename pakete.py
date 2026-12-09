@@ -234,7 +234,7 @@ KATALOG_PAKETE = [q for q in PAKETE if q["katalog"]]
 # Schalter: «verlinkt» zeigt Hinweisstreifen auf /unternehmen/, /automatisierung/ und /preise/ (nur im Entwurfs-Branch an);
 # «index» hebt noindex auf und nimmt Seite und Unterseiten in die Sitemap auf. Erst auf Lionels Wort auf True setzen,
 # und den Branch nur zusammen mit «index»: True veröffentlichen, sonst verlinken Live-Seiten auf noindex-Seiten.
-AE_SCHALTER = {"verlinkt": False, "index": True}  # 06.12.2026: bleibt online, nicht prominent beworben
+AE_SCHALTER = {"verlinkt": False, "index": False}  # 09.12.2026 (Lionel): online, aber noindex, nicht in Sitemap und llms.txt
 AE_STAND = "2026-12-05"
 AE_STREIFEN = ("Grosshandel und Industrie:", "Bestellungen aus E-Mail und PDF automatisch erfassen und nach Freigabe an Abacus (REST-Schnittstelle; die Lizenz «Abacus API» mit laufenden Kosten kaufen Sie über Ihren Vertriebspartner, die Lizenzkosten nennt Abacus, nicht wir) oder als CSV übergeben.",
                "Zur Auftragserfassung")
