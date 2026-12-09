@@ -990,7 +990,7 @@ if "Umami" not in _ds or "höchstens 14 Tage" not in _ds:
 # E-103 (Freigabe Lionel 09.12.2026, Restrisiko A1): beanstandete Aussagen dürfen auf main nicht wiederkommen
 E103_VERBOTEN = [
     (r"KI-Automatisierung|Die KI erkennt|fasst eine KI|Künstliche Intelligenz liest|KI liest Belege|automatisieren mit KI", "KI als vorhandene Leistung (Punkt 1)"),
-    (r"Fristenwache|Fristwächter|Fristen werden überwacht|Fristen melden sich|Pfandrechtsfrist|Download-Fristen überwach|Frist je Gesellschaft berechn|lien deadline|Deadline watch|Surveillance des délais|Sorveglianza dei termini", "Fristenüberwachung (Punkt 2)"),
+    (r"Fristenwache|Fristwächter|Fristen werden überwacht|Fristen melden sich|Fristen überwachen|Pfandrechtsfrist|Download-Fristen überwach|Frist je Gesellschaft berechn|lien deadline|Deadline watch|Surveillance des délais|Sorveglianza dei termini", "Fristenüberwachung (Punkt 2)"),
     (r"100 ?%</?\w*>? ?Schweiz|Schweizer Hosting|Rückerstattung bei Nichtgefallen|Tage Rückerstattung|Strategie Digitale CH 2026</a></span><span class=\"tech-pill\"|nie an Dritte|entspricht dem Schweizer Datenschutzgesetz|DSGVO-Anforderungen|exigences du RGPD|requisiti del RGPD|GDPR requirements|AVV auf Wunsch|Auftragsverarbeitungsvertrag auf Wunsch|\bEuro\b|\beuros?\b|€|in Deutschland|en Allemagne|in Germania|and Germany", "Gemeinden (Punkt 3)"),
     (r"Mindestlaufzeit 3|Testlauf \d|durée minimale|durata minima|minimum term|\d-(?:month|week) trial|Essai de \d|Prova di \d|Phase d'essai|Fase di prova|Trial run", "Laufzeit/Testlauf (Punkt 4)"),
     (r"Firma ist im Handelsregister eingetragen", "Handelsregister (Punkt 5)"),
