@@ -15,7 +15,7 @@ const I18N = {
     "ka.titel": "En bref",
     "ka.text": "Meyssens propose aux communes une plateforme de participation citoyenne numérique en abonnement annuel selon le nombre d'habitants, et aux entreprises des modules en abonnement mensuel qui préparent le travail de bureau répétitif sous forme de brouillons, par exemple les rappels de paiement, les demandes, l'entretien et le service ou l'assistant e-mail. Ce qui quitte l'entreprise, c'est vous qui le validez.",
     "ka.preis.label": "Ce que coûte Meyssens :",
-    "ka.preis": "Communes dès CHF 1'900 par an selon le nombre d'habitants, résiliable pour la fin de la période de facturation en cours (année) ; entreprises dès CHF 79 par mois et par module, résiliable chaque mois. Sans frais de mise en place.",
+    "ka.preis": "Communes dès CHF 1'900 par an selon le nombre d'habitants, résiliable pour la fin de l'année de facturation en cours ; entreprises dès CHF 79 par mois et par module, résiliable chaque mois. Sans frais de mise en place.",
     "ka.stand.label": "Dernière mise à jour le",
     /* auto:kurz:ende */
     "nav.gemeinden": "Pour les communes", "nav.unternehmen": "Pour les entreprises", "nav.ueberuns": "À propos", "nav.pakete": "Forfaits", "s.u.pakete": "Modules avec prix mensuels",
@@ -54,7 +54,7 @@ const I18N = {
     "s.u.knopf": "Voir des exemples", "s.u.mehr": "Tout pour les entreprises",
     "s.ablauf.label": "Déroulement", "s.ablauf.titel": "Comment ça se passe",
     "s.schritt1.titel": "Entretien", "s.schritt1.text": "Vous décrivez votre besoin par e-mail ou par chat ; vidéo ou téléphone dès le 5 janvier 2027.",
-    "s.schritt2.titel": "Abonnement mensuel", "s.schritt2.text": "Vous choisissez les modules en abonnement mensuel ; les prix mensuels sont publiés sur la page des prix. Résiliable chaque mois, ou paiement annuel : 12 mois au prix de 10. Les communes paient un prix annuel selon le nombre d'habitants, résiliable pour la fin de la période de facturation en cours (année).",
+    "s.schritt2.titel": "Abonnement mensuel", "s.schritt2.text": "Vous choisissez les modules en abonnement mensuel ; les prix mensuels sont publiés sur la page des prix. Résiliable chaque mois, ou paiement annuel : 12 mois au prix de 10. Les communes paient un prix annuel selon le nombre d'habitants, résiliable pour la fin de l'année de facturation en cours.",
     "s.schritt3.titel": "Mise en œuvre et exploitation", "s.schritt3.text": "Vous configurez vous-même, guidé pas à pas, ou commandez « Mise en place par nos soins » à prix fixe. Nous assurons l'exploitation personnellement, dès le premier entretien.",
     "s.bsp.label": "Exemples", "s.bsp.titel": "À quoi ça ressemble",
     "s.bsp.g.titel": "Sondage sur carte : vos lieux en ville",
@@ -88,7 +88,7 @@ const I18N = {
     "s.v2.titel": "Minimisation des données", "s.v2.text": "Nous ne traitons que les données nécessaires au processus. Vous pouvez exporter vos données à tout moment.",
     "s.v3.titel": "Protection des données selon le droit suisse", "s.v3.text": "Contrat de sous-traitance (AVV) dans chaque commande.",
     "s.v4.titel": "Minimisation des données", "s.v4.text": "Nous ne traitons que les données dont le processus a vraiment besoin.",
-    "s.v5.titel": "Résiliable chaque mois", "s.v5.text": "L'abonnement mensuel est résiliable pour la fin de la période payée, l'abonnement annuel pour la fin de la période de facturation en cours (année). Pour les communes : abonnement annuel selon le nombre d'habitants, résiliable pour la fin de la période de facturation en cours (année).",
+    "s.v5.titel": "Résiliable chaque mois", "s.v5.text": "L'abonnement mensuel est résiliable pour la fin de la période payée, l'abonnement annuel pour la fin de l'année de facturation en cours. Pour les communes : abonnement annuel selon le nombre d'habitants, résiliable pour la fin de l'année de facturation en cours.",
     "s.formular": "Formulaire de contact", "s.ende.titel": "Parlons de votre projet.", "s.ende.text": "Écrivez-nous par e-mail ou via le formulaire de contact. Vous recevrez une réponse en règle générale dans un délai d'un jour ouvrable. Entretiens par vidéo ou téléphone dès le 5 janvier 2027, sur rendez-vous."
   },
   it: {
@@ -96,7 +96,7 @@ const I18N = {
     "ka.titel": "In breve",
     "ka.text": "Meyssens offre ai comuni una piattaforma di partecipazione digitale in abbonamento annuale secondo il numero di abitanti e alle aziende moduli in abbonamento mensile che preparano come bozza il lavoro d'ufficio ricorrente, per esempio solleciti, richieste, manutenzione e assistenza o l'assistente e-mail. Ciò che lascia l'azienda lo approva Lei.",
     "ka.preis.label": "Quanto costa Meyssens:",
-    "ka.preis": "Comuni da CHF 1'900 all'anno secondo il numero di abitanti, disdicibile alla fine del periodo di fatturazione in corso (anno); aziende da CHF 79 al mese per modulo, disdicibile ogni mese. Senza costi di configurazione.",
+    "ka.preis": "Comuni da CHF 1'900 all'anno secondo il numero di abitanti, disdicibile alla fine dell'anno di fatturazione in corso; aziende da CHF 79 al mese per modulo, disdicibile ogni mese. Senza costi di configurazione.",
     "ka.stand.label": "Ultimo aggiornamento il",
     /* auto:kurz:ende */
     "nav.gemeinden": "Per i comuni", "nav.unternehmen": "Per le aziende", "nav.ueberuns": "Chi siamo", "nav.pakete": "Pacchetti", "s.u.pakete": "Moduli con prezzi mensili",
@@ -135,7 +135,7 @@ const I18N = {
     "s.u.knopf": "Vedere gli esempi", "s.u.mehr": "Tutto per le aziende",
     "s.ablauf.label": "Procedura", "s.ablauf.titel": "Come funziona",
     "s.schritt1.titel": "Colloquio", "s.schritt1.text": "Ci descrivete la vostra esigenza per e-mail o chat; video o telefono dal 5 gennaio 2027.",
-    "s.schritt2.titel": "Abbonamento mensile", "s.schritt2.text": "Lei sceglie i moduli in abbonamento mensile; i prezzi mensili sono pubblicati nella pagina dei prezzi. Disdicibile ogni mese, oppure pagamento annuale: 12 mesi al prezzo di 10. I comuni pagano un prezzo annuale secondo il numero di abitanti, disdicibile alla fine del periodo di fatturazione in corso (anno).",
+    "s.schritt2.titel": "Abbonamento mensile", "s.schritt2.text": "Lei sceglie i moduli in abbonamento mensile; i prezzi mensili sono pubblicati nella pagina dei prezzi. Disdicibile ogni mese, oppure pagamento annuale: 12 mesi al prezzo di 10. I comuni pagano un prezzo annuale secondo il numero di abitanti, disdicibile alla fine dell'anno di fatturazione in corso.",
     "s.schritt3.titel": "Realizzazione e gestione", "s.schritt3.text": "Configurate voi, guidati passo dopo passo, oppure ordinate «Configurazione da parte nostra» a prezzo fisso. Della gestione ci occupiamo personalmente, dal primo colloquio.",
     "s.bsp.label": "Esempi", "s.bsp.titel": "Come si presenta",
     "s.bsp.g.titel": "Sondaggio su mappa: i vostri luoghi in città",
@@ -169,7 +169,7 @@ const I18N = {
     "s.v2.titel": "Minimizzazione dei dati", "s.v2.text": "Trattiamo solo i dati necessari al processo. Lei può esportare i suoi dati in qualsiasi momento.",
     "s.v3.titel": "Protezione dei dati secondo il diritto svizzero", "s.v3.text": "Accordo sul trattamento dei dati (AVV) in ogni ordinazione.",
     "s.v4.titel": "Minimizzazione dei dati", "s.v4.text": "Trattiamo solo i dati di cui il processo ha davvero bisogno.",
-    "s.v5.titel": "Disdicibile ogni mese", "s.v5.text": "L'abbonamento mensile è disdicibile alla fine del periodo pagato, quello annuale alla fine del periodo di fatturazione in corso (anno). Per i comuni: abbonamento annuale secondo il numero di abitanti, disdicibile alla fine del periodo di fatturazione in corso (anno).",
+    "s.v5.titel": "Disdicibile ogni mese", "s.v5.text": "L'abbonamento mensile è disdicibile alla fine del periodo pagato, quello annuale alla fine dell'anno di fatturazione in corso. Per i comuni: abbonamento annuale secondo il numero di abitanti, disdicibile alla fine dell'anno di fatturazione in corso.",
     "s.formular": "Modulo di contatto", "s.ende.titel": "Parliamo del vostro progetto.", "s.ende.text": "Scriveteci per e-mail o tramite il modulo di contatto. Riceverete una risposta di regola entro 1 giorno lavorativo. Colloqui in video o per telefono dal 5 gennaio 2027, su appuntamento."
   },
   en: {
@@ -177,7 +177,7 @@ const I18N = {
     "ka.titel": "In short",
     "ka.text": "Meyssens offers municipalities a digital citizen participation platform on an annual subscription by population, and businesses building blocks on a monthly subscription that prepare recurring office work as drafts, such as payment reminders, enquiries, maintenance and service or the e-mail assistant. Whatever leaves your business, you approve.",
     "ka.preis.label": "What Meyssens costs:",
-    "ka.preis": "Municipalities from CHF 1'900 per year by population, cancellable at the end of the current billing period (year); businesses from CHF 79 per month per building block, cancellable monthly. No setup fee.",
+    "ka.preis": "Municipalities from CHF 1'900 per year by population, cancellable at the end of the current billing year; businesses from CHF 79 per month per building block, cancellable monthly. No setup fee.",
     "ka.stand.label": "Last updated on",
     /* auto:kurz:ende */
     "nav.gemeinden": "For municipalities", "nav.unternehmen": "For businesses", "nav.ueberuns": "About us", "nav.pakete": "Packages", "s.u.pakete": "Building blocks with monthly prices",
@@ -216,7 +216,7 @@ const I18N = {
     "s.u.knopf": "View examples", "s.u.mehr": "Everything for businesses",
     "s.ablauf.label": "Process", "s.ablauf.titel": "How it works",
     "s.schritt1.titel": "Conversation", "s.schritt1.text": "You describe what you need by e-mail or chat; video or phone from 5 January 2027.",
-    "s.schritt2.titel": "Monthly subscription", "s.schritt2.text": "You choose the building blocks on a monthly subscription; the monthly prices are published on the pricing page. Cancellable monthly, or pay yearly: 12 months for the price of 10. Municipalities pay an annual price by population, cancellable at the end of the current billing period (year).",
+    "s.schritt2.titel": "Monthly subscription", "s.schritt2.text": "You choose the building blocks on a monthly subscription; the monthly prices are published on the pricing page. Cancellable monthly, or pay yearly: 12 months for the price of 10. Municipalities pay an annual price by population, cancellable at the end of the current billing year.",
     "s.schritt3.titel": "Implementation and operation", "s.schritt3.text": "You set things up yourself, guided step by step, or order “Setup by us” at a fixed price. We look after operation personally, from the first conversation.",
     "s.bsp.label": "Examples", "s.bsp.titel": "What it looks like",
     "s.bsp.g.titel": "Map survey: your places in town",
@@ -250,7 +250,7 @@ const I18N = {
     "s.v2.titel": "Data minimisation", "s.v2.text": "We process only the data the workflow needs. You can export your data at any time.",
     "s.v3.titel": "Data protection under Swiss law", "s.v3.text": "Data processing agreement (AVV) in every order.",
     "s.v4.titel": "Data minimisation", "s.v4.text": "We only process the data the process really needs.",
-    "s.v5.titel": "Cancellable monthly", "s.v5.text": "The monthly subscription can be cancelled at the end of the paid period, the annual subscription at the end of the current billing period (year). For municipalities: annual subscription by population, cancellable at the end of the current billing period (year).",
+    "s.v5.titel": "Cancellable monthly", "s.v5.text": "The monthly subscription can be cancelled at the end of the paid period, the annual subscription at the end of the current billing year. For municipalities: annual subscription by population, cancellable at the end of the current billing year.",
     "s.formular": "Contact form", "s.ende.titel": "Let's talk about your project.", "s.ende.text": "Write to us by e-mail or through the contact form. You will receive a reply usually within 1 working day. Video or phone calls from 5 January 2027 by appointment."
   }
 };

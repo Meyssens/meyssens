@@ -5,7 +5,7 @@
 <script>/* Sprachseiten (sprachseiten.py) */window.MS_SPRACHEN={"de": "/gemeinden/", "fr": "/fr/gemeinden/", "it": "/it/gemeinden/", "en": "/en/gemeinden/"};(function(){var c="fr",m=window.MS_SPRACHEN;try{var l=localStorage.getItem("meyssens_lang");if(c==="de"&&l&&l!=="de"&&m[l]){location.replace(m[l]+location.search+location.hash);return}if(c!=="de")localStorage.setItem("meyssens_lang",c)}catch(e){}document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest(".lang-btn");if(!b)return;var z=b.getAttribute("data-lang");if(!m[z])return;e.preventDefault();e.stopImmediatePropagation();try{localStorage.setItem("meyssens_lang",z)}catch(x){}if(z!==c){try{window.umami&&umami.track("sprache-wechseln",{sprache:z})}catch(x){}location.href=m[z]+location.hash}},true)})();</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<script>/* Gespeicherte Sprache FR/IT/EN: Inhalt bis zur Übersetzung verbergen (kein Layoutsprung) und Übersetzungen sofort vorladen */try{var l=localStorage.getItem('meyssens_lang');if(l==='fr'||l==='it'||l==='en'){document.documentElement.classList.add('sprache-laedt');var p=document.createElement('link');p.rel='preload';p.as='script';p.href='/assets/gemeinden-sprachen.js?v=059f11a75e';document.head.appendChild(p)}}catch(e){}</script>
+<script>/* Gespeicherte Sprache FR/IT/EN: Inhalt bis zur Übersetzung verbergen (kein Layoutsprung) und Übersetzungen sofort vorladen */try{var l=localStorage.getItem('meyssens_lang');if(l==='fr'||l==='it'||l==='en'){document.documentElement.classList.add('sprache-laedt');var p=document.createElement('link');p.rel='preload';p.as='script';p.href='/assets/gemeinden-sprachen.js?v=adf0410aab';document.head.appendChild(p)}}catch(e){}</script>
 <title>Participation citoyenne numérique pour les communes | Meyssens</title>
 <meta name="keywords" content="digitale Bürgerbeteiligung Schweiz, Bürgerbeteiligungsplattform Gemeinde, Decidim, Online Bürgerbeteiligung, partizipatives Budget Gemeinde, digitale Partizipation Städte und Gemeinden">
 <meta name="description" content="Participation citoyenne numérique pour les communes en Suisse : plateforme basée sur Decidim, prix annuel selon le nombre d'habitants.">
@@ -83,9 +83,9 @@
 <main id="main">
 <section class="hero">
 <div class="hero-l">
-<div class="chip"><span class="chip-dot"></span><span data-i18n="hero.chip2">Prix annuel selon le nombre d'habitants, résiliable pour la fin de la période de facturation en cours (année)</span></div>
+<div class="chip"><span class="chip-dot"></span><span data-i18n="hero.chip2">Prix annuel selon le nombre d'habitants, résiliable pour la fin de l'année de facturation en cours</span></div>
 <h1 data-i18n-html="hero.title">Participation numérique<br>pour <span class="hl">votre commune.</span></h1>
-<p class="lead" data-i18n="hero.lead">Meyssens offre aux villes et communes une plateforme de participation citoyenne clé en main — lancement en général en quelques semaines, accompagnement personnalisé, prix annuel selon le nombre d'habitants, résiliable pour la fin de la période de facturation en cours (année).</p>
+<p class="lead" data-i18n="hero.lead">Meyssens offre aux villes et communes une plateforme de participation citoyenne clé en main — lancement en général en quelques semaines, accompagnement personnalisé, prix annuel selon le nombre d'habitants, résiliable pour la fin de l'année de facturation en cours.</p>
 <div class="btns">
 <a href="#anfrage" class="btn-p"><span data-i18n="pilot.cta">Demander une offre</span> <svg width="14" height="14" viewbox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></a>
 <a href="https://demo.meyssens.ch" target="_blank" rel="noopener" class="btn-s"><span data-i18n="hero.btn1">Voir la démo live</span><span class="sr-only"> (öffnet in neuem Fenster)</span></a>
@@ -144,7 +144,7 @@
 <div class="hcard">
 <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem">
 <div><div class="hcard-label" data-i18n="hero.export.label">Export des données</div><div style="font-family:'Inter Titel','Inter Titel Ersatz',sans-serif;font-size:1.1rem;font-weight:800;color:var(--blue);line-height:1.1;font-size:clamp(.95rem,4vw,1.1rem)" data-i18n="hero.export.val">À tout moment</div><div class="hcard-sub" data-i18n="hero.export.sub">vos données</div></div>
-<div><div class="hcard-label" data-i18n="hero.cancel.label">Résiliable</div><div style="font-family:'Inter Titel','Inter Titel Ersatz',sans-serif;font-size:1.1rem;font-weight:800;color:var(--blue);line-height:1.1;font-size:clamp(.95rem,4vw,1.1rem)" data-i18n="hero.cancel.val">Chaque année</div><div class="hcard-sub" data-i18n="hero.cancel.sub">pour la fin de la période de facturation en cours (année)</div></div>
+<div><div class="hcard-label" data-i18n="hero.cancel.label">Résiliable</div><div style="font-family:'Inter Titel','Inter Titel Ersatz',sans-serif;font-size:1.1rem;font-weight:800;color:var(--blue);line-height:1.1;font-size:clamp(.95rem,4vw,1.1rem)" data-i18n="hero.cancel.val">Chaque année</div><div class="hcard-sub" data-i18n="hero.cancel.sub">pour la fin de l'année de facturation en cours</div></div>
 <div><div class="hcard-label" data-i18n="hero.support.label">Support</div><div style="font-family:'Inter Titel','Inter Titel Ersatz',sans-serif;font-size:1.1rem;font-weight:800;color:var(--blue);line-height:1" data-i18n="hero.support.val">Personnel</div><div class="hcard-sub" data-i18n="hero.support.sub">contact direct</div></div>
 <div><div class="hcard-label" data-i18n="hero.langs.label">Langues</div><div style="font-family:'Inter Titel','Inter Titel Ersatz',sans-serif;font-size:1.1rem;font-weight:800;color:var(--blue);line-height:1">DE/FR/IT</div><div class="hcard-sub" data-i18n="hero.langs.sub">multilingue</div></div>
 </div>
@@ -157,7 +157,7 @@
 <div class="kurzantwort" id="kurz-gesagt">
 <p class="ka-titel" id="ka-titel-gemeinden" data-i18n="ka.titel">En bref</p>
 <p class="ka-text" data-i18n="ka.text">Meyssens exploite pour les communes une plateforme de participation citoyenne numérique basée sur le logiciel libre Decidim, en tant que service géré avec mises à jour, sauvegardes et sécurité. Le prix annuel dépend du nombre d'habitants ; la commune paie sur facture annuelle.</p>
-<p class="ka-preis"><strong data-i18n="ka.preis.label">Ce que coûte Meyssens :</strong> <span data-i18n="ka.preis">Par an : CHF 1'900 jusqu'à 2'000 habitants ; CHF 3'200 jusqu'à 5'000 habitants ; CHF 4'900 jusqu'à 10'000 habitants ; CHF 7'900 jusqu'à 30'000 habitants ; CHF 11'900 jusqu'à 100'000 habitants ; au-delà, demande par e-mail. Résiliable pour la fin de la période de facturation en cours (année).</span></p>
+<p class="ka-preis"><strong data-i18n="ka.preis.label">Ce que coûte Meyssens :</strong> <span data-i18n="ka.preis">Par an : CHF 1'900 jusqu'à 2'000 habitants ; CHF 3'200 jusqu'à 5'000 habitants ; CHF 4'900 jusqu'à 10'000 habitants ; CHF 7'900 jusqu'à 30'000 habitants ; CHF 11'900 jusqu'à 100'000 habitants ; au-delà, demande par e-mail. Résiliable pour la fin de l'année de facturation en cours.</span></p>
 <p class="ka-stand"><span data-i18n="ka.stand.label">Dernière mise à jour le</span> <time datetime="2026-12-08">08.12.2026</time></p>
 </div>
 </section>
@@ -398,7 +398,7 @@
 <div class="r">
 <span class="s-label" data-i18n="pilot.label">Prix</span>
 <h2 data-i18n="pilot.title">Prix annuel selon le nombre d'habitants de votre commune</h2>
-<p class="s-lead" data-i18n="pilot.lead">Le prix annuel dépend du nombre d'habitants ; les paliers figurent dans le tableau. Paiement sur facture annuelle, résiliable pour la fin de la période de facturation en cours (année).</p>
+<p class="s-lead" data-i18n="pilot.lead">Le prix annuel dépend du nombre d'habitants ; les paliers figurent dans le tableau. Paiement sur facture annuelle, résiliable pour la fin de l'année de facturation en cours.</p>
 <p class="pilot-danach" data-i18n="pilot.after">Vous choisissez vous-même le nom, les couleurs, le logo, les textes, les phases et les catégories dans l'assistant ; à partir de vos indications, nous créons la plateforme. Sur demande, nous la mettons en place pour vous (une fois). Non assujetti à la TVA. Possible plus tard en extension : des processus pour l'administration, par exemple les demandes de permis de construire ou les réservations de salles.</p>
 </div>
 <div class="pilot-karte r">
@@ -416,7 +416,7 @@
 </tbody>
 </table>
 <p class="gp-text"><strong data-i18n="gp.enthalten">Compris :</strong> <span data-i18n="gp.enth">adresse propre (nom.mitwirken.meyssens.ch ou votre propre domaine) ; nom, couleurs, logo, textes ; phases, catégories, carte ; allemand, français, italien, anglais ; participants et procédures en nombre illimité ; export de vos données à tout moment ; support par e-mail dans un délai d'un jour ouvrable.</span></p>
-<p class="gp-text"><span data-i18n="gp.abo">Abonnement annuel sur facture annuelle, résiliable pour la fin de la période de facturation en cours (année).</span></p>
+<p class="gp-text"><span data-i18n="gp.abo">Abonnement annuel sur facture annuelle, résiliable pour la fin de l'année de facturation en cours.</span></p>
 <p class="gp-text" data-i18n="gp.einr">Sur demande, « mise en place par nos soins » pour CHF 490 : Nous mettons en place la plateforme selon vos indications (une seule fois).</p>
 <p class="start-marke start-sofort" data-i18n="gp.start1">Prêt à démarrer immédiatement : vous configurez vous-même, l'assistant vous guide pas à pas, démarrage après votre validation. Nom, couleurs, logo, textes, phases et catégories : vous les choisissez vous-même dans l'assistant.</p>
 <p class="start-marke start-wir-richten-ein" data-i18n="gp.start2">Nous mettons en place : dans un délai de 5 jours ouvrables dès réception du paiement ou dès la commande (communes), selon vos indications. À partir de vos indications, nous créons la plateforme.</p>
@@ -464,7 +464,7 @@
 <h2 class="r d1" data-i18n="faq.title">Questions fréquentes</h2>
 <p class="s-lead r d2" style="margin:0 auto 3rem;text-align:center" data-i18n="faq.lead">Réponses aux questions les plus importantes sur Meyssens et la participation citoyenne numérique.</p>
 <div class="faq-list">
-<div class="faq-item r"><button class="faq-q" aria-expanded="false"><span data-i18n="faq.q0">Combien coûte la plateforme, et pouvons-nous y mettre fin ?</span><span class="faq-icon"><svg width="12" height="12" viewbox="0 0 12 12" fill="none" stroke="var(--blue)" stroke-width="2" stroke-linecap="round"><path d="M6 2v8M2 6h8"></path></svg></span></button><div class="faq-a" role="region"><p class="faq-a-inner" data-i18n="faq.a0">Le prix annuel dépend du nombre d'habitants ; les paliers figurent plus haut dans la section Prix et sur la page Prix. Non assujetti à la TVA. Paiement sur facture annuelle ; l'abonnement est résiliable pour la fin de la période de facturation en cours (année). Après la fin, vous pouvez encore exporter vos données pendant 30 jours. Possible plus tard en extension : des processus pour l'administration, par exemple les demandes de permis de construire ou les réservations de salles.</p></div></div>
+<div class="faq-item r"><button class="faq-q" aria-expanded="false"><span data-i18n="faq.q0">Combien coûte la plateforme, et pouvons-nous y mettre fin ?</span><span class="faq-icon"><svg width="12" height="12" viewbox="0 0 12 12" fill="none" stroke="var(--blue)" stroke-width="2" stroke-linecap="round"><path d="M6 2v8M2 6h8"></path></svg></span></button><div class="faq-a" role="region"><p class="faq-a-inner" data-i18n="faq.a0">Le prix annuel dépend du nombre d'habitants ; les paliers figurent plus haut dans la section Prix et sur la page Prix. Non assujetti à la TVA. Paiement sur facture annuelle ; l'abonnement est résiliable pour la fin de l'année de facturation en cours. Après la fin, vous pouvez encore exporter vos données pendant 30 jours. Possible plus tard en extension : des processus pour l'administration, par exemple les demandes de permis de construire ou les réservations de salles.</p></div></div>
 <div class="faq-item r d1"><button class="faq-q" aria-expanded="false"><span data-i18n="faq.q1">Avons-nous besoin de notre propre infrastructure informatique ?</span><span class="faq-icon"><svg width="12" height="12" viewbox="0 0 12 12" fill="none" stroke="var(--blue)" stroke-width="2" stroke-linecap="round"><path d="M6 2v8M2 6h8"></path></svg></span></button><div class="faq-a" role="region"><p class="faq-a-inner" data-i18n="faq.a1">Non. Meyssens est un service entièrement géré. Nous nous occupons de l'hébergement, des mises à jour, des sauvegardes et de la sécurité. Votre commune n'a besoin ni de sa propre infrastructure serveur ni de compétences informatiques internes.</p></div></div>
 <div class="faq-item r d2"><button class="faq-q" aria-expanded="false"><span data-i18n="faq.q2">Un appel d'offres public est-il nécessaire ?</span><span class="faq-icon"><svg width="12" height="12" viewbox="0 0 12 12" fill="none" stroke="var(--blue)" stroke-width="2" stroke-linecap="round"><path d="M6 2v8M2 6h8"></path></svg></span></button><div class="faq-a" role="region"><p class="faq-a-inner" data-i18n="faq.a2">Pour les petits mandats, une attribution directe est souvent possible ; les seuils dépendent de votre commune et de votre pays, nous le clarifions volontiers avec vous lors d'un entretien.</p></div></div>
 <div class="faq-item r d3"><button class="faq-q" aria-expanded="false"><span data-i18n="faq.q3">Qu'est-ce que Decidim et pourquoi Meyssens l'utilise-t-il ?</span><span class="faq-icon"><svg width="12" height="12" viewbox="0 0 12 12" fill="none" stroke="var(--blue)" stroke-width="2" stroke-linecap="round"><path d="M6 2v8M2 6h8"></path></svg></span></button><div class="faq-a" role="region"><p class="faq-a-inner" data-i18n="faq.a3">Meyssens repose sur Decidim, une plateforme open source utilisée par des villes du monde entier. Le code source est ouvert, il n'y a aucune dépendance envers un fournisseur et vos données peuvent être exportées à tout moment.</p></div></div>
@@ -563,7 +563,7 @@
 <div class="footer-top">
 <div class="footer-brand">
 <a href="/fr/" class="flogo"><img src="/logo-web.png" width="701" height="96" alt="Bürgerbeteiligung für Städte und Gemeinden – Meyssens"></a>
-<p data-i18n="hero.lead">Meyssens offre aux villes et communes une plateforme de participation citoyenne clé en main — lancement en général en quelques semaines, accompagnement personnalisé, prix annuel selon le nombre d'habitants, résiliable pour la fin de la période de facturation en cours (année).</p>
+<p data-i18n="hero.lead">Meyssens offre aux villes et communes une plateforme de participation citoyenne clé en main — lancement en général en quelques semaines, accompagnement personnalisé, prix annuel selon le nombre d'habitants, résiliable pour la fin de l'année de facturation en cours.</p>
 <p style="color:rgba(255,255,255,0.7);font-size:.85rem;margin-top:.5rem">info@meyssens.ch</p>
 </div>
 <div class="footer-col">
@@ -692,7 +692,7 @@ document.querySelectorAll('form[action*="formspree.io"]:not([data-anfrage])').fo
     if(!warten){
       warten = [];
       var s = document.createElement('script');
-      s.src = '/assets/gemeinden-sprachen.js?v=059f11a75e';
+      s.src = '/assets/gemeinden-sprachen.js?v=adf0410aab';
       s.onload = function(){ warten.forEach(function(f){ f(); }); };
       s.onerror = fertigGeladen;
       document.head.appendChild(s);

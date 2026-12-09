@@ -1074,19 +1074,20 @@
     "datenschutz": "Versichertennummer und Geburtsdatum nur für den Beleg; für den elektronischen Versand braucht es die Einwilligung der Kundin oder des Kunden."
    },
    {
-    "titel": "Fristen für Verordnungen und Kostengutsprachen",
+    "titel": "Verordnungen und Kostengutsprachen anfragen",
     "schritte": [
      "Verordnung als Scan oder PDF, Sitzungszähler",
-     "Pflichtangaben prüfen, Fristen und Schwellen überwachen",
+     "Pflichtangaben prüfen, Sitzungen zählen",
      "Pendenzenliste und Anfragen als Entwurf"
     ],
-    "satz": "Für Physio- und Psychotherapie: Fehlende Angaben, auslaufende Fristen und nötige Gesuche erscheinen, bevor die Schwelle erreicht ist.",
+    "satz": "Für Physio- und Psychotherapie: Fehlende Angaben und nötige Gesuche stehen auf der Pendenzenliste.",
     "beispiel": "Patient 0412: Sitzung 33 von 36, Langzeitverordnung angefragt am 04.11., Kostengutsprache noch offen.",
     "daten": "Sitzungsdaten aus Ihrem Praxisprogramm, sofern ein Export möglich ist; Verordnungen aus Scan oder E-Mail.",
     "freigabe": "Das Gesuch stellt die Ärztin oder der Arzt, Berichte schreibt eine Fachperson. Jede Anfrage geben Sie frei.",
     "datenschutz": "Gesundheitsdaten sind besonders schützenswert und unterstehen dem Berufsgeheimnis: Bearbeitung nur mit Vertrag zur Auftragsbearbeitung, Speicherort nennen wir vor dem Start.",
     "id": "verordnungen",
-    "verkauf": "mittel"
+    "verkauf": "mittel",
+    "nach_mass": true
    }
   ],
   "quellen": [

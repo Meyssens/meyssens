@@ -28,16 +28,16 @@
  },
  "meta": {
   "fr": {
-   "title": "Physiothérapie : ordonnances et tarif 595 | Meyssens",
-   "desc": "Projet de réponse rapide aux demandes, délais d'ordonnance suivis, justificatifs tarif 595 préparés. Vous validez. Dès %(monat)s par mois."
+   "title": "Physiothérapie : demandes et garanties | Meyssens",
+   "desc": "Projet de réponse rapide aux demandes, garanties de prise en charge en attente relancées. Vous validez. Dès %(monat)s par mois."
   },
   "it": {
-   "title": "Fisioterapia: prescrizioni e tariffa 595 | Meyssens",
-   "desc": "Bozza di risposta rapida alle richieste, scadenze delle prescrizioni seguite, ricevute tariffa 595 pronte. Lei approva. Da %(monat)s al mese."
+   "title": "Fisioterapia: richieste e garanzie dei costi | Meyssens",
+   "desc": "Bozza di risposta rapida alle richieste, garanzie dei costi aperte sollecitate. Lei approva. Da %(monat)s al mese."
   },
   "en": {
-   "title": "Physiotherapy: prescriptions and tariff 595 | Meyssens",
-   "desc": "Appointment requests get a quick draft reply, prescription deadlines stay in view, tariff 595 receipts are prepared. You approve. From %(monat)s per month."
+   "title": "Physiotherapy: requests and cost approvals | Meyssens",
+   "desc": "Appointment requests get a quick draft reply, open cost approvals are followed up. You approve. From %(monat)s per month."
   }
  },
  "name": {
@@ -59,10 +59,10 @@
   "en": "Enquiries are answered quickly, and no prescription runs out unnoticed."
  },
  "nutzen": {
-  "de": "Für jede Terminanfrage liegt ein Antwortentwurf mit freiem Termin bereit, und Sie sehen rechtzeitig, wann eine Kostengutsprache nötig ist. Was die Praxis verlässt, geben Sie frei.",
-  "fr": "Pour chaque demande de rendez-vous, un projet de réponse avec un créneau libre est prêt, et vous voyez à temps quand une garantie de prise en charge est nécessaire. Vous validez ce qui quitte le cabinet.",
-  "it": "Per ogni richiesta di appuntamento è pronta una bozza di risposta con un orario libero, e Lei vede per tempo quando serve una garanzia di assunzione dei costi. Ciò che esce dallo studio lo approva Lei.",
-  "en": "Every appointment request gets a draft reply with a free slot, and you see in good time when a cost approval is needed. You approve whatever leaves the practice."
+  "de": "Für jede Terminanfrage liegt ein Antwortentwurf mit freiem Termin bereit, und offene Kostengutsprachen werden als Entwurf nachgefasst. Was die Praxis verlässt, geben Sie frei.",
+  "fr": "Pour chaque demande de rendez-vous, un projet de réponse avec un créneau libre est prêt, et les garanties de prise en charge en attente sont relancées sous forme de brouillon. Vous validez ce qui quitte le cabinet.",
+  "it": "Per ogni richiesta di appuntamento è pronta una bozza di risposta con un orario libero, e le garanzie dei costi ancora aperte vengono sollecitate come bozza. Ciò che esce dallo studio lo approva Lei.",
+  "en": "Every appointment request gets a draft reply with a free slot, and open cost approvals are followed up as drafts. You approve whatever leaves the practice."
  },
  "fluss": {
   "aria": {
@@ -147,16 +147,16 @@
   },
   {
    "titel": {
-    "de": "Fristen im Blick",
-    "fr": "Délais sous contrôle",
-    "it": "Scadenze sotto controllo",
-    "en": "Deadlines in view"
+    "de": "Offene Kostengutsprachen nachfassen",
+    "fr": "Relancer les garanties de prise en charge en attente",
+    "it": "Sollecitare le garanzie dei costi aperte",
+    "en": "Follow up on open cost approvals"
    },
    "text": {
-    "de": "Eine Verordnung gilt für höchstens neun Sitzungen, ab der 37. Sitzung braucht es eine Kostengutsprache. Sie sehen rechtzeitig, wann ein Gesuch beim Arzt angefragt werden muss.",
-    "fr": "Une ordonnance vaut pour neuf séances au plus ; dès la 37e séance, il faut une garantie de prise en charge. Vous voyez à temps quand il faut demander une requête au médecin.",
-    "it": "Una prescrizione vale al massimo per nove sedute; dalla 37a seduta serve una garanzia di assunzione dei costi. Lei vede per tempo quando occorre chiedere una richiesta al medico.",
-    "en": "A prescription covers at most nine sessions, and from the 37th session a cost approval is needed. You see in good time when to ask the doctor for an application."
+    "de": "Erinnerung als Entwurf zur Freigabe. Fristen überwachen Sie selbst.",
+    "fr": "Rappel sous forme de brouillon à valider. Vous surveillez vous-même les délais.",
+    "it": "Promemoria come bozza da approvare. Le scadenze le sorveglia Lei.",
+    "en": "Reminder as a draft for your approval. You monitor the deadlines yourself."
    },
    "fachwort": {
     "de": "Kostengutsprache: die Zusage der Krankenkasse, die Kosten der weiteren Behandlung zu übernehmen.",
@@ -231,12 +231,12 @@
   },
   {
    "id": "verordnungen",
-   "de_quelle": "Fristen für Verordnungen und Kostengutsprachen",
+   "de_quelle": "Verordnungen und Kostengutsprachen anfragen",
    "titel": {
-    "de": "Verordnungen und Kostengutsprachen rechtzeitig anfragen",
-    "fr": "Demander à temps ordonnances et garanties de prise en charge",
-    "it": "Chiedere per tempo prescrizioni e garanzie dei costi",
-    "en": "Request prescriptions and cost approvals in time"
+    "de": "Verordnungen und Kostengutsprachen anfragen",
+    "fr": "Demander ordonnances et garanties de prise en charge",
+    "it": "Chiedere prescrizioni e garanzie dei costi",
+    "en": "Request prescriptions and cost approvals"
    },
    "schritte": [
     {
@@ -246,10 +246,10 @@
      "en": "Prescription as a scan or PDF, plus the session count"
     },
     {
-     "de": "Pflichtangaben geprüft, Fristen und Schwellen überwacht",
-     "fr": "Mentions obligatoires vérifiées, délais et seuils surveillés",
-     "it": "Dati obbligatori controllati, scadenze e soglie sorvegliate",
-     "en": "Required details checked, deadlines and thresholds monitored"
+     "de": "Pflichtangaben geprüft, Sitzungen gezählt",
+     "fr": "Mentions obligatoires vérifiées, séances comptées",
+     "it": "Dati obbligatori controllati, sedute contate",
+     "en": "Required details checked, sessions counted"
     },
     {
      "de": "Sie geben jede Anfrage frei; das Gesuch stellt die Ärztin oder der Arzt",
@@ -258,10 +258,10 @@
      "en": "You approve every request; the doctor submits the application"
     },
     {
-     "de": "Pendenzenliste zeigt offene Gesuche, bevor die Schwelle erreicht ist",
-     "fr": "La liste des tâches montre les requêtes ouvertes avant le seuil",
-     "it": "L'elenco delle pendenze mostra le domande aperte prima della soglia",
-     "en": "The to-do list shows open applications before the threshold is reached"
+     "de": "Pendenzenliste mit offenen Gesuchen",
+     "fr": "Liste des tâches avec les requêtes ouvertes",
+     "it": "Elenco delle pendenze con le domande aperte",
+     "en": "To-do list with open applications"
     }
    ],
    "beispiel": {
@@ -269,7 +269,8 @@
     "fr": "Patient 0412 : séance 33 sur 36, ordonnance de longue durée demandée le 04.11, garantie de prise en charge encore en attente.",
     "it": "Paziente 0412: seduta 33 di 36, prescrizione a lungo termine richiesta il 04.11, garanzia dei costi ancora aperta.",
     "en": "Patient 0412: session 33 of 36, long-term prescription requested on 4 Nov, cost approval still pending."
-   }
+   },
+   "nach_mass": true
   },
   {
    "id": "tarif595",
@@ -391,10 +392,10 @@
   "en": "See the package in detail (in German)"
  },
  "kurzantwort": {
-  "de_quelle": "Eine Physiotherapiepraxis kann mit Meyssens Krankenkassenbelege nach Tarif 595 im Format XML 5.0 erstellen, Fristen für Verordnungen und Kostengutsprachen überwachen und Anfragen als Entwurf vorbereiten lassen. Tarifcodes, Belege und jede Anfrage gibt die Praxis frei. Gesundheitsdaten sind besonders schützenswert und unterstehen dem Berufsgeheimnis.",
-  "fr": "Avec Meyssens, un cabinet de physiothérapie peut établir des justificatifs pour la caisse-maladie selon le tarif 595 au format XML 5.0, surveiller les délais des ordonnances et des garanties de prise en charge et faire préparer des demandes sous forme de brouillon. Le cabinet valide les codes tarifaires, les justificatifs et chaque demande. Les données de santé sont particulièrement sensibles et soumises au secret professionnel.",
-  "it": "Con Meyssens uno studio di fisioterapia può creare ricevute per la cassa malati secondo la tariffa 595 in formato XML 5.0, sorvegliare le scadenze di prescrizioni e garanzie di assunzione dei costi e far preparare richieste come bozza. Codici tariffali, ricevute e ogni richiesta li approva lo studio. I dati sanitari sono particolarmente degni di protezione e sottostanno al segreto professionale.",
-  "en": "With Meyssens, a physiotherapy practice can create health insurance receipts under tariff 595 in XML 5.0 format, monitor deadlines for prescriptions and cost approvals, and have requests prepared as drafts. The practice approves tariff codes, receipts and every request. Health data is particularly sensitive and subject to professional secrecy."
+  "de_quelle": "Eine Physiotherapiepraxis kann mit Meyssens Terminanfragen mit Antwortentwürfen beantworten und offene Kostengutsprachen als Entwurf nachfassen; Fristen überwachen Sie selbst. Jede Anfrage gibt die Praxis frei. Gesundheitsdaten sind besonders schützenswert und unterstehen dem Berufsgeheimnis.",
+  "fr": "Avec Meyssens, un cabinet de physiothérapie peut répondre aux demandes de rendez-vous avec des projets de réponse et relancer sous forme de brouillon les garanties de prise en charge en attente ; vous surveillez vous-même les délais. Le cabinet valide chaque demande. Les données de santé sont particulièrement sensibles et soumises au secret professionnel.",
+  "it": "Con Meyssens uno studio di fisioterapia può rispondere alle richieste di appuntamento con bozze di risposta e sollecitare come bozza le garanzie dei costi ancora aperte; le scadenze le sorveglia Lei. Ogni richiesta la approva lo studio. I dati sanitari sono particolarmente degni di protezione e sottostanno al segreto professionale.",
+  "en": "With Meyssens, a physiotherapy practice can answer appointment requests with draft replies and follow up on open cost approvals as drafts; you monitor the deadlines yourself. The practice approves every request. Health data is particularly sensitive and subject to professional secrecy."
  },
  "preis_text": {
   "de_quelle": "Passendes Paket «Anfragen». Ab %(monat)s pro Monat, monatlich kündbar.",
@@ -443,9 +444,9 @@
     "en": "Who submits the application for cost approval?"
    },
    "antwort": {
-    "fr": "Le médecin prescripteur. Le déroulement rappelle à temps à votre cabinet de demander cette requête.",
-    "it": "Il medico prescrivente. Il flusso ricorda per tempo al suo studio di chiedere la domanda.",
-    "en": "The prescribing doctor. The workflow reminds your practice in good time to ask for the application."
+    "fr": "Le médecin prescripteur. Le module Demandes relance les garanties de prise en charge en attente sous forme de brouillon à valider ; vous surveillez vous-même les délais.",
+    "it": "Il medico prescrivente. Il modulo Richieste sollecita come bozza da approvare le garanzie dei costi aperte; le scadenze le sorveglia Lei.",
+    "en": "The prescribing doctor. The Enquiries module follows up on open cost approvals as drafts for your approval; you monitor the deadlines yourself."
    }
   },
   {

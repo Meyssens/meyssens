@@ -283,20 +283,20 @@ KURZ_MEHRSPRACHIG = {
                  "fr": "Meyssens propose aux communes une plateforme de participation citoyenne numérique en abonnement annuel selon le nombre d'habitants, et aux entreprises des modules en abonnement mensuel qui préparent le travail de bureau répétitif sous forme de brouillons, par exemple les rappels de paiement, les demandes, l'entretien et le service ou l'assistant e-mail. Ce qui quitte l'entreprise, c'est vous qui le validez.",
                  "it": "Meyssens offre ai comuni una piattaforma di partecipazione digitale in abbonamento annuale secondo il numero di abitanti e alle aziende moduli in abbonamento mensile che preparano come bozza il lavoro d'ufficio ricorrente, per esempio solleciti, richieste, manutenzione e assistenza o l'assistente e-mail. Ciò che lascia l'azienda lo approva Lei.",
                  "en": "Meyssens offers municipalities a digital citizen participation platform on an annual subscription by population, and businesses building blocks on a monthly subscription that prepare recurring office work as drafts, such as payment reminders, enquiries, maintenance and service or the e-mail assistant. Whatever leaves your business, you approve."},
-        "preis": {"de": "Gemeinden ab %(g1)s pro Jahr nach Einwohnerzahl, kündbar auf Ende der laufenden Abrechnungsperiode (Jahr); Unternehmen ab %(monat)s pro Monat je Baustein, monatlich kündbar. Ohne Einrichtungsgebühr.",
-                  "fr": "Communes dès %(g1)s par an selon le nombre d'habitants, résiliable pour la fin de la période de facturation en cours (année) ; entreprises dès %(monat)s par mois et par module, résiliable chaque mois. Sans frais de mise en place.",
-                  "it": "Comuni da %(g1)s all'anno secondo il numero di abitanti, disdicibile alla fine del periodo di fatturazione in corso (anno); aziende da %(monat)s al mese per modulo, disdicibile ogni mese. Senza costi di configurazione.",
-                  "en": "Municipalities from %(g1)s per year by population, cancellable at the end of the current billing period (year); businesses from %(monat)s per month per building block, cancellable monthly. No setup fee."},
+        "preis": {"de": "Gemeinden ab %(g1)s pro Jahr nach Einwohnerzahl, kündbar auf Ende des laufenden Abrechnungsjahres; Unternehmen ab %(monat)s pro Monat je Baustein, monatlich kündbar. Ohne Einrichtungsgebühr.",
+                  "fr": "Communes dès %(g1)s par an selon le nombre d'habitants, résiliable pour la fin de l'année de facturation en cours ; entreprises dès %(monat)s par mois et par module, résiliable chaque mois. Sans frais de mise en place.",
+                  "it": "Comuni da %(g1)s all'anno secondo il numero di abitanti, disdicibile alla fine dell'anno di fatturazione in corso; aziende da %(monat)s al mese per modulo, disdicibile ogni mese. Senza costi di configurazione.",
+                  "en": "Municipalities from %(g1)s per year by population, cancellable at the end of the current billing year; businesses from %(monat)s per month per building block, cancellable monthly. No setup fee."},
     },
     "gemeinden": {
         "text": {"de": "Meyssens betreibt für Gemeinden eine Plattform für digitale Bürgerbeteiligung auf Basis der Open-Source-Software Decidim, als verwalteten Dienst mit Updates, Backups und Sicherheit. Der Jahrespreis richtet sich nach der Einwohnerzahl; die Gemeinde zahlt per Jahresrechnung.",
                  "fr": "Meyssens exploite pour les communes une plateforme de participation citoyenne numérique basée sur le logiciel libre Decidim, en tant que service géré avec mises à jour, sauvegardes et sécurité. Le prix annuel dépend du nombre d'habitants ; la commune paie sur facture annuelle.",
                  "it": "Meyssens gestisce per i comuni una piattaforma di partecipazione digitale basata sul software open source Decidim, come servizio gestito con aggiornamenti, backup e sicurezza. Il prezzo annuale dipende dal numero di abitanti; il comune paga con fattura annuale.",
                  "en": "Meyssens runs a digital citizen participation platform for municipalities based on the open-source software Decidim, as a managed service with updates, backups and security. The annual price depends on the population; the municipality pays by annual invoice."},
-        "preis": {"de": "Pro Jahr: %(gs_de)s. Kündbar auf Ende der laufenden Abrechnungsperiode (Jahr).",
-                  "fr": "Par an : %(gs_fr)s. Résiliable pour la fin de la période de facturation en cours (année).",
-                  "it": "All'anno: %(gs_it)s. Disdicibile alla fine del periodo di fatturazione in corso (anno).",
-                  "en": "Per year: %(gs_en)s. Cancellable at the end of the current billing period (year)."},
+        "preis": {"de": "Pro Jahr: %(gs_de)s. Kündbar auf Ende des laufenden Abrechnungsjahres.",
+                  "fr": "Par an : %(gs_fr)s. Résiliable pour la fin de l'année de facturation en cours.",
+                  "it": "All'anno: %(gs_it)s. Disdicibile alla fine dell'anno di fatturazione in corso.",
+                  "en": "Per year: %(gs_en)s. Cancellable at the end of the current billing year."},
     },
 }
 
@@ -2203,9 +2203,9 @@ GEMEINDE_RAHMEN = {
     "gp.mehr": {"de": "mehr als %s Einwohner", "fr": "plus de %s habitants", "it": "oltre %s abitanti", "en": "more than %s inhabitants"},
     "gp.anfrage": {"de": "Anfrage per Mail", "fr": "Demande par e-mail", "it": "Richiesta per e-mail", "en": "Enquire by e-mail"},
     "gp.enthalten": {"de": "Enthalten:", "fr": "Compris\u00a0:", "it": "Compreso:", "en": "Included:"},
-    "gp.abo": {"de": "Jahresabo per Jahresrechnung, kündbar auf Ende der laufenden Abrechnungsperiode (Jahr).", "fr": "Abonnement annuel sur facture annuelle, résiliable pour la fin de la période de facturation en cours (année).",
-               "it": "Abbonamento annuale con fattura annuale, disdicibile alla fine del periodo di fatturazione in corso (anno).",
-               "en": "Annual subscription by annual invoice, cancellable at the end of the current billing period (year)."},
+    "gp.abo": {"de": "Jahresabo per Jahresrechnung, kündbar auf Ende des laufenden Abrechnungsjahres.", "fr": "Abonnement annuel sur facture annuelle, résiliable pour la fin de l'année de facturation en cours.",
+               "it": "Abbonamento annuale con fattura annuale, disdicibile alla fine dell'anno di fatturazione in corso.",
+               "en": "Annual subscription by annual invoice, cancellable at the end of the current billing year."},
     "gp.einr": {"de": "Auf Wunsch «Einrichtung durch uns» für %s:", "fr": "Sur demande, «\u00a0mise en place par nos soins\u00a0» pour %s\u00a0:",
                 "it": "Su richiesta «configurazione da parte nostra» per %s:", "en": "On request, “set-up by us” for %s:"},
 }
@@ -2278,7 +2278,7 @@ def gemeinde_angebot_ld():
             "lowPrice": min(KT.gemeinde_jahr(g) for g in pakete) // 100, "highPrice": max(KT.gemeinde_jahr(g) for g in pakete) // 100,
             "offerCount": len(pakete), "availability": "https://schema.org/InStock",
             "priceSpecification": [jahr_spez(g["name"], KT.gemeinde_jahr(g)) for g in pakete],
-            "description": "Jahrespreis nach Einwohnerzahl, per Jahresrechnung, kündbar auf Ende der laufenden Abrechnungsperiode (Jahr)."}
+            "description": "Jahrespreis nach Einwohnerzahl, per Jahresrechnung, kündbar auf Ende des laufenden Abrechnungsjahres."}
 
 
 def konfigurator_vorwahl():
@@ -2315,7 +2315,7 @@ def konfigurator_seite(gemeinsam, vorlage_seite, alle_branchen):
         '    <label for="g-einwohner">Einwohnerzahl</label><input id="g-einwohner" type="number" inputmode="numeric" min="1">\n'
         '    <p id="g-label" class="klein"></p>\n'
         '  </section>\n\n'
-        '  <p id="zahlweise-gemeinde" class="klein" hidden>Zahlweise: Jahresrechnung mit QR-Zahlteil, kündbar auf Ende der laufenden Abrechnungsperiode (Jahr).</p>\n'
+        '  <p id="zahlweise-gemeinde" class="klein" hidden>Zahlweise: Jahresrechnung mit QR-Zahlteil, kündbar auf Ende des laufenden Abrechnungsjahres.</p>\n'
         '  <fieldset class="wahl" id="zahlweise-wahl"><legend>Zahlweise</legend>\n'
         '    <label><input type="radio" name="zahlweise" value="monat" checked> Monatlich, monatlich kündbar</label>\n'
         '    <label><input type="radio" name="zahlweise" value="jahr"> Jährlich: 12 Monate zum Preis von 10</label>\n'
@@ -2425,7 +2425,7 @@ def preise_inhalt():
             '    <a class="btn-s" href="/gemeinden/#plattform">Demo-Plattform und Beispiele ansehen %s</a>\n  </div>\n</section>\n'
             % (gemeinde_tabelle(),
                "\n".join("      <li>%s</li>" % html.escape(x) for x in
-                         ["Enthalten: " + "; ".join(KT.gemeinde_enthalten()) + ".", "Jahresabo per Jahresrechnung, kündbar auf Ende der laufenden Abrechnungsperiode (Jahr).",
+                         ["Enthalten: " + "; ".join(KT.gemeinde_enthalten()) + ".", "Jahresabo per Jahresrechnung, kündbar auf Ende des laufenden Abrechnungsjahres.",
                           "Auf Wunsch «Einrichtung durch uns»: %s Einmalig %s." % (KT.einrichtung_text("gemeinde"), KT.chf(g_einr)),
                           KT.ZAHLUNG + " " + KT.ZAHLUNG_G[0].upper() + KT.ZAHLUNG_G[1:] + ".", KT.MWST + " " + KT.MWST_KLAUSEL]),
                start_marke(dict(KT._start(KT.START["gemeinde"]["assistent"]))), start_marke(gs), PFEIL) +
@@ -2452,7 +2452,7 @@ def preise_faq():
         {"frage": "Was kostet die Anbindung an meine Software?", "antwort": PK.anbindung()},
         {"frage": "Was kostet die Beteiligungsplattform für Gemeinden?", "antwort": "Jahrespreis nach Einwohnerzahl: "
                    + "; ".join("%s bis %s Einwohner" % (KT.chf(KT.gemeinde_jahr(g)), KT.tausender(g["bis_einwohner"])) for g in KT.gemeinde_pakete())
-                   + "; darüber Anfrage per Mail. Gemeinden zahlen per Jahresrechnung; kündbar auf Ende der laufenden Abrechnungsperiode (Jahr)."},
+                   + "; darüber Anfrage per Mail. Gemeinden zahlen per Jahresrechnung; kündbar auf Ende des laufenden Abrechnungsjahres."},
     ]
 
 
@@ -2885,7 +2885,7 @@ def llms_txt(branchen, artikel, loesungen=()):
         return "- [%s](%s%s): %s" % (titel, DOMAIN, pfad, text)
     preise = geo_preis("betrieb") + " " + " ".join(
         "%s: %s pro Monat." % (b["name"], ", ".join(KT.chf(r) for _, _, r in KT.staffeln(b["id"]))) for b in KT.bausteine())
-    gemeinde = gemeinde_staffeln_text("de") + ". Nur Jahresrechnung, kündbar auf Ende der laufenden Abrechnungsperiode (Jahr)."
+    gemeinde = gemeinde_staffeln_text("de") + ". Nur Jahresrechnung, kündbar auf Ende des laufenden Abrechnungsjahres."
     teile = ["# Meyssens", "",
              "> Digitale Lösungen aus der Schweiz: eine Plattform für Bürgerbeteiligung für Gemeinden und Büroautomatisierung "
              "für KMU (Was Ihren Betrieb verlässt, geben Sie frei. Automatischen Versand gibt es nur, wenn Sie ihn ausdrücklich einschalten.) "

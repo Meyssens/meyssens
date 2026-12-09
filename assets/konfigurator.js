@@ -16,7 +16,7 @@
   function karten() {
     $("#bausteine").innerHTML = KAT.bausteine.filter(b => b.zielgruppe === "unternehmen").map(b => {
       const bald = b.status !== "verfuegbar";
-      const opt = b.staffeln.map(s => `<option value="${s.id}">bis ${s.bis.toLocaleString("de-CH")} ${esc(b.einheit)}: ${MeyssensPreis.chf(s.preis_monat_rappen)} pro Monat</option>`).join("");
+      const opt = b.staffeln.map(s => `<option value="${s.id}">bis ${s.bis.toLocaleString("de-CH")} ${esc(s.bis === 1 && b.einheit_einzahl ? b.einheit_einzahl : b.einheit)}: ${MeyssensPreis.chf(s.preis_monat_rappen)} pro Monat</option>`).join("");
       const extra = (b.enthaelt || []).concat((b.enthaelt_bald || []).map(x => x + " (bald)"));
       return `<div class="karte" ${bald ? 'aria-disabled="true"' : ""}>
         <label class="zeile"><input type="checkbox" data-id="${b.id}" ${bald ? "disabled" : ""}> <strong>${esc(b.name)}</strong>${bald ? " (bald verfügbar)" : ""}</label>

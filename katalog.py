@@ -15,19 +15,7 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-# E-91 Punkt 8: Kündigung «auf Ende der laufenden Abrechnungsperiode» statt «der bezahlten». Die Katalogdatei von web
-# bleibt unverändert; die Website zeigt die neue Formulierung (Meldung an web: Katalog und preis.js nachziehen).
-KUENDIGUNG_ALT_NEU = (("Jahresabo auf Ende des bezahlten Jahres", "Jahresabo auf Ende der laufenden Abrechnungsperiode (Jahr)"),
-                      ("kündbar auf Ende des bezahlten Jahres", "kündbar auf Ende der laufenden Abrechnungsperiode (Jahr)"))
-
-
-def _kuendigung(roh):
-    for alt, neu in KUENDIGUNG_ALT_NEU:
-        roh = roh.replace(alt, neu)
-    return roh
-
-
-KAT = json.loads(_kuendigung((ROOT / "assets" / "katalog.json").read_text(encoding="utf-8")))
+KAT = json.loads((ROOT / "assets" / "katalog.json").read_text(encoding="utf-8"))
 START = json.loads((ROOT / "assets" / "startbereitschaft.json").read_text(encoding="utf-8"))
 VERSION = KAT["version"]
 MWST = KAT["mwst_hinweis"]
@@ -81,9 +69,8 @@ def bis_monat(bid):
 def staffeln(bid):
     """[(Staffel-ID, Text «bis 50 Rechnungen pro Monat», Rappen)]"""
     b = baustein(bid)
-    # E-91 Punkt 10: «bis 1 Postfach» statt «bis 1 Postfächer» (Einzahl für 1; die Katalogdatei bleibt unverändert)
-    einzahl = {"Postfächer": "Postfach"}
-    return [(s["id"], "bis %s %s" % (tausender(s["bis"]), einzahl.get(b["einheit"], b["einheit"]) if s["bis"] == 1 else b["einheit"]),
+    # «bis 1 Postfach»: Einzahl aus dem Katalogfeld einheit_einzahl (E-97), wie im Konfigurator-Gerüst
+    return [(s["id"], "bis %s %s" % (tausender(s["bis"]), b.get("einheit_einzahl") or b["einheit"] if s["bis"] == 1 else b["einheit"]),
              s["preis_monat_rappen"]) for s in b["staffeln"]]
 
 
@@ -187,10 +174,10 @@ def betraege():
 # deutsche Text aus katalog.json/startbereitschaft.json ({werktage} bleibt Platzhalter). Ändert web/Lionel einen Text, bricht der
 # Build ab, bis die Übersetzung hier nachgezogen ist (nie veraltete Übersetzungen anzeigen).
 UEBERSETZT = {
-    "Jahreszahlung: 12 Monate zum Preis von 10, kündbar auf Ende der laufenden Abrechnungsperiode (Jahr).": {
-        "fr": "Paiement annuel\u00a0: 12 mois au prix de 10, résiliable pour la fin de la période de facturation en cours (année).",
-        "it": "Pagamento annuale: 12 mesi al prezzo di 10, disdicibile alla fine del periodo di fatturazione in corso (anno).",
-        "en": "Annual payment: 12 months for the price of 10, cancellable at the end of the current billing period (year)."},
+    "Jahreszahlung: 12 Monate zum Preis von 10, kündbar auf Ende des laufenden Abrechnungsjahres.": {
+        "fr": "Paiement annuel\u00a0: 12 mois au prix de 10, résiliable pour la fin de l'année de facturation en cours.",
+        "it": "Pagamento annuale: 12 mesi al prezzo di 10, disdicibile alla fine dell'anno di fatturazione in corso.",
+        "en": "Annual payment: 12 months for the price of 10, cancellable at the end of the current billing year."},
     "Wir richten die Plattform nach Ihren Angaben ein (einmalig).": {
         "fr": "Nous mettons en place la plateforme selon vos indications (une seule fois).",
         "it": "Configuriamo la piattaforma secondo le Sue indicazioni (una tantum).",

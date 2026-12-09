@@ -61,7 +61,7 @@
     return {katalog_version: kat.version, positionen: pos, zwischensumme_rappen: zw, rabatt_prozent: proz,
             rabatt_rappen: zw - total, total_monat_rappen: total, zahlweise: zahlweise, total_jahr_rappen: jahr,
             einmalig_rappen: einmalig, erste_zahlung_rappen: (jahr || total) + einmalig,
-            hinweise: [jahr ? "Jahresabo: 12 Monate zum Preis von 10, kündbar auf Ende des bezahlten Jahres." : "Monatlich kündbar auf Ende der bezahlten Periode.", kat.mwst_hinweis]};
+            hinweise: [jahr ? "Jahresabo: 12 Monate zum Preis von 10, kündbar auf Ende des laufenden Abrechnungsjahres." : "Monatlich kündbar auf Ende des laufenden Abrechnungsmonats.", kat.mwst_hinweis]};
   }
   var api = {angebot: angebot, chf: chf, runde5: runde5};
   if (typeof module !== "undefined" && module.exports) module.exports = api; else wurzel.MeyssensPreis = api;

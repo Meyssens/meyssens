@@ -84,7 +84,7 @@ HILFE = [
      "Sie kündigen im Konto. Das Abo läuft bis zum Ende der laufenden Abrechnungsperiode (Monat oder Jahr).",
      [("So kündigen Sie", [
          "Die Inhaberin oder der Inhaber kündigt direkt im Konto; ein Grund ist freiwillig. Das Abo endet auf Ende der laufenden "
-         "Abrechnungsperiode (Monat oder Jahr). Gemeinden haben immer ein Jahresabo; es ist auf Ende der laufenden Abrechnungsperiode (Jahr) kündbar."]),
+         "Abrechnungsperiode (Monat oder Jahr). Gemeinden haben immer ein Jahresabo; es ist auf Ende des laufenden Abrechnungsjahres kündbar."]),
       ("Kündigung rückgängig machen", [
          "Bis zum Ende der laufenden Abrechnungsperiode können Sie die Kündigung im Konto zurücknehmen; das Abo läuft dann weiter."]),
       ("Nach dem Ende", [

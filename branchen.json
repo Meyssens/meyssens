@@ -2010,10 +2010,10 @@
     "aktualisiert": "2026-12-07",
     "name": "Physiotherapie",
     "fuer": "Physiotherapiepraxen",
-    "kurz": "Krankenkassenbelege nach Tarif 595 vorbereiten und Fristen für Verordnungen und Kostengutsprachen überwachen.",
-    "beschreibung": "Digitale Abläufe für Physiotherapiepraxen: Belege nach Tarif 595 und Fristen für Verordnungen und Kostengutsprachen vorbereiten.",
+    "kurz": "Terminanfragen mit Antwortentwurf beantworten und offene Kostengutsprachen als Entwurf nachfassen.",
+    "beschreibung": "Digitale Abläufe für Physiotherapiepraxen: Antwortentwürfe für Terminanfragen und Nachfassen offener Kostengutsprachen.",
     "intro": "In der Physiotherapie entsteht viel Arbeit, die nicht abgerechnet werden kann: Kostengutsprachen, Rechnungskontrolle, Kommunikation mit Versicherern und Terminplanung. Eine Leistungsdatenerhebung zeigt, dass Physiotherapeutinnen und Physiotherapeuten für rund 15 Prozent ihrer Arbeitszeit mit dem heutigen Tarif nicht entschädigt werden. Ab 2027 kommt für Präventions- und Trainingsangebote der neue Tarif 595 dazu.",
-    "kurzantwort": "Eine Physiotherapiepraxis kann mit Meyssens Krankenkassenbelege nach Tarif 595 im Format XML 5.0 erstellen, Fristen für Verordnungen und Kostengutsprachen überwachen und Anfragen als Entwurf vorbereiten lassen. Tarifcodes, Belege und jede Anfrage gibt die Praxis frei. Gesundheitsdaten sind besonders schützenswert und unterstehen dem Berufsgeheimnis.",
+    "kurzantwort": "Eine Physiotherapiepraxis kann mit Meyssens Terminanfragen mit Antwortentwürfen beantworten und offene Kostengutsprachen als Entwurf nachfassen; Fristen überwachen Sie selbst. Jede Anfrage gibt die Praxis frei. Gesundheitsdaten sind besonders schützenswert und unterstehen dem Berufsgeheimnis.",
     "probleme": [
       {
         "titel": "Viel Arbeit ohne Vergütung",
@@ -2057,7 +2057,7 @@
       },
       {
         "frage": "Wer stellt das Gesuch um Kostengutsprache?",
-        "antwort": "Die verordnende Ärztin oder der verordnende Arzt. Der Ablauf erinnert Ihre Praxis rechtzeitig daran, das Gesuch anzufragen."
+        "antwort": "Die verordnende Ärztin oder der verordnende Arzt. Offene Kostengutsprachen fasst der Baustein Anfragen als Entwurf zur Freigabe nach; die Fristen überwachen Sie selbst."
       },
       {
         "frage": "Was kostet die Automatisierung für eine Physiotherapiepraxis?",
@@ -2073,8 +2073,8 @@
       "mail-assistent"
     ],
     "seo_titel": "Physiopraxis: Anfragen und Verordnungen im Blick | Meyssens",
-    "seo_beschreibung": "Terminanfragen erhalten einen Antwortentwurf, und Sie sehen rechtzeitig, wann eine Kostengutsprache nötig ist. Sie geben frei. Paket Anfragen ab %(monat)s.",
-    "h1": "Physiotherapie digitalisieren: Tarif 595 und Fristen für Verordnungen",
+    "seo_beschreibung": "Terminanfragen erhalten einen Antwortentwurf, offene Kostengutsprachen werden nachgefasst. Sie geben frei. Paket Anfragen ab %(monat)s.",
+    "h1": "Physiotherapie: Terminanfragen und Kostengutsprachen nachfassen",
     "schweiz": "Gesundheitsdaten sind nach dem Datenschutzgesetz (DSG) besonders schützenswert und unterstehen dem Berufsgeheimnis. Für Personendaten gelten bei uns zwei Bedingungen: Vertrag zur Auftragsbearbeitung und Datenminimierung."
   },
   {
