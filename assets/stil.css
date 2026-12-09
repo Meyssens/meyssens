@@ -1491,6 +1491,7 @@ html:not(.js) [data-abstimmen],html:not(.js) [data-markieren]{display:none}
 .sh-preiszeile{margin:1.1rem auto 0;max-width:46em;color:var(--ink2);font-size:15px;font-weight:500;line-height:1.7;text-align:center}
 .sh-preiszeile>span[data-i18n]{white-space:nowrap}
 .sh-preis-trenner{color:var(--blue);margin:0 .45rem}
+@media(max-width:700px){.sh-preiszeile>span[data-i18n]{display:block}.sh-preis-trenner{display:none}}
 .kurzantwort.kurz-unten{max-width:720px;margin:2.5rem auto 2rem;padding:0 5%;border:0;border-radius:0;background:none;text-align:left}
 .kurzantwort.kurz-unten p{font-size:.85rem;line-height:1.6;color:var(--ink3)}
 .kurzantwort.kurz-unten .ka-text{font-size:.85rem;color:var(--ink3)}
