@@ -54,7 +54,7 @@
 
   document.addEventListener("submit", function (ev) {
     var f = ev.target;
-    if (!f || !/formspree\.io/.test(f.getAttribute("action") || "")) return;
+    if (!f || !/app\.meyssens\.ch\/api\/v1\/kontakt/.test(f.getAttribute("action") || "")) return;
     if (typeof f.checkValidity === "function" && !f.checkValidity()) return;
     var knopf = f.querySelector('button[type="submit"], button:not([type]), input[type="submit"]');
     var pilot = f.hasAttribute("data-anfrage") || /Pilot/.test(knopf ? (knopf.value || text(knopf)) : "");

@@ -49,7 +49,7 @@
 <link rel="stylesheet" href="/assets/site.css?v=1879708b63">
 <link rel="stylesheet" href="/assets/stil.css?v=769117f554">
 
-<!-- statistik --><script src="/assets/statistik.js?v=c54582388e" defer=""></script><script defer="" src="https://stats.meyssens.ch/script.js" data-website-id="e69aec4e-b2ad-44fa-8d90-60411696ad18" data-domains="meyssens.ch" data-do-not-track="true"></script><!-- /statistik -->
+<!-- statistik --><script src="/assets/statistik.js?v=f8d27d9a91" defer=""></script><script defer="" src="https://stats.meyssens.ch/script.js" data-website-id="e69aec4e-b2ad-44fa-8d90-60411696ad18" data-domains="meyssens.ch" data-do-not-track="true"></script><!-- /statistik -->
 </head>
 <body class="stil gemeinden">
 <a class="skip-link" href="#main">Zum Inhalt springen</a>
@@ -538,7 +538,7 @@
 <div class="ccard r d1">
 <!-- auto:anfrage:start -->
 <div class="anfrage" id="anfrage">
-<form class="anfrage-form" data-anfrage="" action="https://formspree.io/f/xlgpzzew" method="post" novalidate="" aria-labelledby="anfrage-titel">
+<form class="anfrage-form" data-anfrage="" action="https://app.meyssens.ch/api/v1/kontakt" method="post" novalidate="" aria-labelledby="anfrage-titel">
 <h3 class="anfrage-titel" id="anfrage-titel" data-i18n="anf.titel">Request an offer</h3>
 <p class="anfrage-hinweis" data-i18n="anf.pflicht">Fields marked with * are required.</p>
 <input type="hidden" name="_subject" value="Anfrage über meyssens.ch (Gemeinden)">
@@ -660,7 +660,7 @@ const FORM_MSG = {
 };
 // Alle Formulare der Seite (Kontakt und, auf Branchenseiten, je ein Formular pro Baustein);
 // ohne das Anfrageformular (data-anfrage), das assets/anfrage.js mit Prüfung und E-Mail-Rückfall sendet
-document.querySelectorAll('form[action*="formspree.io"]:not([data-anfrage])').forEach(function(contactForm){
+document.querySelectorAll('form[action*="app.meyssens.ch/api/v1/kontakt"]:not([data-anfrage])').forEach(function(contactForm){
   contactForm.addEventListener('submit', function(e){
     e.preventDefault();
     const btn = contactForm.querySelector('button[type="submit"]');
@@ -708,6 +708,6 @@ document.querySelectorAll('form[action*="formspree.io"]:not([data-anfrage])').fo
 })();
 </script>
 <script src="/assets/demos.js?v=2f3c3e7547" defer=""></script>
-<script src="/assets/anfrage.js?v=2098711b4b" defer=""></script>
+<script src="/assets/anfrage.js?v=1a4c61967f" defer=""></script>
 </body>
 </html>

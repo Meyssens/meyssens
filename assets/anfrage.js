@@ -1,10 +1,10 @@
 /* Anfrageformular "Anfrage senden" / "Angebot anfragen" (Gemeinden- und Unternehmen-Seite).
 
    ANFRAGE_ZIEL ist die einzige Einstellung: die Adresse, an die das Formular sendet,
-   zum Beispiel ein Formspree-Endpoint wie "https://formspree.io/f/XXXXXXXX".
+   hier der eigene Kontakt-Endpunkt auf app.meyssens.ch (E-117).
    Solange sie leer ist oder das Senden fehlschlägt, öffnet das Skript ein vorbefülltes E-Mail an info@meyssens.ch (E-81)
    (der mailto-Rückfall steht nur hier, nicht im action des Formulars). Muss mit FORMULAR_ZIEL in build.py übereinstimmen. */
-var ANFRAGE_ZIEL = "https://formspree.io/f/xlgpzzew";
+var ANFRAGE_ZIEL = "https://app.meyssens.ch/api/v1/kontakt";
 
 (function () {
   // Rückfall-Adresse: /gemeinden/ lionel@, Seiten für Unternehmen info@ (Entscheid 26.11.2026)

@@ -27,7 +27,7 @@ ohne Personendaten in Ereignissen. Nicht veröffentlicht (`_config.yml` exclude)
 | `konfigurator-2-paket` | `paket` (Katalog-Kennung), `vorwahl` | Baustein angehakt | Welche Bausteine gewählt werden |
 | `konfigurator-3-zusatz` | `zusatz` (einrichtung, jahreszahlung, groesse) | Zusatz gewählt | Nutzung von Einrichtung durch uns, Jahreszahlung, grösserer Staffel |
 | `konfigurator-4-zusammenfassung` | – | Preis vollständig, «Weiter zur Bestellung» wird aktiv | Wer einen gültigen Preis sieht |
-| `anfrage-abgeschickt` | `bereich` (erster Pfadteil) | Anfrageformular (Formspree) gültig abgeschickt, auf jeder Seite | Schritt «Anfrage gesendet» |
+| `anfrage-abgeschickt` | `bereich` (erster Pfadteil) | Anfrageformular (eigener Endpunkt app.meyssens.ch/api/v1/kontakt) gültig abgeschickt, auf jeder Seite | Schritt «Anfrage gesendet» |
 | `konfigurator-5-bestellen` | – | Klick auf aktives «Weiter zur Bestellung» (app.meyssens.ch) | Ziel: Bestellung begonnen |
 
 `vorwahl: ja` heisst: Auswahl kam von der Branchenseite (`?branche=`), nicht von einem Klick.

@@ -38,7 +38,7 @@ Quellen:
                            Die Bereiche <!-- auto:name:start --> bis <!-- auto:name:ende --> der Startseite
                            (Produktansicht, Demos, In Planung, Zahlen) schreibt build.py selbst neu.
   ansichten.html           Demos (Stufe «Demo verfügbar») und Beispielansichten (In Planung) im Gerätefenster
-  gemeinden/index.html     Formspree-Ziel, Einwilligung und Formular-Skript des bestehenden Kontaktformulars.
+  gemeinden/index.html     Formular-Ziel, Einwilligung und Formular-Skript des bestehenden Kontaktformulars.
                            build.py schreibt dort die Bereiche auto:buehne und auto:ablauf-1 bis -3 neu
                            (Beispielansichten aus ansichten.html), alles andere bleibt von Hand gepflegt.
 """
@@ -1480,8 +1480,8 @@ STUFE_PRODUKTE = ("Produkte", "/produkte/")
 STUFE_UEBER = ("Über uns", "/ueber-uns/")
 OG_STANDARD = ("/og-image.png", "Meyssens – Digitale Infrastruktur für Organisationen")
 # Stand der Seiten ohne eigenes Prüfdatum (Startseite, Übersichten, Über uns, Produkte): bei inhaltlichen Änderungen anpassen
-# Formspree-Ziel und Einwilligung der Produkt-, Baustein- und Branchenformulare (vorher aus dem Gemeinden-Formular gelesen)
-FORMULAR_ZIEL = "https://formspree.io/f/xlgpzzew"
+# Formular-Ziel (eigener Kontakt-Endpunkt, E-117) und Einwilligung der Produkt-, Baustein- und Branchenformulare (vorher aus dem Gemeinden-Formular gelesen)
+FORMULAR_ZIEL = "https://app.meyssens.ch/api/v1/kontakt"
 EINWILLIGUNG = '<div class="fgrp"><label style="display:flex;gap:.6rem;align-items:flex-start;font-size:.8rem;line-height:1.6;color:var(--ink3);cursor:pointer"><input type="checkbox" name="datenschutz-gelesen" required style="margin-top:.25rem;flex:none"><span data-i18n-html="contact.form.consent">Ich habe die <a href="/datenschutz/" style="color:var(--blue)">Datenschutzerklärung</a> gelesen und bin mit der Verarbeitung meiner Angaben zur Bearbeitung der Anfrage einverstanden.</span></label></div>'
 
 SEITEN_STAND = "2026-11-13"
@@ -3831,7 +3831,7 @@ def versioniere_assets():
 QUELLEN = ["Google-Suche", "Werkzeug oder Vorlage", "Brief", "LinkedIn", "Empfehlung (z. B. Treuhandbüro)",
            "Anlass oder Verband", "Google-Anzeige", "Andere"]
 QUELLE_MARKER = re.compile(r"<!-- quelle -->.*?<!-- /quelle -->\s*", re.S)
-FORM_RE = re.compile(r'<form\b[^>]*action="https://formspree\.io/[^"]*"[^>]*>.*?</form>', re.S)
+FORM_RE = re.compile(r'<form\b[^>]*action="https://app\.meyssens\.ch/api/v1/kontakt"[^>]*>.*?</form>', re.S)
 EINW_RE = re.compile(r'<div class="fgrp(?: anfrage-einw)?">(?=<label style="display:flex|<input type="checkbox" id="anf-einwilligung")')
 
 

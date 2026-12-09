@@ -46,7 +46,7 @@
 <link rel="stylesheet" href="/assets/branche.css?v=eb5cb22739">
 <style>.bn .bn-kurz-abschnitt{padding-top:0;padding-bottom:.75rem}.bn .bn-kurz-abschnitt .bn-kurz{margin:0;max-width:52rem}.bn-anker{position:absolute;scroll-margin-top:80px}.bn .bn-langtext h2{font-size:clamp(1.25rem,2.4vw,1.55rem);margin:2rem 0 .6rem}.bn .bn-langtext h3{font-size:1.08rem;margin:1.5rem 0 .4rem}.bn .bn-langtext p,.bn .bn-langtext li{max-width:46rem;line-height:1.7;color:var(--ink2)}.bn .bn-langtext ul,.bn .bn-langtext ol{padding-left:1.2rem;max-width:46rem}.bn .bn-langtext .note,.bn .bn-langtext .checkliste,.bn .bn-langtext .vorlage{max-width:46rem}.bn .bn-r-form{display:flex;flex-wrap:wrap;gap:1rem 1.5rem;margin:1.25rem 0}.bn .bn-r-feld{margin:0;display:flex;flex-direction:column;gap:.35rem}.bn .bn-r-feld label{font-weight:600;color:var(--ink)}.bn .bn-r-feld input{width:10rem;max-width:100%;font:inherit;padding:.55rem .7rem;border:1px solid var(--ink3);border-radius:8px;background:#fff;color:var(--ink)}.bn .bn-r-feld input:focus-visible{outline:2px solid var(--blue);outline-offset:2px}.bn .bn-r-ergebnis{border:1px solid var(--bn-rand);border-radius:var(--r-lg);padding:1rem 1.25rem;background:#fff;box-shadow:var(--shadow-sm);max-width:44rem}.bn .bn-r-zeile{margin:.2rem 0;color:var(--ink2)}.bn .bn-r-zeile strong{color:var(--ink);font-weight:700}.bn .bn-r-fazit{margin:.7rem 0 0;color:var(--ink2);line-height:1.55}.bn .bn-r-fazit[hidden]{display:none}</style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://meyssens.ch/#org", "name": "Meyssens", "url": "https://meyssens.ch/", "logo": "https://meyssens.ch/logo.png", "email": "info@meyssens.ch", "founder": {"@id": "https://meyssens.ch/ueber-uns/#person"}, "address": {"@type": "PostalAddress", "streetAddress": "Turnhallenstrasse 13", "postalCode": "4460", "addressLocality": "Gelterkinden", "addressRegion": "BL", "addressCountry": "CH"}, "areaServed": {"@type": "Country", "name": "Schweiz"}, "knowsLanguage": "de-CH", "contactPoint": {"@type": "ContactPoint", "contactType": "customer support", "email": "info@meyssens.ch", "availableLanguage": "de"}}, {"@type": "WebSite", "@id": "https://meyssens.ch/#website", "name": "Meyssens", "url": "https://meyssens.ch/", "inLanguage": "de-CH", "publisher": {"@id": "https://meyssens.ch/#org"}}, {"@type": "Person", "@id": "https://meyssens.ch/ueber-uns/#person", "name": "Lionel Nickelsen", "url": "https://meyssens.ch/ueber-uns/", "worksFor": {"@id": "https://meyssens.ch/#org"}}, {"@type": "WebPage", "@id": "https://meyssens.ch/en/branchen/detailhandel/", "url": "https://meyssens.ch/en/branchen/detailhandel/", "name": "Payment reminders for shops and online shops | Meyssens", "inLanguage": "en", "isPartOf": {"@id": "https://meyssens.ch/#website"}, "translationOfWork": {"@id": "https://meyssens.ch/branchen/detailhandel/"}}]}</script>
-<!-- statistik --><script src="/assets/statistik.js?v=c54582388e" defer=""></script><script defer="" src="https://stats.meyssens.ch/script.js" data-website-id="e69aec4e-b2ad-44fa-8d90-60411696ad18" data-domains="meyssens.ch" data-do-not-track="true"></script><!-- /statistik -->
+<!-- statistik --><script src="/assets/statistik.js?v=f8d27d9a91" defer=""></script><script defer="" src="https://stats.meyssens.ch/script.js" data-website-id="e69aec4e-b2ad-44fa-8d90-60411696ad18" data-domains="meyssens.ch" data-do-not-track="true"></script><!-- /statistik -->
 </head>
 <body class="stil lang bn" data-sprachen="/assets/branche-detailhandel-sprachen.js?v=7482b0c0d3">
 <a class="skip-link" href="#main" data-i18n="b.skip">Skip to content</a>
@@ -264,7 +264,7 @@
 <p class="bn-lead" data-i18n="b.anfrage.lead">Tell us which till system, online shop and accounting software you use and what you do by hand today. We reply by e-mail with a proposal. The enquiry is non-binding.</p>
 </div>
 <div class="anfrage" id="anfrage">
-<form class="anfrage-form" data-anfrage="" action="https://formspree.io/f/xlgpzzew" method="post" novalidate="" aria-labelledby="anfrage-titel">
+<form class="anfrage-form" data-anfrage="" action="https://app.meyssens.ch/api/v1/kontakt" method="post" novalidate="" aria-labelledby="anfrage-titel">
 <h3 class="anfrage-titel" id="anfrage-titel" data-i18n="anf.titel">Send an enquiry</h3>
 <p class="anfrage-hinweis" data-i18n="anf.pflicht">Fields marked * are required.</p>
 <input type="hidden" name="_subject" value="Anfrage über meyssens.ch (Branche Detailhandel)">
@@ -362,7 +362,7 @@ document.addEventListener('keydown', function(e){
 });
 
 </script>
-<script src="/assets/anfrage.js?v=2098711b4b" defer=""></script>
+<script src="/assets/anfrage.js?v=1a4c61967f" defer=""></script>
 <script src="/assets/branche.js?v=2b5df6ef2d" defer=""></script>
 </body>
 </html>
