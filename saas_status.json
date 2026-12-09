@@ -1,5 +1,5 @@
 {
-  "bestellen_moeglich": false,
-  "recht_freigegeben": false,
+  "bestellen_moeglich": true,
+  "recht_freigegeben": true,
   "hinweis": "Schalter für den Livegang der SaaS-Website (Entscheid Lionel 07.12.2026). Erst auf true, wenn web «Bestellen möglich» meldet bzw. AGB, Datenschutz und AVV freigegeben sind. Umschalten nur mit ~/ms/saas/saas_website_live.sh."
 }
