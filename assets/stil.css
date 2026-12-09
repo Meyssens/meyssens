@@ -1487,6 +1487,14 @@ html:not(.js) [data-abstimmen],html:not(.js) [data-markieren]{display:none}
 .sh-reihe li{display:inline-flex;align-items:center;gap:.4rem;padding:0 1rem}
 .sh-reihe li + li{border-left:1px solid #CBD5E1}
 .sh-reihe svg{flex:none;color:var(--blue)}
+/* Startseite Variante A (09.12.2026): Preiszeile unter der Unterzeile, voller Absatz klein am Seitenende */
+.sh-preiszeile{margin:1.1rem auto 0;max-width:46em;color:var(--ink2);font-size:15px;font-weight:500;line-height:1.7;text-align:center}
+.sh-preiszeile>span[data-i18n]{white-space:nowrap}
+.sh-preis-trenner{color:var(--blue);margin:0 .45rem}
+.kurzantwort.kurz-unten{max-width:720px;margin:2.5rem auto 2rem;padding:0 5%;border:0;border-radius:0;background:none;text-align:left}
+.kurzantwort.kurz-unten p{font-size:.85rem;line-height:1.6;color:var(--ink3)}
+.kurzantwort.kurz-unten .ka-text{font-size:.85rem;color:var(--ink3)}
+.kurzantwort.kurz-unten .ka-stand{font-size:.75rem;color:var(--ink3);margin-top:.6rem}
 /* «Für Unternehmen»: ruhiger Knopf mit grauem Rand, beim Überfahren Indigo */
 .stil.start .start-held .btn-s,.stil.start .start-held a.btn-s:is(:link,:visited){background:#fff;color:var(--ink);border:1.5px solid #CBD5E1;font-weight:500}
 .stil.start .start-held .btn-s:hover{background:#fff;color:var(--blue);border-color:var(--blue)}

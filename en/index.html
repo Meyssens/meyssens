@@ -5,7 +5,7 @@
 <script>/* Sprachseiten (sprachseiten.py) */window.MS_SPRACHEN={"de": "/", "fr": "/fr/", "it": "/it/", "en": "/en/"};(function(){var c="en",m=window.MS_SPRACHEN;try{var l=localStorage.getItem("meyssens_lang");if(c==="de"&&l&&l!=="de"&&m[l]){location.replace(m[l]+location.search+location.hash);return}if(c!=="de")localStorage.setItem("meyssens_lang",c)}catch(e){}document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest(".lang-btn");if(!b)return;var z=b.getAttribute("data-lang");if(!m[z])return;e.preventDefault();e.stopImmediatePropagation();try{localStorage.setItem("meyssens_lang",z)}catch(x){}if(z!==c){try{window.umami&&umami.track("sprache-wechseln",{sprache:z})}catch(x){}location.href=m[z]+location.hash}},true)})();</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<script>/* Gespeicherte Sprache FR/IT/EN: Inhalt bis zur Übersetzung verbergen (kein Layoutsprung) und Übersetzungen sofort vorladen */try{var l=localStorage.getItem('meyssens_lang');if(l==='fr'||l==='it'||l==='en'){document.documentElement.classList.add('sprache-laedt');var p=document.createElement('link');p.rel='preload';p.as='script';p.href='/assets/start-sprachen.js?v=03c85f2494';document.head.appendChild(p)}}catch(e){}</script>
+<script>/* Gespeicherte Sprache FR/IT/EN: Inhalt bis zur Übersetzung verbergen (kein Layoutsprung) und Übersetzungen sofort vorladen */try{var l=localStorage.getItem('meyssens_lang');if(l==='fr'||l==='it'||l==='en'){document.documentElement.classList.add('sprache-laedt');var p=document.createElement('link');p.rel='preload';p.as='script';p.href='/assets/start-sprachen.js?v=21902d112d';document.head.appendChild(p)}}catch(e){}</script>
 <title>Digital solutions for municipalities and businesses, Switzerland</title>
 <meta name="description" content="A participation platform for municipalities, automation of routine work for businesses. From a single provider.">
 <meta property="og:title" content="Digital solutions for municipalities and businesses, Switzerland">
@@ -45,7 +45,7 @@
 <link rel="preload" href="/assets/schriften/inter-latin.woff2" as="font" type="font/woff2" crossorigin="">
 <link rel="stylesheet" href="/assets/site.css?v=1879708b63">
 <!-- head:ende -->
-<link rel="stylesheet" href="/assets/stil.css?v=769117f554">
+<link rel="stylesheet" href="/assets/stil.css?v=624beb5c49">
 <link rel="stylesheet" href="/assets/ablaeufe.css?v=d22c8253de">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://meyssens.ch/#org", "name": "Meyssens", "url": "https://meyssens.ch/", "logo": "https://meyssens.ch/logo.png", "email": "info@meyssens.ch", "founder": {"@id": "https://meyssens.ch/ueber-uns/#person"}, "address": {"@type": "PostalAddress", "addressRegion": "BL", "addressCountry": "CH"}}, {"@type": "WebSite", "@id": "https://meyssens.ch/#website", "name": "Meyssens", "url": "https://meyssens.ch/", "inLanguage": "de-CH", "publisher": {"@id": "https://meyssens.ch/#org"}}, {"@type": "Person", "@id": "https://meyssens.ch/ueber-uns/#person", "name": "Lionel Nickelsen", "url": "https://meyssens.ch/ueber-uns/", "worksFor": {"@id": "https://meyssens.ch/#org"}}, {"@type": "WebPage", "@id": "https://meyssens.ch/en/", "url": "https://meyssens.ch/en/", "name": "Digital solutions for municipalities and businesses, Switzerland", "inLanguage": "en", "isPartOf": {"@id": "https://meyssens.ch/#website"}, "translationOfWork": {"@id": "https://meyssens.ch/"}}]}</script>
 <!-- statistik --><script src="/assets/statistik.js?v=f8d27d9a91" defer=""></script><script defer="" src="https://stats.meyssens.ch/script.js" data-website-id="e69aec4e-b2ad-44fa-8d90-60411696ad18" data-domains="meyssens.ch" data-do-not-track="true"></script><!-- /statistik -->
@@ -93,7 +93,10 @@
 <section class="page-hero held start-held">
 <p class="sh-etikett" data-i18n="s.held.etikett">Participation · Automation</p>
 <h1 data-i18n-html="s.h1">Engage citizens. <span class="hl">Automate routine work.</span></h1>
-<p class="lead" data-i18n="s.lead">We bring municipalities closer to their residents with a participation platform and take routine work off businesses' hands.</p>
+<!-- auto:kurz-held:start -->
+<p class="lead" data-i18n="ka.kurz">Municipalities get a digital citizen participation platform, businesses get building blocks that prepare recurring office work as drafts. Whatever leaves your business, you approve.</p>
+<p class="sh-preiszeile"><span data-i18n="ka.zeile.0">Municipalities from CHF 1'900 per year</span> <span class="sh-preis-trenner" aria-hidden="true">·</span> <span data-i18n="ka.zeile.1">Businesses from CHF 79 per month</span> <span class="sh-preis-trenner" aria-hidden="true">·</span> <span data-i18n="ka.zeile.2">no setup fee</span></p>
+<!-- auto:kurz-held:ende -->
 <div class="held-knoepfe">
 <a href="/en/gemeinden/" class="btn-p"><span data-i18n="s.held.g">For municipalities</span> <svg width="14" height="14" viewbox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></a>
 <a href="/unternehmen/" class="btn-s"><span data-i18n="s.held.u">For businesses</span> <svg width="14" height="14" viewbox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></a>
@@ -105,16 +108,6 @@
 </ul>
 <a class="sh-weiter" href="#karten" aria-label="Continue to our offers" data-i18n-aria="s.held.weiter"><svg width="24" height="24" viewbox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9.5l6 6 6-6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a>
 </section>
-<!-- auto:kurz:start -->
-<section class="kurz-oben" aria-labelledby="ka-titel-start">
-<div class="kurzantwort" id="kurz-gesagt">
-<p class="ka-titel" id="ka-titel-start" data-i18n="ka.titel">In short</p>
-<p class="ka-text" data-i18n="ka.text">Meyssens offers municipalities a digital citizen participation platform on an annual subscription by population, and businesses building blocks on a monthly subscription that prepare recurring office work as drafts, such as payment reminders, enquiries, maintenance and service or the e-mail assistant. Whatever leaves your business, you approve.</p>
-<p class="ka-preis"><strong data-i18n="ka.preis.label">What Meyssens costs:</strong> <span data-i18n="ka.preis">Municipalities from CHF 1'900 per year by population, cancellable at the end of the current billing year; businesses from CHF 79 per month per building block, cancellable monthly. No setup fee.</span></p>
-<p class="ka-stand"><span data-i18n="ka.stand.label">Last updated on</span> <time datetime="2026-12-08">08.12.2026</time></p>
-</div>
-</section>
-<!-- auto:kurz:ende -->
 <section id="angebot" class="st-angebot" aria-label="Angebot">
 <div class="st-karten" id="karten">
 <article class="st-karte r" id="fuer-gemeinden">
@@ -324,6 +317,12 @@
 </div>
 </div>
 </section>
+<!-- auto:kurz:start -->
+<div class="kurzantwort kurz-unten" id="kurz-gesagt">
+<p class="ka-text"><span data-i18n="ka.text">Meyssens offers municipalities a digital citizen participation platform on an annual subscription by population, and businesses building blocks on a monthly subscription that prepare recurring office work as drafts, such as payment reminders, enquiries, maintenance and service or the e-mail assistant. Whatever leaves your business, you approve.</span> <span data-i18n="ka.preis">Municipalities from CHF 1'900 per year by population, cancellable at the end of the current billing year; businesses from CHF 79 per month per building block, cancellable monthly. No setup fee.</span></p>
+<p class="ka-stand"><span data-i18n="ka.stand.label">Last updated on</span> <time datetime="2026-12-09">09.12.2026</time></p>
+</div>
+<!-- auto:kurz:ende -->
 </main>
 <!-- fuss:start -->
 <footer>
@@ -418,7 +417,7 @@ document.addEventListener('keydown', function(e){
     if(!warten){
       warten = [];
       var s = document.createElement('script');
-      s.src = '/assets/start-sprachen.js?v=03c85f2494';
+      s.src = '/assets/start-sprachen.js?v=21902d112d';
       s.onload = function(){ warten.forEach(function(f){ f(); }); };
       s.onerror = fertigGeladen;
       document.head.appendChild(s);

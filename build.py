@@ -279,6 +279,16 @@ KURZ_RAHMEN = {
 }
 KURZ_MEHRSPRACHIG = {
     "start": {
+        # Variante A (Lionel 09.12.2026): kurze Unterzeile unter der Hero-Überschrift und schlanke Preiszeile;
+        # der volle Absatz («text», «preis») steht als kleiner Absatz am Ende der Seite, darunter das Datum (kurz_start)
+        "kurz": {"de": "Gemeinden erhalten eine Plattform für digitale Bürgerbeteiligung, Unternehmen Bausteine, die wiederkehrende Büroarbeit als Entwurf vorbereiten. Was den Betrieb verlässt, geben Sie frei.",
+                 "fr": "Les communes obtiennent une plateforme de participation citoyenne numérique, les entreprises des modules qui préparent le travail de bureau répétitif sous forme de brouillons. Ce qui quitte l'entreprise, c'est vous qui le validez.",
+                 "it": "I comuni ricevono una piattaforma di partecipazione digitale, le aziende moduli che preparano come bozza il lavoro d'ufficio ricorrente. Ciò che lascia l'azienda lo approva Lei.",
+                 "en": "Municipalities get a digital citizen participation platform, businesses get building blocks that prepare recurring office work as drafts. Whatever leaves your business, you approve."},
+        "zeile": {"de": ["Gemeinden ab %(g1)s pro Jahr", "Unternehmen ab %(monat)s pro Monat", "ohne Einrichtungsgebühr"],
+                  "fr": ["Communes dès %(g1)s par an", "Entreprises dès %(monat)s par mois", "sans frais de mise en place"],
+                  "it": ["Comuni da %(g1)s all'anno", "Aziende da %(monat)s al mese", "senza costi di configurazione"],
+                  "en": ["Municipalities from %(g1)s per year", "Businesses from %(monat)s per month", "no setup fee"]},
         "text": {"de": "Meyssens bietet Gemeinden eine Plattform für digitale Bürgerbeteiligung im Jahresabo nach Einwohnerzahl und Unternehmen Bausteine im Monatsabo, die wiederkehrende Büroarbeit als Entwurf vorbereiten, etwa Mahnwesen, Anfragen, Wartung und Service oder den Mail-Assistenten. Was den Betrieb verlässt, geben Sie frei.",
                  "fr": "Meyssens propose aux communes une plateforme de participation citoyenne numérique en abonnement annuel selon le nombre d'habitants, et aux entreprises des modules en abonnement mensuel qui préparent le travail de bureau répétitif sous forme de brouillons, par exemple les rappels de paiement, les demandes, l'entretien et le service ou l'assistant e-mail. Ce qui quitte l'entreprise, c'est vous qui le validez.",
                  "it": "Meyssens offre ai comuni una piattaforma di partecipazione digitale in abbonamento annuale secondo il numero di abitanti e alle aziende moduli in abbonamento mensile che preparano come bozza il lavoro d'ufficio ricorrente, per esempio solleciti, richieste, manutenzione e assistenza o l'assistente e-mail. Ciò che lascia l'azienda lo approva Lei.",
@@ -318,6 +328,30 @@ def kurz_mehrsprachig(name, zusatz=None):
     js = {l: "\n".join("    %s: %s," % (json.dumps(key), json.dumps(v[l], ensure_ascii=False)) for key, v in werte.items())
           for l in ("fr", "it", "en")}
     return html_, js
+
+
+START_STAND = "2026-12-09"  # Startseite: Unterzeile und Preiszeile (Variante A)
+
+
+def kurz_start():
+    # Startseite (Variante A, Lionel 09.12.2026): Unterzeile und Preiszeile im Hero (ohne Rahmen),
+    # voller Absatz als kleiner Absatz am Seitenende (bleibt für Suchmaschinen und KI-Assistenten lesbar), Datum als graue Zeile ganz unten
+    k, w, rahmen = KURZ_MEHRSPRACHIG["start"], preis_kurz(), KURZ_RAHMEN
+    werte = {"ka.kurz": k["kurz"], "ka.text": k["text"], "ka.preis": {l: t % w for l, t in k["preis"].items()},
+             "ka.stand.label": rahmen["stand"]}
+    for i in range(3):
+        werte["ka.zeile.%d" % i] = {l: z[i] % w for l, z in k["zeile"].items()}
+    e = lambda key: html.escape(werte[key]["de"])
+    punkte = ' <span class="sh-preis-trenner" aria-hidden="true">·</span> '.join(
+        '<span data-i18n="ka.zeile.%d">%s</span>' % (i, e("ka.zeile.%d" % i)) for i in range(3))
+    held = ('  <p class="lead" data-i18n="ka.kurz">%s</p>\n  <p class="sh-preiszeile">%s</p>' % (e("ka.kurz"), punkte))
+    unten = ('<div class="kurzantwort kurz-unten" id="kurz-gesagt">\n'
+             '  <p class="ka-text"><span data-i18n="ka.text">%s</span> <span data-i18n="ka.preis">%s</span></p>\n'
+             '  <p class="ka-stand"><span data-i18n="ka.stand.label">%s</span> <time datetime="%s">%s</time></p>\n</div>'
+             % (e("ka.text"), e("ka.preis"), e("ka.stand.label"), START_STAND, datum_ch(START_STAND)))
+    js = {l: "\n".join("    %s: %s," % (json.dumps(key), json.dumps(v[l], ensure_ascii=False)) for key, v in werte.items())
+          for l in ("fr", "it", "en")}
+    return held, unten, js
 
 
 def kurz_deutsch(name, anzahl_branchen=0):
@@ -1487,7 +1521,7 @@ EINWILLIGUNG = '<div class="fgrp"><label style="display:flex;gap:.6rem;align-ite
 SEITEN_STAND = "2026-11-13"
 # Übersichten, die seither geändert wurden (lastmod in der Sitemap)
 # 07.12.2026: Pakete, Kurzantworten oben, Bereinigung Angebotswörter. Gilt auch als dateModified im JSON-LD dieser Seiten.
-SEITEN_GEAENDERT = {"/": "2026-12-07", "/gemeinden/": "2026-12-07", "/branchen/": "2026-12-07", "/unternehmen/": "2026-12-07",
+SEITEN_GEAENDERT = {"/": "2026-12-09", "/gemeinden/": "2026-12-07", "/branchen/": "2026-12-07", "/unternehmen/": "2026-12-07",
                     "/preise/": "2026-12-07"}
 
 
@@ -3749,7 +3783,8 @@ def main():
     branchen_namen = {b["slug"]: b["name"] for b in branchen + artikel_branchen}
     neu = setze_auto(start, "unternehmen", startseite_unternehmen(branchen_namen, branchen_ablaeufe))
     neu = setze_auto(neu, "beispiel", start_beispiel(ablaeufe))
-    kasten_s, js_s = kurz_mehrsprachig("start")
+    held_s, kasten_s, js_s = kurz_start()
+    neu = setze_auto(neu, "kurz-held", held_s)
     neu = setze_auto(neu, "kurz", kasten_s)
     alt_js = lies("assets/start-sprachen.js")
     if setze_auto_js(alt_js, js_s) != alt_js:

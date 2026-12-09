@@ -12,16 +12,17 @@ const START_META = {
 const I18N = {
   fr: {
     /* auto:kurz:start */
-    "ka.titel": "En bref",
+    "ka.kurz": "Les communes obtiennent une plateforme de participation citoyenne numérique, les entreprises des modules qui préparent le travail de bureau répétitif sous forme de brouillons. Ce qui quitte l'entreprise, c'est vous qui le validez.",
     "ka.text": "Meyssens propose aux communes une plateforme de participation citoyenne numérique en abonnement annuel selon le nombre d'habitants, et aux entreprises des modules en abonnement mensuel qui préparent le travail de bureau répétitif sous forme de brouillons, par exemple les rappels de paiement, les demandes, l'entretien et le service ou l'assistant e-mail. Ce qui quitte l'entreprise, c'est vous qui le validez.",
-    "ka.preis.label": "Ce que coûte Meyssens :",
     "ka.preis": "Communes dès CHF 1'900 par an selon le nombre d'habitants, résiliable pour la fin de l'année de facturation en cours ; entreprises dès CHF 79 par mois et par module, résiliable chaque mois. Sans frais de mise en place.",
     "ka.stand.label": "Dernière mise à jour le",
+    "ka.zeile.0": "Communes dès CHF 1'900 par an",
+    "ka.zeile.1": "Entreprises dès CHF 79 par mois",
+    "ka.zeile.2": "sans frais de mise en place",
     /* auto:kurz:ende */
     "nav.gemeinden": "Pour les communes", "nav.unternehmen": "Pour les entreprises", "nav.ueberuns": "À propos", "nav.pakete": "Forfaits", "s.u.pakete": "Modules avec prix mensuels",
     "s.gespraech": "Prendre rendez-vous",
     "s.h1": 'Impliquer la population. <span class="hl">Automatiser les tâches répétitives.</span>',
-    "s.lead": "Nous rapprochons les communes de leur population grâce à une plateforme de participation et déchargeons les entreprises des tâches répétitives.",
     "s.held.g": "Pour les communes",
     "s.held.u": "Pour les entreprises",
     "s.held.etikett": "Participation · Automatisation",
@@ -93,16 +94,17 @@ const I18N = {
   },
   it: {
     /* auto:kurz:start */
-    "ka.titel": "In breve",
+    "ka.kurz": "I comuni ricevono una piattaforma di partecipazione digitale, le aziende moduli che preparano come bozza il lavoro d'ufficio ricorrente. Ciò che lascia l'azienda lo approva Lei.",
     "ka.text": "Meyssens offre ai comuni una piattaforma di partecipazione digitale in abbonamento annuale secondo il numero di abitanti e alle aziende moduli in abbonamento mensile che preparano come bozza il lavoro d'ufficio ricorrente, per esempio solleciti, richieste, manutenzione e assistenza o l'assistente e-mail. Ciò che lascia l'azienda lo approva Lei.",
-    "ka.preis.label": "Quanto costa Meyssens:",
     "ka.preis": "Comuni da CHF 1'900 all'anno secondo il numero di abitanti, disdicibile alla fine dell'anno di fatturazione in corso; aziende da CHF 79 al mese per modulo, disdicibile ogni mese. Senza costi di configurazione.",
     "ka.stand.label": "Ultimo aggiornamento il",
+    "ka.zeile.0": "Comuni da CHF 1'900 all'anno",
+    "ka.zeile.1": "Aziende da CHF 79 al mese",
+    "ka.zeile.2": "senza costi di configurazione",
     /* auto:kurz:ende */
     "nav.gemeinden": "Per i comuni", "nav.unternehmen": "Per le aziende", "nav.ueberuns": "Chi siamo", "nav.pakete": "Pacchetti", "s.u.pakete": "Moduli con prezzi mensili",
     "s.gespraech": "Fissare un colloquio",
     "s.h1": 'Coinvolgere la cittadinanza. <span class="hl">Automatizzare il lavoro di routine.</span>',
-    "s.lead": "Avviciniamo i comuni alla loro popolazione con una piattaforma di partecipazione e togliamo alle aziende il lavoro di routine.",
     "s.held.g": "Per i comuni",
     "s.held.u": "Per le aziende",
     "s.held.etikett": "Partecipazione · Automazione",
@@ -174,16 +176,17 @@ const I18N = {
   },
   en: {
     /* auto:kurz:start */
-    "ka.titel": "In short",
+    "ka.kurz": "Municipalities get a digital citizen participation platform, businesses get building blocks that prepare recurring office work as drafts. Whatever leaves your business, you approve.",
     "ka.text": "Meyssens offers municipalities a digital citizen participation platform on an annual subscription by population, and businesses building blocks on a monthly subscription that prepare recurring office work as drafts, such as payment reminders, enquiries, maintenance and service or the e-mail assistant. Whatever leaves your business, you approve.",
-    "ka.preis.label": "What Meyssens costs:",
     "ka.preis": "Municipalities from CHF 1'900 per year by population, cancellable at the end of the current billing year; businesses from CHF 79 per month per building block, cancellable monthly. No setup fee.",
     "ka.stand.label": "Last updated on",
+    "ka.zeile.0": "Municipalities from CHF 1'900 per year",
+    "ka.zeile.1": "Businesses from CHF 79 per month",
+    "ka.zeile.2": "no setup fee",
     /* auto:kurz:ende */
     "nav.gemeinden": "For municipalities", "nav.unternehmen": "For businesses", "nav.ueberuns": "About us", "nav.pakete": "Packages", "s.u.pakete": "Building blocks with monthly prices",
     "s.gespraech": "Book a call",
     "s.h1": 'Engage citizens. <span class="hl">Automate routine work.</span>',
-    "s.lead": "We bring municipalities closer to their residents with a participation platform and take routine work off businesses' hands.",
     "s.held.g": "For municipalities",
     "s.held.u": "For businesses",
     "s.held.etikett": "Participation · Automation",
