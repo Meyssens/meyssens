@@ -12,13 +12,13 @@ const START_META = {
 const I18N = {
   fr: {
     /* auto:kurz:start */
-    "ka.kurz": "Les communes obtiennent une plateforme de participation citoyenne numérique, les entreprises des modules qui préparent le travail de bureau répétitif sous forme de brouillons. Ce qui quitte l'entreprise, c'est vous qui le validez.",
+    "ka.kurz": "Participation numérique pour les communes. Travail de bureau automatisé pour les entreprises.",
+    "ka.angebot": "Les communes obtiennent une plateforme de participation citoyenne numérique, les entreprises des modules qui préparent le travail de bureau répétitif sous forme de brouillons. Ce qui quitte l'entreprise, c'est vous qui le validez.",
     "ka.text": "Meyssens propose aux communes une plateforme de participation citoyenne numérique en abonnement annuel selon le nombre d'habitants, et aux entreprises des modules en abonnement mensuel qui préparent le travail de bureau répétitif sous forme de brouillons, par exemple les rappels de paiement, les demandes, l'entretien et le service ou l'assistant e-mail. Ce qui quitte l'entreprise, c'est vous qui le validez.",
     "ka.preis": "Communes dès CHF 1'900 par an selon le nombre d'habitants, résiliable pour la fin de l'année de facturation en cours ; entreprises dès CHF 79 par mois et par module, résiliable chaque mois. Sans frais de mise en place.",
     "ka.stand.label": "Dernière mise à jour le",
     "ka.zeile.0": "Communes dès CHF 1'900 par an",
     "ka.zeile.1": "Entreprises dès CHF 79 par mois",
-    "ka.zeile.2": "sans frais de mise en place",
     /* auto:kurz:ende */
     "nav.gemeinden": "Pour les communes", "nav.unternehmen": "Pour les entreprises", "nav.ueberuns": "À propos", "nav.pakete": "Forfaits", "s.u.pakete": "Modules avec prix mensuels",
     "s.gespraech": "Prendre rendez-vous",
@@ -88,20 +88,20 @@ const I18N = {
     "s.v1.titel": "Un interlocuteur direct", "s.v1.text": "Entreprise suisse basée à Gelterkinden. Vous avez un interlocuteur personnel.",
     "s.v2.titel": "Minimisation des données", "s.v2.text": "Nous ne traitons que les données nécessaires au processus. Vous pouvez exporter vos données à tout moment.",
     "s.v3.titel": "Protection des données selon le droit suisse", "s.v3.text": "Contrat de sous-traitance (AVV) dans chaque commande.",
-    "s.v4.titel": "Minimisation des données", "s.v4.text": "Nous ne traitons que les données dont le processus a vraiment besoin.",
+    "s.v4.titel": "Prix transparents", "s.v4.text": "Prix mensuels publiés sur la page des prix, sans frais de mise en place. Communes : prix annuel selon le nombre d'habitants.",
     "s.v5.titel": "Résiliable chaque mois", "s.v5.text": "L'abonnement mensuel est résiliable pour la fin de la période payée, l'abonnement annuel pour la fin de l'année de facturation en cours. Pour les communes : abonnement annuel selon le nombre d'habitants, résiliable pour la fin de l'année de facturation en cours.",
     "s.kontakt.label": "Contact", "s.kontakt.karte": "Comment nous joindre", "s.kontakt.antwort": "Réponse en règle générale dans un délai d'un jour ouvrable", "s.kontakt.sitz": "Entreprise suisse dont le siège est à Gelterkinden",
     "s.formular": "Formulaire de contact", "s.ende.titel": "Parlons de votre projet.", "s.ende.text": "Écrivez-nous par e-mail ou via le formulaire de contact. Vous recevrez une réponse en règle générale dans un délai d'un jour ouvrable. Entretiens par vidéo ou téléphone, sur rendez-vous."
   },
   it: {
     /* auto:kurz:start */
-    "ka.kurz": "I comuni ricevono una piattaforma di partecipazione digitale, le aziende moduli che preparano come bozza il lavoro d'ufficio ricorrente. Ciò che lascia l'azienda lo approva Lei.",
+    "ka.kurz": "Partecipazione digitale per i comuni. Lavoro d'ufficio automatizzato per le aziende.",
+    "ka.angebot": "I comuni ricevono una piattaforma di partecipazione digitale, le aziende moduli che preparano come bozza il lavoro d'ufficio ricorrente. Ciò che lascia l'azienda lo approva Lei.",
     "ka.text": "Meyssens offre ai comuni una piattaforma di partecipazione digitale in abbonamento annuale secondo il numero di abitanti e alle aziende moduli in abbonamento mensile che preparano come bozza il lavoro d'ufficio ricorrente, per esempio solleciti, richieste, manutenzione e assistenza o l'assistente e-mail. Ciò che lascia l'azienda lo approva Lei.",
     "ka.preis": "Comuni da CHF 1'900 all'anno secondo il numero di abitanti, disdicibile alla fine dell'anno di fatturazione in corso; aziende da CHF 79 al mese per modulo, disdicibile ogni mese. Senza costi di configurazione.",
     "ka.stand.label": "Ultimo aggiornamento il",
     "ka.zeile.0": "Comuni da CHF 1'900 all'anno",
     "ka.zeile.1": "Aziende da CHF 79 al mese",
-    "ka.zeile.2": "senza costi di configurazione",
     /* auto:kurz:ende */
     "nav.gemeinden": "Per i comuni", "nav.unternehmen": "Per le aziende", "nav.ueberuns": "Chi siamo", "nav.pakete": "Pacchetti", "s.u.pakete": "Moduli con prezzi mensili",
     "s.gespraech": "Fissare un colloquio",
@@ -171,20 +171,20 @@ const I18N = {
     "s.v1.titel": "Un referente diretto", "s.v1.text": "Impresa svizzera con sede a Gelterkinden. Avete un referente personale.",
     "s.v2.titel": "Minimizzazione dei dati", "s.v2.text": "Trattiamo solo i dati necessari al processo. Lei può esportare i suoi dati in qualsiasi momento.",
     "s.v3.titel": "Protezione dei dati secondo il diritto svizzero", "s.v3.text": "Accordo sul trattamento dei dati (AVV) in ogni ordinazione.",
-    "s.v4.titel": "Minimizzazione dei dati", "s.v4.text": "Trattiamo solo i dati di cui il processo ha davvero bisogno.",
+    "s.v4.titel": "Prezzi trasparenti", "s.v4.text": "Prezzi mensili pubblicati sulla pagina dei prezzi, senza costi di configurazione. Comuni: prezzo annuale secondo il numero di abitanti.",
     "s.v5.titel": "Disdicibile ogni mese", "s.v5.text": "L'abbonamento mensile è disdicibile alla fine del periodo pagato, quello annuale alla fine dell'anno di fatturazione in corso. Per i comuni: abbonamento annuale secondo il numero di abitanti, disdicibile alla fine dell'anno di fatturazione in corso.",
     "s.kontakt.label": "Contatto", "s.kontakt.karte": "Come raggiungerci", "s.kontakt.antwort": "Risposta di regola entro 1 giorno lavorativo", "s.kontakt.sitz": "Azienda svizzera con sede a Gelterkinden",
     "s.formular": "Modulo di contatto", "s.ende.titel": "Parliamo del vostro progetto.", "s.ende.text": "Scriveteci per e-mail o tramite il modulo di contatto. Riceverete una risposta di regola entro 1 giorno lavorativo. Colloqui in video o per telefono, su appuntamento."
   },
   en: {
     /* auto:kurz:start */
-    "ka.kurz": "Municipalities get a digital citizen participation platform, businesses get building blocks that prepare recurring office work as drafts. Whatever leaves your business, you approve.",
+    "ka.kurz": "Digital participation for municipalities. Automated office work for businesses.",
+    "ka.angebot": "Municipalities get a digital citizen participation platform, businesses get building blocks that prepare recurring office work as drafts. Whatever leaves your business, you approve.",
     "ka.text": "Meyssens offers municipalities a digital citizen participation platform on an annual subscription by population, and businesses building blocks on a monthly subscription that prepare recurring office work as drafts, such as payment reminders, enquiries, maintenance and service or the e-mail assistant. Whatever leaves your business, you approve.",
     "ka.preis": "Municipalities from CHF 1'900 per year by population, cancellable at the end of the current billing year; businesses from CHF 79 per month per building block, cancellable monthly. No setup fee.",
     "ka.stand.label": "Last updated on",
     "ka.zeile.0": "Municipalities from CHF 1'900 per year",
     "ka.zeile.1": "Businesses from CHF 79 per month",
-    "ka.zeile.2": "no setup fee",
     /* auto:kurz:ende */
     "nav.gemeinden": "For municipalities", "nav.unternehmen": "For businesses", "nav.ueberuns": "About us", "nav.pakete": "Packages", "s.u.pakete": "Building blocks with monthly prices",
     "s.gespraech": "Book a call",
@@ -254,7 +254,7 @@ const I18N = {
     "s.v1.titel": "A direct contact", "s.v1.text": "Swiss company based in Gelterkinden. You have a personal point of contact.",
     "s.v2.titel": "Data minimisation", "s.v2.text": "We process only the data the workflow needs. You can export your data at any time.",
     "s.v3.titel": "Data protection under Swiss law", "s.v3.text": "Data processing agreement (AVV) in every order.",
-    "s.v4.titel": "Data minimisation", "s.v4.text": "We only process the data the process really needs.",
+    "s.v4.titel": "Transparent prices", "s.v4.text": "Monthly prices published on the prices page, no setup fee. Municipalities: annual price by population.",
     "s.v5.titel": "Cancellable monthly", "s.v5.text": "The monthly subscription can be cancelled at the end of the paid period, the annual subscription at the end of the current billing year. For municipalities: annual subscription by population, cancellable at the end of the current billing year.",
     "s.kontakt.label": "Contact", "s.kontakt.karte": "How to reach us", "s.kontakt.antwort": "Reply usually within 1 working day", "s.kontakt.sitz": "Swiss company based in Gelterkinden",
     "s.formular": "Contact form", "s.ende.titel": "Let's talk about your project.", "s.ende.text": "Write to us by e-mail or through the contact form. You will receive a reply usually within 1 working day. Video or phone calls by appointment."
