@@ -122,7 +122,9 @@ HILFE = [
 FASSUNGEN = Path(__file__).resolve().parent / "recht_fassungen"
 FASSUNG_RE = re.compile(r"^Fassung (\d{4}-\d{2}-\d{2})", re.M)
 # Keine Standort- oder Zahlart-Angaben auf der Website (E-52/E-70). «Rechenzentrum» allein nennt keinen Ort (AVV 5, E-84).
-ORT_INTERN = re.compile(r"Zürich|europe-west|Region EU|Hosting|cloudscale|Stripe|TWINT|Karte", re.I)
+# Ausnahme (E-89, 09.12.2026): Speicherort der verschlüsselten Kopie ausser Haus bei Backblaze («Region EU Central, Amsterdam»),
+# von web in AVV 6.1 und Datenschutz 5 verlangt; Standortfreigabe nach E-52 steht noch aus (STATUS_zus.md).
+ORT_INTERN = re.compile(r"Zürich|europe-west|Region EU(?! Central, Amsterdam)|Hosting|cloudscale|Stripe|TWINT|Karte", re.I)
 FESTE_FASSUNG = ("AGB", "AVV")
 
 
