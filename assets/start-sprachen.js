@@ -54,7 +54,7 @@ const I18N = {
     "s.nachher": "Après", "s.nachher1": "Le rappel est prêt en projet", "s.nachher2": "Le paiement est rapproché", "s.nachher3": "Vous validez",
     "s.u.knopf": "Voir des exemples", "s.u.mehr": "Tout pour les entreprises",
     "s.ablauf.label": "Déroulement", "s.ablauf.titel": "Comment ça se passe",
-    "s.schritt1.titel": "Entretien", "s.schritt1.text": "Vous décrivez votre besoin par e-mail ou par chat ; vidéo ou téléphone dès le 5 janvier 2027.",
+    "s.schritt1.titel": "Entretien", "s.schritt1.text": "Vous décrivez votre besoin par e-mail, vidéo ou téléphone.",
     "s.schritt2.titel": "Abonnement mensuel", "s.schritt2.text": "Vous choisissez les modules en abonnement mensuel ; les prix mensuels sont publiés sur la page des prix. Résiliable chaque mois, ou paiement annuel : 12 mois au prix de 10. Les communes paient un prix annuel selon le nombre d'habitants, résiliable pour la fin de l'année de facturation en cours.",
     "s.schritt3.titel": "Mise en œuvre et exploitation", "s.schritt3.text": "Vous configurez vous-même, guidé pas à pas, ou commandez « Mise en place par nos soins » à prix fixe. Nous assurons l'exploitation personnellement, dès le premier entretien.",
     "s.bsp.label": "Exemples", "s.bsp.titel": "À quoi ça ressemble",
@@ -90,7 +90,7 @@ const I18N = {
     "s.v3.titel": "Protection des données selon le droit suisse", "s.v3.text": "Contrat de sous-traitance (AVV) dans chaque commande.",
     "s.v4.titel": "Minimisation des données", "s.v4.text": "Nous ne traitons que les données dont le processus a vraiment besoin.",
     "s.v5.titel": "Résiliable chaque mois", "s.v5.text": "L'abonnement mensuel est résiliable pour la fin de la période payée, l'abonnement annuel pour la fin de l'année de facturation en cours. Pour les communes : abonnement annuel selon le nombre d'habitants, résiliable pour la fin de l'année de facturation en cours.",
-    "s.formular": "Formulaire de contact", "s.ende.titel": "Parlons de votre projet.", "s.ende.text": "Écrivez-nous par e-mail ou via le formulaire de contact. Vous recevrez une réponse en règle générale dans un délai d'un jour ouvrable. Entretiens par vidéo ou téléphone dès le 5 janvier 2027, sur rendez-vous."
+    "s.formular": "Formulaire de contact", "s.ende.titel": "Parlons de votre projet.", "s.ende.text": "Écrivez-nous par e-mail ou via le formulaire de contact. Vous recevrez une réponse en règle générale dans un délai d'un jour ouvrable. Entretiens par vidéo ou téléphone, sur rendez-vous."
   },
   it: {
     /* auto:kurz:start */
@@ -136,7 +136,7 @@ const I18N = {
     "s.nachher": "Dopo", "s.nachher1": "Il promemoria è pronto in bozza", "s.nachher2": "Il pagamento viene abbinato", "s.nachher3": "Voi approvate",
     "s.u.knopf": "Vedere gli esempi", "s.u.mehr": "Tutto per le aziende",
     "s.ablauf.label": "Procedura", "s.ablauf.titel": "Come funziona",
-    "s.schritt1.titel": "Colloquio", "s.schritt1.text": "Ci descrivete la vostra esigenza per e-mail o chat; video o telefono dal 5 gennaio 2027.",
+    "s.schritt1.titel": "Colloquio", "s.schritt1.text": "Ci descrivete la vostra esigenza per e-mail, video o telefono.",
     "s.schritt2.titel": "Abbonamento mensile", "s.schritt2.text": "Lei sceglie i moduli in abbonamento mensile; i prezzi mensili sono pubblicati nella pagina dei prezzi. Disdicibile ogni mese, oppure pagamento annuale: 12 mesi al prezzo di 10. I comuni pagano un prezzo annuale secondo il numero di abitanti, disdicibile alla fine dell'anno di fatturazione in corso.",
     "s.schritt3.titel": "Realizzazione e gestione", "s.schritt3.text": "Configurate voi, guidati passo dopo passo, oppure ordinate «Configurazione da parte nostra» a prezzo fisso. Della gestione ci occupiamo personalmente, dal primo colloquio.",
     "s.bsp.label": "Esempi", "s.bsp.titel": "Come si presenta",
@@ -172,7 +172,7 @@ const I18N = {
     "s.v3.titel": "Protezione dei dati secondo il diritto svizzero", "s.v3.text": "Accordo sul trattamento dei dati (AVV) in ogni ordinazione.",
     "s.v4.titel": "Minimizzazione dei dati", "s.v4.text": "Trattiamo solo i dati di cui il processo ha davvero bisogno.",
     "s.v5.titel": "Disdicibile ogni mese", "s.v5.text": "L'abbonamento mensile è disdicibile alla fine del periodo pagato, quello annuale alla fine dell'anno di fatturazione in corso. Per i comuni: abbonamento annuale secondo il numero di abitanti, disdicibile alla fine dell'anno di fatturazione in corso.",
-    "s.formular": "Modulo di contatto", "s.ende.titel": "Parliamo del vostro progetto.", "s.ende.text": "Scriveteci per e-mail o tramite il modulo di contatto. Riceverete una risposta di regola entro 1 giorno lavorativo. Colloqui in video o per telefono dal 5 gennaio 2027, su appuntamento."
+    "s.formular": "Modulo di contatto", "s.ende.titel": "Parliamo del vostro progetto.", "s.ende.text": "Scriveteci per e-mail o tramite il modulo di contatto. Riceverete una risposta di regola entro 1 giorno lavorativo. Colloqui in video o per telefono, su appuntamento."
   },
   en: {
     /* auto:kurz:start */
@@ -218,7 +218,7 @@ const I18N = {
     "s.nachher": "After", "s.nachher1": "The reminder is ready as a draft", "s.nachher2": "The payment is matched", "s.nachher3": "You approve",
     "s.u.knopf": "View examples", "s.u.mehr": "Everything for businesses",
     "s.ablauf.label": "Process", "s.ablauf.titel": "How it works",
-    "s.schritt1.titel": "Conversation", "s.schritt1.text": "You describe what you need by e-mail or chat; video or phone from 5 January 2027.",
+    "s.schritt1.titel": "Conversation", "s.schritt1.text": "You describe what you need by e-mail, video or phone.",
     "s.schritt2.titel": "Monthly subscription", "s.schritt2.text": "You choose the building blocks on a monthly subscription; the monthly prices are published on the pricing page. Cancellable monthly, or pay yearly: 12 months for the price of 10. Municipalities pay an annual price by population, cancellable at the end of the current billing year.",
     "s.schritt3.titel": "Implementation and operation", "s.schritt3.text": "You set things up yourself, guided step by step, or order “Setup by us” at a fixed price. We look after operation personally, from the first conversation.",
     "s.bsp.label": "Examples", "s.bsp.titel": "What it looks like",
@@ -254,7 +254,7 @@ const I18N = {
     "s.v3.titel": "Data protection under Swiss law", "s.v3.text": "Data processing agreement (AVV) in every order.",
     "s.v4.titel": "Data minimisation", "s.v4.text": "We only process the data the process really needs.",
     "s.v5.titel": "Cancellable monthly", "s.v5.text": "The monthly subscription can be cancelled at the end of the paid period, the annual subscription at the end of the current billing year. For municipalities: annual subscription by population, cancellable at the end of the current billing year.",
-    "s.formular": "Contact form", "s.ende.titel": "Let's talk about your project.", "s.ende.text": "Write to us by e-mail or through the contact form. You will receive a reply usually within 1 working day. Video or phone calls from 5 January 2027 by appointment."
+    "s.formular": "Contact form", "s.ende.titel": "Let's talk about your project.", "s.ende.text": "Write to us by e-mail or through the contact form. You will receive a reply usually within 1 working day. Video or phone calls by appointment."
   }
 };
 

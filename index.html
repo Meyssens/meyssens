@@ -4,7 +4,7 @@
 <script>/* Sprachseiten (sprachseiten.py) */window.MS_SPRACHEN={"de": "/", "fr": "/fr/", "it": "/it/", "en": "/en/"};(function(){var c="de",m=window.MS_SPRACHEN;try{var l=localStorage.getItem("meyssens_lang");if(c==="de"&&l&&l!=="de"&&m[l]){location.replace(m[l]+location.search+location.hash);return}if(c!=="de")localStorage.setItem("meyssens_lang",c)}catch(e){}document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest(".lang-btn");if(!b)return;var z=b.getAttribute("data-lang");if(!m[z])return;e.preventDefault();e.stopImmediatePropagation();try{localStorage.setItem("meyssens_lang",z)}catch(x){}if(z!==c){try{window.umami&&umami.track("sprache-wechseln",{sprache:z})}catch(x){}location.href=m[z]+location.hash}},true)})();</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<script>/* Gespeicherte Sprache FR/IT/EN: Inhalt bis zur Übersetzung verbergen (kein Layoutsprung) und Übersetzungen sofort vorladen */try{var l=localStorage.getItem('meyssens_lang');if(l==='fr'||l==='it'||l==='en'){document.documentElement.classList.add('sprache-laedt');var p=document.createElement('link');p.rel='preload';p.as='script';p.href='/assets/start-sprachen.js?v=21902d112d';document.head.appendChild(p)}}catch(e){}</script>
+<script>/* Gespeicherte Sprache FR/IT/EN: Inhalt bis zur Übersetzung verbergen (kein Layoutsprung) und Übersetzungen sofort vorladen */try{var l=localStorage.getItem('meyssens_lang');if(l==='fr'||l==='it'||l==='en'){document.documentElement.classList.add('sprache-laedt');var p=document.createElement('link');p.rel='preload';p.as='script';p.href='/assets/start-sprachen.js?v=5d100853b1';document.head.appendChild(p)}}catch(e){}</script>
 <title>Beteiligung für Gemeinden, KMU-Automatisierung | Meyssens</title>
 <meta name="description" content="Gemeinden: Beteiligungsplattform mit Jahrespreis nach Einwohnerzahl. KMU: Mahnwesen, Anfragen, Wartung und Service im Monatsabo. Beispiele ansehen.">
 <meta property="og:title" content="Bürgerbeteiligung für Gemeinden, Automatisierung für KMU">
@@ -199,7 +199,7 @@
     <h2 data-i18n="s.ablauf.titel">So läuft es ab</h2>
   </div>
   <ol class="sg-schritte st-schritte" data-anim="schritte">
-    <li class="sg-schritt"><span class="st-ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></svg></span><h3><span class="st-nr">1</span> <span data-i18n="s.schritt1.titel">Gespräch</span></h3><p data-i18n="s.schritt1.text">Sie schildern Ihr Anliegen per Mail; Video oder Telefon ab 5. Januar 2027.</p></li>
+    <li class="sg-schritt"><span class="st-ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></svg></span><h3><span class="st-nr">1</span> <span data-i18n="s.schritt1.titel">Gespräch</span></h3><p data-i18n="s.schritt1.text">Sie schildern Ihr Anliegen per Mail, Video oder Telefon.</p></li>
     <li class="sg-schritt"><span class="st-ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 12h7M9 16h4"/></svg></span><h3><span class="st-nr">2</span> <span data-i18n="s.schritt2.titel">Monatsabo</span></h3><p data-i18n="s.schritt2.text">Sie wählen die Bausteine im Monatsabo, die Monatspreise stehen offen auf der Preisseite. Monatlich kündbar, oder jährlich: 12 Monate zum Preis von 10. Gemeinden zahlen einen Jahrespreis nach Einwohnerzahl, kündbar auf Ende des laufenden Abrechnungsjahres.</p></li>
     <li class="sg-schritt"><span class="st-ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></svg></span><h3><span class="st-nr">3</span> <span data-i18n="s.schritt3.titel">Umsetzung und Betrieb</span></h3><p data-i18n="s.schritt3.text">Sie richten selbst ein, Schritt für Schritt geführt, oder bestellen «Einrichtung durch uns» zum festen Preis. Den Betrieb betreuen wir persönlich, vom ersten Gespräch an.</p></li>
   </ol>
@@ -311,7 +311,7 @@
   <div class="schluss-karte sg-schluss r">
     <div class="sg-schluss-text">
       <h2 data-i18n="s.ende.titel">Sprechen wir über Ihr Vorhaben.</h2>
-      <p data-i18n="s.ende.text">Schreiben Sie uns per E-Mail oder über das Kontaktformular. Sie erhalten in der Regel innert 1 Werktag eine Antwort. Gespräche per Video oder Telefon ab 5. Januar 2027 nach Vereinbarung.</p>
+      <p data-i18n="s.ende.text">Schreiben Sie uns per E-Mail oder über das Kontaktformular. Sie erhalten in der Regel innert 1 Werktag eine Antwort. Gespräche per Video oder Telefon nach Vereinbarung.</p>
       <div class="held-knoepfe">
         <a href="mailto:info@meyssens.ch?subject=Gespr%C3%A4ch%20vereinbaren" class="btn-p btn-hell"><span data-i18n="s.gespraech">Gespräch vereinbaren</span> <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         <a href="/unternehmen/#kontakt" class="btn-p btn-hell"><span data-i18n="s.formular">Kontaktformular</span> <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
@@ -430,7 +430,7 @@ document.addEventListener('keydown', function(e){
     if(!warten){
       warten = [];
       var s = document.createElement('script');
-      s.src = '/assets/start-sprachen.js?v=21902d112d';
+      s.src = '/assets/start-sprachen.js?v=5d100853b1';
       s.onload = function(){ warten.forEach(function(f){ f(); }); };
       s.onerror = fertigGeladen;
       document.head.appendChild(s);

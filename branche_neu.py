@@ -33,7 +33,7 @@ SYMBOLE = {
 STATIONEN = ("eingang", "automatik", "freigabe", "ergebnis")
 # Wörter, die auf der neuen Seite nicht vorkommen dürfen (Geschäftsregel 05./06.12.2026). Ausnahmen, die bewusst
 # beschlossen sind, stehen nicht im Seiteninhalt, sondern nur in gemeinsamen Teilen (Fusszeile «Gratis-Werkzeuge»,
-# Herkunftsfrage «Gratis-Werkzeug oder Vorlage», Dankmeldung des Formulars mit Video/Telefon ab 5. Januar 2027).
+# Herkunftsfrage «Gratis-Werkzeug oder Vorlage», Dankmeldung des Formulars mit Video/Telefon nach Vereinbarung, ab sofort seit 09.12.2026).
 # «Gespräch ab 5. Januar» als Angebot ist verboten; Daten wie «ab 1. Januar 2027» (neue Pflicht) sind erlaubt.
 VERBOTEN = re.compile(r"pilot|gratis|kostenlos|gratuit|gratuito|free of charge|for free|ab 5\. januar|5 janvier|5 gennaio|5 january|january 5", re.I)
 ORDNER = "branchen_neu"  # je Branche eine Datei <slug>.json; _allgemein.json ergänzt den Block «allgemein» für Aufbau 2

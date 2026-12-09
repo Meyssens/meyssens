@@ -1157,11 +1157,11 @@ for url, text in list((u, t) for u, (t, _) in seiten.items()) + list(sprachseite
     m = RECHTSFORM.search(text)
     if m:
         fehler.append("%s: Rechtsformwort «%s»" % (url, m.group(0)))
-    # Supportzusage (E-59): Video/Telefon ab 5.1.2027, nie «kein Telefonsupport»
+    # Supportzusage (E-59): Video/Telefon nach Vereinbarung (ab sofort, Lionel 09.12.2026), nie «kein Telefonsupport»
     m = re.search(r"keinen? Telefonsupport|pas de support téléphonique|nessun supporto telefonico|no phone support", text, re.I)
     if m:
         fehler.append("%s: widerspricht Supportzusage «%s»" % (url, m.group(0)))
-# Telefonnummer bis 5.1.2027 nicht auf der Website (Entscheid Lionel 08.12.2026): keine Nummer, kein tel:-Link
+# Telefonnummer nicht auf der Website (Entscheid Lionel 08.12.2026): keine Nummer, kein tel:-Link, bis Lionel eine Geschäftsnummer nennt
 TELEFON = re.compile(r"\+41\s?78\s?864|\+41788643|078\s?864\s?3[67]|href=\"tel:", re.I)
 for url, text in list((u, t) for u, (t, _) in seiten.items()) + list(sprachseiten.items()):
     m = TELEFON.search(text)

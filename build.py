@@ -2073,7 +2073,7 @@ def brief_zielseiten(gemeinsam, vorlage_seite, ablaeufe, bekannte_seiten):
             '<section id="anfrage-bereich">\n  <div class="kopf-mitte r">\n    <span class="s-label">Gespräch</span>\n'
             '    <h2>Unverbindliches Gespräch per Mail (20 Minuten)</h2>\n'
             '    <p class="s-lead">Sie zeigen uns einen Ablauf, wir sagen Ihnen offen, was sich automatisieren lässt und was nicht. '
-            'Die Monatspreise der Bausteine stehen unter <a href="/preise/">Preise</a>. Video oder Telefon ab 5. Januar 2027.</p>\n  </div>\n%s\n</section>\n'
+            'Die Monatspreise der Bausteine stehen unter <a href="/preise/">Preise</a>. Gespräche per Video oder Telefon nach Vereinbarung.</p>\n  </div>\n%s\n</section>\n'
             '<script src="/assets/anfrage.js" defer></script>'
             % (hilfen, html.escape(x["titel"]), html.escape(x["text"]), html.escape(x["mensch"]), mini_geraet(x), ABLAUF_SKRIPT,
                b["zusatz"], anfrage_formular(b["seite"], "Betrieb", False)))
