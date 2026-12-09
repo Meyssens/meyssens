@@ -124,7 +124,19 @@ HILFE = [
 # einer neuen Fassung bestehen. Ändert sich ein Text ohne neues Fassungsdatum, bricht der Build ab.
 # Fehlt die Quelle in ~/ms, gilt die neueste abgelegte Fassung (keine veraltete Kopie im Code).
 FASSUNGEN = Path(__file__).resolve().parent / "recht_fassungen"
-FASSUNG_RE = re.compile(r"^Fassung (\d{4}-\d{2}-\d{2})", re.M)
+FASSUNG_RE = re.compile(r"^Fassung (\d{4}-\d{2}-\d{2}(?:-\d+)?)(?![\d-])", re.M)  # E-106: Zusatz «-2» für eine zweite Fassung am selben Tag
+
+
+def fassung_ordnung(pfad):
+    # DATENSCHUTZ_2026-12-10.md vor DATENSCHUTZ_2026-12-10-2.md (reine Textsortierung stellt «-2» vor «.md»)
+    teile = pfad.stem.split("_", 1)[1].split("-")
+    return (teile[:3], int(teile[3]) if len(teile) > 3 else 0)
+
+
+def fassung_ch(f, datum_ch):
+    # 2026-12-10 -> 10.12.2026; 2026-12-10-2 -> 10.12.2026 (Ausgabe 2)
+    teile = f.split("-")
+    return datum_ch("-".join(teile[:3])) + (" (Ausgabe %s)" % teile[3] if len(teile) > 3 else "")
 # Keine Standort- oder Zahlart-Angaben auf der Website (E-52/E-70). «Rechenzentrum» allein nennt keinen Ort (AVV 5, E-84).
 ORT_INTERN = re.compile(r"Zürich|europe-west|Region EU|Hosting|cloudscale|Stripe|TWINT|Karte", re.I)
 FESTE_FASSUNG = ("AGB", "AVV")
@@ -176,7 +188,7 @@ def quelle(name, freigegeben):
         return roh, ablegen(name, roh, datei)
     if freigegeben:
         raise SystemExit("saas_status.json: recht_freigegeben, aber %s fehlt" % datei)
-    alle = sorted(FASSUNGEN.glob("%s_*.md" % name))
+    alle = sorted(FASSUNGEN.glob("%s_*.md" % name), key=fassung_ordnung)
     if not alle:
         raise SystemExit("%s fehlt, und keine Fassung in %s" % (datei, FASSUNGEN))
     roh = alle[-1].read_text(encoding="utf-8")
@@ -323,7 +335,7 @@ def erzeuge(gemeinsam, vorlage_seite, h):
         inhalt = ('<section id="text">\n  <div class="artikel-text r">\n%s%s%s\n  </div>\n</section>\n'
                   % (hinweis, zeile, markdown(md.replace("{mwst_klausel}", _mwst_klausel()))))
         seite(stufen, titel, beschreibung, "Rechtliches" if freigegeben else "Noch nicht in Kraft", h1,
-              "Fassung vom %s." % h["datum_ch"](f), inhalt)
+              "Fassung vom %s." % fassung_ch(f, h["datum_ch"]), inhalt)
 
     for pfad, datei, name, titel, beschreibung, h1 in RECHT:
         roh, f = quelle(datei, freigegeben)
@@ -333,9 +345,9 @@ def erzeuge(gemeinsam, vorlage_seite, h):
                     fuer_website(roh, datei), f, fest)
         if datei in FESTE_FASSUNG:
             # Jede abgelegte Fassung unter fester Adresse (Bestellbestätigung verweist darauf)
-            for ablage in sorted(FASSUNGEN.glob("%s_*.md" % datei)):
+            for ablage in sorted(FASSUNGEN.glob("%s_*.md" % datei), key=fassung_ordnung):
                 rf = fassung(ablage.read_text(encoding="utf-8"), ablage)
                 rechtsseite((START, (name, pfad), ("Fassung %s" % rf, "%s%s/" % (pfad, rf))),
                             "%s, Fassung %s%s | Meyssens" % (name, rf, zusatz), beschreibung.replace(" Jetzt lesen.", ", Fassung %s. Jetzt lesen." % rf),
-                            "%s, Fassung %s" % (h1, h["datum_ch"](rf)), fuer_website(ablage.read_text(encoding="utf-8"), ablage.name), rf, None)
+                            "%s, Fassung %s" % (h1, fassung_ch(rf, h["datum_ch"])), fuer_website(ablage.read_text(encoding="utf-8"), ablage.name), rf, None)
     return pfade
