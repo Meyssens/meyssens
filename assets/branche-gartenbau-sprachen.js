@@ -1,7 +1,7 @@
 /* Erzeugt von build.py aus branchen_neu.json (gartenbau), nicht von Hand ändern. Deutsch steht im HTML. */
 window.BN_SPRACHEN = {
 "en": {
-"anf.einw": "I agree that Meyssens processes my details to handle this enquiry. More in the <a href=\"#datenschutz\" onclick=\"document.getElementById('datenschutz-modal').style.display='flex'\">privacy policy</a> (in German).",
+"anf.einw": "I agree that Meyssens processes my details to handle this enquiry. More in the <a href=\"/datenschutz/\">privacy policy</a> (in German).",
 "anf.email": "E-mail",
 "anf.name": "Name",
 "anf.org": "Landscaping business",
@@ -152,7 +152,7 @@ window.BN_SPRACHEN = {
 "q.waehlen": "Please choose"
 },
 "fr": {
-"anf.einw": "J'accepte que Meyssens traite mes données pour répondre à cette demande. Plus d'informations dans la <a href=\"#datenschutz\" onclick=\"document.getElementById('datenschutz-modal').style.display='flex'\">déclaration de protection des données</a> (en allemand).",
+"anf.einw": "J'accepte que Meyssens traite mes données pour répondre à cette demande. Plus d'informations dans la <a href=\"/datenschutz/\">déclaration de protection des données</a> (en allemand).",
 "anf.email": "E-mail",
 "anf.name": "Nom",
 "anf.org": "Entreprise de paysagisme",
@@ -303,7 +303,7 @@ window.BN_SPRACHEN = {
 "q.waehlen": "Veuillez choisir"
 },
 "it": {
-"anf.einw": "Accetto che Meyssens tratti i miei dati per evadere questa richiesta. Maggiori informazioni nella <a href=\"#datenschutz\" onclick=\"document.getElementById('datenschutz-modal').style.display='flex'\">dichiarazione sulla protezione dei dati</a> (in tedesco).",
+"anf.einw": "Accetto che Meyssens tratti i miei dati per evadere questa richiesta. Maggiori informazioni nella <a href=\"/datenschutz/\">dichiarazione sulla protezione dei dati</a> (in tedesco).",
 "anf.email": "E-mail",
 "anf.name": "Nome",
 "anf.org": "Azienda di giardinaggio",

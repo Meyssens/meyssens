@@ -1216,9 +1216,33 @@ for url, (text, _) in seiten.items():
     for merkmal in ("googletagmanager", "gtag(", "dataLayer", "cookie-banner", "meyssens_cookie_consent"):
         if merkmal in text:
             fehler.append("%s: «%s» (Google Analytics oder Cookie-Banner) noch vorhanden" % (url, merkmal))
-ds = seiten["/"][0]
-if "keine Einwilligung" not in ds or "Google Analytics" in ds:
-    fehler.append("/: Datenschutzerklärung nicht auf Umami ohne Einwilligung angepasst")
+# E-91: kein Datenschutz-Overlay mehr, jede Seite verlinkt /datenschutz/ (Text von web, Fassung in recht_fassungen/)
+for url, (text, _) in list(seiten.items()):
+    if "datenschutz-modal" in text:
+        fehler.append("%s: altes Datenschutz-Overlay noch vorhanden (E-91)" % url)
+    if url != "/datenschutz/" and "<footer" in text and 'href="/datenschutz/"' not in text:
+        fehler.append("%s: kein Link auf /datenschutz/ (E-91)" % url)
+if "Umami" not in seiten["/datenschutz/"][0] or "Google Analytics" in seiten["/datenschutz/"][0]:
+    fehler.append("/datenschutz/: Statistik (Umami) nicht beschrieben")
+# E-91: archivierte Fassungen ändern sich nie (Prüfsummen in recht_fassungen/PRUEFSUMMEN.sha256)
+import hashlib
+_pruef = {}
+for _z in (ROOT / "recht_fassungen" / "PRUEFSUMMEN.sha256").read_text(encoding="utf-8").splitlines():
+    if _z.strip():
+        _h, _n = _z.split(None, 1)
+        _pruef[_n.strip()] = _h
+for _f in sorted((ROOT / "recht_fassungen").glob("*.md")):
+    if _f.name not in _pruef:
+        fehler.append("recht_fassungen/%s: keine Prüfsumme" % _f.name)
+    elif hashlib.sha256(_f.read_bytes()).hexdigest() != _pruef[_f.name]:
+        fehler.append("recht_fassungen/%s: archivierte Fassung verändert (Prüfsumme)" % _f.name)
+for _n in _pruef:
+    if not (ROOT / "recht_fassungen" / _n).exists():
+        fehler.append("recht_fassungen/%s: archivierte Fassung fehlt" % _n)
+for _w in ("2026-12-09",):
+    for _p in ("agb", "avv"):
+        if (ROOT / _p / _w).exists():
+            fehler.append("/%s/%s/: zurückgezogene Fassung noch vorhanden (E-91)" % (_p, _w))
 
 # Kein «Pilot», «gratis», «kostenlos» (auch FR/IT/EN) im sichtbaren Text, Titel, Beschreibung, JSON-LD, alt-Texten,
 # Übersetzungen und llms.txt (Regel Lionel 07.12.2026). Interne Namen (Klassen, Schlüssel, URLs) zählen nicht.

@@ -7,6 +7,7 @@ Recht (E-84): Texte aus ~/ms/saas/recht/<NAME>_entwurf.md bzw. <NAME>.md, jede F
 in eckigen Klammern; Standort- und Zahlart-Wörter brechen den Build ab.
 Aufruf in build.py main(): saas_seiten.erzeuge(gemeinsam, vorlage_seite, {...Helfer...}).
 """
+import hashlib
 import html
 from pathlib import Path
 import json
@@ -125,9 +126,7 @@ HILFE = [
 FASSUNGEN = Path(__file__).resolve().parent / "recht_fassungen"
 FASSUNG_RE = re.compile(r"^Fassung (\d{4}-\d{2}-\d{2})", re.M)
 # Keine Standort- oder Zahlart-Angaben auf der Website (E-52/E-70). «Rechenzentrum» allein nennt keinen Ort (AVV 5, E-84).
-# Ausnahme (E-89, 09.12.2026): Speicherort der verschlüsselten Kopie ausser Haus bei Backblaze («Region EU Central, Amsterdam»),
-# von web in AVV 6.1 und Datenschutz 5 verlangt; Standortfreigabe nach E-52 steht noch aus (STATUS_zus.md).
-ORT_INTERN = re.compile(r"Zürich|europe-west|Region EU(?! Central, Amsterdam)|Hosting|cloudscale|Stripe|TWINT|Karte", re.I)
+ORT_INTERN = re.compile(r"Zürich|europe-west|Region EU|Hosting|cloudscale|Stripe|TWINT|Karte", re.I)
 FESTE_FASSUNG = ("AGB", "AVV")
 
 
@@ -164,6 +163,9 @@ def ablegen(name, roh, wo):
         raise SystemExit("%s: Text geändert, aber Fassung %s gleich (neues Fassungsdatum nötig, %s)" % (wo, f, ziel.name))
     if not ziel.exists():
         ziel.write_text(roh, encoding="utf-8")
+        # Prüfsumme festhalten: archivierte Fassungen ändern sich nie mehr (test_seiten.py vergleicht, E-91)
+        with open(FASSUNGEN / "PRUEFSUMMEN.sha256", "a", encoding="utf-8") as pf:
+            pf.write("%s  %s\n" % (hashlib.sha256(roh.encode("utf-8")).hexdigest(), ziel.name))
     return f
 
 

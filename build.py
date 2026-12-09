@@ -861,7 +861,7 @@ def anfrage_formular(seite, org_label, i18n, org_leer=None):
                 '<p class="ffehler" id="anf-%s-fehler" hidden></p></div>\n'
                 % (name, k(schluessel), label, stern, name, name, typ, auto, name, name))
     einw = ('Ich bin einverstanden, dass Meyssens meine Angaben zur Bearbeitung dieser Anfrage verarbeitet. Mehr dazu in der '
-            '<a href="#datenschutz" onclick="document.getElementById(\'datenschutz-modal\').style.display=\'flex\'">Datenschutzerklärung</a>.')
+            '<a href="/datenschutz/">Datenschutzerklärung</a>.')
     return ('<div class="anfrage" id="anfrage">\n'
             '  <form class="anfrage-form" data-anfrage action="%s" method="post" novalidate aria-labelledby="anfrage-titel">\n'
             '    <h3 class="anfrage-titel" id="anfrage-titel"%s>Anfrage senden</h3>\n'
@@ -1478,7 +1478,7 @@ OG_STANDARD = ("/og-image.png", "Meyssens – Digitale Infrastruktur für Organi
 # Stand der Seiten ohne eigenes Prüfdatum (Startseite, Übersichten, Über uns, Produkte): bei inhaltlichen Änderungen anpassen
 # Formspree-Ziel und Einwilligung der Produkt-, Baustein- und Branchenformulare (vorher aus dem Gemeinden-Formular gelesen)
 FORMULAR_ZIEL = "https://formspree.io/f/xlgpzzew"
-EINWILLIGUNG = '<div class="fgrp"><label style="display:flex;gap:.6rem;align-items:flex-start;font-size:.8rem;line-height:1.6;color:var(--ink3);cursor:pointer"><input type="checkbox" name="datenschutz-gelesen" required style="margin-top:.25rem;flex:none"><span data-i18n-html="contact.form.consent">Ich habe die <a href="#datenschutz" onclick="document.getElementById(\'datenschutz-modal\').style.display=\'flex\'" style="color:var(--blue)">Datenschutzerklärung</a> gelesen und bin mit der Verarbeitung meiner Angaben zur Bearbeitung der Anfrage einverstanden.</span></label></div>'
+EINWILLIGUNG = '<div class="fgrp"><label style="display:flex;gap:.6rem;align-items:flex-start;font-size:.8rem;line-height:1.6;color:var(--ink3);cursor:pointer"><input type="checkbox" name="datenschutz-gelesen" required style="margin-top:.25rem;flex:none"><span data-i18n-html="contact.form.consent">Ich habe die <a href="/datenschutz/" style="color:var(--blue)">Datenschutzerklärung</a> gelesen und bin mit der Verarbeitung meiner Angaben zur Bearbeitung der Anfrage einverstanden.</span></label></div>'
 
 SEITEN_STAND = "2026-11-13"
 # Übersichten, die seither geändert wurden (lastmod in der Sitemap)
@@ -3643,7 +3643,7 @@ def main():
             '  <div class="artikel-text r">\n'
             '    <p>Für Personendaten in unseren Bausteinen und auf der Beteiligungsplattform für Gemeinden gelten zwei Bedingungen: %s.</p>\n'
             '    <p>Diese Website selbst wird über GitHub Pages (GitHub, Inc., USA) ausgeliefert. Die Einzelheiten stehen in der '
-            '<a href="#datenschutz" onclick="document.getElementById(\'datenschutz-modal\').style.display=\'flex\'">'
+            '<a href="/datenschutz/">'
             'Datenschutzerklärung</a>.</p>\n  </div>' % ", ".join(BEDINGUNGEN), "flaeche") + "\n" +
         abschnitt_html("kontakt", "Kontakt", "Kontakt",
             '  <div class="artikel-text r">\n'

@@ -308,10 +308,10 @@
       "en": "Topic or request (optional)"
     },
     "anf.einw": {
-      "de": "Ich bin einverstanden, dass Meyssens meine Angaben zur Bearbeitung dieser Anfrage verarbeitet. Mehr dazu in der <a href=\"#datenschutz\" onclick=\"document.getElementById('datenschutz-modal').style.display='flex'\">Datenschutzerklärung</a>.",
-      "fr": "J'accepte que Meyssens traite mes données pour répondre à cette demande. Plus d'informations dans la <a href=\"#datenschutz\" onclick=\"document.getElementById('datenschutz-modal').style.display='flex'\">déclaration de protection des données</a> (en allemand).",
-      "it": "Accetto che Meyssens tratti i miei dati per evadere questa richiesta. Maggiori informazioni nella <a href=\"#datenschutz\" onclick=\"document.getElementById('datenschutz-modal').style.display='flex'\">dichiarazione sulla protezione dei dati</a> (in tedesco).",
-      "en": "I agree that Meyssens processes my details to handle this enquiry. More in the <a href=\"#datenschutz\" onclick=\"document.getElementById('datenschutz-modal').style.display='flex'\">privacy policy</a> (in German)."
+      "de": "Ich bin einverstanden, dass Meyssens meine Angaben zur Bearbeitung dieser Anfrage verarbeitet. Mehr dazu in der <a href=\"/datenschutz/\">Datenschutzerklärung</a>.",
+      "fr": "J'accepte que Meyssens traite mes données pour répondre à cette demande. Plus d'informations dans la <a href=\"/datenschutz/\">déclaration de protection des données</a> (en allemand).",
+      "it": "Accetto che Meyssens tratti i miei dati per evadere questa richiesta. Maggiori informazioni nella <a href=\"/datenschutz/\">dichiarazione sulla protezione dei dati</a> (in tedesco).",
+      "en": "I agree that Meyssens processes my details to handle this enquiry. More in the <a href=\"/datenschutz/\">privacy policy</a> (in German)."
     },
     "anf.senden": {
       "de": "Anfrage senden",
