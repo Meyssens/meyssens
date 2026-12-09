@@ -778,6 +778,8 @@ while offen:
 for url in seiten:
     if url in NOINDEX:
         continue
+    if url.startswith("/auftragserfassung/") and url not in tiefe:
+        continue  # E-111: bleibt online, aber bewusst nicht verlinkt, bis Lionel entscheidet
     if url not in tiefe:
         fehler.append("%s: verwaist, von der Startseite nicht erreichbar" % url)
     elif tiefe[url] > 3:
