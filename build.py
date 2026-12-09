@@ -2784,9 +2784,8 @@ def ae_robots():
 def ae_streifen():
     # Hinweisstreifen auf /unternehmen/, /automatisierung/ und /preise/ (Schalter «verlinkt»)
     if not PK.AE_SCHALTER["verlinkt"]:
-        # nicht prominent (06.12.2026): nur ein unauffälliger Textlink, damit die Seiten erreichbar bleiben
-        return ('  <p class="u-hinweis r">Für Grosshandel und Industrie mit Abacus: <a href="%s">Auftragserfassung aus E-Mail und PDF</a>.</p>\n'
-                % PK.AUFTRAGSERFASSUNG["pfad"])
+        # E-111 (09.12.2026): gehört nicht zum SaaS, nicht verlinken, bis Lionel entscheidet (Seiten bleiben online)
+        return ""
     fett, text, knopf = PK.AE_STREIFEN
     return ('  <p class="u-streifen r"><span><b>%s</b> %s</span> <a href="%s">%s %s</a></p>\n'
             % (html.escape(fett), html.escape(text), PK.AUFTRAGSERFASSUNG["pfad"], html.escape(knopf), PFEIL))
