@@ -7,7 +7,7 @@
     "kurz": "Ausschreibungen im Blick behalten und Anfragen von Bauherrschaften schneller beantworten.",
     "beschreibung": "Digitale Werkzeuge für Bauunternehmen: öffentliche Ausschreibungen finden und Anfragen geordnet beantworten. Mit Beispielszenarien und Fragen.",
     "intro": "Im Bauunternehmen entscheidet sich viel auf der Baustelle, die Büroarbeit läuft oft nebenher. Ausschreibungen suchen, Offertanfragen beantworten und Rückfragen von Bauherrschaften klären kostet Zeit, die im Tagesgeschäft fehlt. Digitale Werkzeuge können hier entlasten, wenn sie einfach bleiben und in bestehende Abläufe passen. Entscheidend ist, dass am Ende immer ein Mensch prüft und entscheidet, ob eine Ausschreibung passt oder eine Antwort hinausgeht.",
-    "kurzantwort": "Ein Bauunternehmen kann mit Meyssens passende öffentliche Ausschreibungen finden lassen, Antwortentwürfe auf Anfragen von Bauherrschaften vorbereiten und Büroarbeit wie Leistungsverzeichnis-Import, Materialbestellung, Subunternehmer-Dossier und Mängelliste mit Fristen automatisieren. Die Bausteine erstellen Entwürfe, freigeben und versenden tut immer ein Mensch im Betrieb. Seit dem 1. Januar 2026 gilt für Werkverträge über Bauten eine Mängelrügefrist von mindestens 60 Tagen.",
+    "kurzantwort": "Ein Bauunternehmen kann mit Meyssens offene Rechnungen nachfassen, offene Offerten freundlich nachfragen und Anfragen von Bauherrschaften mit Antwortentwürfen aus eigenen Vorlagen beantworten. Alle Nachrichten entstehen als Entwurf; was den Betrieb verlässt, geben Sie frei. Seit dem 1. Januar 2026 gilt für Werkverträge über Bauten eine Mängelrügefrist von mindestens 60 Tagen.",
     "probleme": [
       {
         "titel": "Ausschreibungen gehen unter",
@@ -1081,7 +1081,7 @@
     "kurz": "Mandantenanfragen schneller beantworten und Mandanten regelmässig informieren.",
     "beschreibung": "Digitale Werkzeuge für Treuhandbüros: Mandantenanfragen ordnen, wiederkehrende Fragen beantworten und Mandanten informieren, mit Blick auf Vertraulichkeit.",
     "intro": "Treuhandbüros arbeiten mit Fristen, Unterlagen und vielen Rückfragen. Besonders in intensiven Phasen, etwa rund um Steuererklärungen und Jahresabschlüsse, wächst das Postfach schneller, als es abgearbeitet werden kann. Gleichzeitig ist Vertraulichkeit selbstverständlich. Digitale Helfer können Routinearbeit verringern, solange die fachliche Verantwortung beim Büro bleibt.",
-    "kurzantwort": "Ein Treuhandbüro kann mit Meyssens Mandanten per Newsletter informieren und Fristenarbeit automatisieren: einen Fristenkalender pro Mandat, Erinnerungen an fehlende Unterlagen und ein Register für Aufbewahrungs- und Löschfristen. Alle Mails entstehen als Entwurf, nichts geht ohne Freigabe hinaus, und die fachliche Verantwortung bleibt beim Büro.",
+    "kurzantwort": "Ein Treuhandbüro kann mit Meyssens fehlende Unterlagen bei Mandanten einfordern. Ein Fristenkalender pro Mandat und ein Register für Aufbewahrungs- und Löschfristen sind Ideen für Abläufe nach Mass, nicht im Abo; Fristen überwachen Sie selbst. Alle Mails entstehen als Entwurf, nichts geht ohne Freigabe hinaus, und die fachliche Verantwortung bleibt beim Büro.",
     "probleme": [
       {
         "titel": "Wiederkehrende Rückfragen",
@@ -1305,7 +1305,7 @@
               "art": "mensch",
               "seite": "unterlagen-erinnerung-treuhand",
               "beispiel": "Das Büro liest die Entwürfe, passt sie an und verschickt sie selbst.",
-              "hinweis": "Kein automatischer Versand."
+              "hinweis": "Versand erst nach Ihrer Freigabe."
             }
           ],
           "abschluss": "Ziel: alle Fristen des Jahres an einem Ort. Und keine Erinnerung geht hinaus, die das Büro nicht gelesen hat."
@@ -1648,10 +1648,10 @@
     "aktualisiert": "2026-12-07",
     "name": "Transport und Logistik",
     "fuer": "Transport- und Logistikbetriebe",
-    "kurz": "Fahrtschreiber-Daten auslesen, Fristen überwachen und die Aufstellung der Arbeits- und Ruhezeiten vorbereiten.",
+    "kurz": "Offene Rechnungen freundlich nachfassen; eine Fahrtschreiber-Aufstellung ist ein Ablauf nach Mass, nicht im Abo.",
     "beschreibung": "Digitale Abläufe für Transportbetriebe: Downloads der Fahrtschreiber überwachen und die Aufstellung nach ARV vorbereiten.",
     "intro": "Im Transportgewerbe entsteht viel Büroarbeit aus Pflichten rund um Fahrtschreiber und Arbeitszeiten. Fahrerkarten sind regelmässig auszulesen, Massenspeicher mindestens alle drei Monate, und die Aufzeichnungen sind drei Jahre aufzubewahren. Bei Betriebskontrollen stellt die Polizei laut einem Merkblatt des Kantons Zug immer wieder fest, dass die Aufstellung der Arbeits- und Ruhezeiten nur teilweise geführt wird.",
-    "kurzantwort": "Ein Transport- oder Logistikbetrieb kann mit Meyssens aus Fahrtschreiber-Rohdaten die Aufstellung der Lenk-, Arbeits- und Ruhezeiten erstellen, Download-Fristen überwachen, Ablaufdaten von Fähigkeitsausweisen und Fahrerkarten verfolgen und Palettenkonten saldieren. Ob eine Abweichung ein Verstoss ist, beurteilt die verantwortliche Person, Auszüge und Rechnungen geben Sie frei. Ausgewertet wird nur für den gesetzlichen Zweck, nicht zur Überwachung des Verhaltens.",
+    "kurzantwort": "Ein Transport- oder Logistikbetrieb kann mit Meyssens offene Rechnungen freundlich nachfassen: Erinnerungen und Mahnungen entstehen als Entwurf, Sie geben frei, und Zahlungen werden zugeordnet. Eine Aufstellung der Lenk-, Arbeits- und Ruhezeiten aus Fahrtschreiber-Daten ist eine Idee für einen Ablauf nach Mass, nicht im Abo; Fristen überwachen Sie selbst.",
     "probleme": [
       {
         "titel": "Downloads mit festen Fristen",

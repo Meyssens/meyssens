@@ -240,10 +240,10 @@
      "en": "Raw data from driver cards and tachographs (.ddd or .xdt)"
     },
     {
-     "de": "Download-Fristen überwacht, Lenk-, Arbeits- und Ruhezeiten erfasst",
-     "fr": "Délais de téléchargement suivis, temps de conduite, de travail et de repos réunis",
-     "it": "Termini di download sorvegliati, tempi di guida, lavoro e riposo riuniti",
-     "en": "Download deadlines tracked, driving, working and rest times compiled"
+     "de": "Fehlende Downloads aufgelistet, Lenk-, Arbeits- und Ruhezeiten erfasst",
+     "fr": "Téléchargements manquants listés, temps de conduite, de travail et de repos saisis",
+     "it": "Download mancanti elencati, tempi di guida, lavoro e riposo registrati",
+     "en": "Missing downloads listed, driving, working and rest times recorded"
     },
     {
      "de": "Die verantwortliche Person beurteilt markierte Abweichungen und gibt die Aufstellung frei",
@@ -263,7 +263,8 @@
     "fr": "Chauffeur 04 : carte non téléchargée depuis 9 jours ; véhicule ZH 0000 : mémoire de masse à lire le 15.12.",
     "it": "Autista 04: carta non scaricata da 9 giorni; veicolo ZH 0000: memoria di massa da leggere entro il 15.12.",
     "en": "Driver 04: card not downloaded for 9 days; vehicle ZH 0000: mass memory due on 15 Dec."
-   }
+   },
+   "nach_mass": true
   },
   {
    "id": "paletten",
@@ -385,10 +386,10 @@
   "en": "See the package in detail (in German)"
  },
  "kurzantwort": {
-  "de_quelle": "Ein Transport- oder Logistikbetrieb kann mit Meyssens aus Fahrtschreiber-Rohdaten die Aufstellung der Lenk-, Arbeits- und Ruhezeiten erstellen, Download-Fristen überwachen, Ablaufdaten von Fähigkeitsausweisen und Fahrerkarten verfolgen und Palettenkonten saldieren. Ob eine Abweichung ein Verstoss ist, beurteilt die verantwortliche Person, Auszüge und Rechnungen geben Sie frei. Ausgewertet wird nur für den gesetzlichen Zweck, nicht zur Überwachung des Verhaltens.",
-  "fr": "Avec Meyssens, une entreprise de transport ou de logistique peut établir, à partir des données brutes du tachygraphe, le relevé des temps de conduite, de travail et de repos, surveiller les délais de téléchargement, suivre les dates d'échéance des certificats de capacité et des cartes de conducteur, et solder les comptes palettes. La personne responsable juge si un écart constitue une infraction ; vous validez les relevés et les factures. Les données sont évaluées uniquement dans le but prévu par la loi, pas pour surveiller le comportement.",
-  "it": "Con Meyssens un'azienda di trasporti o logistica può allestire dai dati grezzi del tachigrafo il riepilogo dei tempi di guida, di lavoro e di riposo, sorvegliare i termini di download, seguire le date di scadenza dei certificati di capacità e delle carte del conducente e saldare i conti pallet. Se uno scostamento è un'infrazione lo valuta la persona responsabile; estratti e fatture li approva Lei. I dati vengono analizzati solo per lo scopo previsto dalla legge, non per sorvegliare il comportamento.",
-  "en": "With Meyssens, a transport or logistics company can produce the record of driving, working and rest times from raw tachograph data, monitor download deadlines, track expiry dates of certificates of professional competence and driver cards, and balance pallet accounts. The responsible person judges whether a deviation is a violation; you approve statements and invoices. Data is evaluated only for the legal purpose, not to monitor behaviour."
+  "de_quelle": "Ein Transport- oder Logistikbetrieb kann mit Meyssens offene Rechnungen freundlich nachfassen: Erinnerungen und Mahnungen entstehen als Entwurf, Sie geben frei, und Zahlungen werden zugeordnet. Eine Aufstellung der Lenk-, Arbeits- und Ruhezeiten aus Fahrtschreiber-Daten ist eine Idee für einen Ablauf nach Mass, nicht im Abo; Fristen überwachen Sie selbst.",
+  "fr": "Avec Meyssens, une entreprise de transport ou de logistique peut relancer aimablement les factures ouvertes : rappels et sommations sont créés comme brouillons, vous les validez, et les paiements sont attribués. Un relevé des temps de conduite, de travail et de repos à partir des données du tachygraphe est une idée de processus sur mesure, hors abonnement ; vous surveillez vous-même les délais.",
+  "it": "Con Meyssens un'azienda di trasporti o logistica può sollecitare con cortesia le fatture aperte: promemoria e solleciti nascono come bozza, li approva Lei, e i pagamenti vengono abbinati. Un riepilogo dei tempi di guida, di lavoro e di riposo dai dati del tachigrafo è un'idea per un processo su misura, non incluso nell'abbonamento; le scadenze le sorveglia Lei.",
+  "en": "With Meyssens, a transport or logistics company can politely follow up on open invoices: reminders and dunning letters are created as drafts, you approve them, and payments are matched. A record of driving, working and rest times from tachograph data is an idea for a custom process, not part of the subscription; you monitor the deadlines yourself."
  },
  "preis_text": {
   "de_quelle": "Passendes Paket «Mahnwesen». Ab %(monat)s pro Monat, monatlich kündbar.",

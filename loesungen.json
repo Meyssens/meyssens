@@ -1,23 +1,23 @@
 [
   {
     "pfad": "/automatisierung/",
-    "name": "KI-Automatisierung",
+    "name": "Automatisierung",
     "eltern": null,
-    "titel": "KI-Automatisierung für KMU in der Schweiz | Meyssens",
-    "beschreibung": "KI liest Belege und E-Mails und bereitet Buchungen, Antworten und Zahlungen als Entwurf vor. Sie geben frei. Für Schweizer KMU. Gespräch anfragen.",
+    "titel": "Automatisierung für KMU in der Schweiz | Meyssens",
+    "beschreibung": "Bausteine im Monatsabo bereiten Erinnerungen, Mahnungen und Antworten als Entwurf vor. Sie geben frei. KI ist geplant. Jetzt Bausteine ansehen.",
     "chip": "Für Unternehmen",
-    "h1": "KI-Automatisierung für KMU: Routinearbeit als Entwurf",
-    "lead": "Künstliche Intelligenz liest, sortiert und schreibt vor, was in Ihrem Büro täglich anfällt: Belege, E-Mails, QR-Rechnungen, Fristen. Was Ihren Betrieb verlässt oder gebucht wird, geben Sie frei.",
-    "thema": "KI-Automatisierung: unverbindliches Mail- oder Chat-Gespräch",
-    "nutzen_titel": "Was KI-Automatisierung in einem KMU leistet",
+    "h1": "Automatisierung für KMU: Routinearbeit als Entwurf",
+    "lead": "Unsere Bausteine bereiten wiederkehrende Büroarbeit als Entwurf vor: Erinnerungen, Mahnungen, Antworten aus Ihren Vorlagen und das Nachfassen. Was Ihren Betrieb verlässt, geben Sie frei. KI-Funktionen wie Belege auslesen oder Nachrichten ordnen sind geplant und heute nicht eingeschaltet.",
+    "thema": "Automatisierung: unverbindliches Gespräch per Mail",
+    "nutzen_titel": "Was Automatisierung in einem KMU leistet",
     "nutzen": [
       {
-        "titel": "Weniger abtippen",
-        "text": "Lieferant, Datum, Betrag und Mehrwertsteuer werden aus Belegen ausgelesen, Zahlungsdaten direkt aus dem QR-Code. Sie prüfen statt zu erfassen."
+        "titel": "Weniger abtippen (geplant)",
+        "text": "Geplant, heute nicht eingeschaltet: Lieferant, Datum, Betrag und Mehrwertsteuer aus Belegen auslesen, Zahlungsdaten direkt aus dem QR-Code übernehmen."
       },
       {
         "titel": "Nichts geht unter",
-        "text": "E-Mails werden nach Offerte, Termin oder Reklamation markiert und nach Dringlichkeit geordnet. Fristen werden überwacht, bevor sie ablaufen."
+        "text": "Offene Rechnungen, Offerten und fehlende Unterlagen werden freundlich nachgefasst, jede Nachricht als Entwurf zur Freigabe."
       },
       {
         "titel": "Entwürfe statt Leerlauf",
@@ -31,8 +31,8 @@
     "ablauf_titel": "So kommt die Automatisierung in Ihren Betrieb",
     "ablauf": [
       {
-        "titel": "Unverbindliches Mail- oder Chat-Gespräch",
-        "text": "In 20 Minuten zeigen Sie uns einen Ablauf, per Mail oder Chat (Video oder Telefon ab 5. Januar 2027). Wir sagen offen, was sich automatisieren lässt und was nicht.",
+        "titel": "Unverbindliches Gespräch per Mail",
+        "text": "In 20 Minuten zeigen Sie uns einen Ablauf, per Mail (Video oder Telefon ab 5. Januar 2027). Wir sagen offen, was sich automatisieren lässt und was nicht.",
         "symbol": "eingang"
       },
       {
@@ -62,8 +62,8 @@
     "karten": [
       {
         "url": "/produkte/mail-assistent/",
-        "titel": "E-Mails sortieren und beantworten",
-        "text": "Eingehende Nachrichten markieren und Antworten in Ihrem Ton vorbereiten."
+        "titel": "Mail-Assistent (bald)",
+        "text": "Geplant, heute nicht eingeschaltet: eingehende Nachrichten markieren und Antworten in Ihrem Ton vorbereiten."
       },
       {
         "url": "/automatisierung/buchhaltung/",
@@ -72,13 +72,13 @@
       },
       {
         "url": "/automatisierung/belege-digitalisieren/",
-        "titel": "Belege digitalisieren",
-        "text": "Quittungen und Rechnungen unveränderbar ablegen, mit Zeitpunkt, Frist und Suche."
+        "titel": "Belege digitalisieren (geplant)",
+        "text": "Geplant, heute nicht eingeschaltet: Quittungen und Rechnungen unveränderbar ablegen, mit Zeitpunkt und Suche."
       },
       {
         "url": "/automatisierung/qr-rechnungen-einlesen/",
-        "titel": "QR-Rechnungen automatisch einlesen",
-        "text": "Zahlungsdaten aus dem QR-Code lesen, prüfen und als Zahlung für das E-Banking vorbereiten."
+        "titel": "QR-Rechnungen einlesen (geplant)",
+        "text": "Geplant, heute nicht eingeschaltet: Zahlungsdaten aus dem QR-Code lesen, prüfen und als Zahlung für das E-Banking vorbereiten."
       }
     ],
     "abschnitte": [
@@ -87,7 +87,7 @@
         "label": "Ehrlich gesagt",
         "h2": "Was KI kann und was nicht",
         "absaetze": [
-          "KI ist gut darin, Texte zu lesen, Angaben herauszuziehen, zu sortieren und Entwürfe zu schreiben. Sie macht dabei Fehler, vor allem bei schlecht lesbaren Belegen oder ungewöhnlichen Anfragen. Deshalb gilt bei uns eine einfache Regel: Entwürfe ja, automatischer Versand nein.",
+          "KI-Funktionen sind bei Meyssens geplant und heute nicht eingeschaltet. Wenn wir sie einschalten, gilt: KI ist gut darin, Texte zu lesen, Angaben herauszuziehen, zu sortieren und Entwürfe zu schreiben. Sie macht dabei Fehler, vor allem bei schlecht lesbaren Belegen oder ungewöhnlichen Anfragen. Deshalb gilt bei uns: Was Ihren Betrieb verlässt, geben Sie frei. Automatischen Versand gibt es nur, wenn Sie ihn ausdrücklich einschalten.",
           "Was sich nicht sicher lesen lässt, wird markiert statt geraten. Sie sehen auf einen Blick, wo Sie genauer hinschauen müssen, und die Kontrolle bleibt bei Ihnen."
         ]
       },
@@ -116,20 +116,20 @@
     ],
     "faq": [
       {
-        "frage": "Was ist KI-Automatisierung für ein KMU?",
-        "antwort": "Wiederkehrende Büroarbeit wird von Software mit künstlicher Intelligenz vorbereitet: Belege auslesen, E-Mails sortieren, Antworten, Buchungen oder Zahlungen entwerfen. Ein Mensch prüft und gibt frei."
+        "frage": "Was ist Automatisierung für ein KMU?",
+        "antwort": "Wiederkehrende Büroarbeit wird von Software vorbereitet: Erinnerungen, Mahnungen und Antworten aus Ihren Vorlagen. Ein Mensch prüft und gibt frei. KI-Funktionen wie Belege auslesen oder E-Mails sortieren sind geplant und heute nicht eingeschaltet."
       },
       {
         "frage": "Brauche ich dafür neue Software?",
         "antwort": "In der Regel nicht. Die Abläufe arbeiten mit Ihren bestehenden Programmen zusammen, wenn eine geprüfte Schnittstelle besteht. Wo keine besteht, entsteht ein Entwurf, den Sie übernehmen."
       },
       {
-        "frage": "Was kostet KI-Automatisierung?",
+        "frage": "Was kostet Automatisierung?",
         "antwort": "Für Mahnwesen, Anfragen, Wartung und Service, Unterlagen einfordern und Offerten nachfassen gibt es Bausteine im Monatsabo mit festem Monatspreis je Grösse, ohne Einrichtungsgebühr und monatlich kündbar; Mail-Assistent und Chatbot folgen bald. Andere Abläufe richten wir nach Aufwand ein. Alle Monatspreise stehen auf der Preisseite."
       },
       {
-        "frage": "Sendet die KI selbst E-Mails oder bucht sie selbst?",
-        "antwort": "Nein. Entwürfe ja, automatischer Versand nein. Was Ihren Betrieb verlässt oder gebucht wird, geben Sie frei."
+        "frage": "Sendet die Software selbst E-Mails oder bucht sie selbst?",
+        "antwort": "Nein. Was Ihren Betrieb verlässt oder gebucht wird, geben Sie frei. Automatischen Versand gibt es nur, wenn Sie ihn ausdrücklich einschalten."
       },
       {
         "frage": "Wo werden meine Daten gespeichert?",
@@ -138,16 +138,16 @@
     ],
     "vorher_nachher": {
       "vorher": [
-        "E-Mails einzeln lesen, weiterleiten und beantworten",
-        "Belege von Hand abtippen",
-        "Fristen im Kopf oder auf Zetteln",
-        "Antworten jedes Mal neu formulieren"
+        "Antworten jedes Mal neu formulieren",
+        "Erinnerungen und Mahnungen von Hand schreiben",
+        "Bei Offerten und Unterlagen das Nachfragen vergessen",
+        "Belege und E-Mails von Hand sortieren"
       ],
       "nachher": [
-        "Nachrichten sind markiert und nach Dringlichkeit geordnet",
-        "Belege sind ausgelesen, Sie prüfen nur noch",
-        "Fristen melden sich rechtzeitig",
-        "Antwortentwürfe liegen bereit, Sie geben frei"
+        "Antwortentwürfe aus Ihren Vorlagen liegen bereit, Sie geben frei",
+        "Erinnerungen und Mahnungen liegen als Entwurf bereit",
+        "Offene Offerten und fehlende Unterlagen werden nachgefasst",
+        "Geplant, heute nicht eingeschaltet: Belege und Nachrichten automatisch ordnen"
       ]
     }
   },
@@ -293,7 +293,7 @@
     "eltern": "/automatisierung/",
     "titel": "Belege digitalisieren in der Schweiz: so geht es | Meyssens",
     "beschreibung": "Quittungen und Rechnungen digital ablegen, unveränderbar, mit Zeitpunkt und Aufbewahrungsfrist. Was OR und GeBüV verlangen. Jetzt Gespräch anfragen.",
-    "chip": "Belege",
+    "chip": "Geplant",
     "h1": "Belege digitalisieren: einmal ablegen, zehn Jahre wiederfinden",
     "lead": "Foto oder Scan, automatisch benannt, unveränderbar abgelegt, mit Zeitpunkt und Frist. So sind Belege nach Schweizer Recht elektronisch aufbewahrt und in Sekunden gefunden.",
     "thema": "Belege digitalisieren",
@@ -427,7 +427,10 @@
         "Suche nach Lieferant, Monat oder Betrag",
         "Zu jedem Beleg ist die Frist hinterlegt"
       ]
-    }
+    },
+    "info_hinweis": "Geplant, heute nicht eingeschaltet. Meyssens bietet das Ablegen und Auslesen von Belegen heute nicht an. Diese Seite beschreibt den geplanten Ablauf; die Beispiele zeigen erfundene Daten.",
+    "haupt_knopf": "Fragen stellen",
+    "kontakt_titel": "Fragen zu unseren Bausteinen"
   },
   {
     "pfad": "/automatisierung/qr-rechnungen-einlesen/",
@@ -435,7 +438,7 @@
     "eltern": "/automatisierung/",
     "titel": "QR-Rechnungen automatisch einlesen und zahlen | Meyssens",
     "beschreibung": "QR-Code lesen, Konto, Betrag und Referenz prüfen, Zahlung als Entwurf fürs E-Banking: Kreditorenrechnungen ohne Abtippen. Jetzt Gespräch anfragen.",
-    "chip": "Kreditoren",
+    "chip": "Geplant",
     "h1": "QR-Rechnungen automatisch einlesen: Zahlung als Entwurf",
     "lead": "Jede QR-Rechnung trägt ihre Zahlungsdaten im QR-Code. Statt sie abzutippen, werden Konto, Betrag und Referenz gelesen, geprüft und als Zahlung für Ihr E-Banking vorbereitet. Sie geben frei.",
     "thema": "QR-Rechnungen automatisch einlesen",
@@ -504,7 +507,7 @@
         "label": "Zahlung",
         "h2": "Ihr E-Banking bleibt der Ort der Freigabe",
         "absaetze": [
-          "Die Automatisierung löst keine Zahlung aus. Sie bereitet Zahlungsaufträge vor, die Sie in Ihr E-Banking übernehmen oder in Ihrer Buchhaltungssoftware freigeben. Welcher Weg für Ihre Bank und Ihre Software passt, klären wir im unverbindlichen Mail- oder Chat-Gespräch.",
+          "Die Automatisierung löst keine Zahlung aus. Sie bereitet Zahlungsaufträge vor, die Sie in Ihr E-Banking übernehmen oder in Ihrer Buchhaltungssoftware freigeben. Welcher Weg für Ihre Bank und Ihre Software passt, klären wir im unverbindlichen Gespräch per Mail.",
           "Selbst eine QR-Rechnung erstellen? Dafür gibt es unser Online-Werkzeug, das im Browser läuft."
         ]
       }
@@ -558,6 +561,9 @@
         "Mögliche Doppelzahlungen sind markiert",
         "Zahlungen nach Fälligkeit geordnet, gesammelt freigeben"
       ]
-    }
+    },
+    "info_hinweis": "Geplant, heute nicht eingeschaltet. Meyssens bietet das Einlesen von QR-Rechnungen heute nicht an. Diese Seite beschreibt den geplanten Ablauf; die Beispiele zeigen erfundene Daten.",
+    "haupt_knopf": "Fragen stellen",
+    "kontakt_titel": "Fragen zu unseren Bausteinen"
   }
 ]

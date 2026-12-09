@@ -11,7 +11,7 @@ Wiederverwendbar für alle Branchen: Vorlage vorlage_branche_neu.html, assets/br
 Block «allgemein» in branchen_neu.json (Knöpfe, Formular, Beschriftungen) und die Funktionen hier. Je Branche neu
 zu schreiben sind nur die Texte in branchen_neu/<slug>.json (aktiv, solange nicht "aktiv": false).
 
-Verkaufsweg (Auftrag Lionel 07.12.2026): Paket aus dem Feld «paket» (Katalog-ID), Hauptknopf «In 5 Minuten einrichten»
+Verkaufsweg (Auftrag Lionel 07.12.2026): Paket aus dem Feld «paket» (Katalog-ID), Hauptknopf «Bestellen und selbst einrichten»
 auf /konfigurator/?branche=<slug> (Vorwahl: assets/konfigurator-vorwahl.js), bei Katalogstatus «bald» «Bald verfügbar:
 vormerken», Rechner «Was kostet Sie das heute?» aus dem Feld «rechner», MWST-Hinweis aus dem Katalog bei jedem Preis.
 """
@@ -137,7 +137,7 @@ def eintrag_aus_json(slug, n):
          "besonderheit": {"titel": de(n["karten"][0]["titel"]), "text": de(n["karten"][0]["text"])},
          "probleme": [{"titel": de(k["titel"]), "text": de(k["text"])} for k in n["karten"]],
          "szenarien": [{"titel": de(a["titel"]), "text": de(a["beispiel"])} for a in n["ablaeufe"]],
-         "produkte": list(n["weitere"][:3]), "kurzantwort": n["kurzantwort"]["de"],
+         "produkte": [s for s in n["weitere"] if not s.startswith("/")][:3], "kurzantwort": n["kurzantwort"]["de"],
          "faq": [{"frage": f["frage"]["de"], "antwort": f["antwort"]["de"]} for f in n["faq"]],
          "aktualisiert": n["aktualisiert"], "quellen": [], "nur_json": True}  # Quellen rendert baue() je Sprache
     if n.get("schweiz", {}).get("de"):
@@ -182,7 +182,7 @@ KONFIGURATOR = "/konfigurator/"
 def aktion_knopf(t, slug, q, ctx, n, allg):
     """Hauptknopf (erster Bildschirm, Paket-Abschnitt, klebende Leiste) und Textlinks.
 
-    - Paket bestellbar und Branche mit Rechner: «In 5 Minuten einrichten» (Kennzeichnung «sofort») bzw.
+    - Paket bestellbar und Branche mit Rechner: «Bestellen und selbst einrichten» mit «Nach Zahlungseingang in wenigen Minuten selbst eingerichtet.» (Kennzeichnung «sofort») bzw.
       «Zusammenstellen und Preis sehen» auf /konfigurator/?branche=<slug>; die Vorwahl setzt assets/konfigurator-vorwahl.js.
     - Paket mit Katalogstatus «bald»: «Bald verfügbar: vormerken» zum Anfrageformular (nichts bestellbar).
     - ohne Paket oder ohne Rechner (Garagen, von Lionel selbst gepflegt): wie bisher «Anfrage senden».
@@ -194,7 +194,10 @@ def aktion_knopf(t, slug, q, ctx, n, allg):
         text = t.setze(key, allg[key])
         href = "%s?branche=%s" % (KONFIGURATOR, slug)
         knopf = '<a href="%s" class="btn-p%%s" data-i18n="%s" data-konfigurator="%s">%s</a>' % (href, key, slug, text)
-        return {"held": (knopf % ' bn-haupt" id="bn-haupt') + anfrage_link + paket_link,
+        # E-91 Punkt 7: kein «In 5 Minuten»; bei Sofortstart der Hinweis auf den Zahlungseingang
+        start = ('<span class="bn-start" data-i18n="b.start">%s</span>' % t.setze("b.start", allg["b.start"])
+                 if key == "b.einrichten" else "")
+        return {"held": (knopf % ' bn-haupt" id="bn-haupt') + anfrage_link + paket_link + start,
                 "paket": (knopf % "") + " ",
                 "leiste": knopf % " bn-leiste-knopf"}
     if q and n.get("rechner") and ctx.get("bald"):
@@ -367,6 +370,8 @@ def baue(b, n, allg, ctx):
         f = fluss_html(t, key + ".s", [(None, s) for s in a["schritte"]], klasse=" bn-fluss-klein", kopf=kopf, marke=False)
         bsp = ('      <p class="bn-bsp"><span class="bn-bsp-marke" data-i18n="b.beispiel">Beispiel mit erfundenen Daten</span> '
                '<span data-i18n="%s.b">%s</span></p>' % (key, t.setze(key + ".b", a["beispiel"])))
+        if a.get("nach_mass"):   # E-91 Punkt 5: Fristen sind kein Teil des Abos
+            bsp += '\n      <p class="bn-nach-mass" data-i18n="b.nach_mass">%s</p>' % t.setze("b.nach_mass", allg["b.nach_mass"])
         ablaeufe.append('    <article class="bn-ablauf">\n%s\n%s\n    </article>' % (f, bsp))
 
     if v2:
@@ -392,6 +397,14 @@ def baue(b, n, allg, ctx):
                 aktion["paket"], q["pfad"] if q else n["paket_pfad"], t.setze("bn.paket_link", n["paket_link"]), leistungen))
     weitere = []
     for s in n["weitere"]:
+        if s.startswith("/"):
+            # bestellbares Paket (E-91 Punkt 9): Link auf die Paketseite, Preis aus dem Katalog
+            pp = ctx["paket_preise"][s]
+            k = s.strip("/")
+            ab = ' <span data-i18n="bn.w.%s.ab">%s</span>' % (k, t.setze("bn.w.%s.ab" % k, allg["b.weitere.ab.bald" if pp["bald"] else "b.weitere.ab"],
+                                                                         fmt={"monat": pp["monat"]}))
+            weitere.append('<a href="%s" data-i18n="bn.w.%s">%s</a>%s' % (s, k, t.setze("bn.w." + k, dict(n["weitere_namen"][s], de=pp["name"])), ab))
+            continue
         p = ctx["nach_slug"][s]
         namen = dict(n["weitere_namen"][s], de=p["name"])
         ab = ""
@@ -401,7 +414,7 @@ def baue(b, n, allg, ctx):
                                                                                 fmt={"monat": ctx["katalog_preise"][s]["monat"]}))
         weitere.append('<a href="/produkte/%s/" data-i18n="bn.w.%s">%s</a>%s' % (s, s, t.setze("bn.w." + s, namen), ab))
     # Hinweis «noch nicht im Konfigurator» nur, wenn ein weiterer Baustein nicht im Katalog ist
-    ohne_preis = [s for s in n["weitere"] if s not in ctx.get("katalog_preise", {})]
+    ohne_preis = [s for s in n["weitere"] if s not in ctx.get("katalog_preise", {}) and not s.startswith("/")]
     weitere_html = ('  <p class="bn-weitere">%s<strong data-i18n="b.weitere">Weitere Bausteine:</strong> %s.%s</p>'
                     % ('<span class="bn-anker" id="automatisierung"></span><span class="bn-anker" id="bausteine"></span>' if v2 else "",
                        " · ".join(weitere), ' <span data-i18n="b.weitere.preis">%s</span>' % html.escape(allg["b.weitere.preis"]["de"]) if ohne_preis else ""))

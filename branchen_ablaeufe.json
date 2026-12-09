@@ -8,14 +8,15 @@
     "titel": "Transparenzregister für alle Mandanten",
     "schritte": [
      "Mandantenliste, Aktien- oder Anteilbuch, Mutationen im Handelsregister",
-     "Frist je Gesellschaft berechnen, wirtschaftlich Berechtigte per Link beim Mandanten abfragen",
-     "Vorlage für die Meldung in EasyGov und Fristenliste"
+     "Meldepflichtige Gesellschaften auflisten, wirtschaftlich Berechtigte per Link beim Mandanten abfragen",
+     "Vorlage für die Meldung in EasyGov"
     ],
-    "satz": "Für jede Gesellschaft ist klar, bis wann gemeldet werden muss und welche Angaben noch fehlen; Änderungen lösen eine neue Frist aus.",
-    "beispiel": "Beispiel AG, ohne ordentliche Revision: Meldung bis 1. März 2027, Angaben des Mandanten fehlen noch.",
+    "satz": "Für jede Gesellschaft ist sichtbar, welche Angaben noch fehlen.",
+    "beispiel": "Beispiel AG, ohne ordentliche Revision: Meldung vorbereitet, Angaben des Mandanten fehlen noch.",
     "daten": "Ihre Mandantendaten und das Aktienbuch; eingereicht wird in EasyGov mit Ihrem Login.",
     "freigabe": "Die Angaben gibt der Mandant frei, Zweifelsfälle beurteilen Sie. Die Meldung reichen Sie ein.",
-    "datenschutz": "Geburtsdatum, Adresse und Staatsangehörigkeit der Berechtigten: Zugriff nur je Mandant, Vertrag zur Auftragsbearbeitung."
+    "datenschutz": "Geburtsdatum, Adresse und Staatsangehörigkeit der Berechtigten: Zugriff nur je Mandant, Vertrag zur Auftragsbearbeitung.",
+    "nach_mass": true
    },
    {
     "titel": "Belegeingang mit Freigabe durch den Mandanten",
@@ -140,16 +141,17 @@
    {
     "id": "pfandrecht",
     "verkauf": "hoch",
-    "titel": "Fristwächter Bauhandwerkerpfandrecht",
+    "titel": "Bauhandwerkerpfandrecht: offene Objekte mit Belegen",
     "schritte": [
      "Offene Rechnungen je Bauobjekt und Datum der letzten Arbeit",
-     "Frist von vier Monaten berechnen, je Einheit und Parzelle, Belege sammeln",
-     "Wöchentliche Fristenliste und Belegdossier"
+     "Offene Objekte mit Datum der letzten Arbeit auflisten, je Einheit und Parzelle, Belege sammeln",
+     "Wöchentliche Liste offener Objekte und Belegdossier"
     ],
-    "satz": "Unbezahlte Objekte mit nahender Frist erscheinen rechtzeitig auf der Liste, die Belege sind beisammen.",
+    "satz": "Unbezahlte Objekte stehen mit dem Datum der letzten Arbeit auf der Liste, die Belege sind beisammen.",
     "beispiel": "Objekt Beispielweg 7, Rechnung CHF 18 400 offen, letzte Arbeit 02.09., Frist läuft bald ab.",
     "daten": "Offene Posten aus Ihrer Buchhaltung, Daten aus Rapport oder Abnahmeprotokoll.",
-    "freigabe": "Das Datum der Vollendung bestätigen Sie, über ein Gesuch entscheiden Sie mit Ihrer Rechtsberatung. Die Liste ist keine Rechtsauskunft."
+    "freigabe": "Das Datum der Vollendung bestätigen Sie, über ein Gesuch entscheiden Sie mit Ihrer Rechtsberatung. Die Liste ist keine Rechtsauskunft.",
+    "nach_mass": true
    },
    {
     "titel": "Meldewesen vom Auftrag bis zur Audit-Ablage",
@@ -289,28 +291,30 @@
     "titel": "Schlechtwetterentschädigung Monat für Monat",
     "schritte": [
      "Ausfallstunden je Baustelle aus Zeiterfassung oder Rapport",
-     "Meldung bis zum 5. vorbereiten, Rapport je Arbeitsort vorausfüllen, Frist von 3 Monaten überwachen",
-     "Formulare zum Unterschreiben und Fristenkalender"
+     "Meldung bis zum 5. vorbereiten, Rapport je Arbeitsort vorausfüllen",
+     "Formulare zum Unterschreiben"
     ],
-    "satz": "Meldung und Abrechnung liegen vorbereitet bereit, bevor die Fristen ablaufen.",
+    "satz": "Meldung und Abrechnung liegen vorbereitet bereit.",
     "beispiel": "Baustelle Beispielhof, November: 2 Tage Ausfall, Meldung fällig am 5.12., Abrechnung bis Ende Februar.",
     "daten": "Ihre Zeiterfassung oder Lohnbuchhaltung; Ausgabe im Formular des SECO.",
     "freigabe": "Welche Tage wetterbedingt sind, entscheiden Sie. Die Mitarbeitenden unterschreiben, Sie reichen ein.",
-    "datenschutz": "Arbeitszeiten und Löhne nur für die Lohnverantwortlichen sichtbar."
+    "datenschutz": "Arbeitszeiten und Löhne nur für die Lohnverantwortlichen sichtbar.",
+    "nach_mass": true
    },
    {
     "id": "pfandrecht",
     "verkauf": "hoch",
-    "titel": "Fristwächter Bauhandwerkerpfandrecht",
+    "titel": "Bauhandwerkerpfandrecht: offene Objekte mit Belegen",
     "schritte": [
      "Offene Rechnungen je Bauobjekt und Datum der letzten Arbeit",
-     "Frist von vier Monaten berechnen, je Einheit und Parzelle, Belege sammeln",
-     "Wöchentliche Fristenliste und Belegdossier"
+     "Offene Objekte mit Datum der letzten Arbeit auflisten, je Einheit und Parzelle, Belege sammeln",
+     "Wöchentliche Liste offener Objekte und Belegdossier"
     ],
-    "satz": "Unbezahlte Objekte mit nahender Frist erscheinen rechtzeitig auf der Liste, die Belege sind beisammen.",
+    "satz": "Unbezahlte Objekte stehen mit dem Datum der letzten Arbeit auf der Liste, die Belege sind beisammen.",
     "beispiel": "Objekt Beispielweg 7, Rechnung CHF 18 400 offen, letzte Arbeit 02.09., Frist läuft bald ab.",
     "daten": "Offene Posten aus Ihrer Buchhaltung, Daten aus Rapport oder Abnahmeprotokoll.",
-    "freigabe": "Das Datum der Vollendung bestätigen Sie, über ein Gesuch entscheiden Sie mit Ihrer Rechtsberatung. Die Liste ist keine Rechtsauskunft."
+    "freigabe": "Das Datum der Vollendung bestätigen Sie, über ein Gesuch entscheiden Sie mit Ihrer Rechtsberatung. Die Liste ist keine Rechtsauskunft.",
+    "nach_mass": true
    },
    {
     "titel": "Regierapporte mit Fristen und Regierechnung",
@@ -728,16 +732,17 @@
     "titel": "Fahrtschreiber-Daten und ARV-Aufstellung",
     "schritte": [
      "Rohdaten von Fahrerkarten und Fahrtschreibern",
-     "Download-Fristen überwachen, Lenk-, Arbeits- und Ruhezeiten zusammenstellen",
+     "Fehlende Downloads auflisten, Lenk-, Arbeits- und Ruhezeiten zusammenstellen",
      "Aufstellung, Abweichungsliste und Archiv für Kontrollen"
     ],
-    "satz": "Fehlende Downloads fallen sofort auf, die Aufstellung der Arbeits- und Ruhezeiten ist für eine Betriebskontrolle bereit.",
+    "satz": "Fehlende Downloads stehen auf der Liste, die Aufstellung der Arbeits- und Ruhezeiten ist für eine Betriebskontrolle bereit.",
     "beispiel": "Fahrer 04: Fahrerkarte seit 9 Tagen nicht ausgelesen. Fahrzeug ZH 0000: Massenspeicher fällig am 15.12.",
     "daten": "Rohdaten im Format .ddd oder .xdt aus Ihrem Lesegerät oder Ihrer Telematik.",
     "freigabe": "Ob eine Abweichung ein Verstoss ist und was daraus folgt, beurteilt die verantwortliche Person. Die Kontrollpflicht bleibt beim Betrieb.",
     "datenschutz": "Daten der Fahrerinnen und Fahrer werden nur für die gesetzliche Aufstellung ausgewertet, nicht zur Überwachung des Verhaltens.",
     "id": "fahrtschreiber",
-    "verkauf": "mittel"
+    "verkauf": "mittel",
+    "nach_mass": true
    },
    {
     "id": "czv",
@@ -933,14 +938,15 @@
     "titel": "Schlechtwetterentschädigung Monat für Monat",
     "schritte": [
      "Ausfallstunden je Baustelle aus Zeiterfassung oder Rapport",
-     "Meldung bis zum 5. vorbereiten, Rapport je Arbeitsort vorausfüllen, Frist von 3 Monaten überwachen",
-     "Formulare zum Unterschreiben und Fristenkalender"
+     "Meldung bis zum 5. vorbereiten, Rapport je Arbeitsort vorausfüllen",
+     "Formulare zum Unterschreiben"
     ],
-    "satz": "Meldung und Abrechnung liegen vorbereitet bereit, bevor die Fristen ablaufen.",
+    "satz": "Meldung und Abrechnung liegen vorbereitet bereit.",
     "beispiel": "Baustelle Beispielhof, November: 2 Tage Ausfall, Meldung fällig am 5.12., Abrechnung bis Ende Februar.",
     "daten": "Ihre Zeiterfassung oder Lohnbuchhaltung; Ausgabe im Formular des SECO.",
     "freigabe": "Welche Tage wetterbedingt sind, entscheiden Sie. Die Mitarbeitenden unterschreiben, Sie reichen ein.",
-    "datenschutz": "Arbeitszeiten und Löhne nur für die Lohnverantwortlichen sichtbar."
+    "datenschutz": "Arbeitszeiten und Löhne nur für die Lohnverantwortlichen sichtbar.",
+    "nach_mass": true
    }
   ],
   "quellen": [
@@ -1005,14 +1011,15 @@
     "titel": "Schlechtwetterentschädigung Monat für Monat",
     "schritte": [
      "Ausfallstunden je Baustelle aus Zeiterfassung oder Rapport",
-     "Meldung bis zum 5. vorbereiten, Rapport je Arbeitsort vorausfüllen, Frist von 3 Monaten überwachen",
-     "Formulare zum Unterschreiben und Fristenkalender"
+     "Meldung bis zum 5. vorbereiten, Rapport je Arbeitsort vorausfüllen",
+     "Formulare zum Unterschreiben"
     ],
-    "satz": "Meldung und Abrechnung liegen vorbereitet bereit, bevor die Fristen ablaufen.",
+    "satz": "Meldung und Abrechnung liegen vorbereitet bereit.",
     "beispiel": "Baustelle Beispielhof, November: 2 Tage Ausfall, Meldung fällig am 5.12., Abrechnung bis Ende Februar.",
     "daten": "Ihre Zeiterfassung oder Lohnbuchhaltung; Ausgabe im Formular des SECO.",
     "freigabe": "Welche Tage wetterbedingt sind, entscheiden Sie. Die Mitarbeitenden unterschreiben, Sie reichen ein.",
-    "datenschutz": "Arbeitszeiten und Löhne nur für die Lohnverantwortlichen sichtbar."
+    "datenschutz": "Arbeitszeiten und Löhne nur für die Lohnverantwortlichen sichtbar.",
+    "nach_mass": true
    },
    {
     "id": "holzdeklaration",

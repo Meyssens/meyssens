@@ -255,10 +255,10 @@
      "en": "You decide which days were due to weather and submit"
     },
     {
-     "de": "Formulare zum Unterschreiben, Fristenkalender für 3 Monate",
-     "fr": "Formulaires à signer, calendrier des délais sur 3 mois",
-     "it": "Moduli da firmare, calendario delle scadenze su 3 mesi",
-     "en": "Forms to sign, deadline calendar for the 3 months"
+     "de": "Formulare zum Unterschreiben",
+     "fr": "Formulaires à signer",
+     "it": "Moduli da firmare",
+     "en": "Forms to sign"
     }
    ],
    "beispiel": {
@@ -266,7 +266,8 @@
     "fr": "Chantier Beispielhof, novembre : 2 jours perdus, annonce due le 5.12, décompte d'ici fin février.",
     "it": "Cantiere Beispielhof, novembre: 2 giorni persi, notifica entro il 5.12, conteggio entro fine febbraio.",
     "en": "Beispielhof site, November: 2 days lost, notice due on 5 Dec, claim by the end of February."
-   }
+   },
+   "nach_mass": true
   },
   {
    "id": "fachbewilligung",

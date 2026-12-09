@@ -1274,6 +1274,7 @@ html:not(.js) [data-abstimmen],html:not(.js) [data-markieren]{display:none}
 .ba-karte{cursor:default}
 .ba-karte:hover{transform:none;box-shadow:0 1px 2px rgba(6,18,36,.04);border-color:var(--rand)}
 .ba-beispiel{font-size:.84rem!important;line-height:1.5;color:var(--ink2)}
+.ba-nach-mass{display:block;font-size:.84rem!important;line-height:1.5;font-weight:600;color:var(--ink2);margin:.4rem 0}
 .ba-beispiel .beispiel{margin-right:.35rem;vertical-align:1px}
 .ba-fakten{display:grid;gap:.45rem;margin:0;padding-top:.75rem;border-top:1px solid var(--rand);font-size:.84rem;line-height:1.5}
 .ba-fakten dt{font-weight:600;color:var(--ink)}

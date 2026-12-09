@@ -1,4 +1,4 @@
-/* Vorwahl für /konfigurator/?branche=<slug> (Branchenseiten, Knopf «In 5 Minuten einrichten») und ?zielgruppe=gemeinde.
+/* Vorwahl für /konfigurator/?branche=<slug> (Branchenseiten, Knopf «Bestellen und selbst einrichten») und ?zielgruppe=gemeinde.
    konfigurator.js bleibt unverändert (Regel web): Dieses Skript setzt nur die Branche und hakt das Paket der Branche an,
    dann löst es die Ereignisse aus, auf die konfigurator.js hört (input/change am #konfigurator).
    Zuordnung Branche → Katalog-ID aus <script type="application/json" id="konfigurator-vorwahl"> (von build.py aus den

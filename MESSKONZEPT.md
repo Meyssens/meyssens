@@ -36,7 +36,7 @@ ohne Personendaten in Ereignissen. Nicht veröffentlicht (`_config.yml` exclude)
 
 | Ereignis | Eigenschaften | Knopf | Zweck |
 |---|---|---|---|
-| `branche-einrichten` | `branche`, `ort` (oben, seite, leiste) | «In 5 Minuten einrichten» → /konfigurator/?branche= | Hauptziel der Branchenseite; welcher Knopf wirkt |
+| `branche-einrichten` | `branche`, `ort` (oben, seite, leiste) | «Bestellen und selbst einrichten» → /konfigurator/?branche= | Hauptziel der Branchenseite; welcher Knopf wirkt |
 | `branche-preise` | `branche`, `ort` | Links auf /preise/ | Preisinteresse |
 | `branche-anfrage` | `branche`, `ort` | «Anfrage senden» / «vormerken» (#anfrage) | Anfrageabsicht |
 | `branche-rechner` | `branche` | erste Eingabe im Mini-Rechner (Werte werden nicht gesendet) | Nutzung des Rechners |

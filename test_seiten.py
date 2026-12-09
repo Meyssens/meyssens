@@ -322,7 +322,11 @@ for p in (p for p in produkte if ist_baustein(p)):
         fehler.append("%s: %d Wörter" % (url, n))
     if "<loc>https://meyssens.ch%s</loc>" % url not in sitemap:
         fehler.append("%s: fehlt in sitemap.xml" % url)
-    if 'href="%s"' % url not in seiten.get("/branchen/%s/" % p["branche"], ("",))[0]:
+    # E-91 Punkt 9: Branchenseiten, die nur bestellbare Pakete empfehlen («weitere» mit Paketpfaden), verlinken
+    # die Bausteinseiten nach Mass nicht mehr; diese bleiben über /produkte/ erreichbar
+    _bn = ROOT / "branchen_neu" / ("%s.json" % p["branche"])
+    _nur_pakete = _bn.exists() and any(w.startswith("/") for w in json.loads(_bn.read_text(encoding="utf-8")).get("weitere", []))
+    if not _nur_pakete and 'href="%s"' % url not in seiten.get("/branchen/%s/" % p["branche"], ("",))[0]:
         fehler.append("%s: nicht von der Branchenseite verlinkt" % url)
     if 'href="%s"' % url not in uebersicht:
         fehler.append("%s: nicht von der Produktübersicht verlinkt" % url)
@@ -708,8 +712,8 @@ def pruefe_beispiele(url, abschnitt, anzahl):
         fehler.append("%s: Beschreibung der Beispiele für Screenreader fehlt" % url)
     if abschnitt.count('class="abl-knopf"') != anzahl:
         fehler.append("%s: Knopf zum Anhalten/Abspielen fehlt" % url)
-    if 'href="#anfrage" data-thema="Unverbindliches Mail- oder Chat-Gespräch (20 Minuten)' not in abschnitt:
-        fehler.append("%s: Knopf «Unverbindliches Mail- oder Chat-Gespräch (20 Minuten)» zum Anfrageformular fehlt" % url)
+    if 'href="#anfrage" data-thema="Unverbindliches Gespräch per Mail (20 Minuten)' not in abschnitt:
+        fehler.append("%s: Knopf «Unverbindliches Gespräch per Mail (20 Minuten)» zum Anfrageformular fehlt" % url)
     if PROGRAMME.search(abschnitt):
         fehler.append("%s: konkretes Programm genannt (%s)" % (url, PROGRAMME.search(abschnitt).group(0)))
     if "ß" in abschnitt:
@@ -1334,6 +1338,29 @@ for _url, _text in list(seiten.items()) + list(sprachseiten.items()):
             fehler.append("%s: Einrichten-Knopf ohne Ereignis branche-einrichten" % _url)
     if 'class="lang-btn' in _html and 'data-umami-event="sprache-wechseln"' not in _html:
         fehler.append("%s: Sprachwahl ohne Ereignis sprache-wechseln" % _url)
+
+# E-91 (Rechtsprüfung Runde 2, 09.12.2026): diese Aussagen dürfen auf keiner Seite und in keiner Sprachdatei mehr stehen
+E91_VERBOTEN = [
+    (r"Firma ist im Handelsregister eingetragen", "Handelsregister (Punkt 1)"),
+    (r"Schweizer Hosting|nie an Dritte|entspricht dem Schweizer Datenschutzgesetz|Strategie Digitale CH 2026", "Gemeinden-Datenschutz (Punkt 3)"),
+    (r"DSGVO-Anforderungen|exigences du RGPD|requisiti del RGPD|GDPR requirements|AVV auf Wunsch|Auftragsverarbeitungsvertrag auf Wunsch", "DSGVO/AVV auf Wunsch (Punkt 3)"),
+    (r"Künstliche Intelligenz liest|KI liest Belege|Fristen werden überwacht|Fristen melden sich", "KI/Fristen als Leistung (Punkte 4, 5)"),
+    (r"Fristwächter|Frist von 3 Monaten überwachen|Download-Fristen überwach|Fristenkalender für 3 Monate|Frist je Gesellschaft berechn", "Fristenüberwachung (Punkt 5)"),
+    (r"Entwürfe ja, automatischer Versand nein", "Versandregel (Punkt 6)"),
+    (r"In 5 Minuten|in 5 minutes|en 5 minutes|in 5 minuti|schulen (wir )?Ihr Team|train your team|formons votre équipe|formiamo il vostro team", "Einrichtung/Schulung (Punkt 7)"),
+    (r"Ende (des|der) bezahlten|année payée|anno pagato|paid year", "Kündigung (Punkt 8)"),
+    (r"Chat-Gespräch|per Mail oder Chat|innert drei Werktagen|trois jours ouvrables|tre giorni lavorativi|three working days|bis 1 Postfächer", "Antwortfrist/Chat (Punkt 10)"),
+]
+_e91 = [(u, t if isinstance(t, str) else t[0]) for u, t in list(seiten.items()) + list(sprachseiten.items())]
+_e91 += [("assets/" + f.name, f.read_text(encoding="utf-8")) for f in sorted((ROOT / "assets").glob("*-sprachen.js"))]
+_e91 += [("assets/anfrage.js", (ROOT / "assets" / "anfrage.js").read_text(encoding="utf-8")), ("llms.txt", (ROOT / "llms.txt").read_text(encoding="utf-8"))]
+for _u, _t in _e91:
+    if _u.startswith(("/ratgeber/", "/artikel/")):
+        continue  # Ratgeber zitieren Gesetz und Gerichte (z. B. «zwei bis drei Werktage»), keine Leistungsaussagen
+    for _m, _was in E91_VERBOTEN:
+        _h = re.search(_m, _t)
+        if _h:
+            fehler.append("%s: «%s» (E-91, %s)" % (_u, _h.group(0), _was))
 
 print("\n%d Seiten, %d interne Links geprüft" % (len(seiten), geprueft))
 if fehler:

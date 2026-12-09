@@ -234,12 +234,12 @@
   },
   {
    "id": "pfandrecht",
-   "de_quelle": "Fristwächter Bauhandwerkerpfandrecht",
+   "de_quelle": "Bauhandwerkerpfandrecht: offene Objekte mit Belegen",
    "titel": {
-    "de": "Pfandrecht-Frist bei unbezahlten Objekten im Blick",
-    "fr": "Garder un œil sur le délai d'hypothèque légale",
-    "it": "Tenere d'occhio il termine dell'ipoteca legale",
-    "en": "Keep an eye on the builders' lien deadline"
+    "de": "Pfandrecht: offene Objekte mit Belegen",
+    "fr": "Hypothèque légale : objets impayés avec justificatifs",
+    "it": "Ipoteca legale: oggetti non pagati con documenti",
+    "en": "Builders' lien: unpaid sites with records"
    },
    "schritte": [
     {
@@ -249,10 +249,10 @@
      "en": "Open invoices per site and date of the last work"
     },
     {
-     "de": "Frist von vier Monaten je Einheit und Parzelle, Belege gesammelt",
-     "fr": "Délai de quatre mois par unité et parcelle, pièces réunies",
-     "it": "Termine di quattro mesi per unità e particella, giustificativi raccolti",
-     "en": "Four-month deadline per unit and plot, documents collected"
+     "de": "Offene Objekte je Einheit und Parzelle aufgelistet, Belege gesammelt",
+     "fr": "Objets ouverts listés par unité et parcelle, justificatifs rassemblés",
+     "it": "Oggetti aperti elencati per unità e particella, documenti raccolti",
+     "en": "Open sites listed by unit and plot, records collected"
     },
     {
      "de": "Sie bestätigen das Datum, ein Gesuch klären Sie mit Rechtsberatung",
@@ -261,18 +261,19 @@
      "en": "You confirm the date; any application you decide with legal advice"
     },
     {
-     "de": "Wöchentliche Fristenliste mit Belegdossier",
-     "fr": "Liste hebdomadaire des délais avec dossier de pièces",
-     "it": "Elenco settimanale delle scadenze con dossier dei giustificativi",
-     "en": "Weekly deadline list with a file of documents"
+     "de": "Wöchentliche Liste offener Objekte mit Belegdossier",
+     "fr": "Liste hebdomadaire des objets ouverts avec dossier de justificatifs",
+     "it": "Elenco settimanale degli oggetti aperti con dossier dei documenti",
+     "en": "Weekly list of open sites with a records file"
     }
    ],
    "beispiel": {
-    "de": "Objekt Beispielweg 7: CHF 18 400 offen, letzte Arbeit am 02.09., das Objekt steht oben auf der Fristenliste.",
-    "fr": "Objet Beispielweg 7 : CHF 18 400 ouverts, dernier travail le 02.09, l'objet figure en tête de la liste des délais.",
-    "it": "Oggetto Beispielweg 7: CHF 18 400 aperti, ultimo lavoro il 02.09, l'oggetto è in cima all'elenco delle scadenze.",
-    "en": "Site Beispielweg 7: CHF 18,400 open, last work on 2 Sept, the site is at the top of the deadline list."
-   }
+    "de": "Objekt Beispielweg 7: CHF 18 400 offen, letzte Arbeit am 02.09., das Objekt steht oben auf der Liste.",
+    "fr": "Objet Beispielweg 7 : CHF 18 400 ouverts, dernier travail le 02.09, l'objet figure en tête de la liste.",
+    "it": "Oggetto Beispielweg 7: CHF 18 400 aperti, ultimo lavoro il 02.09, l'oggetto è in cima all'elenco.",
+    "en": "Site Beispielweg 7: CHF 18,400 open, last work on 2 Sept, the site is at the top of the list."
+   },
+   "nach_mass": true
   },
   {
    "id": "schlechtwetter",
@@ -303,10 +304,10 @@
      "en": "You decide which days were due to the weather"
     },
     {
-     "de": "Formulare zum Unterschreiben und Fristenkalender, Sie reichen ein",
-     "fr": "Formulaires à signer et calendrier des délais, vous déposez",
-     "it": "Moduli da firmare e calendario delle scadenze, Lei inoltra",
-     "en": "Forms to sign and a deadline calendar; you submit"
+     "de": "Formulare zum Unterschreiben, Sie reichen ein",
+     "fr": "Formulaires à signer, vous les déposez",
+     "it": "Moduli da firmare, Lei li inoltra",
+     "en": "Forms to sign, you submit them"
     }
    ],
    "beispiel": {
@@ -314,7 +315,8 @@
     "fr": "Chantier Beispielhof, novembre : 2 jours perdus, annonce due le 5.12, décompte d'ici fin février.",
     "it": "Cantiere Beispielhof, novembre: 2 giorni persi, notifica entro il 5.12, conteggio entro fine febbraio.",
     "en": "Beispielhof site, November: 2 days lost, notice due on 5 Dec, claim by the end of February."
-   }
+   },
+   "nach_mass": true
   }
  ],
  "paket_leistungen": [
@@ -394,10 +396,10 @@
   "en": "See the package in detail (in German)"
  },
  "kurzantwort": {
-  "de_quelle": "Ein Bauunternehmen kann mit Meyssens passende öffentliche Ausschreibungen finden lassen, Antwortentwürfe auf Anfragen von Bauherrschaften vorbereiten und Büroarbeit wie Leistungsverzeichnis-Import, Materialbestellung, Subunternehmer-Dossier und Mängelliste mit Fristen automatisieren. Die Bausteine erstellen Entwürfe, freigeben und versenden tut immer ein Mensch im Betrieb. Seit dem 1. Januar 2026 gilt für Werkverträge über Bauten eine Mängelrügefrist von mindestens 60 Tagen.",
-  "fr": "Avec Meyssens, une entreprise de construction peut faire rechercher les appels d'offres publics qui lui conviennent, préparer des brouillons de réponse aux demandes des maîtres d'ouvrage et automatiser le travail de bureau comme l'import des descriptifs, la commande de matériel, le dossier des sous-traitants et la liste des défauts avec délais. Les modules créent des brouillons ; valider et envoyer, c'est toujours une personne de l'entreprise qui le fait. Depuis le 1er janvier 2026, le délai pour signaler les défauts dans les contrats d'entreprise portant sur des constructions est d'au moins 60 jours.",
-  "it": "Con Meyssens un'impresa edile può far cercare i bandi pubblici adatti, preparare bozze di risposta alle richieste dei committenti e automatizzare il lavoro d'ufficio come l'importazione dei capitolati, l'ordine di materiale, il dossier dei subappaltatori e l'elenco dei difetti con scadenze. I moduli creano bozze; approvare e inviare lo fa sempre una persona dell'impresa. Dal 1° gennaio 2026, per i contratti d'appalto relativi a costruzioni, il termine per notificare i difetti è di almeno 60 giorni.",
-  "en": "With Meyssens, a construction company can have suitable public tenders found, prepare draft replies to enquiries from clients and automate office work such as importing bills of quantities, ordering materials, the subcontractor file and the defect list with deadlines. The building blocks create drafts; approving and sending is always done by a person in the business. Since 1 January 2026, the period for giving notice of defects under contracts for construction work has been at least 60 days."
+  "de_quelle": "Ein Bauunternehmen kann mit Meyssens offene Rechnungen nachfassen, offene Offerten freundlich nachfragen und Anfragen von Bauherrschaften mit Antwortentwürfen aus eigenen Vorlagen beantworten. Alle Nachrichten entstehen als Entwurf; was den Betrieb verlässt, geben Sie frei. Seit dem 1. Januar 2026 gilt für Werkverträge über Bauten eine Mängelrügefrist von mindestens 60 Tagen.",
+  "fr": "Avec Meyssens, une entreprise de construction peut relancer les factures ouvertes, suivre aimablement les offres en suspens et répondre aux demandes des maîtres d'ouvrage avec des brouillons tirés de ses propres modèles. Tous les messages sont créés comme brouillons ; ce qui quitte l'entreprise, vous le validez. Depuis le 1er janvier 2026, le délai pour signaler les défauts dans les contrats d'entreprise portant sur des constructions est d'au moins 60 jours.",
+  "it": "Con Meyssens un'impresa di costruzioni può sollecitare le fatture aperte, seguire con cortesia le offerte in sospeso e rispondere alle richieste dei committenti con bozze tratte dai propri modelli. Tutti i messaggi nascono come bozza; ciò che lascia l'azienda lo approva Lei. Dal 1° gennaio 2026, per i contratti d'appalto relativi a costruzioni, il termine per la notifica dei difetti è di almeno 60 giorni.",
+  "en": "With Meyssens, a construction company can follow up on open invoices, politely chase open quotes and answer enquiries from clients with draft replies based on its own templates. Every message is created as a draft; you approve whatever leaves the business. Since 1 January 2026, the period for notifying defects under contracts for construction work has been at least 60 days."
  },
  "preis_text": {
   "de_quelle": "Passendes Paket «Mahnwesen», persönliches Nachfassen statt nur Automatik: Jede Erinnerung und Mahnung liegt als Entwurf vor, Sie passen sie bei Bedarf an und geben sie frei; bezahlte Rechnungen fallen von selbst aus dem Mahnlauf. Ab %(monat)s pro Monat, monatlich kündbar.",
@@ -479,31 +481,19 @@
   }
  ],
  "weitere": [
-  "leistungsverzeichnis-import-bau",
-  "materialbestellung-bau",
-  "subunternehmer-dossier-bau",
-  "maengelliste-bau"
+  "/offerten-nachfassen/",
+  "/anfragen/"
  ],
  "weitere_namen": {
-  "leistungsverzeichnis-import-bau": {
-   "fr": "Import du descriptif pour l'offre",
-   "it": "Importazione del capitolato per l'offerta",
-   "en": "Bill of quantities import for quotes"
+  "/offerten-nachfassen/": {
+   "fr": "Relance des offres",
+   "it": "Sollecito delle offerte",
+   "en": "Quote follow-up"
   },
-  "materialbestellung-bau": {
-   "fr": "Commande de matériel",
-   "it": "Ordine di materiale",
-   "en": "Material ordering"
-  },
-  "subunternehmer-dossier-bau": {
-   "fr": "Dossier des sous-traitants",
-   "it": "Dossier dei subappaltatori",
-   "en": "Subcontractor file"
-  },
-  "maengelliste-bau": {
-   "fr": "Liste des défauts avec photos et délais",
-   "it": "Elenco dei difetti con foto e scadenze",
-   "en": "Defect list with photos and deadlines"
+  "/anfragen/": {
+   "fr": "Demandes",
+   "it": "Richieste",
+   "en": "Enquiries"
   }
  }
 }

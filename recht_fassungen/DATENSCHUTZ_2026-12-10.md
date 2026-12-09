@@ -58,7 +58,7 @@ Funktionen mit künstlicher Intelligenz sind derzeit nicht eingeschaltet. Bevor 
 - **Protokoll der Kontoaktionen:** 12 Monate. Die Annahme von AGB und AVV bleibt bei der Bestellung gespeichert, solange Ansprüche aus dem Vertrag bestehen können.
 - **Rechnungen und Buchungsbelege:** 10 Jahre (Art. 958f OR, Art. 126 Abs. 3 DBG).
 - **Mails an uns:** bis 2 Jahre nach Erledigung; Mails, die als Buchungsbeleg dienen, etwa zu Bestellung oder Kündigung, 10 Jahre.
-- **Kontaktdaten aus öffentlichen Quellen:** bis Sie widersprechen, höchstens 2 Jahre nach der letzten Kontaktaufnahme.
+- **Kontaktdaten aus öffentlichen Quellen:** bis Sie widersprechen, höchstens 2 Jahre nach der letzten Kontaktaufnahme. Wenn Sie sich abmelden, behalten wir nur Ihre Adresse und das Datum der Abmeldung dauerhaft in einer Sperrliste, damit wir Sie nicht wieder anschreiben.
 - **Statistik (Umami):** 12 Monate; ältere Daten löschen wir täglich automatisch.
 - **Protokolle des Webservers:** höchstens 14 Tage.
 - **Sicherungskopien:** höchstens 14 Tage.

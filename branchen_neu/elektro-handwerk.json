@@ -228,12 +228,12 @@
   },
   {
    "id": "pfandrecht",
-   "de_quelle": "Fristwächter Bauhandwerkerpfandrecht",
+   "de_quelle": "Bauhandwerkerpfandrecht: offene Objekte mit Belegen",
    "titel": {
-    "de": "Bauhandwerkerpfandrecht: keine Frist verpassen",
-    "fr": "Hypothèque légale des artisans : ne manquer aucun délai",
-    "it": "Ipoteca legale degli artigiani: non perdere nessun termine",
-    "en": "Builders' lien: never miss the deadline"
+    "de": "Pfandrecht: offene Objekte mit Belegen",
+    "fr": "Hypothèque légale : objets impayés avec justificatifs",
+    "it": "Ipoteca legale: oggetti non pagati con documenti",
+    "en": "Builders' lien: unpaid sites with records"
    },
    "schritte": [
     {
@@ -243,10 +243,10 @@
      "en": "Open invoices per site with the date of the last work"
     },
     {
-     "de": "Frist von vier Monaten berechnet, je Einheit und Parzelle",
-     "fr": "Délai de quatre mois calculé, par unité et par parcelle",
-     "it": "Termine di quattro mesi calcolato, per unità e per particella",
-     "en": "Four-month deadline calculated, per unit and plot"
+     "de": "Offene Objekte je Einheit und Parzelle aufgelistet",
+     "fr": "Objets ouverts listés par unité et parcelle",
+     "it": "Oggetti aperti elencati per unità e particella",
+     "en": "Open sites listed by unit and plot"
     },
     {
      "de": "Sie bestätigen das Vollendungsdatum, über ein Gesuch entscheiden Sie",
@@ -255,18 +255,19 @@
      "en": "You confirm the completion date and decide on any application"
     },
     {
-     "de": "Wöchentliche Fristenliste mit Belegdossier",
-     "fr": "Liste hebdomadaire des délais avec dossier de justificatifs",
-     "it": "Elenco settimanale dei termini con dossier dei giustificativi",
-     "en": "Weekly deadline list with a file of supporting documents"
+     "de": "Wöchentliche Liste offener Objekte mit Belegdossier",
+     "fr": "Liste hebdomadaire des objets ouverts avec dossier de justificatifs",
+     "it": "Elenco settimanale degli oggetti aperti con dossier dei documenti",
+     "en": "Weekly list of open sites with a records file"
     }
    ],
    "beispiel": {
-    "de": "Objekt Beispielweg 7: Rechnung CHF 18 400 offen, letzte Arbeit am 02.09., die Frist läuft bald ab.",
-    "fr": "Objet Beispielweg 7 : facture de CHF 18 400 ouverte, dernier travail le 02.09, le délai expire bientôt.",
-    "it": "Oggetto Beispielweg 7: fattura di CHF 18 400 aperta, ultimo lavoro il 02.09, il termine scade presto.",
-    "en": "Site Beispielweg 7: invoice of CHF 18,400 open, last work on 2 Sept, the deadline is running out soon."
-   }
+    "de": "Objekt Beispielweg 7: Rechnung CHF 18 400 offen, letzte Arbeit am 02.09.",
+    "fr": "Objet Beispielweg 7 : facture de CHF 18 400 ouverte, dernier travail le 02.09.",
+    "it": "Oggetto Beispielweg 7: fattura di CHF 18 400 aperta, ultimo lavoro il 02.09.",
+    "en": "Site Beispielweg 7: invoice of CHF 18,400 open, last work on 2 Sept."
+   },
+   "nach_mass": true
   },
   {
    "id": "meldewesen",

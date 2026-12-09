@@ -283,20 +283,20 @@ KURZ_MEHRSPRACHIG = {
                  "fr": "Meyssens propose aux communes une plateforme de participation citoyenne numérique en abonnement annuel selon le nombre d'habitants, et aux entreprises des modules en abonnement mensuel qui préparent le travail de bureau répétitif sous forme de brouillons, par exemple les rappels de paiement, les demandes, l'entretien et le service ou l'assistant e-mail. Ce qui quitte l'entreprise, c'est vous qui le validez.",
                  "it": "Meyssens offre ai comuni una piattaforma di partecipazione digitale in abbonamento annuale secondo il numero di abitanti e alle aziende moduli in abbonamento mensile che preparano come bozza il lavoro d'ufficio ricorrente, per esempio solleciti, richieste, manutenzione e assistenza o l'assistente e-mail. Ciò che lascia l'azienda lo approva Lei.",
                  "en": "Meyssens offers municipalities a digital citizen participation platform on an annual subscription by population, and businesses building blocks on a monthly subscription that prepare recurring office work as drafts, such as payment reminders, enquiries, maintenance and service or the e-mail assistant. Whatever leaves your business, you approve."},
-        "preis": {"de": "Gemeinden ab %(g1)s pro Jahr nach Einwohnerzahl, kündbar auf Ende des bezahlten Jahres; Unternehmen ab %(monat)s pro Monat je Baustein, monatlich kündbar. Ohne Einrichtungsgebühr.",
-                  "fr": "Communes dès %(g1)s par an selon le nombre d'habitants, résiliable pour la fin de l'année payée ; entreprises dès %(monat)s par mois et par module, résiliable chaque mois. Sans frais de mise en place.",
-                  "it": "Comuni da %(g1)s all'anno secondo il numero di abitanti, disdicibile alla fine dell'anno pagato; aziende da %(monat)s al mese per modulo, disdicibile ogni mese. Senza costi di configurazione.",
-                  "en": "Municipalities from %(g1)s per year by population, cancellable at the end of the paid year; businesses from %(monat)s per month per building block, cancellable monthly. No setup fee."},
+        "preis": {"de": "Gemeinden ab %(g1)s pro Jahr nach Einwohnerzahl, kündbar auf Ende der laufenden Abrechnungsperiode (Jahr); Unternehmen ab %(monat)s pro Monat je Baustein, monatlich kündbar. Ohne Einrichtungsgebühr.",
+                  "fr": "Communes dès %(g1)s par an selon le nombre d'habitants, résiliable pour la fin de la période de facturation en cours (année) ; entreprises dès %(monat)s par mois et par module, résiliable chaque mois. Sans frais de mise en place.",
+                  "it": "Comuni da %(g1)s all'anno secondo il numero di abitanti, disdicibile alla fine del periodo di fatturazione in corso (anno); aziende da %(monat)s al mese per modulo, disdicibile ogni mese. Senza costi di configurazione.",
+                  "en": "Municipalities from %(g1)s per year by population, cancellable at the end of the current billing period (year); businesses from %(monat)s per month per building block, cancellable monthly. No setup fee."},
     },
     "gemeinden": {
         "text": {"de": "Meyssens betreibt für Gemeinden eine Plattform für digitale Bürgerbeteiligung auf Basis der Open-Source-Software Decidim, als verwalteten Dienst mit Updates, Backups und Sicherheit. Der Jahrespreis richtet sich nach der Einwohnerzahl; die Gemeinde zahlt per Jahresrechnung.",
                  "fr": "Meyssens exploite pour les communes une plateforme de participation citoyenne numérique basée sur le logiciel libre Decidim, en tant que service géré avec mises à jour, sauvegardes et sécurité. Le prix annuel dépend du nombre d'habitants ; la commune paie sur facture annuelle.",
                  "it": "Meyssens gestisce per i comuni una piattaforma di partecipazione digitale basata sul software open source Decidim, come servizio gestito con aggiornamenti, backup e sicurezza. Il prezzo annuale dipende dal numero di abitanti; il comune paga con fattura annuale.",
                  "en": "Meyssens runs a digital citizen participation platform for municipalities based on the open-source software Decidim, as a managed service with updates, backups and security. The annual price depends on the population; the municipality pays by annual invoice."},
-        "preis": {"de": "Pro Jahr: %(gs_de)s. Kündbar auf Ende des bezahlten Jahres.",
-                  "fr": "Par an : %(gs_fr)s. Résiliable pour la fin de l'année payée.",
-                  "it": "All'anno: %(gs_it)s. Disdicibile alla fine dell'anno pagato.",
-                  "en": "Per year: %(gs_en)s. Cancellable at the end of the paid year."},
+        "preis": {"de": "Pro Jahr: %(gs_de)s. Kündbar auf Ende der laufenden Abrechnungsperiode (Jahr).",
+                  "fr": "Par an : %(gs_fr)s. Résiliable pour la fin de la période de facturation en cours (année).",
+                  "it": "All'anno: %(gs_it)s. Disdicibile alla fine del periodo di fatturazione in corso (anno).",
+                  "en": "Per year: %(gs_en)s. Cancellable at the end of the current billing period (year)."},
     },
 }
 
@@ -477,7 +477,7 @@ ABLAUF_KOPF = '\n<link rel="stylesheet" href="/assets/ablaeufe.css">'
 ABLAUF_SKRIPT = '<script src="/assets/ablaeufe.js" defer></script>'
 ERFUNDEN = "Beispiel mit erfundenen Daten"
 PREIS_ABLAUF = "Preis nach Aufwand, Richtwert auf Anfrage."
-PROZESS_CHECK = "Unverbindliches Mail- oder Chat-Gespräch (20 Minuten)"
+PROZESS_CHECK = "Unverbindliches Gespräch per Mail (20 Minuten)"
 
 
 def ablauf_geraet(titel, buehne, klasse, beschreibung):
@@ -515,7 +515,7 @@ def ablaeufe_abschnitt(daten, schnipsel):
             '        <li><strong>%s.</strong> Sie zeigen uns einen Ablauf, wir sagen Ihnen offen, was sich automatisieren lässt und was nicht.</li>\n'
             '        <li><strong>Vorschlag.</strong> Sie erhalten einen Richtwert nach Aufwand und sehen den Ablauf vorher als Beispiel.</li>\n'
             '        <li><strong>Start.</strong> Wir richten den Ablauf ein und prüfen ihn mit Ihnen an echten Fällen; erst dann läuft er.</li>\n      </ol>\n'
-            '      <a class="btn-p" href="#anfrage" data-thema="%s">Unverbindliches Mail- oder Chat-Gespräch anfragen %s</a>\n    </div>\n'
+            '      <a class="btn-p" href="#anfrage" data-thema="%s">Unverbindliches Gespräch per Mail anfragen %s</a>\n    </div>\n'
             '    <div class="abl-datenschutz">\n      <h3>Datenschutz und Programme</h3>\n'
             '      <p>Personendaten bearbeiten wir nur mit einem Vertrag zur Auftragsbearbeitung (Auftragsverarbeitungsvertrag). '
             'Wo die Daten gespeichert werden, nennen wir Ihnen vor dem Start.</p>\n'
@@ -614,7 +614,7 @@ def startseite_unternehmen(branchen_namen, branchen_daten):
         startseite_karten(branchen_daten, branchen_namen, START_ANZAHL, i18n=True),
         '  <p class="u-hinweis r"><a href="/branchen/" data-i18n="s.br.alle">Alle Branchen</a> · '
         '<a href="/unternehmen/#branchen" data-i18n="s.br.unternehmen">Die besten Abläufe je Branche</a> · '
-        '<a href="/automatisierung/" data-i18n="s.br.ki">KI-Automatisierung für KMU</a> · '
+        '<a href="/automatisierung/" data-i18n="s.br.ki">Automatisierung für KMU</a> · '
         '<a href="/preise/" data-i18n="s.br.preise">Preise</a></p>'])
 
 
@@ -639,6 +639,7 @@ BA_FELDER = ("titel", "schritte", "satz", "beispiel", "daten", "freigabe")
 
 
 BA_VERKAUF = ("hoch", "mittel", "niedrig")
+NACH_MASS = "Idee für einen Ablauf nach Mass, nicht im Abo. Fristen überwachen Sie selbst."  # E-91 Punkt 5
 
 
 def ba_karte(slug, x, ruhig=False, bewegt=False):
@@ -653,10 +654,12 @@ def ba_karte(slug, x, ruhig=False, bewegt=False):
             '        <li><span class="af-ic">%s</span><span><i>Eingang</i>%s</span></li>\n'
             '        <li><span class="af-ic">%s</span><span><i>Verarbeitung</i>%s</span></li>\n'
             '        <li class="af-ergebnis"><span class="af-ic">%s</span><span><i>Ergebnis</i>%s</span></li>\n'
-            '      </ol>\n      <p>%s</p>\n      <p class="ba-beispiel"><span class="beispiel">Beispiel</span> %s</p>\n'
+            '      </ol>\n      <p>%s</p>%s\n      <p class="ba-beispiel"><span class="beispiel">Beispiel</span> %s</p>\n'
             '      <dl class="ba-fakten">\n%s\n      </dl>\n    </article>'
             % (" ba-ruhig" if ruhig else "", x["id"], html.escape(x["titel"]), ' data-anim="fluss"' if bewegt else "", SYMBOL_EINGANG, html.escape(eingang), SYMBOL_ARBEIT,
-               html.escape(arbeit), SYMBOL_ERGEBNIS, html.escape(ergebnis), html.escape(x["satz"]), html.escape(x["beispiel"]),
+               html.escape(arbeit), SYMBOL_ERGEBNIS, html.escape(ergebnis), html.escape(x["satz"]),
+               ('\n      <p class="ba-nach-mass"><strong>%s</strong></p>' % NACH_MASS) if x.get("nach_mass") else "",
+               html.escape(x["beispiel"]),
                "\n".join('        <div><dt>%s</dt><dd>%s</dd></div>' % (t, html.escape(w)) for t, w in fakten)))
 
 
@@ -707,11 +710,12 @@ def startseite_karten(daten, branchen_namen, anzahl=8, i18n=False):
             '        <li><span class="af-ic">%s</span><span><i%s>Eingang</i><span%s>%s</span></span></li>\n'
             '        <li><span class="af-ic">%s</span><span><i%s>Verarbeitung</i><span%s>%s</span></span></li>\n'
             '        <li class="af-ergebnis"><span class="af-ic">%s</span><span><i%s>Ergebnis</i><span%s>%s</span></span></li>\n'
-            '      </ol>\n      <span class="way-go"><span%s>Zum Ablauf</span> %s</span>\n    </a>'
+            '      </ol>\n%s      <span class="way-go"><span%s>Zum Ablauf</span> %s</span>\n    </a>'
             % (slug, ident, k("branche"), html.escape(branchen_namen[slug]), k("titel"), html.escape(x["titel"]),
                SYMBOL_EINGANG, (' data-i18n="k.eingang"' if i18n else ""), k("s1"), html.escape(eingang),
                SYMBOL_ARBEIT, (' data-i18n="k.verarbeitung"' if i18n else ""), k("s2"), html.escape(arbeit),
                SYMBOL_ERGEBNIS, (' data-i18n="k.ergebnis"' if i18n else ""), k("s3"), html.escape(ergebnis),
+               ('      <span class="ba-nach-mass"%s>%s</span>\n' % (' data-i18n="k.nach_mass"' if i18n else "", NACH_MASS)) if x.get("nach_mass") else "",
                (' data-i18n="k.zum"' if i18n else ""), PFEIL))
     return '  <div class="auto-karten">\n%s\n  </div>' % "\n".join(karten)
 
@@ -743,7 +747,7 @@ def ablauf_beispiel(slug, daten, nach_slug):
     return ('<section id="ablauf-beispiel" class="abl-mini-abschnitt">\n  <div class="abl-block">\n    <div class="abl-text r">\n'
             '      <span class="s-label">Automatisierung</span>\n      <h2>Beispiel: %s</h2>\n      <p>%s</p>\n'
             '      <p class="abl-mensch"><strong>Sie entscheiden:</strong> %s.</p>\n'
-            '      <p class="abl-aktion"><a class="btn-p" href="#anfrage" data-thema="%s: %s">Unverbindliches Mail- oder Chat-Gespräch anfragen %s</a></p>\n'
+            '      <p class="abl-aktion"><a class="btn-p" href="#anfrage" data-thema="%s: %s">Unverbindliches Gespräch per Mail anfragen %s</a></p>\n'
             '      <p class="abl-klein-text">%s</p>\n      <ul class="abl-links">\n        %s\n      </ul>\n    </div>\n'
             '    %s\n  </div>\n</section>\n%s\n'
             % (html.escape(x["titel"]), html.escape(x["text"]), html.escape(x["mensch"]), PROZESS_CHECK, html.escape(x["titel"]),
@@ -945,8 +949,8 @@ def produkt_ansicht(ansichten, p):
 # Automatisierungs-Bausteine (produkte.json mit Feld "branche")
 BAUSTEIN_FELDER = ("branche", "mensch", "aufwand", "daten", "quellen", "geprueft")
 AUFWAND = ("klein", "klein bis mittel", "mittel", "mittel bis gross", "gross")
-REGEL = ("Entwürfe ja, automatischer Versand nein.",
-         "Jeder Baustein bereitet vor: Entwürfe, Listen und Hinweise. Was Ihren Betrieb verlässt, gibt ein Mensch frei.")
+REGEL = ("Sie geben frei.",
+         "Jeder Baustein bereitet vor: Entwürfe, Listen und Hinweise. Was Ihren Betrieb verlässt, geben Sie frei. Automatischen Versand gibt es nur, wenn Sie ihn ausdrücklich einschalten.")
 # Kein Serverstandort (Entscheid nach dem Umzug, SaaS-Branch 07.12.2026)
 BEDINGUNGEN = ("Vertrag zur Auftragsbearbeitung, bevor echte Daten verarbeitet werden",
                "Datenminimierung: nur die Angaben, die der Ablauf wirklich braucht")
@@ -2033,7 +2037,7 @@ def brief_zielseiten(gemeinsam, vorlage_seite, ablaeufe, bekannte_seiten):
             '      <p class="abl-mensch"><strong>Sie entscheiden:</strong> %s.</p>\n    </div>\n    %s\n  </div>\n%s\n</section>\n'
             '%s'
             '<section id="anfrage-bereich">\n  <div class="kopf-mitte r">\n    <span class="s-label">Gespräch</span>\n'
-            '    <h2>Unverbindliches Mail- oder Chat-Gespräch (20 Minuten)</h2>\n'
+            '    <h2>Unverbindliches Gespräch per Mail (20 Minuten)</h2>\n'
             '    <p class="s-lead">Sie zeigen uns einen Ablauf, wir sagen Ihnen offen, was sich automatisieren lässt und was nicht. '
             'Die Monatspreise der Bausteine stehen unter <a href="/preise/">Preise</a>. Video oder Telefon ab 5. Januar 2027.</p>\n  </div>\n%s\n</section>\n'
             '<script src="/assets/anfrage.js" defer></script>'
@@ -2049,7 +2053,7 @@ def brief_zielseiten(gemeinsam, vorlage_seite, ablaeufe, bekannte_seiten):
 
 
 # --- Kaufseiten «Automatisierung» (loesungen.json, SEO 24.11.2026) und Preisseite -------------------------------
-STUFE_AUTO = ("KI-Automatisierung", "/automatisierung/")
+STUFE_AUTO = ("Automatisierung", "/automatisierung/")
 LOESUNGEN_STAND = "2026-11-24"
 
 
@@ -2123,7 +2127,7 @@ def loesung_inhalt(x, schnipsel, info):
         teile.insert(0, '<section id="hinweis">\n  <div class="artikel-text r">\n    <div class="note">%s</div>\n  </div>\n</section>\n'
                      % html.escape(x["info_hinweis"]))
     aktion = ("" if x.get("info_hinweis") else
-              '  <p class="u-hinweis r"><a href="#kontakt" data-thema="%s">Unverbindliches Mail- oder Chat-Gespräch anfragen %s</a></p>\n'
+              '  <p class="u-hinweis r"><a href="#kontakt" data-thema="%s">Unverbindliches Gespräch per Mail anfragen %s</a></p>\n'
               % (html.escape(x["thema"]), PFEIL))
     teile.append(kopf_mitte("beispiel", "Beispiel", b["h2"], b["lead"]) +
                  '  <div class="u-beispiel">\n%s\n  </div>\n%s</section>\n%s\n'
@@ -2199,9 +2203,9 @@ GEMEINDE_RAHMEN = {
     "gp.mehr": {"de": "mehr als %s Einwohner", "fr": "plus de %s habitants", "it": "oltre %s abitanti", "en": "more than %s inhabitants"},
     "gp.anfrage": {"de": "Anfrage per Mail", "fr": "Demande par e-mail", "it": "Richiesta per e-mail", "en": "Enquire by e-mail"},
     "gp.enthalten": {"de": "Enthalten:", "fr": "Compris\u00a0:", "it": "Compreso:", "en": "Included:"},
-    "gp.abo": {"de": "Jahresabo per Jahresrechnung, kündbar auf Ende des bezahlten Jahres.", "fr": "Abonnement annuel sur facture annuelle, résiliable pour la fin de l'année payée.",
-               "it": "Abbonamento annuale con fattura annuale, disdicibile alla fine dell'anno pagato.",
-               "en": "Annual subscription by annual invoice, cancellable at the end of the paid year."},
+    "gp.abo": {"de": "Jahresabo per Jahresrechnung, kündbar auf Ende der laufenden Abrechnungsperiode (Jahr).", "fr": "Abonnement annuel sur facture annuelle, résiliable pour la fin de la période de facturation en cours (année).",
+               "it": "Abbonamento annuale con fattura annuale, disdicibile alla fine del periodo di fatturazione in corso (anno).",
+               "en": "Annual subscription by annual invoice, cancellable at the end of the current billing period (year)."},
     "gp.einr": {"de": "Auf Wunsch «Einrichtung durch uns» für %s:", "fr": "Sur demande, «\u00a0mise en place par nos soins\u00a0» pour %s\u00a0:",
                 "it": "Su richiesta «configurazione da parte nostra» per %s:", "en": "On request, “set-up by us” for %s:"},
 }
@@ -2274,7 +2278,7 @@ def gemeinde_angebot_ld():
             "lowPrice": min(KT.gemeinde_jahr(g) for g in pakete) // 100, "highPrice": max(KT.gemeinde_jahr(g) for g in pakete) // 100,
             "offerCount": len(pakete), "availability": "https://schema.org/InStock",
             "priceSpecification": [jahr_spez(g["name"], KT.gemeinde_jahr(g)) for g in pakete],
-            "description": "Jahrespreis nach Einwohnerzahl, per Jahresrechnung, kündbar auf Ende des bezahlten Jahres."}
+            "description": "Jahrespreis nach Einwohnerzahl, per Jahresrechnung, kündbar auf Ende der laufenden Abrechnungsperiode (Jahr)."}
 
 
 def konfigurator_vorwahl():
@@ -2311,7 +2315,7 @@ def konfigurator_seite(gemeinsam, vorlage_seite, alle_branchen):
         '    <label for="g-einwohner">Einwohnerzahl</label><input id="g-einwohner" type="number" inputmode="numeric" min="1">\n'
         '    <p id="g-label" class="klein"></p>\n'
         '  </section>\n\n'
-        '  <p id="zahlweise-gemeinde" class="klein" hidden>Zahlweise: Jahresrechnung mit QR-Zahlteil, kündbar auf Ende des bezahlten Jahres.</p>\n'
+        '  <p id="zahlweise-gemeinde" class="klein" hidden>Zahlweise: Jahresrechnung mit QR-Zahlteil, kündbar auf Ende der laufenden Abrechnungsperiode (Jahr).</p>\n'
         '  <fieldset class="wahl" id="zahlweise-wahl"><legend>Zahlweise</legend>\n'
         '    <label><input type="radio" name="zahlweise" value="monat" checked> Monatlich, monatlich kündbar</label>\n'
         '    <label><input type="radio" name="zahlweise" value="jahr"> Jährlich: 12 Monate zum Preis von 10</label>\n'
@@ -2413,7 +2417,7 @@ def preise_inhalt():
             '<a href="/unternehmen/#apps">Mehr zu Apps nach Mass</a></p>\n'
             '  <div class="pz-bedingungen r">\n    <h3>Unsere Zusage</h3>\n    <ul>\n%s\n    </ul>\n    <p>%s</p>\n  </div>\n'
             % ("\n".join("      <li>%s</li>" % html.escape(x) for x in KT.SUPPORT), html.escape(KT.MWST + " " + KT.MWST_KLAUSEL)) +
-            '  <p class="u-hinweis r">Preise gemäss Katalog, Stand %s.</p>\n</section>\n' % datum_ch(PK.PAKETE_STAND) +
+            '  <p class="u-hinweis r">Preise gemäss Katalog %s.</p>\n</section>\n' % KT.VERSION +
             kopf_mitte("weg", "Ablauf", "So kommen Sie zu Ihrem Abo") + lz_ablauf(PK.START_WEG) +
             '  <p class="u-hinweis r">%s</p>\n</section>\n' % konfig_knopf("btn-s") +
             kopf_mitte("gemeinden", "Gemeinden", "Bürgerbeteiligung für Gemeinden: Jahrespreis nach Einwohnerzahl", klasse="") +
@@ -2421,7 +2425,7 @@ def preise_inhalt():
             '    <a class="btn-s" href="/gemeinden/#plattform">Demo-Plattform und Beispiele ansehen %s</a>\n  </div>\n</section>\n'
             % (gemeinde_tabelle(),
                "\n".join("      <li>%s</li>" % html.escape(x) for x in
-                         ["Enthalten: " + "; ".join(KT.gemeinde_enthalten()) + ".", "Jahresabo per Jahresrechnung, kündbar auf Ende des bezahlten Jahres.",
+                         ["Enthalten: " + "; ".join(KT.gemeinde_enthalten()) + ".", "Jahresabo per Jahresrechnung, kündbar auf Ende der laufenden Abrechnungsperiode (Jahr).",
                           "Auf Wunsch «Einrichtung durch uns»: %s Einmalig %s." % (KT.einrichtung_text("gemeinde"), KT.chf(g_einr)),
                           KT.ZAHLUNG + " " + KT.ZAHLUNG_G[0].upper() + KT.ZAHLUNG_G[1:] + ".", KT.MWST + " " + KT.MWST_KLAUSEL]),
                start_marke(dict(KT._start(KT.START["gemeinde"]["assistent"]))), start_marke(gs), PFEIL) +
@@ -2448,7 +2452,7 @@ def preise_faq():
         {"frage": "Was kostet die Anbindung an meine Software?", "antwort": PK.anbindung()},
         {"frage": "Was kostet die Beteiligungsplattform für Gemeinden?", "antwort": "Jahrespreis nach Einwohnerzahl: "
                    + "; ".join("%s bis %s Einwohner" % (KT.chf(KT.gemeinde_jahr(g)), KT.tausender(g["bis_einwohner"])) for g in KT.gemeinde_pakete())
-                   + "; darüber Anfrage per Mail. Gemeinden zahlen per Jahresrechnung; kündbar auf Ende des bezahlten Jahres."},
+                   + "; darüber Anfrage per Mail. Gemeinden zahlen per Jahresrechnung; kündbar auf Ende der laufenden Abrechnungsperiode (Jahr)."},
     ]
 
 
@@ -2881,15 +2885,15 @@ def llms_txt(branchen, artikel, loesungen=()):
         return "- [%s](%s%s): %s" % (titel, DOMAIN, pfad, text)
     preise = geo_preis("betrieb") + " " + " ".join(
         "%s: %s pro Monat." % (b["name"], ", ".join(KT.chf(r) for _, _, r in KT.staffeln(b["id"]))) for b in KT.bausteine())
-    gemeinde = gemeinde_staffeln_text("de") + ". Nur Jahresrechnung, kündbar auf Ende des bezahlten Jahres."
+    gemeinde = gemeinde_staffeln_text("de") + ". Nur Jahresrechnung, kündbar auf Ende der laufenden Abrechnungsperiode (Jahr)."
     teile = ["# Meyssens", "",
              "> Digitale Lösungen aus der Schweiz: eine Plattform für Bürgerbeteiligung für Gemeinden und Büroautomatisierung "
-             "für KMU (Entwürfe ja, automatischer Versand nein: Was den Betrieb verlässt, gibt ein Mensch frei). "
-             "Sprachen der Website: Deutsch (Schweiz), Französisch, Italienisch, Englisch.", "",
+             "für KMU (Was Ihren Betrieb verlässt, geben Sie frei. Automatischen Versand gibt es nur, wenn Sie ihn ausdrücklich einschalten.) "
+             "Sprachen der Website: Deutsch (Schweiz); Startseite, Seite für Gemeinden und Branchenseiten auch Französisch, Italienisch und Englisch.", "",
              "Anschrift: Meyssens, Lionel Nickelsen, Turnhallenstrasse 13, 4460 Gelterkinden, Schweiz.",
              "Kontakt: " + KONTAKT_MAIL + " (Anfragen, Support, Rechnungen).", "",
-             "Preise (Katalog %s, Stand %s, %s): Gemeinden pro Jahr %s Unternehmen: %s Auftragserfassung (nicht im Katalog): %s"
-             % (KT.VERSION, datum_ch(max(GEO_STAND, PK.PAKETE_STAND)), KT.MWST.rstrip("."), gemeinde, preise, geo_preis("auftragserfassung")), "",
+             "Preise (Katalog %s, %s): Gemeinden pro Jahr %s Unternehmen: %s Auftragserfassung (nicht im Katalog): %s"
+             % (KT.VERSION, KT.MWST.rstrip("."), gemeinde, preise, geo_preis("auftragserfassung")), "",
              "## Hauptseiten", "",
              zeile("Startseite", "/", "Überblick über beide Angebote."),
              zeile("Gemeinden", "/gemeinden/", "Plattform für Umfragen, Abstimmungen und Mitwirkung; Jahrespreis nach Einwohnerzahl."),
@@ -3183,6 +3187,9 @@ def main():
             "start": KT.start_uebersetzt(KT.START["bausteine"][PAKET_NACH_SLUG[BRANCHEN_PAKET[b["slug"]]]["katalog"]])
                      if b["slug"] in BRANCHEN_PAKET else None,
             "katalog_preise": {s: {"monat": KT.chf(KT.ab_monat(bid)), "bald": KT.bald(bid)} for s, bid in PRODUKT_KATALOG.items()},
+            # E-91 Punkt 9: «Weitere Bausteine» darf auch bestellbare Pakete nennen (Eintrag = Paketpfad, z. B. "/anfragen/")
+            "paket_preise": {q["pfad"]: {"monat": KT.chf(KT.ab_monat(q["katalog"])), "bald": KT.bald(q["katalog"]), "name": q["name"]}
+                             for q in PK.PAKETE},
             # Funnel (Auftrag Lionel 07.12.2026): Hauptknopf zum Konfigurator, Rechner mit kleinstem Monatspreis, MWST-Hinweis (E-59)
             "start_modus": KT.start(n["paket"])["modus"] if n.get("paket") else None,
             "preis_rappen": KT.ab_monat(n["paket"]) if n.get("paket") else None,
@@ -3252,8 +3259,7 @@ def main():
             "produkte": "\n".join(angebot(nach_slug[s], ansichten) for s in b["produkte"]),
             "sprung_auto": '<a href="#automatisierung">Automatisierungen</a>' if b.get("automatisierungen") else "",
             "bausteine_abschnitt": automatisierungen(b, nach_slug, nach_ratgeber, formular_ziel, einwilligung) if b.get("automatisierungen") else ('<section id="bausteine">\n  <div class="r">\n    <span class="s-label">Automatisierung</span>\n'
-                                    '    <h2>Bausteine für %s</h2>\n    <p class="s-lead">%s Entwürfe ja, automatischer Versand nein: '
-                                    'Was Ihren Betrieb verlässt, gibt ein Mensch frei.</p>\n  </div>\n  <div class="angebot-raster">\n%s\n  </div>\n'
+                                    '    <h2>Bausteine für %s</h2>\n    <p class="s-lead">%s Was Ihren Betrieb verlässt, geben Sie frei. Automatischen Versand gibt es nur, wenn Sie ihn ausdrücklich einschalten.</p>\n  </div>\n  <div class="angebot-raster">\n%s\n  </div>\n'
                                     '</section>\n' % (html.escape(b["name"]), html.escape(b.get("bausteine_intro", "")),
                                                      "\n".join(angebot(nach_slug[x]) for x in b["bausteine"]))
                                     if b.get("bausteine") else ""),
@@ -3522,7 +3528,7 @@ def main():
             "chip": html.escape(x["chip"]), "h1": h1_html(x["h1"]), "lead": html.escape(x["lead"]), "thema": html.escape(x["thema"]),
             "haupt_knopf": x.get("haupt_knopf", "Gespräch vereinbaren"), "zweit_url": "#pakete" if leit else "#beispiel", "zweit_text": "Pakete ansehen" if leit else "Beispiel ansehen",
             "inhalt": (pakete_karten().replace("</section>\n", ae_streifen() + "</section>\n", 1) if leit else "") + loesung_inhalt(x, schnipsel_ablaeufe, info), "ablauf_kopf": PAKET_KOPF if leit else ABLAUF_KOPF,
-            "kontakt_titel": "Unverbindliches Mail- oder Chat-Gespräch anfragen" if leit else x.get("kontakt_titel", "%s: Gespräch vereinbaren" % x["name"]),
+            "kontakt_titel": "Unverbindliches Gespräch per Mail anfragen" if leit else x.get("kontakt_titel", "%s: Gespräch vereinbaren" % x["name"]),
             "anfrage": anfrage_formular("Unternehmen", "Unternehmen / Organisation", False, "Bitte geben Sie Ihr Unternehmen oder Ihre Organisation an."),
             "ld": ld(*seitenld, *([] if x.get("info_hinweis") else [loesung_dienst(x, url)]), faq_ld(x["faq"])),
         })
@@ -3565,7 +3571,7 @@ def main():
         if 'id="automatisierung-links"' in text or '<section id="verwandt">' not in text:
             continue
         block = ('<section id="automatisierung-links" class="u-auto-links">\n  <p class="u-hinweis r">Automatisierung: %s</p>\n</section>\n\n'
-                 % " · ".join('<a href="%s">%s</a>' % (x["pfad"], html.escape(x["name"] if x["pfad"] != STUFE_AUTO[1] else "KI-Automatisierung für KMU"))
+                 % " · ".join('<a href="%s">%s</a>' % (x["pfad"], html.escape(x["name"] if x["pfad"] != STUFE_AUTO[1] else "Automatisierung für KMU"))
                               for x in liste))
         schreibe(datei, text.replace('<section id="verwandt">', block + '<section id="verwandt">', 1))
 
@@ -3591,7 +3597,7 @@ def main():
          abschnitt_html("alle", "Branchen", "Alle Branchen", branchen_liste(branchen, artikel_branchen, nach_slug)) + "\n" +
          '<section id="bausteine" class="dunkel">\n  <div class="kopf-mitte r">\n    <span class="s-label">Bausteine und Ratgeber</span>\n'
          '    <h2>Bausteine und Ratgeber nach Branche</h2>\n    <p class="s-lead">Alle Bausteinseiten und die passenden Ratgeber auf '
-         'einen Blick. Entwürfe ja, automatischer Versand nein: Was Ihren Betrieb verlässt, gibt ein Mensch frei.</p>\n  </div>\n'
+         'einen Blick. Was Ihren Betrieb verlässt, geben Sie frei. Automatischen Versand gibt es nur, wenn Sie ihn ausdrücklich einschalten.</p>\n  </div>\n'
          '  <div class="auto-gruppen">\n%s\n  </div>\n</section>\n' % bausteine_gruppen(mit_ratgeber=True)),
         ((START, STUFE_RATGEBER), "Ratgeber für Schweizer KMU: nDSG, Offerten | Meyssens",
          "Ratgeber mit Quellen und Prüfdatum: nDSG, Aufbewahrungsfristen, Mängelrüge 2026, Patientenformulare, "
@@ -3613,27 +3619,31 @@ def main():
          abschnitt_html("bausteine", "Bausteine", "Bausteine nach Branche",
                         raster([eintrag("/produkte/%s/" % p["slug"]) for p in produkte if ist_baustein(p)]), "flaeche")),
     ]
-    bausteine_alle = [p for p in produkte if ist_baustein(p)]
+    # E-91 Punkt 9: Zahl der bestellbaren Bausteine aus dem Katalog (Status «verfuegbar»), nicht aus den Produktseiten
+    _kat = json.loads((ROOT / "assets" / "katalog.json").read_text(encoding="utf-8"))
+    bestellbar = [b["name"] for b in _kat["bausteine"] if b["zielgruppe"] == "unternehmen" and b["status"] == "verfuegbar"]
+    bald = [b["name"] for b in _kat["bausteine"] if b["zielgruppe"] == "unternehmen" and b["status"] != "verfuegbar"]
     ueber_inhalt = (
         abschnitt_html("wer", "Wer", "Wer hinter Meyssens steht",
             '  <div class="artikel-text r">\n'
             '    <p>Meyssens ist ein Schweizer Unternehmen mit Sitz in Gelterkinden, gegründet von Lionel Nickelsen. '
-            'Die Firma ist im Handelsregister eingetragen. Wir haben noch keine Kunden und keine '
+            'Meyssens ist die Geschäftsbezeichnung des Einzelunternehmens von Lionel Nickelsen in Gelterkinden. '
+            'Es ist nicht im Handelsregister eingetragen. Wir haben noch keine Kunden und keine '
             'Referenzen und sagen das auf unseren Seiten offen.</p>\n  </div>') + "\n" +
         abschnitt_html("angebot", "Angebot", "Was wir anbieten",
             '  <div class="artikel-text r">\n'
             '    <p>Für Gemeinden betreiben wir eine Beteiligungsplattform auf Basis der Open-Source-Software Decidim, als '
             'verwalteten Dienst mit Updates, Backups und Sicherheit. Mehr dazu auf der Seite '
             '<a href="/gemeinden/">Für Gemeinden</a>.</p>\n'
-            '    <p>Für Unternehmen entwickeln wir schlanke Werkzeuge. Stand heute sind %d von %d Produkten und %d von %d '
-            'Bausteinen mit Demo verfügbar, die übrigen richten wir individuell auf Anfrage ein. Die Übersicht steht unter '
+            '    <p>Bestellbar sind heute %d Bausteine für Unternehmen (%s) und die Beteiligungsplattform für Gemeinden. '
+            '%s kommen bald. Die Übersicht steht unter '
             '<a href="/produkte/">Produkte und Bausteine</a>, die Branchen unter <a href="/branchen/">Branchen</a>.</p>\n'
-            '  </div>' % (pilot, len(allgemein), pilot_b, len(bausteine_alle)), "flaeche") + "\n" +
+            '  </div>' % (len(bestellbar), ", ".join(bestellbar), " und ".join(bald)), "flaeche") + "\n" +
         abschnitt_html("arbeitsweise", "Arbeitsweise", "Wie wir arbeiten",
             '  <div class="artikel-text r">\n    <ul>\n'
             '      <li><strong>Persönlich:</strong> Sie erreichen uns direkt, ohne Ticketsystem.</li>\n'
-            '      <li><strong>Entwürfe ja, automatischer Versand nein:</strong> Unsere Bausteine bereiten vor. Was Ihren '
-            'Betrieb verlässt, gibt ein Mensch frei.</li>\n'
+            '      <li><strong>Sie geben frei:</strong> Unsere Bausteine bereiten vor. Was Ihren Betrieb verlässt, geben Sie '
+            'frei. Automatischen Versand gibt es nur, wenn Sie ihn ausdrücklich einschalten.</li>\n'
             '      <li><strong>Erst ansehen, dann entscheiden:</strong> Wo es eine Demo oder ein Beispiel gibt, zeigen wir es '
             'auf der Seite. Die Monatspreise der Bausteine stehen auf der Preisseite.</li>\n'
             '      <li><strong>Ehrliche Angaben:</strong> Jede Produktseite nennt den Status. Angaben zum Aufwand sind als '

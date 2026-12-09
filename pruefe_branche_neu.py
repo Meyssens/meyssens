@@ -134,8 +134,13 @@ def pruefe(slug):
     w = n.get("weitere", [])
     if not 1 <= len(w) <= 4:
         f.append("weitere: 1 bis 4 Bausteine")
+    import pakete as _PK
+    pakete = {q["pfad"] for q in _PK.PAKETE}
     for s in w:
-        if s not in produkte:
+        if s.startswith("/"):   # bestellbares Paket (E-91 Punkt 9)
+            if s not in pakete:
+                f.append("weitere: unbekanntes Paket %s" % s)
+        elif s not in produkte:
             f.append("weitere: unbekannter Baustein %s" % s)
         voll("weitere_namen.%s" % s, n.get("weitere_namen", {}).get(s), ("fr", "it", "en"))
     roh = json.dumps(n, ensure_ascii=False)

@@ -76,7 +76,7 @@ h2{font-size:22px;font-weight:600;margin:4px 0 4px}
 <div class="kopf"><div><span class="label">Ablauf · %s</span><h1>%s</h1></div><img class="logo" src="%s" alt=""></div>
 <div class="legende">%s</div>
 <ol>%s</ol>
-<div class="fuss"><span>Einschätzung aus unserer Recherche, kein erprobter Ablauf. Entwürfe ja, automatischer Versand nein.</span><span>meyssens.ch</span></div>
+<div class="fuss"><span>Einschätzung aus unserer Recherche, kein erprobter Ablauf. Sie geben frei, was Ihren Betrieb verlässt.</span><span>meyssens.ch</span></div>
 </div></body></html>"""
 
 

@@ -78,10 +78,10 @@
   "en": "The first workflow is part of the package. The others are not yet in the configurator; enquire by e-mail."
  },
  "b.einrichten": {
-  "de": "In 5 Minuten einrichten",
-  "fr": "Configurer en 5 minutes",
-  "it": "Configurare in 5 minuti",
-  "en": "Set up in 5 minutes"
+  "de": "Bestellen und selbst einrichten",
+  "fr": "Commander et configurer soi-même",
+  "it": "Ordinare e configurare da sé",
+  "en": "Order and set up yourself"
  },
  "b.konfigurieren": {
   "de": "Zusammenstellen und Preis sehen",
@@ -154,5 +154,11 @@
   "fr": "Une estimation, pas une promesse : les valeurs d'exemple sont choisies prudemment pour une petite entreprise de ce secteur. Saisissez vos propres chiffres.",
   "it": "Una stima, non una promessa: i valori d'esempio sono scelti con prudenza per una piccola azienda di questo settore. Inserisca le sue cifre.",
   "en": "An estimate, not a promise: the example values are chosen cautiously for a small business in this sector. Enter your own figures."
+ },
+ "b.start": {
+  "de": "Nach Zahlungseingang in wenigen Minuten selbst eingerichtet.",
+  "fr": "Après réception du paiement, vous le configurez vous-même en quelques minutes.",
+  "it": "Dopo il pagamento, lo configura Lei stesso in pochi minuti.",
+  "en": "Once payment is received, you set it up yourself in a few minutes."
  }
 }

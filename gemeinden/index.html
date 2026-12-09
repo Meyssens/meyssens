@@ -4,7 +4,7 @@
 <script>/* Sprachseiten (sprachseiten.py) */window.MS_SPRACHEN={"de": "/gemeinden/", "fr": "/fr/gemeinden/", "it": "/it/gemeinden/", "en": "/en/gemeinden/"};(function(){var c="de",m=window.MS_SPRACHEN;try{var l=localStorage.getItem("meyssens_lang");if(c==="de"&&l&&l!=="de"&&m[l]){location.replace(m[l]+location.search+location.hash);return}if(c!=="de")localStorage.setItem("meyssens_lang",c)}catch(e){}document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest(".lang-btn");if(!b)return;var z=b.getAttribute("data-lang");if(!m[z])return;e.preventDefault();e.stopImmediatePropagation();try{localStorage.setItem("meyssens_lang",z)}catch(x){}if(z!==c){try{window.umami&&umami.track("sprache-wechseln",{sprache:z})}catch(x){}location.href=m[z]+location.hash}},true)})();</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<script>/* Gespeicherte Sprache FR/IT/EN: Inhalt bis zur Übersetzung verbergen (kein Layoutsprung) und Übersetzungen sofort vorladen */try{var l=localStorage.getItem('meyssens_lang');if(l==='fr'||l==='it'||l==='en'){document.documentElement.classList.add('sprache-laedt');var p=document.createElement('link');p.rel='preload';p.as='script';p.href='/assets/gemeinden-sprachen.js?v=b22fab5935';document.head.appendChild(p)}}catch(e){}</script>
+<script>/* Gespeicherte Sprache FR/IT/EN: Inhalt bis zur Übersetzung verbergen (kein Layoutsprung) und Übersetzungen sofort vorladen */try{var l=localStorage.getItem('meyssens_lang');if(l==='fr'||l==='it'||l==='en'){document.documentElement.classList.add('sprache-laedt');var p=document.createElement('link');p.rel='preload';p.as='script';p.href='/assets/gemeinden-sprachen.js?v=059f11a75e';document.head.appendChild(p)}}catch(e){}</script>
 <title>Bürgerbeteiligung für Städte und Gemeinden – Meyssens</title>
 <meta name="keywords" content="digitale Bürgerbeteiligung Schweiz, Bürgerbeteiligungsplattform Gemeinde, Decidim, Online Bürgerbeteiligung, partizipatives Budget Gemeinde, digitale Partizipation Städte und Gemeinden">
 <meta name="description" content="Digitale Bürgerbeteiligung für Gemeinden in der Schweiz: Plattform auf Basis von Decidim, Jahrespreis nach Einwohnerzahl. Preise ansehen.">
@@ -40,13 +40,13 @@
 <meta property="og:locale" content="de_CH">
 <meta property="og:site_name" content="Meyssens">
 <!-- auto:ld:start -->
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://meyssens.ch/#org", "name": "Meyssens", "url": "https://meyssens.ch/", "logo": "https://meyssens.ch/logo.png", "email": "info@meyssens.ch", "founder": {"@id": "https://meyssens.ch/ueber-uns/#person"}, "address": {"@type": "PostalAddress", "streetAddress": "Turnhallenstrasse 13", "postalCode": "4460", "addressLocality": "Gelterkinden", "addressRegion": "BL", "addressCountry": "CH"}, "areaServed": {"@type": "Country", "name": "Schweiz"}, "knowsLanguage": "de-CH", "contactPoint": {"@type": "ContactPoint", "contactType": "customer support", "email": "info@meyssens.ch", "availableLanguage": "de"}}, {"@type": "WebSite", "@id": "https://meyssens.ch/#website", "name": "Meyssens", "url": "https://meyssens.ch/", "inLanguage": "de-CH", "publisher": {"@id": "https://meyssens.ch/#org"}}, {"@type": "Person", "@id": "https://meyssens.ch/ueber-uns/#person", "name": "Lionel Nickelsen", "url": "https://meyssens.ch/ueber-uns/", "worksFor": {"@id": "https://meyssens.ch/#org"}}, {"@type": "BreadcrumbList", "@id": "https://meyssens.ch/gemeinden/#brotkrumen", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Startseite", "item": "https://meyssens.ch/"}, {"@type": "ListItem", "position": 2, "name": "Gemeinden", "item": "https://meyssens.ch/gemeinden/"}]}, {"@type": "WebPage", "@id": "https://meyssens.ch/gemeinden/", "url": "https://meyssens.ch/gemeinden/", "inLanguage": "de-CH", "isPartOf": {"@id": "https://meyssens.ch/#website"}, "dateModified": "2026-12-07"}, {"@type": "SoftwareApplication", "@id": "https://meyssens.ch/gemeinden/#software", "name": "Meyssens – Plattform für digitale Bürgerbeteiligung", "applicationCategory": "BusinessApplication", "operatingSystem": "Web", "url": "https://meyssens.ch/gemeinden/", "publisher": {"@id": "https://meyssens.ch/#org"}, "description": "Beteiligungsplattform für Städte und Gemeinden auf Basis von Decidim: Beteiligungsprozesse, Karten-Umfragen, Abstimmungen, Bürgerhaushalt, Veranstaltungen.", "areaServed": [{"@type": "Country", "name": "Schweiz"}], "availableLanguage": ["de", "fr", "it", "en"], "offers": {"@type": "AggregateOffer", "name": "Beteiligungsplattform für Gemeinden", "url": "https://meyssens.ch/gemeinden/", "priceCurrency": "CHF", "lowPrice": 1900, "highPrice": 11900, "offerCount": 5, "availability": "https://schema.org/InStock", "priceSpecification": [{"@type": "UnitPriceSpecification", "name": "Beteiligungsplattform bis 2'000 Einwohner", "price": 1900, "priceCurrency": "CHF", "unitCode": "ANN", "referenceQuantity": {"@type": "QuantitativeValue", "value": 1, "unitCode": "ANN"}}, {"@type": "UnitPriceSpecification", "name": "Beteiligungsplattform bis 5'000 Einwohner", "price": 3200, "priceCurrency": "CHF", "unitCode": "ANN", "referenceQuantity": {"@type": "QuantitativeValue", "value": 1, "unitCode": "ANN"}}, {"@type": "UnitPriceSpecification", "name": "Beteiligungsplattform bis 10'000 Einwohner", "price": 4900, "priceCurrency": "CHF", "unitCode": "ANN", "referenceQuantity": {"@type": "QuantitativeValue", "value": 1, "unitCode": "ANN"}}, {"@type": "UnitPriceSpecification", "name": "Beteiligungsplattform bis 30'000 Einwohner", "price": 7900, "priceCurrency": "CHF", "unitCode": "ANN", "referenceQuantity": {"@type": "QuantitativeValue", "value": 1, "unitCode": "ANN"}}, {"@type": "UnitPriceSpecification", "name": "Beteiligungsplattform bis 100'000 Einwohner", "price": 11900, "priceCurrency": "CHF", "unitCode": "ANN", "referenceQuantity": {"@type": "QuantitativeValue", "value": 1, "unitCode": "ANN"}}], "description": "Jahrespreis nach Einwohnerzahl, per Jahresrechnung, kündbar auf Ende des bezahlten Jahres."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://meyssens.ch/#org", "name": "Meyssens", "url": "https://meyssens.ch/", "logo": "https://meyssens.ch/logo.png", "email": "info@meyssens.ch", "founder": {"@id": "https://meyssens.ch/ueber-uns/#person"}, "address": {"@type": "PostalAddress", "streetAddress": "Turnhallenstrasse 13", "postalCode": "4460", "addressLocality": "Gelterkinden", "addressRegion": "BL", "addressCountry": "CH"}, "areaServed": {"@type": "Country", "name": "Schweiz"}, "knowsLanguage": "de-CH", "contactPoint": {"@type": "ContactPoint", "contactType": "customer support", "email": "info@meyssens.ch", "availableLanguage": "de"}}, {"@type": "WebSite", "@id": "https://meyssens.ch/#website", "name": "Meyssens", "url": "https://meyssens.ch/", "inLanguage": "de-CH", "publisher": {"@id": "https://meyssens.ch/#org"}}, {"@type": "Person", "@id": "https://meyssens.ch/ueber-uns/#person", "name": "Lionel Nickelsen", "url": "https://meyssens.ch/ueber-uns/", "worksFor": {"@id": "https://meyssens.ch/#org"}}, {"@type": "BreadcrumbList", "@id": "https://meyssens.ch/gemeinden/#brotkrumen", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Startseite", "item": "https://meyssens.ch/"}, {"@type": "ListItem", "position": 2, "name": "Gemeinden", "item": "https://meyssens.ch/gemeinden/"}]}, {"@type": "WebPage", "@id": "https://meyssens.ch/gemeinden/", "url": "https://meyssens.ch/gemeinden/", "inLanguage": "de-CH", "isPartOf": {"@id": "https://meyssens.ch/#website"}, "dateModified": "2026-12-07"}, {"@type": "SoftwareApplication", "@id": "https://meyssens.ch/gemeinden/#software", "name": "Meyssens – Plattform für digitale Bürgerbeteiligung", "applicationCategory": "BusinessApplication", "operatingSystem": "Web", "url": "https://meyssens.ch/gemeinden/", "publisher": {"@id": "https://meyssens.ch/#org"}, "description": "Beteiligungsplattform für Städte und Gemeinden auf Basis von Decidim: Beteiligungsprozesse, Karten-Umfragen, Abstimmungen, Bürgerhaushalt, Veranstaltungen.", "areaServed": [{"@type": "Country", "name": "Schweiz"}], "availableLanguage": ["de", "fr", "it", "en"], "offers": {"@type": "AggregateOffer", "name": "Beteiligungsplattform für Gemeinden", "url": "https://meyssens.ch/gemeinden/", "priceCurrency": "CHF", "lowPrice": 1900, "highPrice": 11900, "offerCount": 5, "availability": "https://schema.org/InStock", "priceSpecification": [{"@type": "UnitPriceSpecification", "name": "Beteiligungsplattform bis 2'000 Einwohner", "price": 1900, "priceCurrency": "CHF", "unitCode": "ANN", "referenceQuantity": {"@type": "QuantitativeValue", "value": 1, "unitCode": "ANN"}}, {"@type": "UnitPriceSpecification", "name": "Beteiligungsplattform bis 5'000 Einwohner", "price": 3200, "priceCurrency": "CHF", "unitCode": "ANN", "referenceQuantity": {"@type": "QuantitativeValue", "value": 1, "unitCode": "ANN"}}, {"@type": "UnitPriceSpecification", "name": "Beteiligungsplattform bis 10'000 Einwohner", "price": 4900, "priceCurrency": "CHF", "unitCode": "ANN", "referenceQuantity": {"@type": "QuantitativeValue", "value": 1, "unitCode": "ANN"}}, {"@type": "UnitPriceSpecification", "name": "Beteiligungsplattform bis 30'000 Einwohner", "price": 7900, "priceCurrency": "CHF", "unitCode": "ANN", "referenceQuantity": {"@type": "QuantitativeValue", "value": 1, "unitCode": "ANN"}}, {"@type": "UnitPriceSpecification", "name": "Beteiligungsplattform bis 100'000 Einwohner", "price": 11900, "priceCurrency": "CHF", "unitCode": "ANN", "referenceQuantity": {"@type": "QuantitativeValue", "value": 1, "unitCode": "ANN"}}], "description": "Jahrespreis nach Einwohnerzahl, per Jahresrechnung, kündbar auf Ende der laufenden Abrechnungsperiode (Jahr)."}}]}</script>
 <!-- auto:ld:ende -->
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=2">
 <link rel="preload" href="/assets/schriften/inter-800-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/schriften/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css?v=1879708b63">
-<link rel="stylesheet" href="/assets/stil.css?v=b0b3048488">
+<link rel="stylesheet" href="/assets/stil.css?v=769117f554">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -57,7 +57,7 @@
       "name": "Was kostet die Plattform, und können wir sie beenden?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Der Jahrespreis richtet sich nach der Einwohnerzahl; die Stufen stehen oben im Abschnitt Preis und auf der Seite Preise. Nicht mehrwertsteuerpflichtig. Bezahlt wird per Jahresrechnung; das Abo ist auf Ende des bezahlten Jahres kündbar. Nach dem Ende können Sie Ihre Daten noch während 30 Tagen exportieren. Später als Ausbau möglich: Abläufe für die Verwaltung, zum Beispiel Baugesuche oder Raumreservationen."
+        "text": "Der Jahrespreis richtet sich nach der Einwohnerzahl; die Stufen stehen oben im Abschnitt Preis und auf der Seite Preise. Nicht mehrwertsteuerpflichtig. Bezahlt wird per Jahresrechnung; das Abo ist auf Ende der laufenden Abrechnungsperiode (Jahr) kündbar. Nach dem Ende können Sie Ihre Daten noch während 30 Tagen exportieren. Später als Ausbau möglich: Abläufe für die Verwaltung, zum Beispiel Baugesuche oder Raumreservationen."
       }
     },
     {
@@ -89,7 +89,7 @@
       "name": "Wie lange dauert die Einrichtung?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Der Start erfolgt in der Regel innerhalb weniger Wochen. Nach einem Beratungsgespräch richten wir die Plattform mit Ihrem Logo, Ihren Farben und Inhalten ein. Anschliessend schulen wir Ihr Team und begleiten Sie beim offiziellen Start."
+        "text": "Die Plattform steht in der Regel innerhalb von 5 Werktagen bereit. Logo, Farben und Inhalte richten Sie selbst ein oder bestellen «Einrichtung durch uns» (einmalig CHF 490)."
       }
     },
     {
@@ -105,7 +105,7 @@
       "name": "Wie sicher sind die Daten unserer Einwohnerinnen und Einwohner?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Datenschutz nach DSGVO-Anforderungen, Auftragsverarbeitungsvertrag auf Wunsch. Die Plattform entspricht dem Schweizer Datenschutzgesetz (DSG). Wir bearbeiten nur die Daten, die die Plattform braucht (Datenminimierung). Daten werden nie an Dritte weitergegeben oder für Werbezwecke genutzt."
+        "text": "Datenschutz nach Schweizer Recht, Vereinbarung über die Auftragsbearbeitung (AVV) in jeder Bestellung. Wir bearbeiten nur die Daten, die die Plattform braucht (Datenminimierung)."
       }
     },
     {
@@ -162,9 +162,9 @@
 <main id="main">
 <section class="hero">
   <div class="hero-l">
-    <div class="chip"><span class="chip-dot"></span><span data-i18n="hero.chip2">Jahrespreis nach Einwohnerzahl, kündbar auf Ende des bezahlten Jahres</span></div>
+    <div class="chip"><span class="chip-dot"></span><span data-i18n="hero.chip2">Jahrespreis nach Einwohnerzahl, kündbar auf Ende der laufenden Abrechnungsperiode (Jahr)</span></div>
     <h1 data-i18n-html="hero.title">Digitale Beteiligung<br>für <span class="hl">Ihre Gemeinde.</span></h1>
-    <p class="lead" data-i18n="hero.lead">Meyssens bringt Städten und Gemeinden eine fertig eingerichtete Bürgerbeteiligungs-Plattform — Start in der Regel innerhalb weniger Wochen, persönlich begleitet, zum Jahrespreis nach Einwohnerzahl, kündbar auf Ende des bezahlten Jahres.</p>
+    <p class="lead" data-i18n="hero.lead">Meyssens bringt Städten und Gemeinden eine fertig eingerichtete Bürgerbeteiligungs-Plattform — Start in der Regel innerhalb weniger Wochen, persönlich begleitet, zum Jahrespreis nach Einwohnerzahl, kündbar auf Ende der laufenden Abrechnungsperiode (Jahr).</p>
     <div class="btns">
       <a href="#anfrage" class="btn-p"><span data-i18n="pilot.cta">Angebot anfragen</span> <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       <a href="https://demo.meyssens.ch" target="_blank" rel="noopener" class="btn-s"><span data-i18n="hero.btn1">Live-Demo ansehen</span><span class="sr-only"> (öffnet in neuem Fenster)</span></a>
@@ -223,7 +223,7 @@
       <div class="hcard">
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem">
           <div><div class="hcard-label" data-i18n="hero.export.label">Datenexport</div><div style="font-family:'Inter Titel','Inter Titel Ersatz',sans-serif;font-size:1.1rem;font-weight:800;color:var(--blue);line-height:1.1;font-size:clamp(.95rem,4vw,1.1rem)" data-i18n="hero.export.val">Jederzeit</div><div class="hcard-sub" data-i18n="hero.export.sub">Ihre Daten</div></div>
-          <div><div class="hcard-label" data-i18n="hero.cancel.label">Kündbar</div><div style="font-family:'Inter Titel','Inter Titel Ersatz',sans-serif;font-size:1.1rem;font-weight:800;color:var(--blue);line-height:1.1;font-size:clamp(.95rem,4vw,1.1rem)" data-i18n="hero.cancel.val">Jährlich</div><div class="hcard-sub" data-i18n="hero.cancel.sub">auf Ende des bezahlten Jahres</div></div>
+          <div><div class="hcard-label" data-i18n="hero.cancel.label">Kündbar</div><div style="font-family:'Inter Titel','Inter Titel Ersatz',sans-serif;font-size:1.1rem;font-weight:800;color:var(--blue);line-height:1.1;font-size:clamp(.95rem,4vw,1.1rem)" data-i18n="hero.cancel.val">Jährlich</div><div class="hcard-sub" data-i18n="hero.cancel.sub">auf Ende der laufenden Abrechnungsperiode (Jahr)</div></div>
           <div><div class="hcard-label" data-i18n="hero.support.label">Support</div><div style="font-family:'Inter Titel','Inter Titel Ersatz',sans-serif;font-size:1.1rem;font-weight:800;color:var(--blue);line-height:1" data-i18n="hero.support.val">Persönlich</div><div class="hcard-sub" data-i18n="hero.support.sub">direkter Kontakt</div></div>
           <div><div class="hcard-label" data-i18n="hero.langs.label">Sprachen</div><div style="font-family:'Inter Titel','Inter Titel Ersatz',sans-serif;font-size:1.1rem;font-weight:800;color:var(--blue);line-height:1">DE/FR/IT</div><div class="hcard-sub" data-i18n="hero.langs.sub">mehrsprachig</div></div>
         </div>
@@ -237,7 +237,7 @@
   <div class="kurzantwort" id="kurz-gesagt">
     <p class="ka-titel" id="ka-titel-gemeinden" data-i18n="ka.titel">Kurz gesagt</p>
     <p class="ka-text" data-i18n="ka.text">Meyssens betreibt für Gemeinden eine Plattform für digitale Bürgerbeteiligung auf Basis der Open-Source-Software Decidim, als verwalteten Dienst mit Updates, Backups und Sicherheit. Der Jahrespreis richtet sich nach der Einwohnerzahl; die Gemeinde zahlt per Jahresrechnung.</p>
-    <p class="ka-preis"><strong data-i18n="ka.preis.label">Was es mit Meyssens kostet:</strong> <span data-i18n="ka.preis">Pro Jahr: CHF 1&#x27;900 bis 2&#x27;000 Einwohner; CHF 3&#x27;200 bis 5&#x27;000 Einwohner; CHF 4&#x27;900 bis 10&#x27;000 Einwohner; CHF 7&#x27;900 bis 30&#x27;000 Einwohner; CHF 11&#x27;900 bis 100&#x27;000 Einwohner; darüber Anfrage per Mail. Kündbar auf Ende des bezahlten Jahres.</span></p>
+    <p class="ka-preis"><strong data-i18n="ka.preis.label">Was es mit Meyssens kostet:</strong> <span data-i18n="ka.preis">Pro Jahr: CHF 1&#x27;900 bis 2&#x27;000 Einwohner; CHF 3&#x27;200 bis 5&#x27;000 Einwohner; CHF 4&#x27;900 bis 10&#x27;000 Einwohner; CHF 7&#x27;900 bis 30&#x27;000 Einwohner; CHF 11&#x27;900 bis 100&#x27;000 Einwohner; darüber Anfrage per Mail. Kündbar auf Ende der laufenden Abrechnungsperiode (Jahr).</span></p>
     <p class="ka-stand"><span data-i18n="ka.stand.label">Zuletzt aktualisiert am</span> <time datetime="2026-12-08">08.12.2026</time></p>
   </div>
 </section>
@@ -377,9 +377,9 @@
     <div class="feat wide w2">
       <div class="feat-tag-row" data-i18n="funk.f7.tag">Datenschutz &amp; Sicherheit</div>
       <div class="feat-icon-box"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 1.5L15.5 4v5c0 4-3 6.5-6.5 7.5C5.5 15.5 2.5 13 2.5 9V4L9 1.5z"/><path d="M6.5 9l2 2 3.5-3.5"/></svg></div>
-      <h3 data-i18n="funk.f7.h">Open-Source · Datenschutz nach DSGVO-Anforderungen, Auftragsverarbeitungsvertrag auf Wunsch · Datenminimierung</h3>
-      <p data-i18n-html="funk.f7.p">Meyssens basiert auf <a href="https://decidim.org" target="_blank" style="color:var(--blue);text-decoration:none;font-weight:500">Decidim</a> — quelloffen, geprüft und im Einklang mit der <a href="https://digital.swiss/de/" target="_blank" style="color:var(--blue);text-decoration:none;font-weight:500">Strategie Digitale Schweiz 2026</a> des Bundesrats, die Open-Source-Software in der Verwaltung explizit fördert.</p>
-      <div class="tag-row"><span class="tag">Open-Source</span><span class="tag">DSGVO</span><span class="tag">Schweizer Hosting</span><span class="tag">Strategie Digitale CH 2026</span></div>
+      <h3 data-i18n="funk.f7.h">Open-Source · Datenschutz nach Schweizer Recht, Vereinbarung über die Auftragsbearbeitung (AVV) in jeder Bestellung · Datenminimierung</h3>
+      <p data-i18n-html="funk.f7.p">Meyssens basiert auf <a href="https://decidim.org" target="_blank" style="color:var(--blue);text-decoration:none;font-weight:500">Decidim</a>, einer quelloffenen Software für die Mitwirkung. Die <a href="https://digital.swiss/de/" target="_blank" style="color:var(--blue);text-decoration:none;font-weight:500">Strategie Digitale Schweiz</a> des Bundesrats fördert Open-Source-Software in der Verwaltung.</p>
+      <div class="tag-row"><span class="tag">Open-Source</span><span class="tag">AVV</span></div>
     </div>
     <div class="feat">
       <div class="feat-tag-row" data-i18n="funk.f8.tag">Support</div>
@@ -427,8 +427,8 @@
     <div class="schritt">
       <div class="schritt-text">
         <span class="schritt-nr">02 / 03</span>
-        <h3 data-i18n="ablauf3.s2.h">Einrichtung und Schulung</h3>
-        <p data-i18n="ablauf3.s2.p">Wir richten die Plattform mit Ihrem Logo, Ihren Themen und einem ersten Projekt ein und schulen Ihr Team.</p>
+        <h3 data-i18n="ablauf3.s2.h">Einrichtung</h3>
+        <p data-i18n="ablauf3.s2.p">Die Plattform steht innerhalb von 5 Werktagen bereit. Mit «Einrichtung durch uns» (einmalig CHF 490) richten wir sie mit Ihrem Logo, Ihren Themen und einem ersten Projekt ein.</p>
         <span class="step-tag" data-i18n="ablauf.s2.tag">Wenige Wochen</span>
       </div>
       <div class="schritt-bild" style="--z:2">
@@ -482,7 +482,7 @@
     <div class="r">
       <span class="s-label" data-i18n="pilot.label">Preis</span>
       <h2 data-i18n="pilot.title">Jahrespreis nach Einwohnerzahl Ihrer Gemeinde</h2>
-      <p class="s-lead" data-i18n="pilot.lead">Der Jahrespreis richtet sich nach der Einwohnerzahl, die Stufen stehen in der Tabelle. Bezahlt wird per Jahresrechnung, kündbar auf Ende des bezahlten Jahres.</p>
+      <p class="s-lead" data-i18n="pilot.lead">Der Jahrespreis richtet sich nach der Einwohnerzahl, die Stufen stehen in der Tabelle. Bezahlt wird per Jahresrechnung, kündbar auf Ende der laufenden Abrechnungsperiode (Jahr).</p>
       <p class="pilot-danach" data-i18n="pilot.after">Name, Farben, Logo, Texte, Phasen und Kategorien wählen Sie selbst im Assistenten; aus Ihren Angaben erzeugen wir die Plattform. Auf Wunsch richten wir sie für Sie ein (einmalig). Nicht mehrwertsteuerpflichtig. Später als Ausbau möglich: Abläufe für die Verwaltung, zum Beispiel Baugesuche oder Raumreservationen.</p>
     </div>
     <div class="pilot-karte r">
@@ -500,7 +500,7 @@
         </tbody>
       </table>
       <p class="gp-text"><strong data-i18n="gp.enthalten">Enthalten:</strong> <span data-i18n="gp.enth">eigene Adresse (name.mitwirken.meyssens.ch oder eigene Domain); Name, Farben, Logo, Texte; Phasen, Kategorien, Karte; Deutsch, Französisch, Italienisch, Englisch; unbeschränkt Teilnehmende und Verfahren; Export Ihrer Daten jederzeit; Support per Mail innert eines Werktags.</span></p>
-      <p class="gp-text"><span data-i18n="gp.abo">Jahresabo per Jahresrechnung, kündbar auf Ende des bezahlten Jahres.</span></p>
+      <p class="gp-text"><span data-i18n="gp.abo">Jahresabo per Jahresrechnung, kündbar auf Ende der laufenden Abrechnungsperiode (Jahr).</span></p>
       <p class="gp-text" data-i18n="gp.einr">Auf Wunsch «Einrichtung durch uns» für CHF 490: Wir richten die Plattform nach Ihren Angaben ein (einmalig).</p>
       <p class="start-marke start-sofort" data-i18n="gp.start1">Sofort startbereit: Sie richten selbst ein, der Assistent führt Schritt für Schritt, Start nach Ihrer Freigabe. Name, Farben, Logo, Texte, Phasen, Kategorien wählen Sie selbst im Assistenten.</p>
       <p class="start-marke start-wir-richten-ein" data-i18n="gp.start2">Wir richten ein: innerhalb von 5 Werktagen ab Zahlungseingang bzw. Bestellung (Gemeinden) und nach Ihren Angaben. Aus Ihren Angaben erzeugen wir die Plattform.</p>
@@ -551,13 +551,13 @@
   <h2 class="r d1" data-i18n="faq.title">Häufige Fragen</h2>
   <p class="s-lead r d2" style="margin:0 auto 3rem;text-align:center" data-i18n="faq.lead">Antworten auf die wichtigsten Fragen rund um Meyssens und digitale Bürgerbeteiligung.</p>
   <div class="faq-list">
-    <div class="faq-item r"><button class="faq-q" aria-expanded="false"><span data-i18n="faq.q0">Was kostet die Plattform, und können wir sie beenden?</span><span class="faq-icon"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="var(--blue)" stroke-width="2" stroke-linecap="round"><path d="M6 2v8M2 6h8"/></svg></span></button><div class="faq-a" role="region"><p class="faq-a-inner" data-i18n="faq.a0">Der Jahrespreis richtet sich nach der Einwohnerzahl; die Stufen stehen oben im Abschnitt Preis und auf der Seite Preise. Nicht mehrwertsteuerpflichtig. Bezahlt wird per Jahresrechnung; das Abo ist auf Ende des bezahlten Jahres kündbar. Nach dem Ende können Sie Ihre Daten noch während 30 Tagen exportieren. Später als Ausbau möglich: Abläufe für die Verwaltung, zum Beispiel Baugesuche oder Raumreservationen.</p></div></div>
+    <div class="faq-item r"><button class="faq-q" aria-expanded="false"><span data-i18n="faq.q0">Was kostet die Plattform, und können wir sie beenden?</span><span class="faq-icon"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="var(--blue)" stroke-width="2" stroke-linecap="round"><path d="M6 2v8M2 6h8"/></svg></span></button><div class="faq-a" role="region"><p class="faq-a-inner" data-i18n="faq.a0">Der Jahrespreis richtet sich nach der Einwohnerzahl; die Stufen stehen oben im Abschnitt Preis und auf der Seite Preise. Nicht mehrwertsteuerpflichtig. Bezahlt wird per Jahresrechnung; das Abo ist auf Ende der laufenden Abrechnungsperiode (Jahr) kündbar. Nach dem Ende können Sie Ihre Daten noch während 30 Tagen exportieren. Später als Ausbau möglich: Abläufe für die Verwaltung, zum Beispiel Baugesuche oder Raumreservationen.</p></div></div>
     <div class="faq-item r d1"><button class="faq-q" aria-expanded="false"><span data-i18n="faq.q1">Brauchen wir eine eigene IT-Infrastruktur?</span><span class="faq-icon"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="var(--blue)" stroke-width="2" stroke-linecap="round"><path d="M6 2v8M2 6h8"/></svg></span></button><div class="faq-a" role="region"><p class="faq-a-inner" data-i18n="faq.a1">Nein. Meyssens ist ein vollständig verwalteter Dienst (Managed Service). Wir kümmern uns um Hosting, Updates, Backups und Sicherheit. Ihre Gemeinde braucht keine eigene Server-Infrastruktur und kein internes IT-Know-how.</p></div></div>
     <div class="faq-item r d2"><button class="faq-q" aria-expanded="false"><span data-i18n="faq.q2">Ist eine öffentliche Ausschreibung nötig?</span><span class="faq-icon"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="var(--blue)" stroke-width="2" stroke-linecap="round"><path d="M6 2v8M2 6h8"/></svg></span></button><div class="faq-a" role="region"><p class="faq-a-inner" data-i18n="faq.a2">Für kleine Aufträge ist oft eine Direktvergabe möglich; die Grenzen hängen von Ihrer Gemeinde und Ihrem Land ab, wir klären das gern im Gespräch.</p></div></div>
     <div class="faq-item r d3"><button class="faq-q" aria-expanded="false"><span data-i18n="faq.q3">Was ist Decidim und warum setzt Meyssens darauf?</span><span class="faq-icon"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="var(--blue)" stroke-width="2" stroke-linecap="round"><path d="M6 2v8M2 6h8"/></svg></span></button><div class="faq-a" role="region"><p class="faq-a-inner" data-i18n="faq.a3">Meyssens basiert auf Decidim, einer Open-Source-Plattform, die Städte weltweit einsetzen. Der Quellcode ist offen, es gibt keine Bindung an einen Hersteller, und Ihre Daten lassen sich jederzeit exportieren.</p></div></div>
-    <div class="faq-item r"><button class="faq-q" aria-expanded="false"><span data-i18n="faq.q4">Wie lange dauert die Einrichtung?</span><span class="faq-icon"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="var(--blue)" stroke-width="2" stroke-linecap="round"><path d="M6 2v8M2 6h8"/></svg></span></button><div class="faq-a" role="region"><p class="faq-a-inner" data-i18n="faq.a4">Der Start erfolgt in der Regel innerhalb weniger Wochen. Nach einem Beratungsgespräch richten wir die Plattform mit Ihrem Logo, Ihren Farben und Inhalten ein. Anschliessend schulen wir Ihr Team und begleiten Sie beim offiziellen Start.</p></div></div>
+    <div class="faq-item r"><button class="faq-q" aria-expanded="false"><span data-i18n="faq.q4">Wie lange dauert die Einrichtung?</span><span class="faq-icon"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="var(--blue)" stroke-width="2" stroke-linecap="round"><path d="M6 2v8M2 6h8"/></svg></span></button><div class="faq-a" role="region"><p class="faq-a-inner" data-i18n="faq.a4">Die Plattform steht in der Regel innerhalb von 5 Werktagen bereit. Logo, Farben und Inhalte richten Sie selbst ein oder bestellen «Einrichtung durch uns» (einmalig CHF 490).</p></div></div>
     <div class="faq-item r"><button class="faq-q" aria-expanded="false"><span data-i18n="faq.q5">Welche Sprachen werden unterstützt?</span><span class="faq-icon"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="var(--blue)" stroke-width="2" stroke-linecap="round"><path d="M6 2v8M2 6h8"/></svg></span></button><div class="faq-a" role="region"><p class="faq-a-inner" data-i18n="faq.a5">Die Plattform unterstützt Deutsch, Französisch und Italienisch. Mehrsprachige Gemeinden können die Plattform vollständig in mehreren Sprachen betreiben.</p></div></div>
-    <div class="faq-item r"><button class="faq-q" aria-expanded="false"><span data-i18n="faq.q6">Wie sicher sind die Daten unserer Einwohnerinnen und Einwohner?</span><span class="faq-icon"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="var(--blue)" stroke-width="2" stroke-linecap="round"><path d="M6 2v8M2 6h8"/></svg></span></button><div class="faq-a" role="region"><p class="faq-a-inner" data-i18n="faq.a6">Datenschutz nach DSGVO-Anforderungen, Auftragsverarbeitungsvertrag auf Wunsch. Die Plattform entspricht dem Schweizer Datenschutzgesetz (DSG). Wir bearbeiten nur die Daten, die die Plattform braucht (Datenminimierung). Daten werden nie an Dritte weitergegeben oder für Werbezwecke genutzt.</p></div></div>
+    <div class="faq-item r"><button class="faq-q" aria-expanded="false"><span data-i18n="faq.q6">Wie sicher sind die Daten unserer Einwohnerinnen und Einwohner?</span><span class="faq-icon"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="var(--blue)" stroke-width="2" stroke-linecap="round"><path d="M6 2v8M2 6h8"/></svg></span></button><div class="faq-a" role="region"><p class="faq-a-inner" data-i18n="faq.a6">Datenschutz nach Schweizer Recht, Vereinbarung über die Auftragsbearbeitung (AVV) in jeder Bestellung. Wir bearbeiten nur die Daten, die die Plattform braucht (Datenminimierung).</p></div></div>
     <div class="faq-item r"><button class="faq-q" aria-expanded="false"><span data-i18n="faq.q7">Was passiert mit unseren Daten bei einer Kündigung?</span><span class="faq-icon"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="var(--blue)" stroke-width="2" stroke-linecap="round"><path d="M6 2v8M2 6h8"/></svg></span></button><div class="faq-a" role="region"><p class="faq-a-inner" data-i18n="faq.a7">Sie erhalten alle Ihre Daten in einem standardisierten Format (Export). Da Decidim Open Source ist, können Sie die Plattform jederzeit selbst weiterbetreiben oder zu einem anderen Anbieter wechseln. Es gibt keinen Lock-in.</p></div></div>
     <div class="faq-item r"><button class="faq-q" aria-expanded="false"><span data-i18n="faq.q8">Für wie viele Einwohnerinnen und Einwohner ist die Plattform geeignet?</span><span class="faq-icon"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="var(--blue)" stroke-width="2" stroke-linecap="round"><path d="M6 2v8M2 6h8"/></svg></span></button><div class="faq-a" role="region"><p class="faq-a-inner" data-i18n="faq.a8">Meyssens ist für Gemeinden jeder Grösse geeignet – von kleinen Gemeinden mit unter 5'000 Einwohnern bis hin zu Städten und Kantonen.</p></div></div>
   </div>
@@ -596,8 +596,7 @@
         </div>
         <div class="acard-body">
           <div class="tech-row"><span class="tech-name"><a href="https://decidim.org" target="_blank" style="color:var(--ink);text-decoration:none">Decidim (Open-Source)</a></span><span class="tech-pill" data-i18n="about.tech.decidim.pill">Basis</span></div>
-          <div class="tech-row"><span class="tech-name" data-i18n="about.tech.dsgvo">Datenschutz nach DSGVO-Anforderungen, Auftragsverarbeitungsvertrag auf Wunsch</span><span class="tech-pill" data-i18n="about.tech.dsgvo.pill">Datenschutz</span></div>
-          <div class="tech-row"><span class="tech-name"><a href="https://digital.swiss/de/" target="_blank" style="color:var(--ink);text-decoration:none">Strategie Digitale CH 2026</a></span><span class="tech-pill" data-i18n="about.tech.strategie.pill">Konform</span></div>
+          <div class="tech-row"><span class="tech-name" data-i18n="about.tech.dsgvo">Datenschutz nach Schweizer Recht, Vereinbarung über die Auftragsbearbeitung (AVV) in jeder Bestellung</span><span class="tech-pill" data-i18n="about.tech.dsgvo.pill">Datenschutz</span></div>
           <div class="tech-row"><span class="tech-name" data-i18n="about.tech.hosting">Verwalteter Betrieb mit Updates, Backups und Sicherheit</span><span class="tech-pill" data-i18n="about.tech.hosting.pill">Infrastruktur</span></div>
           <div class="tech-row"><span class="tech-name" data-i18n="about.tech.langs">Mehrsprachig DE / FR / IT</span><span class="tech-pill" data-i18n="about.tech.langs.pill">Sprachen</span></div>
         </div>
@@ -655,7 +654,7 @@
   <div class="footer-top">
     <div class="footer-brand">
       <a href="/" class="flogo"><img src="/logo-web.png" width="701" height="96" alt="Bürgerbeteiligung für Städte und Gemeinden – Meyssens"></a>
-      <p data-i18n="hero.lead">Meyssens bringt Städten und Gemeinden eine fertig eingerichtete Bürgerbeteiligungs-Plattform — Start in der Regel innerhalb weniger Wochen, persönlich begleitet, zum Jahrespreis nach Einwohnerzahl, kündbar auf Ende des bezahlten Jahres.</p>
+      <p data-i18n="hero.lead">Meyssens bringt Städten und Gemeinden eine fertig eingerichtete Bürgerbeteiligungs-Plattform — Start in der Regel innerhalb weniger Wochen, persönlich begleitet, zum Jahrespreis nach Einwohnerzahl, kündbar auf Ende der laufenden Abrechnungsperiode (Jahr).</p>
       <p style="color:rgba(255,255,255,0.7);font-size:.85rem;margin-top:.5rem">info@meyssens.ch</p>
     </div>
     <div class="footer-col">
@@ -751,10 +750,10 @@ document.addEventListener('keydown', function(e){
 
 // --- Kontaktformular ohne Seitenwechsel absenden ---
 const FORM_MSG = {
-  de: {ok:"Vielen Dank! Sie erhalten innert drei Werktagen eine Antwort per E-Mail. Gespräche per Video oder Telefon ab 5. Januar 2027 nach Vereinbarung.", err:"Das hat leider nicht geklappt. Bitte schreiben Sie uns direkt an info@meyssens.ch."},
-  fr: {ok:"Merci ! Vous recevrez une réponse par e-mail dans un délai de trois jours ouvrables. Entretiens par vidéo ou téléphone dès le 5 janvier 2027, sur rendez-vous.", err:"Cela n'a malheureusement pas fonctionné. Écrivez-nous directement à info@meyssens.ch."},
-  it: {ok:"Grazie! Riceverete una risposta per e-mail entro tre giorni lavorativi. Colloqui in video o per telefono dal 5 gennaio 2027, su appuntamento.", err:"Purtroppo non ha funzionato. Scriveteci direttamente a info@meyssens.ch."},
-  en: {ok:"Thank you! You will receive a reply by e-mail within three working days. Video or phone calls from 5 January 2027 by appointment.", err:"Sorry, that did not work. Please write to us directly at info@meyssens.ch."}
+  de: {ok:"Vielen Dank! Sie erhalten in der Regel innert 1 Werktag eine Antwort per E-Mail. Gespräche per Video oder Telefon ab 5. Januar 2027 nach Vereinbarung.", err:"Das hat leider nicht geklappt. Bitte schreiben Sie uns direkt an info@meyssens.ch."},
+  fr: {ok:"Merci ! Vous recevrez une réponse par e-mail en règle générale dans un délai d'un jour ouvrable. Entretiens par vidéo ou téléphone dès le 5 janvier 2027, sur rendez-vous.", err:"Cela n'a malheureusement pas fonctionné. Écrivez-nous directement à info@meyssens.ch."},
+  it: {ok:"Grazie! Riceverete una risposta per e-mail di regola entro 1 giorno lavorativo. Colloqui in video o per telefono dal 5 gennaio 2027, su appuntamento.", err:"Purtroppo non ha funzionato. Scriveteci direttamente a info@meyssens.ch."},
+  en: {ok:"Thank you! You will receive a reply by e-mail usually within 1 working day. Video or phone calls from 5 January 2027 by appointment.", err:"Sorry, that did not work. Please write to us directly at info@meyssens.ch."}
 };
 // Alle Formulare der Seite (Kontakt und, auf Branchenseiten, je ein Formular pro Baustein);
 // ohne das Anfrageformular (data-anfrage), das assets/anfrage.js mit Prüfung und E-Mail-Rückfall sendet
@@ -791,7 +790,7 @@ document.querySelectorAll('form[action*="formspree.io"]:not([data-anfrage])').fo
     if(!warten){
       warten = [];
       var s = document.createElement('script');
-      s.src = '/assets/gemeinden-sprachen.js?v=b22fab5935';
+      s.src = '/assets/gemeinden-sprachen.js?v=059f11a75e';
       s.onload = function(){ warten.forEach(function(f){ f(); }); };
       s.onerror = fertigGeladen;
       document.head.appendChild(s);
@@ -807,6 +806,6 @@ document.querySelectorAll('form[action*="formspree.io"]:not([data-anfrage])').fo
 })();
 </script>
 <script src="/assets/demos.js?v=2f3c3e7547" defer></script>
-<script src="/assets/anfrage.js?v=f6ad378bed" defer></script>
+<script src="/assets/anfrage.js?v=2098711b4b" defer></script>
 </body>
 </html>

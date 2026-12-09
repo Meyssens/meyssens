@@ -297,10 +297,10 @@
      "en": "You decide which days were weather-related; the team signs"
     },
     {
-     "de": "Sie reichen ein, die Frist von 3 Monaten bleibt im Blick",
-     "fr": "Vous déposez, le délai de 3 mois reste sous contrôle",
-     "it": "Lei inoltra, il termine di 3 mesi resta sotto controllo",
-     "en": "You submit, and the 3-month deadline stays in view"
+     "de": "Sie reichen ein",
+     "fr": "Vous déposez la demande",
+     "it": "Lei inoltra la richiesta",
+     "en": "You submit"
     }
    ],
    "beispiel": {
@@ -308,7 +308,8 @@
     "fr": "Chantier Beispielhof, novembre : 2 jours perdus, annonce due le 5.12, décompte d'ici fin février.",
     "it": "Cantiere Beispielhof, novembre: 2 giorni persi, notifica entro il 5.12, conteggio entro fine febbraio.",
     "en": "Beispielhof site, November: 2 days lost, notice due on 5 Dec, claim by the end of February."
-   }
+   },
+   "nach_mass": true
   }
  ],
  "paket_leistungen": [

@@ -79,14 +79,14 @@ HILFE = [
          "Mehr: gilt sofort und wird für den Rest der laufenden Periode anteilig verrechnet.",
          "Weniger: gilt ab der nächsten Periode."]})]),
     ("kuendigung", "Kündigung", "Hilfe: Abo kündigen | Meyssens",
-     "Kündigung im Konto auf Ende der bezahlten Periode, Rückgängig machen und was danach mit den Daten geschieht. Hilfe lesen.",
+     "Kündigung im Konto auf Ende der laufenden Abrechnungsperiode, Rückgängig machen und was danach mit den Daten geschieht. Hilfe lesen.",
      "Kündigung",
-     "Sie kündigen im Konto. Das Abo läuft bis zum Ende der bezahlten Periode.",
+     "Sie kündigen im Konto. Das Abo läuft bis zum Ende der laufenden Abrechnungsperiode (Monat oder Jahr).",
      [("So kündigen Sie", [
-         "Die Inhaberin oder der Inhaber kündigt direkt im Konto; ein Grund ist freiwillig. Das Monatsabo endet am Ende des "
-         "bezahlten Monats, das Jahresabo am Ende des bezahlten Jahres. Gemeinden haben immer ein Jahresabo; es ist auf Ende des bezahlten Jahres kündbar."]),
+         "Die Inhaberin oder der Inhaber kündigt direkt im Konto; ein Grund ist freiwillig. Das Abo endet auf Ende der laufenden "
+         "Abrechnungsperiode (Monat oder Jahr). Gemeinden haben immer ein Jahresabo; es ist auf Ende der laufenden Abrechnungsperiode (Jahr) kündbar."]),
       ("Kündigung rückgängig machen", [
-         "Bis zum Ende der bezahlten Periode können Sie die Kündigung im Konto zurücknehmen; das Abo läuft dann weiter."]),
+         "Bis zum Ende der laufenden Abrechnungsperiode können Sie die Kündigung im Konto zurücknehmen; das Abo läuft dann weiter."]),
       ("Nach dem Ende", [
          "Nach dem Ende können Sie Ihre Daten noch 30 Tage exportieren (siehe <a href=\"/hilfe/export/\">Export</a>). "
          "Danach werden sie gelöscht. Belege der Buchhaltung bewahren wir nach Gesetz 10 Jahre auf."])]),
