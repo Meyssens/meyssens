@@ -744,16 +744,26 @@ else:
     if not liste or len(liste[0]["itemListElement"]) != 8 or any(e["item"].get("@type") != "Service" or "offers" in e["item"]
                                                                  for e in liste[0]["itemListElement"]):
         fehler.append("/unternehmen/: JSON-LD ItemList mit acht Service-Einträgen (ohne Preise) fehlt")
-# Startseite: vier bis sechs Karten mit den besten Abläufen je Branche und Link «Alle Branchen»;
-# alle acht Karten auf /unternehmen/ (jede auf einen Ablauf einer Branchenseite, #ba-...)
+# Startseite (Lionel 10.12.2026): je Branche ein Chip (Link auf die Branchenseite) und eine Karte im HTML, deren Knopf auf einen
+# Ablauf der Branchenseite zeigt (#ba-..., Anker vorhanden); darunter «Alle Branchen ansehen», «Gespräch vereinbaren» und die drei Links
+# der früheren Linkzeile. Auf /unternehmen/ weiterhin acht Karten mit den besten Abläufen je Branche.
 KARTE_BA = r'<a class="auto-karte r" href="(/branchen/[a-z-]+/#ba-[a-z0-9-]+)">'
-start_karten = re.findall(KARTE_BA, seiten["/"][0])
-if not 4 <= len(start_karten) <= 6 or len(set(start_karten)) != len(start_karten):
-    fehler.append("/: nicht vier bis sechs verschiedene Karten mit Abläufen der Branchenseiten")
-if '<a href="/branchen/" data-i18n="s.br.alle">Alle Branchen</a>' not in seiten["/"][0]:
-    fehler.append("/: Link «Alle Branchen» fehlt")
+s_text = seiten["/"][0]
+alle_branchen = sorted(d.parent.name for d in (ROOT / "branchen").glob("*/index.html"))
+bx_karten = re.findall(r'<article class="bx-karte[^"]*" id="bx-([a-z0-9-]+)"', s_text)
+bx_knoepfe = re.findall(r'<a class="btn-p bx-knopf" href="/branchen/([a-z0-9-]+)/#(ba-[a-z0-9-]+)">', s_text)
+bx_chips = re.findall(r'<a class="bx-chip[^"]*" href="/branchen/([a-z0-9-]+)/" data-b="', s_text)
+if sorted(bx_karten) != alle_branchen or sorted(bx_chips) != alle_branchen or sorted(k for k, _ in bx_knoepfe) != alle_branchen:
+    fehler.append("/: Branchen-Abschnitt hat nicht genau eine Karte, einen Chip und einen Knopf je Branche (%d Branchen)" % len(alle_branchen))
+for slug, anker in bx_knoepfe:
+    if 'id="%s"' % anker not in seiten.get("/branchen/%s/" % slug, ("",))[0]:
+        fehler.append("/: Knopf der Branche %s zeigt auf fehlenden Anker #%s" % (slug, anker))
+for muss in ('<a class="bx-alle" href="/branchen/">', '<a class="bx-fehlt" href="#gespraech">', 'href="/unternehmen/#branchen"',
+             'href="/automatisierung/"', 'href="/preise/"'):
+    if muss not in s_text:
+        fehler.append("/: im Branchen-Abschnitt fehlt %s" % muss)
 u_karten = re.findall(KARTE_BA, seiten["/unternehmen/"][0])
-if len(u_karten) != 8 or len(set(u_karten)) != 8 or not set(start_karten) <= set(u_karten):
+if len(u_karten) != 8 or len(set(u_karten)) != 8:
     fehler.append("/unternehmen/: nicht genau acht verschiedene Karten mit den besten Abläufen je Branche")
 # Startseite: Knopf «Gespräch vereinbaren» im Kopf, im Hero und am Seitenende; Übersetzungen FR/IT/EN vollständig
 if seiten["/"][0].count("Gespräch vereinbaren</") < 3:

@@ -1685,3 +1685,110 @@ html:not(.js) [data-abstimmen],html:not(.js) [data-markieren]{display:none}
   html[lang^="fr"] .stil .start-held h1{font-size:min(var(--sh-h1),calc(min(100vw - 96px,1480px) / 16.1))}
   html[lang^="it"] .stil .start-held h1{font-size:min(var(--sh-h1),calc(min(100vw - 96px,1480px) / 15.5))}
 }
+
+/* Startseite, Abschnitt «Abläufe für Ihre Branche» (Lionel 10.12.2026): Chips je Branche, eine grosse Karte mit Ergebnis zuerst,
+   Eingang → Verarbeitung → Ergebnis und animiertem Vorschaubild; Handy: Wischen, gleiche Kartenhöhe, Knopf unten */
+.bx{max-width:1180px;margin:2.25rem auto 0}
+.bx-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem;margin:0 0 1.75rem}
+.bx-chip{display:inline-flex;align-items:center;gap:.45rem;padding:.55rem 1rem;border-radius:999px;background:#fff;border:1px solid rgba(4,9,17,.12);color:var(--ink2);font:500 .9rem/1.2 'Inter','Inter Ersatz',sans-serif;text-decoration:none;cursor:pointer;white-space:nowrap;transition:background .2s,border-color .2s,color .2s,box-shadow .2s}
+.bx-chip svg{color:var(--blue);flex:none}
+.bx-chip:hover{border-color:var(--blue-35);color:var(--ink);box-shadow:0 6px 18px -12px rgba(6,18,36,.4)}
+.bx-chip:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.bx-chip.ist-aktiv{background:var(--blue);border-color:var(--blue);color:#fff}
+.bx-chip.ist-aktiv svg{color:#fff}
+.bx-mehr{background:transparent;border-style:dashed;border-color:var(--blue-35);color:var(--blue-dunkel)}
+.bx:not(.js) .bx-mehr{display:none}
+.bx.js .bx-chips:not(.offen) .bx-chip-weitere{display:none}
+.bx-mehr-auf,.bx-chips.offen .bx-mehr-zu{display:none}
+.bx-chips.offen .bx-mehr-auf{display:inline}
+.bx-spur{position:relative;display:grid}
+.bx-karte{grid-area:1/1;display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:2.75rem;align-items:stretch;background:#fff;border:1px solid rgba(4,9,17,.08);border-radius:28px;padding:2.75rem;box-shadow:0 34px 70px -48px rgba(6,18,36,.45);text-align:left}
+.bx-karte:not(.ist-aktiv){visibility:hidden;opacity:0;pointer-events:none}
+.bx-karte.ist-aktiv{animation:bx-auf .35s ease both}
+@keyframes bx-auf{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.bx-text{display:flex;flex-direction:column;min-width:0}
+.stil .bx-branche{margin:0 0 .7rem;font-size:.78rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--blue)}
+.stil .bx-etikett{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem .65rem;margin:-.15rem 0 1rem;font-size:.8rem;line-height:1.4;color:var(--ink3)}
+.bx-pille{display:inline-block;background:var(--blue-hell);color:var(--blue-dunkel);border-radius:999px;padding:.22rem .7rem;font-weight:600;font-size:.78rem}
+.bx-etikett small{font-size:.78rem}
+.stil .bx-karte h3{font-family:'Inter Titel','Inter Titel Ersatz',sans-serif;font-size:clamp(1.65rem,2.5vw,2.3rem);font-weight:700;line-height:1.1;letter-spacing:-.03em;color:var(--ink);margin:0 0 2.1rem;text-wrap:balance}
+.bx-fluss{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.4rem;margin:0 0 2.2rem;padding:0}
+.bx-fluss li{position:relative;margin:0;padding:0;font-size:.92rem;line-height:1.45;color:var(--ink2)}
+.bx-fluss li:not(:last-child)::after{content:"";position:absolute;top:20px;left:50px;right:-.9rem;height:2px;border-radius:2px;background:linear-gradient(var(--blue),var(--blue)) left/100% 100% no-repeat,var(--blue-12)}
+.bx-ic{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--blue-hell);color:var(--blue);margin-bottom:.8rem}
+.bx-s3 .bx-ic{background:var(--blue);color:#fff}
+.bx-fluss b{display:block;margin-bottom:.2rem;font-size:.72rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--ink3)}
+.bx-knopf{margin-top:auto;align-self:flex-start}
+.bx-vorschau{margin:0;display:flex;flex-direction:column;justify-content:center;background:linear-gradient(160deg,var(--surface),var(--surface2));border-radius:22px;padding:1.75rem}
+.bx-dok{background:#fff;border:1px solid rgba(4,9,17,.07);border-radius:14px;box-shadow:0 22px 44px -28px rgba(6,18,36,.4);padding:1.1rem 1.25rem 1rem}
+.stil .bx-dok-kopf{display:flex;align-items:center;gap:.55rem;margin:0 0 .6rem;padding-bottom:.75rem;border-bottom:1px solid rgba(4,9,17,.07);font-size:.9rem;line-height:1.3}
+.bx-dok-ic{display:grid;color:var(--blue)}
+.bx-dok-kopf b{flex:1;min-width:0;font-weight:600;color:var(--ink);overflow-wrap:anywhere}
+.bx-status{display:inline-grid;font-size:.72rem;font-weight:600;white-space:nowrap}
+.bx-st1,.bx-st2{grid-area:1/1;justify-self:end;display:inline-flex;align-items:center;gap:.3rem;padding:.22rem .6rem;border-radius:999px}
+.bx-st1{background:var(--surface2);color:var(--ink3);opacity:0}
+.bx-st2{background:#e2f4e9;color:#0a5c32}
+.bx-dok dl{margin:0}
+.bx-z{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:.15rem 1rem;padding:.55rem 0;border-bottom:1px dashed rgba(4,9,17,.09);font-size:.86rem;line-height:1.35}
+.bx-z:last-child{border-bottom:0}
+.bx-z dt{flex:0 1 auto;color:var(--ink3);font-weight:400;overflow-wrap:break-word}
+.bx-z dd{flex:1 1 auto;margin:0;min-width:0;color:var(--ink);font-weight:500;text-align:right;overflow-wrap:break-word}
+.bx-art-formular .bx-z{display:block;border:0;padding:.3rem 0}
+.bx-art-formular .bx-z dt{font-size:.75rem;margin-bottom:.2rem}
+.bx-art-formular .bx-z dd{text-align:left;background:var(--surface);border:1px solid rgba(4,9,17,.12);border-radius:8px;padding:.42rem .65rem}
+.bx-art-liste .bx-z3{background:var(--blue-hell);border:0;border-radius:8px;padding:.55rem .65rem;margin-top:.3rem}
+.bx-art-liste .bx-z3 dt{color:var(--blue-dunkel)}
+.bx-art-beleg .bx-dok{border-top:4px solid var(--blue)}
+.bx-art-beleg .bx-z2 dd{font-size:1.05rem;font-weight:700}
+.bx-art-mail .bx-z{justify-content:flex-start;border-bottom:1px solid rgba(4,9,17,.06)}
+.bx-art-mail .bx-z dt{flex:0 0 38%}
+.bx-art-mail .bx-z dd{text-align:left}
+.bx-art-mail dl::after{content:"";display:block;height:30px;margin-top:.75rem;background:linear-gradient(rgba(4,9,17,.07),rgba(4,9,17,.07)) 0 0/92% 8px no-repeat,linear-gradient(rgba(4,9,17,.07),rgba(4,9,17,.07)) 0 18px/64% 8px no-repeat;border-radius:4px}
+.stil .bx-vorschau figcaption{margin-top:.8rem;text-align:center;font-size:.75rem;color:var(--ink3)}
+/* Animation: Zeilen erscheinen nacheinander, der Ablauf läuft über die drei Symbole, dann wechselt «Entwurf» zu «Von Ihnen freigegeben» */
+@keyframes bx-ein{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes bx-an{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:none}}
+@keyframes bx-puls{0%{box-shadow:0 0 0 0 rgba(0,84,209,.35)}100%{box-shadow:0 0 0 12px rgba(0,84,209,0)}}
+@keyframes bx-linie{from{background-size:0 100%,auto}to{background-size:100% 100%,auto}}
+.bx-los .bx-z{animation:bx-ein .45s ease both}
+.bx-los .bx-z1{animation-delay:.35s}.bx-los .bx-z2{animation-delay:.75s}.bx-los .bx-z3{animation-delay:1.15s}
+.bx-los .bx-st1{animation:bx-st1 2.3s both}
+@keyframes bx-st1{0%,85%{opacity:1}100%{opacity:0}}
+.bx-los .bx-st2{animation:bx-an .35s 2.05s both}
+.bx-los .bx-s1 .bx-ic{animation:bx-puls .7s .1s both}
+.bx-los .bx-s2 .bx-ic{animation:bx-puls .7s .7s both}
+.bx-los .bx-s3 .bx-ic{animation:bx-puls .7s 1.3s both}
+.bx-los .bx-s1::after{animation:bx-linie .5s .3s both}
+.bx-los .bx-s2::after{animation:bx-linie .5s .9s both}
+@media (prefers-reduced-motion:reduce){.bx-karte.ist-aktiv,.bx-los .bx-z,.bx-los .bx-st1,.bx-los .bx-st2,.bx-los .bx-ic,.bx-los .bx-fluss li::after{animation:none!important}}
+.bx-unten{display:flex;flex-direction:column;align-items:center;gap:.55rem;margin-top:2rem}
+.stil a.bx-alle{display:inline-flex;align-items:center;gap:.45rem;font-size:1rem;font-weight:600;color:var(--blue);text-decoration:none}
+.stil a.bx-alle:hover{text-decoration:underline;text-underline-offset:3px}
+.stil a.bx-fehlt{font-size:.92rem;color:var(--ink2);text-decoration:underline;text-decoration-color:var(--blue-35);text-underline-offset:3px}
+.stil a.bx-fehlt:hover{color:var(--ink);text-decoration-color:var(--blue)}
+.stil .bx-mehrlinks{margin:1.4rem 0 0;text-align:center;font-size:.82rem;color:var(--ink3)}
+.stil .bx-mehrlinks a{color:var(--ink2);text-underline-offset:3px}
+@media (max-width:899px){
+  .bx{margin-top:1.5rem}
+  .bx-chips{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;margin:0 calc(50% - 50vw) 1rem;padding:.25rem calc(50vw - 50%) .5rem;scrollbar-width:none}
+  .bx-chips::-webkit-scrollbar,.bx-spur::-webkit-scrollbar{display:none}
+  .bx-chip{flex:none}
+  .bx-spur{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 calc(50% - 50vw);padding:.25rem calc(50vw - 50%) 1rem;scroll-padding:0 calc(50vw - 50%);scrollbar-width:none;overscroll-behavior-x:contain}
+  .bx-karte{flex:0 0 88%;min-width:0;grid-area:auto;display:flex;flex-direction:column;gap:0;padding:1.35rem 1.25rem 1.25rem;border-radius:22px;scroll-snap-align:start;box-shadow:0 18px 40px -32px rgba(6,18,36,.5)}
+  .bx-karte:not(.ist-aktiv){visibility:visible;opacity:1;pointer-events:auto}
+  .bx-karte.ist-aktiv{animation:none}
+  .bx-text{display:contents}
+  .stil .bx-karte h3{font-size:1.4rem;margin-bottom:1.25rem}
+  .bx-fluss{grid-template-columns:1fr;gap:.85rem;margin-bottom:1.25rem}
+  .bx-fluss li{display:grid;grid-template-columns:34px 1fr;column-gap:.75rem;font-size:.9rem}
+  .bx-fluss li .bx-ic{grid-row:span 2;width:34px;height:34px;margin:0}
+  .bx-fluss li:not(:last-child)::after{top:38px;bottom:-.8rem;left:16px;right:auto;width:2px;height:auto;background:var(--blue-12)}
+  .bx-fluss b{margin:0}
+  .bx-vorschau{order:2;padding:1rem;border-radius:16px;margin-bottom:1.25rem}
+  .bx-knopf{order:3;margin-top:auto;align-self:stretch;justify-content:center;min-height:48px;padding:.8rem 1rem;font-size:.86rem;text-align:center}
+  .bx-unten{margin-top:1.25rem}
+  .stil .bx-dok-kopf{flex-wrap:wrap}
+  .bx-status{order:3;flex-basis:100%;margin-left:24px}
+  .bx-st1,.bx-st2{justify-self:start}
+  .bx-dok{padding:.9rem 1rem .8rem}
+}

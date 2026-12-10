@@ -647,17 +647,111 @@ def kopf_sprachen(kopf):
     return kopf
 
 
-START_ANZAHL = 4  # Startseite: so viele Branchenkarten (die ersten der Liste "startseite"), alle acht auf /unternehmen/
+BX_ART_SYMBOL = {  # Kopf des Vorschaubilds je Art (Formular, Liste, Beleg, Nachricht)
+    "formular": '<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><path d="M10 12h5M10 16h5"/>',
+    "liste": '<path d="M9 6h11M9 12h11M9 18h11"/><path d="M4.5 6h.01M4.5 12h.01M4.5 18h.01"/>',
+    "beleg": '<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/>',
+    "mail": '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
+}
+BX_HAKEN = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>'
 
 
-def startseite_unternehmen(branchen_namen, branchen_daten):
-    # Block "Abläufe für Ihre Branche" der Startseite (zwischen auto:unternehmen): vier Karten und Link zu allen Branchen
-    return "\n".join([
-        startseite_karten(branchen_daten, branchen_namen, START_ANZAHL, i18n=True),
-        '  <p class="u-hinweis r"><a href="/branchen/" data-i18n="s.br.alle">Alle Branchen</a> · '
-        '<a href="/unternehmen/#branchen" data-i18n="s.br.unternehmen">Die besten Abläufe je Branche</a> · '
-        '<a href="/automatisierung/" data-i18n="s.br.ki">Automatisierung für KMU</a> · '
-        '<a href="/preise/" data-i18n="s.br.preise">Preise</a></p>'])
+def bx_svg(pfade, gross=18):
+    return ('<svg width="%d" height="%d" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" '
+            'stroke-linejoin="round" aria-hidden="true">%s</svg>' % (gross, gross, pfade))
+
+
+def startseite_branchen(root):
+    # Abschnitt «Abläufe für Ihre Branche» der Startseite (Lionel 10.12.2026): Chips für alle Branchen, darunter je Branche eine
+    # grosse Karte (Ergebnis zuerst, Eingang → Verarbeitung → Ergebnis, animiertes Vorschaubild mit erfundenen Daten).
+    # Quelle: start_branchen.json (gekürzt aus branchen_neu/<slug>.json; der volle Text bleibt auf der Branchenseite).
+    # Alle Karten stehen im HTML (Suchmaschinen); ohne JavaScript führen die Chips auf die Branchenseite.
+    d = json.loads((root / "start_branchen.json").read_text(encoding="utf-8"))
+    bn = BN.lade(root)["branchen"]
+    if set(d["branchen"]) != set(bn):
+        raise SystemExit("start_branchen.json: Branchen stimmen nicht mit branchen_neu/ überein: %s" % sorted(set(d["branchen"]) ^ set(bn)))
+    sprachen = ("de", "fr", "it", "en")
+    n = len(bn)
+    reihe = d["sichtbar"] + sorted((s for s in bn if s not in d["sichtbar"]), key=lambda s: bn[s]["name"]["de"])
+    werte = {}  # Schlüssel -> {sprache: text}
+
+    def w(key, je_sprache):
+        werte[key] = je_sprache
+        return '<span data-i18n="%s">%s</span>' % (key, html.escape(je_sprache["de"]))
+
+    def wt(key, je_sprache, tag, attr=""):
+        werte[key] = je_sprache
+        return '<%s%s data-i18n="%s">%s</%s>' % (tag, attr, key, html.escape(je_sprache["de"]), tag)
+
+    tx = {k: {l: d["texte"][l][k] % {"n": n} for l in sprachen} for k in d["texte"]["de"]}
+    chips, karten = [], []
+    for i, s in enumerate(reihe):
+        x = d["branchen"][s]
+        if x["art"] not in BX_ART_SYMBOL:
+            raise SystemExit("start_branchen.json %s: art ungültig" % s)
+        if x["ablauf"] not in [a["id"] for a in bn[s]["ablaeufe"]]:
+            raise SystemExit("start_branchen.json %s: Ablauf %s fehlt in branchen_neu" % (s, x["ablauf"]))
+        t = {}
+        for l in sprachen:
+            t[l] = dict(d["vorlagen"].get(x.get("vorlage"), {}).get(l, {}))
+            t[l].update(x[l])
+            for k in ("s1", "s2", "s3"):
+                if len(t[l][k].split()) > 8:
+                    raise SystemExit("start_branchen.json %s %s %s: mehr als 8 Wörter" % (s, l, k))
+        je = lambda k: {l: t[l][k] for l in sprachen}
+        name = {l: bn[s]["name"][l] for l in sprachen}
+        aktiv = i == 0
+        weitere = i >= len(d["sichtbar"])
+        chips.append('      <a class="bx-chip%s%s" href="/branchen/%s/" data-b="%s"%s>%s%s</a>'
+                     % (" ist-aktiv" if aktiv else "", " bx-chip-weitere" if weitere else "", s, s,
+                        ' aria-current="true"' if aktiv else "", bx_svg(bn[s]["icon"], 16), w("bx.%s.name" % s, name)))
+        nach_mass = next(a for a in bn[s]["ablaeufe"] if a["id"] == x["ablauf"]).get("nach_mass")
+        etikett = ('        <p class="bx-etikett">%s <small>%s</small></p>\n' % (wt("bx.nm", tx["nm_label"], "span", ' class="bx-pille"'),
+                                                                                    w("bx.nm.frist", tx["nm_frist"]))) if nach_mass else ""
+        schritte = "".join(
+            '          <li class="bx-s%d"><span class="bx-ic">%s</span><b>%s</b>%s</li>\n'
+            % (j, sym, w("bx.%s" % name_s, {"de": de_s, "fr": fr_s, "it": it_s, "en": en_s}), wt("bx.%s.s%d" % (s, j), je("s%d" % j), "span"))
+            for j, (sym, name_s, de_s, fr_s, it_s, en_s) in enumerate(
+                [(SYMBOL_EINGANG, "eingang", "Eingang", "Entrée", "Entrata", "Input"),
+                 (SYMBOL_ARBEIT, "verarbeitung", "Verarbeitung", "Traitement", "Elaborazione", "Processing"),
+                 (SYMBOL_ERGEBNIS, "ergebnis", "Ergebnis", "Résultat", "Risultato", "Result")], 1))
+        zeilen = "".join(
+            '            <div class="bx-z bx-z%d"><dt>%s</dt><dd>%s</dd></div>\n'
+            % (j, wt("bx.%s.z%dl" % (s, j), {l: t[l]["z"][j - 1][0] for l in sprachen}, "span"),
+               wt("bx.%s.z%dw" % (s, j), {l: t[l]["z"][j - 1][1] for l in sprachen}, "span"))
+            for j in (1, 2, 3))
+        anker = x.get("anker", x["ablauf"])
+        karten.append(
+            '    <article class="bx-karte%s" id="bx-%s" data-b="%s">\n      <div class="bx-text">\n'
+            '        <p class="bx-branche">%s</p>\n%s        <h3>%s</h3>\n        <ol class="bx-fluss">\n%s        </ol>\n'
+            '        <a class="btn-p bx-knopf" href="/branchen/%s/#ba-%s">%s %s</a>\n      </div>\n'
+            '      <figure class="bx-vorschau bx-art-%s">\n        <div class="bx-dok">\n'
+            '          <p class="bx-dok-kopf"><span class="bx-dok-ic">%s</span>%s'
+            '<span class="bx-status"><span class="bx-st1">%s</span><span class="bx-st2">%s %s</span></span></p>\n'
+            '          <dl>\n%s          </dl>\n        </div>\n        <figcaption>%s</figcaption>\n      </figure>\n    </article>'
+            % (" ist-aktiv" if aktiv else "", s, s, w("bx.%s.name" % s, name), etikett,
+               w("bx.%s.titel" % s, je("titel")), schritte, s, anker, w("bx.knopf", tx["knopf"]), PFEIL,
+               x["art"], bx_svg(BX_ART_SYMBOL[x["art"]], 16), wt("bx.%s.v" % s, je("v"), "b"),
+               w("bx.entwurf", tx["entwurf"]), BX_HAKEN, w("bx.frei", tx["frei"]), zeilen, w("bx.bsp", tx["bsp"])))
+    html_teil = (
+        '  <div class="bx r" data-bx>\n'
+        '    <div class="bx-chips" role="group" aria-label="Branche wählen" data-i18n-aria="bx.chips">\n%s\n'
+        '      <button type="button" class="bx-chip bx-mehr" aria-expanded="false"><span class="bx-mehr-zu">%s</span>'
+        '<span class="bx-mehr-auf">%s</span></button>\n    </div>\n'
+        '    <div class="bx-spur">\n%s\n    </div>\n'
+        '    <div class="bx-unten">\n'
+        '      <a class="bx-alle" href="/branchen/">%s %s</a>\n'
+        '      <a class="bx-fehlt" href="#gespraech">%s</a>\n    </div>\n'
+        '    <p class="bx-mehrlinks"><span data-i18n="bx.mehrlinks">%s</span> <a href="/unternehmen/#branchen" data-i18n="s.br.unternehmen">Die besten Abläufe je Branche</a>'
+        ' · <a href="/automatisierung/" data-i18n="s.br.ki">Automatisierung für KMU</a> · <a href="/preise/" data-i18n="s.br.preise">Preise</a></p>\n'
+        '  </div>\n<script src="/assets/branchen-start.js" defer></script>'
+        % ("\n".join(chips), w("bx.mehr", tx["mehr"]), w("bx.weniger", tx["weniger"]), "\n".join(karten),
+           w("bx.alle", tx["alle"]), PFEIL, w("bx.fehlt", tx["fehlt"]), html.escape(tx["mehrlinks"]["de"])))
+    werte["bx.chips"] = tx["chips"]
+    werte["bx.mehrlinks"] = tx["mehrlinks"]
+    werte["bx.lead"] = tx["lead"]
+    js = {l: "\n".join("    %s: %s," % (json.dumps(k), json.dumps(v[l], ensure_ascii=False)) for k, v in werte.items()) for l in ("fr", "it", "en")}
+    return html_teil, tx["lead"]["de"], js
 
 
 START_BEISPIEL = "malerei-gipserei"  # Startseite (seit 08.12.2026 Mahnwesen statt TWINT, E-70): Beispiel für Unternehmen (Mini-Beispiel aus ablaeufe.json "branchen")
@@ -3830,9 +3924,12 @@ def main():
 
     # Startseite: von Hand gepflegt, build.py setzt den Block "Für Unternehmen" und ergänzt beschreibende Linktexte
     branchen_namen = {b["slug"]: b["name"] for b in branchen + artikel_branchen}
-    neu = setze_auto(start, "unternehmen", startseite_unternehmen(branchen_namen, branchen_ablaeufe))
+    bx_html, bx_lead, bx_js = startseite_branchen(ROOT)
+    neu = setze_auto(start, "unternehmen", bx_html)
+    neu = setze_auto(neu, "branchen-lead", '    <p class="s-lead" data-i18n="bx.lead">%s</p>' % html.escape(bx_lead))
     neu = setze_auto(neu, "beispiel", start_beispiel(ablaeufe))
     held_s, preis_s, angebot_s, kasten_s, js_s = kurz_start()
+    js_s = {l: js_s[l] + "\n" + bx_js[l] for l in js_s}
     neu = setze_auto(neu, "kurz-held", held_s)
     neu = setze_auto(neu, "kurz-preis", preis_s)
     neu = setze_auto(neu, "kurz-angebot", angebot_s)

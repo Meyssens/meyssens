@@ -5,7 +5,7 @@
 <script>/* Sprachseiten (sprachseiten.py) */window.MS_SPRACHEN={"de": "/", "fr": "/fr/", "it": "/it/", "en": "/en/"};(function(){var c="it",m=window.MS_SPRACHEN;try{var l=localStorage.getItem("meyssens_lang");if(c==="de"&&l&&l!=="de"&&m[l]){location.replace(m[l]+location.search+location.hash);return}if(c!=="de")localStorage.setItem("meyssens_lang",c)}catch(e){}document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest(".lang-btn");if(!b)return;var z=b.getAttribute("data-lang");if(!m[z])return;e.preventDefault();e.stopImmediatePropagation();try{localStorage.setItem("meyssens_lang",z)}catch(x){}if(z!==c){try{window.umami&&umami.track("sprache-wechseln",{sprache:z})}catch(x){}location.href=m[z]+location.hash}},true)})();</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<script>/* Gespeicherte Sprache FR/IT/EN: Inhalt bis zur Übersetzung verbergen (kein Layoutsprung) und Übersetzungen sofort vorladen */try{var l=localStorage.getItem('meyssens_lang');if(l==='fr'||l==='it'||l==='en'){document.documentElement.classList.add('sprache-laedt');var p=document.createElement('link');p.rel='preload';p.as='script';p.href='/assets/start-sprachen.js?v=28fb07a8ac';document.head.appendChild(p)}}catch(e){}</script>
+<script>/* Gespeicherte Sprache FR/IT/EN: Inhalt bis zur Übersetzung verbergen (kein Layoutsprung) und Übersetzungen sofort vorladen */try{var l=localStorage.getItem('meyssens_lang');if(l==='fr'||l==='it'||l==='en'){document.documentElement.classList.add('sprache-laedt');var p=document.createElement('link');p.rel='preload';p.as='script';p.href='/assets/start-sprachen.js?v=d11ab9629e';document.head.appendChild(p)}}catch(e){}</script>
 <title>Soluzioni digitali per comuni e aziende in Svizzera</title>
 <meta name="description" content="Piattaforma di partecipazione per i comuni, automazione del lavoro di routine per le aziende. Un unico interlocutore.">
 <meta property="og:title" content="Soluzioni digitali per comuni e aziende in Svizzera">
@@ -45,7 +45,7 @@
 <link rel="preload" href="/assets/schriften/inter-latin.woff2" as="font" type="font/woff2" crossorigin="">
 <link rel="stylesheet" href="/assets/site.css?v=1879708b63">
 <!-- head:ende -->
-<link rel="stylesheet" href="/assets/stil.css?v=3e903a65d2">
+<link rel="stylesheet" href="/assets/stil.css?v=e0d36ac490">
 <link rel="stylesheet" href="/assets/ablaeufe.css?v=d22c8253de">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://meyssens.ch/#org", "name": "Meyssens", "url": "https://meyssens.ch/", "logo": "https://meyssens.ch/logo.png", "email": "info@meyssens.ch", "address": {"@type": "PostalAddress", "addressLocality": "Gelterkinden", "addressRegion": "BL", "addressCountry": "CH"}}, {"@type": "WebSite", "@id": "https://meyssens.ch/#website", "name": "Meyssens", "url": "https://meyssens.ch/", "inLanguage": "de-CH", "publisher": {"@id": "https://meyssens.ch/#org"}}, {"@type": "WebPage", "@id": "https://meyssens.ch/it/", "url": "https://meyssens.ch/it/", "name": "Soluzioni digitali per comuni e aziende in Svizzera", "inLanguage": "it-CH", "isPartOf": {"@id": "https://meyssens.ch/#website"}, "translationOfWork": {"@id": "https://meyssens.ch/"}}]}</script>
 <!-- statistik --><script src="/assets/statistik.js?v=f8d27d9a91" defer=""></script><script defer="" src="https://stats.meyssens.ch/script.js" data-website-id="e69aec4e-b2ad-44fa-8d90-60411696ad18" data-domains="meyssens.ch" data-do-not-track="true"></script><!-- /statistik -->
@@ -235,54 +235,676 @@
 <div class="kopf-mitte r">
 <span class="s-label" data-i18n="s.br.label">Settori</span>
 <h2 data-i18n="s.br.titel">Processi per il vostro settore</h2>
-<p class="s-lead" data-i18n="s.br.lead">Quattro esempi. Altri settori e processi si trovano sulla pagina per le aziende (in tedesco).</p>
+<!-- auto:branchen-lead:start -->
+<p class="s-lead" data-i18n="bx.lead">27 settori, un esempio ciascuno. Scegliete il vostro.</p>
+<!-- auto:branchen-lead:ende -->
 </div>
 <!-- auto:unternehmen:start -->
-<div class="auto-karten">
-<a class="auto-karte r" href="/it/branchen/treuhaender/#ba-transparenzregister">
-<span class="auto-nr" data-i18n="k.treuhaender.branche">Fiduciarie</span>
-<h3 data-i18n="k.treuhaender.titel">Registro per la trasparenza per tutti i mandanti</h3>
-<ol class="auto-fluss" aria-hidden="true">
-<li><span class="af-ic"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13h5l1.5 3h5L16 13h5"></path><path d="M5 6h14l2 7v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5z"></path></svg></span><span><i data-i18n="k.eingang">Entrata</i><span data-i18n="k.treuhaender.s1">Elenco dei mandanti, libro delle azioni o delle quote, mutazioni nel registro di commercio</span></span></li>
-<li><span class="af-ic"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1L7 17M17 7l2.1-2.1"></path></svg></span><span><i data-i18n="k.verarbeitung">Elaborazione</i><span data-i18n="k.treuhaender.s2">Elencare le società soggette a notifica, chiedere gli aventi economicamente diritto al mandante tramite link</span></span></li>
-<li class="af-ergebnis"><span class="af-ic"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"></path><path d="M14 3v4h4"></path><path d="M9.5 14l2 2 3.5-3.5"></path></svg></span><span><i data-i18n="k.ergebnis">Risultato</i><span data-i18n="k.treuhaender.s3">Modello per la notifica in EasyGov</span></span></li>
-</ol>
-<span class="ba-nach-mass" data-i18n="k.nach_mass">Idea per un processo su misura, non incluso nell'abbonamento. Le scadenze le sorveglia Lei.</span>
-<span class="way-go"><span data-i18n="k.zum">Al processo</span> <svg width="14" height="14" viewbox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
-</a>
-<a class="auto-karte r" href="/it/branchen/detailhandel/#ba-tagesabschluss">
-<span class="auto-nr" data-i18n="k.detailhandel.branche">Commercio al dettaglio</span>
-<h3 data-i18n="k.detailhandel.titel">Chiusura giornaliera con cassa, TWINT, carte e banca</h3>
-<ol class="auto-fluss" aria-hidden="true">
-<li><span class="af-ic"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13h5l1.5 3h5L16 13h5"></path><path d="M5 6h14l2 7v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5z"></path></svg></span><span><i data-i18n="k.eingang">Entrata</i><span data-i18n="k.detailhandel.s1">Esportazione della cassa, esportazione TWINT, conteggio delle carte, estratto conto</span></span></li>
-<li><span class="af-ic"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1L7 17M17 7l2.1-2.1"></path></svg></span><span><i data-i18n="k.verarbeitung">Elaborazione</i><span data-i18n="k.detailhandel.s2">Separare per modalità di pagamento, tenere conto dei periodi di conteggio e delle commissioni</span></span></li>
-<li class="af-ergebnis"><span class="af-ic"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"></path><path d="M14 3v4h4"></path><path d="M9.5 14l2 2 3.5-3.5"></path></svg></span><span><i data-i18n="k.ergebnis">Risultato</i><span data-i18n="k.detailhandel.s3">Proposte di registrazione ed elenco delle differenze</span></span></li>
-</ol>
-<span class="way-go"><span data-i18n="k.zum">Al processo</span> <svg width="14" height="14" viewbox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
-</a>
-<a class="auto-karte r" href="/it/branchen/bauunternehmen/#ba-swe">
-<span class="auto-nr" data-i18n="k.bauunternehmen.branche">Imprese di costruzione</span>
-<h3 data-i18n="k.bauunternehmen.titel">Indennità per intemperie, mese dopo mese</h3>
-<ol class="auto-fluss" aria-hidden="true">
-<li><span class="af-ic"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13h5l1.5 3h5L16 13h5"></path><path d="M5 6h14l2 7v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5z"></path></svg></span><span><i data-i18n="k.eingang">Entrata</i><span data-i18n="k.bauunternehmen.s1">Ore perse per cantiere dalla registrazione del tempo o dal rapporto</span></span></li>
-<li><span class="af-ic"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1L7 17M17 7l2.1-2.1"></path></svg></span><span><i data-i18n="k.verarbeitung">Elaborazione</i><span data-i18n="k.bauunternehmen.s2">Preparare la notifica entro il 5, precompilare il rapporto per luogo di lavoro</span></span></li>
-<li class="af-ergebnis"><span class="af-ic"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"></path><path d="M14 3v4h4"></path><path d="M9.5 14l2 2 3.5-3.5"></path></svg></span><span><i data-i18n="k.ergebnis">Risultato</i><span data-i18n="k.bauunternehmen.s3">Moduli da firmare</span></span></li>
-</ol>
-<span class="ba-nach-mass" data-i18n="k.nach_mass">Idea per un processo su misura, non incluso nell'abbonamento. Le scadenze le sorveglia Lei.</span>
-<span class="way-go"><span data-i18n="k.zum">Al processo</span> <svg width="14" height="14" viewbox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
-</a>
-<a class="auto-karte r" href="/it/branchen/fitness-sport/#ba-tarif595">
-<span class="auto-nr" data-i18n="k.fitness-sport.branche">Fitness e sport</span>
-<h3 data-i18n="k.fitness-sport.titel">Giustificativi per le casse malati secondo la tariffa 595</h3>
-<ol class="auto-fluss" aria-hidden="true">
-<li><span class="af-ic"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13h5l1.5 3h5L16 13h5"></path><path d="M5 6h14l2 7v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5z"></path></svg></span><span><i data-i18n="k.eingang">Entrata</i><span data-i18n="k.fitness-sport.s1">Abbonamenti e pagamenti dalla vostra gestione o da bexio</span></span></li>
-<li><span class="af-ic"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1L7 17M17 7l2.1-2.1"></path></svg></span><span><i data-i18n="k.verarbeitung">Elaborazione</i><span data-i18n="k.fitness-sport.s2">Attribuire il codice tariffale, chiedere i dati mancanti tramite link, creare il giustificativo in formato XML 5.0</span></span></li>
-<li class="af-ergebnis"><span class="af-ic"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"></path><path d="M14 3v4h4"></path><path d="M9.5 14l2 2 3.5-3.5"></path></svg></span><span><i data-i18n="k.ergebnis">Risultato</i><span data-i18n="k.fitness-sport.s3">Giustificativo in PDF e XML per i vostri membri</span></span></li>
-</ol>
-<span class="way-go"><span data-i18n="k.zum">Al processo</span> <svg width="14" height="14" viewbox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
-</a>
+<div class="bx r" data-bx="">
+<div class="bx-chips" role="group" aria-label="Scegliere un settore" data-i18n-aria="bx.chips">
+<a class="bx-chip ist-aktiv" href="/it/branchen/treuhaender/" data-b="treuhaender" aria-current="true"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2.5"></rect><path d="M8.5 6.5h7v3h-7z"></path><path d="M8.7 13.5h.01M12 13.5h.01M15.3 13.5h.01M8.7 17h.01M12 17h.01M15.3 17h.01"></path></svg><span data-i18n="bx.treuhaender.name">Fiduciarie</span></a>
+<a class="bx-chip" href="/it/branchen/detailhandel/" data-b="detailhandel"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.2 12.5H6.2z"></path><path d="M9 8V6.5a3 3 0 0 1 6 0V8"></path></svg><span data-i18n="bx.detailhandel.name">Commercio al dettaglio</span></a>
+<a class="bx-chip" href="/it/branchen/bauunternehmen/" data-b="bauunternehmen"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18.5h18"></path><path d="M5 18.5V16a7 7 0 0 1 14 0v2.5"></path><path d="M10 9.4V6.5h4v2.9"></path><path d="M8.5 18.5v-3M15.5 18.5v-3"></path></svg><span data-i18n="bx.bauunternehmen.name">Imprese edili</span></a>
+<a class="bx-chip" href="/it/branchen/fitness-sport/" data-b="fitness-sport"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 9v6M5.5 7v10M18.5 7v10M21.5 9v6"></path><path d="M5.5 12h13"></path></svg><span data-i18n="bx.fitness-sport.name">Fitness e sport</span></a>
+<a class="bx-chip" href="/it/branchen/garagen/" data-b="garagen"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 15.5v-3l2-4.5h13l2 4.5v3z"></path><path d="M3.5 15.5v2.5h3v-2.5M17.5 15.5v2.5h3v-2.5"></path><circle cx="7.5" cy="13" r="1"></circle><circle cx="16.5" cy="13" r="1"></circle></svg><span data-i18n="bx.garagen.name">Garage</span></a>
+<a class="bx-chip" href="/it/branchen/hotels-gastronomie/" data-b="hotels-gastronomie"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18.5v-11"></path><path d="M3 14h18v4.5"></path><path d="M21 14v-1.5a3.5 3.5 0 0 0-3.5-3.5H11v5"></path><circle cx="7" cy="11" r="2"></circle></svg><span data-i18n="bx.hotels-gastronomie.name">Alberghi e ristorazione</span></a>
+<a class="bx-chip" href="/it/branchen/elektro-handwerk/" data-b="elektro-handwerk"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 2.5 5 13.5h6.5l-1 8 8.5-11h-6.5z"></path></svg><span data-i18n="bx.elektro-handwerk.name">Elettricisti</span></a>
+<a class="bx-chip" href="/it/branchen/transport-logistik/" data-b="transport-logistik"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 6.5h11v10h-11z"></path><path d="M13.5 9.5h4l3 3.5v3.5h-7"></path><circle cx="6.5" cy="17.5" r="1.8"></circle><circle cx="17" cy="17.5" r="1.8"></circle></svg><span data-i18n="bx.transport-logistik.name">Trasporti e logistica</span></a>
+<a class="bx-chip bx-chip-weitere" href="/it/branchen/architekturbueros/" data-b="architekturbueros"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20 20 4v16z"></path><path d="M8 20v-2M12 20v-3M16 20v-2"></path><path d="M14 14h2v2"></path></svg><span data-i18n="bx.architekturbueros.name">Studi di architettura</span></a>
+<a class="bx-chip bx-chip-weitere" href="/it/branchen/arztpraxen/" data-b="arztpraxen"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5H5v5a4 4 0 0 0 8 0v-5h-1"></path><path d="M9 12.5v2.5a5 5 0 0 0 10 0v-2"></path><circle cx="19" cy="11" r="2"></circle></svg><span data-i18n="bx.arztpraxen.name">Studi medici</span></a>
+<a class="bx-chip bx-chip-weitere" href="/it/branchen/dachdecker-spengler/" data-b="dachdecker-spengler"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12 12 4l9 8"></path><path d="M5 10v10h14V10"></path><path d="M15 6V3h3v6"></path></svg><span data-i18n="bx.dachdecker-spengler.name">Copritetti e lattonieri</span></a>
+<a class="bx-chip bx-chip-weitere" href="/it/branchen/fotografie-eventtechnik/" data-b="fotografie-eventtechnik"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"></path><path d="M12 17a4 4 0 1 0 0-8 4 4 0 0 0 0 8z"></path></svg><span data-i18n="bx.fotografie-eventtechnik.name">Fotografia e tecnica per eventi</span></a>
+<a class="bx-chip bx-chip-weitere" href="/it/branchen/gartenbau/" data-b="gartenbau"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21v-8"></path><path d="M12 13c-4 0-6.5-2.5-6.5-6.5C9.5 6.5 12 9 12 13z"></path><path d="M12 15c3.5 0 6-2.2 6-6-3.5 0-6 2.2-6 6z"></path><path d="M5 21h14"></path></svg><span data-i18n="bx.gartenbau.name">Giardinaggio</span></a>
+<a class="bx-chip bx-chip-weitere" href="/it/branchen/gebaeudetechnik/" data-b="gebaeudetechnik"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10a3 3 0 1 0-3-3"></path><path d="M3 12h15a3 3 0 1 1-3 3"></path><path d="M3 16h7"></path></svg><span data-i18n="bx.gebaeudetechnik.name">Tecnica della costruzione</span></a>
+<a class="bx-chip bx-chip-weitere" href="/it/branchen/immobilienverwaltungen/" data-b="immobilienverwaltungen"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20.5V8l8-4.5L20 8v12.5"></path><path d="M2.5 20.5h19"></path><path d="M8.5 10h1.5M14 10h1.5M8.5 13.5h1.5M14 13.5h1.5"></path><path d="M10 20.5v-3.5h4v3.5"></path></svg><span data-i18n="bx.immobilienverwaltungen.name">Amministrazioni immobiliari</span></a>
+<a class="bx-chip bx-chip-weitere" href="/it/branchen/kindergaerten-schulen/" data-b="kindergaerten-schulen"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5.5c3-1.2 6-1 9 1 3-2 6-2.2 9-1v13c-3-1.2-6-1-9 1-3-2-6-2.2-9-1z"></path><path d="M12 6.5v13"></path></svg><span data-i18n="bx.kindergaerten-schulen.name">Scuole dell'infanzia e scuole</span></a>
+<a class="bx-chip bx-chip-weitere" href="/it/branchen/kuechenbau-moebelbau/" data-b="kuechenbau-moebelbau"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="1"></rect><path d="M3 10h18M12 10v10"></path><path d="M9 14v2M15 14v2M8 7h8"></path></svg><span data-i18n="bx.kuechenbau-moebelbau.name">Cucine e mobili su misura</span></a>
+<a class="bx-chip bx-chip-weitere" href="/it/branchen/malerei-gipserei/" data-b="malerei-gipserei"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="14" height="6" rx="1"></rect><path d="M18 6h2v5h-8v3"></path><path d="M11 14h2v7h-2z"></path></svg><span data-i18n="bx.malerei-gipserei.name">Pittura e gessatura</span></a>
+<a class="bx-chip bx-chip-weitere" href="/it/branchen/pflegeheime-spitex/" data-b="pflegeheime-spitex"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10.2A4.2 4.2 0 0 1 12 7.3a4.2 4.2 0 0 1 7.5 2.5C19.5 15.4 12 20 12 20z"></path><path d="M7.5 12h2.2l1.2-2.2 2 4 1.2-1.8h2.4"></path></svg><span data-i18n="bx.pflegeheime-spitex.name">Case di cura e Spitex</span></a>
+<a class="bx-chip bx-chip-weitere" href="/it/branchen/physiotherapie/" data-b="physiotherapie"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="4.5" r="2"></circle><path d="M12 7v7l-4 7M12 14l4 7"></path><path d="M6 10.5h12"></path></svg><span data-i18n="bx.physiotherapie.name">Fisioterapia</span></a>
+<a class="bx-chip bx-chip-weitere" href="/it/branchen/reinigung-hauswartung/" data-b="reinigung-hauswartung"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 3.5l6 6"></path><path d="M13 5l6 6-7.5 7.5a3 3 0 0 1-4.2 0L5.5 16.7a3 3 0 0 1 0-4.2z"></path><path d="M3 21l4-4"></path></svg><span data-i18n="bx.reinigung-hauswartung.name">Pulizia e custodia</span></a>
+<a class="bx-chip bx-chip-weitere" href="/it/branchen/sanitaer-heizung/" data-b="sanitaer-heizung"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3v6a5 5 0 0 0 10 0V3"></path><path d="M12 14v7M9 21h6"></path><path d="M5 3h4M15 3h4"></path></svg><span data-i18n="bx.sanitaer-heizung.name">Sanitari e riscaldamento</span></a>
+<a class="bx-chip bx-chip-weitere" href="/it/branchen/schlosserei-metallbau/" data-b="schlosserei-metallbau"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V5M20 21V5M4 8h16M4 18h16"></path><path d="M8 8v10M12 8v10M16 8v10"></path></svg><span data-i18n="bx.schlosserei-metallbau.name">Fabbri e carpenteria metallica</span></a>
+<a class="bx-chip bx-chip-weitere" href="/it/branchen/schreinerei-holzbau/" data-b="schreinerei-holzbau"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l11-11 4 4L7 21H3z"></path><path d="M14 6l2-2 4 4-2 2"></path><path d="M6 14l4 4"></path></svg><span data-i18n="bx.schreinerei-holzbau.name">Falegnameria e costruzioni in legno</span></a>
+<a class="bx-chip bx-chip-weitere" href="/it/branchen/umzug-reinigung/" data-b="umzug-reinigung"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h11v9H3z"></path><path d="M14 10h4l3 3v3h-7"></path><path d="M7 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"></path><path d="M17 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"></path></svg><span data-i18n="bx.umzug-reinigung.name">Traslochi e pulizie</span></a>
+<a class="bx-chip bx-chip-weitere" href="/it/branchen/vereine/" data-b="vereine"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"></circle><path d="M3 19.5a6 6 0 0 1 12 0"></path><circle cx="17" cy="9" r="2.5"></circle><path d="M16 14.2a5 5 0 0 1 5 5.3"></path></svg><span data-i18n="bx.vereine.name">Associazioni</span></a>
+<a class="bx-chip bx-chip-weitere" href="/it/branchen/zahnarztpraxen/" data-b="zahnarztpraxen"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 3.5C5 3.5 3.5 5.4 3.5 7.6c0 2.2 1 3.5 1.6 5.2.6 1.7.8 3.4 1.2 5.1.3 1.3.8 2.6 1.8 2.6 1.3 0 1.5-2.2 1.9-3.7.3-1.2.7-2 2-2s1.7.8 2 2c.4 1.5.6 3.7 1.9 3.7 1 0 1.5-1.3 1.8-2.6.4-1.7.6-3.4 1.2-5.1.6-1.7 1.6-3 1.6-5.2 0-2.2-1.5-4.1-4-4.1-1.9 0-2.6 1-4.5 1s-2.6-1-4.5-1z"></path></svg><span data-i18n="bx.zahnarztpraxen.name">Studi dentistici</span></a>
+<button type="button" class="bx-chip bx-mehr" aria-expanded="false"><span class="bx-mehr-zu"><span data-i18n="bx.mehr">Tutti i 27 settori</span></span><span class="bx-mehr-auf"><span data-i18n="bx.weniger">Meno settori</span></span></button>
 </div>
-<p class="u-hinweis r"><a href="/branchen/" data-i18n="s.br.alle">Tutti i settori</a> · <a href="/unternehmen/#branchen" data-i18n="s.br.unternehmen">I migliori processi per settore</a> · <a href="/automatisierung/" data-i18n="s.br.ki">Automazione per PMI</a> · <a href="/preise/" data-i18n="s.br.preise">Prezzi</a></p>
+<div class="bx-spur">
+<article class="bx-karte ist-aktiv" id="bx-treuhaender" data-b="treuhaender">
+<div class="bx-text">
+<p class="bx-branche"><span data-i18n="bx.treuhaender.name">Fiduciarie</span></p>
+<p class="bx-etikett"><span class="bx-pille" data-i18n="bx.nm">Processo su misura, fuori abbonamento</span> <small><span data-i18n="bx.nm.frist">Le scadenze le sorvegliate voi.</span></small></p>
+<h3><span data-i18n="bx.treuhaender.titel">Modello per EasyGov: registro della trasparenza per ogni società</span></h3>
+<ol class="bx-fluss">
+<li class="bx-s1"><span class="bx-ic"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13h5l1.5 3h5L16 13h5"></path><path d="M5 6h14l2 7v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5z"></path></svg></span><b><span data-i18n="bx.eingang">Entrata</span></b><span data-i18n="bx.treuhaender.s1">Elenco clienti, libro delle azioni, registro di commercio</span></li>
+<li class="bx-s2"><span class="bx-ic"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1L7 17M17 7l2.1-2.1"></path></svg></span><b><span data-i18n="bx.verarbeitung">Elaborazione</span></b><span data-i18n="bx.treuhaender.s2">Dati richiesti al cliente tramite link</span></li>
+<li class="bx-s3"><span class="bx-ic"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"></path><path d="M14 3v4h4"></path><path d="M9.5 14l2 2 3.5-3.5"></path></svg></span><b><span data-i18n="bx.ergebnis">Risultato</span></b><span data-i18n="bx.treuhaender.s3">Modello per la notifica in EasyGov</span></li>
+</ol>
+<a class="btn-p bx-knopf" href="/it/branchen/treuhaender/#ba-transparenzregister"><span data-i18n="bx.knopf">Vedere il processo per il vostro settore</span> <svg width="14" height="14" viewbox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></a>
+</div>
+<figure class="bx-vorschau bx-art-formular">
+<div class="bx-dok">
+<p class="bx-dok-kopf"><span class="bx-dok-ic"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"></path><path d="M14 3v4h4"></path><path d="M10 12h5M10 16h5"></path></svg></span><b data-i18n="bx.treuhaender.v">Notifica registro della trasparenza</b><span class="bx-status"><span class="bx-st1"><span data-i18n="bx.entwurf">Bozza</span></span><span class="bx-st2"><svg width="12" height="12" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"></path></svg> <span data-i18n="bx.frei">Approvato da voi</span></span></span></p>
+<dl>
+<div class="bx-z bx-z1"><dt><span data-i18n="bx.treuhaender.z1l">Società</span></dt><dd><span data-i18n="bx.treuhaender.z1w">Beispiel AG</span></dd></div>
+<div class="bx-z bx-z2"><dt><span data-i18n="bx.treuhaender.z2l">Revisione</span></dt><dd><span data-i18n="bx.treuhaender.z2w">senza revisione ordinaria</span></dd></div>
+<div class="bx-z bx-z3"><dt><span data-i18n="bx.treuhaender.z3l">Dati del cliente</span></dt><dd><span data-i18n="bx.treuhaender.z3w">mancano ancora</span></dd></div>
+</dl>
+</div>
+<figcaption><span data-i18n="bx.bsp">Esempio con dati inventati</span></figcaption>
+</figure>
+</article>
+<article class="bx-karte" id="bx-detailhandel" data-b="detailhandel">
+<div class="bx-text">
+<p class="bx-branche"><span data-i18n="bx.detailhandel.name">Commercio al dettaglio</span></p>
+<h3><span data-i18n="bx.detailhandel.titel">Elenco delle differenze per la chiusura giornaliera: cassa, TWINT, carte e banca</span></h3>
+<ol class="bx-fluss">
+<li class="bx-s1"><span class="bx-ic"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13h5l1.5 3h5L16 13h5"></path><path d="M5 6h14l2 7v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5z"></path></svg></span><b><span data-i18n="bx.eingang">Entrata</span></b><span data-i18n="bx.detailhandel.s1">Export di cassa, TWINT, carte e banca</span></li>
+<li class="bx-s2"><span class="bx-ic"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1L7 17M17 7l2.1-2.1"></path></svg></span><b><span data-i18n="bx.verarbeitung">Elaborazione</span></b><span data-i18n="bx.detailhandel.s2">Separato per tipo di pagamento, commissioni considerate</span></li>
+<li class="bx-s3"><span class="bx-ic"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"></path><path d="M14 3v4h4"></path><path d="M9.5 14l2 2 3.5-3.5"></path></svg></span><b><span data-i18n="bx.ergebnis">Risultato</span></b><span data-i18n="bx.detailhandel.s3">Proposte di registrazione ed elenco delle differenze</span></li>
+</ol>
+<a class="btn-p bx-knopf" href="/it/branchen/detailhandel/#ba-tagesabschluss"><span data-i18n="bx.knopf">Vedere il processo per il vostro settore</span> <svg width="14" height="14" viewbox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></a>
+</div>
+<figure class="bx-vorschau bx-art-liste">
+<div class="bx-dok">
+<p class="bx-dok-kopf"><span class="bx-dok-ic"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"></path><path d="M4.5 6h.01M4.5 12h.01M4.5 18h.01"></path></svg></span><b data-i18n="bx.detailhandel.v">Confronto settimana 46</b><span class="bx-status"><span class="bx-st1"><span data-i18n="bx.entwurf">Bozza</span></span><span class="bx-st2"><svg width="12" height="12" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"></path></svg> <span data-i18n="bx.frei">Approvato da voi</span></span></span></p>
+<dl>
+<div class="bx-z bx-z1"><dt><span data-i18n="bx.detailhandel.z1l">TWINT</span></dt><dd><span data-i18n="bx.detailhandel.z1w">CHF 2 314.50</span></dd></div>
+<div class="bx-z bx-z2"><dt><span data-i18n="bx.detailhandel.z2l">Accredito banca</span></dt><dd><span data-i18n="bx.detailhandel.z2w">CHF 2 296.10</span></dd></div>
+<div class="bx-z bx-z3"><dt><span data-i18n="bx.detailhandel.z3l">Differenza commissioni</span></dt><dd><span data-i18n="bx.detailhandel.z3w">CHF 18.40</span></dd></div>
+</dl>
+</div>
+<figcaption><span data-i18n="bx.bsp">Esempio con dati inventati</span></figcaption>
+</figure>
+</article>
+<article class="bx-karte" id="bx-bauunternehmen" data-b="bauunternehmen">
+<div class="bx-text">
+<p class="bx-branche"><span data-i18n="bx.bauunternehmen.name">Imprese edili</span></p>
+<p class="bx-etikett"><span class="bx-pille" data-i18n="bx.nm">Processo su misura, fuori abbonamento</span> <small><span data-i18n="bx.nm.frist">Le scadenze le sorvegliate voi.</span></small></p>
+<h3><span data-i18n="bx.bauunternehmen.titel">Moduli da firmare: indennità per intemperie, mese dopo mese</span></h3>
+<ol class="bx-fluss">
+<li class="bx-s1"><span class="bx-ic"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13h5l1.5 3h5L16 13h5"></path><path d="M5 6h14l2 7v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5z"></path></svg></span><b><span data-i18n="bx.eingang">Entrata</span></b><span data-i18n="bx.bauunternehmen.s1">Ore perse per cantiere, da registrazione o rapporto</span></li>
+<li class="bx-s2"><span class="bx-ic"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1L7 17M17 7l2.1-2.1"></path></svg></span><b><span data-i18n="bx.verarbeitung">Elaborazione</span></b><span data-i18n="bx.bauunternehmen.s2">Notifica preparata entro il 5, rapporto precompilato</span></li>
+<li class="bx-s3"><span class="bx-ic"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"></path><path d="M14 3v4h4"></path><path d="M9.5 14l2 2 3.5-3.5"></path></svg></span><b><span data-i18n="bx.ergebnis">Risultato</span></b><span data-i18n="bx.bauunternehmen.s3">Moduli da firmare, li inoltrate voi</span></li>
+</ol>
+<a class="btn-p bx-knopf" href="/it/branchen/bauunternehmen/#ba-swe"><span data-i18n="bx.knopf">Vedere il processo per il vostro settore</span> <svg width="14" height="14" viewbox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></a>
+</div>
+<figure class="bx-vorschau bx-art-formular">
+<div class="bx-dok">
+<p class="bx-dok-kopf"><span class="bx-dok-ic"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"></path><path d="M14 3v4h4"></path><path d="M10 12h5M10 16h5"></path></svg></span><b data-i18n="bx.bauunternehmen.v">Intemperie novembre</b><span class="bx-status"><span class="bx-st1"><span data-i18n="bx.entwurf">Bozza</span></span><span class="bx-st2"><svg width="12" height="12" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"></path></svg> <span data-i18n="bx.frei">Approvato da voi</span></span></span></p>
+<dl>
+<div class="bx-z bx-z1"><dt><span data-i18n="bx.bauunternehmen.z1l">Cantiere</span></dt><dd><span data-i18n="bx.bauunternehmen.z1w">Beispielhof</span></dd></div>
+<div class="bx-z bx-z2"><dt><span data-i18n="bx.bauunternehmen.z2l">Perdita</span></dt><dd><span data-i18n="bx.bauunternehmen.z2w">2 giorni</span></dd></div>
+<div class="bx-z bx-z3"><dt><span data-i18n="bx.bauunternehmen.z3l">Notifica entro</span></dt><dd><span data-i18n="bx.bauunternehmen.z3w">5.12</span></dd></div>
+</dl>
+</div>
+<figcaption><span data-i18n="bx.bsp">Esempio con dati inventati</span></figcaption>
+</figure>
+</article>
+<article class="bx-karte" id="bx-fitness-sport" data-b="fitness-sport">
+<div class="bx-text">
+<p class="bx-branche"><span data-i18n="bx.fitness-sport.name">Fitness e sport</span></p>
+<h3><span data-i18n="bx.fitness-sport.titel">Attestato per la cassa malati secondo la tariffa 595, dopo ogni pagamento</span></h3>
+<ol class="bx-fluss">
+<li class="bx-s1"><span class="bx-ic"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13h5l1.5 3h5L16 13h5"></path><path d="M5 6h14l2 7v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5z"></path></svg></span><b><span data-i18n="bx.eingang">Entrata</span></b><span data-i18n="bx.fitness-sport.s1">Abbonamenti pagati dalla vostra gestione o bexio</span></li>
+<li class="bx-s2"><span class="bx-ic"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1L7 17M17 7l2.1-2.1"></path></svg></span><b><span data-i18n="bx.verarbeitung">Elaborazione</span></b><span data-i18n="bx.fitness-sport.s2">Codice tariffale assegnato, attestato in formato XML 5.0</span></li>
+<li class="bx-s3"><span class="bx-ic"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"></path><path d="M14 3v4h4"></path><path d="M9.5 14l2 2 3.5-3.5"></path></svg></span><b><span data-i18n="bx.ergebnis">Risultato</span></b><span data-i18n="bx.fitness-sport.s3">Attestato in PDF e XML al socio</span></li>
+</ol>
+<a class="btn-p bx-knopf" href="/it/branchen/fitness-sport/#ba-tarif595"><span data-i18n="bx.knopf">Vedere il processo per il vostro settore</span> <svg width="14" height="14" viewbox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></a>
+</div>
+<figure class="bx-vorschau bx-art-beleg">
+<div class="bx-dok">
+<p class="bx-dok-kopf"><span class="bx-dok-ic"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"></path><path d="M9 8h6M9 12h6"></path></svg></span><b data-i18n="bx.fitness-sport.v">Attestato tariffa 595</b><span class="bx-status"><span class="bx-st1"><span data-i18n="bx.entwurf">Bozza</span></span><span class="bx-st2"><svg width="12" height="12" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"></path></svg> <span data-i18n="bx.frei">Approvato da voi</span></span></span></p>
+<dl>
+<div class="bx-z bx-z1"><dt><span data-i18n="bx.fitness-sport.z1l">Tessera annuale</span></dt><dd><span data-i18n="bx.fitness-sport.z1w">CHF 890</span></dd></div>
+<div class="bx-z bx-z2"><dt><span data-i18n="bx.fitness-sport.z2l">Socio</span></dt><dd><span data-i18n="bx.fitness-sport.z2w">1042</span></dd></div>
+<div class="bx-z bx-z3"><dt><span data-i18n="bx.fitness-sport.z3l">Formato</span></dt><dd><span data-i18n="bx.fitness-sport.z3w">PDF e XML 5.0</span></dd></div>
+</dl>
+</div>
+<figcaption><span data-i18n="bx.bsp">Esempio con dati inventati</span></figcaption>
+</figure>
+</article>
+<article class="bx-karte" id="bx-garagen" data-b="garagen">
+<div class="bx-text">
+<p class="bx-branche"><span data-i18n="bx.garagen.name">Garage</span></p>
+<h3><span data-i18n="bx.garagen.titel">Consenso documentato al lavoro aggiuntivo, dal cliente tramite link</span></h3>
+<ol class="bx-fluss">
+<li class="bx-s1"><span class="bx-ic"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13h5l1.5 3h5L16 13h5"></path><path d="M5 6h14l2 7v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5z"></path></svg></span><b><span data-i18n="bx.eingang">Entrata</span></b><span data-i18n="bx.garagen.s1">Ordine con un limite di importo concordato</span></li>
+<li class="bx-s2"><span class="bx-ic"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1L7 17M17 7l2.1-2.1"></path></svg></span><b><span data-i18n="bx.verarbeitung">Elaborazione</span></b><span data-i18n="bx.garagen.s2">Riscontro con foto e importo, link al cliente</span></li>
+<li class="bx-s3"><span class="bx-ic"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"></path><path d="M14 3v4h4"></path><path d="M9.5 14l2 2 3.5-3.5"></path></svg></span><b><span data-i18n="bx.ergebnis">Risultato</span></b><span data-i18n="bx.garagen.s3">Consenso salvato con l'ora nell'ordine</span></li>
+</ol>
+<a class="btn-p bx-knopf" href="/it/branchen/garagen/#ba-werkstattauftrag"><span data-i18n="bx.knopf">Vedere il processo per il vostro settore</span> <svg width="14" height="14" viewbox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></a>
+</div>
+<figure class="bx-vorschau bx-art-formular">
+<div class="bx-dok">
+<p class="bx-dok-kopf"><span class="bx-dok-ic"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"></path><path d="M14 3v4h4"></path><path d="M10 12h5M10 16h5"></path></svg></span><b data-i18n="bx.garagen.v">Approvazione lavoro aggiuntivo</b><span class="bx-status"><span class="bx-st1"><span data-i18n="bx.entwurf">Bozza</span></span><span class="bx-st2"><svg width="12" height="12" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"></path></svg> <span data-i18n="bx.frei">Approvato da voi</span></span></span></p>
+<dl>
+<div class="bx-z bx-z1"><dt><span data-i18n="bx.garagen.z1l">Ordine</span></dt><dd><span data-i18n="bx.garagen.z1w">2026-311, limite CHF 200</span></dd></div>
+<div class="bx-z bx-z2"><dt><span data-i18n="bx.garagen.z2l">Dischi freno anteriori</span></dt><dd><span data-i18n="bx.garagen.z2w">CHF 480</span></dd></div>
+<div class="bx-z bx-z3"><dt><span data-i18n="bx.garagen.z3l">Consenso via SMS</span></dt><dd><span data-i18n="bx.garagen.z3w">ore 10.42</span></dd></div>
+</dl>
+</div>
+<figcaption><span data-i18n="bx.bsp">Esempio con dati inventati</span></figcaption>
+</figure>
+</article>
+<article class="bx-karte" id="bx-hotels-gastronomie" data-b="hotels-gastronomie">
+<div class="bx-text">
+<p class="bx-branche"><span data-i18n="bx.hotels-gastronomie.name">Alberghi e ristorazione</span></p>
+<h3><span data-i18n="bx.hotels-gastronomie.titel">Estratto delle mance per persona, ripartite secondo la vostra chiave</span></h3>
+<ol class="bx-fluss">
+<li class="bx-s1"><span class="bx-ic"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13h5l1.5 3h5L16 13h5"></path><path d="M5 6h14l2 7v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5z"></path></svg></span><b><span data-i18n="bx.eingang">Entrata</span></b><span data-i18n="bx.hotels-gastronomie.s1">Mance per turno, ore dal piano di lavoro</span></li>
+<li class="bx-s2"><span class="bx-ic"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1L7 17M17 7l2.1-2.1"></path></svg></span><b><span data-i18n="bx.verarbeitung">Elaborazione</span></b><span data-i18n="bx.hotels-gastronomie.s2">Ripartizione calcolata secondo la vostra chiave</span></li>
+<li class="bx-s3"><span class="bx-ic"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"></path><path d="M14 3v4h4"></path><path d="M9.5 14l2 2 3.5-3.5"></path></svg></span><b><span data-i18n="bx.ergebnis">Risultato</span></b><span data-i18n="bx.hotels-gastronomie.s3">Voce salariale ed estratto per persona</span></li>
+</ol>
+<a class="btn-p bx-knopf" href="/it/branchen/hotels-gastronomie/#ba-trinkgeld"><span data-i18n="bx.knopf">Vedere il processo per il vostro settore</span> <svg width="14" height="14" viewbox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></a>
+</div>
+<figure class="bx-vorschau bx-art-liste">
+<div class="bx-dok">
+<p class="bx-dok-kopf"><span class="bx-dok-ic"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"></path><path d="M4.5 6h.01M4.5 12h.01M4.5 18h.01"></path></svg></span><b data-i18n="bx.hotels-gastronomie.v">Mance ottobre</b><span class="bx-status"><span class="bx-st1"><span data-i18n="bx.entwurf">Bozza</span></span><span class="bx-st2"><svg width="12" height="12" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"></path></svg> <span data-i18n="bx.frei">Approvato da voi</span></span></span></p>
+<dl>
+<div class="bx-z bx-z1"><dt><span data-i18n="bx.hotels-gastronomie.z1l">Mance in totale</span></dt><dd><span data-i18n="bx.hotels-gastronomie.z1w">CHF 4 280</span></dd></div>
+<div class="bx-z bx-z2"><dt><span data-i18n="bx.hotels-gastronomie.z2l">Chiave servizio e cucina</span></dt><dd><span data-i18n="bx.hotels-gastronomie.z2w">70 a 30</span></dd></div>
+<div class="bx-z bx-z3"><dt><span data-i18n="bx.hotels-gastronomie.z3l">Quota collaboratrice 05</span></dt><dd><span data-i18n="bx.hotels-gastronomie.z3w">CHF 312</span></dd></div>
+</dl>
+</div>
+<figcaption><span data-i18n="bx.bsp">Esempio con dati inventati</span></figcaption>
+</figure>
+</article>
+<article class="bx-karte" id="bx-elektro-handwerk" data-b="elektro-handwerk">
+<div class="bx-text">
+<p class="bx-branche"><span data-i18n="bx.elektro-handwerk.name">Elettricisti</span></p>
+<p class="bx-etikett"><span class="bx-pille" data-i18n="bx.nm">Processo su misura, fuori abbonamento</span> <small><span data-i18n="bx.nm.frist">Le scadenze le sorvegliate voi.</span></small></p>
+<h3><span data-i18n="bx.elektro-handwerk.titel">Elenco degli oggetti aperti con dossier dei documenti per l'ipoteca legale</span></h3>
+<ol class="bx-fluss">
+<li class="bx-s1"><span class="bx-ic"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13h5l1.5 3h5L16 13h5"></path><path d="M5 6h14l2 7v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5z"></path></svg></span><b><span data-i18n="bx.eingang">Entrata</span></b><span data-i18n="bx.elektro-handwerk.s1">Fatture aperte per cantiere, data ultimo lavoro</span></li>
+<li class="bx-s2"><span class="bx-ic"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1L7 17M17 7l2.1-2.1"></path></svg></span><b><span data-i18n="bx.verarbeitung">Elaborazione</span></b><span data-i18n="bx.elektro-handwerk.s2">Oggetti aperti elencati per unità e particella</span></li>
+<li class="bx-s3"><span class="bx-ic"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"></path><path d="M14 3v4h4"></path><path d="M9.5 14l2 2 3.5-3.5"></path></svg></span><b><span data-i18n="bx.ergebnis">Risultato</span></b><span data-i18n="bx.elektro-handwerk.s3">Elenco settimanale con dossier dei documenti</span></li>
+</ol>
+<a class="btn-p bx-knopf" href="/it/branchen/elektro-handwerk/#ba-pfandrecht"><span data-i18n="bx.knopf">Vedere il processo per il vostro settore</span> <svg width="14" height="14" viewbox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></a>
+</div>
+<figure class="bx-vorschau bx-art-liste">
+<div class="bx-dok">
+<p class="bx-dok-kopf"><span class="bx-dok-ic"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"></path><path d="M4.5 6h.01M4.5 12h.01M4.5 18h.01"></path></svg></span><b data-i18n="bx.elektro-handwerk.v">Oggetti aperti</b><span class="bx-status"><span class="bx-st1"><span data-i18n="bx.entwurf">Bozza</span></span><span class="bx-st2"><svg width="12" height="12" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"></path></svg> <span data-i18n="bx.frei">Approvato da voi</span></span></span></p>
+<dl>
+<div class="bx-z bx-z1"><dt><span data-i18n="bx.elektro-handwerk.z1l">Oggetto</span></dt><dd><span data-i18n="bx.elektro-handwerk.z1w">Beispielweg 7</span></dd></div>
+<div class="bx-z bx-z2"><dt><span data-i18n="bx.elektro-handwerk.z2l">Fattura aperta</span></dt><dd><span data-i18n="bx.elektro-handwerk.z2w">CHF 18 400</span></dd></div>
+<div class="bx-z bx-z3"><dt><span data-i18n="bx.elektro-handwerk.z3l">Ultimo lavoro</span></dt><dd><span data-i18n="bx.elektro-handwerk.z3w">02.09.</span></dd></div>
+</dl>
+</div>
+<figcaption><span data-i18n="bx.bsp">Esempio con dati inventati</span></figcaption>
+</figure>
+</article>
+<article class="bx-karte" id="bx-transport-logistik" data-b="transport-logistik">
+<div class="bx-text">
+<p class="bx-branche"><span data-i18n="bx.transport-logistik.name">Trasporti e logistica</span></p>
+<p class="bx-etikett"><span class="bx-pille" data-i18n="bx.nm">Processo su misura, fuori abbonamento</span> <small><span data-i18n="bx.nm.frist">Le scadenze le sorvegliate voi.</span></small></p>
+<h3><span data-i18n="bx.transport-logistik.titel">Riepilogo e archivio, pronti per il controllo aziendale</span></h3>
+<ol class="bx-fluss">
+<li class="bx-s1"><span class="bx-ic"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13h5l1.5 3h5L16 13h5"></path><path d="M5 6h14l2 7v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5z"></path></svg></span><b><span data-i18n="bx.eingang">Entrata</span></b><span data-i18n="bx.transport-logistik.s1">Dati grezzi di carte del conducente e tachigrafi</span></li>
+<li class="bx-s2"><span class="bx-ic"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1L7 17M17 7l2.1-2.1"></path></svg></span><b><span data-i18n="bx.verarbeitung">Elaborazione</span></b><span data-i18n="bx.transport-logistik.s2">Download mancanti, tempi di guida, lavoro, riposo</span></li>
+<li class="bx-s3"><span class="bx-ic"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"></path><path d="M14 3v4h4"></path><path d="M9.5 14l2 2 3.5-3.5"></path></svg></span><b><span data-i18n="bx.ergebnis">Risultato</span></b><span data-i18n="bx.transport-logistik.s3">Riepilogo e archivio per mese</span></li>
+</ol>
+<a class="btn-p bx-knopf" href="/it/branchen/transport-logistik/#ba-fahrtschreiber"><span data-i18n="bx.knopf">Vedere il processo per il vostro settore</span> <svg width="14" height="14" viewbox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></a>
+</div>
+<figure class="bx-vorschau bx-art-liste">
+<div class="bx-dok">
+<p class="bx-dok-kopf"><span class="bx-dok-ic"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"></path><path d="M4.5 6h.01M4.5 12h.01M4.5 18h.01"></path></svg></span><b data-i18n="bx.transport-logistik.v">Dati del tachigrafo</b><span class="bx-status"><span class="bx-st1"><span data-i18n="bx.entwurf">Bozza</span></span><span class="bx-st2"><svg width="12" height="12" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"></path></svg> <span data-i18n="bx.frei">Approvato da voi</span></span></span></p>
+<dl>
+<div class="bx-z bx-z1"><dt><span data-i18n="bx.transport-logistik.z1l">Autista 04</span></dt><dd><span data-i18n="bx.transport-logistik.z1w">carta non scaricata da 9 giorni</span></dd></div>
+<div class="bx-z bx-z2"><dt><span data-i18n="bx.transport-logistik.z2l">Veicolo ZH 0000</span></dt><dd><span data-i18n="bx.transport-logistik.z2w">memoria di massa entro il 15.12</span></dd></div>
+<div class="bx-z bx-z3"><dt><span data-i18n="bx.transport-logistik.z3l">Scostamenti</span></dt><dd><span data-i18n="bx.transport-logistik.z3w">segnalati per la valutazione</span></dd></div>
+</dl>
+</div>
+<figcaption><span data-i18n="bx.bsp">Esempio con dati inventati</span></figcaption>
+</figure>
+</article>
+<article class="bx-karte" id="bx-architekturbueros" data-b="architekturbueros">
+<div class="bx-text">
+<p class="bx-branche"><span data-i18n="bx.architekturbueros.name">Studi di architettura</span></p>
+<h3><span data-i18n="bx.architekturbueros.titel">Sollecito per l'offerta d'onorario, pronto come bozza</span></h3>
+<ol class="bx-fluss">
+<li class="bx-s1"><span class="bx-ic"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13h5l1.5 3h5L16 13h5"></path><path d="M5 6h14l2 7v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5z"></path></svg></span><b><span data-i18n="bx.eingang">Entrata</span></b><span data-i18n="bx.architekturbueros.s1">Offerte aperte dal software o dalle e-mail</span></li>
+<li class="bx-s2"><span class="bx-ic"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1L7 17M17 7l2.1-2.1"></path></svg></span><b><span data-i18n="bx.verarbeitung">Elaborazione</span></b><span data-i18n="bx.architekturbueros.s2">Dopo 7 e 14 giorni un breve sollecito</span></li>
+<li class="bx-s3"><span class="bx-ic"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"></path><path d="M14 3v4h4"></path><path d="M9.5 14l2 2 3.5-3.5"></path></svg></span><b><span data-i18n="bx.ergebnis">Risultato</span></b><span data-i18n="bx.architekturbueros.s3">Risposta, incarico o rifiuto fermano i solleciti</span></li>
+</ol>
+<a class="btn-p bx-knopf" href="/it/branchen/architekturbueros/#ba-offerten-nachfassen"><span data-i18n="bx.knopf">Vedere il processo per il vostro settore</span> <svg width="14" height="14" viewbox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></a>
+</div>
+<figure class="bx-vorschau bx-art-mail">
+<div class="bx-dok">
+<p class="bx-dok-kopf"><span class="bx-dok-ic"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="m3 7 9 6 9-6"></path></svg></span><b data-i18n="bx.architekturbueros.v">Sollecito offerta d'onorario</b><span class="bx-status"><span class="bx-st1"><span data-i18n="bx.entwurf">Bozza</span></span><span class="bx-st2"><svg width="12" height="12" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"></path></svg> <span data-i18n="bx.frei">Approvato da voi</span></span></span></p>
+<dl>
+<div class="bx-z bx-z1"><dt><span data-i18n="bx.architekturbueros.z1l">Offerta</span></dt><dd><span data-i18n="bx.architekturbueros.z1w">ampliamento Beispiel AG</span></dd></div>
+<div class="bx-z bx-z2"><dt><span data-i18n="bx.architekturbueros.z2l">Primo sollecito</span></dt><dd><span data-i18n="bx.architekturbueros.z2w">dopo 7 giorni</span></dd></div>
+<div class="bx-z bx-z3"><dt><span data-i18n="bx.architekturbueros.z3l">10° giorno</span></dt><dd><span data-i18n="bx.architekturbueros.z3w">incarico ricevuto</span></dd></div>
+</dl>
+</div>
+<figcaption><span data-i18n="bx.bsp">Esempio con dati inventati</span></figcaption>
+</figure>
+</article>
+<article class="bx-karte" id="bx-arztpraxen" data-b="arztpraxen">
+<div class="bx-text">
+<p class="bx-branche"><span data-i18n="bx.arztpraxen.name">Studi medici</span></p>
+<h3><span data-i18n="bx.arztpraxen.titel">Risposta con proposta di appuntamento, pronta da approvare</span></h3>
+<ol class="bx-fluss">
+<li class="bx-s1"><span class="bx-ic"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13h5l1.5 3h5L16 13h5"></path><path d="M5 6h14l2 7v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5z"></path></svg></span><b><span data-i18n="bx.eingang">Entrata</span></b><span data-i18n="bx.arztpraxen.s1">Desiderio e urgenza tramite modulo, senza disturbi</span></li>
+<li class="bx-s2"><span class="bx-ic"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1L7 17M17 7l2.1-2.1"></path></svg></span><b><span data-i18n="bx.verarbeitung">Elaborazione</span></b><span data-i18n="bx.arztpraxen.s2">Bozza di risposta con un orario libero</span></li>
+<li class="bx-s3"><span class="bx-ic"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"></path><path d="M14 3v4h4"></path><path d="M9.5 14l2 2 3.5-3.5"></path></svg></span><b><span data-i18n="bx.ergebnis">Risultato</span></b><span data-i18n="bx.arztpraxen.s3">Appuntamento nel software, conferma al paziente</span></li>
+</ol>
+<a class="btn-p bx-knopf" href="/it/branchen/arztpraxen/#ba-terminanfrage"><span data-i18n="bx.knopf">Vedere il processo per il vostro settore</span> <svg width="14" height="14" viewbox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></a>
+</div>
+<figure class="bx-vorschau bx-art-mail">
+<div class="bx-dok">
+<p class="bx-dok-kopf"><span class="bx-dok-ic"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="m3 7 9 6 9-6"></path></svg></span><b data-i18n="bx.arztpraxen.v">Risposta richiesta di appuntamento</b><span class="bx-status"><span class="bx-st1"><span data-i18n="bx.entwurf">Bozza</span></span><span class="bx-st2"><svg width="12" height="12" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"></path></svg> <span data-i18n="bx.frei">Approvato da voi</span></span></span></p>
+<dl>
+<div class="bx-z bx-z1"><dt><span data-i18n="bx.arztpraxen.z1l">Paziente</span></dt><dd><span data-i18n="bx.arztpraxen.z1w">signor Esempio</span></dd></div>
+<div class="bx-z bx-z2"><dt><span data-i18n="bx.arztpraxen.z2l">Desiderio</span></dt><dd><span data-i18n="bx.arztpraxen.z2w">un pomeriggio</span></dd></div>
+<div class="bx-z bx-z3"><dt><span data-i18n="bx.arztpraxen.z3l">Proposta</span></dt><dd><span data-i18n="bx.arztpraxen.z3w">mercoledì, ore 15.40</span></dd></div>
+</dl>
+</div>
+<figcaption><span data-i18n="bx.bsp">Esempio con dati inventati</span></figcaption>
+</figure>
+</article>
+<article class="bx-karte" id="bx-dachdecker-spengler" data-b="dachdecker-spengler">
+<div class="bx-text">
+<p class="bx-branche"><span data-i18n="bx.dachdecker-spengler.name">Copritetti e lattonieri</span></p>
+<h3><span data-i18n="bx.dachdecker-spengler.titel">Pagamento abbinato, solleciti fermati: fatture aperte sotto controllo</span></h3>
+<ol class="bx-fluss">
+<li class="bx-s1"><span class="bx-ic"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13h5l1.5 3h5L16 13h5"></path><path d="M5 6h14l2 7v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5z"></path></svg></span><b><span data-i18n="bx.eingang">Entrata</span></b><span data-i18n="bx.dachdecker-spengler.s1">Fattura QR dal vostro software</span></li>
+<li class="bx-s2"><span class="bx-ic"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1L7 17M17 7l2.1-2.1"></path></svg></span><b><span data-i18n="bx.verarbeitung">Elaborazione</span></b><span data-i18n="bx.dachdecker-spengler.s2">Promemoria, poi sollecito, sempre come bozza</span></li>
+<li class="bx-s3"><span class="bx-ic"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"></path><path d="M14 3v4h4"></path><path d="M9.5 14l2 2 3.5-3.5"></path></svg></span><b><span data-i18n="bx.ergebnis">Risultato</span></b><span data-i18n="bx.dachdecker-spengler.s3">Pagamento dall'e-banking abbinato</span></li>
+</ol>
+<a class="btn-p bx-knopf" href="/it/branchen/dachdecker-spengler/#ba-mahnwesen"><span data-i18n="bx.knopf">Vedere il processo per il vostro settore</span> <svg width="14" height="14" viewbox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></a>
+</div>
+<figure class="bx-vorschau bx-art-beleg">
+<div class="bx-dok">
+<p class="bx-dok-kopf"><span class="bx-dok-ic"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"></path><path d="M9 8h6M9 12h6"></path></svg></span><b data-i18n="bx.dachdecker-spengler.v">Fattura 2027-207</b><span class="bx-status"><span class="bx-st1"><span data-i18n="bx.entwurf">Bozza</span></span><span class="bx-st2"><svg width="12" height="12" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"></path></svg> <span data-i18n="bx.frei">Approvato da voi</span></span></span></p>
+<dl>
+<div class="bx-z bx-z1"><dt><span data-i18n="bx.dachdecker-spengler.z1l">Muster SA</span></dt><dd><span data-i18n="bx.dachdecker-spengler.z1w">sostituzione delle grondaie</span></dd></div>
+<div class="bx-z bx-z2"><dt><span data-i18n="bx.dachdecker-spengler.z2l">Importo</span></dt><dd><span data-i18n="bx.dachdecker-spengler.z2w">CHF 4 870.00</span></dd></div>
+<div class="bx-z bx-z3"><dt><span data-i18n="bx.dachdecker-spengler.z3l">Promemoria</span></dt><dd><span data-i18n="bx.dachdecker-spengler.z3w">approvato il 12° giorno</span></dd></div>
+</dl>
+</div>
+<figcaption><span data-i18n="bx.bsp">Esempio con dati inventati</span></figcaption>
+</figure>
+</article>
+<article class="bx-karte" id="bx-fotografie-eventtechnik" data-b="fotografie-eventtechnik">
+<div class="bx-text">
+<p class="bx-branche"><span data-i18n="bx.fotografie-eventtechnik.name">Fotografia e tecnica per eventi</span></p>
+<h3><span data-i18n="bx.fotografie-eventtechnik.titel">Risposta con date per il colloquio preliminare, pronta da approvare</span></h3>
+<ol class="bx-fluss">
+<li class="bx-s1"><span class="bx-ic"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13h5l1.5 3h5L16 13h5"></path><path d="M5 6h14l2 7v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5z"></path></svg></span><b><span data-i18n="bx.eingang">Entrata</span></b><span data-i18n="bx.fotografie-eventtechnik.s1">Richieste da modulo ed e-mail in un posto</span></li>
+<li class="bx-s2"><span class="bx-ic"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1L7 17M17 7l2.1-2.1"></path></svg></span><b><span data-i18n="bx.verarbeitung">Elaborazione</span></b><span data-i18n="bx.fotografie-eventtechnik.s2">Bozza di risposta con domande e date libere</span></li>
+<li class="bx-s3"><span class="bx-ic"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"></path><path d="M14 3v4h4"></path><path d="M9.5 14l2 2 3.5-3.5"></path></svg></span><b><span data-i18n="bx.ergebnis">Risultato</span></b><span data-i18n="bx.fotografie-eventtechnik.s3">Il cliente prenota da solo il colloquio</span></li>
+</ol>
+<a class="btn-p bx-knopf" href="/it/branchen/fotografie-eventtechnik/#ba-anfragen"><span data-i18n="bx.knopf">Vedere il processo per il vostro settore</span> <svg width="14" height="14" viewbox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></a>
+</div>
+<figure class="bx-vorschau bx-art-mail">
+<div class="bx-dok">
+<p class="bx-dok-kopf"><span class="bx-dok-ic"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="m3 7 9 6 9-6"></path></svg></span><b data-i18n="bx.fotografie-eventtechnik.v">Risposta festa aziendale</b><span class="bx-status"><span class="bx-st1"><span data-i18n="bx.entwurf">Bozza</span></span><span class="bx-st2"><svg width="12" height="12" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"></path></svg> <span data-i18n="bx.frei">Approvato da voi</span></span></span></p>
+<dl>
+<div class="bx-z bx-z1"><dt><span data-i18n="bx.fotografie-eventtechnik.z1l">Da</span></dt><dd><span data-i18n="bx.fotografie-eventtechnik.z1w">Muster SA</span></dd></div>
+<div class="bx-z bx-z2"><dt><span data-i18n="bx.fotografie-eventtechnik.z2l">Evento</span></dt><dd><span data-i18n="bx.fotografie-eventtechnik.z2w">festa aziendale del 20 giugno</span></dd></div>
+<div class="bx-z bx-z3"><dt><span data-i18n="bx.fotografie-eventtechnik.z3l">Colloquio</span></dt><dd><span data-i18n="bx.fotografie-eventtechnik.z3w">martedì, ore 16.00</span></dd></div>
+</dl>
+</div>
+<figcaption><span data-i18n="bx.bsp">Esempio con dati inventati</span></figcaption>
+</figure>
+</article>
+<article class="bx-karte" id="bx-gartenbau" data-b="gartenbau">
+<div class="bx-text">
+<p class="bx-branche"><span data-i18n="bx.gartenbau.name">Giardinaggio</span></p>
+<h3><span data-i18n="bx.gartenbau.titel">Pagamento abbinato, solleciti fermati: fatture aperte sotto controllo</span></h3>
+<ol class="bx-fluss">
+<li class="bx-s1"><span class="bx-ic"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13h5l1.5 3h5L16 13h5"></path><path d="M5 6h14l2 7v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5z"></path></svg></span><b><span data-i18n="bx.eingang">Entrata</span></b><span data-i18n="bx.gartenbau.s1">Fattura QR dal vostro software</span></li>
+<li class="bx-s2"><span class="bx-ic"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1L7 17M17 7l2.1-2.1"></path></svg></span><b><span data-i18n="bx.verarbeitung">Elaborazione</span></b><span data-i18n="bx.gartenbau.s2">Promemoria, poi sollecito, sempre come bozza</span></li>
+<li class="bx-s3"><span class="bx-ic"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"></path><path d="M14 3v4h4"></path><path d="M9.5 14l2 2 3.5-3.5"></path></svg></span><b><span data-i18n="bx.ergebnis">Risultato</span></b><span data-i18n="bx.gartenbau.s3">Pagamento dall'e-banking abbinato</span></li>
+</ol>
+<a class="btn-p bx-knopf" href="/it/branchen/gartenbau/#ba-mahnwesen"><span data-i18n="bx.knopf">Vedere il processo per il vostro settore</span> <svg width="14" height="14" viewbox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></a>
+</div>
+<figure class="bx-vorschau bx-art-beleg">
+<div class="bx-dok">
+<p class="bx-dok-kopf"><span class="bx-dok-ic"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"></path><path d="M9 8h6M9 12h6"></path></svg></span><b data-i18n="bx.gartenbau.v">Fattura 2027-041</b><span class="bx-status"><span class="bx-st1"><span data-i18n="bx.entwurf">Bozza</span></span><span class="bx-st2"><svg width="12" height="12" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"></path></svg> <span data-i18n="bx.frei">Approvato da voi</span></span></span></p>
+<dl>
+<div class="bx-z bx-z1"><dt><span data-i18n="bx.gartenbau.z1l">Esempio SA</span></dt><dd><span data-i18n="bx.gartenbau.z1w">taglio della siepe</span></dd></div>
+<div class="bx-z bx-z2"><dt><span data-i18n="bx.gartenbau.z2l">Importo</span></dt><dd><span data-i18n="bx.gartenbau.z2w">CHF 640.00</span></dd></div>
+<div class="bx-z bx-z3"><dt><span data-i18n="bx.gartenbau.z3l">Promemoria</span></dt><dd><span data-i18n="bx.gartenbau.z3w">approvato il 12° giorno</span></dd></div>
+</dl>
+</div>
+<figcaption><span data-i18n="bx.bsp">Esempio con dati inventati</span></figcaption>
+</figure>
+</article>
+<article class="bx-karte" id="bx-gebaeudetechnik" data-b="gebaeudetechnik">
+<div class="bx-text">
+<p class="bx-branche"><span data-i18n="bx.gebaeudetechnik.name">Tecnica della costruzione</span></p>
+<h3><span data-i18n="bx.gebaeudetechnik.titel">Appuntamento di manutenzione scelto: promemoria con due proposte</span></h3>
+<ol class="bx-fluss">
+<li class="bx-s1"><span class="bx-ic"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13h5l1.5 3h5L16 13h5"></path><path d="M5 6h14l2 7v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5z"></path></svg></span><b><span data-i18n="bx.eingang">Entrata</span></b><span data-i18n="bx.gebaeudetechnik.s1">Impianti in scadenza dalla vostra lista</span></li>
+<li class="bx-s2"><span class="bx-ic"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1L7 17M17 7l2.1-2.1"></path></svg></span><b><span data-i18n="bx.verarbeitung">Elaborazione</span></b><span data-i18n="bx.gebaeudetechnik.s2">Promemoria con due proposte, come bozza</span></li>
+<li class="bx-s3"><span class="bx-ic"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"></path><path d="M14 3v4h4"></path><path d="M9.5 14l2 2 3.5-3.5"></path></svg></span><b><span data-i18n="bx.ergebnis">Risultato</span></b><span data-i18n="bx.gebaeudetechnik.s3">La cliente sceglie, voi registrate l'appuntamento</span></li>
+</ol>
+<a class="btn-p bx-knopf" href="/it/branchen/gebaeudetechnik/#ba-wartung"><span data-i18n="bx.knopf">Vedere il processo per il vostro settore</span> <svg width="14" height="14" viewbox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></a>
+</div>
+<figure class="bx-vorschau bx-art-mail">
+<div class="bx-dok">
+<p class="bx-dok-kopf"><span class="bx-dok-ic"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="m3 7 9 6 9-6"></path></svg></span><b data-i18n="bx.gebaeudetechnik.v">Manutenzione climatizzatore</b><span class="bx-status"><span class="bx-st1"><span data-i18n="bx.entwurf">Bozza</span></span><span class="bx-st2"><svg width="12" height="12" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"></path></svg> <span data-i18n="bx.frei">Approvato da voi</span></span></span></p>
+<dl>
+<div class="bx-z bx-z1"><dt><span data-i18n="bx.gebaeudetechnik.z1l">Cliente</span></dt><dd><span data-i18n="bx.gebaeudetechnik.z1w">Esempio SA</span></dd></div>
+<div class="bx-z bx-z2"><dt><span data-i18n="bx.gebaeudetechnik.z2l">Impianto</span></dt><dd><span data-i18n="bx.gebaeudetechnik.z2w">climatizzatore della sala server</span></dd></div>
+<div class="bx-z bx-z3"><dt><span data-i18n="bx.gebaeudetechnik.z3l">Scelto</span></dt><dd><span data-i18n="bx.gebaeudetechnik.z3w">mercoledì, ore 7.30</span></dd></div>
+</dl>
+</div>
+<figcaption><span data-i18n="bx.bsp">Esempio con dati inventati</span></figcaption>
+</figure>
+</article>
+<article class="bx-karte" id="bx-immobilienverwaltungen" data-b="immobilienverwaltungen">
+<div class="bx-text">
+<p class="bx-branche"><span data-i18n="bx.immobilienverwaltungen.name">Amministrazioni immobiliari</span></p>
+<h3><span data-i18n="bx.immobilienverwaltungen.titel">Visita prenotata: risposta alla richiesta d'appartamento</span></h3>
+<ol class="bx-fluss">
+<li class="bx-s1"><span class="bx-ic"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13h5l1.5 3h5L16 13h5"></path><path d="M5 6h14l2 7v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5z"></path></svg></span><b><span data-i18n="bx.eingang">Entrata</span></b><span data-i18n="bx.immobilienverwaltungen.s1">Richieste dal modulo e dalla casella e-mail</span></li>
+<li class="bx-s2"><span class="bx-ic"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1L7 17M17 7l2.1-2.1"></path></svg></span><b><span data-i18n="bx.verarbeitung">Elaborazione</span></b><span data-i18n="bx.immobilienverwaltungen.s2">Bozza di risposta con dati e orari</span></li>
+<li class="bx-s3"><span class="bx-ic"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"></path><path d="M14 3v4h4"></path><path d="M9.5 14l2 2 3.5-3.5"></path></svg></span><b><span data-i18n="bx.ergebnis">Risultato</span></b><span data-i18n="bx.immobilienverwaltungen.s3">Gli interessati prenotano, altrimenti c'è un sollecito</span></li>
+</ol>
+<a class="btn-p bx-knopf" href="/it/branchen/immobilienverwaltungen/#ba-anfrage-besichtigung"><span data-i18n="bx.knopf">Vedere il processo per il vostro settore</span> <svg width="14" height="14" viewbox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></a>
+</div>
+<figure class="bx-vorschau bx-art-mail">
+<div class="bx-dok">
+<p class="bx-dok-kopf"><span class="bx-dok-ic"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="m3 7 9 6 9-6"></path></svg></span><b data-i18n="bx.immobilienverwaltungen.v">Risposta appartamento 2.1</b><span class="bx-status"><span class="bx-st1"><span data-i18n="bx.entwurf">Bozza</span></span><span class="bx-st2"><svg width="12" height="12" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"></path></svg> <span data-i18n="bx.frei">Approvato da voi</span></span></span></p>
+<dl>
+<div class="bx-z bx-z1"><dt><span data-i18n="bx.immobilienverwaltungen.z1l">Da</span></dt><dd><span data-i18n="bx.immobilienverwaltungen.z1w">Andrea Muster</span></dd></div>
+<div class="bx-z bx-z2"><dt><span data-i18n="bx.immobilienverwaltungen.z2l">Bozza pronta</span></dt><dd><span data-i18n="bx.immobilienverwaltungen.z2w">ore 14.04</span></dd></div>
+<div class="bx-z bx-z3"><dt><span data-i18n="bx.immobilienverwaltungen.z3l">Visita</span></dt><dd><span data-i18n="bx.immobilienverwaltungen.z3w">sabato, ore 10.00</span></dd></div>
+</dl>
+</div>
+<figcaption><span data-i18n="bx.bsp">Esempio con dati inventati</span></figcaption>
+</figure>
+</article>
+<article class="bx-karte" id="bx-kindergaerten-schulen" data-b="kindergaerten-schulen">
+<div class="bx-text">
+<p class="bx-branche"><span data-i18n="bx.kindergaerten-schulen.name">Scuole dell'infanzia e scuole</span></p>
+<h3><span data-i18n="bx.kindergaerten-schulen.titel">Risposta ai genitori dal vostro modello, pronta da approvare</span></h3>
+<ol class="bx-fluss">
+<li class="bx-s1"><span class="bx-ic"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13h5l1.5 3h5L16 13h5"></path><path d="M5 6h14l2 7v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5z"></path></svg></span><b><span data-i18n="bx.eingang">Entrata</span></b><span data-i18n="bx.kindergaerten-schulen.s1">Richieste da modulo ed e-mail in un posto</span></li>
+<li class="bx-s2"><span class="bx-ic"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1L7 17M17 7l2.1-2.1"></path></svg></span><b><span data-i18n="bx.verarbeitung">Elaborazione</span></b><span data-i18n="bx.kindergaerten-schulen.s2">Modello adatto con nome, data e richiesta</span></li>
+<li class="bx-s3"><span class="bx-ic"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"></path><path d="M14 3v4h4"></path><path d="M9.5 14l2 2 3.5-3.5"></path></svg></span><b><span data-i18n="bx.ergebnis">Risultato</span></b><span data-i18n="bx.kindergaerten-schulen.s3">La risposta parte dalla vostra casella e-mail</span></li>
+</ol>
+<a class="btn-p bx-knopf" href="/it/branchen/kindergaerten-schulen/#ba-anfragen"><span data-i18n="bx.knopf">Vedere il processo per il vostro settore</span> <svg width="14" height="14" viewbox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></a>
+</div>
+<figure class="bx-vorschau bx-art-mail">
+<div class="bx-dok">
+<p class="bx-dok-kopf"><span class="bx-dok-ic"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="m3 7 9 6 9-6"></path></svg></span><b data-i18n="bx.kindergaerten-schulen.v">Risposta iscrizione</b><span class="bx-status"><span class="bx-st1"><span data-i18n="bx.entwurf">Bozza</span></span><span class="bx-st2"><svg width="12" height="12" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"></path></svg> <span data-i18n="bx.frei">Approvato da voi</span></span></span></p>
+<dl>
+<div class="bx-z bx-z1"><dt><span data-i18n="bx.kindergaerten-schulen.z1l">Da</span></dt><dd><span data-i18n="bx.kindergaerten-schulen.z1w">famiglia Esempio</span></dd></div>
+<div class="bx-z bx-z2"><dt><span data-i18n="bx.kindergaerten-schulen.z2l">Richiesta</span></dt><dd><span data-i18n="bx.kindergaerten-schulen.z2w">posto da agosto</span></dd></div>
+<div class="bx-z bx-z3"><dt><span data-i18n="bx.kindergaerten-schulen.z3l">Modello</span></dt><dd><span data-i18n="bx.kindergaerten-schulen.z3w">«Iscrizione»</span></dd></div>
+</dl>
+</div>
+<figcaption><span data-i18n="bx.bsp">Esempio con dati inventati</span></figcaption>
+</figure>
+</article>
+<article class="bx-karte" id="bx-kuechenbau-moebelbau" data-b="kuechenbau-moebelbau">
+<div class="bx-text">
+<p class="bx-branche"><span data-i18n="bx.kuechenbau-moebelbau.name">Cucine e mobili su misura</span></p>
+<h3><span data-i18n="bx.kuechenbau-moebelbau.titel">Sollecito per l'offerta, pronto come bozza</span></h3>
+<ol class="bx-fluss">
+<li class="bx-s1"><span class="bx-ic"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13h5l1.5 3h5L16 13h5"></path><path d="M5 6h14l2 7v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5z"></path></svg></span><b><span data-i18n="bx.eingang">Entrata</span></b><span data-i18n="bx.kuechenbau-moebelbau.s1">Offerte aperte dal software o dalle e-mail</span></li>
+<li class="bx-s2"><span class="bx-ic"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1L7 17M17 7l2.1-2.1"></path></svg></span><b><span data-i18n="bx.verarbeitung">Elaborazione</span></b><span data-i18n="bx.kuechenbau-moebelbau.s2">Dopo i giorni stabiliti, un breve sollecito</span></li>
+<li class="bx-s3"><span class="bx-ic"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"></path><path d="M14 3v4h4"></path><path d="M9.5 14l2 2 3.5-3.5"></path></svg></span><b><span data-i18n="bx.ergebnis">Risultato</span></b><span data-i18n="bx.kuechenbau-moebelbau.s3">Risposta, incarico o rifiuto fermano i solleciti</span></li>
+</ol>
+<a class="btn-p bx-knopf" href="/it/branchen/kuechenbau-moebelbau/#ba-offerten-nachfassen"><span data-i18n="bx.knopf">Vedere il processo per il vostro settore</span> <svg width="14" height="14" viewbox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></a>
+</div>
+<figure class="bx-vorschau bx-art-mail">
+<div class="bx-dok">
+<p class="bx-dok-kopf"><span class="bx-dok-ic"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="m3 7 9 6 9-6"></path></svg></span><b data-i18n="bx.kuechenbau-moebelbau.v">Sollecito offerta 2027-033</b><span class="bx-status"><span class="bx-st1"><span data-i18n="bx.entwurf">Bozza</span></span><span class="bx-st2"><svg width="12" height="12" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"></path></svg> <span data-i18n="bx.frei">Approvato da voi</span></span></span></p>
+<dl>
+<div class="bx-z bx-z1"><dt><span data-i18n="bx.kuechenbau-moebelbau.z1l">A</span></dt><dd><span data-i18n="bx.kuechenbau-moebelbau.z1w">famiglia Muster</span></dd></div>
+<div class="bx-z bx-z2"><dt><span data-i18n="bx.kuechenbau-moebelbau.z2l">Cucina</span></dt><dd><span data-i18n="bx.kuechenbau-moebelbau.z2w">con isola</span></dd></div>
+<div class="bx-z bx-z3"><dt><span data-i18n="bx.kuechenbau-moebelbau.z3l">13° giorno</span></dt><dd><span data-i18n="bx.kuechenbau-moebelbau.z3w">conferma ricevuta</span></dd></div>
+</dl>
+</div>
+<figcaption><span data-i18n="bx.bsp">Esempio con dati inventati</span></figcaption>
+</figure>
+</article>
+<article class="bx-karte" id="bx-malerei-gipserei" data-b="malerei-gipserei">
+<div class="bx-text">
+<p class="bx-branche"><span data-i18n="bx.malerei-gipserei.name">Pittura e gessatura</span></p>
+<h3><span data-i18n="bx.malerei-gipserei.titel">Pagamento abbinato, solleciti fermati: fatture aperte sotto controllo</span></h3>
+<ol class="bx-fluss">
+<li class="bx-s1"><span class="bx-ic"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13h5l1.5 3h5L16 13h5"></path><path d="M5 6h14l2 7v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5z"></path></svg></span><b><span data-i18n="bx.eingang">Entrata</span></b><span data-i18n="bx.malerei-gipserei.s1">Fattura QR dal vostro software</span></li>
+<li class="bx-s2"><span class="bx-ic"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1L7 17M17 7l2.1-2.1"></path></svg></span><b><span data-i18n="bx.verarbeitung">Elaborazione</span></b><span data-i18n="bx.malerei-gipserei.s2">Promemoria, poi sollecito, sempre come bozza</span></li>
+<li class="bx-s3"><span class="bx-ic"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"></path><path d="M14 3v4h4"></path><path d="M9.5 14l2 2 3.5-3.5"></path></svg></span><b><span data-i18n="bx.ergebnis">Risultato</span></b><span data-i18n="bx.malerei-gipserei.s3">Pagamento dall'e-banking abbinato</span></li>
+</ol>
+<a class="btn-p bx-knopf" href="/it/branchen/malerei-gipserei/#ba-mahnwesen"><span data-i18n="bx.knopf">Vedere il processo per il vostro settore</span> <svg width="14" height="14" viewbox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></a>
+</div>
+<figure class="bx-vorschau bx-art-beleg">
+<div class="bx-dok">
+<p class="bx-dok-kopf"><span class="bx-dok-ic"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"></path><path d="M9 8h6M9 12h6"></path></svg></span><b data-i18n="bx.malerei-gipserei.v">Fattura 2027-118</b><span class="bx-status"><span class="bx-st1"><span data-i18n="bx.entwurf">Bozza</span></span><span class="bx-st2"><svg width="12" height="12" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"></path></svg> <span data-i18n="bx.frei">Approvato da voi</span></span></span></p>
+<dl>
+<div class="bx-z bx-z1"><dt><span data-i18n="bx.malerei-gipserei.z1l">Muster SA</span></dt><dd><span data-i18n="bx.malerei-gipserei.z1w">tromba delle scale</span></dd></div>
+<div class="bx-z bx-z2"><dt><span data-i18n="bx.malerei-gipserei.z2l">Importo</span></dt><dd><span data-i18n="bx.malerei-gipserei.z2w">CHF 3 240.00</span></dd></div>
+<div class="bx-z bx-z3"><dt><span data-i18n="bx.malerei-gipserei.z3l">Promemoria</span></dt><dd><span data-i18n="bx.malerei-gipserei.z3w">approvato il 12° giorno</span></dd></div>
+</dl>
+</div>
+<figcaption><span data-i18n="bx.bsp">Esempio con dati inventati</span></figcaption>
+</figure>
+</article>
+<article class="bx-karte" id="bx-pflegeheime-spitex" data-b="pflegeheime-spitex">
+<div class="bx-text">
+<p class="bx-branche"><span data-i18n="bx.pflegeheime-spitex.name">Case di cura e Spitex</span></p>
+<h3><span data-i18n="bx.pflegeheime-spitex.titel">Visita prenotata: risposta con indicazioni generali</span></h3>
+<ol class="bx-fluss">
+<li class="bx-s1"><span class="bx-ic"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13h5l1.5 3h5L16 13h5"></path><path d="M5 6h14l2 7v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5z"></path></svg></span><b><span data-i18n="bx.eingang">Entrata</span></b><span data-i18n="bx.pflegeheime-spitex.s1">Richieste da modulo ed e-mail in un posto</span></li>
+<li class="bx-s2"><span class="bx-ic"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1L7 17M17 7l2.1-2.1"></path></svg></span><b><span data-i18n="bx.verarbeitung">Elaborazione</span></b><span data-i18n="bx.pflegeheime-spitex.s2">Bozza con indicazioni generali e orari liberi</span></li>
+<li class="bx-s3"><span class="bx-ic"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"></path><path d="M14 3v4h4"></path><path d="M9.5 14l2 2 3.5-3.5"></path></svg></span><b><span data-i18n="bx.ergebnis">Risultato</span></b><span data-i18n="bx.pflegeheime-spitex.s3">Visita prenotata; sulle persone informa il vostro team</span></li>
+</ol>
+<a class="btn-p bx-knopf" href="/it/branchen/pflegeheime-spitex/#ba-anfrage-besichtigung"><span data-i18n="bx.knopf">Vedere il processo per il vostro settore</span> <svg width="14" height="14" viewbox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></a>
+</div>
+<figure class="bx-vorschau bx-art-mail">
+<div class="bx-dok">
+<p class="bx-dok-kopf"><span class="bx-dok-ic"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="m3 7 9 6 9-6"></path></svg></span><b data-i18n="bx.pflegeheime-spitex.v">Risposta visita</b><span class="bx-status"><span class="bx-st1"><span data-i18n="bx.entwurf">Bozza</span></span><span class="bx-st2"><svg width="12" height="12" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"></path></svg> <span data-i18n="bx.frei">Approvato da voi</span></span></span></p>
+<dl>
+<div class="bx-z bx-z1"><dt><span data-i18n="bx.pflegeheime-spitex.z1l">Da</span></dt><dd><span data-i18n="bx.pflegeheime-spitex.z1w">Andrea Muster</span></dd></div>
+<div class="bx-z bx-z2"><dt><span data-i18n="bx.pflegeheime-spitex.z2l">Richiesta</span></dt><dd><span data-i18n="bx.pflegeheime-spitex.z2w">visita per suo padre</span></dd></div>
+<div class="bx-z bx-z3"><dt><span data-i18n="bx.pflegeheime-spitex.z3l">Prenotato</span></dt><dd><span data-i18n="bx.pflegeheime-spitex.z3w">mercoledì, ore 14.00</span></dd></div>
+</dl>
+</div>
+<figcaption><span data-i18n="bx.bsp">Esempio con dati inventati</span></figcaption>
+</figure>
+</article>
+<article class="bx-karte" id="bx-physiotherapie" data-b="physiotherapie">
+<div class="bx-text">
+<p class="bx-branche"><span data-i18n="bx.physiotherapie.name">Fisioterapia</span></p>
+<h3><span data-i18n="bx.physiotherapie.titel">Appuntamento prenotato: risposta con un orario dalla vostra agenda</span></h3>
+<ol class="bx-fluss">
+<li class="bx-s1"><span class="bx-ic"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13h5l1.5 3h5L16 13h5"></path><path d="M5 6h14l2 7v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5z"></path></svg></span><b><span data-i18n="bx.eingang">Entrata</span></b><span data-i18n="bx.physiotherapie.s1">Richieste da modulo ed e-mail in un posto</span></li>
+<li class="bx-s2"><span class="bx-ic"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1L7 17M17 7l2.1-2.1"></path></svg></span><b><span data-i18n="bx.verarbeitung">Elaborazione</span></b><span data-i18n="bx.physiotherapie.s2">Bozza di risposta con un orario libero</span></li>
+<li class="bx-s3"><span class="bx-ic"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"></path><path d="M14 3v4h4"></path><path d="M9.5 14l2 2 3.5-3.5"></path></svg></span><b><span data-i18n="bx.ergebnis">Risultato</span></b><span data-i18n="bx.physiotherapie.s3">Appuntamento prenotato, altrimenti è pronto un sollecito</span></li>
+</ol>
+<a class="btn-p bx-knopf" href="/it/branchen/physiotherapie/#ba-terminanfrage"><span data-i18n="bx.knopf">Vedere il processo per il vostro settore</span> <svg width="14" height="14" viewbox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></a>
+</div>
+<figure class="bx-vorschau bx-art-mail">
+<div class="bx-dok">
+<p class="bx-dok-kopf"><span class="bx-dok-ic"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="m3 7 9 6 9-6"></path></svg></span><b data-i18n="bx.physiotherapie.v">Risposta richiesta di appuntamento</b><span class="bx-status"><span class="bx-st1"><span data-i18n="bx.entwurf">Bozza</span></span><span class="bx-st2"><svg width="12" height="12" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"></path></svg> <span data-i18n="bx.frei">Approvato da voi</span></span></span></p>
+<dl>
+<div class="bx-z bx-z1"><dt><span data-i18n="bx.physiotherapie.z1l">Paziente</span></dt><dd><span data-i18n="bx.physiotherapie.z1w">signor Esempio</span></dd></div>
+<div class="bx-z bx-z2"><dt><span data-i18n="bx.physiotherapie.z2l">Desiderio</span></dt><dd><span data-i18n="bx.physiotherapie.z2w">prima del lavoro</span></dd></div>
+<div class="bx-z bx-z3"><dt><span data-i18n="bx.physiotherapie.z3l">Proposta</span></dt><dd><span data-i18n="bx.physiotherapie.z3w">martedì, ore 7.15</span></dd></div>
+</dl>
+</div>
+<figcaption><span data-i18n="bx.bsp">Esempio con dati inventati</span></figcaption>
+</figure>
+</article>
+<article class="bx-karte" id="bx-reinigung-hauswartung" data-b="reinigung-hauswartung">
+<div class="bx-text">
+<p class="bx-branche"><span data-i18n="bx.reinigung-hauswartung.name">Pulizia e custodia</span></p>
+<h3><span data-i18n="bx.reinigung-hauswartung.titel">Pagamento abbinato, solleciti fermati: fatture aperte sotto controllo</span></h3>
+<ol class="bx-fluss">
+<li class="bx-s1"><span class="bx-ic"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13h5l1.5 3h5L16 13h5"></path><path d="M5 6h14l2 7v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5z"></path></svg></span><b><span data-i18n="bx.eingang">Entrata</span></b><span data-i18n="bx.reinigung-hauswartung.s1">Fattura QR dal vostro software</span></li>
+<li class="bx-s2"><span class="bx-ic"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1L7 17M17 7l2.1-2.1"></path></svg></span><b><span data-i18n="bx.verarbeitung">Elaborazione</span></b><span data-i18n="bx.reinigung-hauswartung.s2">Promemoria, poi sollecito, sempre come bozza</span></li>
+<li class="bx-s3"><span class="bx-ic"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"></path><path d="M14 3v4h4"></path><path d="M9.5 14l2 2 3.5-3.5"></path></svg></span><b><span data-i18n="bx.ergebnis">Risultato</span></b><span data-i18n="bx.reinigung-hauswartung.s3">Pagamento dall'e-banking abbinato</span></li>
+</ol>
+<a class="btn-p bx-knopf" href="/it/branchen/reinigung-hauswartung/#ba-mahnwesen"><span data-i18n="bx.knopf">Vedere il processo per il vostro settore</span> <svg width="14" height="14" viewbox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></a>
+</div>
+<figure class="bx-vorschau bx-art-beleg">
+<div class="bx-dok">
+<p class="bx-dok-kopf"><span class="bx-dok-ic"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"></path><path d="M9 8h6M9 12h6"></path></svg></span><b data-i18n="bx.reinigung-hauswartung.v">Fattura 2027-064</b><span class="bx-status"><span class="bx-st1"><span data-i18n="bx.entwurf">Bozza</span></span><span class="bx-st2"><svg width="12" height="12" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"></path></svg> <span data-i18n="bx.frei">Approvato da voi</span></span></span></p>
+<dl>
+<div class="bx-z bx-z1"><dt><span data-i18n="bx.reinigung-hauswartung.z1l">Muster Amministrazioni Sagl</span></dt><dd><span data-i18n="bx.reinigung-hauswartung.z1w">pulizia delle scale</span></dd></div>
+<div class="bx-z bx-z2"><dt><span data-i18n="bx.reinigung-hauswartung.z2l">Importo</span></dt><dd><span data-i18n="bx.reinigung-hauswartung.z2w">CHF 740.00</span></dd></div>
+<div class="bx-z bx-z3"><dt><span data-i18n="bx.reinigung-hauswartung.z3l">Promemoria</span></dt><dd><span data-i18n="bx.reinigung-hauswartung.z3w">approvato il 12° giorno</span></dd></div>
+</dl>
+</div>
+<figcaption><span data-i18n="bx.bsp">Esempio con dati inventati</span></figcaption>
+</figure>
+</article>
+<article class="bx-karte" id="bx-sanitaer-heizung" data-b="sanitaer-heizung">
+<div class="bx-text">
+<p class="bx-branche"><span data-i18n="bx.sanitaer-heizung.name">Sanitari e riscaldamento</span></p>
+<h3><span data-i18n="bx.sanitaer-heizung.titel">Appuntamento di manutenzione scelto: promemoria con due proposte</span></h3>
+<ol class="bx-fluss">
+<li class="bx-s1"><span class="bx-ic"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13h5l1.5 3h5L16 13h5"></path><path d="M5 6h14l2 7v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5z"></path></svg></span><b><span data-i18n="bx.eingang">Entrata</span></b><span data-i18n="bx.sanitaer-heizung.s1">Impianti in scadenza dalla vostra lista</span></li>
+<li class="bx-s2"><span class="bx-ic"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1L7 17M17 7l2.1-2.1"></path></svg></span><b><span data-i18n="bx.verarbeitung">Elaborazione</span></b><span data-i18n="bx.sanitaer-heizung.s2">Promemoria con due proposte, come bozza</span></li>
+<li class="bx-s3"><span class="bx-ic"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"></path><path d="M14 3v4h4"></path><path d="M9.5 14l2 2 3.5-3.5"></path></svg></span><b><span data-i18n="bx.ergebnis">Risultato</span></b><span data-i18n="bx.sanitaer-heizung.s3">La cliente sceglie, voi registrate l'appuntamento</span></li>
+</ol>
+<a class="btn-p bx-knopf" href="/it/branchen/sanitaer-heizung/#ba-wartungserinnerung"><span data-i18n="bx.knopf">Vedere il processo per il vostro settore</span> <svg width="14" height="14" viewbox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></a>
+</div>
+<figure class="bx-vorschau bx-art-mail">
+<div class="bx-dok">
+<p class="bx-dok-kopf"><span class="bx-dok-ic"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="m3 7 9 6 9-6"></path></svg></span><b data-i18n="bx.sanitaer-heizung.v">Manutenzione pompa di calore</b><span class="bx-status"><span class="bx-st1"><span data-i18n="bx.entwurf">Bozza</span></span><span class="bx-st2"><svg width="12" height="12" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"></path></svg> <span data-i18n="bx.frei">Approvato da voi</span></span></span></p>
+<dl>
+<div class="bx-z bx-z1"><dt><span data-i18n="bx.sanitaer-heizung.z1l">Cliente</span></dt><dd><span data-i18n="bx.sanitaer-heizung.z1w">Andrea Muster</span></dd></div>
+<div class="bx-z bx-z2"><dt><span data-i18n="bx.sanitaer-heizung.z2l">Impianto</span></dt><dd><span data-i18n="bx.sanitaer-heizung.z2w">pompa di calore</span></dd></div>
+<div class="bx-z bx-z3"><dt><span data-i18n="bx.sanitaer-heizung.z3l">Scelto</span></dt><dd><span data-i18n="bx.sanitaer-heizung.z3w">martedì, ore 8.00</span></dd></div>
+</dl>
+</div>
+<figcaption><span data-i18n="bx.bsp">Esempio con dati inventati</span></figcaption>
+</figure>
+</article>
+<article class="bx-karte" id="bx-schlosserei-metallbau" data-b="schlosserei-metallbau">
+<div class="bx-text">
+<p class="bx-branche"><span data-i18n="bx.schlosserei-metallbau.name">Fabbri e carpenteria metallica</span></p>
+<h3><span data-i18n="bx.schlosserei-metallbau.titel">Pagamento abbinato, solleciti fermati: fatture aperte sotto controllo</span></h3>
+<ol class="bx-fluss">
+<li class="bx-s1"><span class="bx-ic"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13h5l1.5 3h5L16 13h5"></path><path d="M5 6h14l2 7v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5z"></path></svg></span><b><span data-i18n="bx.eingang">Entrata</span></b><span data-i18n="bx.schlosserei-metallbau.s1">Fattura QR dal vostro software</span></li>
+<li class="bx-s2"><span class="bx-ic"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1L7 17M17 7l2.1-2.1"></path></svg></span><b><span data-i18n="bx.verarbeitung">Elaborazione</span></b><span data-i18n="bx.schlosserei-metallbau.s2">Promemoria, poi sollecito, sempre come bozza</span></li>
+<li class="bx-s3"><span class="bx-ic"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"></path><path d="M14 3v4h4"></path><path d="M9.5 14l2 2 3.5-3.5"></path></svg></span><b><span data-i18n="bx.ergebnis">Risultato</span></b><span data-i18n="bx.schlosserei-metallbau.s3">Pagamento dall'e-banking abbinato</span></li>
+</ol>
+<a class="btn-p bx-knopf" href="/it/branchen/schlosserei-metallbau/#ba-mahnwesen"><span data-i18n="bx.knopf">Vedere il processo per il vostro settore</span> <svg width="14" height="14" viewbox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></a>
+</div>
+<figure class="bx-vorschau bx-art-beleg">
+<div class="bx-dok">
+<p class="bx-dok-kopf"><span class="bx-dok-ic"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"></path><path d="M9 8h6M9 12h6"></path></svg></span><b data-i18n="bx.schlosserei-metallbau.v">Fattura 2027-064</b><span class="bx-status"><span class="bx-st1"><span data-i18n="bx.entwurf">Bozza</span></span><span class="bx-st2"><svg width="12" height="12" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"></path></svg> <span data-i18n="bx.frei">Approvato da voi</span></span></span></p>
+<dl>
+<div class="bx-z bx-z1"><dt><span data-i18n="bx.schlosserei-metallbau.z1l">Muster SA</span></dt><dd><span data-i18n="bx.schlosserei-metallbau.z1w">ringhiera delle scale</span></dd></div>
+<div class="bx-z bx-z2"><dt><span data-i18n="bx.schlosserei-metallbau.z2l">Importo</span></dt><dd><span data-i18n="bx.schlosserei-metallbau.z2w">CHF 6 150.00</span></dd></div>
+<div class="bx-z bx-z3"><dt><span data-i18n="bx.schlosserei-metallbau.z3l">Promemoria</span></dt><dd><span data-i18n="bx.schlosserei-metallbau.z3w">approvato il 12° giorno</span></dd></div>
+</dl>
+</div>
+<figcaption><span data-i18n="bx.bsp">Esempio con dati inventati</span></figcaption>
+</figure>
+</article>
+<article class="bx-karte" id="bx-schreinerei-holzbau" data-b="schreinerei-holzbau">
+<div class="bx-text">
+<p class="bx-branche"><span data-i18n="bx.schreinerei-holzbau.name">Falegnameria e costruzioni in legno</span></p>
+<h3><span data-i18n="bx.schreinerei-holzbau.titel">Pagamento abbinato, solleciti fermati: fatture aperte sotto controllo</span></h3>
+<ol class="bx-fluss">
+<li class="bx-s1"><span class="bx-ic"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13h5l1.5 3h5L16 13h5"></path><path d="M5 6h14l2 7v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5z"></path></svg></span><b><span data-i18n="bx.eingang">Entrata</span></b><span data-i18n="bx.schreinerei-holzbau.s1">Fattura QR dal vostro software</span></li>
+<li class="bx-s2"><span class="bx-ic"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1L7 17M17 7l2.1-2.1"></path></svg></span><b><span data-i18n="bx.verarbeitung">Elaborazione</span></b><span data-i18n="bx.schreinerei-holzbau.s2">Promemoria, poi sollecito, sempre come bozza</span></li>
+<li class="bx-s3"><span class="bx-ic"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"></path><path d="M14 3v4h4"></path><path d="M9.5 14l2 2 3.5-3.5"></path></svg></span><b><span data-i18n="bx.ergebnis">Risultato</span></b><span data-i18n="bx.schreinerei-holzbau.s3">Pagamento dall'e-banking abbinato</span></li>
+</ol>
+<a class="btn-p bx-knopf" href="/it/branchen/schreinerei-holzbau/#ba-mahnwesen"><span data-i18n="bx.knopf">Vedere il processo per il vostro settore</span> <svg width="14" height="14" viewbox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></a>
+</div>
+<figure class="bx-vorschau bx-art-beleg">
+<div class="bx-dok">
+<p class="bx-dok-kopf"><span class="bx-dok-ic"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"></path><path d="M9 8h6M9 12h6"></path></svg></span><b data-i18n="bx.schreinerei-holzbau.v">Fattura 2026-231</b><span class="bx-status"><span class="bx-st1"><span data-i18n="bx.entwurf">Bozza</span></span><span class="bx-st2"><svg width="12" height="12" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"></path></svg> <span data-i18n="bx.frei">Approvato da voi</span></span></span></p>
+<dl>
+<div class="bx-z bx-z1"><dt><span data-i18n="bx.schreinerei-holzbau.z1l">Esempio SA</span></dt><dd><span data-i18n="bx.schreinerei-holzbau.z1w">frontali cucina in rovere</span></dd></div>
+<div class="bx-z bx-z2"><dt><span data-i18n="bx.schreinerei-holzbau.z2l">Importo</span></dt><dd><span data-i18n="bx.schreinerei-holzbau.z2w">CHF 6 800</span></dd></div>
+<div class="bx-z bx-z3"><dt><span data-i18n="bx.schreinerei-holzbau.z3l">Pagamento</span></dt><dd><span data-i18n="bx.schreinerei-holzbau.z3w">abbinato venerdì</span></dd></div>
+</dl>
+</div>
+<figcaption><span data-i18n="bx.bsp">Esempio con dati inventati</span></figcaption>
+</figure>
+</article>
+<article class="bx-karte" id="bx-umzug-reinigung" data-b="umzug-reinigung">
+<div class="bx-text">
+<p class="bx-branche"><span data-i18n="bx.umzug-reinigung.name">Traslochi e pulizie</span></p>
+<h3><span data-i18n="bx.umzug-reinigung.titel">Sopralluogo prenotato: risposta alla richiesta di trasloco</span></h3>
+<ol class="bx-fluss">
+<li class="bx-s1"><span class="bx-ic"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13h5l1.5 3h5L16 13h5"></path><path d="M5 6h14l2 7v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5z"></path></svg></span><b><span data-i18n="bx.eingang">Entrata</span></b><span data-i18n="bx.umzug-reinigung.s1">Richieste da modulo ed e-mail in un posto</span></li>
+<li class="bx-s2"><span class="bx-ic"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1L7 17M17 7l2.1-2.1"></path></svg></span><b><span data-i18n="bx.verarbeitung">Elaborazione</span></b><span data-i18n="bx.umzug-reinigung.s2">Bozza di risposta con domande e date libere</span></li>
+<li class="bx-s3"><span class="bx-ic"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"></path><path d="M14 3v4h4"></path><path d="M9.5 14l2 2 3.5-3.5"></path></svg></span><b><span data-i18n="bx.ergebnis">Risultato</span></b><span data-i18n="bx.umzug-reinigung.s3">Il cliente prenota da solo il sopralluogo</span></li>
+</ol>
+<a class="btn-p bx-knopf" href="/it/branchen/umzug-reinigung/#ba-anfragen"><span data-i18n="bx.knopf">Vedere il processo per il vostro settore</span> <svg width="14" height="14" viewbox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></a>
+</div>
+<figure class="bx-vorschau bx-art-mail">
+<div class="bx-dok">
+<p class="bx-dok-kopf"><span class="bx-dok-ic"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="m3 7 9 6 9-6"></path></svg></span><b data-i18n="bx.umzug-reinigung.v">Risposta trasloco</b><span class="bx-status"><span class="bx-st1"><span data-i18n="bx.entwurf">Bozza</span></span><span class="bx-st2"><svg width="12" height="12" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"></path></svg> <span data-i18n="bx.frei">Approvato da voi</span></span></span></p>
+<dl>
+<div class="bx-z bx-z1"><dt><span data-i18n="bx.umzug-reinigung.z1l">Da</span></dt><dd><span data-i18n="bx.umzug-reinigung.z1w">Andrea Muster</span></dd></div>
+<div class="bx-z bx-z2"><dt><span data-i18n="bx.umzug-reinigung.z2l">Bozza pronta</span></dt><dd><span data-i18n="bx.umzug-reinigung.z2w">ore 19.15</span></dd></div>
+<div class="bx-z bx-z3"><dt><span data-i18n="bx.umzug-reinigung.z3l">Sopralluogo</span></dt><dd><span data-i18n="bx.umzug-reinigung.z3w">giovedì, ore 17.30</span></dd></div>
+</dl>
+</div>
+<figcaption><span data-i18n="bx.bsp">Esempio con dati inventati</span></figcaption>
+</figure>
+</article>
+<article class="bx-karte" id="bx-vereine" data-b="vereine">
+<div class="bx-text">
+<p class="bx-branche"><span data-i18n="bx.vereine.name">Associazioni</span></p>
+<h3><span data-i18n="bx.vereine.titel">Quote abbinate, promemoria pronti come bozza</span></h3>
+<ol class="bx-fluss">
+<li class="bx-s1"><span class="bx-ic"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13h5l1.5 3h5L16 13h5"></path><path d="M5 6h14l2 7v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5z"></path></svg></span><b><span data-i18n="bx.eingang">Entrata</span></b><span data-i18n="bx.vereine.s1">Elenco soci in CSV, per esempio Excel</span></li>
+<li class="bx-s2"><span class="bx-ic"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1L7 17M17 7l2.1-2.1"></path></svg></span><b><span data-i18n="bx.verarbeitung">Elaborazione</span></b><span data-i18n="bx.vereine.s2">Fatture QR, abbinamento con il file bancario</span></li>
+<li class="bx-s3"><span class="bx-ic"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"></path><path d="M14 3v4h4"></path><path d="M9.5 14l2 2 3.5-3.5"></path></svg></span><b><span data-i18n="bx.ergebnis">Risultato</span></b><span data-i18n="bx.vereine.s3">Promemoria come bozza, le quote pagate escono</span></li>
+</ol>
+<a class="btn-p bx-knopf" href="/it/branchen/vereine/#ba-mahnwesen"><span data-i18n="bx.knopf">Vedere il processo per il vostro settore</span> <svg width="14" height="14" viewbox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></a>
+</div>
+<figure class="bx-vorschau bx-art-liste">
+<div class="bx-dok">
+<p class="bx-dok-kopf"><span class="bx-dok-ic"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"></path><path d="M4.5 6h.01M4.5 12h.01M4.5 18h.01"></path></svg></span><b data-i18n="bx.vereine.v">Quote società di ginnastica</b><span class="bx-status"><span class="bx-st1"><span data-i18n="bx.entwurf">Bozza</span></span><span class="bx-st2"><svg width="12" height="12" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"></path></svg> <span data-i18n="bx.frei">Approvato da voi</span></span></span></p>
+<dl>
+<div class="bx-z bx-z1"><dt><span data-i18n="bx.vereine.z1l">Soci</span></dt><dd><span data-i18n="bx.vereine.z1w">140</span></dd></div>
+<div class="bx-z bx-z2"><dt><span data-i18n="bx.vereine.z2l">Aperte dopo il termine</span></dt><dd><span data-i18n="bx.vereine.z2w">22</span></dd></div>
+<div class="bx-z bx-z3"><dt><span data-i18n="bx.vereine.z3l">Pagamenti abbinati</span></dt><dd><span data-i18n="bx.vereine.z3w">19</span></dd></div>
+</dl>
+</div>
+<figcaption><span data-i18n="bx.bsp">Esempio con dati inventati</span></figcaption>
+</figure>
+</article>
+<article class="bx-karte" id="bx-zahnarztpraxen" data-b="zahnarztpraxen">
+<div class="bx-text">
+<p class="bx-branche"><span data-i18n="bx.zahnarztpraxen.name">Studi dentistici</span></p>
+<h3><span data-i18n="bx.zahnarztpraxen.titel">Appuntamento confermato: risposta in bozza, orario fissato dall'assistente</span></h3>
+<ol class="bx-fluss">
+<li class="bx-s1"><span class="bx-ic"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13h5l1.5 3h5L16 13h5"></path><path d="M5 6h14l2 7v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5z"></path></svg></span><b><span data-i18n="bx.eingang">Entrata</span></b><span data-i18n="bx.zahnarztpraxen.s1">Richieste da modulo ed e-mail dello studio</span></li>
+<li class="bx-s2"><span class="bx-ic"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1L7 17M17 7l2.1-2.1"></path></svg></span><b><span data-i18n="bx.verarbeitung">Elaborazione</span></b><span data-i18n="bx.zahnarztpraxen.s2">Bozza di conferma con i dati dello studio</span></li>
+<li class="bx-s3"><span class="bx-ic"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"></path><path d="M14 3v4h4"></path><path d="M9.5 14l2 2 3.5-3.5"></path></svg></span><b><span data-i18n="bx.ergebnis">Risultato</span></b><span data-i18n="bx.zahnarztpraxen.s3">Confermato, altrimenti è pronto un sollecito</span></li>
+</ol>
+<a class="btn-p bx-knopf" href="/it/branchen/zahnarztpraxen/#ba-terminanfrage"><span data-i18n="bx.knopf">Vedere il processo per il vostro settore</span> <svg width="14" height="14" viewbox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></a>
+</div>
+<figure class="bx-vorschau bx-art-mail">
+<div class="bx-dok">
+<p class="bx-dok-kopf"><span class="bx-dok-ic"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="m3 7 9 6 9-6"></path></svg></span><b data-i18n="bx.zahnarztpraxen.v">Conferma appuntamento</b><span class="bx-status"><span class="bx-st1"><span data-i18n="bx.entwurf">Bozza</span></span><span class="bx-st2"><svg width="12" height="12" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"></path></svg> <span data-i18n="bx.frei">Approvato da voi</span></span></span></p>
+<dl>
+<div class="bx-z bx-z1"><dt><span data-i18n="bx.zahnarztpraxen.z1l">Paziente</span></dt><dd><span data-i18n="bx.zahnarztpraxen.z1w">signora Esempio</span></dd></div>
+<div class="bx-z bx-z2"><dt><span data-i18n="bx.zahnarztpraxen.z2l">Trattamento</span></dt><dd><span data-i18n="bx.zahnarztpraxen.z2w">igiene dentale</span></dd></div>
+<div class="bx-z bx-z3"><dt><span data-i18n="bx.zahnarztpraxen.z3l">Appuntamento</span></dt><dd><span data-i18n="bx.zahnarztpraxen.z3w">giovedì, ore 14.00</span></dd></div>
+</dl>
+</div>
+<figcaption><span data-i18n="bx.bsp">Esempio con dati inventati</span></figcaption>
+</figure>
+</article>
+</div>
+<div class="bx-unten">
+<a class="bx-alle" href="/branchen/"><span data-i18n="bx.alle">Vedere tutti i settori</span> <svg width="14" height="14" viewbox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></a>
+<a class="bx-fehlt" href="#gespraech"><span data-i18n="bx.fehlt">Manca il vostro settore? Fissare un colloquio</span></a>
+</div>
+<p class="bx-mehrlinks"><span data-i18n="bx.mehrlinks">Approfondire:</span> <a href="/unternehmen/#branchen" data-i18n="s.br.unternehmen">I migliori processi per settore</a> · <a href="/automatisierung/" data-i18n="s.br.ki">Automazione per PMI</a> · <a href="/preise/" data-i18n="s.br.preise">Prezzi</a></p>
+</div>
+<script src="/assets/branchen-start.js?v=4e8ab4a89c" defer=""></script>
 <!-- auto:unternehmen:ende -->
 </section>
 <section id="vertrauen" class="sg-vertrauen">
@@ -419,7 +1041,7 @@ document.addEventListener('keydown', function(e){
     if(!warten){
       warten = [];
       var s = document.createElement('script');
-      s.src = '/assets/start-sprachen.js?v=28fb07a8ac';
+      s.src = '/assets/start-sprachen.js?v=d11ab9629e';
       s.onload = function(){ warten.forEach(function(f){ f(); }); };
       s.onerror = fertigGeladen;
       document.head.appendChild(s);
