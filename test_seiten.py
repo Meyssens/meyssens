@@ -762,6 +762,14 @@ for muss in ('<a class="bx-alle" href="/branchen/">', '<a class="bx-fehlt" href=
              'href="/automatisierung/"', 'href="/preise/"'):
     if muss not in s_text:
         fehler.append("/: im Branchen-Abschnitt fehlt %s" % muss)
+# Startseite «So läuft es ab» (10.12.2026): vier Schritte mit Vorschaubild, Streifen mit Preisseite, zwei Knöpfe; Inhalt als Text im HTML
+sx = s_text[s_text.find('<div class="sx" data-sx>'):s_text.find('<script src="/assets/ablauf-start.js')]
+if len(re.findall(r'<li class="sx-schritt" data-sx-nr="\d">', sx)) != 4 or sx.count('<figure class="sx-bild') != 4:
+    fehler.append("/: «So läuft es ab» hat nicht vier Schritte mit je einem Vorschaubild")
+for muss in ('<a href="/konfigurator/" class="btn-p">', '<a href="#gespraech" class="btn-s">', '<a href="/preise/">',
+             "per Mail, Video oder Telefon", "Monatlich kündbar", "12 Monate zum Preis von 10", "Abrechnungsjahres", "Freigeben"):
+    if muss not in sx:
+        fehler.append("/: in «So läuft es ab» fehlt %s" % muss)
 u_karten = re.findall(KARTE_BA, seiten["/unternehmen/"][0])
 if len(u_karten) != 8 or len(set(u_karten)) != 8:
     fehler.append("/unternehmen/: nicht genau acht verschiedene Karten mit den besten Abläufen je Branche")
@@ -1028,6 +1036,16 @@ for url, text in alle:
     teil = body[body.find("<main"):body.find("</main>")] if "<main" in body else body
     # Beispiele mit erfundenen Daten (Abläufe, Geräte, Beispielrechnungen) zählen nicht als Preisangabe
     teil = re.sub(r'<(figure|article) class="(?:bn-ablauf|bn-fluss|pk-ablauf|geraet|abl-|pf-item)[^"]*".*?</\1>', " ", teil, flags=re.S)
+    # Startseite «So läuft es ab»: Konfigurator-Beispiel nachrechnen (Positionen aus dem Katalog, Bündelrabatt, Rundung auf 5 Rappen
+    # wie assets/preis.js), danach aus der Betragsprüfung nehmen
+    for fig in re.findall(r'<figure class="sx-bild sx-bild2">.*?</figure>', teil, flags=re.S):
+        rp = [int(re.sub(r"\D", "", a)) * 100 + int(b or 0) for a, b in re.findall(r"CHF ([\d']+)(?:\.(\d\d))?", fig)]
+        pos, rab, tot = rp[:-2], rp[-2], rp[-1]
+        proz = max([r["prozent"] for r in KT.KAT["buendel_rabatt"] if len(pos) >= r["ab_bausteine"]] or [0])
+        soll = int((sum(pos) - sum(pos) * proz / 100 + 2.5) // 5 * 5)
+        if len(pos) < 2 or any(x not in KT.betraege() for x in pos) or tot != soll or rab != sum(pos) - soll:
+            fehler.append("%s: Konfigurator-Beispiel rechnet nicht mit dem Katalog (%s)" % (url, rp))
+    teil = re.sub(r'<figure class="sx-bild sx-bild2">.*?</figure>', " ", teil, flags=re.S)
     # Langtext «Hintergrund» der Branchenseiten = Ratgeber-Fakten; FAQ ohne Preisfrage = Gesetzes- und Praxisfakten
     teil = re.sub(r'<section id="hintergrund".*?</section>', " ", teil, flags=re.S)
     # Rechner «Was kostet Sie das heute?»: Stunden × Stundensatz der Leserin ist kein Preis von uns (Paketpreis bleibt geprüft)

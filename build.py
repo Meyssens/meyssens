@@ -754,6 +754,107 @@ def startseite_branchen(root):
     return html_teil, tx["lead"]["de"], js
 
 
+SX_SYMBOL = {  # Kopf der Vorschaubilder je Schritt
+    1: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
+    2: '<path d="M4 6h10M4 12h10M4 18h10"/><path d="m16 5.5 1.5 1.5 3-3M16 11.5l1.5 1.5 3-3"/>',
+    3: '<circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/>',
+    4: '<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><path d="M10 12h5M10 16h5"/>',
+}
+
+
+def startseite_ablauf(root):
+    # Abschnitt «So läuft es ab» der Startseite (Lionel 10.12.2026): vier Schritte auf einer Zeitlinie, die sich beim Scrollen
+    # blau füllt; je Schritt ein kleines Vorschaubild. Texte: start_ablauf.json. Konfigurator-Bild: Namen aus branchen_neu,
+    # Preise und Bündelrabatt aus assets/katalog.json, gerechnet wie assets/preis.js (Rundung auf 5 Rappen).
+    d = json.loads((root / "start_ablauf.json").read_text(encoding="utf-8"))
+    sprachen = ("de", "fr", "it", "en")
+    tx = {k: {l: d["texte"][l][k] for l in sprachen} for k in d["texte"]["de"]}
+    for l in sprachen:
+        if set(d["texte"][l]) != set(d["texte"]["de"]):
+            raise SystemExit("start_ablauf.json: Schlüssel in %s stimmen nicht mit de überein" % l)
+    werte = {}
+
+    def w(key, je, tag="span", attr=""):
+        werte[key] = je
+        return '<%s%s data-i18n="%s">%s</%s>' % (tag, attr, key, html.escape(je["de"]), tag)
+
+    def k(x, tag="span", attr=""):
+        return w("sx.%s" % x, tx[x], tag, attr)
+
+    def fest(je):  # gleicher Text in allen Sprachen (Beträge), ohne Schlüssel
+        return html.escape(je)
+
+    # Konfigurator-Beispiel: kleinste Staffel je Baustein, Bündelrabatt aus dem Katalog
+    bn = BN.lade(root)["branchen"]
+    pos = []
+    for bid, slug in d["bausteine"]:
+        b = KT.baustein(bid)
+        if KT.bald(bid):
+            raise SystemExit("start_ablauf.json: Baustein %s ist nicht verfügbar" % bid)
+        if bn[slug]["paket"] != bid:
+            raise SystemExit("start_ablauf.json: %s hat nicht das Paket %s" % (slug, bid))
+        pos.append((bid, bn[slug]["paket_name"], b["staffeln"][0]["preis_monat_rappen"]))
+    zw = sum(p for _, _, p in pos)
+    proz = 0
+    for r in sorted(KT.KAT["buendel_rabatt"], key=lambda r: r["ab_bausteine"]):
+        if len(pos) >= r["ab_bausteine"]:
+            proz = r["prozent"]
+    runde5 = lambda r: int((r + 2.5) // 5 * 5)
+    total = runde5(zw - zw * proz / 100)
+    rabatt = {l: tx["k_rabatt"][l] % {"p": proz} for l in sprachen}
+    haken = BX_HAKEN
+    zeilen_k = "".join(
+        '            <li class="sx-z sx-z%d sx-wahl"><span class="sx-box">%s</span>%s<b>%s</b></li>\n'
+        % (i, haken, w("sx.k.%s" % bid, name), fest(KT.chf(p))) for i, (bid, name, p) in enumerate(pos, 1))
+    zeilen_k += ('            <li class="sx-z sx-z3 sx-rabatt">%s<b>− %s</b></li>\n'
+                 '            <li class="sx-z sx-z4 sx-summe">%s<b>%s</b></li>\n'
+                 % (w("sx.k_rabatt", rabatt), fest(KT.chf(zw - total)), k("k_summe"), fest(KT.chf(total))))
+
+    def bild(nr, inhalt, unten="bsp"):
+        return ('        <figure class="sx-bild sx-bild%d">\n          <div class="sx-dok">\n'
+                '            <p class="sx-dok-kopf"><span class="sx-dok-ic">%s</span>%s</p>\n%s          </div>\n'
+                '          <figcaption>%s</figcaption>\n        </figure>\n'
+                % (nr, bx_svg(SX_SYMBOL[nr], 15), k({1: "m_kopf", 2: "k_kopf", 3: "s3", 4: "f_kopf"}[nr], "b"), inhalt, k(unten)))
+
+    inhalt = {
+        1: ('            <dl class="sx-kopfzeilen"><div class="sx-z sx-z1"><dt>%s</dt><dd>%s</dd></div>'
+            '<div class="sx-z sx-z2"><dt>%s</dt><dd>%s</dd></div></dl>\n'
+            '            <p class="sx-z sx-z3 sx-nachricht">%s</p>\n'
+            % (k("m_von"), k("m_von_w"), k("m_betreff"), k("m_betreff_w"), k("m_text"))),
+        2: '            <ul class="sx-konf">\n%s            </ul>\n' % zeilen_k,
+        3: ('            <div class="sx-optionen"><p class="sx-z sx-z1 sx-opt">%s</p><span class="sx-oder">%s</span>'
+            '<p class="sx-z sx-z2 sx-opt">%s</p></div>\n' % (k("e_a"), k("e_oder"), k("e_b"))),
+        4: ('            <dl class="sx-kopfzeilen"><div class="sx-z sx-z1"><dt>%s</dt><dd>%s</dd></div>'
+            '<div class="sx-z sx-z2"><dt>%s</dt><dd>%s</dd></div></dl>\n'
+            '            <p class="sx-z sx-z3 sx-striche" aria-hidden="true"><i></i><i></i><i></i></p>\n'
+            '            <p class="sx-z sx-z4 sx-freigabe"><span class="sx-fg-knopf">%s</span>'
+            '<span class="sx-fg-frei">%s %s</span></p>\n'
+            % (k("f_an"), k("f_an_w"), k("f_re"), k("f_re_w"), k("f_knopf"), haken, w("sx.f_frei", tx["f_frei"]))),
+    }
+    schritte = "".join(
+        '      <li class="sx-schritt" data-sx-nr="%d">\n'
+        '        <span class="sx-nr" aria-hidden="true">%d</span>\n'
+        '        <h3>%s</h3>\n'
+        '        %s\n%s      </li>\n'
+        % (nr, nr, k("s%d" % nr), k("t%d" % nr, "p", ' class="sx-text"'), bild(nr, inhalt[nr], "bsp_kurz" if nr in (2, 3) else "bsp"))
+        for nr in (1, 2, 3, 4))
+    punkte = "".join('        <li>%s%s</li>\n' % (haken, k("p%d" % i)) for i in (1, 2, 3))
+    html_teil = (
+        '  <div class="sx" data-sx>\n'
+        '    <div class="sx-zeit">\n      <span class="sx-spur" aria-hidden="true"><i></i></span>\n'
+        '      <ol class="sx-linie" aria-label="%s" data-i18n-aria="sx.liste">\n%s      </ol>\n    </div>\n'
+        '    <div class="sx-streifen r">\n      <ul class="sx-punkte">\n%s      </ul>\n'
+        '      <p class="sx-preise">%s <a href="/preise/">%s %s</a></p>\n    </div>\n'
+        '    <div class="sx-knoepfe r">\n'
+        '      <a href="/konfigurator/" class="btn-p">%s %s</a>\n'
+        '      <a href="#gespraech" class="btn-s"><span data-i18n="s.gespraech">Gespräch vereinbaren</span></a>\n'
+        '    </div>\n  </div>\n<script src="/assets/ablauf-start.js" defer></script>'
+        % (html.escape(tx["liste"]["de"]), schritte, punkte, k("preise"), k("preise_link"), PFEIL, k("knopf"), PFEIL))
+    werte["sx.liste"] = tx["liste"]
+    js = {l: "\n".join("    %s: %s," % (json.dumps(kk), json.dumps(v[l], ensure_ascii=False)) for kk, v in werte.items()) for l in ("fr", "it", "en")}
+    return html_teil, js
+
+
 START_BEISPIEL = "malerei-gipserei"  # Startseite (seit 08.12.2026 Mahnwesen statt TWINT, E-70): Beispiel für Unternehmen (Mini-Beispiel aus ablaeufe.json "branchen")
 
 
@@ -3929,7 +4030,9 @@ def main():
     neu = setze_auto(neu, "branchen-lead", '    <p class="s-lead" data-i18n="bx.lead">%s</p>' % html.escape(bx_lead))
     neu = setze_auto(neu, "beispiel", start_beispiel(ablaeufe))
     held_s, preis_s, angebot_s, kasten_s, js_s = kurz_start()
-    js_s = {l: js_s[l] + "\n" + bx_js[l] for l in js_s}
+    sx_html, sx_js = startseite_ablauf(ROOT)
+    neu = setze_auto(neu, "ablauf", sx_html)
+    js_s = {l: js_s[l] + "\n" + bx_js[l] + "\n" + sx_js[l] for l in js_s}
     neu = setze_auto(neu, "kurz-held", held_s)
     neu = setze_auto(neu, "kurz-preis", preis_s)
     neu = setze_auto(neu, "kurz-angebot", angebot_s)

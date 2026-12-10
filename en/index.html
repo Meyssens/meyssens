@@ -5,7 +5,7 @@
 <script>/* Sprachseiten (sprachseiten.py) */window.MS_SPRACHEN={"de": "/", "fr": "/fr/", "it": "/it/", "en": "/en/"};(function(){var c="en",m=window.MS_SPRACHEN;try{var l=localStorage.getItem("meyssens_lang");if(c==="de"&&l&&l!=="de"&&m[l]){location.replace(m[l]+location.search+location.hash);return}if(c!=="de")localStorage.setItem("meyssens_lang",c)}catch(e){}document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest(".lang-btn");if(!b)return;var z=b.getAttribute("data-lang");if(!m[z])return;e.preventDefault();e.stopImmediatePropagation();try{localStorage.setItem("meyssens_lang",z)}catch(x){}if(z!==c){try{window.umami&&umami.track("sprache-wechseln",{sprache:z})}catch(x){}location.href=m[z]+location.hash}},true)})();</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<script>/* Gespeicherte Sprache FR/IT/EN: Inhalt bis zur Übersetzung verbergen (kein Layoutsprung) und Übersetzungen sofort vorladen */try{var l=localStorage.getItem('meyssens_lang');if(l==='fr'||l==='it'||l==='en'){document.documentElement.classList.add('sprache-laedt');var p=document.createElement('link');p.rel='preload';p.as='script';p.href='/assets/start-sprachen.js?v=d11ab9629e';document.head.appendChild(p)}}catch(e){}</script>
+<script>/* Gespeicherte Sprache FR/IT/EN: Inhalt bis zur Übersetzung verbergen (kein Layoutsprung) und Übersetzungen sofort vorladen */try{var l=localStorage.getItem('meyssens_lang');if(l==='fr'||l==='it'||l==='en'){document.documentElement.classList.add('sprache-laedt');var p=document.createElement('link');p.rel='preload';p.as='script';p.href='/assets/start-sprachen.js?v=5a27c23b39';document.head.appendChild(p)}}catch(e){}</script>
 <title>Digital solutions for municipalities and businesses, Switzerland</title>
 <meta name="description" content="A participation platform for municipalities, automation of routine work for businesses. From a single provider.">
 <meta property="og:title" content="Digital solutions for municipalities and businesses, Switzerland">
@@ -45,7 +45,7 @@
 <link rel="preload" href="/assets/schriften/inter-latin.woff2" as="font" type="font/woff2" crossorigin="">
 <link rel="stylesheet" href="/assets/site.css?v=1879708b63">
 <!-- head:ende -->
-<link rel="stylesheet" href="/assets/stil.css?v=e0d36ac490">
+<link rel="stylesheet" href="/assets/stil.css?v=c66665023b">
 <link rel="stylesheet" href="/assets/ablaeufe.css?v=d22c8253de">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://meyssens.ch/#org", "name": "Meyssens", "url": "https://meyssens.ch/", "logo": "https://meyssens.ch/logo.png", "email": "info@meyssens.ch", "address": {"@type": "PostalAddress", "addressLocality": "Gelterkinden", "addressRegion": "BL", "addressCountry": "CH"}}, {"@type": "WebSite", "@id": "https://meyssens.ch/#website", "name": "Meyssens", "url": "https://meyssens.ch/", "inLanguage": "de-CH", "publisher": {"@id": "https://meyssens.ch/#org"}}, {"@type": "WebPage", "@id": "https://meyssens.ch/en/", "url": "https://meyssens.ch/en/", "name": "Digital solutions for municipalities and businesses, Switzerland", "inLanguage": "en", "isPartOf": {"@id": "https://meyssens.ch/#website"}, "translationOfWork": {"@id": "https://meyssens.ch/"}}]}</script>
 <!-- statistik --><script src="/assets/statistik.js?v=f8d27d9a91" defer=""></script><script defer="" src="https://stats.meyssens.ch/script.js" data-website-id="e69aec4e-b2ad-44fa-8d90-60411696ad18" data-domains="meyssens.ch" data-do-not-track="true"></script><!-- /statistik -->
@@ -193,11 +193,84 @@
 <span class="s-label" data-i18n="s.ablauf.label">Process</span>
 <h2 data-i18n="s.ablauf.titel">How it works</h2>
 </div>
-<ol class="sg-schritte st-schritte" data-anim="schritte">
-<li class="sg-schritt"><span class="st-ic" aria-hidden="true"><svg width="22" height="22" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"></path><path d="M8 9.5h8M8 12.5h5"></path></svg></span><h3><span class="st-nr">1</span> <span data-i18n="s.schritt1.titel">Conversation</span></h3><p data-i18n="s.schritt1.text">You describe what you need by e-mail, video or phone.</p></li>
-<li class="sg-schritt"><span class="st-ic" aria-hidden="true"><svg width="22" height="22" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"></path><path d="M15 3v4h4M9 12h7M9 16h4"></path></svg></span><h3><span class="st-nr">2</span> <span data-i18n="s.schritt2.titel">Monthly subscription</span></h3><p data-i18n="s.schritt2.text">You choose the building blocks on a monthly subscription; the monthly prices are published on the pricing page. Cancellable monthly, or pay yearly: 12 months for the price of 10. Municipalities pay an annual price by population, cancellable at the end of the current billing year.</p></li>
-<li class="sg-schritt"><span class="st-ic" aria-hidden="true"><svg width="22" height="22" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"></path></svg></span><h3><span class="st-nr">3</span> <span data-i18n="s.schritt3.titel">Implementation and operation</span></h3><p data-i18n="s.schritt3.text">You set things up yourself, guided step by step, or order “Setup by us” at a fixed price. We look after operation personally, from the first conversation.</p></li>
+<!-- auto:ablauf:start -->
+<div class="sx" data-sx="">
+<div class="sx-zeit">
+<span class="sx-spur" aria-hidden="true"><i></i></span>
+<ol class="sx-linie" aria-label="How it works, in four steps" data-i18n-aria="sx.liste">
+<li class="sx-schritt" data-sx-nr="1">
+<span class="sx-nr" aria-hidden="true">1</span>
+<h3><span data-i18n="sx.s1">Conversation</span></h3>
+<p class="sx-text" data-i18n="sx.t1">You describe what you need by e-mail, video or phone, by appointment.</p>
+<figure class="sx-bild sx-bild1">
+<div class="sx-dok">
+<p class="sx-dok-kopf"><span class="sx-dok-ic"><svg width="15" height="15" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="m3 7 9 6 9-6"></path></svg></span><b data-i18n="sx.m_kopf">Message</b></p>
+<dl class="sx-kopfzeilen"><div class="sx-z sx-z1"><dt><span data-i18n="sx.m_von">From</span></dt><dd><span data-i18n="sx.m_von_w">Example Ltd</span></dd></div><div class="sx-z sx-z2"><dt><span data-i18n="sx.m_betreff">Subject</span></dt><dd><span data-i18n="sx.m_betreff_w">Open invoices</span></dd></div></dl>
+<p class="sx-z sx-z3 sx-nachricht"><span data-i18n="sx.m_text">Hello, we chase open invoices by hand. Could we talk about it?</span></p>
+</div>
+<figcaption><span data-i18n="sx.bsp">Example with fictitious data</span></figcaption>
+</figure>
+</li>
+<li class="sx-schritt" data-sx-nr="2">
+<span class="sx-nr" aria-hidden="true">2</span>
+<h3><span data-i18n="sx.s2">Choose building blocks</span></h3>
+<p class="sx-text" data-i18n="sx.t2">You put together the building blocks on a monthly subscription and see the monthly total.</p>
+<figure class="sx-bild sx-bild2">
+<div class="sx-dok">
+<p class="sx-dok-kopf"><span class="sx-dok-ic"><svg width="15" height="15" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h10M4 12h10M4 18h10"></path><path d="m16 5.5 1.5 1.5 3-3M16 11.5l1.5 1.5 3-3"></path></svg></span><b data-i18n="sx.k_kopf">Configurator</b></p>
+<ul class="sx-konf">
+<li class="sx-z sx-z1 sx-wahl"><span class="sx-box"><svg width="12" height="12" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"></path></svg></span><span data-i18n="sx.k.mahnwesen">Payment reminders</span><b>CHF 89</b></li>
+<li class="sx-z sx-z2 sx-wahl"><span class="sx-box"><svg width="12" height="12" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"></path></svg></span><span data-i18n="sx.k.wartung">Maintenance and service</span><b>CHF 89</b></li>
+<li class="sx-z sx-z3 sx-rabatt"><span data-i18n="sx.k_rabatt">Bundle discount 10 %</span><b>− CHF 17.80</b></li>
+<li class="sx-z sx-z4 sx-summe"><span data-i18n="sx.k_summe">Monthly total</span><b>CHF 160.20</b></li>
+</ul>
+</div>
+<figcaption><span data-i18n="sx.bsp_kurz">Example</span></figcaption>
+</figure>
+</li>
+<li class="sx-schritt" data-sx-nr="3">
+<span class="sx-nr" aria-hidden="true">3</span>
+<h3><span data-i18n="sx.s3">Setup</span></h3>
+<p class="sx-text" data-i18n="sx.t3">You set things up yourself, guided step by step, or order setup by us at a fixed price.</p>
+<figure class="sx-bild sx-bild3">
+<div class="sx-dok">
+<p class="sx-dok-kopf"><span class="sx-dok-ic"><svg width="15" height="15" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"></path></svg></span><b data-i18n="sx.s3">Setup</b></p>
+<div class="sx-optionen"><p class="sx-z sx-z1 sx-opt"><span data-i18n="sx.e_a">Set up yourself, step by step</span></p><span class="sx-oder"><span data-i18n="sx.e_oder">or</span></span><p class="sx-z sx-z2 sx-opt"><span data-i18n="sx.e_b">Setup by us at a fixed price</span></p></div>
+</div>
+<figcaption><span data-i18n="sx.bsp_kurz">Example</span></figcaption>
+</figure>
+</li>
+<li class="sx-schritt" data-sx-nr="4">
+<span class="sx-nr" aria-hidden="true">4</span>
+<h3><span data-i18n="sx.s4">Operation</span></h3>
+<p class="sx-text" data-i18n="sx.t4">Whatever leaves your business, you approve. We look after operation personally, from the first conversation.</p>
+<figure class="sx-bild sx-bild4">
+<div class="sx-dok">
+<p class="sx-dok-kopf"><span class="sx-dok-ic"><svg width="15" height="15" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"></path><path d="M14 3v4h4"></path><path d="M10 12h5M10 16h5"></path></svg></span><b data-i18n="sx.f_kopf">Draft: payment reminder</b></p>
+<dl class="sx-kopfzeilen"><div class="sx-z sx-z1"><dt><span data-i18n="sx.f_an">To</span></dt><dd><span data-i18n="sx.f_an_w">Example Ltd</span></dd></div><div class="sx-z sx-z2"><dt><span data-i18n="sx.f_re">Invoice</span></dt><dd><span data-i18n="sx.f_re_w">2027-041</span></dd></div></dl>
+<p class="sx-z sx-z3 sx-striche" aria-hidden="true"><i></i><i></i><i></i></p>
+<p class="sx-z sx-z4 sx-freigabe"><span class="sx-fg-knopf"><span data-i18n="sx.f_knopf">Approve</span></span><span class="sx-fg-frei"><svg width="12" height="12" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"></path></svg> <span data-i18n="sx.f_frei">Approved by you</span></span></p>
+</div>
+<figcaption><span data-i18n="sx.bsp">Example with fictitious data</span></figcaption>
+</figure>
+</li>
 </ol>
+</div>
+<div class="sx-streifen r">
+<ul class="sx-punkte">
+<li><svg width="12" height="12" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"></path></svg><span data-i18n="sx.p1">Cancellable monthly</span></li>
+<li><svg width="12" height="12" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"></path></svg><span data-i18n="sx.p2">Yearly: 12 months for the price of 10</span></li>
+<li><svg width="12" height="12" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"></path></svg><span data-i18n="sx.p3">Municipalities: annual price by population, cancellable at the end of the current billing year</span></li>
+</ul>
+<p class="sx-preise"><span data-i18n="sx.preise">The monthly prices are published on the pricing page.</span> <a href="/preise/"><span data-i18n="sx.preise_link">See prices</span> <svg width="14" height="14" viewbox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></a></p>
+</div>
+<div class="sx-knoepfe r">
+<a href="/konfigurator/" class="btn-p"><span data-i18n="sx.knopf">Put together your building blocks</span> <svg width="14" height="14" viewbox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></a>
+<a href="#gespraech" class="btn-s"><span data-i18n="s.gespraech">Book a call</span></a>
+</div>
+</div>
+<script src="/assets/ablauf-start.js?v=4d3c23feb8" defer=""></script>
+<!-- auto:ablauf:ende -->
 </section>
 <section id="beispiele">
 <div class="kopf-mitte r">
@@ -1041,7 +1114,7 @@ document.addEventListener('keydown', function(e){
     if(!warten){
       warten = [];
       var s = document.createElement('script');
-      s.src = '/assets/start-sprachen.js?v=d11ab9629e';
+      s.src = '/assets/start-sprachen.js?v=5a27c23b39';
       s.onload = function(){ warten.forEach(function(f){ f(); }); };
       s.onerror = fertigGeladen;
       document.head.appendChild(s);

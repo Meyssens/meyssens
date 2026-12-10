@@ -101,6 +101,16 @@ def pruefe_preise(seiten):
         body = t[t.find("<body"):]
         teil = body[body.find("<main"):body.find("</main>")] if "<main" in body else body
         teil = re.sub(r'<(figure|article) class="(?:bn-ablauf|bn-fluss|pk-ablauf|geraet|abl-|pf-item)[^"]*".*?</\1>', " ", teil, flags=re.S)
+        # Startseite «So läuft es ab»: Konfigurator-Beispiel nachrechnen (Positionen aus dem Katalog, Bündelrabatt, Rundung auf 5 Rappen
+        # wie assets/preis.js), danach aus der Betragsprüfung nehmen
+        for fig in re.findall(r'<figure class="sx-bild sx-bild2">.*?</figure>', teil, flags=re.S):
+            rp = [int(re.sub(r"\D", "", a)) * 100 + int(b or 0) for a, b in re.findall(r"CHF ([\d']+)(?:\.(\d\d))?", fig)]
+            pos, rab, tot = rp[:-2], rp[-2], rp[-1]
+            proz = max([r["prozent"] for r in KT.KAT["buendel_rabatt"] if len(pos) >= r["ab_bausteine"]] or [0])
+            soll = int((sum(pos) - sum(pos) * proz / 100 + 2.5) // 5 * 5)
+            if any(x not in betraege for x in pos) or tot != soll or rab != sum(pos) - soll:
+                befunde.append("%s: Konfigurator-Beispiel rechnet nicht mit dem Katalog (%s)" % (url, rp))
+        teil = re.sub(r'<figure class="sx-bild sx-bild2">.*?</figure>', " ", teil, flags=re.S)
         teil = re.sub(r'<section id="hintergrund".*?</section>|<strong data-r="heute">[^<]*</strong>', " ", teil, flags=re.S)
         teil = re.sub(r'<div class="(?:bn-frage|qa)">\s*<h3[^>]*>(?:(?!</h3>).)*</h3>.*?</div>',
                       lambda m: m.group(0) if re.search(r"kost|Preis|Abo|co[uû]t|prix|cost|price", m.group(0).split("</h3>")[0], re.I) else " ",

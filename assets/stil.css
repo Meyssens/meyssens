@@ -1792,3 +1792,89 @@ html:not(.js) [data-abstimmen],html:not(.js) [data-markieren]{display:none}
   .bx-st1,.bx-st2{justify-self:start}
   .bx-dok{padding:.9rem 1rem .8rem}
 }
+
+/* Startseite, Abschnitt «So läuft es ab» (Lionel 10.12.2026): vier Schritte auf einer Zeitlinie, die sich beim Scrollen blau füllt.
+   Grundzustand = Endzustand (ohne JavaScript und mit «prefers-reduced-motion» alles sofort sichtbar); .sx.js setzt den Startzustand. */
+.sx{max-width:1180px;margin:0 auto}
+.sx-zeit{position:relative;--sx-p:1}
+.sx.js .sx-zeit{--sx-p:0}
+.sx-spur{position:absolute;z-index:0;left:32px;top:30px;height:4px;width:calc((100% - 3.75rem) * .75 + 3.75rem);border-radius:4px;background:#dde3ec;overflow:hidden}
+.sx-spur i{display:block;width:100%;height:100%;background:var(--blue);transform-origin:left center;transform:scaleX(var(--sx-p));transition:transform .4s linear}
+.sx-linie{list-style:none;margin:0;padding:0;position:relative;z-index:1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:auto auto auto 1fr;column-gap:1.25rem}
+.sx-schritt{grid-row:span 4;display:grid;grid-template-rows:subgrid;min-width:0}
+.sx-nr{display:inline-flex;align-items:center;justify-content:center;width:64px;height:64px;border-radius:50%;background:var(--blue);color:#fff;
+  font-family:'Inter Titel','Inter Titel Ersatz',sans-serif;font-size:1.9rem;font-weight:800;letter-spacing:-.03em;line-height:1;
+  box-shadow:0 0 0 8px var(--grau);transition:background-color .5s var(--weich),color .5s var(--weich),box-shadow .5s var(--weich)}
+.sx-schritt h3{font-family:'Inter Titel','Inter Titel Ersatz',sans-serif;font-size:1.3rem;font-weight:800;letter-spacing:-.03em;line-height:1.2;color:var(--ink);margin:1.2rem 0 .45rem}
+.sx-text{font-size:.95rem;line-height:1.55;color:var(--ink2);margin:0 0 1.2rem}
+.sx-bild{margin:0;align-self:start;min-width:0}
+.sx-dok{background:#fff;border:1px solid rgba(4,9,17,.08);border-radius:16px;padding:.85rem .9rem .9rem;box-shadow:0 20px 40px -30px rgba(15,23,42,.45);font-size:.8rem;line-height:1.4;color:var(--ink);
+  transition:opacity .6s var(--weich),transform .6s var(--weich)}
+.sx-dok-kopf{display:flex;align-items:center;gap:.45rem;margin:0 0 .55rem;padding-bottom:.55rem;border-bottom:1px solid rgba(4,9,17,.07)}
+.sx-dok-kopf b{font-weight:600;color:var(--ink);min-width:0;overflow-wrap:break-word}
+.sx-dok-ic{display:inline-flex;color:var(--blue);flex:none}
+.sx-bild figcaption{font-size:.72rem;color:var(--ink3);margin:.5rem 0 0;text-align:center}
+.sx-kopfzeilen{margin:0}
+.sx-kopfzeilen .sx-z{display:flex;gap:.5rem;padding:.12rem 0}
+.sx-kopfzeilen dt{color:var(--ink3);min-width:3.6rem}
+.sx-kopfzeilen dd{margin:0;font-weight:500;min-width:0;overflow-wrap:break-word}
+.sx-nachricht{margin:.55rem 0 0;padding:.55rem .7rem;background:var(--blue-hell);border-radius:12px 12px 12px 3px;color:var(--ink)}
+.sx-konf{list-style:none;margin:0;padding:0}
+.sx-konf li{display:flex;align-items:center;gap:.5rem;padding:.38rem 0;border-bottom:1px dashed rgba(4,9,17,.09)}
+.sx-konf li b{margin-left:auto;font-weight:600;white-space:nowrap}
+.sx-box{display:inline-flex;align-items:center;justify-content:center;flex:none;width:17px;height:17px;border-radius:5px;background:var(--blue);color:#fff}
+.sx-rabatt{color:var(--ink2)}
+.sx-konf .sx-summe{border-bottom:0;margin-top:.35rem;padding:.45rem .6rem;border-radius:8px;background:var(--blue-hell);color:var(--blue-dunkel);font-weight:600}
+.sx-optionen{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:stretch;gap:.9rem}
+.sx-opt{margin:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:.7rem .45rem;border:1.5px solid rgba(0,84,209,.35);border-radius:10px;background:#f7faff;
+  font-size:.76rem;font-weight:500;line-height:1.35;color:var(--ink);overflow-wrap:break-word}
+.sx-oder{position:absolute;z-index:1;left:50%;top:50%;transform:translate(-50%,-50%);padding:.12rem .4rem;border-radius:999px;background:#fff;border:1px solid rgba(4,9,17,.1);font-size:.68rem;line-height:1.3;color:var(--ink3)}
+.sx-striche{display:grid;gap:.35rem;margin:.55rem 0 .65rem}
+.sx-striche i{display:block;height:6px;border-radius:4px;background:#e6ebf2}
+.sx-striche i:nth-child(2){width:86%}.sx-striche i:nth-child(3){width:58%}
+.sx-freigabe{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.45rem;margin:0}
+.sx-fg-knopf{display:inline-flex;align-items:center;padding:.4rem .95rem;border-radius:999px;background:var(--blue);color:#fff;font-weight:600}
+.sx-fg-frei{display:inline-flex;align-items:center;gap:.3rem;padding:.22rem .6rem;border-radius:999px;background:#e2f4e9;color:#0a5c32;font-size:.72rem;font-weight:600}
+.sx-streifen{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.75rem 2rem;margin:2.75rem 0 0;padding:1.1rem 1.5rem;background:#fff;border:1px solid var(--rand);border-radius:18px}
+.sx-punkte{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.5rem 1.5rem}
+.sx-punkte li{display:inline-flex;align-items:flex-start;gap:.45rem;font-size:.88rem;line-height:1.45;color:var(--ink2);max-width:100%}
+.sx-punkte svg{flex:none;margin-top:.22rem;color:var(--blue)}
+.sx-preise{margin:0;font-size:.88rem;color:var(--ink2)}
+.sx-preise a{color:var(--blue);font-weight:600;text-underline-offset:3px;white-space:nowrap}
+.sx-preise a svg{vertical-align:-1px}
+.sx-knoepfe{display:flex;flex-wrap:wrap;justify-content:center;gap:.75rem;margin:2rem 0 0}
+.stil.start .sx-knoepfe .btn-s{background:#fff;color:var(--blue);border:1.5px solid var(--blue);font-weight:500}
+/* Startzustand mit JavaScript: Zahl grau, Vorschaubild noch nicht da; .an lässt den Schritt aufleuchten */
+.sx.js .sx-schritt:not(.an) .sx-nr{background:#fff;color:var(--ink3);box-shadow:0 0 0 8px var(--grau),inset 0 0 0 2px #d3dae4}
+.sx.js .sx-schritt:not(.an) .sx-dok{opacity:0;transform:translateY(14px)}
+.sx.js .an .sx-nr{animation:sx-leucht 1.1s var(--weich)}
+.sx.js .an .sx-z{animation:sx-ein .5s var(--weich) both}
+.sx.js .an .sx-z1{animation-delay:.25s}.sx.js .an .sx-z2{animation-delay:.5s}.sx.js .an .sx-z3{animation-delay:.75s}.sx.js .an .sx-z4{animation-delay:1s}
+.sx.js .an .sx-wahl .sx-box{animation:sx-pop .4s var(--weich) both}
+.sx.js .an .sx-z1 .sx-box{animation-delay:.6s}.sx.js .an .sx-z2 .sx-box{animation-delay:.85s}
+.sx.js .an .sx-fg-knopf{animation:sx-druck .45s ease 1.55s both}
+.sx.js .an .sx-fg-frei{animation:sx-ein .45s var(--weich) 1.9s both}
+@keyframes sx-ein{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes sx-pop{from{transform:scale(.4);opacity:0}to{transform:none;opacity:1}}
+@keyframes sx-druck{0%,100%{transform:none}50%{transform:scale(.92)}}
+@keyframes sx-leucht{0%{box-shadow:0 0 0 8px var(--grau),0 0 0 8px rgba(0,84,209,.35)}100%{box-shadow:0 0 0 8px var(--grau),0 0 0 22px rgba(0,84,209,0)}}
+@media(prefers-reduced-motion:reduce){.sx-spur i,.sx-nr,.sx-dok{transition:none}.sx .sx-z,.sx .sx-box,.sx .sx-nr,.sx .sx-fg-knopf,.sx .sx-fg-frei{animation:none!important}}
+@media(max-width:1080px) and (min-width:900px){.sx-text{font-size:.9rem}.sx-schritt h3{font-size:1.15rem}}
+/* Handy und Tablet: untereinander, Linie links, gleiche Reihenfolge */
+@media(max-width:899px){
+  .sx{max-width:560px}
+  .sx-spur{left:25px;top:26px;bottom:0;width:4px;height:auto}
+  .sx-spur i{transform-origin:center top;transform:scaleY(var(--sx-p))}
+  .sx-linie{grid-template-columns:minmax(0,1fr);grid-template-rows:none}
+  .sx-schritt{grid-row:auto;grid-template-rows:none;grid-template-columns:52px minmax(0,1fr);column-gap:1rem;padding-bottom:2.25rem;position:relative}
+  .sx-schritt > *{grid-column:2}
+  .sx-schritt .sx-nr{grid-column:1;grid-row:1 / span 3;align-self:start;width:52px;height:52px;font-size:1.5rem;box-shadow:0 0 0 6px var(--grau)}
+  .sx.js .sx-schritt:not(.an) .sx-nr{box-shadow:0 0 0 6px var(--grau),inset 0 0 0 2px #d3dae4}
+  .sx-schritt h3{margin:.7rem 0 .35rem;font-size:1.2rem}
+  .sx-text{margin-bottom:1rem}
+  .sx-schritt:last-child{padding-bottom:0}
+  .sx-schritt:last-child::before{content:'';position:absolute;left:23px;width:8px;top:52px;bottom:0;background:var(--grau)}
+  .sx-streifen{flex-direction:column;align-items:flex-start;padding:1rem 1.1rem;margin-top:2rem}
+  .sx-punkte{flex-direction:column;gap:.45rem}
+  .sx-knoepfe .btn-p,.sx-knoepfe .btn-s{flex:1 1 220px;justify-content:center}
+}

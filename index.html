@@ -4,7 +4,7 @@
 <script>/* Sprachseiten (sprachseiten.py) */window.MS_SPRACHEN={"de": "/", "fr": "/fr/", "it": "/it/", "en": "/en/"};(function(){var c="de",m=window.MS_SPRACHEN;try{var l=localStorage.getItem("meyssens_lang");if(c==="de"&&l&&l!=="de"&&m[l]){location.replace(m[l]+location.search+location.hash);return}if(c!=="de")localStorage.setItem("meyssens_lang",c)}catch(e){}document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest(".lang-btn");if(!b)return;var z=b.getAttribute("data-lang");if(!m[z])return;e.preventDefault();e.stopImmediatePropagation();try{localStorage.setItem("meyssens_lang",z)}catch(x){}if(z!==c){try{window.umami&&umami.track("sprache-wechseln",{sprache:z})}catch(x){}location.href=m[z]+location.hash}},true)})();</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<script>/* Gespeicherte Sprache FR/IT/EN: Inhalt bis zur Übersetzung verbergen (kein Layoutsprung) und Übersetzungen sofort vorladen */try{var l=localStorage.getItem('meyssens_lang');if(l==='fr'||l==='it'||l==='en'){document.documentElement.classList.add('sprache-laedt');var p=document.createElement('link');p.rel='preload';p.as='script';p.href='/assets/start-sprachen.js?v=d11ab9629e';document.head.appendChild(p)}}catch(e){}</script>
+<script>/* Gespeicherte Sprache FR/IT/EN: Inhalt bis zur Übersetzung verbergen (kein Layoutsprung) und Übersetzungen sofort vorladen */try{var l=localStorage.getItem('meyssens_lang');if(l==='fr'||l==='it'||l==='en'){document.documentElement.classList.add('sprache-laedt');var p=document.createElement('link');p.rel='preload';p.as='script';p.href='/assets/start-sprachen.js?v=5a27c23b39';document.head.appendChild(p)}}catch(e){}</script>
 <title>Beteiligung für Gemeinden, KMU-Automatisierung | Meyssens</title>
 <meta name="description" content="Gemeinden: Beteiligungsplattform mit Jahrespreis nach Einwohnerzahl. KMU: Mahnwesen, Anfragen, Wartung und Service im Monatsabo. Beispiele ansehen.">
 <meta property="og:title" content="Bürgerbeteiligung für Gemeinden, Automatisierung für KMU">
@@ -44,7 +44,7 @@
 <link rel="preload" href="/assets/schriften/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css?v=1879708b63">
 <!-- head:ende -->
-<link rel="stylesheet" href="/assets/stil.css?v=e0d36ac490">
+<link rel="stylesheet" href="/assets/stil.css?v=c66665023b">
 <link rel="stylesheet" href="/assets/ablaeufe.css?v=d22c8253de">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://meyssens.ch/#org", "name": "Meyssens", "url": "https://meyssens.ch/", "logo": "https://meyssens.ch/logo.png", "email": "info@meyssens.ch", "address": {"@type": "PostalAddress", "addressLocality": "Gelterkinden", "addressRegion": "BL", "addressCountry": "CH"}}, {"@type": "WebSite", "@id": "https://meyssens.ch/#website", "name": "Meyssens", "url": "https://meyssens.ch/", "inLanguage": "de-CH", "publisher": {"@id": "https://meyssens.ch/#org"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Startseite", "item": "https://meyssens.ch/"}], "@id": "https://meyssens.ch/#brotkrumen"}, {"@type": "WebPage", "@id": "https://meyssens.ch/", "url": "https://meyssens.ch/", "name": "Bürgerbeteiligung für Gemeinden, Automatisierung für KMU", "inLanguage": "de-CH", "isPartOf": {"@id": "https://meyssens.ch/#website"}, "breadcrumb": {"@id": "https://meyssens.ch/#brotkrumen"}, "primaryImageOfPage": {"@type": "ImageObject", "url": "https://meyssens.ch/og-image.png", "width": 1200, "height": 630, "caption": "Meyssens – Digitale Infrastruktur für Organisationen"}}]}</script>
 <!-- statistik --><script src="/assets/statistik.js?v=f8d27d9a91" defer></script><script defer src="https://stats.meyssens.ch/script.js" data-website-id="e69aec4e-b2ad-44fa-8d90-60411696ad18" data-domains="meyssens.ch" data-do-not-track="true"></script><!-- /statistik -->
@@ -197,11 +197,84 @@
     <span class="s-label" data-i18n="s.ablauf.label">Ablauf</span>
     <h2 data-i18n="s.ablauf.titel">So läuft es ab</h2>
   </div>
-  <ol class="sg-schritte st-schritte" data-anim="schritte">
-    <li class="sg-schritt"><span class="st-ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></svg></span><h3><span class="st-nr">1</span> <span data-i18n="s.schritt1.titel">Gespräch</span></h3><p data-i18n="s.schritt1.text">Sie schildern Ihr Anliegen per Mail, Video oder Telefon.</p></li>
-    <li class="sg-schritt"><span class="st-ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 12h7M9 16h4"/></svg></span><h3><span class="st-nr">2</span> <span data-i18n="s.schritt2.titel">Monatsabo</span></h3><p data-i18n="s.schritt2.text">Sie wählen die Bausteine im Monatsabo, die Monatspreise stehen offen auf der Preisseite. Monatlich kündbar, oder jährlich: 12 Monate zum Preis von 10. Gemeinden zahlen einen Jahrespreis nach Einwohnerzahl, kündbar auf Ende des laufenden Abrechnungsjahres.</p></li>
-    <li class="sg-schritt"><span class="st-ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></svg></span><h3><span class="st-nr">3</span> <span data-i18n="s.schritt3.titel">Umsetzung und Betrieb</span></h3><p data-i18n="s.schritt3.text">Sie richten selbst ein, Schritt für Schritt geführt, oder bestellen «Einrichtung durch uns» zum festen Preis. Den Betrieb betreuen wir persönlich, vom ersten Gespräch an.</p></li>
-  </ol>
+<!-- auto:ablauf:start -->
+  <div class="sx" data-sx>
+    <div class="sx-zeit">
+      <span class="sx-spur" aria-hidden="true"><i></i></span>
+      <ol class="sx-linie" aria-label="So läuft es ab, in vier Schritten" data-i18n-aria="sx.liste">
+      <li class="sx-schritt" data-sx-nr="1">
+        <span class="sx-nr" aria-hidden="true">1</span>
+        <h3><span data-i18n="sx.s1">Gespräch</span></h3>
+        <p class="sx-text" data-i18n="sx.t1">Sie schildern Ihr Anliegen per Mail, Video oder Telefon, nach Vereinbarung.</p>
+        <figure class="sx-bild sx-bild1">
+          <div class="sx-dok">
+            <p class="sx-dok-kopf"><span class="sx-dok-ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><b data-i18n="sx.m_kopf">Nachricht</b></p>
+            <dl class="sx-kopfzeilen"><div class="sx-z sx-z1"><dt><span data-i18n="sx.m_von">Von</span></dt><dd><span data-i18n="sx.m_von_w">Beispiel GmbH</span></dd></div><div class="sx-z sx-z2"><dt><span data-i18n="sx.m_betreff">Betreff</span></dt><dd><span data-i18n="sx.m_betreff_w">Offene Rechnungen</span></dd></div></dl>
+            <p class="sx-z sx-z3 sx-nachricht"><span data-i18n="sx.m_text">Guten Tag, wir fassen offene Rechnungen von Hand nach. Können wir das besprechen?</span></p>
+          </div>
+          <figcaption><span data-i18n="sx.bsp">Beispiel mit erfundenen Daten</span></figcaption>
+        </figure>
+      </li>
+      <li class="sx-schritt" data-sx-nr="2">
+        <span class="sx-nr" aria-hidden="true">2</span>
+        <h3><span data-i18n="sx.s2">Bausteine wählen</span></h3>
+        <p class="sx-text" data-i18n="sx.t2">Sie stellen die Bausteine im Monatsabo zusammen und sehen die Monatssumme.</p>
+        <figure class="sx-bild sx-bild2">
+          <div class="sx-dok">
+            <p class="sx-dok-kopf"><span class="sx-dok-ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h10M4 12h10M4 18h10"/><path d="m16 5.5 1.5 1.5 3-3M16 11.5l1.5 1.5 3-3"/></svg></span><b data-i18n="sx.k_kopf">Konfigurator</b></p>
+            <ul class="sx-konf">
+            <li class="sx-z sx-z1 sx-wahl"><span class="sx-box"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></span><span data-i18n="sx.k.mahnwesen">Mahnwesen</span><b>CHF 89</b></li>
+            <li class="sx-z sx-z2 sx-wahl"><span class="sx-box"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></span><span data-i18n="sx.k.wartung">Wartung und Service</span><b>CHF 89</b></li>
+            <li class="sx-z sx-z3 sx-rabatt"><span data-i18n="sx.k_rabatt">Bündelrabatt 10 %</span><b>− CHF 17.80</b></li>
+            <li class="sx-z sx-z4 sx-summe"><span data-i18n="sx.k_summe">Monatssumme</span><b>CHF 160.20</b></li>
+            </ul>
+          </div>
+          <figcaption><span data-i18n="sx.bsp_kurz">Beispiel</span></figcaption>
+        </figure>
+      </li>
+      <li class="sx-schritt" data-sx-nr="3">
+        <span class="sx-nr" aria-hidden="true">3</span>
+        <h3><span data-i18n="sx.s3">Einrichten</span></h3>
+        <p class="sx-text" data-i18n="sx.t3">Sie richten selbst ein, Schritt für Schritt geführt, oder bestellen die Einrichtung durch uns zum festen Preis.</p>
+        <figure class="sx-bild sx-bild3">
+          <div class="sx-dok">
+            <p class="sx-dok-kopf"><span class="sx-dok-ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></svg></span><b data-i18n="sx.s3">Einrichten</b></p>
+            <div class="sx-optionen"><p class="sx-z sx-z1 sx-opt"><span data-i18n="sx.e_a">Selbst einrichten, Schritt für Schritt</span></p><span class="sx-oder"><span data-i18n="sx.e_oder">oder</span></span><p class="sx-z sx-z2 sx-opt"><span data-i18n="sx.e_b">Einrichtung durch uns zum festen Preis</span></p></div>
+          </div>
+          <figcaption><span data-i18n="sx.bsp_kurz">Beispiel</span></figcaption>
+        </figure>
+      </li>
+      <li class="sx-schritt" data-sx-nr="4">
+        <span class="sx-nr" aria-hidden="true">4</span>
+        <h3><span data-i18n="sx.s4">Betrieb</span></h3>
+        <p class="sx-text" data-i18n="sx.t4">Was Ihren Betrieb verlässt, geben Sie frei. Den Betrieb betreuen wir persönlich, vom ersten Gespräch an.</p>
+        <figure class="sx-bild sx-bild4">
+          <div class="sx-dok">
+            <p class="sx-dok-kopf"><span class="sx-dok-ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><path d="M10 12h5M10 16h5"/></svg></span><b data-i18n="sx.f_kopf">Entwurf: Zahlungserinnerung</b></p>
+            <dl class="sx-kopfzeilen"><div class="sx-z sx-z1"><dt><span data-i18n="sx.f_an">An</span></dt><dd><span data-i18n="sx.f_an_w">Beispiel AG</span></dd></div><div class="sx-z sx-z2"><dt><span data-i18n="sx.f_re">Rechnung</span></dt><dd><span data-i18n="sx.f_re_w">2027-041</span></dd></div></dl>
+            <p class="sx-z sx-z3 sx-striche" aria-hidden="true"><i></i><i></i><i></i></p>
+            <p class="sx-z sx-z4 sx-freigabe"><span class="sx-fg-knopf"><span data-i18n="sx.f_knopf">Freigeben</span></span><span class="sx-fg-frei"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg> <span data-i18n="sx.f_frei">Von Ihnen freigegeben</span></span></p>
+          </div>
+          <figcaption><span data-i18n="sx.bsp">Beispiel mit erfundenen Daten</span></figcaption>
+        </figure>
+      </li>
+      </ol>
+    </div>
+    <div class="sx-streifen r">
+      <ul class="sx-punkte">
+        <li><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg><span data-i18n="sx.p1">Monatlich kündbar</span></li>
+        <li><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg><span data-i18n="sx.p2">Jährlich: 12 Monate zum Preis von 10</span></li>
+        <li><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg><span data-i18n="sx.p3">Gemeinden: Jahrespreis nach Einwohnerzahl, kündbar auf Ende des laufenden Abrechnungsjahres</span></li>
+      </ul>
+      <p class="sx-preise"><span data-i18n="sx.preise">Die Monatspreise stehen offen auf der Preisseite.</span> <a href="/preise/"><span data-i18n="sx.preise_link">Preise ansehen</span> <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
+    </div>
+    <div class="sx-knoepfe r">
+      <a href="/konfigurator/" class="btn-p"><span data-i18n="sx.knopf">Bausteine zusammenstellen</span> <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <a href="#gespraech" class="btn-s"><span data-i18n="s.gespraech">Gespräch vereinbaren</span></a>
+    </div>
+  </div>
+<script src="/assets/ablauf-start.js?v=4d3c23feb8" defer></script>
+<!-- auto:ablauf:ende -->
 </section>
 
 <section id="beispiele">
@@ -1054,7 +1127,7 @@ document.addEventListener('keydown', function(e){
     if(!warten){
       warten = [];
       var s = document.createElement('script');
-      s.src = '/assets/start-sprachen.js?v=d11ab9629e';
+      s.src = '/assets/start-sprachen.js?v=5a27c23b39';
       s.onload = function(){ warten.forEach(function(f){ f(); }); };
       s.onerror = fertigGeladen;
       document.head.appendChild(s);
