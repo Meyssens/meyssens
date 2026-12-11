@@ -12,7 +12,7 @@ Block «allgemein» in branchen_neu.json (Knöpfe, Formular, Beschriftungen) und
 zu schreiben sind nur die Texte in branchen_neu/<slug>.json (aktiv, solange nicht "aktiv": false).
 
 Verkaufsweg (Auftrag Lionel 07.12.2026): Paket aus dem Feld «paket» (Katalog-ID), Hauptknopf «Bestellen und selbst einrichten»
-auf /konfigurator/?branche=<slug> (Vorwahl: assets/konfigurator-vorwahl.js), bei Katalogstatus «bald» «Bald verfügbar:
+auf /konfigurator/?branche=<slug> (Vorwahl: assets/konfigurator-schritte.js), bei Katalogstatus «bald» «Bald verfügbar:
 vormerken», Rechner «Was kostet Sie das heute?» aus dem Feld «rechner», MWST-Hinweis aus dem Katalog bei jedem Preis.
 """
 import datetime
@@ -183,7 +183,7 @@ def aktion_knopf(t, slug, q, ctx, n, allg):
     """Hauptknopf (erster Bildschirm, Paket-Abschnitt, klebende Leiste) und Textlinks.
 
     - Paket bestellbar und Branche mit Rechner: «Bestellen und selbst einrichten» mit «Nach Zahlungseingang in wenigen Minuten selbst eingerichtet.» (Kennzeichnung «sofort») bzw.
-      «Zusammenstellen und Preis sehen» auf /konfigurator/?branche=<slug>; die Vorwahl setzt assets/konfigurator-vorwahl.js.
+      «Zusammenstellen und Preis sehen» auf /konfigurator/?branche=<slug>; die Vorwahl setzt assets/konfigurator-schritte.js.
     - Paket mit Katalogstatus «bald»: «Bald verfügbar: vormerken» zum Anfrageformular (nichts bestellbar).
     - ohne Paket oder ohne Rechner (Garagen, von Lionel selbst gepflegt): wie bisher «Anfrage senden».
     """

@@ -303,3 +303,7 @@ function applyLang(lang){
 }
 
 // Knöpfe und gespeicherte Sprache verbindet das kleine Ladeskript in gemeinden/index.html
+// Konfigurator adaptiv (Lionel 11.12.2026): Knopf im Preisteil auf /konfigurator/?fuer=gemeinde; der Konfigurator ist nur auf Deutsch
+Object.assign(I18N.fr, {"pilot.konf": "Composer et voir le prix (en allemand)"});
+Object.assign(I18N.it, {"pilot.konf": "Comporre e vedere il prezzo (in tedesco)"});
+Object.assign(I18N.en, {"pilot.konf": "Put together and see the price (in German)"});

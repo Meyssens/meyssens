@@ -18,9 +18,11 @@ with sync_playwright() as pw:
         vp = {"width": breite, "height": 900 if breite > 400 else 812}
         for ziel in ("unternehmen", "gemeinde"):
             c = b.new_context(viewport=vp, is_mobile=breite < 400, has_touch=breite < 400, device_scale_factor=1 if breite > 400 else 2)
-            s = c.new_page(); s.goto(B + ("?zielgruppe=gemeinde" if ziel == "gemeinde" else "")); s.wait_for_selector("input[data-id=mahnwesen]", state="attached")
-            s.wait_for_function("location.search.indexOf('schritt=1') >= 0")
-            pruef(f"{breite} {ziel}: Schritt 1 von 4, Adresse ?schritt=1", "Schritt 1 von 4" in s.inner_text("#schritte-text"))
+            # Konfigurator adaptiv (11.12.2026): ?zielgruppe=gemeinde führt zur Ansicht «gemeinde», ?branche=andere zu den Bausteinen ohne Vorwahl
+            s = c.new_page(); s.goto(B + ("?zielgruppe=gemeinde" if ziel == "gemeinde" else "?branche=andere")); s.wait_for_selector("input[data-id=mahnwesen]", state="attached")
+            s.wait_for_function("document.getElementById('konfigurator').dataset.ansicht === '%s' && history.state && history.state.ka" % ("gemeinde" if ziel == "gemeinde" else "bausteine"))
+            pruef(f"{breite} {ziel}: Schritt 1 von 4, Adresse ?fuer=gemeinde bzw. ?branche=andere",
+                  "Schritt 1 von 4" in s.inner_text("#schritte-text") and ("fuer=gemeinde" if ziel == "gemeinde" else "branche=andere") in s.url)
             pruef(f"{breite} {ziel}: kein seitliches Scrollen", s.evaluate("document.documentElement.scrollWidth") <= breite)
             s.click("#schritt-weiter")
             if ziel == "unternehmen":

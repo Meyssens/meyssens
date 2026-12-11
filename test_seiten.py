@@ -770,6 +770,25 @@ for muss in ('<a href="/konfigurator/" class="btn-p">', '<a href="#gespraech" cl
              "per Mail, Video oder Telefon", "Monatlich kündbar", "12 Monate zum Preis von 10", "Abrechnungsjahres", "Freigeben"):
     if muss not in sx:
         fehler.append("/: in «So läuft es ab» fehlt %s" % muss)
+# Konfigurator adaptiv (11.12.2026): Wahl Gemeinde/Unternehmen, Chips und Kopf je Branche, Vorschau je bestellbarem Baustein,
+# Gemeinde-Texte der Gemeinden-Seite; Gemeinden-Seite verlinkt ?fuer=gemeinde. Ablauf im Browser: pruefe_konfigurator_adaptiv.py
+k_text = seiten["/konfigurator/"][0]
+for muss in ('data-fuer="gemeinde"', 'data-fuer="unternehmen"', 'id="konfigurator-daten"', 'id="konfigurator-vorwahl"', 'id="ka-summe"', 'id="ka-paket"',
+             "Digitale Beteiligung für Ihre Gemeinde.", "So sieht Mitwirkung aus.", '<script src="/assets/konfigurator.js'):
+    if muss not in k_text:
+        fehler.append("/konfigurator/: es fehlt %s" % muss)
+k_chips = re.findall(r'<a class="ka-chip" href="/konfigurator/\?branche=([a-z0-9-]+)" data-b="', k_text)
+k_koepfe = re.findall(r'<article class="ka-branche" data-b="([a-z0-9-]+)" hidden>', k_text)
+if sorted(k_chips) != alle_branchen or sorted(k_koepfe) != alle_branchen:
+    fehler.append("/konfigurator/: nicht genau ein Chip und ein Kopf je Branche (%d/%d von %d)" % (len(k_chips), len(k_koepfe), len(alle_branchen)))
+import katalog as KT
+k_frei = sorted(b["id"] for b in KT.bausteine("unternehmen") if not KT.bald(b["id"]))
+if sorted(re.findall(r'<figure class="ka-dok" data-vorschau="([a-z]+)">', k_text)) != k_frei:
+    fehler.append("/konfigurator/: Vorschau fehlt für einen bestellbaren Baustein")
+if k_text.count("Beispiel mit erfundenen Daten") < len(k_frei) + len(alle_branchen):
+    fehler.append("/konfigurator/: Vorschauen nicht als Beispiel mit erfundenen Daten gekennzeichnet")
+if 'href="/konfigurator/?fuer=gemeinde"' not in seiten["/gemeinden/"][0]:
+    fehler.append("/gemeinden/: Knopf zum Konfigurator (?fuer=gemeinde) fehlt")
 u_karten = re.findall(KARTE_BA, seiten["/unternehmen/"][0])
 if len(u_karten) != 8 or len(set(u_karten)) != 8:
     fehler.append("/unternehmen/: nicht genau acht verschiedene Karten mit den besten Abläufen je Branche")

@@ -1,0 +1,52 @@
+{
+ "_hinweis": "Konfigurator adaptiv (Lionel 11.12.2026): eine Seite /konfigurator/, Ablauf und Texte je nach Wahl (Gemeinde oder Unternehmen, dann Branche). Nur Deutsch wie bisher; FR/IT/EN nur als Hinweis «Konfigurator auf Deutsch». Branchentexte kommen aus branchen_neu/<slug>.json (h1, nutzen, fluss), Gemeinde-Texte wörtlich aus gemeinden/index.html (Prüfung: test_seiten.py), Preise nur aus assets/katalog.json. Vorschaubilder der Bausteine: erfundene Beispieldaten, gekennzeichnet. Keine Zeitangaben, keine neuen Versprechen.",
+ "ansichten": {
+  "wer": {"titel": "Für wen stellen Sie zusammen?", "lead": "Wählen Sie zuerst, für wen Sie zusammenstellen. Danach sehen Sie den Preis sofort."},
+  "branche": {"titel": "Ihre Branche", "lead": "Bausteine anklicken, Grösse wählen, der Monatspreis steht sofort daneben, mit Bündelrabatt.",
+              "text": "Wählen Sie Ihre Branche. Reihenfolge und Vorschlag der Bausteine richten sich danach.", "ohne": "Andere Branche oder ohne Angabe"},
+  "bausteine": {"titel": "Bausteine wählen", "lead": "Bausteine anklicken, Grösse wählen, der Monatspreis steht sofort daneben, mit Bündelrabatt."},
+  "gemeinde": {"titel": "Ihre Gemeinde", "lead": "Jahrespreis nach Einwohnerzahl, per Jahresrechnung, kündbar auf Ende des laufenden Abrechnungsjahres."}
+ },
+ "wer": {
+  "gemeinde": {"titel": "Gemeinde", "text": "Beteiligungsplattform zum Jahrespreis nach Einwohnerzahl, per Jahresrechnung."},
+  "unternehmen": {"titel": "Unternehmen", "text": "Bausteine im Monatsabo mit Bündelrabatt, monatlich kündbar."}
+ },
+ "pfad": {"unternehmen": "Unternehmen", "gemeinde": "Gemeinde", "aendern": "ändern", "andere": "Andere Branche"},
+ "unternehmen_allgemein": {"titel": "Bausteine für Ihr Unternehmen", "text": "Bausteine anklicken, Grösse wählen, der Monatspreis steht sofort daneben, mit Bündelrabatt."},
+ "branche_link": "Zur Branchenseite",
+ "vorschlag": "Paket für Ihre Branche",
+ "bausteine_titel": "Bausteine",
+ "rabatt": "Bündelrabatt: ab %(a1)d Bausteinen %(p1)d %%, ab %(a2)d Bausteinen %(p2)d %%.",
+ "pro_monat": "pro Monat",
+ "summe": {"monat": "Monatssumme", "jahr": "Jahrespreis", "rabatt": "Bündelrabatt %(p)s %%", "leer": "Noch kein Baustein gewählt."},
+ "paket": {"titel_1": "Ihr Preis", "titel_2": "Ihr Paket", "fuer": "Für", "branche": "Branche", "gemeinde": "Gemeinde", "einwohner": "Einwohner",
+           "zahlweise": "Zahlweise", "monat": "Monatlich, monatlich kündbar", "jahr": "Jährlich: 12 Monate zum Preis von 10",
+           "jahr_gemeinde": "Jahresrechnung", "einrichtung": "Einrichtung", "selbst": "Selbst einrichten", "uns": "Einrichtung durch uns",
+           "aendern": "Auswahl ändern"},
+ "gemeinde": {
+  "chip": "Für Gemeinden",
+  "titel": "Digitale Beteiligung für Ihre Gemeinde.",
+  "text": "Eine Plattform für alle Beteiligungsprozesse — von Vorschlägen bis zum partizipativen Budget.",
+  "stufen_titel": "Jahrespreis nach Einwohnerzahl",
+  "stufe": "bis %(n)s Einwohner",
+  "pro_jahr": "pro Jahr",
+  "mitwirkung_titel": "So sieht Mitwirkung aus.",
+  "mitwirkung_text": "Vier Bausteine, die Gemeinden häufig nutzen. Die Ansichten sind vereinfachte Beispiele mit erfundenen Inhalten.",
+  "zeigen": "Beispiel ansehen",
+  "enthalten": "Enthalten"
+ },
+ "bsp": "Beispiel mit erfundenen Daten",
+ "vorschau": {
+  "mahnwesen": {"kopf": "Zahlungserinnerung", "zeilen": [["An", "Beispiel AG"], ["Rechnung", "2027-118"], ["Stufe", "Erinnerung"]], "status": "Zahlung zugeordnet"},
+  "anfragen": {"kopf": "Antwortentwurf", "zeilen": [["Von", "R. Muster"], ["Anliegen", "Terminanfrage"], ["Vorlage", "Terminbestätigung"]], "status": "Von Ihnen freigegeben"},
+  "wartung": {"kopf": "Service-Erinnerung", "zeilen": [["An", "Muster GmbH"], ["Anlage", "Jahresservice"], ["Vorschlag", "Termin zur Auswahl"]], "status": "Termin vorgeschlagen"},
+  "unterlagen": {"kopf": "Unterlagen anfordern", "zeilen": [["An", "Beispiel AG"], ["Link", "Persönlicher Hochlade-Link"], ["Eingegangen", "3 von 5"]], "status": "Erinnerung als Entwurf", "balken": 60},
+  "offerten": {"kopf": "Offerte nachfassen", "zeilen": [["An", "Beispiel AG"], ["Offerte", "2027-052"], ["Nachfrage", "Entwurf nach Ihrer Frist"]], "status": "Rückmeldung erfasst"}
+ },
+ "entwurf": "Entwurf",
+ "sprache": {
+  "fr": "Le configurateur est disponible en allemand.",
+  "it": "Il configuratore è disponibile in tedesco.",
+  "en": "The configurator is available in German."
+ }
+}

@@ -2519,9 +2519,127 @@ def gemeinde_angebot_ld():
 
 
 def konfigurator_vorwahl():
-    # {Branchen-Slug: Katalog-ID des vorgewählten Pakets} aus branchen_neu/<slug>.json (Feld «paket»), für assets/konfigurator-vorwahl.js
+    # {Branchen-Slug: Katalog-ID des vorgewählten Pakets} aus branchen_neu/<slug>.json (Feld «paket»), für assets/konfigurator-schritte.js
     return json.dumps({s: n["paket"] for s, n in sorted(BRANCHEN_NEU["branchen"].items()) if n.get("paket")},
                       ensure_ascii=False).replace("</", "<\\/")
+
+
+KA_SYMBOL = {  # Kopf der Baustein-Vorschauen im Konfigurator
+    "mahnwesen": '<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><path d="M10 12h5M10 16h5"/>',
+    "anfragen": '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
+    "wartung": '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="m9 15 2 2 4-4"/>',
+    "unterlagen": '<path d="M12 15V4"/><path d="m7 9 5-5 5 5"/><path d="M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/>',
+    "offerten": '<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><path d="m10 15 2 2 3-4"/>',
+}
+KA_WER_SYMBOL = {
+    "gemeinde": '<path d="M3 21h18"/><path d="M5 21V10l7-5 7 5v11"/><path d="M9 21v-6h6v6"/>',
+    "unternehmen": '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M3 13h18"/>',
+}
+# Verweise in branchen_neu «weitere» auf Baustein-Seiten -> Katalog-ID (andere Verweise sind keine Bausteine)
+KA_WEITERE = {"mail-assistent": "mailassistent", "website-chatbot": "chatbot", "offerten-nachfassen": "offerten", "anfragen": "anfragen",
+              "mahnwesen": "mahnwesen", "unterlagen-einfordern": "unterlagen", "wartung-service": "wartung"}
+
+
+def konfigurator_adaptiv(root):
+    # Konfigurator adaptiv (Lionel 11.12.2026): Wahl Gemeinde/Unternehmen, Branche als Chips, je Branche Überschrift, Nutzen und
+    # Ablauf mit erfundenen Daten aus branchen_neu/<slug>.json, Bausteine in Branchenreihenfolge (Paket zuerst und vorgewählt,
+    # dann die auf der Branchenseite genannten Bausteine, dann die übrigen, «bald» zuletzt). Gemeinde: Texte und Beispielansichten
+    # wörtlich aus gemeinden/index.html, Stufen und «Enthalten» aus dem Katalog. Steuerung: assets/konfigurator-schritte.js.
+    d = json.loads((root / "konfigurator_adaptiv.json").read_text(encoding="utf-8"))
+    bn = BN.lade(root)["branchen"]
+    alle = [b["id"] for b in KT.bausteine("unternehmen")]
+    frei = [i for i in alle if not KT.bald(i)]
+    reihe, namen = {}, {}
+    for s, n in bn.items():
+        r = [n["paket"]] if n.get("paket") in alle else []
+        for w in n.get("weitere", []):
+            i = KA_WEITERE.get(w.strip("/"))
+            if i and i not in r:
+                r.append(i)
+        r = [i for i in r if i in frei] + [i for i in frei if i not in r] + [i for i in r if i not in frei] + [i for i in alle if i not in r and i not in frei]
+        reihe[s], namen[s] = r, n["name"]["de"]
+    reihe[""] = frei + [i for i in alle if i not in frei]
+    for bid in frei:
+        if bid not in d["vorschau"]:
+            raise SystemExit("konfigurator_adaptiv.json: Vorschau für Baustein %s fehlt" % bid)
+    e = html.escape
+    sortiert = sorted(bn, key=lambda s: bn[s]["name"]["de"].lower().replace("ä", "a").replace("ö", "o").replace("ü", "u"))
+
+    # Ansicht «wer»
+    wer = "".join(
+        '      <button type="button" class="ka-wer-karte" data-fuer="%s"><span class="ka-wer-ic">%s</span>'
+        '<span class="ka-wer-text"><strong>%s</strong><span>%s</span></span><span class="ka-wer-pfeil" aria-hidden="true">%s</span></button>\n'
+        % (f, bx_svg(KA_WER_SYMBOL[f], 28), e(d["wer"][f]["titel"]), e(d["wer"][f]["text"]), PFEIL) for f in ("gemeinde", "unternehmen"))
+    # Ansicht «branche»: Chips (ohne JavaScript normale Links mit ?branche=)
+    chips = "".join('        <a class="ka-chip" href="%s?branche=%s" data-b="%s">%s<span>%s</span></a>\n'
+                    % (PK.KONFIGURATOR, s, s, bx_svg(bn[s]["icon"], 16), e(bn[s]["name"]["de"])) for s in sortiert)
+    chips += '        <a class="ka-chip ka-chip-ohne" href="%s?branche=andere" data-b="">%s</a>\n' % (PK.KONFIGURATOR, e(d["ansichten"]["branche"]["ohne"]))
+    # Ansicht «bausteine»: Kopf je Branche (Texte der Branchenseite)
+    t = BN.Texte()
+    koepfe = []
+    for s in sortiert:
+        n = bn[s]
+        fluss = BN.fluss_html(t, "ka.%s" % s, [(x["titel"], x["text"]) for x in n["fluss"]["schritte"]])
+        koepfe.append(
+            '      <article class="ka-branche" data-b="%s" hidden>\n        <div class="ka-branche-text">\n'
+            '          <p class="ka-chip-klein">%s<span>%s</span></p>\n          <p class="ka-branche-titel">%s</p>\n          <p>%s</p>\n'
+            '          <a class="ka-textlink" href="/branchen/%s/">%s %s</a>\n        </div>\n%s\n      </article>\n'
+            % (s, bx_svg(n["icon"], 14), e(n["chip"]["de"]), e(n["h1"]["de"]), e(n["nutzen"]["de"]), s, e(d["branche_link"]), PFEIL, fluss))
+    koepfe.append('      <article class="ka-branche ka-branche-ohne" data-b="" hidden>\n        <div class="ka-branche-text">\n'
+                  '          <p class="ka-branche-titel">%s</p>\n          <p>%s</p>\n        </div>\n      </article>\n'
+                  % (e(d["unternehmen_allgemein"]["titel"]), e(d["unternehmen_allgemein"]["text"])))
+    rb = sorted(KT.KAT["buendel_rabatt"], key=lambda r: r["ab_bausteine"])
+    rabatt = d["rabatt"] % {"a1": rb[0]["ab_bausteine"], "p1": rb[0]["prozent"], "a2": rb[1]["ab_bausteine"], "p2": rb[1]["prozent"]}
+    # Vorschauen je Baustein (erfundene Daten); JavaScript setzt sie in die Karten von konfigurator.js
+    vorschauen = []
+    for bid in frei:
+        v = d["vorschau"][bid]
+        zeilen = "".join('<div style="--i:%d"><dt>%s</dt><dd>%s</dd></div>' % (i, e(a), e(b)) for i, (a, b) in enumerate(v["zeilen"]))
+        balken = '<div class="ka-balken" style="--w:%d%%"><i></i></div>' % v["balken"] if v.get("balken") else ""
+        vorschauen.append(
+            '      <figure class="ka-dok" data-vorschau="%s"><div class="ka-dok-innen">'
+            '<p class="ka-dok-kopf"><span class="ka-dok-ic">%s</span><b>%s</b><span class="ka-pille">%s</span></p>'
+            '<dl>%s</dl>%s<p class="ka-status">%s<span>%s</span></p></div><figcaption>%s</figcaption></figure>\n'
+            % (bid, bx_svg(KA_SYMBOL[bid], 15), e(v["kopf"]), e(d["entwurf"]), zeilen, balken, BX_HAKEN, e(v["status"]), e(d["bsp"])))
+    # Gemeinde: Stufen aus dem Katalog, Texte und Beispielansichten wörtlich aus gemeinden/index.html
+    g = d["gemeinde"]
+    stufen = "".join('        <li data-bis="%d"><span>%s</span><b>%s</b> <small>%s</small></li>\n'
+                     % (p["bis_einwohner"], e(g["stufe"] % {"n": KT.tausender(p["bis_einwohner"])}), KT.chf(KT.gemeinde_jahr(p)), e(g["pro_jahr"]))
+                     for p in sorted(KT.KAT["gemeinde_pakete"], key=lambda p: p["bis_einwohner"]))
+    gseite = (root / "gemeinden" / "index.html").read_text(encoding="utf-8")
+    gtext = html.unescape(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", gseite)))
+    for pflicht in (g["titel"], g["text"], g["mitwirkung_titel"], g["mitwirkung_text"]):
+        if pflicht not in gtext:
+            raise SystemExit("konfigurator_adaptiv.json: Gemeinde-Text steht nicht auf gemeinden/index.html: %s" % pflicht)
+    pf = re.findall(r'<article class="pf-item r">.*?</article>', gseite, flags=re.S)
+    if len(pf) != 4:
+        raise SystemExit("gemeinden/index.html: vier Beispielansichten «So sieht Mitwirkung aus» erwartet, gefunden %d" % len(pf))
+    kacheln = []
+    for i, a in enumerate(pf):
+        a = a.replace('<article class="pf-item r">', '<article class="pf-item ka-pf">', 1)
+        a = re.sub(r'(<div class="pf-text">.*?</p>)(</div>)',
+                   lambda m: m.group(1) + '<button type="button" class="ka-pf-knopf" aria-expanded="false" aria-controls="ka-pf-%d">%s</button>'
+                   % (i, e(g["zeigen"])) + m.group(2), a, count=1, flags=re.S)
+        a = a.replace('<div class="geraet pf-geraet"', '<div class="geraet pf-geraet" id="ka-pf-%d"' % i, 1)
+        kacheln.append(a)
+    enthalten = "".join("<li>%s</li>" % e(x) for x in KT.gemeinde_enthalten())
+    gemeinde_kopf = (
+        '    <div class="ka-gemeinde-kopf">\n      <p class="ka-chip-klein">%s<span>%s</span></p>\n'
+        '      <p class="ka-branche-titel">%s</p>\n      <p>%s</p>\n    </div>\n'
+        % (bx_svg(KA_WER_SYMBOL["gemeinde"], 14), e(g["chip"]), e(g["titel"]), e(g["text"])))
+    gemeinde_unten = (
+        '    <div class="ka-stufen">\n      <h3>%s</h3>\n      <ol class="ka-stufen-liste">\n%s      </ol>\n    </div>\n'
+        '    <div class="ka-mitwirkung">\n      <h3>%s</h3>\n      <p class="klein">%s</p>\n      <div class="ka-pf-raster">\n%s\n      </div>\n'
+        '      <p class="ka-enthalten"><strong>%s:</strong></p><ul class="ka-enthalten-liste">%s</ul>\n    </div>\n'
+        % (e(g["stufen_titel"]), stufen, e(g["mitwirkung_titel"]), e(g["mitwirkung_text"]), "\n".join(kacheln), e(g["enthalten"]), enthalten))
+    js_daten = {"reihe": reihe, "namen": namen, "ansichten": d["ansichten"], "pfad": d["pfad"], "summe": d["summe"],
+                "paket": d["paket"], "sprache": d["sprache"], "vorschlag": d["vorschlag"], "pro_monat": d["pro_monat"]}
+    return {
+        "wer": wer, "chips": chips, "koepfe": "".join(koepfe), "rabatt": e(rabatt), "vorschauen": "".join(vorschauen),
+        "gemeinde_kopf": gemeinde_kopf, "gemeinde_unten": gemeinde_unten, "branche_text": e(d["ansichten"]["branche"]["text"]),
+        "wer_titel": e(d["ansichten"]["wer"]["titel"]), "bausteine_titel": e(d["bausteine_titel"]),
+        "daten": json.dumps(js_daten, ensure_ascii=False).replace("</", "<\\/"),
+    }
 
 
 def konfigurator_seite(gemeinsam, vorlage_seite, alle_branchen):
@@ -2531,11 +2649,12 @@ def konfigurator_seite(gemeinsam, vorlage_seite, alle_branchen):
     optionen = "".join('<option value="%s">%s</option>' % (b["slug"], html.escape(b["name"]))
                        for b in sorted(alle_branchen, key=lambda b: b["name"].lower().replace("ä", "a").replace("ö", "o").replace("ü", "u")))
     url = DOMAIN + PK.KONFIGURATOR
+    ka = konfigurator_adaptiv(ROOT)
     inhalt = (
-        '<link rel="stylesheet" href="/assets/konfigurator.css">\n'
+        '<link rel="stylesheet" href="/assets/branche.css">\n<link rel="stylesheet" href="/assets/konfigurator.css">\n'
         '<section id="konfigurieren">\n'
-        '<div id="konfigurator" class="konf r" data-app="https://app.meyssens.ch" data-assets="/assets/">\n'
-        '  <p class="konf-hinweis">Entwurf: Die Bestellung über app.meyssens.ch ist noch nicht in Betrieb. Preise gemäss Katalog %s.</p>\n'
+        '<div id="konfigurator" class="konf r" data-app="https://app.meyssens.ch" data-assets="/assets/" data-ansicht="wer" data-schritt="1">\n'
+        '  <p class="konf-hinweis">Entwurf: Die Bestellung über app.meyssens.ch ist noch nicht in Betrieb. Preise gemäss Katalog %(version)s.</p>\n'
         # E-123 (Auftrag Lionel über web, 09.12.2026): Bestellung in 4 Schritten; 1 und 2 hier, 3 und 4 auf app.meyssens.ch/start.
         # Gleiche Klassen wie die App (.schritte, .bestell-raster, .zusammenfassung, .knopfleiste). Steuerung: assets/konfigurator-schritte.js
         '  <div class="schritte" role="navigation" aria-label="Bestellschritte">\n'
@@ -2550,26 +2669,39 @@ def konfigurator_seite(gemeinsam, vorlage_seite, alle_branchen):
         '  <p id="schritt-meldung" class="fehler schritt-meldung" role="alert"></p>\n'
         '  <div class="bestell-raster">\n'
         '  <div class="bestell-inhalt">\n'
+        # Konfigurator adaptiv (Lionel 11.12.2026): Ansichten wer → branche → bausteine bzw. wer → gemeinde (data-ansicht am #konfigurator).
+        # Radios «zielgruppe» und Auswahl «branche» des Gerüsts bleiben (konfigurator.js liest sie), gesetzt von konfigurator-schritte.js.
         '  <div class="schritt" data-schritt="1">\n'
-        '  <h2 class="schritt-titel" tabindex="-1">Auswahl</h2>\n'
-        '  <fieldset class="wahl"><legend>Für wen?</legend>\n'
-        '    <label><input type="radio" name="zielgruppe" value="unternehmen" checked> Unternehmen</label>\n'
-        '    <label><input type="radio" name="zielgruppe" value="gemeinde"> Gemeinde</label>\n'
+        '  <p class="ka-pfad" id="ka-pfad" hidden></p>\n'
+        '  <h2 class="schritt-titel" tabindex="-1" id="ka-titel">%(wer_titel)s</h2>\n'
+        '  <p class="ka-sprache klein" id="ka-sprache" hidden></p>\n'
+        '  <div class="ka-ansicht ka-wer" data-ansicht="wer">\n%(wer)s  </div>\n'
+        '  <fieldset class="wahl ka-versteckt" aria-hidden="true"><legend>Für wen?</legend>\n'
+        '    <label><input type="radio" name="zielgruppe" value="unternehmen" checked tabindex="-1"> Unternehmen</label>\n'
+        '    <label><input type="radio" name="zielgruppe" value="gemeinde" tabindex="-1"> Gemeinde</label>\n'
         '  </fieldset>\n\n'
-        '  <section id="teil-unternehmen" aria-labelledby="h-bausteine">\n'
-        '    <label for="branche">Branche</label>\n'
-        '    <select id="branche"><option value="">Bitte wählen</option>%s</select>\n'
-        '    <h3 id="h-bausteine">Bausteine</h3>\n'
-        '    <p id="fehler-bausteine" class="fehler feld-fehler"></p>\n'
-        '    <div id="bausteine" class="karten"></div>\n'
+        '  <section id="teil-unternehmen" aria-labelledby="ka-titel">\n'
+        '    <div class="ka-ansicht" data-ansicht="branche">\n      <p class="ka-text">%(branche_text)s</p>\n'
+        '      <div class="ka-chips" role="group" aria-label="Branche wählen">\n%(chips)s      </div>\n    </div>\n'
+        '    <select id="branche" class="ka-versteckt" aria-hidden="true" tabindex="-1"><option value="">Bitte wählen</option>%(optionen)s</select>\n'
+        '    <div class="ka-ansicht" data-ansicht="bausteine">\n%(koepfe)s'
+        '      <h3 id="h-bausteine">%(bausteine_titel)s</h3>\n'
+        '      <p class="klein ka-rabatt">%(rabatt)s</p>\n'
+        '      <p id="fehler-bausteine" class="fehler feld-fehler"></p>\n'
+        '      <div id="bausteine" class="karten"></div>\n'
+        '    </div>\n'
         '  </section>\n\n'
         '  <section id="teil-gemeinde" hidden aria-labelledby="h-gemeinde">\n'
-        '    <h3 id="h-gemeinde">Ihre Gemeinde</h3>\n'
-        '    <label for="g-name">Name der Gemeinde</label><input id="g-name" autocomplete="organization" aria-describedby="fehler-g-name">\n'
-        '    <p id="fehler-g-name" class="fehler feld-fehler"></p>\n'
-        '    <label for="g-einwohner">Einwohnerzahl</label><input id="g-einwohner" type="number" inputmode="numeric" min="1" aria-describedby="fehler-g-einwohner">\n'
-        '    <p id="fehler-g-einwohner" class="fehler feld-fehler"></p>\n'
+        '    <h3 id="h-gemeinde" class="ka-versteckt">Ihre Gemeinde</h3>\n'   # Überschrift des Gerüsts; sichtbar ist der Titel der Ansicht
+        '%(gemeinde_kopf)s'
+        '    <div class="ka-gemeinde-felder">\n'
+        '    <div><label for="g-name">Name der Gemeinde</label><input id="g-name" autocomplete="organization" aria-describedby="fehler-g-name">\n'
+        '    <p id="fehler-g-name" class="fehler feld-fehler"></p></div>\n'
+        '    <div><label for="g-einwohner">Einwohnerzahl</label><input id="g-einwohner" type="number" inputmode="numeric" min="1" aria-describedby="fehler-g-einwohner">\n'
+        '    <p id="fehler-g-einwohner" class="fehler feld-fehler"></p></div>\n'
+        '    </div>\n'
         '    <p id="g-label" class="klein"></p>\n'
+        '%(gemeinde_unten)s'
         '  </section>\n\n'
         '  <p id="zahlweise-gemeinde" class="klein" hidden>Zahlweise: Jahresrechnung mit QR-Zahlteil, kündbar auf Ende des laufenden Abrechnungsjahres.</p>\n'
         '  <fieldset class="wahl" id="zahlweise-wahl"><legend>Zahlweise</legend>\n'
@@ -2593,7 +2725,9 @@ def konfigurator_seite(gemeinsam, vorlage_seite, alle_branchen):
         '  </div>\n\n'
         '  <aside class="zusammenfassung" aria-label="Zusammenfassung">\n'
         '  <section class="total" aria-live="polite" aria-atomic="true">\n'
-        '    <h2>Ihr Preis</h2>\n'
+        '    <h2 id="ka-paket-titel">Ihr Preis</h2>\n'
+        '    <div class="ka-paket" id="ka-paket" hidden></div>\n'
+        '    <p class="ka-summe" id="ka-summe" hidden><span class="ka-summe-text"></span><b class="ka-summe-zahl"></b><span class="ka-summe-rabatt"></span></p>\n'
         '    <div id="positionen"></div>\n'
         '    <p id="meldung" class="fehler" role="alert"></p>\n'
         '  </section>\n'
@@ -2605,15 +2739,19 @@ def konfigurator_seite(gemeinsam, vorlage_seite, alle_branchen):
         '  </div>\n'
         '  <p class="sr-only"><a id="weiter" class="knopf" href="#" aria-disabled="true" tabindex="-1">Weiter zur Bestellung</a></p>\n'
         '  <p id="betrieb-hinweis" class="klein"></p>\n'
-        '  <p class="klein konf-mwst">%s</p>\n'
+        '  <div class="ka-vorschauen" id="ka-vorschauen" hidden>\n%(vorschauen)s  </div>\n'
+        # Handy: Summe unten am Bildschirm sichtbar, solange die Zusammenfassung ausserhalb des Bildes liegt (Text doppelt, daher aria-hidden)
+        '  <p class="ka-leiste" id="ka-leiste" aria-hidden="true" hidden><span></span><b></b></p>\n'
+        '  <p class="klein konf-mwst">%(mwst)s</p>\n'
         '</div>\n'
         '</section>\n'
         '<script src="/assets/preis.js" defer></script>\n<script src="/assets/konfigurator.js" defer></script>\n'
         # Vorwahl ?branche=<slug> (Knopf der Branchenseiten): Zuordnung aus den Branchendateien, Skript getrennt von konfigurator.js
-        '<script type="application/json" id="konfigurator-vorwahl">%s</script>\n'
-        '<script src="/assets/konfigurator-vorwahl.js" defer></script>\n'
+        # Vorwahl je Branche (Paket der Branchenseite) und Daten der Ansichten; Steuerung in konfigurator-schritte.js (konfigurator.js unverändert)
+        '<script type="application/json" id="konfigurator-vorwahl">%(vorwahl)s</script>\n'
+        '<script type="application/json" id="konfigurator-daten">%(daten)s</script>\n'
         '<script src="/assets/konfigurator-schritte.js" defer></script>\n'
-        % (html.escape(KT.VERSION), optionen, html.escape("%s Unternehmen: %s. Gemeinden: %s. %s %s" % (KT.ZAHLUNG, KT.ZAHLUNG_U, KT.ZAHLUNG_G, KT.MWST, KT.MWST_KLAUSEL)), konfigurator_vorwahl()))
+        % dict(ka, version=html.escape(KT.VERSION), optionen=optionen, mwst=html.escape("%s Unternehmen: %s. Gemeinden: %s. %s %s" % (KT.ZAHLUNG, KT.ZAHLUNG_U, KT.ZAHLUNG_G, KT.MWST, KT.MWST_KLAUSEL)), vorwahl=konfigurator_vorwahl()))
     kopf, seitenld = seitenkopf((START, ("Preise", "/preise/"), ("Konfigurator", PK.KONFIGURATOR)), "Konfigurator: Bausteine zusammenstellen | Meyssens")
     if saas_seiten.STATUS_SAAS["bestellen_moeglich"]:  # Livegang-Schalter (saas_status.json)
         inhalt = inhalt.replace("Entwurf: Die Bestellung über app.meyssens.ch ist noch nicht in Betrieb. ", "")
