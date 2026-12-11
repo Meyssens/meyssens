@@ -5,7 +5,7 @@
 <script>/* Sprachseiten (sprachseiten.py) */window.MS_SPRACHEN={"de": "/gemeinden/", "fr": "/fr/gemeinden/", "it": "/it/gemeinden/", "en": "/en/gemeinden/"};(function(){var c="it",m=window.MS_SPRACHEN;try{var l=localStorage.getItem("meyssens_lang");if(c==="de"&&l&&l!=="de"&&m[l]){location.replace(m[l]+location.search+location.hash);return}if(c!=="de")localStorage.setItem("meyssens_lang",c)}catch(e){}document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest(".lang-btn");if(!b)return;var z=b.getAttribute("data-lang");if(!m[z])return;e.preventDefault();e.stopImmediatePropagation();try{localStorage.setItem("meyssens_lang",z)}catch(x){}if(z!==c){try{window.umami&&umami.track("sprache-wechseln",{sprache:z})}catch(x){}location.href=m[z]+location.hash}},true)})();</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<script>/* Gespeicherte Sprache FR/IT/EN: Inhalt bis zur Übersetzung verbergen (kein Layoutsprung) und Übersetzungen sofort vorladen */try{var l=localStorage.getItem('meyssens_lang');if(l==='fr'||l==='it'||l==='en'){document.documentElement.classList.add('sprache-laedt');var p=document.createElement('link');p.rel='preload';p.as='script';p.href='/assets/gemeinden-sprachen.js?v=c330425342';document.head.appendChild(p)}}catch(e){}</script>
+<script>/* Gespeicherte Sprache FR/IT/EN: Inhalt bis zur Übersetzung verbergen (kein Layoutsprung) und Übersetzungen sofort vorladen */try{var l=localStorage.getItem('meyssens_lang');if(l==='fr'||l==='it'||l==='en'){document.documentElement.classList.add('sprache-laedt');var p=document.createElement('link');p.rel='preload';p.as='script';p.href='/assets/gemeinden-sprachen.js?v=d804b71891';document.head.appendChild(p)}}catch(e){}</script>
 <title>Partecipazione digitale per i comuni | Meyssens</title>
 <meta name="keywords" content="digitale Bürgerbeteiligung Schweiz, Bürgerbeteiligungsplattform Gemeinde, Decidim, Online Bürgerbeteiligung, partizipatives Budget Gemeinde, digitale Partizipation Städte und Gemeinden">
 <meta name="description" content="Partecipazione digitale dei cittadini per i comuni in Svizzera: piattaforma basata su Decidim, prezzo annuale secondo il numero di abitanti.">
@@ -423,7 +423,7 @@
 <p class="gp-text gp-klein" data-i18n="gp.mwst">Tutti i prezzi in CHF. Prezzi finali: Meyssens non è soggetto all'IVA, non viene fatturata alcuna IVA. Se Meyssens diventa soggetto all'IVA, i prezzi saranno fatturati con l'aggiunta dell'IVA legale.</p>
 <!-- auto:g-preise:ende -->
 <a href="#anfrage" class="btn-p pk-knopf"><span data-i18n="pilot.cta">Richiedere un'offerta</span> <svg width="14" height="14" viewbox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></a>
-<a href="/konfigurator/?fuer=gemeinde" class="btn-s pk-knopf"><span data-i18n="pilot.konf">Comporre e vedere il prezzo (in tedesco)</span></a>
+<a href="/konfigurator/?fuer=gemeinde" class="btn-s pk-knopf"><span data-i18n="pilot.konf">Comporre e vedere il prezzo (in tedesco)</span></a>
 </div>
 </div>
 </section>
@@ -693,7 +693,7 @@ document.querySelectorAll('form[action*="app.meyssens.ch/api/v1/kontakt"]:not([d
     if(!warten){
       warten = [];
       var s = document.createElement('script');
-      s.src = '/assets/gemeinden-sprachen.js?v=c330425342';
+      s.src = '/assets/gemeinden-sprachen.js?v=d804b71891';
       s.onload = function(){ warten.forEach(function(f){ f(); }); };
       s.onerror = fertigGeladen;
       document.head.appendChild(s);
