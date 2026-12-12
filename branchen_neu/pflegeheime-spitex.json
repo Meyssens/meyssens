@@ -2,7 +2,7 @@
  "aufbau": 2,
  "paket": "anfragen",
  "argument": {
-  "de": "als Ergänzung zu Ihrer Fachsoftware: Antwort in Minuten, Terminbuchung durch die Interessenten selbst und Nachfassen bei offenen Anfragen, jeweils als Entwurf zur Freigabe"
+  "de": "als Ergänzung zu Ihrer Fachsoftware: Antwortentwurf, Terminbuchung durch die Interessenten selbst und Nachfassen bei offenen Anfragen, jeweils als Entwurf zur Freigabe"
  },
  "rechner": {
   "stunden_monat": 8,
@@ -326,10 +326,10 @@
   },
   {
    "titel": {
-    "de": "Antwort in Minuten",
-    "fr": "Réponse en quelques minutes",
-    "it": "Risposta in pochi minuti",
-    "en": "Reply within minutes"
+    "de": "Antwortentwurf",
+    "fr": "Projet de réponse",
+    "it": "Bozza di risposta",
+    "en": "Draft reply"
    },
    "text": {
     "de": "Entwurf mit Ihren allgemeinen Angaben und Unterlagen, ohne Auskunft zu Personen.",
@@ -392,10 +392,10 @@
   "en": "With Meyssens, care homes and home care organisations can digitise working time recording, the booking of viewings and information meetings, and the pre-check of service billing; care decisions stay outside, and a person must always approve. The most important limit is professional secrecy under Art. 321 of the Swiss Criminal Code: relatives only receive information with explicit consent, and no building block gives information about individual people."
  },
  "preis_text": {
-  "de_quelle": "Passendes Paket «Anfragen», als Ergänzung zu Ihrer Fachsoftware: Antwort in Minuten, Terminbuchung durch die Interessenten selbst und Nachfassen bei offenen Anfragen, jeweils als Entwurf zur Freigabe. Ab %(monat)s pro Monat, monatlich kündbar.",
-  "fr": "Forfait adapté « Demandes », en complément de votre logiciel métier : réponse en quelques minutes, prise de rendez-vous par les prospects eux-mêmes et relance des demandes en suspens, à chaque fois sous forme de brouillon à valider. Dès %(monat)s par mois, résiliable chaque mois.",
-  "it": "Pacchetto adatto «Richieste», a complemento del suo software specialistico: risposta in pochi minuti, prenotazione dell'appuntamento da parte degli interessati stessi e sollecito delle richieste aperte, sempre come bozza da approvare. Da %(monat)s al mese, disdicibile ogni mese.",
-  "en": "Suitable package “Enquiries”, as an addition to your specialist software: a reply within minutes, booking by prospects themselves and follow-up on open enquiries, each as a draft for approval. From %(monat)s per month, cancellable monthly."
+  "de_quelle": "Passendes Paket «Anfragen», als Ergänzung zu Ihrer Fachsoftware: Antwortentwurf, Terminbuchung durch die Interessenten selbst und Nachfassen bei offenen Anfragen, jeweils als Entwurf zur Freigabe. Ab %(monat)s pro Monat, monatlich kündbar.",
+  "fr": "Forfait adapté « Demandes », en complément de votre logiciel métier : projet de réponse, prise de rendez-vous par les prospects eux-mêmes et relance des demandes en suspens, à chaque fois sous forme de brouillon à valider. Dès %(monat)s par mois, résiliable chaque mois.",
+  "it": "Pacchetto adatto «Richieste», a complemento del suo software specialistico: bozza di risposta, prenotazione dell'appuntamento da parte degli interessati stessi e sollecito delle richieste aperte, sempre come bozza da approvare. Da %(monat)s al mese, disdicibile ogni mese.",
+  "en": "Suitable package “Enquiries”, as an addition to your specialist software: a draft reply, booking by prospects themselves and follow-up on open enquiries, each as a draft for approval. From %(monat)s per month, cancellable monthly."
  },
  "faq": [
   {

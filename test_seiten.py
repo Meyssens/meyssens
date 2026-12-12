@@ -441,7 +441,7 @@ for b in (b for b in branchen_daten if b.get("bausteine") and not b.get("automat
     text = seiten.get("/branchen/%s/" % b["slug"], ("",))[0]
     teil = zwischen(text, '<section id="bausteine">', "</section>") if '<section id="bausteine">' in text else ""
     if "data-branche-neu=" in text:
-        teil = re.search(r'<p class="bn-weitere">.*?</p>', text, flags=re.S).group(0)
+        teil = zwischen(text, '<section id="angebote"', "</section>")
     for x in b["bausteine"]:
         if 'href="/produkte/%s/"' % x not in teil:
             fehler.append("/branchen/%s/: Baustein %s fehlt im Abschnitt #bausteine" % (b["slug"], x))
@@ -629,6 +629,8 @@ for a in artikel:
         alle_b.append((a["slug"], a["name"], a["kurz"], a["automatisierung"]["bausteine"][:3], a["automatisierung"]["kette"]))
 # Neue Branche nur als branchen_neu/<slug>.json (wie build.py: Eintrag aus der Datei)
 import branche_neu as BN_hub
+import katalog as KT_hub
+import pakete as PK_hub
 _alt = {x[0] for x in alle_b}
 for _s, _n in sorted(BN_hub.lade(ROOT)["branchen"].items()):
     if _s not in _alt:
@@ -647,6 +649,15 @@ for slug, name, kurz, liste, kette in alle_b:
         fehler.append("/branchen/: Vorschau fehlt für %s" % slug)
         continue
     v = v.group(1)
+    if 'href="/branchen/%s/#angebote"' % slug in v:
+        # Branchenseite mit «Ihre Angebote» (12.12.2026): Vorschau zeigt Paket und Abläufe mit Katalogpreis bzw. «Preis nach Aufwand»
+        n_ = BN_hub.lade(ROOT)["branchen"].get(slug, {})
+        if v.count('href="/branchen/%s/#angebote"' % slug) != len(n_.get("ablaeufe", [])) or "Paket «" not in v:
+            fehler.append("/branchen/: Vorschau %s: Angebote passen nicht zur Branchenseite" % slug)
+        for b_ in re.findall(r"CHF [\d']+", v):
+            if b_ not in {KT_hub.chf(KT_hub.ab_monat(x["katalog"])) for x in PK_hub.PAKETE}:
+                fehler.append("/branchen/: Vorschau %s: Betrag %s nicht im Katalog" % (slug, b_))
+        continue
     punkte = re.findall(r'<li><a href="/produkte/([^/]+)/"><span class="bvor-titel">([^<]+)</span>.*?<span class="status-chip">([^<]+)</span></li>', v)
     if [(x, nach_p[x]["name"], nach_p[x]["status"]) for x in liste] != [(p, html.unescape(t), st) for p, t, st in punkte]:
         fehler.append("/branchen/: Vorschau %s: Bausteine oder Status passen nicht zu produkte.json" % slug)
@@ -848,7 +859,8 @@ for url in geo_seiten:
     # neuer Aufbau der Branchenseiten (Auftrag Lionel 06.12.2026): Kurzantwort bewusst weiter unten
     if ("data-branche-neu=" not in text and text.find(k) > text.find("</h1>") + 40) or text.find("</h1>") < 0:
         fehler.append("%s: Kurzantwort nicht direkt unter dem H1" % url)
-    if not re.search(r"(CHF \d|Preis nach Aufwand|Anfrage per Mail)", k):
+    # Branchenseiten (Auftrag Lionel 12.12.2026): Preis nur in «Ihre Angebote», nicht im Kasten wiederholen
+    if "data-branche-neu=" not in text and not re.search(r"(CHF \d|Preis nach Aufwand|Anfrage per Mail)", k):
         fehler.append("%s: Preis als Text fehlt im Kasten" % url)
     if not re.search(r'Zuletzt aktualisiert am <time datetime="\d{4}-\d\d-\d\d">\d\d\.\d\d\.\d{4}</time>', k):
         fehler.append("%s: sichtbares Datum «zuletzt aktualisiert» fehlt" % url)
@@ -874,6 +886,7 @@ js_bn = (ROOT / "assets" / "branche.js").read_text(encoding="utf-8")
 if "prefers-reduced-motion" not in js_bn or "IntersectionObserver" not in js_bn or re.search(r"https?://", js_bn):
     fehler.append("assets/branche.js: Animation ohne Einblende-Start, ohne reduzierte Bewegung oder mit fremder Quelle")
 neue = [u for u, (t, _) in seiten.items() if "data-branche-neu=" in t]
+BN_DATEN = BN.lade(ROOT)["branchen"]
 for url in neue:
     text = seiten[url][0]
     slug = url.split("/")[2]
@@ -891,25 +904,38 @@ for url in neue:
         fehler.append("%s: erster Bildschirm nicht mit genau einem Hauptknopf" % url)
     if held.count('class="bn-s ') != 4 or "Beispiel mit erfundenen Daten" not in held:
         fehler.append("%s: Ablauf im ersten Bildschirm nicht mit 4 Stationen und Beispiel-Hinweis" % url)
-    # Katalog (07.12.2026): Paket mit «ab CHF X pro Monat» und Kennzeichnung, ohne Einrichtung und Laufzeit; ohne Paket «Preis nach Aufwand»
-    if not (re.search(r"ab <strong>CHF \d+</strong> pro Monat", held) and 'data-i18n="b.start"' in held) and \
-            not ("Preis nach Aufwand" in held and "kurzantwort" in text and "Preis nach Aufwand" in zwischen(text, '<div class="kurzantwort', "</div>")):
-        fehler.append("%s: Paket mit Monatspreis und Kennzeichnung (oder Preis nach Aufwand ohne Paket) fehlt im ersten Bildschirm" % url)
-    if re.search(r"Einrichtung ab|Mindestlaufzeit|Testlauf", held):
-        fehler.append("%s: erster Bildschirm mit Einrichtungsgebühr, Laufzeit oder Testlauf" % url)
-    # Aufbau 2 (Auftrag Lionel 06.12.2026): «Kurz gesagt» direkt unter dem ersten Bildschirm; Garagen passt Lionel selbst an
-    if slug != "garagen":
-        nach_held = text[text.index("</section>", text.index('<section class="bn-held">')) + len("</section>"):].lstrip()
-        if not nach_held.startswith('<section class="bn-kurz-abschnitt"') or 'id="kurz-gesagt"' not in nach_held[:600]:
-            fehler.append("%s: «Kurz gesagt» steht nicht direkt unter dem ersten Bildschirm" % url)
+    # Auftrag Lionel 12.12.2026: Kopf mit Paket und «ab CHF X pro Monat», Hauptknopf «Paket zusammenstellen», Nebenknopf
+    # «Anfrage senden»; keine Zeitangabe zur Einrichtung, kein MWST-Hinweis, keine Laufzeit im Kopf
+    if not re.search(r"ab <strong>CHF \d+</strong> pro Monat", held):
+        fehler.append("%s: Paket mit Monatspreis fehlt im ersten Bildschirm" % url)
+    if 'href="/konfigurator/?branche=%s"' % slug in held and ">Paket zusammenstellen<" not in held:
+        fehler.append("%s: Hauptknopf heisst nicht «Paket zusammenstellen»" % url)
+    if not re.search(r'class="btn-s" data-i18n="b.anfrage"[^>]*>Anfrage senden<', held) and "Bald verfügbar" not in held:
+        fehler.append("%s: Nebenknopf «Anfrage senden» fehlt im ersten Bildschirm" % url)
+    if re.search(r"Einrichtung ab|Mindestlaufzeit|Testlauf|Minuten|startbereit|MWST", sichtbar_text(held), re.I):
+        fehler.append("%s: erster Bildschirm mit Einrichtungsgebühr, Zeitangabe, MWST oder Testlauf" % url)
+    # Reihenfolge: Kopf → Ihre Angebote → Abläufe → (Rechner) → Fragen → Anfrage
+    nach_held = text[text.index("</section>", text.index('<section class="bn-held">')) + len("</section>"):].lstrip()
+    if not nach_held.startswith('<section id="angebote"'):
+        fehler.append("%s: «Ihre Angebote» steht nicht direkt nach dem Kopf" % url)
+    reihe = [text.find(x) for x in ('<section id="angebote"', '<section id="ablaeufe"', '<section id="fragen"', '<section id="anfrage-abschnitt"')]
+    if -1 in reihe or reihe != sorted(reihe):
+        fehler.append("%s: Reihenfolge Angebote, Abläufe, Fragen, Anfrage stimmt nicht" % url)
+    ang = zwischen(text, '<section id="angebote"', "</section>")
+    n_ablaeufe = len(BN_DATEN[slug]["ablaeufe"]) if slug in BN_DATEN else 0
+    if ang.count("<article class=") != n_ablaeufe or ang.count('<article class="bn-paket ') != 1:
+        fehler.append("%s: «Ihre Angebote» nicht mit Paket und einer Karte je Ablauf (%d)" % (url, n_ablaeufe))
+    if sichtbar_text(zwischen(text, "<main", "</main>")).count("meyssens ist nicht mwst-pflichtig") != 1 or "meyssens ist nicht mwst-pflichtig" not in sichtbar_text(ang):
+        fehler.append("%s: MWST-Hinweis nicht genau einmal (am Ende von «Ihre Angebote»)" % url)
+    for teil, name in ((zwischen(text, '<div class="kurzantwort', "</div>"), "Kurz gesagt"), (zwischen(text, '<section id="fragen"', "</section>"), "Fragen")):
+        if re.search(r"CHF [\d']+ pro Monat", sichtbar_text(teil), re.I):
+            fehler.append("%s: Preis in «%s» wiederholt" % (url, name))
     if len(re.findall(r'<a href="#[a-z-]+"', zwischen(text, '<div class="bn-sprung"', "</div>"))) != 3:
         fehler.append("%s: nicht genau drei Anker" % url)
     # Funnel (07.12.2026): Leiste mit Anfrage, Vormerken (Paket «bald») oder Konfigurator mit Vorwahl der Branche
     leiste_ = zwischen(text, 'id="bn-leiste"', "</div>") if 'id="bn-leiste"' in text else ""
     if 'href="#anfrage"' not in leiste_ and 'href="/konfigurator/?branche=%s"' % slug not in leiste_:
         fehler.append("%s: klebende Leiste mit Anfrage oder Konfigurator fehlt" % url)
-    if len(re.findall(r'<div class="bn-karte">', text)) != 3:
-        fehler.append("%s: nicht genau drei Nutzenkarten" % url)
     if text.count('class="angebot') or "Passende Produkte" in text:
         fehler.append("%s: altes Produktraster noch vorhanden" % url)
     main = re.sub(r"<!-- (quelle|langtext) -->.*?<!-- /\1 -->", "", zwischen(text, "<main", "</main>"), flags=re.S)
@@ -953,8 +979,8 @@ for url in ("/mahnwesen/", "/anfragen/", "/wartung-service/", "/unterlagen-einfo
             fehler.append("%s: Staffelpreis %s fehlt" % (url, KT.chf(rp)))
     if KT.START["texte"][KT.start(bid)["modus"]].split(":")[0] not in t_:
         fehler.append("%s: Kennzeichnung aus startbereitschaft.json fehlt" % url)
-    if "Zusammenstellen und Preis sehen" not in t_ or 'href="/konfigurator/"' not in t_:
-        fehler.append("%s: Knopf «Zusammenstellen und Preis sehen» fehlt" % url)
+    if PK.KONFIG_KNOPF not in t_ or 'href="/konfigurator/"' not in t_:
+        fehler.append("%s: Knopf «%s» fehlt" % (url, PK.KONFIG_KNOPF))
     ld_ = " ".join(re.findall(r'<script type="application/ld\+json">(.*?)</script>', t_, flags=re.S))
     if '"AggregateOffer"' not in ld_ or '"unitCode": "MON"' not in ld_ or '"lowPrice"' not in ld_ or '"highPrice"' not in ld_:
         fehler.append("%s: JSON-LD ohne AggregateOffer mit Monatspreis je Staffel" % url)
@@ -974,7 +1000,7 @@ for g in KT.gemeinde_pakete():
     for url in ("/preise/", "/gemeinden/"):
         if KT.chf(KT.gemeinde_jahr(g)) not in seiten[url][0]:
             fehler.append("%s: Gemeinde-Jahrespreis %s fehlt" % (url, KT.chf(KT.gemeinde_jahr(g))))
-for muss in (KT.buendel_text(), KT.jahres_text(), KT.einrichtung_text("unternehmen"), "Zusammenstellen und Preis sehen"):
+for muss in (KT.buendel_text(), KT.jahres_text(), KT.einrichtung_text("unternehmen"), PK.KONFIG_KNOPF):
     if muss not in html.unescape(pr):
         fehler.append("/preise/: «%s» fehlt" % muss)
 # E-77 (08.12.2026): Bausteine mit Katalogstatus «bald» (Mail-Assistent, Chatbot bis Vertex steht) sind nirgends bestellbar:

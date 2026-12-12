@@ -319,10 +319,10 @@
   },
   {
    "titel": {
-    "de": "Antwort in Minuten",
-    "fr": "Réponse en quelques minutes",
-    "it": "Risposta in pochi minuti",
-    "en": "Reply within minutes"
+    "de": "Antwortentwurf",
+    "fr": "Projet de réponse",
+    "it": "Bozza di risposta",
+    "en": "Draft reply"
    },
    "text": {
     "de": "Entwurf mit Ihren Angaben zu Räumen, Menüs und Preisen, bereit zur Freigabe.",
@@ -444,9 +444,9 @@
     "en": "What does automation cost for hotels and restaurants?"
    },
    "antwort": {
-    "fr": "Pour ce secteur, le forfait « Demandes » convient : dès %(monat)s par mois, résiliable chaque mois, sans frais de mise en place. Tous les prix mensuels figurent sur la page Prix.",
-    "it": "Per questo settore è adatto il pacchetto «Richieste»: da %(monat)s al mese, disdicibile ogni mese, senza costi di configurazione. Tutti i prezzi mensili si trovano nella pagina Prezzi.",
-    "en": "For this industry the “Enquiries” package fits: from %(monat)s per month, cancellable monthly, with no setup fee. All monthly prices are on the Prices page."
+    "fr": "Pour ce secteur, le forfait « Demandes » convient. Prix et durée : voir « Vos offres » plus haut. Tous les prix mensuels figurent sur la page Prix.",
+    "it": "Per questo settore è adatto il pacchetto «Richieste». Prezzo e durata: vedi «Le sue offerte» più in alto. Tutti i prezzi mensili si trovano nella pagina Prezzi.",
+    "en": "For this industry the “Enquiries” package fits. Price and term: see “Your options” above. All monthly prices are on the Prices page."
    }
   },
   {

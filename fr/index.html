@@ -5,7 +5,7 @@
 <script>/* Sprachseiten (sprachseiten.py) */window.MS_SPRACHEN={"de": "/", "fr": "/fr/", "it": "/it/", "en": "/en/"};(function(){var c="fr",m=window.MS_SPRACHEN;try{var l=localStorage.getItem("meyssens_lang");if(c==="de"&&l&&l!=="de"&&m[l]){location.replace(m[l]+location.search+location.hash);return}if(c!=="de")localStorage.setItem("meyssens_lang",c)}catch(e){}document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest(".lang-btn");if(!b)return;var z=b.getAttribute("data-lang");if(!m[z])return;e.preventDefault();e.stopImmediatePropagation();try{localStorage.setItem("meyssens_lang",z)}catch(x){}if(z!==c){try{window.umami&&umami.track("sprache-wechseln",{sprache:z})}catch(x){}location.href=m[z]+location.hash}},true)})();</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<script>/* Gespeicherte Sprache FR/IT/EN: Inhalt bis zur Übersetzung verbergen (kein Layoutsprung) und Übersetzungen sofort vorladen */try{var l=localStorage.getItem('meyssens_lang');if(l==='fr'||l==='it'||l==='en'){document.documentElement.classList.add('sprache-laedt');var p=document.createElement('link');p.rel='preload';p.as='script';p.href='/assets/start-sprachen.js?v=5a27c23b39';document.head.appendChild(p)}}catch(e){}</script>
+<script>/* Gespeicherte Sprache FR/IT/EN: Inhalt bis zur Übersetzung verbergen (kein Layoutsprung) und Übersetzungen sofort vorladen */try{var l=localStorage.getItem('meyssens_lang');if(l==='fr'||l==='it'||l==='en'){document.documentElement.classList.add('sprache-laedt');var p=document.createElement('link');p.rel='preload';p.as='script';p.href='/assets/start-sprachen.js?v=e439988947';document.head.appendChild(p)}}catch(e){}</script>
 <title>Solutions numériques pour communes et entreprises, Suisse</title>
 <meta name="description" content="Plateforme de participation pour les communes, automatisation des tâches répétitives pour les entreprises. D'un seul interlocuteur.">
 <meta property="og:title" content="Solutions numériques pour communes et entreprises, Suisse">
@@ -265,7 +265,7 @@
 <p class="sx-preise"><span data-i18n="sx.preise">Les prix mensuels sont publiés sur la page des prix.</span> <a href="/preise/"><span data-i18n="sx.preise_link">Voir les prix</span> <svg width="14" height="14" viewbox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></a></p>
 </div>
 <div class="sx-knoepfe r">
-<a href="/konfigurator/" class="btn-p"><span data-i18n="sx.knopf">Composer les modules</span> <svg width="14" height="14" viewbox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></a>
+<a href="/konfigurator/" class="btn-p"><span data-i18n="sx.knopf">Composer le forfait (en allemand)</span> <svg width="14" height="14" viewbox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></a>
 <a href="#gespraech" class="btn-s"><span data-i18n="s.gespraech">Prendre rendez-vous</span></a>
 </div>
 </div>
@@ -1114,7 +1114,7 @@ document.addEventListener('keydown', function(e){
     if(!warten){
       warten = [];
       var s = document.createElement('script');
-      s.src = '/assets/start-sprachen.js?v=5a27c23b39';
+      s.src = '/assets/start-sprachen.js?v=e439988947';
       s.onload = function(){ warten.forEach(function(f){ f(); }); };
       s.onerror = fertigGeladen;
       document.head.appendChild(s);

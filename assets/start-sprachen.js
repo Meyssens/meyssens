@@ -395,7 +395,7 @@ const I18N = {
     "sx.p3": "Communes : prix annuel selon le nombre d'habitants, résiliable pour la fin de l'année de facturation en cours",
     "sx.preise": "Les prix mensuels sont publiés sur la page des prix.",
     "sx.preise_link": "Voir les prix",
-    "sx.knopf": "Composer les modules",
+    "sx.knopf": "Composer le forfait (en allemand)",
     "sx.liste": "Comment ça se passe, en quatre étapes",
     /* auto:kurz:ende */
     "nav.gemeinden": "Pour les communes", "nav.unternehmen": "Pour les entreprises", "nav.ueberuns": "À propos", "nav.pakete": "Forfaits", "s.u.pakete": "Modules avec prix mensuels",
@@ -835,7 +835,7 @@ const I18N = {
     "sx.p3": "Comuni: prezzo annuale secondo il numero di abitanti, disdicibile alla fine dell'anno di fatturazione in corso",
     "sx.preise": "I prezzi mensili sono pubblicati nella pagina dei prezzi.",
     "sx.preise_link": "Vedere i prezzi",
-    "sx.knopf": "Comporre i moduli",
+    "sx.knopf": "Comporre il pacchetto (in tedesco)",
     "sx.liste": "Come funziona, in quattro passi",
     /* auto:kurz:ende */
     "nav.gemeinden": "Per i comuni", "nav.unternehmen": "Per le aziende", "nav.ueberuns": "Chi siamo", "nav.pakete": "Pacchetti", "s.u.pakete": "Moduli con prezzi mensili",
@@ -1275,7 +1275,7 @@ const I18N = {
     "sx.p3": "Municipalities: annual price by population, cancellable at the end of the current billing year",
     "sx.preise": "The monthly prices are published on the pricing page.",
     "sx.preise_link": "See prices",
-    "sx.knopf": "Put together your building blocks",
+    "sx.knopf": "Build your package (in German)",
     "sx.liste": "How it works, in four steps",
     /* auto:kurz:ende */
     "nav.gemeinden": "For municipalities", "nav.unternehmen": "For businesses", "nav.ueberuns": "About us", "nav.pakete": "Packages", "s.u.pakete": "Building blocks with monthly prices",

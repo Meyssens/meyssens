@@ -109,8 +109,8 @@
   var glanz = function (x) { x.classList.add("bn-glanz"); x.addEventListener("animationend", function (e) { if (e.target === x) x.classList.remove("bn-glanz"); }); };
   if (!still && IO) {
     var rein = [];
-    document.querySelectorAll(".bn-karten, .bn-ablaeufe, #paket").forEach(function (g) {
-      g.querySelectorAll(".bn-karte, .bn-ablauf, .bn-paket").forEach(function (x, k) {
+    document.querySelectorAll(".bn-angebote-raster, .bn-ablaeufe").forEach(function (g) {
+      g.querySelectorAll(".bn-angebot, .bn-paket, .bn-ablauf").forEach(function (x, k) {
         if (x.getBoundingClientRect().top < innerHeight) return;
         x.classList.add("r"); x.style.transitionDelay = k * 120 + "ms"; rein.push(x);
       });
@@ -153,6 +153,21 @@
       ziele.forEach(function (z) { lio.observe(z); });
     }
   }
+
+  // --- «Anfrage dazu» auf einer Angebotskarte: Thema im Formular vorausfüllen (Name der Karte in der gewählten Sprache).
+  //     Ein selbst geschriebener Text bleibt stehen; nur ein früher vorausgefülltes Thema wird ersetzt.
+  var themaFeld = document.getElementById("anf-thema");
+  var vorgefuellt = "";
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest ? e.target.closest("[data-anfrage-thema]") : null;
+    if (!a || !themaFeld) return;
+    var karte = a.closest(".bn-angebot");
+    var name = karte && karte.querySelector(".bn-angebot-name");
+    var zu = document.getElementById("bn-anfrage-zu");
+    if (!name) return;
+    var text = ((zu ? zu.textContent : "Anfrage zu:") + " " + name.textContent).replace(/\s+/g, " ").trim();
+    if (!themaFeld.value.trim() || themaFeld.value === vorgefuellt) { themaFeld.value = text; vorgefuellt = text; }
+  });
 
   // --- Rechner «Was kostet Sie das heute?»: Stunden × Stundensatz pro Monat neben dem Paketpreis (aus dem Katalog,
   //     data-preis-rappen). Ohne JavaScript steht das Beispiel fertig gerechnet da; hier werden nur Zahlen ersetzt.

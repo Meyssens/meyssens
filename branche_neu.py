@@ -1,8 +1,9 @@
 """Branchenseiten im neuen Aufbau (Auftrag Lionel 06.12.2026), zuerst nur /branchen/garagen/ als Vorlage.
 
-Aufbau: erster Bildschirm (Ergebnis als Überschrift, ein Satz Nutzen, animierter Ablauf mit erfundenen Daten,
-Paket mit Preis und Laufzeit, genau ein Hauptknopf), drei Nutzenkarten, Abläufe als animierte Schritte, Paket und
-«Weitere Bausteine» in einer Zeile, darunter Kurzantwort, FAQ, Quellen und das Anfrageformular.
+Aufbau (Auftrag Lionel 12.12.2026): Kopf mit Beispiel (Ergebnis als Überschrift, ein Satz Nutzen, animierter Ablauf mit
+erfundenen Daten, Paket mit Preis, Hauptknopf «Paket zusammenstellen» und Nebenknopf «Anfrage senden») → «Ihre Angebote
+für <Branche>» (eine Karte je Angebot, MWST-Hinweis einmal am Ende) → «So läuft es im Alltag» → «Rechnen Sie nach» →
+Fragen (mit «Kurz gesagt» und «In der Schweiz») → Anfrage; danach Hintergrund und Quellen.
 
 Sprachen: Deutsch steht im HTML. FR/IT/EN stehen in assets/branche-<slug>-sprachen.js (aus branchen_neu.json erzeugt)
 und werden erst geladen, wenn jemand eine andere Sprache wählt oder gewählt hat (assets/branche.js).
@@ -180,33 +181,25 @@ KONFIGURATOR = "/konfigurator/"
 
 
 def aktion_knopf(t, slug, q, ctx, n, allg):
-    """Hauptknopf (erster Bildschirm, Paket-Abschnitt, klebende Leiste) und Textlinks.
+    """Knöpfe (Auftrag Lionel 12.12.2026, einheitlich auf allen Branchenseiten): Hauptknopf «Paket zusammenstellen» auf
+    /konfigurator/?branche=<slug> (Vorwahl: assets/konfigurator-schritte.js), Nebenknopf «Anfrage senden» zum Formular.
 
-    - Paket bestellbar und Branche mit Rechner: «Bestellen und selbst einrichten» mit «Nach Zahlungseingang in wenigen Minuten selbst eingerichtet.» (Kennzeichnung «sofort») bzw.
-      «Zusammenstellen und Preis sehen» auf /konfigurator/?branche=<slug>; die Vorwahl setzt assets/konfigurator-schritte.js.
-    - Paket mit Katalogstatus «bald»: «Bald verfügbar: vormerken» zum Anfrageformular (nichts bestellbar).
-    - ohne Paket oder ohne Rechner (Garagen, von Lionel selbst gepflegt): wie bisher «Anfrage senden».
+    - Paket mit Katalogstatus «bald»: Hauptknopf «Bald verfügbar: vormerken» zum Anfrageformular (nichts bestellbar).
+    - ohne Paket oder ohne Rechner: Hauptknopf «Anfrage senden».
+    Keine Zeitangabe zur Einrichtung mehr beim Knopf (früher «Nach Zahlungseingang in wenigen Minuten selbst eingerichtet.»).
     """
-    anfrage_link = '<a href="#anfrage" class="bn-textlink" data-i18n="b.anfrage">Anfrage senden</a>'
-    paket_link = '<a href="#paket" class="bn-textlink" data-i18n="b.paket.mehr">Was im Paket steckt</a>'
+    neben = '<a href="#anfrage" class="btn-s" data-i18n="b.anfrage">Anfrage senden</a>'
     if q and n.get("rechner") and not ctx.get("bald"):
-        key = "b.einrichten" if ctx.get("start_modus") == "sofort" else "b.konfigurieren"
-        text = t.setze(key, allg[key])
+        text = t.setze("b.zusammenstellen", allg["b.zusammenstellen"])
         href = "%s?branche=%s" % (KONFIGURATOR, slug)
-        knopf = '<a href="%s" class="btn-p%%s" data-i18n="%s" data-konfigurator="%s">%s</a>' % (href, key, slug, text)
-        # E-91 Punkt 7: kein «In 5 Minuten»; bei Sofortstart der Hinweis auf den Zahlungseingang
-        start = ('<span class="bn-start" data-i18n="b.start">%s</span>' % t.setze("b.start", allg["b.start"])
-                 if key == "b.einrichten" else "")
-        return {"held": (knopf % ' bn-haupt" id="bn-haupt') + anfrage_link + paket_link + start,
-                "paket": (knopf % "") + " ",
-                "leiste": knopf % " bn-leiste-knopf"}
+        knopf = '<a href="%s" class="btn-p%%s" data-i18n="b.zusammenstellen" data-konfigurator="%s">%s</a>' % (href, slug, text)
+        return {"held": (knopf % ' bn-haupt" id="bn-haupt') + neben, "paket": knopf % "", "leiste": knopf % " bn-leiste-knopf"}
     if q and n.get("rechner") and ctx.get("bald"):
         text = t.setze("b.vormerken", allg["b.vormerken"])
         knopf = '<a href="#anfrage" class="btn-p%%s" data-i18n="b.vormerken">%s</a>' % text
-        return {"held": (knopf % ' bn-haupt" id="bn-haupt') + paket_link, "paket": (knopf % "") + " ",
-                "leiste": knopf % " bn-leiste-knopf"}
+        return {"held": knopf % ' bn-haupt" id="bn-haupt', "paket": knopf % "", "leiste": knopf % " bn-leiste-knopf"}
     knopf = '<a href="#anfrage" class="btn-p%s" data-i18n="b.anfrage">Anfrage senden</a>'
-    return {"held": (knopf % ' bn-haupt" id="bn-haupt') + paket_link, "paket": "", "leiste": knopf % " bn-leiste-knopf"}
+    return {"held": knopf % ' bn-haupt" id="bn-haupt', "paket": knopf % "", "leiste": knopf % " bn-leiste-knopf"}
 
 
 def chf_ganz(franken):
@@ -267,7 +260,7 @@ def rechner_html(t, n, q, ctx, allg, preiszeile, paket_name, mwst):
             '    <p class="bn-r-fazit" data-r="mehr"%s data-i18n="b.rechner.mehr">%s</p>\n'
             '    <p class="bn-r-fazit" data-r="weniger"%s data-i18n="b.rechner.weniger">%s</p>\n'
             '  </div>\n'
-            '  <p class="bn-klein"><span data-i18n="b.rechner.hinweis">%s</span> <span data-i18n="b.mwst">%s</span></p>\n'
+            '  <p class="bn-klein"><span data-i18n="b.rechner.hinweis">%s</span></p>\n'
             '</section>\n\n'
             % (ctx["preis_rappen"], html.escape(allg["b.rechner.label"]["de"]), html.escape(allg["b.rechner.titel"]["de"]),
                html.escape(allg["b.rechner.taetigkeit"]["de"]), t.setze("bn.rechner.taetigkeit", r["taetigkeit"]),
@@ -276,7 +269,7 @@ def rechner_html(t, n, q, ctx, allg, preiszeile, paket_name, mwst):
                html.escape(allg["b.rechner.heute"]["de"]), chf_ganz(heute), html.escape(allg["b.rechner.monat"]["de"]),
                paket_name, preiszeile, "" if mehr else " hidden", html.escape(allg["b.rechner.mehr"]["de"]),
                " hidden" if mehr else "", html.escape(allg["b.rechner.weniger"]["de"]),
-               html.escape(allg["b.rechner.hinweis"]["de"]), mwst))
+               html.escape(allg["b.rechner.hinweis"]["de"])))
 
 
 def baue(b, n, allg, ctx):
@@ -307,10 +300,7 @@ def baue(b, n, allg, ctx):
         preis = {}
         preiszeile = t.setze("b.preiszeile", allg["b.preis.aufwand"], roh=True)
         leiste = t.setze("bn.leiste", allg["b.leiste.aufwand"])
-    # Kennzeichnung «Sofort startbereit» / «Wir richten ein» aus startbereitschaft.json (build.py ctx["start"], DE/FR/IT/EN)
-    testlauf = ""
-    if q and ctx.get("start"):
-        testlauf = '      <p class="bn-laufzeit bn-start" data-i18n="b.start">%s</p>\n' % t.setze("b.start", ctx["start"])
+    # Keine Kennzeichnung «Sofort startbereit» und keine Zeitangabe zur Einrichtung auf der Branchenseite (Auftrag Lionel 12.12.2026)
     stand_iso = ctx.get("stand") or b["aktualisiert"]
     stand_ch = datetime.date.fromisoformat(stand_iso).strftime("%d.%m.%Y")
     stand = t.setze("b.ka.stand", allg["b.ka.stand"], roh=True, fmt={"iso": stand_iso, "ch": stand_ch})
@@ -338,22 +328,12 @@ def baue(b, n, allg, ctx):
     paket_kurz = ('    <div class="bn-paket-kurz">\n'
                   '      <p class="bn-paket-titel"><span data-i18n="b.paket">Paket</span> «<span data-i18n="bn.paket_name">%s</span>»</p>\n'
                   '      <p class="bn-preis" data-i18n-html="b.preiszeile">%s</p>\n'
-                  '%s%s'
                   '      <p class="bn-aktion">%s</p>\n'
-                  '    </div>' % (paket_name, preiszeile,
-                                 '      <p class="bn-laufzeit"><span data-i18n="b.laufzeit">%s</span> <span data-i18n="b.mwst">%s</span></p>\n'
-                                 % (html.escape(allg["b.laufzeit"]["de"]), mwst) if q else "", testlauf,
-                                 aktion["held"]))
+                  '    </div>' % (paket_name, preiszeile, aktion["held"]))
 
-    # Nutzenkarten (genau drei; Fachwort mit einer Zeile Erklärung)
+    # Nutzenkarten: Daten bleiben (eintrag_aus_json, Übersicht), auf der Seite entfallen sie seit 12.12.2026 (Seite kürzer)
     if len(n["karten"]) != 3:
         raise SystemExit("%s %s: genau drei Nutzenkarten" % (DATEI, slug))
-    karten = []
-    for i, k in enumerate(n["karten"], 1):
-        fach = ('\n      <p class="bn-fachwort" data-i18n="bn.k%d.f">%s</p>' % (i, t.setze("bn.k%d.f" % i, k["fachwort"]))
-                if k.get("fachwort") else "")
-        karten.append('    <div class="bn-karte">\n      <h3 data-i18n="bn.k%d.t">%s</h3>\n      <p data-i18n="bn.k%d.x">%s</p>%s\n    </div>'
-                      % (i, t.setze("bn.k%d.t" % i, k["titel"]), i, t.setze("bn.k%d.x" % i, k["text"]), fach))
 
     # Abläufe als animierte Schritte
     ablaeufe = []
@@ -380,24 +360,61 @@ def baue(b, n, allg, ctx):
                 ["ba-%s" % x["id"] for x in ctx["ablaeufe"]["ablaeufe"] if x["id"] not in gezeigt]
         ablaeufe.insert(0, "".join('<span class="bn-anker" id="%s"></span>' % x for x in alias))
 
-    # Paket und weitere Bausteine
+    # Abschnitt «Ihre Angebote für <Branche>» (Auftrag Lionel 12.12.2026): direkt nach dem Kopf, eine Karte je Angebot.
+    # Paket: Name, Preis und Laufzeit aus dem Katalog, Leistungen, Hauptknopf zum Konfigurator. Jeder weitere Ablauf der
+    # Branche: Name, Schritt «Automatik» des Ablaufs als Nutzen (was vorbereitet wird), Preisangabe wie bisher («Preis nach Aufwand, Richtwert auf
+    # Anfrage»; ist der Ablauf ein Paket im Katalog, dessen Monatspreis), Knopf «Anfrage dazu» mit vorausgefülltem Thema.
     leistungen = "\n".join('      <li><strong data-i18n="bn.l%d.t">%s</strong> <span data-i18n="bn.l%d.x">%s</span></li>'
                            % (i, t.setze("bn.l%d.t" % i, l["titel"]), i, t.setze("bn.l%d.x" % i, l["text"]))
                            for i, l in enumerate(n["paket_leistungen"], 1))
-    paket = ('  <div class="bn-paket">\n    <div class="bn-paket-kopf">\n'
-             '      <h2 data-i18n="bn.paket_titel">%s</h2>\n'
-             '      <p class="bn-paket-titel"><span data-i18n="b.paket">Paket</span> «<span data-i18n="bn.paket_name">%s</span>»</p>\n'
+    marke_paket = '<span class="bn-marke" data-i18n="b.paket">Paket</span>'
+    paket = ('    <article class="bn-paket bn-angebot-paket">\n    <div class="bn-paket-kopf">\n'
+             '      <p class="bn-angebot-art">%s</p>\n'
+             '      <h3 class="bn-angebot-name">«<span data-i18n="bn.paket_name">%s</span>»</h3>\n'
              '      <p class="bn-preis" data-i18n-html="b.preiszeile">%s</p>\n'
-             '%s%s'
+             '%s'
              '      <p class="bn-aktion">%s<a class="bn-textlink" href="%s" data-i18n="bn.paket_link">%s</a></p>\n'
-             '    </div>\n    <ul class="bn-leistungen">\n%s\n    </ul>\n  </div>'
-             % (t.setze("bn.paket_titel", n["paket_titel"]), paket_name, preiszeile,
-                '      <p class="bn-laufzeit"><span data-i18n="b.laufzeit">%s</span> <span data-i18n="b.mwst">%s</span></p>\n'
-                % (html.escape(allg["b.laufzeit"]["de"]), mwst) if q else "", testlauf,
+             '    </div>\n    <ul class="bn-leistungen">\n%s\n    </ul>\n    </article>'
+             % (marke_paket, paket_name, preiszeile,
+                '      <p class="bn-laufzeit" data-i18n="b.laufzeit">%s</p>\n' % html.escape(allg["b.laufzeit"]["de"]) if q else "",
                 aktion["paket"], q["pfad"] if q else n["paket_pfad"], t.setze("bn.paket_link", n["paket_link"]), leistungen))
+    angebote = [paket]
+    als_karte = set()
+    for i, a in enumerate(n["ablaeufe"], 1):
+        if a.get("paket"):
+            continue
+        key = "bn.a%d" % i
+        pfad = "/%s/" % a["id"]
+        pp = ctx.get("paket_preise", {}).get(pfad)
+        if pp:
+            # Ablauf ist ein Paket im Katalog: Monatspreis aus dem Katalog, nie «nach Aufwand»
+            als_karte.add(pfad)
+            preis_k = '<p class="bn-preis bn-angebot-preis" data-i18n-html="%s.preis">%s</p>' % (
+                key, t.setze(key + ".preis", allg["b.preiszeile.bald" if pp["bald"] else "b.preiszeile"], roh=True, fmt={"monat": pp["monat"]}))
+        else:
+            preis_k = '<p class="bn-angebot-preis" data-i18n="b.preis.aufwand">%s</p>' % html.escape(allg["b.preis.aufwand"]["de"])
+        mass = ('\n      <p class="bn-nach-mass" data-i18n="b.nach_mass">%s</p>' % t.setze("b.nach_mass", allg["b.nach_mass"])
+                if a.get("nach_mass") else "")
+        if pp and aktion["paket"].startswith('<a href="%s' % KONFIGURATOR):
+            # Paket aus dem Katalog: gleiche Kennzeichnung und gleicher Knopf wie das Paket der Branche
+            marke = marke_paket
+            knopf = aktion["paket"]
+        else:
+            marke = '<span class="bn-marke bn-marke-ablauf" data-i18n="b.ablauf">%s</span>' % t.setze("b.ablauf", allg["b.ablauf"])
+            knopf = '<a href="#anfrage" class="btn-s" data-anfrage-thema data-i18n="b.anfrage.dazu">%s</a>' % t.setze("b.anfrage.dazu", allg["b.anfrage.dazu"])
+        angebote.append('    <article class="bn-angebot">\n'
+                        '      <p class="bn-angebot-art">%s</p>\n'
+                        '      <h3 class="bn-angebot-name" data-i18n="%s.t">%s</h3>\n'
+                        '      <p class="bn-angebot-satz" data-i18n="%s.s.2.x">%s</p>\n'
+                        '      %s%s\n'
+                        '      <p class="bn-aktion">%s</p>\n'
+                        '    </article>'
+                        % (marke, key, t.setze(key + ".t", a["titel"]), key, t.setze(key + ".s.2.x", a["schritte"][1]), preis_k, mass, knopf))
     weitere = []
     for s in n["weitere"]:
         if s.startswith("/"):
+            if s in als_karte:
+                continue  # steht schon als Karte im Abschnitt
             # bestellbares Paket (E-91 Punkt 9): Link auf die Paketseite, Preis aus dem Katalog
             pp = ctx["paket_preise"][s]
             k = s.strip("/")
@@ -415,32 +432,35 @@ def baue(b, n, allg, ctx):
         weitere.append('<a href="/produkte/%s/" data-i18n="bn.w.%s">%s</a>%s' % (s, s, t.setze("bn.w." + s, namen), ab))
     # Hinweis «noch nicht im Konfigurator» nur, wenn ein weiterer Baustein nicht im Katalog ist
     ohne_preis = [s for s in n["weitere"] if s not in ctx.get("katalog_preise", {}) and not s.startswith("/")]
-    weitere_html = ('  <p class="bn-weitere">%s<strong data-i18n="b.weitere">Weitere Bausteine:</strong> %s.%s</p>'
-                    % ('<span class="bn-anker" id="automatisierung"></span><span class="bn-anker" id="bausteine"></span>' if v2 else "",
-                       " · ".join(weitere), ' <span data-i18n="b.weitere.preis">%s</span>' % html.escape(allg["b.weitere.preis"]["de"]) if ohne_preis else ""))
+    weitere_html = ('  <p class="bn-weitere"><strong data-i18n="b.weitere">Weitere Bausteine:</strong> %s.%s</p>\n'
+                    % (" · ".join(weitere), ' <span data-i18n="b.weitere.preis">%s</span>' % html.escape(allg["b.weitere.preis"]["de"]) if ohne_preis else "")
+                    if weitere else "")
+    # MWST-Hinweis genau einmal auf der Seite: am Ende des Preisbereichs
+    angebote_html = ('<section id="angebote" class="bn-angebote" aria-labelledby="bn-angebote-titel">\n'
+                     '  <span class="bn-anker" id="paket"></span><span class="bn-anker" id="automatisierung"></span><span class="bn-anker" id="bausteine"></span>\n'
+                     '  <span class="bn-label" data-i18n="b.angebote.label">%s</span>\n'
+                     '  <h2 id="bn-angebote-titel" data-i18n="bn.angebote.titel">%s</h2>\n'
+                     '  <div class="bn-angebote-raster">\n%s\n  </div>\n%s'
+                     '  <p class="bn-klein bn-mwst" data-i18n="b.mwst">%s</p>\n'
+                     '  <span hidden id="bn-anfrage-zu" data-i18n="b.anfrage.zu">%s</span>\n'
+                     '</section>\n\n'
+                     % (t.setze("b.angebote.label", allg["b.angebote.label"]),
+                        t.setze("bn.angebote.titel", {s: allg["b.angebote.titel"][s] % n["name"][s] for s in ("de",) + SPRACHEN}),
+                        "\n".join(angebote), weitere_html, mwst, t.setze("b.anfrage.zu", allg["b.anfrage.zu"])))
 
     # Kurzantwort (GEO), Schweiz, FAQ
     t.nur_uebersetzung("bn.ka", n["kurzantwort"])
-    t.nur_uebersetzung("bn.ka.preis", n["preis_text"], fmt=preis)
+    # «Kurz gesagt» ohne Preis (der Preis steht nur im Abschnitt «Ihre Angebote», Auftrag Lionel 12.12.2026)
     kurzantwort = ('  <div class="kurzantwort bn-kurz" id="kurz-gesagt">\n    <p class="ka-titel" data-i18n="b.ka.titel">Kurz gesagt</p>\n'
                    '    <p class="ka-text" data-i18n="bn.ka">%s</p>\n'
-                   '    <p class="ka-preis"><strong data-i18n="b.ka.preis">Was es mit Meyssens kostet:</strong> <span data-i18n="bn.ka.preis">%s</span> '
-                   '%s<a href="/preise/" data-i18n="b.ka.alle">Alle Preise ansehen</a></p>\n'
                    '    <p class="ka-stand" data-i18n-html="b.ka.stand">%s</p>\n  </div>'
-                   % (html.escape(b["kurzantwort"]), html.escape(ctx["preis_text"]),
-                      '<span data-i18n="b.mwst">%s</span> ' % mwst if q else "", stand))
+                   % (html.escape(b["kurzantwort"]), stand))
     if b.get("schweiz"):
         t.nur_uebersetzung("bn.schweiz", n["schweiz"])
     schweiz = ('  <p class="bn-schweiz"><strong data-i18n="b.schweiz">In der Schweiz:</strong> <span data-i18n="bn.schweiz">%s</span></p>\n'
                % html.escape(b["schweiz"]) if b.get("schweiz") else "")
-    if not v2:
-        gut = ('<section id="gut-zu-wissen" class="bn-flaeche">\n  <h2 data-i18n="b.gut.titel">Gut zu wissen</h2>\n%s\n%s</section>\n'
-               % (kurzantwort, schweiz))
-        kurz_oben = ""
-    else:
-        gut = ('<section id="gut-zu-wissen" class="bn-flaeche">\n  <h2 data-i18n="b.gut.titel">Gut zu wissen</h2>\n%s</section>\n'
-               % schweiz if schweiz else "")
-        kurz_oben = '<section class="bn-kurz-abschnitt" aria-label="Kurz gesagt" data-i18n-aria="b.ka.titel">\n%s\n</section>\n\n' % kurzantwort
+    # «Kurz gesagt» und «In der Schweiz» stehen im Abschnitt Fragen, vor den Fragen (Reihenfolge Auftrag Lionel 12.12.2026)
+    fragen_vorne = kurzantwort + "\n" + schweiz
     langtext = ""
     if ctx.get("langtext"):
         langtext = ('<section id="hintergrund" class="bn-langtext">\n  <span class="bn-label" data-i18n="b.langtext.label">Hintergrund</span>\n'
@@ -483,13 +503,10 @@ def baue(b, n, allg, ctx):
         "nutzen": t.setze("bn.nutzen", n["nutzen"]),
         "fluss": fluss,
         "paket_kurz": paket_kurz,
-        "karten": "\n".join(karten),
         "ablaeufe": "\n".join(ablaeufe),
-        "paket": paket,
-        "weitere": weitere_html,
-        "kurz_oben": kurz_oben,
+        "angebote": angebote_html,
+        "fragen_vorne": fragen_vorne,
         "stil2": STIL2 if v2 else "",
-        "gut": gut,
         "langtext": langtext,
         "faq": "\n".join(faq),
         "quellen": quellen,

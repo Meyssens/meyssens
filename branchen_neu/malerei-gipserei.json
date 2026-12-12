@@ -288,10 +288,10 @@
      "en": "An enquiry arrives in the connected mailbox"
     },
     {
-     "de": "In wenigen Minuten liegt ein Antwortentwurf bereit",
-     "fr": "En quelques minutes, un projet de réponse est prêt",
-     "it": "In pochi minuti è pronta una bozza di risposta",
-     "en": "Within minutes a draft reply is ready"
+     "de": "Ein Antwortentwurf liegt bereit",
+     "fr": "Un projet de réponse est prêt",
+     "it": "È pronta una bozza di risposta",
+     "en": "A draft reply is ready"
     },
     {
      "de": "Sie ergänzen Termin oder Rückfragen und geben frei",
@@ -307,10 +307,10 @@
     }
    ],
    "beispiel": {
-    "de": "Anfrage «Zwei Zimmer neu streichen»: Antwortentwurf mit Rückfrage zu Fläche und Wunschtermin nach 4 Minuten, von Ihnen ergänzt und gesendet.",
-    "fr": "Demande « repeindre deux pièces » : projet de réponse avec question sur la surface et la date souhaitée après 4 minutes, complété et envoyé par vous.",
-    "it": "Richiesta «ritinteggiare due stanze»: bozza di risposta con domanda su superficie e data desiderata dopo 4 minuti, completata e inviata da Lei.",
-    "en": "Enquiry “repaint two rooms”: draft reply asking about the area and preferred date after 4 minutes, completed and sent by you."
+    "de": "Anfrage «Zwei Zimmer neu streichen»: Antwortentwurf mit Rückfrage zu Fläche und Wunschtermin, von Ihnen ergänzt und gesendet.",
+    "fr": "Demande « repeindre deux pièces » : projet de réponse avec question sur la surface et la date souhaitée, complété et envoyé par vous.",
+    "it": "Richiesta «ritinteggiare due stanze»: bozza di risposta con domanda su superficie e data desiderata, completata e inviata da Lei.",
+    "en": "Enquiry “repaint two rooms”: draft reply asking about the area and preferred date, completed and sent by you."
    }
   }
  ],
@@ -466,10 +466,10 @@
     "en": "What do payment reminders cost for a painting or plastering business?"
    },
    "antwort": {
-    "de": "Für diese Branche passt das Paket «Mahnwesen»: ab %(monat)s pro Monat, monatlich kündbar, ohne Einrichtungsgebühr. Persönliches Nachfassen statt nur Automatik: Jede Erinnerung und Mahnung liegt als Entwurf vor, Sie passen sie bei Bedarf an und geben sie frei. Alle Monatspreise stehen auf der Seite Preise.",
-    "fr": "Pour ce secteur, le forfait « Gestion des rappels » convient : dès %(monat)s par mois, résiliable chaque mois, sans frais de mise en place. Un suivi personnel plutôt que la seule automatisation : chaque rappel et chaque relance sont prêts sous forme de brouillon, vous les adaptez si besoin et les validez. Tous les prix mensuels figurent sur la page Prix.",
-    "it": "Per questo settore è adatto il pacchetto «Gestione dei solleciti»: da %(monat)s al mese, disdicibile ogni mese, senza costi di configurazione. Un seguito personale invece della sola automazione: ogni promemoria e sollecito è pronto come bozza, Lei lo adatta se necessario e lo approva. Tutti i prezzi mensili si trovano nella pagina Prezzi.",
-    "en": "For this industry the “Payment reminders” package fits: from %(monat)s per month, cancellable monthly, with no setup fee. Personal follow-up rather than automation alone: every reminder and dunning letter is ready as a draft, you adjust it if needed and approve it. All monthly prices are on the Prices page."
+    "de": "Für diese Branche passt das Paket «Mahnwesen». Preis und Laufzeit stehen oben unter «Ihre Angebote». Persönliches Nachfassen statt nur Automatik: Jede Erinnerung und Mahnung liegt als Entwurf vor, Sie passen sie bei Bedarf an und geben sie frei. Alle Monatspreise stehen auf der Seite Preise.",
+    "fr": "Pour ce secteur, le forfait « Gestion des rappels » convient. Prix et durée : voir « Vos offres » plus haut. Un suivi personnel plutôt que la seule automatisation : chaque rappel et chaque relance sont prêts sous forme de brouillon, vous les adaptez si besoin et les validez. Tous les prix mensuels figurent sur la page Prix.",
+    "it": "Per questo settore è adatto il pacchetto «Gestione dei solleciti». Prezzo e durata: vedi «Le sue offerte» più in alto. Un seguito personale invece della sola automazione: ogni promemoria e sollecito è pronto come bozza, Lei lo adatta se necessario e lo approva. Tutti i prezzi mensili si trovano nella pagina Prezzi.",
+    "en": "For this industry the “Payment reminders” package fits. Price and term: see “Your options” above. Personal follow-up rather than automation alone: every reminder and dunning letter is ready as a draft, you adjust it if needed and approve it. All monthly prices are on the Prices page."
    }
   }
  ],

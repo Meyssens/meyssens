@@ -241,10 +241,10 @@
      "en": "An enquiry arrives in the connected mailbox"
     },
     {
-     "de": "In wenigen Minuten liegt ein Antwortentwurf bereit",
-     "fr": "En quelques minutes, un projet de réponse est prêt",
-     "it": "In pochi minuti è pronta una bozza di risposta",
-     "en": "Within minutes a draft reply is ready"
+     "de": "Ein Antwortentwurf liegt bereit",
+     "fr": "Un projet de réponse est prêt",
+     "it": "È pronta una bozza di risposta",
+     "en": "A draft reply is ready"
     },
     {
      "de": "Sie ergänzen Termin oder Rückfragen und geben frei",
@@ -260,10 +260,10 @@
     }
    ],
    "beispiel": {
-    "de": "Anfrage «Einbauschrank im Dachzimmer»: Antwortentwurf mit Rückfrage zu den Massen und Terminvorschlag für das Aufmass nach 5 Minuten, von Ihnen ergänzt und gesendet.",
-    "fr": "Demande « armoire encastrée sous les combles » : projet de réponse avec question sur les dimensions et proposition de date pour le relevé après 5 minutes, complété et envoyé par vous.",
-    "it": "Richiesta «armadio a muro in mansarda»: bozza di risposta con domanda sulle misure e proposta di data per il rilievo dopo 5 minuti, completata e inviata da Lei.",
-    "en": "Enquiry “built-in wardrobe in the attic room”: draft reply asking for dimensions and suggesting a date for measuring after 5 minutes, completed and sent by you."
+    "de": "Anfrage «Einbauschrank im Dachzimmer»: Antwortentwurf mit Rückfrage zu den Massen und Terminvorschlag für das Aufmass, von Ihnen ergänzt und gesendet.",
+    "fr": "Demande « armoire encastrée sous les combles » : projet de réponse avec question sur les dimensions et proposition de date pour le relevé, complété et envoyé par vous.",
+    "it": "Richiesta «armadio a muro in mansarda»: bozza di risposta con domanda sulle misure e proposta di data per il rilievo, completata e inviata da Lei.",
+    "en": "Enquiry “built-in wardrobe in the attic room”: draft reply asking for dimensions and suggesting a date for measuring, completed and sent by you."
    }
   },
   {
@@ -460,10 +460,10 @@
     "en": "What does quote follow-up cost for a kitchen or furniture maker?"
    },
    "antwort": {
-    "de": "Für diese Branche passt das Paket «Offerten nachfassen»: ab %(monat)s pro Monat, monatlich kündbar, ohne Einrichtungsgebühr. Offene Offerten bleiben im Blick, höchstens zwei kurze Nachfragen, jede als Entwurf zur Freigabe. Alle Monatspreise stehen auf der Seite Preise.",
-    "fr": "Pour ce secteur, le forfait « Relance des offres » convient : dès %(monat)s par mois, résiliable chaque mois, sans frais de mise en place. Les offres ouvertes restent sous contrôle, deux courtes relances au plus, chacune en brouillon à valider. Tous les prix mensuels figurent sur la page Prix.",
-    "it": "Per questo settore è adatto il pacchetto «Sollecito delle offerte»: da %(monat)s al mese, disdicibile ogni mese, senza costi di configurazione. Le offerte aperte restano sott'occhio, al massimo due brevi solleciti, ognuno come bozza da approvare. Tutti i prezzi mensili si trovano nella pagina Prezzi.",
-    "en": "For this industry the “Quote follow-up” package fits: from %(monat)s per month, cancellable monthly, with no setup fee. Open quotes stay in view, at most two short follow-ups, each as a draft for approval. All monthly prices are on the Prices page."
+    "de": "Für diese Branche passt das Paket «Offerten nachfassen». Preis und Laufzeit stehen oben unter «Ihre Angebote». Offene Offerten bleiben im Blick, höchstens zwei kurze Nachfragen, jede als Entwurf zur Freigabe. Alle Monatspreise stehen auf der Seite Preise.",
+    "fr": "Pour ce secteur, le forfait « Relance des offres » convient. Prix et durée : voir « Vos offres » plus haut. Les offres ouvertes restent sous contrôle, deux courtes relances au plus, chacune en brouillon à valider. Tous les prix mensuels figurent sur la page Prix.",
+    "it": "Per questo settore è adatto il pacchetto «Sollecito delle offerte». Prezzo e durata: vedi «Le sue offerte» più in alto. Le offerte aperte restano sott'occhio, al massimo due brevi solleciti, ognuno come bozza da approvare. Tutti i prezzi mensili si trovano nella pagina Prezzi.",
+    "en": "For this industry the “Quote follow-up” package fits. Price and term: see “Your options” above. Open quotes stay in view, at most two short follow-ups, each as a draft for approval. All monthly prices are on the Prices page."
    }
   }
  ],

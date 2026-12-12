@@ -183,15 +183,16 @@ def branchen_preis(slug):
 
 
 def branchen_preis_pruefung(slug, faq):
-    # Preisfrage der Branche nennt genau das zugeordnete Paket mit seinem Monatspreis aus dem Katalog, ohne altes Modell
+    # Preisfrage der Branche nennt genau das zugeordnete Paket, aber keinen Betrag: der Preis steht nur noch im Abschnitt
+    # «Ihre Angebote» und beim Knopf zum Konfigurator (Auftrag Lionel 12.12.2026)
     q, monat = branchen_preis(slug)
-    antworten = [f["antwort"] for f in faq if "CHF" in f["antwort"] and "kostet" in f["frage"]]
+    antworten = [f["antwort"] for f in faq if "kostet" in f["frage"] and "«%s»" % q["name"] in f["antwort"]]
     if not antworten:
-        raise SystemExit("%s: Preisfrage fehlt" % slug)
+        raise SystemExit("%s: Preisfrage mit Paket «%s» fehlt" % (slug, q["name"]))
     for a in antworten:
         andere = [o["name"] for o in PK.PAKETE if o is not q and "«%s»" % o["name"] in a]
-        if monat not in a or andere or re.search(r"Mindestlaufzeit|Einrichtung ab|Testlauf", a):
-            raise SystemExit("%s: Preisfrage nennt nicht nur das Paket «%s» mit seinem Monatspreis" % (slug, q["name"]))
+        if monat in a or "%(monat)s" in a or "«Ihre Angebote»" not in a or andere or re.search(r"Mindestlaufzeit|Einrichtung ab|Testlauf", a):
+            raise SystemExit("%s: Preisfrage nennt nicht nur das Paket «%s» mit Verweis auf «Ihre Angebote» (ohne Betrag)" % (slug, q["name"]))
 
 
 def mit_monat(text, monat):
@@ -1820,13 +1821,32 @@ def branchen_liste(branchen, artikel_branchen, nach_slug):
         eintraege.append((a, "Beispiel-Bausteine", au["bausteine"][:3], au["kette"], "#ablauf"))
     eintraege.sort(key=lambda e: e[0]["name"])
 
+    def angebote_punkte(s):
+        # Gleiche Angebote wie im Abschnitt «Ihre Angebote» der Branchenseite (Auftrag Lionel 12.12.2026): Paket mit
+        # Katalogpreis, dann jeder weitere Ablauf (Paket im Katalog mit Preis, sonst «Preis nach Aufwand»)
+        n = BRANCHEN_NEU["branchen"][s]
+        q = PAKET_NACH_SLUG[BRANCHEN_PAKET[s]]
+        zeilen = [('/branchen/%s/#angebote' % s, "Paket «%s»" % q["name"], "ab %s pro Monat" % KT.chf(KT.ab_monat(q["katalog"])), "Paket")]
+        pfade = {x["pfad"]: x for x in PK.PAKETE}
+        for a in n["ablaeufe"]:
+            if a.get("paket"):
+                continue
+            x = pfade.get("/%s/" % a["id"])
+            zeilen.append(('/branchen/%s/#angebote' % s, a["titel"]["de"],
+                           "ab %s pro Monat" % KT.chf(KT.ab_monat(x["katalog"])) if x else "Preis nach Aufwand", "Paket" if x else "Ablauf"))
+        return "\n".join('        <li><a href="%s"><span class="bvor-titel">%s</span><span class="bvor-zeile">%s</span></a>'
+                         '<span class="status-chip">%s</span></li>' % (u, html.escape(ti), html.escape(z), c) for u, ti, z, c in zeilen)
+
     def vorschau(b, titel, liste, kette, anker):
         s, name = b["slug"], html.escape(b["name"])
-        punkte = "\n".join(
-            '        <li><a href="/produkte/%s/"><span class="bvor-titel">%s</span><span class="bvor-zeile">%s</span></a>'
-            '<span class="status-chip">%s</span></li>'
-            % (x, html.escape(nach_slug[x]["name"]), html.escape(erster_satz(nach_slug[x]["kurzbeschreibung"])),
-               html.escape(nach_slug[x]["status"])) for x in liste)
+        if s in BRANCHEN_NEU["branchen"] and s in BRANCHEN_PAKET:
+            titel, punkte = "Angebote und Preise", angebote_punkte(s)
+        else:
+            punkte = "\n".join(
+                '        <li><a href="/produkte/%s/"><span class="bvor-titel">%s</span><span class="bvor-zeile">%s</span></a>'
+                '<span class="status-chip">%s</span></li>'
+                % (x, html.escape(nach_slug[x]["name"]), html.escape(erster_satz(nach_slug[x]["kurzbeschreibung"])),
+                   html.escape(nach_slug[x]["status"])) for x in liste)
         teile = ['      <h3 class="bvor-name">%s</h3>' % name,
                  '      <p class="bvor-nutzen">%s</p>' % html.escape(b["kurz"]),
                  '      <p class="bvor-label">%s</p>' % titel,
@@ -2018,7 +2038,7 @@ def paket_karte(pk):
     else:
         chip = "Paket im Monatsabo"
         preis = '        <p class="angebot-preis">Ab %s pro Monat. %s</p>\n' % (pk["ab"], html.escape(KT.MWST + " " + KT.MWST_KLAUSEL))
-        links = ('<a class="mehr" href="%s">Paket ansehen %s</a><a class="mehr" href="%s">Im Konfigurator zusammenstellen %s</a>'
+        links = ('<a class="mehr" href="%s">Paket ansehen %s</a><a class="mehr" href="%s">Paket zusammenstellen %s</a>'
                  % (pk["pfad"], PFEIL, PK.KONFIGURATOR, PFEIL))
     return ('    <article class="angebot-karte r">\n'
             '      <div class="geraet-leiste"><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i>'
@@ -4007,8 +4027,7 @@ def main():
          "Zahnarztpraxen, Immobilienverwaltungen, Architekturbüros, Pflege, Bau, Treuhand und mehr: Werkzeuge "
          "für Ihre Branche. Branche wählen und ansehen.",
          "Branchen", "Werkzeuge für <span class=\"hl\">Ihre Branche.</span>",
-         "Für jede Branche zeigen wir, wo digitale Werkzeuge im Alltag entlasten können, was rechtlich gilt und welche "
-         "Bausteine wir planen. Alle Angaben beziehen sich auf die Schweiz.",
+         "Wählen Sie Ihre Branche: Paket mit Preis, Abläufe und Fragen auf einen Blick. Alle Angaben beziehen sich auf die Schweiz.",
          abschnitt_html("alle", "Branchen", "Alle Branchen", branchen_liste(branchen, artikel_branchen, nach_slug)) + "\n" +
          '<section id="bausteine" class="dunkel">\n  <div class="kopf-mitte r">\n    <span class="s-label">Bausteine und Ratgeber</span>\n'
          '    <h2>Bausteine und Ratgeber nach Branche</h2>\n    <p class="s-lead">Alle Bausteinseiten und die passenden Ratgeber auf '

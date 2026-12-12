@@ -24,7 +24,7 @@
 <script>/* Gespeicherte Sprache FR/IT/EN: Inhalt bis zur Übersetzung verbergen und Übersetzungen sofort vorladen */try{var l=localStorage.getItem('meyssens_lang');if(l==='fr'||l==='it'||l==='en'){document.documentElement.classList.add('sprache-laedt');var p=document.createElement('link');p.rel='preload';p.as='script';p.href='{{sprachen_js}}';document.head.appendChild(p)}}catch(e){}</script>
 {{head}}
 <link rel="stylesheet" href="/assets/stil.css?v=c66665023b">
-<link rel="stylesheet" href="/assets/branche.css?v=61620bf11d">{{stil2}}
+<link rel="stylesheet" href="/assets/branche.css?v=cdc78380f6">{{stil2}}
 {{ld}}
 </head>
 <body class="stil lang bn" data-sprachen="{{sprachen_js}}">
@@ -43,50 +43,26 @@
 {{fluss}}
 {{paket_kurz}}
     <div class="bn-sprung" role="navigation" aria-label="Auf dieser Seite" data-i18n-aria="b.sprung">
-      <a href="#ablaeufe" data-i18n="b.sprung.ablaeufe">Abläufe</a><a href="#paket" data-i18n="b.sprung.paket">Paket und Preis</a><a href="#fragen" data-i18n="b.sprung.fragen">Fragen</a>
+      <a href="#angebote" data-i18n="b.sprung.angebote">Angebote und Preise</a><a href="#ablaeufe" data-i18n="b.sprung.ablaeufe">Abläufe</a><a href="#fragen" data-i18n="b.sprung.fragen">Fragen</a>
     </div>
   </div>
 </section>
 
-{{kurz_oben}}<section class="bn-nutzen-abschnitt" aria-labelledby="bn-nutzen-titel">
-  <h2 class="bn-label" id="bn-nutzen-titel" data-i18n="b.nutzen.label">Was Sie davon haben</h2>
-  <div class="bn-karten">
-{{karten}}
-  </div>
-</section>
-
-<section id="ablaeufe" class="bn-flaeche">
+{{angebote}}<section id="ablaeufe" class="bn-flaeche">
   <span class="bn-label" data-i18n="b.ablaeufe.label">Abläufe</span>
   <h2 data-i18n="b.ablaeufe.titel">So läuft es im Alltag</h2>
   <p class="bn-lead" data-i18n="b.ablaeufe.lead">Jeder Ablauf bereitet die Arbeit vor. Was Ihren Betrieb verlässt, geben Sie frei.</p>
   <div class="bn-ablaeufe">
 {{ablaeufe}}
   </div>
-  <p class="bn-klein" data-i18n="b.ablaeufe.preis">Der erste Ablauf ist im Paket enthalten. Die anderen richten wir nach Aufwand ein; den Richtwert nennen wir auf Anfrage.</p>
 </section>
-
-<section id="paket">
-  <span class="bn-label" data-i18n="b.produkte.label">Paket und Preis</span>
-{{paket}}
-{{weitere}}
-</section>
-
-{{rechner}}{{gut}}
-<section id="fragen">
+{{rechner}}<section id="fragen">
   <span class="bn-label" data-i18n="b.fragen.label">Fragen</span>
   <h2 data-i18n="b.fragen.titel">Fragen und Antworten</h2>
+{{fragen_vorne}}
   <div class="bn-fragen">
 {{faq}}
   </div>
-</section>
-
-{{langtext}}<section id="quellen" class="bn-flaeche bn-quellen">
-  <h2 data-i18n="b.quellen.titel">Quellen</h2>
-  <p class="bn-klein" data-i18n="b.quellen.hinweis">Allgemeine Information, keine Rechtsberatung. Die Quellen sind meist nur auf Deutsch verfügbar.</p>
-  <ul>
-{{quellen}}
-  </ul>
-{{weiterlesen}}
 </section>
 
 <section id="anfrage-abschnitt" class="bn-anfrage">
@@ -96,6 +72,15 @@
   </div>
 {{anfrage}}
 </section>
+{{langtext}}<section id="quellen" class="bn-flaeche bn-quellen">
+  <h2 data-i18n="b.quellen.titel">Quellen</h2>
+  <p class="bn-klein" data-i18n="b.quellen.hinweis">Allgemeine Information, keine Rechtsberatung. Die Quellen sind meist nur auf Deutsch verfügbar.</p>
+  <ul>
+{{quellen}}
+  </ul>
+{{weiterlesen}}
+</section>
+
 </main>
 
 <div class="bn-leiste" id="bn-leiste">
@@ -109,6 +94,6 @@
 
 {{skripte}}
 <script src="/assets/anfrage.js?v=50c8d4b638" defer></script>
-<script src="/assets/branche.js?v=2b5df6ef2d" defer></script>
+<script src="/assets/branche.js?v=87e3735f04" defer></script>
 </body>
 </html>

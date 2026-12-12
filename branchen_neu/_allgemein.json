@@ -55,7 +55,7 @@
  },
  "b.weitere.preis": {
   "de": "Ohne Preisangabe: noch nicht im Konfigurator; Anfrage per Mail.",
-  "fr": "Sans indication de prix : pas encore dans le configurateur ; demande par e-mail.",
+  "fr": "Sans indication de prix\u00a0: pas encore dans le configurateur\u00a0; demande par e-mail.",
   "it": "Senza indicazione di prezzo: non ancora nel configuratore; richiesta per e-mail.",
   "en": "Without a price: not yet in the configurator; enquire by e-mail."
  },
@@ -70,24 +70,6 @@
   "fr": "(bientôt, dès %(monat)s par mois)",
   "it": "(presto, da %(monat)s al mese)",
   "en": "(soon, from %(monat)s per month)"
- },
- "b.ablaeufe.preis": {
-  "de": "Der erste Ablauf gehört zum Paket. Die anderen sind noch nicht im Konfigurator; Anfrage per Mail.",
-  "fr": "Le premier déroulement fait partie du forfait. Les autres ne sont pas encore dans le configurateur ; demande par e-mail.",
-  "it": "Il primo flusso fa parte del pacchetto. Gli altri non sono ancora nel configuratore; richiesta per e-mail.",
-  "en": "The first workflow is part of the package. The others are not yet in the configurator; enquire by e-mail."
- },
- "b.einrichten": {
-  "de": "Bestellen und selbst einrichten",
-  "fr": "Commander et configurer soi-même (en\u00a0allemand)",
-  "it": "Ordinare e configurare da sé (in\u00a0tedesco)",
-  "en": "Order and set up yourself (in\u00a0German)"
- },
- "b.konfigurieren": {
-  "de": "Zusammenstellen und Preis sehen",
-  "fr": "Composer et voir le prix (en\u00a0allemand)",
-  "it": "Comporre e vedere il prezzo (in\u00a0tedesco)",
-  "en": "Put together and see the price (in\u00a0German)"
  },
  "b.vormerken": {
   "de": "Bald verfügbar: vormerken",
@@ -155,10 +137,46 @@
   "it": "Una stima, non una promessa: i valori d'esempio sono scelti con prudenza per una piccola azienda di questo settore. Inserisca le sue cifre.",
   "en": "An estimate, not a promise: the example values are chosen cautiously for a small business in this sector. Enter your own figures."
  },
- "b.start": {
-  "de": "Nach Zahlungseingang in wenigen Minuten selbst eingerichtet.",
-  "fr": "Après réception du paiement, vous le configurez vous-même en quelques minutes.",
-  "it": "Dopo il pagamento, lo configura Lei stesso in pochi minuti.",
-  "en": "Once payment is received, you set it up yourself in a few minutes."
+ "b.zusammenstellen": {
+  "de": "Paket zusammenstellen",
+  "fr": "Composer le forfait (en\u00a0allemand)",
+  "it": "Comporre il pacchetto (in\u00a0tedesco)",
+  "en": "Build your package (in\u00a0German)"
+ },
+ "b.anfrage.dazu": {
+  "de": "Anfrage dazu",
+  "fr": "Demander à ce sujet",
+  "it": "Chiedere informazioni",
+  "en": "Ask about this"
+ },
+ "b.anfrage.zu": {
+  "de": "Anfrage zu:",
+  "fr": "Demande concernant\u00a0:",
+  "it": "Richiesta su:",
+  "en": "Enquiry about:"
+ },
+ "b.angebote.label": {
+  "de": "Angebote und Preise",
+  "fr": "Offres et prix",
+  "it": "Offerte e prezzi",
+  "en": "Options and prices"
+ },
+ "b.angebote.titel": {
+  "de": "Ihre Angebote für %s",
+  "fr": "Vos offres\u00a0: %s",
+  "it": "Le sue offerte: %s",
+  "en": "Your options: %s"
+ },
+ "b.sprung.angebote": {
+  "de": "Angebote und Preise",
+  "fr": "Offres et prix",
+  "it": "Offerte e prezzi",
+  "en": "Options and prices"
+ },
+ "b.ablauf": {
+  "de": "Ablauf",
+  "fr": "Déroulement",
+  "it": "Flusso",
+  "en": "Workflow"
  }
 }

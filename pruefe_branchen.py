@@ -88,11 +88,22 @@ def pruefe(slug, n, sitemap, llms, konfig):
                 f.append("erster Bildschirm: Betrag %s weicht vom Katalog ab (%s)" % (b_, preis))
         if bald and "Bald verfügbar" not in sichtbar(kurz):
             f.append("Katalogstatus «bald», aber nicht gekennzeichnet")
-        if KT.MWST + " " + KT.MWST_KLAUSEL not in sichtbar(kurz):
-            f.append("MWST-Hinweis mit Klausel (Katalog) fehlt beim Preis im ersten Bildschirm")
-        paket = block(seite, '<div class="bn-paket">', "</ul>")
-        if "<strong>%s</strong>" % preis not in paket or KT.MWST not in sichtbar(paket):
-            f.append("Paket-Abschnitt: Preis %s oder MWST-Hinweis fehlt" % preis)
+        # Auftrag Lionel 12.12.2026: MWST-Hinweis mit Klausel genau einmal, am Ende von «Ihre Angebote»
+        angebote = block(seite, '<section id="angebote"')
+        main = block(seite, "<main", "</main>")
+        if sichtbar(main).count(KT.MWST + " " + KT.MWST_KLAUSEL) != 1 or KT.MWST + " " + KT.MWST_KLAUSEL not in sichtbar(angebote):
+            f.append("MWST-Hinweis mit Klausel (Katalog) nicht genau einmal am Ende von «Ihre Angebote»")
+        paket = block(seite, '<article class="bn-paket', "</ul>")
+        if "<strong>%s</strong>" % preis not in paket:
+            f.append("Angebote: Paketkarte ohne Preis %s (Katalog)" % preis)
+        # Jede Preisangabe in «Ihre Angebote» stammt aus dem Katalog (Paket der Branche oder Paket des Ablaufs) oder ist «nach Aufwand»
+        katalog_monate = {KT.chf(KT.ab_monat(x["katalog"])) for x in PK.PAKETE} | {KT.chf(KT.ab_monat(b)) for b in ("mailassistent", "chatbot")}
+        for b_ in re.findall(r"CHF\s?[\d'’]+(?:\.\d\d)?", sichtbar(angebote)):
+            if b_ not in katalog_monate:
+                f.append("Angebote: Betrag %s nicht im Katalog" % b_)
+        for art in re.findall(r'<article class="bn-angebot">.*?</article>', angebote, flags=re.S):
+            if "Preis nach Aufwand" not in sichtbar(art) and not re.search(r"ab <strong>CHF [\d']+</strong> pro Monat", art):
+                f.append("Angebote: Karte ohne Preisangabe")
         # JSON-LD lesbar, Service des Pakets mit AggregateOffer zum Katalogpreis
         angebote = []
         for roh in re.findall(r'<script type="application/ld\+json">(.*?)</script>', seite, flags=re.S):
@@ -123,8 +134,8 @@ def pruefe(slug, n, sitemap, llms, konfig):
                 soll = BN.chf_ganz(r["stunden_monat"] * r["stundensatz"])
                 if '<strong data-r="heute">%s</strong>' % soll not in rechner:
                     f.append("Rechner: Ergebnis ohne JavaScript nicht %s" % soll)
-                if "<strong>%s</strong>" % preis not in rechner or KT.MWST not in sichtbar(rechner):
-                    f.append("Rechner: Paketpreis %s oder MWST-Hinweis fehlt" % preis)
+                if "<strong>%s</strong>" % preis not in rechner:
+                    f.append("Rechner: Paketpreis %s fehlt" % preis)
                 mehr = r["stunden_monat"] * r["stundensatz"] * 100 > KT.ab_monat(bid)
                 if ('data-r="mehr" hidden' in rechner) == mehr or ('data-r="weniger" hidden' in rechner) != mehr:
                     f.append("Rechner: falsches Fazit sichtbar")

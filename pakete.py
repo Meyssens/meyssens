@@ -12,7 +12,7 @@ import katalog as KT
 PAKETE_STAND = "2026-12-07"
 MWST = KT.MWST + " " + KT.MWST_KLAUSEL  # E-59/E-60: Hinweis und direkt danach die Klausel
 KONFIGURATOR = "/konfigurator/"
-KONFIG_KNOPF = "Zusammenstellen und Preis sehen"
+KONFIG_KNOPF = "Paket zusammenstellen"  # einheitlicher Knopf zum Konfigurator (Auftrag Lionel 12.12.2026)
 NICHT_IM_KATALOG = "Noch nicht im Konfigurator; Anfrage per Mail."
 # Einziger Rechtshinweis zur Fristenwache (keine weiteren Erklärungen zum Pfandrecht)
 FRISTEN_HINWEIS = "Fristen werden überwacht, die rechtliche Prüfung bleibt beim Betrieb."

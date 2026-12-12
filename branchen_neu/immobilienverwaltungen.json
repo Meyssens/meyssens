@@ -2,7 +2,7 @@
  "aufbau": 2,
  "paket": "anfragen",
  "argument": {
-  "de": "als Ergänzung zu Ihrer Fachsoftware: Antwort in Minuten, Terminbuchung durch die Interessenten selbst und Nachfassen bei offenen Anfragen, jeweils als Entwurf zur Freigabe"
+  "de": "als Ergänzung zu Ihrer Fachsoftware: Antwortentwurf, Terminbuchung durch die Interessenten selbst und Nachfassen bei offenen Anfragen, jeweils als Entwurf zur Freigabe"
  },
  "rechner": {
   "stunden_monat": 10,
@@ -32,15 +32,15 @@
  "meta": {
   "fr": {
    "title": "Gérances : répondre vite aux locataires | Meyssens",
-   "desc": "Projet de réponse en quelques minutes pour locataires et intéressés, ces derniers réservent eux-mêmes la visite. Vous validez. Dès %(monat)s par mois."
+   "desc": "Projet de réponse pour locataires et intéressés, ces derniers réservent eux-mêmes la visite. Vous validez. Dès %(monat)s par mois."
   },
   "it": {
    "title": "Gestione immobili: risposte rapide agli inquilini | Meyssens",
-   "desc": "Bozza di risposta in pochi minuti per inquilini e interessati, questi ultimi prenotano da soli la visita. Lei approva. Da %(monat)s al mese."
+   "desc": "Bozza di risposta per inquilini e interessati, questi ultimi prenotano da soli la visita. Lei approva. Da %(monat)s al mese."
   },
   "en": {
    "title": "Property management: quick replies to tenants | Meyssens",
-   "desc": "Tenants and prospective tenants get a draft reply within minutes, and prospects book the viewing themselves. You approve. From %(monat)s per month."
+   "desc": "Tenants and prospective tenants get a draft reply, and prospects book the viewing themselves. You approve. From %(monat)s per month."
   }
  },
  "name": {
@@ -62,10 +62,10 @@
   "en": "Prospective tenants get a quick reply and book the viewing themselves."
  },
  "nutzen": {
-  "de": "Für jede Anfrage liegt in Minuten ein Antwortentwurf bereit, Interessierte wählen selbst einen freien Besichtigungstermin. Sie lesen jede Antwort vorher, und wer die Wohnung erhält, entscheiden weiterhin Sie.",
-  "fr": "Pour chaque demande, un projet de réponse est prêt en quelques minutes, et les intéressés choisissent eux-mêmes un créneau de visite. Vous lisez chaque réponse avant l'envoi, et c'est toujours vous qui décidez qui obtient le logement.",
-  "it": "Per ogni richiesta una bozza di risposta è pronta in pochi minuti, e gli interessati scelgono da soli un appuntamento libero per la visita. Lei legge ogni risposta prima, e chi ottiene l'appartamento lo decide sempre Lei.",
-  "en": "For every enquiry a draft reply is ready within minutes, and prospects pick a free viewing slot themselves. You read every reply beforehand, and you still decide who gets the flat."
+  "de": "Für jede Anfrage liegt ein Antwortentwurf bereit, Interessierte wählen selbst einen freien Besichtigungstermin. Sie lesen jede Antwort vorher, und wer die Wohnung erhält, entscheiden weiterhin Sie.",
+  "fr": "Pour chaque demande, un projet de réponse est prêt, et les intéressés choisissent eux-mêmes un créneau de visite. Vous lisez chaque réponse avant l'envoi, et c'est toujours vous qui décidez qui obtient le logement.",
+  "it": "Per ogni richiesta una bozza di risposta è pronta, e gli interessati scelgono da soli un appuntamento libero per la visita. Lei legge ogni risposta prima, e chi ottiene l'appartamento lo decide sempre Lei.",
+  "en": "For every enquiry a draft reply is ready, and prospects pick a free viewing slot themselves. You read every reply beforehand, and you still decide who gets the flat."
  },
  "fluss": {
   "aria": {
@@ -328,10 +328,10 @@
   },
   {
    "titel": {
-    "de": "Antwort in Minuten",
-    "fr": "Réponse en quelques minutes",
-    "it": "Risposta in pochi minuti",
-    "en": "Reply within minutes"
+    "de": "Antwortentwurf",
+    "fr": "Projet de réponse",
+    "it": "Bozza di risposta",
+    "en": "Draft reply"
    },
    "text": {
     "de": "Entwurf mit Objektangaben, Unterlagen und Ihren Textbausteinen, bereit zur Freigabe.",
@@ -394,10 +394,10 @@
   "en": "With Meyssens, a property management firm can digitise damage reports with triage, viewing appointments and a digital handover report, and have e-mails prepared as draft replies; the management firm decides who gets a flat and who is awarded a job. Terminations are explicitly not a case for automation: they require the official form and a handwritten signature, otherwise they are void (Art. 266l and 266o CO)."
  },
  "preis_text": {
-  "de_quelle": "Passendes Paket «Anfragen», als Ergänzung zu Ihrer Fachsoftware: Antwort in Minuten, Terminbuchung durch die Interessenten selbst und Nachfassen bei offenen Anfragen, jeweils als Entwurf zur Freigabe. Ab %(monat)s pro Monat, monatlich kündbar.",
-  "fr": "Forfait adapté « Demandes », en complément de votre logiciel métier : réponse en quelques minutes, prise de rendez-vous par les intéressés eux-mêmes et relance des demandes en suspens, à chaque fois sous forme de brouillon à valider. Dès %(monat)s par mois, résiliable chaque mois.",
-  "it": "Pacchetto adatto «Richieste», a complemento del suo software specialistico: risposta in pochi minuti, prenotazione dell'appuntamento da parte degli interessati stessi e sollecito delle richieste aperte, sempre come bozza da approvare. Da %(monat)s al mese, disdicibile ogni mese.",
-  "en": "Suitable package “Enquiries”, as an addition to your specialist software: a reply within minutes, booking by prospects themselves and follow-up on open enquiries, each as a draft for approval. From %(monat)s per month, cancellable monthly."
+  "de_quelle": "Passendes Paket «Anfragen», als Ergänzung zu Ihrer Fachsoftware: Antwortentwurf, Terminbuchung durch die Interessenten selbst und Nachfassen bei offenen Anfragen, jeweils als Entwurf zur Freigabe. Ab %(monat)s pro Monat, monatlich kündbar.",
+  "fr": "Forfait adapté « Demandes », en complément de votre logiciel métier : projet de réponse, prise de rendez-vous par les intéressés eux-mêmes et relance des demandes en suspens, à chaque fois sous forme de brouillon à valider. Dès %(monat)s par mois, résiliable chaque mois.",
+  "it": "Pacchetto adatto «Richieste», a complemento del suo software specialistico: bozza di risposta, prenotazione dell'appuntamento da parte degli interessati stessi e sollecito delle richieste aperte, sempre come bozza da approvare. Da %(monat)s al mese, disdicibile ogni mese.",
+  "en": "Suitable package “Enquiries”, as an addition to your specialist software: a draft reply, booking by prospects themselves and follow-up on open enquiries, each as a draft for approval. From %(monat)s per month, cancellable monthly."
  },
  "faq": [
   {

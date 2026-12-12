@@ -55,7 +55,7 @@
       },
       {
         "frage": "Was kostet die Automatisierung für ein Bauunternehmen?",
-        "antwort": "Für diese Branche passt das Paket «Mahnwesen»: ab %(monat)s pro Monat, monatlich kündbar, ohne Einrichtungsgebühr. Persönliches Nachfassen statt nur Automatik: Jede Erinnerung und Mahnung liegt als Entwurf vor, Sie passen sie bei Bedarf an und geben sie frei. Alle Monatspreise stehen auf der Seite Preise."
+        "antwort": "Für diese Branche passt das Paket «Mahnwesen». Preis und Laufzeit stehen oben unter «Ihre Angebote». Persönliches Nachfassen statt nur Automatik: Jede Erinnerung und Mahnung liegt als Entwurf vor, Sie passen sie bei Bedarf an und geben sie frei. Alle Monatspreise stehen auf der Seite Preise."
       },
       {
         "frage": "Mit welchen Bausteinen fangen wir am besten an?",
@@ -406,7 +406,7 @@
       },
       {
         "frage": "Was kostet die Automatisierung für einen Elektrobetrieb?",
-        "antwort": "Für diese Branche passt das Paket «Mahnwesen»: ab %(monat)s pro Monat, monatlich kündbar, ohne Einrichtungsgebühr. Persönliches Nachfassen statt nur Automatik: Jede Erinnerung und Mahnung liegt als Entwurf vor, Sie passen sie bei Bedarf an und geben sie frei. Alle Monatspreise stehen auf der Seite Preise."
+        "antwort": "Für diese Branche passt das Paket «Mahnwesen». Preis und Laufzeit stehen oben unter «Ihre Angebote». Persönliches Nachfassen statt nur Automatik: Jede Erinnerung und Mahnung liegt als Entwurf vor, Sie passen sie bei Bedarf an und geben sie frei. Alle Monatspreise stehen auf der Seite Preise."
       },
       {
         "frage": "Was macht der Chatbot, wenn jemand eine Störung oder einen Notfall meldet?",
@@ -775,7 +775,7 @@
       },
       {
         "frage": "Was kostet die Automatisierung für eine Arztpraxis?",
-        "antwort": "Für diese Branche passt das Paket «Anfragen»: ab %(monat)s pro Monat, monatlich kündbar, ohne Einrichtungsgebühr. Alle Monatspreise stehen auf der Seite Preise."
+        "antwort": "Für diese Branche passt das Paket «Anfragen». Preis und Laufzeit stehen oben unter «Ihre Angebote». Alle Monatspreise stehen auf der Seite Preise."
       },
       {
         "frage": "Brauchen die Bausteine Zugriff auf die Krankengeschichte?",
@@ -1129,7 +1129,7 @@
       },
       {
         "frage": "Was kostet die Automatisierung für ein Treuhandbüro?",
-        "antwort": "Für diese Branche passt das Paket «Unterlagen einfordern»: ab %(monat)s pro Monat, monatlich kündbar, ohne Einrichtungsgebühr. Für jeden Mandanten liegt die Liste der fehlenden Unterlagen bereit, Anfragen und Erinnerungen entstehen als Entwurf zur Freigabe. Alle Monatspreise stehen auf der Seite Preise."
+        "antwort": "Für diese Branche passt das Paket «Unterlagen einfordern». Preis und Laufzeit stehen oben unter «Ihre Angebote». Für jeden Mandanten liegt die Liste der fehlenden Unterlagen bereit, Anfragen und Erinnerungen entstehen als Entwurf zur Freigabe. Alle Monatspreise stehen auf der Seite Preise."
       },
       {
         "frage": "Welche Angaben braucht der Fristenkalender?",
@@ -1475,7 +1475,7 @@
       },
       {
         "frage": "Was kostet die Automatisierung für Hotels und Restaurants?",
-        "antwort": "Für diese Branche passt das Paket «Anfragen»: ab %(monat)s pro Monat, monatlich kündbar, ohne Einrichtungsgebühr. Alle Monatspreise stehen auf der Seite Preise."
+        "antwort": "Für diese Branche passt das Paket «Anfragen». Preis und Laufzeit stehen oben unter «Ihre Angebote». Alle Monatspreise stehen auf der Seite Preise."
       },
       {
         "frage": "Werden die Daten aus den Meldescheinen für Werbung verwendet?",
@@ -1548,7 +1548,7 @@
       },
       {
         "frage": "Was kostet die Automatisierung für eine Garage?",
-        "antwort": "Für diese Branche passt das Paket «Wartung und Service»: ab %(monat)s pro Monat, monatlich kündbar, ohne Einrichtungsgebühr. Jede Erinnerung liegt als Entwurf vor, Sie geben frei. Alle Monatspreise stehen auf der Seite Preise."
+        "antwort": "Für diese Branche passt das Paket «Wartung und Service». Preis und Laufzeit stehen oben unter «Ihre Angebote». Jede Erinnerung liegt als Entwurf vor, Sie geben frei. Alle Monatspreise stehen auf der Seite Preise."
       },
       {
         "frage": "Muss ich mein Garagenprogramm ersetzen?",
@@ -1608,7 +1608,7 @@
     "faq": [
       {
         "frage": "Was kostet das für einen Sanitär- oder Heizungsbetrieb?",
-        "antwort": "Für diese Branche passt das Paket «Wartung und Service»: ab %(monat)s pro Monat, monatlich kündbar, ohne Einrichtungsgebühr. Jede Erinnerung liegt als Entwurf vor, Sie geben frei. Alle Monatspreise stehen auf der Seite Preise."
+        "antwort": "Für diese Branche passt das Paket «Wartung und Service». Preis und Laufzeit stehen oben unter «Ihre Angebote». Jede Erinnerung liegt als Entwurf vor, Sie geben frei. Alle Monatspreise stehen auf der Seite Preise."
       },
       {
         "frage": "Welche Daten brauchen Sie?",
@@ -1699,7 +1699,7 @@
       },
       {
         "frage": "Was kostet die Automatisierung für einen Transportbetrieb?",
-        "antwort": "Für diese Branche passt das Paket «Mahnwesen»: ab %(monat)s pro Monat, monatlich kündbar, ohne Einrichtungsgebühr. Alle Monatspreise stehen auf der Seite Preise."
+        "antwort": "Für diese Branche passt das Paket «Mahnwesen». Preis und Laufzeit stehen oben unter «Ihre Angebote». Alle Monatspreise stehen auf der Seite Preise."
       },
       {
         "frage": "Dürfen wir die Fahrtschreiber-Daten für Leistungsvergleiche der Fahrer nutzen?",
@@ -1771,7 +1771,7 @@
       },
       {
         "frage": "Was kostet die Automatisierung für einen Laden oder Onlineshop?",
-        "antwort": "Für diese Branche passt das Paket «Mahnwesen»: ab %(monat)s pro Monat, monatlich kündbar, ohne Einrichtungsgebühr. Alle Monatspreise stehen auf der Seite Preise."
+        "antwort": "Für diese Branche passt das Paket «Mahnwesen». Preis und Laufzeit stehen oben unter «Ihre Angebote». Alle Monatspreise stehen auf der Seite Preise."
       },
       {
         "frage": "Gibt es eine direkte Schnittstelle zu TWINT?",
@@ -1844,7 +1844,7 @@
       },
       {
         "frage": "Was kostet die Automatisierung für einen Gartenbaubetrieb?",
-        "antwort": "Für diese Branche passt das Paket «Mahnwesen»: ab %(monat)s pro Monat, monatlich kündbar, ohne Einrichtungsgebühr. Persönliches Nachfassen statt nur Automatik: Jede Erinnerung und Mahnung liegt als Entwurf vor, Sie passen sie bei Bedarf an und geben sie frei. Alle Monatspreise stehen auf der Seite Preise."
+        "antwort": "Für diese Branche passt das Paket «Mahnwesen». Preis und Laufzeit stehen oben unter «Ihre Angebote». Persönliches Nachfassen statt nur Automatik: Jede Erinnerung und Mahnung liegt als Entwurf vor, Sie passen sie bei Bedarf an und geben sie frei. Alle Monatspreise stehen auf der Seite Preise."
       },
       {
         "frage": "Wer entscheidet, ob ein Ausfall wetterbedingt ist?",
@@ -1916,7 +1916,7 @@
       },
       {
         "frage": "Was kostet die Automatisierung für eine Reinigungsfirma?",
-        "antwort": "Für diese Branche passt das Paket «Mahnwesen»: ab %(monat)s pro Monat, monatlich kündbar, ohne Einrichtungsgebühr. Alle Monatspreise stehen auf der Seite Preise."
+        "antwort": "Für diese Branche passt das Paket «Mahnwesen». Preis und Laufzeit stehen oben unter «Ihre Angebote». Alle Monatspreise stehen auf der Seite Preise."
       },
       {
         "frage": "Wie kommen die Stunden in die Lohnbuchhaltung?",
@@ -1988,7 +1988,7 @@
       },
       {
         "frage": "Was kostet die Automatisierung für eine Schreinerei oder einen Holzbaubetrieb?",
-        "antwort": "Für diese Branche passt das Paket «Mahnwesen»: ab %(monat)s pro Monat, monatlich kündbar, ohne Einrichtungsgebühr. Persönliches Nachfassen statt nur Automatik: Jede Erinnerung und Mahnung liegt als Entwurf vor, Sie passen sie bei Bedarf an und geben sie frei. Alle Monatspreise stehen auf der Seite Preise."
+        "antwort": "Für diese Branche passt das Paket «Mahnwesen». Preis und Laufzeit stehen oben unter «Ihre Angebote». Persönliches Nachfassen statt nur Automatik: Jede Erinnerung und Mahnung liegt als Entwurf vor, Sie passen sie bei Bedarf an und geben sie frei. Alle Monatspreise stehen auf der Seite Preise."
       },
       {
         "frage": "Mit welcher Software funktioniert die Holzdeklaration?",
@@ -2061,7 +2061,7 @@
       },
       {
         "frage": "Was kostet die Automatisierung für eine Physiotherapiepraxis?",
-        "antwort": "Für diese Branche passt das Paket «Anfragen»: ab %(monat)s pro Monat, monatlich kündbar, ohne Einrichtungsgebühr. Alle Monatspreise stehen auf der Seite Preise."
+        "antwort": "Für diese Branche passt das Paket «Anfragen». Preis und Laufzeit stehen oben unter «Ihre Angebote». Alle Monatspreise stehen auf der Seite Preise."
       },
       {
         "frage": "Wo werden die Patientendaten gespeichert?",
@@ -2133,7 +2133,7 @@
       },
       {
         "frage": "Was kostet die Automatisierung für ein Fitnesscenter oder eine Sportschule?",
-        "antwort": "Für diese Branche passt das Paket «Mahnwesen»: ab %(monat)s pro Monat, monatlich kündbar, ohne Einrichtungsgebühr. Alle Monatspreise stehen auf der Seite Preise."
+        "antwort": "Für diese Branche passt das Paket «Mahnwesen». Preis und Laufzeit stehen oben unter «Ihre Angebote». Alle Monatspreise stehen auf der Seite Preise."
       },
       {
         "frage": "Ab wann gilt die neue Pflicht für Krankenkassenbelege?",

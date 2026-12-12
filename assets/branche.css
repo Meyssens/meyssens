@@ -200,3 +200,21 @@ h2.bn-label{font-size:.78rem;letter-spacing:.06em;line-height:1.4}
   .bn-held .bn-s-inhalt span{font-size:.84rem;grid-column:1/-1}
 }
 @media (max-width:759px){.bn-leiste{background:#fff}}
+/* Abschnitt «Ihre Angebote für <Branche>» (12.12.2026): Paket über die ganze Breite, je Ablauf eine Karte, Knopf unten */
+.bn-angebote-raster{display:grid;gap:1rem;grid-template-columns:1fr;margin-top:1.25rem}
+@media (min-width:760px){.bn-angebote-raster{grid-template-columns:repeat(2,1fr);gap:1.25rem}.bn-angebote-raster .bn-angebot-paket{grid-column:1/-1}}
+.bn-angebot{position:relative;display:flex;flex-direction:column;gap:.45rem;border:1px solid var(--bn-rand);border-radius:var(--r-lg);padding:1.25rem;background:#fff;box-shadow:var(--shadow-sm)}
+.bn-angebot .bn-aktion{margin-top:auto;padding-top:.6rem}
+.bn .bn-angebot-art{margin:0 0 .15rem}
+.bn .bn-angebot-name{font-size:1.12rem;line-height:1.35;margin:0;color:var(--ink)}
+.bn .bn-angebot-paket .bn-angebot-name{font-size:clamp(1.25rem,2.4vw,1.5rem);margin:0 0 .35rem}
+.bn .bn-angebot-satz{margin:0;color:var(--ink2);line-height:1.55}
+.bn .bn-angebot-preis{margin:.2rem 0 0;font-weight:600;color:var(--ink)}
+.bn .bn-angebot-preis.bn-preis{font-weight:400}
+.bn .bn-angebot .bn-nach-mass{margin:0}
+.bn .bn-marke-ablauf{color:var(--ink2);background:transparent;box-shadow:inset 0 0 0 1px var(--ink3)}
+.bn .bn-mwst{margin:1rem 0 0}
+.bn .bn-angebote .bn-weitere{margin-top:1.25rem}
+.bn #fragen .bn-kurz{margin:1rem 0 1rem}
+.bn #fragen .bn-schweiz{max-width:52rem;margin:0 0 1.5rem;color:var(--ink2);line-height:1.6}
+.bn .bn-aktion .btn-s{min-height:44px}

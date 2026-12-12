@@ -2,7 +2,7 @@
  "aufbau": 2,
  "paket": "anfragen",
  "argument": {
-  "de": "als Ergänzung zu Ihrer Agenda: Antwortentwurf in Minuten, Vorgespräch durch die Kundschaft selbst gebucht und Nachfassen bei offenen Anfragen, jeweils als Entwurf zur Freigabe"
+  "de": "als Ergänzung zu Ihrer Agenda: Antwortentwurf, Vorgespräch durch die Kundschaft selbst gebucht und Nachfassen bei offenen Anfragen, jeweils als Entwurf zur Freigabe"
  },
  "rechner": {
   "stunden_monat": 6,
@@ -27,19 +27,19 @@
  "meta": {
   "de": {
    "title": "Fotografie und Eventtechnik: Anfragen | Meyssens",
-   "desc": "Antwortentwurf in Minuten auf Anfragen für Shootings und Anlässe, Vorgespräch selbst gebucht, Nachfassen. Sie geben frei. Ab %(monat)s pro Monat."
+   "desc": "Antwortentwurf auf Anfragen für Shootings und Anlässe, Vorgespräch selbst gebucht, Nachfassen. Sie geben frei. Ab %(monat)s pro Monat."
   },
   "fr": {
    "title": "Photo et événementiel : répondre vite | Meyssens",
-   "desc": "Brouillon de réponse en quelques minutes aux demandes de shootings et d'événements, entretien réservé par le client. Dès %(monat)s par mois."
+   "desc": "Brouillon de réponse aux demandes de shootings et d'événements, entretien réservé par le client. Dès %(monat)s par mois."
   },
   "it": {
    "title": "Fotografia ed eventi: risposte rapide | Meyssens",
-   "desc": "Bozza di risposta in pochi minuti alle richieste per servizi fotografici ed eventi, colloquio prenotato dal cliente. Da %(monat)s al mese."
+   "desc": "Bozza di risposta alle richieste per servizi fotografici ed eventi, colloquio prenotato dal cliente. Da %(monat)s al mese."
   },
   "en": {
    "title": "Photography and event tech: fast replies | Meyssens",
-   "desc": "Draft replies within minutes to enquiries for shoots and events, first calls booked by the customer. You approve. From %(monat)s per month."
+   "desc": "Draft replies to enquiries for shoots and events, first calls booked by the customer. You approve. From %(monat)s per month."
   }
  },
  "name": {
@@ -68,10 +68,10 @@
  },
  "fluss": {
   "aria": {
-   "de": "Beispiel mit erfundenen Daten: Eine Anfrage für eine Hochzeit kommt herein, der Antwortentwurf mit Rückfragen und zwei Terminen für das Vorgespräch ist in Minuten bereit, Sie prüfen und geben frei, und das Paar bucht das Vorgespräch selbst.",
-   "fr": "Exemple avec des données fictives : une demande pour un mariage arrive, le projet de réponse avec des questions et deux créneaux pour l'entretien préalable est prêt en quelques minutes, vous le relisez et le validez, et le couple réserve lui-même l'entretien.",
-   "it": "Esempio con dati inventati: arriva una richiesta per un matrimonio, la bozza di risposta con domande e due date per il colloquio preliminare è pronta in pochi minuti, Lei la controlla e la approva, e la coppia prenota da sola il colloquio.",
-   "en": "Example with made-up data: an enquiry for a wedding comes in, the draft reply with questions and two slots for a first call is ready within minutes, you check and approve it, and the couple books the call themselves."
+   "de": "Beispiel mit erfundenen Daten: Eine Anfrage für eine Hochzeit kommt herein, der Antwortentwurf mit Rückfragen und zwei Terminen für das Vorgespräch ist bereit, Sie prüfen und geben frei, und das Paar bucht das Vorgespräch selbst.",
+   "fr": "Exemple avec des données fictives : une demande pour un mariage arrive, le projet de réponse avec des questions et deux créneaux pour l'entretien préalable est prêt, vous le relisez et le validez, et le couple réserve lui-même l'entretien.",
+   "it": "Esempio con dati inventati: arriva una richiesta per un matrimonio, la bozza di risposta con domande e due date per il colloquio preliminare è pronta, Lei la controlla e la approva, e la coppia prenota da sola il colloquio.",
+   "en": "Example with made-up data: an enquiry for a wedding comes in, the draft reply with questions and two slots for a first call is ready, you check and approve it, and the couple books the call themselves."
   },
   "schritte": [
    {
@@ -141,10 +141,10 @@
     "en": "A reply, even during a job"
    },
    "text": {
-    "de": "Viele Anfragen kommen, während Sie fotografieren oder eine Bühne aufbauen. Ein Antwortentwurf liegt in Minuten bereit, Sie geben ihn frei, sobald Sie kurz Zeit haben.",
-    "fr": "Beaucoup de demandes arrivent pendant que vous photographiez ou montez une scène. Un projet de réponse est prêt en quelques minutes ; vous le validez dès que vous avez un moment.",
-    "it": "Molte richieste arrivano mentre Lei fotografa o monta un palco. Una bozza di risposta è pronta in pochi minuti; la approva appena ha un momento.",
-    "en": "Many enquiries arrive while you are shooting or setting up a stage. A draft reply is ready within minutes, and you approve it as soon as you have a moment."
+    "de": "Viele Anfragen kommen, während Sie fotografieren oder eine Bühne aufbauen. Ein Antwortentwurf liegt bereit, Sie geben ihn frei, sobald Sie kurz Zeit haben.",
+    "fr": "Beaucoup de demandes arrivent pendant que vous photographiez ou montez une scène. Un projet de réponse est prêt ; vous le validez dès que vous avez un moment.",
+    "it": "Molte richieste arrivano mentre Lei fotografa o monta un palco. Una bozza di risposta è pronta; la approva appena ha un momento.",
+    "en": "Many enquiries arrive while you are shooting or setting up a stage. A draft reply is ready, and you approve it as soon as you have a moment."
    }
   },
   {
@@ -319,10 +319,10 @@
   },
   {
    "titel": {
-    "de": "Antwort in Minuten",
-    "fr": "Réponse en quelques minutes",
-    "it": "Risposta in pochi minuti",
-    "en": "Reply within minutes"
+    "de": "Antwortentwurf",
+    "fr": "Projet de réponse",
+    "it": "Bozza di risposta",
+    "en": "Draft reply"
    },
    "text": {
     "de": "Entwurf mit Ihren Rückfragen und Textbausteinen, bereit zur Freigabe.",
@@ -379,15 +379,15 @@
   "en": "See the package in detail (in German)"
  },
  "kurzantwort": {
-  "de": "Ein Fotostudio oder eine Eventtechnik-Firma kann mit Meyssens Anfragen für Shootings und Anlässe schneller beantworten: Aus Formular und Postfach entsteht in Minuten ein Antwortentwurf mit den Rückfragen zu Datum, Ort und Umfang und freien Terminen für ein Vorgespräch, das die Kundschaft selbst bucht. Offene Anfragen werden nach den Tagen, die Sie festlegen, nachgefasst. Jede Nachricht geben Sie frei; ob Sie einen Auftrag annehmen und zu welchem Preis, entscheiden Sie.",
-  "fr": "Avec Meyssens, un studio photo ou une entreprise de technique événementielle peut répondre plus vite aux demandes de shootings et d'événements : à partir du formulaire et de la boîte mail, un projet de réponse est prêt en quelques minutes, avec les questions sur la date, le lieu et l'ampleur et des créneaux libres pour un entretien préalable que le client réserve lui-même. Les demandes en suspens sont relancées après le nombre de jours que vous fixez. Vous validez chaque message ; c'est vous qui décidez d'accepter une mission et à quel prix.",
-  "it": "Con Meyssens uno studio fotografico o una ditta di tecnica per eventi può rispondere più in fretta alle richieste per servizi fotografici ed eventi: dal modulo e dalla casella e-mail nasce in pochi minuti una bozza di risposta con le domande su data, luogo ed entità e appuntamenti liberi per un colloquio preliminare, che il cliente prenota da solo. Le richieste aperte vengono sollecitate dopo i giorni che stabilisce Lei. Ogni messaggio lo approva Lei; se accettare un incarico e a quale prezzo lo decide Lei.",
-  "en": "With Meyssens, a photo studio or event technology firm can answer enquiries for shoots and events faster: from the form and the inbox, a draft reply is ready within minutes, with questions on date, venue and scope and free slots for a first call that the customer books. Open enquiries are followed up after the number of days you set. You approve every message; you decide whether to take on a job and at what price."
+  "de": "Ein Fotostudio oder eine Eventtechnik-Firma kann mit Meyssens Anfragen für Shootings und Anlässe schneller beantworten: Aus Formular und Postfach entsteht ein Antwortentwurf mit den Rückfragen zu Datum, Ort und Umfang und freien Terminen für ein Vorgespräch, das die Kundschaft selbst bucht. Offene Anfragen werden nach den Tagen, die Sie festlegen, nachgefasst. Jede Nachricht geben Sie frei; ob Sie einen Auftrag annehmen und zu welchem Preis, entscheiden Sie.",
+  "fr": "Avec Meyssens, un studio photo ou une entreprise de technique événementielle peut répondre plus vite aux demandes de shootings et d'événements : à partir du formulaire et de la boîte mail, un projet de réponse est prêt, avec les questions sur la date, le lieu et l'ampleur et des créneaux libres pour un entretien préalable que le client réserve lui-même. Les demandes en suspens sont relancées après le nombre de jours que vous fixez. Vous validez chaque message ; c'est vous qui décidez d'accepter une mission et à quel prix.",
+  "it": "Con Meyssens uno studio fotografico o una ditta di tecnica per eventi può rispondere più in fretta alle richieste per servizi fotografici ed eventi: dal modulo e dalla casella e-mail nasce una bozza di risposta con le domande su data, luogo ed entità e appuntamenti liberi per un colloquio preliminare, che il cliente prenota da solo. Le richieste aperte vengono sollecitate dopo i giorni che stabilisce Lei. Ogni messaggio lo approva Lei; se accettare un incarico e a quale prezzo lo decide Lei.",
+  "en": "With Meyssens, a photo studio or event technology firm can answer enquiries for shoots and events faster: from the form and the inbox, a draft reply is ready, with questions on date, venue and scope and free slots for a first call that the customer books. Open enquiries are followed up after the number of days you set. You approve every message; you decide whether to take on a job and at what price."
  },
  "preis_text": {
-  "fr": "Forfait adapté « Demandes », en complément de votre agenda : projet de réponse en quelques minutes, entretien préalable réservé par le client lui-même et relance des demandes en suspens, chaque fois sous forme de brouillon à valider. Dès %(monat)s par mois, résiliable chaque mois.",
-  "it": "Pacchetto adatto «Richieste», come complemento alla sua agenda: bozza di risposta in pochi minuti, colloquio preliminare prenotato dal cliente stesso e sollecito delle richieste aperte, ogni volta come bozza da approvare. Da %(monat)s al mese, disdicibile ogni mese.",
-  "en": "Suitable package “Enquiries”, as an add-on to your calendar: a draft reply within minutes, a first call booked by the customer and follow-up on open enquiries, each as a draft for your approval. From %(monat)s per month, cancellable monthly."
+  "fr": "Forfait adapté « Demandes », en complément de votre agenda : projet de réponse, entretien préalable réservé par le client lui-même et relance des demandes en suspens, chaque fois sous forme de brouillon à valider. Dès %(monat)s par mois, résiliable chaque mois.",
+  "it": "Pacchetto adatto «Richieste», come complemento alla sua agenda: bozza di risposta, colloquio preliminare prenotato dal cliente stesso e sollecito delle richieste aperte, ogni volta come bozza da approvare. Da %(monat)s al mese, disdicibile ogni mese.",
+  "en": "Suitable package “Enquiries”, as an add-on to your calendar: a draft reply, a first call booked by the customer and follow-up on open enquiries, each as a draft for your approval. From %(monat)s per month, cancellable monthly."
  },
  "faq": [
   {
@@ -440,10 +440,10 @@
     "en": "What does automation cost for a photo studio or event technology firm?"
    },
    "antwort": {
-    "de": "Für diese Branche passt das Paket «Anfragen»: ab %(monat)s pro Monat, monatlich kündbar, ohne Einrichtungsgebühr. Antwortentwurf in Minuten, Vorgespräch durch die Kundschaft selbst gebucht und Nachfassen bei offenen Anfragen, jeweils als Entwurf zur Freigabe. Alle Monatspreise stehen auf der Seite Preise.",
-    "fr": "Pour ce secteur, le forfait « Demandes » convient : dès %(monat)s par mois, résiliable chaque mois, sans frais de mise en place. Projet de réponse en quelques minutes, entretien préalable réservé par le client lui-même et relance des demandes en suspens, chaque fois en brouillon à valider. Tous les prix mensuels figurent sur la page Prix.",
-    "it": "Per questo settore è adatto il pacchetto «Richieste»: da %(monat)s al mese, disdicibile ogni mese, senza costi di configurazione. Bozza di risposta in pochi minuti, colloquio preliminare prenotato dal cliente stesso e sollecito delle richieste aperte, ogni volta come bozza da approvare. Tutti i prezzi mensili si trovano nella pagina Prezzi.",
-    "en": "For this industry the “Enquiries” package fits: from %(monat)s per month, cancellable monthly, with no setup fee. A draft reply within minutes, a first call booked by the customer and follow-up on open enquiries, each as a draft for your approval. All monthly prices are on the Prices page."
+    "de": "Für diese Branche passt das Paket «Anfragen». Preis und Laufzeit stehen oben unter «Ihre Angebote». Antwortentwurf, Vorgespräch durch die Kundschaft selbst gebucht und Nachfassen bei offenen Anfragen, jeweils als Entwurf zur Freigabe. Alle Monatspreise stehen auf der Seite Preise.",
+    "fr": "Pour ce secteur, le forfait « Demandes » convient. Prix et durée : voir « Vos offres » plus haut. Projet de réponse, entretien préalable réservé par le client lui-même et relance des demandes en suspens, chaque fois en brouillon à valider. Tous les prix mensuels figurent sur la page Prix.",
+    "it": "Per questo settore è adatto il pacchetto «Richieste». Prezzo e durata: vedi «Le sue offerte» più in alto. Bozza di risposta, colloquio preliminare prenotato dal cliente stesso e sollecito delle richieste aperte, ogni volta come bozza da approvare. Tutti i prezzi mensili si trovano nella pagina Prezzi.",
+    "en": "For this industry the “Enquiries” package fits. Price and term: see “Your options” above. A draft reply within minutes, a first call booked by the customer and follow-up on open enquiries, each as a draft for your approval. All monthly prices are on the Prices page."
    }
   },
   {
