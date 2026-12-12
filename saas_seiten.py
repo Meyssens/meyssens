@@ -59,7 +59,6 @@ HILFE = [
          "Unternehmen: Die erste Rechnung ist in 10 Tagen zahlbar. Die Einrichtung beginnt mit dem Zahlungseingang.",
          "Danach erhalten Unternehmen zu Beginn jeder Periode eine Rechnung per Mail, monatlich oder als Jahresrechnung, zahlbar in 30 Tagen.",
          "Gemeinden zahlen nur per Jahresrechnung, zahlbar in 30 Tagen; ein Monatsabo gibt es für Gemeinden nicht. Die Einrichtung beginnt mit der Bestellung.",
-         "Einrichtung innert 5 Werktagen ab Zahlungseingang bzw. Bestellung (Gemeinden).",
          "Bezahlen Sie mit dem QR-Zahlteil im E-Banking. Die Rechnungsnummer in der Mitteilung ordnet Ihre Zahlung automatisch zu."]}),
       ("Wenn die erste Rechnung offen bleibt (Unternehmen)", {"liste": [
          "5 Tage nach Fälligkeit: freundliche Erinnerung per Mail.",

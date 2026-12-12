@@ -2,8 +2,8 @@
  "_hinweis": "Kennzeichnung je Baustein und Gemeinde-Funktion. Umstellen: modus auf 'sofort' setzen, sobald die Automatik fertig und geprüft ist (Entscheid E-29). Gehört web; Lionel darf ändern. Der Kern liest die Datei bei jedem Aufruf neu.",
  "stand": "2026-12-07",
  "texte": {
-  "sofort": "Sofort startbereit: Sie richten selbst ein, der Assistent führt Schritt für Schritt, Start nach Ihrer Freigabe.",
-  "wir_richten_ein": "Wir richten ein: innerhalb von {werktage} Werktagen ab Zahlungseingang bzw. Bestellung (Gemeinden) und nach Ihren Angaben."
+  "sofort": "Selbst einrichten: Der Assistent führt Schritt für Schritt, der Start erfolgt nach Ihrer Freigabe.",
+  "wir_richten_ein": "Wir richten ein: Die Einrichtung beginnt mit dem Zahlungseingang, bei Gemeinden mit der Bestellung, und richtet sich nach Ihren Angaben."
  },
  "bausteine": {
   "mahnwesen": {

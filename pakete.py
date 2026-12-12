@@ -2,7 +2,7 @@
 
 Preise kommen nur aus dem Katalog (assets/katalog.json über katalog.py): Monatsabo je Baustein mit Staffeln, Bündelrabatt,
 Jahreszahlung («12 Monate zum Preis von 10») und die Option «Einrichtung durch uns». Keine Pflicht-Einrichtungsgebühr, keine
-Mindestlaufzeit, kein Testlauf. Kennzeichnung «Sofort startbereit» / «Wir richten ein» aus assets/startbereitschaft.json.
+Mindestlaufzeit, kein Testlauf. Kennzeichnung «Selbst einrichten» / «Wir richten ein» aus assets/startbereitschaft.json.
 Die URLs bleiben (/mahnwesen/, /anfragen/, /wartung-service/, /unterlagen-einfordern/, /offerten-nachfassen/).
 «Offerten nachfassen» ist nicht im Katalog: Seite ohne Preis, «Noch nicht im Konfigurator; Anfrage per Mail».
 Vorher/Nachher sind Beispielrechnungen mit angenommenen Werten, keine Kundenergebnisse. Seiten baut build.py (paket_seiten).
@@ -44,7 +44,7 @@ def preis_faq(bid):
 START_WEG = [
     {"symbol": "angebot", "titel": "Zusammenstellen", "text": "Bausteine und Grösse wählen; der Monatspreis steht sofort daneben, mit Bündelrabatt ab dem zweiten Baustein."},
     {"symbol": "gespraech", "titel": "Bestellen", "text": "Auf Rechnung mit QR-Zahlteil, monatlich oder jährlich (12 Monate zum Preis von 10); die erste Rechnung ist in 10 Tagen zahlbar. Auf Wunsch mit Einrichtung durch uns."},
-    {"symbol": "betrieb", "titel": "Starten", "text": "Beim Baustein steht, ob er sofort startbereit ist oder ob wir ihn einrichten. Was Ihren Betrieb verlässt, geben Sie frei."},
+    {"symbol": "betrieb", "titel": "Starten", "text": "Beim Baustein steht, ob Sie ihn selbst einrichten oder ob wir ihn einrichten. Was Ihren Betrieb verlässt, geben Sie frei."},
 ]
 
 PAKETE = [

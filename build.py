@@ -2444,7 +2444,7 @@ KATALOG_SEITE = {"mahnwesen": "/mahnwesen/", "anfragen": "/anfragen/", "wartung"
 
 
 def start_marke(s, zusatz=""):
-    # Kennzeichnung, Text nur aus startbereitschaft.json: «Sofort startbereit: …» bzw. «Wir richten ein: innerhalb von 5 Werktagen …»
+    # Kennzeichnung, Text nur aus startbereitschaft.json: «Selbst einrichten: …» bzw. «Wir richten ein: …» (ohne Zeitangabe, E-138)
     kopf, _, rest = s["text"].partition(":")
     return ('<p class="start-marke start-%s"><strong>%s</strong>:%s%s</p>'
             % (s["modus"].replace("_", "-"), html.escape(kopf), html.escape(rest), " " + html.escape(zusatz) if zusatz else ""))

@@ -1,7 +1,7 @@
 """Preise und Kennzeichnung aus dem Katalog (SaaS-Website, Auftrag web/Lionel 07.12.2026).
 
 Einzige Quelle für Monatspreise, Staffeln, Bündelrabatt, Jahreszahlung und «Einrichtung durch uns»:
-assets/katalog.json (Kopie mit ~/ms/saas/katalog/fuer_website.sh). Kennzeichnung «Sofort startbereit» /
+assets/katalog.json (Kopie mit ~/ms/saas/katalog/fuer_website.sh). Kennzeichnung «Selbst einrichten» /
 «Wir richten ein» nur aus assets/startbereitschaft.json. Hier stehen keine Beträge, nur Lesefunktionen.
 
 Anzeige-Regeln:
@@ -154,8 +154,7 @@ def _start(e):
     werktage = e.get("werktage") or e.get("werktage_auftrag")
     text = START["texte"][modus].replace("{werktage}", str(werktage))
     marke = text.split(":")[0]
-    if modus != "sofort":
-        marke += " (innerhalb %s Werktagen)" % werktage
+    # Keine Zeitangabe in der Kennzeichnung (Lionel 12.12.2026, E-138)
     return {"modus": modus, "werktage": werktage, "marke": marke, "text": text}
 
 
@@ -194,19 +193,18 @@ UEBERSETZT = {
         "fr": "Prix finaux en CHF, non assujettis à la TVA.",
         "it": "Prezzi finali in CHF, non soggetti all'IVA.",
         "en": "Final prices in CHF, not subject to VAT."},
-    "Sofort startbereit: Sie richten selbst ein, der Assistent führt Schritt für Schritt, Start nach Ihrer Freigabe.": {
-        "fr": "Prêt à démarrer immédiatement : vous configurez vous-même, l'assistant vous guide pas à pas, démarrage après votre validation.",
-        "it": "Subito pronto: configura Lei stesso, l'assistente La guida passo dopo passo, avvio dopo la Sua approvazione.",
-        "en": "Ready to start straight away: you set it up yourself, the assistant guides you step by step, start after your approval."},
-    "Wir richten ein: innerhalb von {werktage} Werktagen ab Zahlungseingang bzw. Bestellung (Gemeinden) und nach Ihren Angaben.": {
-        "fr": "Nous mettons en place : dans un délai de {werktage} jours ouvrables dès réception du paiement ou dès la commande (communes), selon vos indications.",
-        "it": "Configuriamo noi: entro {werktage} giorni lavorativi dal ricevimento del pagamento o dall'ordinazione (Comuni), secondo le Sue indicazioni.",
-        "en": "We set it up: within {werktage} working days of receiving payment or of the order (municipalities), based on your details."},
-    # E-72: Zusage wörtlich, Zahlungshinweis
-    "Einrichtung innert 5 Werktagen ab Zahlungseingang bzw. Bestellung (Gemeinden)": {
-        "fr": "Mise en place dans un délai de 5 jours ouvrables dès réception du paiement ou dès la commande (communes)",
-        "it": "Configurazione entro 5 giorni lavorativi dal ricevimento del pagamento o dall'ordinazione (Comuni)",
-        "en": "Setup within 5 working days of receiving payment or of the order (municipalities)"},
+    "Selbst einrichten: Der Assistent führt Schritt für Schritt, der Start erfolgt nach Ihrer Freigabe.": {
+        "fr": "Configuration par vos soins : l'assistant vous guide pas à pas, le démarrage a lieu après votre validation.",
+        "it": "Configurazione in autonomia: l'assistente La guida passo dopo passo, l'avvio avviene dopo la Sua approvazione.",
+        "en": "Set it up yourself: the assistant guides you step by step, and it starts after your approval."},
+    "Wir richten ein: Die Einrichtung beginnt mit dem Zahlungseingang, bei Gemeinden mit der Bestellung, und richtet sich nach Ihren Angaben.": {
+        "fr": "Nous mettons en place : la mise en place commence à réception du paiement, pour les communes dès la commande, et se fait selon vos indications.",
+        "it": "Configuriamo noi: la configurazione inizia al ricevimento del pagamento, per i Comuni con l'ordinazione, e segue le Sue indicazioni.",
+        "en": "We set it up: setup starts when we receive payment, for municipalities with the order, and follows your details."},
+    "Die Einrichtung beginnt mit dem Zahlungseingang bzw. der Bestellung (Gemeinden)": {
+        "fr": "La mise en place commence à réception du paiement ou dès la commande (communes)",
+        "it": "La configurazione inizia al ricevimento del pagamento o con l'ordinazione (Comuni)",
+        "en": "Setup starts when we receive payment or with the order (municipalities)"},
     "Zahlung auf Rechnung mit QR-Zahlteil.": {
         "fr": "Paiement sur facture avec section paiement QR.",
         "it": "Pagamento su fattura con sezione di pagamento QR.",

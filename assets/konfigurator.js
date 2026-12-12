@@ -10,7 +10,7 @@
   function startLabel(id) {
     const e = (START.bausteine || {})[id] || {modus: "wir_richten_ein", werktage: 10};
     const w = e.werktage || e.werktage_auftrag;
-    return `<span class="marke ${e.modus}">${e.modus === "sofort" ? "Sofort startbereit" : "Wir richten ein"}</span>
+    return `<span class="marke ${e.modus}">${e.modus === "sofort" ? "Selbst einrichten" : "Wir richten ein"}</span>
             <span class="klein">${esc(START.texte[e.modus].replace("{werktage}", w))}</span>`;
   }
   function karten() {

@@ -1011,7 +1011,7 @@ for _f in sorted((ROOT / "branchen_neu").glob("[a-z]*.json")):
         fehler.append("branchen_neu/%s: Paket %s ist «bald» und nicht bestellbar" % (_f.name, _p))
 for _slug, _bid in (("mail-assistent", "mailassistent"), ("website-chatbot", "chatbot")):
     _t = html.unescape(seiten.get("/produkte/%s/" % _slug, ("",))[0])
-    if KT.bald(_bid) and ("Bald verfügbar" not in _t or "Sofort startbereit" in _t or "Wir richten ein" in _t):
+    if KT.bald(_bid) and ("Bald verfügbar" not in _t or "Selbst einrichten" in _t or "Wir richten ein" in _t):
         fehler.append("/produkte/%s/: «bald», aber nicht so gekennzeichnet oder mit Startbereitschaft" % _slug)
 # E-77: Anfragen ohne KI-Versprechen (Entwürfe aus Vorlagen mit Platzhaltern)
 # Navigation «KI-Automatisierung» und der Auftragserfassungs-Hinweis «Anbieter des KI-Modells» sind kein Anfragen-Versprechen
@@ -1040,7 +1040,7 @@ for url, (text, _) in seiten.items():
         if not m or html.unescape(m.group(1)) not in [KT.START["texte"][e["modus"]].replace("{werktage}", str(e.get("werktage") or e.get("werktage_auftrag")))
                                                       for e in KT.START["bausteine"].values()]:
             fehler.append("%s: Kennzeichnung nicht aus startbereitschaft.json" % url)
-if sichtbar_text(pr).count("sofort startbereit:") + sichtbar_text(pr).count("wir richten ein:") < len(KT.bausteine()) + 2:
+if sichtbar_text(pr).count("selbst einrichten:") + sichtbar_text(pr).count("wir richten ein:") < len(KT.bausteine()) + 2:
     fehler.append("/preise/: Kennzeichnung nicht bei jedem Baustein und der Gemeinde")
 
 # Neues Preismodell (Auftrag web/Lionel 07.12.2026): jeder CHF-Betrag in Preis-Zusammenhang kommt im Katalog vor; keine alten Begriffe;

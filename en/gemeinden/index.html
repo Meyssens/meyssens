@@ -5,7 +5,7 @@
 <script>/* Sprachseiten (sprachseiten.py) */window.MS_SPRACHEN={"de": "/gemeinden/", "fr": "/fr/gemeinden/", "it": "/it/gemeinden/", "en": "/en/gemeinden/"};(function(){var c="en",m=window.MS_SPRACHEN;try{var l=localStorage.getItem("meyssens_lang");if(c==="de"&&l&&l!=="de"&&m[l]){location.replace(m[l]+location.search+location.hash);return}if(c!=="de")localStorage.setItem("meyssens_lang",c)}catch(e){}document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest(".lang-btn");if(!b)return;var z=b.getAttribute("data-lang");if(!m[z])return;e.preventDefault();e.stopImmediatePropagation();try{localStorage.setItem("meyssens_lang",z)}catch(x){}if(z!==c){try{window.umami&&umami.track("sprache-wechseln",{sprache:z})}catch(x){}location.href=m[z]+location.hash}},true)})();</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<script>/* Gespeicherte Sprache FR/IT/EN: Inhalt bis zur Übersetzung verbergen (kein Layoutsprung) und Übersetzungen sofort vorladen */try{var l=localStorage.getItem('meyssens_lang');if(l==='fr'||l==='it'||l==='en'){document.documentElement.classList.add('sprache-laedt');var p=document.createElement('link');p.rel='preload';p.as='script';p.href='/assets/gemeinden-sprachen.js?v=d804b71891';document.head.appendChild(p)}}catch(e){}</script>
+<script>/* Gespeicherte Sprache FR/IT/EN: Inhalt bis zur Übersetzung verbergen (kein Layoutsprung) und Übersetzungen sofort vorladen */try{var l=localStorage.getItem('meyssens_lang');if(l==='fr'||l==='it'||l==='en'){document.documentElement.classList.add('sprache-laedt');var p=document.createElement('link');p.rel='preload';p.as='script';p.href='/assets/gemeinden-sprachen.js?v=008f609807';document.head.appendChild(p)}}catch(e){}</script>
 <title>Digital citizen participation for municipalities | Meyssens</title>
 <meta name="keywords" content="digitale Bürgerbeteiligung Schweiz, Bürgerbeteiligungsplattform Gemeinde, Decidim, Online Bürgerbeteiligung, partizipatives Budget Gemeinde, digitale Partizipation Städte und Gemeinden">
 <meta name="description" content="Digital citizen participation for municipalities in Switzerland: a platform based on Decidim, annual price by population.">
@@ -418,8 +418,8 @@
 <p class="gp-text"><strong data-i18n="gp.enthalten">Included:</strong> <span data-i18n="gp.enth">your own address (name.mitwirken.meyssens.ch or your own domain); name, colours, logo, texts; phases, categories, map; German, French, Italian, English; unlimited participants and processes; export of your data at any time; support by e-mail within one working day.</span></p>
 <p class="gp-text"><span data-i18n="gp.abo">Annual subscription by annual invoice, cancellable at the end of the current billing year.</span></p>
 <p class="gp-text" data-i18n="gp.einr">On request, “set-up by us” for CHF 490: We set up the platform according to your details (one-off).</p>
-<p class="start-marke start-sofort" data-i18n="gp.start1">Ready to start straight away: you set it up yourself, the assistant guides you step by step, start after your approval. You choose the name, colours, logo, texts, phases and categories yourself in the assistant.</p>
-<p class="start-marke start-wir-richten-ein" data-i18n="gp.start2">We set it up: within 5 working days of receiving payment or of the order (municipalities), based on your details. We create the platform from your details.</p>
+<p class="start-marke start-sofort" data-i18n="gp.start1">Set it up yourself: the assistant guides you step by step, and it starts after your approval. You choose the name, colours, logo, texts, phases and categories yourself in the assistant.</p>
+<p class="start-marke start-wir-richten-ein" data-i18n="gp.start2">We set it up: setup starts when we receive payment, for municipalities with the order, and follows your details. We create the platform from your details.</p>
 <p class="gp-text gp-klein" data-i18n="gp.mwst">All prices in CHF. Final prices: Meyssens is not registered for VAT, no VAT is charged. Should Meyssens become liable for VAT, prices will be invoiced plus statutory VAT.</p>
 <!-- auto:g-preise:ende -->
 <a href="#anfrage" class="btn-p pk-knopf"><span data-i18n="pilot.cta">Request an offer</span> <svg width="14" height="14" viewbox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></a>
@@ -693,7 +693,7 @@ document.querySelectorAll('form[action*="app.meyssens.ch/api/v1/kontakt"]:not([d
     if(!warten){
       warten = [];
       var s = document.createElement('script');
-      s.src = '/assets/gemeinden-sprachen.js?v=d804b71891';
+      s.src = '/assets/gemeinden-sprachen.js?v=008f609807';
       s.onload = function(){ warten.forEach(function(f){ f(); }); };
       s.onerror = fertigGeladen;
       document.head.appendChild(s);
