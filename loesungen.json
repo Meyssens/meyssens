@@ -4,10 +4,10 @@
     "name": "Automatisierung",
     "eltern": null,
     "titel": "Automatisierung für KMU in der Schweiz | Meyssens",
-    "beschreibung": "Bausteine im Monatsabo bereiten Erinnerungen, Mahnungen und Antworten als Entwurf vor. Sie geben frei. KI ist geplant. Jetzt Bausteine ansehen.",
+    "beschreibung": "Pakete im Monatsabo bereiten Erinnerungen, Mahnungen und Antworten als Entwurf vor. Sie geben frei. KI ist geplant. Jetzt Pakete ansehen.",
     "chip": "Für Unternehmen",
     "h1": "Automatisierung für KMU: Routinearbeit als Entwurf",
-    "lead": "Unsere Bausteine bereiten wiederkehrende Büroarbeit als Entwurf vor: Erinnerungen, Mahnungen, Antworten aus Ihren Vorlagen und das Nachfassen. Was Ihren Betrieb verlässt, geben Sie frei. KI-Funktionen wie Belege auslesen oder Nachrichten ordnen sind geplant und heute nicht eingeschaltet.",
+    "lead": "Unsere Pakete bereiten wiederkehrende Büroarbeit als Entwurf vor: Erinnerungen, Mahnungen, Antworten aus Ihren Vorlagen und das Nachfassen. Was Ihren Betrieb verlässt, geben Sie frei. KI-Funktionen wie Belege auslesen oder Nachrichten ordnen sind geplant und heute nicht eingeschaltet.",
     "thema": "Automatisierung: unverbindliches Gespräch per Mail",
     "nutzen_titel": "Was Automatisierung in einem KMU leistet",
     "nutzen": [
@@ -32,7 +32,7 @@
     "ablauf": [
       {
         "titel": "Unverbindliches Gespräch per Mail, Video oder Telefon",
-        "text": "In 20 Minuten zeigen Sie uns einen Ablauf, per Mail, Video oder Telefon. Wir sagen offen, was sich automatisieren lässt und was nicht.",
+        "text": "In einem kurzen Gespräch zeigen Sie uns einen Ablauf, per Mail, Video oder Telefon. Wir sagen offen, was sich automatisieren lässt und was nicht.",
         "symbol": "eingang"
       },
       {
@@ -47,7 +47,7 @@
       },
       {
         "titel": "Entscheid",
-        "text": "Sie geben frei, was Ihren Betrieb verlässt. Preise: Bausteine im Monatsabo mit festem Monatspreis, andere Abläufe nach Aufwand.",
+        "text": "Sie geben frei, was Ihren Betrieb verlässt. Preise: Pakete im Monatsabo mit festem Monatspreis, andere Abläufe nach Aufwand.",
         "symbol": "freigabe"
       }
     ],
@@ -55,7 +55,7 @@
       "buehne": "posteingang",
       "geraet": "Posteingang",
       "h2": "Geplant: der Posteingang sortiert sich selbst",
-      "lead": "Geplant, noch nicht verfügbar: Eine KI erkennt, worum es in einer E-Mail geht, und schreibt einen Antwortentwurf. Heute entstehen Antwortentwürfe aus Ihren Vorlagen (Baustein Anfragen). Gesendet wird immer erst nach Ihrer Freigabe.",
+      "lead": "Geplant, noch nicht verfügbar: Eine KI erkennt, worum es in einer E-Mail geht, und schreibt einen Antwortentwurf. Heute entstehen Antwortentwürfe aus Ihren Vorlagen (Paket Anfragen). Gesendet wird immer erst nach Ihrer Freigabe.",
       "beschreibung": "Geplanter Ablauf mit erfundenen Daten: drei E-Mails treffen ein und werden als Offerte, Termin und Reklamation markiert. Für die Offertanfrage erscheint ein Antwortentwurf, der erst nach Ihrer Freigabe gesendet wird."
     },
     "karten_titel": "Die wichtigsten Abläufe",
@@ -125,7 +125,7 @@
       },
       {
         "frage": "Was kostet Automatisierung?",
-        "antwort": "Für Mahnwesen, Anfragen, Wartung und Service, Unterlagen einfordern und Offerten nachfassen gibt es Bausteine im Monatsabo mit festem Monatspreis je Grösse, ohne Einrichtungsgebühr und monatlich kündbar; Mail-Assistent und Chatbot folgen bald. Andere Abläufe richten wir nach Aufwand ein. Alle Monatspreise stehen auf der Preisseite."
+        "antwort": "Für Mahnwesen, Anfragen, Wartung und Service, Unterlagen einfordern und Offerten nachfassen gibt es Pakete im Monatsabo mit festem Monatspreis je Grösse, ohne Einrichtungsgebühr und monatlich kündbar; Mail-Assistent und Chatbot folgen bald. Andere Abläufe richten wir nach Aufwand ein. Alle Monatspreise stehen auf der Preisseite."
       },
       {
         "frage": "Sendet die Software selbst E-Mails oder bucht sie selbst?",
@@ -262,7 +262,7 @@
       },
       {
         "frage": "Was kostet das?",
-        "antwort": "Das hängt von Ihrem Buchhaltungsprogramm ab; viele enthalten das Auslesen von Belegen bereits. Meyssens bietet keine Belegerfassung und keine Buchhaltung an. Unsere Bausteine, etwa Mahnwesen und Unterlagen einfordern, und ihre Monatspreise stehen auf der Seite Preise."
+        "antwort": "Das hängt von Ihrem Buchhaltungsprogramm ab; viele enthalten das Auslesen von Belegen bereits. Meyssens bietet keine Belegerfassung und keine Buchhaltung an. Unsere Pakete, etwa Mahnwesen und Unterlagen einfordern, und ihre Monatspreise stehen auf der Seite Preise."
       },
       {
         "frage": "Wie lange muss ich Belege aufbewahren?",
@@ -283,9 +283,9 @@
         "Die Liste der fehlenden Belege liegt bereit"
       ]
     },
-    "info_hinweis": "Hinweis: Meyssens bietet keine Buchhaltung und keine Belegerfassung an. Diese Seite ist ein Ratgeber. Unsere Bausteine stehen auf der Seite Preise, zum Beispiel Mahnwesen und Unterlagen einfordern.",
+    "info_hinweis": "Hinweis: Meyssens bietet keine Buchhaltung und keine Belegerfassung an. Diese Seite ist ein Ratgeber. Unsere Pakete stehen auf der Seite Preise, zum Beispiel Mahnwesen und Unterlagen einfordern.",
     "haupt_knopf": "Fragen stellen",
-    "kontakt_titel": "Fragen zu unseren Bausteinen"
+    "kontakt_titel": "Fragen zu unseren Paketen"
   },
   {
     "pfad": "/automatisierung/belege-digitalisieren/",
@@ -411,7 +411,7 @@
       },
       {
         "frage": "Was kostet die digitale Belegablage?",
-        "antwort": "Der Preis richtet sich nach dem Aufwand. Die Bausteine und ihre Monatspreise stehen auf der Preisseite. Belegerfassung bieten wir nicht als eigenes Angebot an, sondern als Teil eines Bausteins (Mahnwesen, Anfragen, Wartung und Service oder Unterlagen einfordern); viele Buchhaltungsprogramme lesen Belege heute selbst aus."
+        "antwort": "Der Preis richtet sich nach dem Aufwand. Die Pakete und ihre Monatspreise stehen auf der Preisseite. Belegerfassung bieten wir nicht als eigenes Angebot an, sondern als Teil eines Pakets (Mahnwesen, Anfragen, Wartung und Service oder Unterlagen einfordern); viele Buchhaltungsprogramme lesen Belege heute selbst aus."
       }
     ],
     "vorher_nachher": {
@@ -430,7 +430,7 @@
     },
     "info_hinweis": "Geplant, heute nicht eingeschaltet. Meyssens bietet das Ablegen und Auslesen von Belegen heute nicht an. Diese Seite beschreibt den geplanten Ablauf; die Beispiele zeigen erfundene Daten.",
     "haupt_knopf": "Fragen stellen",
-    "kontakt_titel": "Fragen zu unseren Bausteinen"
+    "kontakt_titel": "Fragen zu unseren Paketen"
   },
   {
     "pfad": "/automatisierung/qr-rechnungen-einlesen/",
@@ -545,7 +545,7 @@
       },
       {
         "frage": "Was kostet das Einlesen von QR-Rechnungen?",
-        "antwort": "Der Preis richtet sich nach dem Aufwand. Die Bausteine und ihre Monatspreise stehen auf der Preisseite. Belegerfassung bieten wir nicht als eigenes Angebot an, sondern als Teil eines Bausteins (Mahnwesen, Anfragen, Wartung und Service oder Unterlagen einfordern); viele Buchhaltungsprogramme lesen Belege heute selbst aus."
+        "antwort": "Der Preis richtet sich nach dem Aufwand. Die Pakete und ihre Monatspreise stehen auf der Preisseite. Belegerfassung bieten wir nicht als eigenes Angebot an, sondern als Teil eines Pakets (Mahnwesen, Anfragen, Wartung und Service oder Unterlagen einfordern); viele Buchhaltungsprogramme lesen Belege heute selbst aus."
       }
     ],
     "vorher_nachher": {
@@ -564,6 +564,6 @@
     },
     "info_hinweis": "Geplant, heute nicht eingeschaltet. Meyssens bietet das Einlesen von QR-Rechnungen heute nicht an. Diese Seite beschreibt den geplanten Ablauf; die Beispiele zeigen erfundene Daten.",
     "haupt_knopf": "Fragen stellen",
-    "kontakt_titel": "Fragen zu unseren Bausteinen"
+    "kontakt_titel": "Fragen zu unseren Paketen"
   }
 ]

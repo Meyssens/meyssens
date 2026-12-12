@@ -255,7 +255,7 @@ def rechner_html(t, n, q, ctx, allg, preiszeile, paket_name, mwst):
             '  <div class="bn-r-ergebnis" aria-live="polite" aria-atomic="true">\n'
             '    <p class="bn-r-zeile"><span data-i18n="b.rechner.heute">%s</span> <strong data-r="heute">%s</strong> '
             '<span data-i18n="b.rechner.monat">%s</span></p>\n'
-            '    <p class="bn-r-zeile"><span data-i18n="b.paket">Paket</span> «<span data-i18n="bn.paket_name">%s</span>»: '
+            '    <p class="bn-r-zeile"><span data-i18n="b.paket">Paket</span> <span data-i18n="b.q.auf">«</span><span data-i18n="bn.paket_name">%s</span><span data-i18n="b.q.zu">»</span>: '
             '<span class="bn-r-preis" data-i18n-html="b.preiszeile">%s</span></p>\n'
             '    <p class="bn-r-fazit" data-r="mehr"%s data-i18n="b.rechner.mehr">%s</p>\n'
             '    <p class="bn-r-fazit" data-r="weniger"%s data-i18n="b.rechner.weniger">%s</p>\n'
@@ -326,7 +326,7 @@ def baue(b, n, allg, ctx):
     paket_name = t.setze("bn.paket_name", n["paket_name"])
     aktion = aktion_knopf(t, slug, q, ctx, n, allg)
     paket_kurz = ('    <div class="bn-paket-kurz">\n'
-                  '      <p class="bn-paket-titel"><span data-i18n="b.paket">Paket</span> «<span data-i18n="bn.paket_name">%s</span>»</p>\n'
+                  '      <p class="bn-paket-titel"><span data-i18n="b.paket">Paket</span> <span data-i18n="b.q.auf">«</span><span data-i18n="bn.paket_name">%s</span><span data-i18n="b.q.zu">»</span></p>\n'
                   '      <p class="bn-preis" data-i18n-html="b.preiszeile">%s</p>\n'
                   '      <p class="bn-aktion">%s</p>\n'
                   '    </div>' % (paket_name, preiszeile, aktion["held"]))
@@ -355,7 +355,7 @@ def baue(b, n, allg, ctx):
         ablaeufe.append('    <article class="bn-ablauf">\n%s\n%s\n    </article>' % (f, bsp))
 
     if v2:
-        # Alte Sprungziele (Bausteinseiten, /unternehmen/, /branchen/, Startseite) landen im Abschnitt Abläufe
+        # Alte Sprungziele (Paketseiten, /unternehmen/, /branchen/, Startseite) landen im Abschnitt Abläufe
         alias = ["ablauf", "ablauf-beispiel", "ablauf-1", "ablauf-2", "ablauf-3"] + \
                 ["ba-%s" % x["id"] for x in ctx["ablaeufe"]["ablaeufe"] if x["id"] not in gezeigt]
         ablaeufe.insert(0, "".join('<span class="bn-anker" id="%s"></span>' % x for x in alias))
@@ -370,7 +370,7 @@ def baue(b, n, allg, ctx):
     marke_paket = '<span class="bn-marke" data-i18n="b.paket">Paket</span>'
     paket = ('    <article class="bn-paket bn-angebot-paket">\n    <div class="bn-paket-kopf">\n'
              '      <p class="bn-angebot-art">%s</p>\n'
-             '      <h3 class="bn-angebot-name">«<span data-i18n="bn.paket_name">%s</span>»</h3>\n'
+             '      <h3 class="bn-angebot-name"><span data-i18n="b.q.auf">«</span><span data-i18n="bn.paket_name">%s</span><span data-i18n="b.q.zu">»</span></h3>\n'
              '      <p class="bn-preis" data-i18n-html="b.preiszeile">%s</p>\n'
              '%s'
              '      <p class="bn-aktion">%s<a class="bn-textlink" href="%s" data-i18n="bn.paket_link">%s</a></p>\n'
@@ -426,13 +426,13 @@ def baue(b, n, allg, ctx):
         namen = dict(n["weitere_namen"][s], de=p["name"])
         ab = ""
         if s in ctx.get("katalog_preise", {}):
-            # Baustein im Katalog: «(ab CHF 39 pro Monat)» bzw. «(bald)» aus dem Katalog
+            # Paket im Katalog: «(ab CHF 39 pro Monat)» bzw. «(bald)» aus dem Katalog
             ab = ' <span data-i18n="bn.w.%s.ab">%s</span>' % (s, t.setze("bn.w.%s.ab" % s, allg["b.weitere.ab.bald" if ctx["katalog_preise"][s]["bald"] else "b.weitere.ab"],
                                                                                 fmt={"monat": ctx["katalog_preise"][s]["monat"]}))
         weitere.append('<a href="/produkte/%s/" data-i18n="bn.w.%s">%s</a>%s' % (s, s, t.setze("bn.w." + s, namen), ab))
-    # Hinweis «noch nicht im Konfigurator» nur, wenn ein weiterer Baustein nicht im Katalog ist
+    # Hinweis «noch nicht im Konfigurator» nur, wenn ein weiteres Paket nicht im Katalog ist
     ohne_preis = [s for s in n["weitere"] if s not in ctx.get("katalog_preise", {}) and not s.startswith("/")]
-    weitere_html = ('  <p class="bn-weitere"><strong data-i18n="b.weitere">Weitere Bausteine:</strong> %s.%s</p>\n'
+    weitere_html = ('  <p class="bn-weitere"><strong data-i18n="b.weitere">Weitere Pakete:</strong> %s.%s</p>\n'
                     % (" · ".join(weitere), ' <span data-i18n="b.weitere.preis">%s</span>' % html.escape(allg["b.weitere.preis"]["de"]) if ohne_preis else "")
                     if weitere else "")
     # MWST-Hinweis genau einmal auf der Seite: am Ende des Preisbereichs

@@ -4,7 +4,7 @@
 <script>/* Sprachseiten (sprachseiten.py) */window.MS_SPRACHEN={"de": "/gemeinden/", "fr": "/fr/gemeinden/", "it": "/it/gemeinden/", "en": "/en/gemeinden/"};(function(){var c="de",m=window.MS_SPRACHEN;try{var l=localStorage.getItem("meyssens_lang");if(c==="de"&&l&&l!=="de"&&m[l]){location.replace(m[l]+location.search+location.hash);return}if(c!=="de")localStorage.setItem("meyssens_lang",c)}catch(e){}document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest(".lang-btn");if(!b)return;var z=b.getAttribute("data-lang");if(!m[z])return;e.preventDefault();e.stopImmediatePropagation();try{localStorage.setItem("meyssens_lang",z)}catch(x){}if(z!==c){try{window.umami&&umami.track("sprache-wechseln",{sprache:z})}catch(x){}location.href=m[z]+location.hash}},true)})();</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<script>/* Gespeicherte Sprache FR/IT/EN: Inhalt bis zur Übersetzung verbergen (kein Layoutsprung) und Übersetzungen sofort vorladen */try{var l=localStorage.getItem('meyssens_lang');if(l==='fr'||l==='it'||l==='en'){document.documentElement.classList.add('sprache-laedt');var p=document.createElement('link');p.rel='preload';p.as='script';p.href='/assets/gemeinden-sprachen.js?v=5a9a82bc30';document.head.appendChild(p)}}catch(e){}</script>
+<script>/* Gespeicherte Sprache FR/IT/EN: Inhalt bis zur Übersetzung verbergen (kein Layoutsprung) und Übersetzungen sofort vorladen */try{var l=localStorage.getItem('meyssens_lang');if(l==='fr'||l==='it'||l==='en'){document.documentElement.classList.add('sprache-laedt');var p=document.createElement('link');p.rel='preload';p.as='script';p.href='/assets/gemeinden-sprachen.js?v=ca9cda352a';document.head.appendChild(p)}}catch(e){}</script>
 <title>Bürgerbeteiligung für Städte und Gemeinden – Meyssens</title>
 <meta name="keywords" content="digitale Bürgerbeteiligung Schweiz, Bürgerbeteiligungsplattform Gemeinde, Decidim, Online Bürgerbeteiligung, partizipatives Budget Gemeinde, digitale Partizipation Städte und Gemeinden">
 <meta name="description" content="Digitale Bürgerbeteiligung für Gemeinden in der Schweiz: Plattform auf Basis von Decidim, Jahrespreis nach Einwohnerzahl. Preise ansehen.">
@@ -46,7 +46,7 @@
 <link rel="preload" href="/assets/schriften/inter-800-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/schriften/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css?v=1879708b63">
-<link rel="stylesheet" href="/assets/stil.css?v=c66665023b">
+<link rel="stylesheet" href="/assets/stil.css?v=31d11ddee9">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -164,7 +164,7 @@
   <div class="hero-l">
     <div class="chip"><span class="chip-dot"></span><span data-i18n="hero.chip2">Jahrespreis nach Einwohnerzahl, kündbar auf Ende des laufenden Abrechnungsjahres</span></div>
     <h1 data-i18n-html="hero.title">Digitale Beteiligung<br>für <span class="hl">Ihre Gemeinde.</span></h1>
-    <p class="lead" data-i18n="hero.lead">Meyssens bringt Städten und Gemeinden eine fertig eingerichtete Bürgerbeteiligungs-Plattform — Start in der Regel innerhalb weniger Wochen, persönlich begleitet, zum Jahrespreis nach Einwohnerzahl, kündbar auf Ende des laufenden Abrechnungsjahres.</p>
+    <p class="lead" data-i18n="hero.lead">Meyssens bringt Städten und Gemeinden eine fertig eingerichtete Bürgerbeteiligungs-Plattform — persönlich begleitet, zum Jahrespreis nach Einwohnerzahl, kündbar auf Ende des laufenden Abrechnungsjahres.</p>
     <div class="btns">
       <a href="#anfrage" class="btn-p"><span data-i18n="pilot.cta">Angebot anfragen</span> <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       <a href="https://demo.meyssens.ch" target="_blank" rel="noopener" class="btn-s"><span data-i18n="hero.btn1">Live-Demo ansehen</span><span class="sr-only"> (öffnet in neuem Fenster)</span></a>
@@ -216,8 +216,8 @@
         </div>
         <div class="hcard">
           <div class="hcard-label" data-i18n="hero.card2.label">Einrichtung</div>
-          <div class="hcard-val hcard-val-text" style="color:var(--blue)" data-i18n="hero.card2.val">Wenige Wochen</div>
-          <div class="hcard-sub" data-i18n="hero.card2.sub">bis zum Start, in der Regel</div>
+          <div class="hcard-val hcard-val-text" style="color:var(--blue)" data-i18n="hero.card2.val">Selbst oder durch uns</div>
+          <div class="hcard-sub" data-i18n="hero.card2.sub">nach Ihren Angaben</div>
         </div>
       </div>
       <div class="hcard">
@@ -429,7 +429,7 @@
         <span class="schritt-nr">02 / 03</span>
         <h3 data-i18n="ablauf3.s2.h">Einrichtung</h3>
         <p data-i18n="ablauf3.s2.p">Die Einrichtung beginnt mit der Bestellung. Mit «Einrichtung durch uns» (einmalig CHF 490) richten wir sie mit Ihrem Logo, Ihren Themen und einem ersten Projekt ein.</p>
-        <span class="step-tag" data-i18n="ablauf.s2.tag">Wenige Wochen</span>
+        <span class="step-tag" data-i18n="ablauf.s2.tag">Nach Ihren Angaben</span>
       </div>
       <div class="schritt-bild" style="--z:2">
 <!-- auto:ablauf-2:start -->
@@ -507,7 +507,7 @@
       <p class="gp-text gp-klein" data-i18n="gp.mwst">Alle Preise in CHF. Endpreise: Meyssens ist nicht MWST-pflichtig, es wird keine MWST verrechnet. Wird Meyssens MWST-pflichtig, werden die Preise zuzüglich der gesetzlichen MWST in Rechnung gestellt.</p>
 <!-- auto:g-preise:ende -->
       <a href="#anfrage" class="btn-p pk-knopf"><span data-i18n="pilot.cta">Angebot anfragen</span> <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-      <a href="/konfigurator/?fuer=gemeinde" class="btn-s pk-knopf"><span data-i18n="pilot.konf">Zusammenstellen und Preis sehen</span></a>
+      <a href="/konfigurator/?fuer=gemeinde" class="btn-s pk-knopf"><span data-i18n="pilot.konf">Jahrespreis berechnen</span></a>
     </div>
   </div>
 </section>
@@ -592,7 +592,7 @@
     <div class="r d1">
       <div class="acard">
         <div class="acard-top">
-          <div><div class="astat-label" data-i18n="about.stat1.label">Einrichtung</div><div class="astat-val" data-i18n="about.stat1.val">Wenige Wochen</div><div class="astat-sub" data-i18n="about.stat1.sub">bis zum Start</div></div>
+          <div><div class="astat-label" data-i18n="about.stat1.label">Einrichtung</div><div class="astat-val" data-i18n="about.stat1.val">Selbst oder durch uns</div><div class="astat-sub" data-i18n="about.stat1.sub">nach Ihren Angaben</div></div>
           <div><div class="astat-label" data-i18n="about.stat2.label">Datenexport</div><div class="astat-val" data-i18n="about.stat2.val">Jederzeit</div><div class="astat-sub" data-i18n="about.stat2.sub">Ihre Daten</div></div>
         </div>
         <div class="acard-body">
@@ -655,7 +655,7 @@
   <div class="footer-top">
     <div class="footer-brand">
       <a href="/" class="flogo"><img src="/logo-web.png" width="701" height="96" alt="Bürgerbeteiligung für Städte und Gemeinden – Meyssens"></a>
-      <p data-i18n="hero.lead">Meyssens bringt Städten und Gemeinden eine fertig eingerichtete Bürgerbeteiligungs-Plattform — Start in der Regel innerhalb weniger Wochen, persönlich begleitet, zum Jahrespreis nach Einwohnerzahl, kündbar auf Ende des laufenden Abrechnungsjahres.</p>
+      <p data-i18n="hero.lead">Meyssens bringt Städten und Gemeinden eine fertig eingerichtete Bürgerbeteiligungs-Plattform — persönlich begleitet, zum Jahrespreis nach Einwohnerzahl, kündbar auf Ende des laufenden Abrechnungsjahres.</p>
       <p style="color:rgba(255,255,255,0.7);font-size:.85rem;margin-top:.5rem">info@meyssens.ch</p>
     </div>
     <div class="footer-col">
@@ -791,7 +791,7 @@ document.querySelectorAll('form[action*="app.meyssens.ch/api/v1/kontakt"]:not([d
     if(!warten){
       warten = [];
       var s = document.createElement('script');
-      s.src = '/assets/gemeinden-sprachen.js?v=5a9a82bc30';
+      s.src = '/assets/gemeinden-sprachen.js?v=ca9cda352a';
       s.onload = function(){ warten.forEach(function(f){ f(); }); };
       s.onerror = fertigGeladen;
       document.head.appendChild(s);
@@ -806,7 +806,7 @@ document.querySelectorAll('form[action*="app.meyssens.ch/api/v1/kontakt"]:not([d
   else fertigGeladen();
 })();
 </script>
-<script src="/assets/demos.js?v=2f3c3e7547" defer></script>
+<script src="/assets/demos.js?v=764105c076" defer></script>
 <script src="/assets/anfrage.js?v=50c8d4b638" defer></script>
 </body>
 </html>

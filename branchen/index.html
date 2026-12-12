@@ -36,7 +36,7 @@
 <link rel="preload" href="/assets/schriften/inter-800-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/schriften/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css?v=1879708b63">
-<link rel="stylesheet" href="/assets/stil.css?v=c66665023b">
+<link rel="stylesheet" href="/assets/stil.css?v=31d11ddee9">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://meyssens.ch/#org", "name": "Meyssens", "url": "https://meyssens.ch/", "logo": "https://meyssens.ch/logo.png", "email": "info@meyssens.ch", "founder": {"@id": "https://meyssens.ch/ueber-uns/#person"}, "address": {"@type": "PostalAddress", "streetAddress": "Turnhallenstrasse 13", "postalCode": "4460", "addressLocality": "Gelterkinden", "addressRegion": "BL", "addressCountry": "CH"}, "areaServed": {"@type": "Country", "name": "Schweiz"}, "knowsLanguage": "de-CH", "contactPoint": {"@type": "ContactPoint", "contactType": "customer support", "email": "info@meyssens.ch", "availableLanguage": "de"}}, {"@type": "WebSite", "@id": "https://meyssens.ch/#website", "name": "Meyssens", "url": "https://meyssens.ch/", "inLanguage": "de-CH", "publisher": {"@id": "https://meyssens.ch/#org"}}, {"@type": "Person", "@id": "https://meyssens.ch/ueber-uns/#person", "name": "Lionel Nickelsen", "url": "https://meyssens.ch/ueber-uns/", "worksFor": {"@id": "https://meyssens.ch/#org"}}, {"@type": "BreadcrumbList", "@id": "https://meyssens.ch/branchen/#brotkrumen", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Startseite", "item": "https://meyssens.ch/"}, {"@type": "ListItem", "position": 2, "name": "Branchen", "item": "https://meyssens.ch/branchen/"}]}, {"@type": "WebPage", "@id": "https://meyssens.ch/branchen/", "url": "https://meyssens.ch/branchen/", "name": "Branchen: digitale Werkzeuge für Schweizer KMU | Meyssens", "inLanguage": "de-CH", "isPartOf": {"@id": "https://meyssens.ch/#website"}, "breadcrumb": {"@id": "https://meyssens.ch/branchen/#brotkrumen"}, "primaryImageOfPage": {"@type": "ImageObject", "url": "https://meyssens.ch/og-image.png", "width": 1200, "height": 630, "caption": "Meyssens – Digitale Infrastruktur für Organisationen"}, "dateModified": "2026-12-07"}]}</script>
 <!-- statistik --><script src="/assets/statistik.js?v=f8d27d9a91" defer></script><script defer src="https://stats.meyssens.ch/script.js" data-website-id="e69aec4e-b2ad-44fa-8d90-60411696ad18" data-domains="meyssens.ch" data-do-not-track="true"></script><!-- /statistik -->
 </head>
@@ -65,13 +65,17 @@
   <nav class="brotkrumen" aria-label="Brotkrumen"><ol><li><a href="/">Startseite</a></li><li aria-current="page">Branchen</li></ol></nav>
   <div class="chip"><span class="chip-dot"></span><span>Branchen</span></div>
   <h1>Werkzeuge für <span class="hl">Ihre Branche.</span></h1>
-  <div class="kurzantwort" id="kurz-gesagt">
-    <p class="ka-titel">Kurz gesagt</p>
-    <p class="ka-text">Für 27 Branchen zeigen wir, welcher Baustein passt, mit Ablauf, Beispiel mit erfundenen Daten und Monatspreis, etwa Mahnwesen für Bau und Handwerk, Wartung und Service für Garagen sowie Sanitär und Heizung oder Unterlagen einfordern für Treuhandbüros. Jede Branchenseite nennt ihre Quellen und das Datum der letzten Prüfung.</p>
-    <p class="ka-preis"><strong>Was es mit Meyssens kostet:</strong> Bausteine im Monatsabo ab CHF 79 pro Monat (Mahnwesen, Anfragen, Wartung und Service, Unterlagen einfordern, Offerten nachfassen; bald: Mail-Assistent, Chatbot), monatlich kündbar, ohne Einrichtungsgebühr. Bündelrabatt: 10 % ab 2 Bausteinen, 15 % ab 3 Bausteinen. <a href="/preise/">Alle Preise ansehen</a></p>
-    <p class="ka-stand">Zuletzt aktualisiert am <time datetime="2026-12-08">08.12.2026</time></p>
+  <div class="held-knoepfe">
+    <a href="/konfigurator/" class="btn-p btn-konfig">Paket zusammenstellen <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <a href="#alle" class="btn-s">Branche wählen</a>
   </div>
   <p class="lead">Wählen Sie Ihre Branche: Paket mit Preis, Abläufe und Fragen auf einen Blick. Alle Angaben beziehen sich auf die Schweiz.</p>
+  <div class="kurzantwort" id="kurz-gesagt">
+    <p class="ka-titel">Kurz gesagt</p>
+    <p class="ka-text">Für 27 Branchen zeigen wir, welches Paket passt, mit Ablauf, Beispiel mit erfundenen Daten und Monatspreis, etwa Mahnwesen für Bau und Handwerk, Wartung und Service für Garagen sowie Sanitär und Heizung oder Unterlagen einfordern für Treuhandbüros. Jede Branchenseite nennt ihre Quellen und das Datum der letzten Prüfung.</p>
+    <p class="ka-preis"><strong>Was es mit Meyssens kostet:</strong> Pakete im Monatsabo ab CHF 79 pro Monat (Mahnwesen, Anfragen, Wartung und Service, Unterlagen einfordern, Offerten nachfassen; bald: Mail-Assistent, Chatbot), monatlich kündbar, ohne Einrichtungsgebühr. Bündelrabatt: 10 % ab 2 Paketen, 15 % ab 3 Paketen. <a href="/preise/">Alle Preise ansehen</a></p>
+    <p class="ka-stand">Zuletzt aktualisiert am <time datetime="2026-12-08">08.12.2026</time></p>
+  </div>
 </section>
 
 <section id="alle">
@@ -97,13 +101,13 @@
       <div class="bvor-ablauf">
         <p class="bvor-label">Ablauf: Stunden bis Rechnung</p>
         <ol class="bvor-kette">
-          <li class="bvor-schritt baustein" style="--n:0"><span class="bvor-punkt" aria-hidden="true"></span><span class="sr-only">Baustein: </span>Zeiterfassung</li>
-          <li class="bvor-schritt baustein" style="--n:1"><span class="bvor-punkt" aria-hidden="true"></span><span class="sr-only">Baustein: </span>Monatsrapport</li>
-          <li class="bvor-schritt baustein" style="--n:2"><span class="bvor-punkt" aria-hidden="true"></span><span class="sr-only">Baustein: </span>Rechnungsentwurf</li>
+          <li class="bvor-schritt baustein" style="--n:0"><span class="bvor-punkt" aria-hidden="true"></span><span class="sr-only">Automatik: </span>Zeiterfassung</li>
+          <li class="bvor-schritt baustein" style="--n:1"><span class="bvor-punkt" aria-hidden="true"></span><span class="sr-only">Automatik: </span>Monatsrapport</li>
+          <li class="bvor-schritt baustein" style="--n:2"><span class="bvor-punkt" aria-hidden="true"></span><span class="sr-only">Automatik: </span>Rechnungsentwurf</li>
           <li class="bvor-schritt mensch" style="--n:3"><span class="bvor-punkt" aria-hidden="true"></span><span class="sr-only">Mensch entscheidet: </span>Freigabe</li>
           <li class="bvor-schritt mensch" style="--n:4"><span class="bvor-punkt" aria-hidden="true"></span><span class="sr-only">Mensch entscheidet: </span>Versand</li>
         </ol>
-        <p class="bvor-legende" aria-hidden="true"><span><span class="bvor-punkt baustein"></span>Baustein</span><span><span class="bvor-punkt mensch"></span>Mensch entscheidet</span></p>
+        <p class="bvor-legende" aria-hidden="true"><span><span class="bvor-punkt baustein"></span>Automatik</span><span><span class="bvor-punkt mensch"></span>Mensch entscheidet</span></p>
         <a class="way-go" href="/branchen/architekturbueros/#ablauf">Ganzen Ablauf ansehen <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       </div>
       </div>
@@ -117,7 +121,7 @@
       <div class="bliste-auf" id="ba-bauunternehmen" hidden></div>
     </li>
     <li class="bliste-eintrag">
-      <a class="bliste-link" id="bl-dachdecker-spengler" href="/branchen/dachdecker-spengler/" data-branche="dachdecker-spengler"><span class="bliste-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12 12 4l9 8"/><path d="M5 10v10h14V10"/><path d="M15 6V3h3v6"/></svg></span><span class="bliste-text"><span class="bliste-name">Dachdecker und Spengler</span><span class="bliste-kurz">Offene Rechnungen werden persönlich nachgefasst, Zahlungen aus dem E-Banking automatisch zugeordnet. Erinnerungen an vereinbarte Dachkontrollen sind als weiterer Baustein möglich. Sie geben jede Nachricht frei.</span></span><span class="bliste-pfeil" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+      <a class="bliste-link" id="bl-dachdecker-spengler" href="/branchen/dachdecker-spengler/" data-branche="dachdecker-spengler"><span class="bliste-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12 12 4l9 8"/><path d="M5 10v10h14V10"/><path d="M15 6V3h3v6"/></svg></span><span class="bliste-text"><span class="bliste-name">Dachdecker und Spengler</span><span class="bliste-kurz">Offene Rechnungen werden persönlich nachgefasst, Zahlungen aus dem E-Banking automatisch zugeordnet. Erinnerungen an vereinbarte Dachkontrollen sind als weiteres Paket möglich. Sie geben jede Nachricht frei.</span></span><span class="bliste-pfeil" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
       <div class="bliste-auf" id="ba-dachdecker-spengler" hidden></div>
     </li>
     <li class="bliste-eintrag">
@@ -185,7 +189,7 @@
       <div class="bliste-auf" id="ba-sanitaer-heizung" hidden></div>
     </li>
     <li class="bliste-eintrag">
-      <a class="bliste-link" id="bl-schlosserei-metallbau" href="/branchen/schlosserei-metallbau/" data-branche="schlosserei-metallbau"><span class="bliste-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 21V5M20 21V5M4 8h16M4 18h16"/><path d="M8 8v10M12 8v10M16 8v10"/></svg></span><span class="bliste-text"><span class="bliste-name">Schlosserei und Metallbau</span><span class="bliste-kurz">Offene Rechnungen werden persönlich nachgefasst, Zahlungen aus dem E-Banking automatisch zugeordnet. Erinnerungen an vereinbarte Wartungen von Toren und Türen sind als weiterer Baustein möglich. Sie geben jede Nachricht frei.</span></span><span class="bliste-pfeil" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+      <a class="bliste-link" id="bl-schlosserei-metallbau" href="/branchen/schlosserei-metallbau/" data-branche="schlosserei-metallbau"><span class="bliste-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 21V5M20 21V5M4 8h16M4 18h16"/><path d="M8 8v10M12 8v10M16 8v10"/></svg></span><span class="bliste-text"><span class="bliste-name">Schlosserei und Metallbau</span><span class="bliste-kurz">Offene Rechnungen werden persönlich nachgefasst, Zahlungen aus dem E-Banking automatisch zugeordnet. Erinnerungen an vereinbarte Wartungen von Toren und Türen sind als weiteres Paket möglich. Sie geben jede Nachricht frei.</span></span><span class="bliste-pfeil" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
       <div class="bliste-auf" id="ba-schlosserei-metallbau" hidden></div>
     </li>
     <li class="bliste-eintrag">
@@ -227,13 +231,13 @@
       <div class="bvor-ablauf">
         <p class="bvor-label">Ablauf: Stunden bis Rechnung</p>
         <ol class="bvor-kette">
-          <li class="bvor-schritt baustein" style="--n:0"><span class="bvor-punkt" aria-hidden="true"></span><span class="sr-only">Baustein: </span>Zeiterfassung</li>
-          <li class="bvor-schritt baustein" style="--n:1"><span class="bvor-punkt" aria-hidden="true"></span><span class="sr-only">Baustein: </span>Monatsrapport</li>
-          <li class="bvor-schritt baustein" style="--n:2"><span class="bvor-punkt" aria-hidden="true"></span><span class="sr-only">Baustein: </span>Rechnungsentwurf</li>
+          <li class="bvor-schritt baustein" style="--n:0"><span class="bvor-punkt" aria-hidden="true"></span><span class="sr-only">Automatik: </span>Zeiterfassung</li>
+          <li class="bvor-schritt baustein" style="--n:1"><span class="bvor-punkt" aria-hidden="true"></span><span class="sr-only">Automatik: </span>Monatsrapport</li>
+          <li class="bvor-schritt baustein" style="--n:2"><span class="bvor-punkt" aria-hidden="true"></span><span class="sr-only">Automatik: </span>Rechnungsentwurf</li>
           <li class="bvor-schritt mensch" style="--n:3"><span class="bvor-punkt" aria-hidden="true"></span><span class="sr-only">Mensch entscheidet: </span>Freigabe</li>
           <li class="bvor-schritt mensch" style="--n:4"><span class="bvor-punkt" aria-hidden="true"></span><span class="sr-only">Mensch entscheidet: </span>Versand</li>
         </ol>
-        <p class="bvor-legende" aria-hidden="true"><span><span class="bvor-punkt baustein"></span>Baustein</span><span><span class="bvor-punkt mensch"></span>Mensch entscheidet</span></p>
+        <p class="bvor-legende" aria-hidden="true"><span><span class="bvor-punkt baustein"></span>Automatik</span><span><span class="bvor-punkt mensch"></span>Mensch entscheidet</span></p>
         <a class="way-go" href="/branchen/architekturbueros/#ablauf">Ganzen Ablauf ansehen <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       </div>
       </div>
@@ -252,13 +256,13 @@
       <div class="bvor-ablauf">
         <p class="bvor-label">Ablauf: Stunden bis Rechnung</p>
         <ol class="bvor-kette">
-          <li class="bvor-schritt baustein" style="--n:0"><span class="bvor-punkt" aria-hidden="true"></span><span class="sr-only">Baustein: </span>Zeiterfassung</li>
-          <li class="bvor-schritt baustein" style="--n:1"><span class="bvor-punkt" aria-hidden="true"></span><span class="sr-only">Baustein: </span>Monatsrapport</li>
-          <li class="bvor-schritt baustein" style="--n:2"><span class="bvor-punkt" aria-hidden="true"></span><span class="sr-only">Baustein: </span>Rechnungsentwurf</li>
+          <li class="bvor-schritt baustein" style="--n:0"><span class="bvor-punkt" aria-hidden="true"></span><span class="sr-only">Automatik: </span>Zeiterfassung</li>
+          <li class="bvor-schritt baustein" style="--n:1"><span class="bvor-punkt" aria-hidden="true"></span><span class="sr-only">Automatik: </span>Monatsrapport</li>
+          <li class="bvor-schritt baustein" style="--n:2"><span class="bvor-punkt" aria-hidden="true"></span><span class="sr-only">Automatik: </span>Rechnungsentwurf</li>
           <li class="bvor-schritt mensch" style="--n:3"><span class="bvor-punkt" aria-hidden="true"></span><span class="sr-only">Mensch entscheidet: </span>Freigabe</li>
           <li class="bvor-schritt mensch" style="--n:4"><span class="bvor-punkt" aria-hidden="true"></span><span class="sr-only">Mensch entscheidet: </span>Versand</li>
         </ol>
-        <p class="bvor-legende" aria-hidden="true"><span><span class="bvor-punkt baustein"></span>Baustein</span><span><span class="bvor-punkt mensch"></span>Mensch entscheidet</span></p>
+        <p class="bvor-legende" aria-hidden="true"><span><span class="bvor-punkt baustein"></span>Automatik</span><span><span class="bvor-punkt mensch"></span>Mensch entscheidet</span></p>
         <a class="way-go" href="/branchen/architekturbueros/#ablauf">Ganzen Ablauf ansehen <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       </div>
 </template>
@@ -275,14 +279,14 @@
       <div class="bvor-ablauf">
         <p class="bvor-label">Ablauf: Rezeptanfrage bis Rückmeldung</p>
         <ol class="bvor-kette">
-          <li class="bvor-schritt baustein" style="--n:0"><span class="bvor-punkt" aria-hidden="true"></span><span class="sr-only">Baustein: </span>Anfrage per Formular</li>
-          <li class="bvor-schritt baustein" style="--n:1"><span class="bvor-punkt" aria-hidden="true"></span><span class="sr-only">Baustein: </span>Zuordnung und Einwilligung</li>
+          <li class="bvor-schritt baustein" style="--n:0"><span class="bvor-punkt" aria-hidden="true"></span><span class="sr-only">Automatik: </span>Anfrage per Formular</li>
+          <li class="bvor-schritt baustein" style="--n:1"><span class="bvor-punkt" aria-hidden="true"></span><span class="sr-only">Automatik: </span>Zuordnung und Einwilligung</li>
           <li class="bvor-schritt mensch" style="--n:2"><span class="bvor-punkt" aria-hidden="true"></span><span class="sr-only">Mensch entscheidet: </span>Ärztliche Prüfung</li>
-          <li class="bvor-schritt baustein" style="--n:3"><span class="bvor-punkt" aria-hidden="true"></span><span class="sr-only">Baustein: </span>Rezeptentwurf</li>
+          <li class="bvor-schritt baustein" style="--n:3"><span class="bvor-punkt" aria-hidden="true"></span><span class="sr-only">Automatik: </span>Rezeptentwurf</li>
           <li class="bvor-schritt mensch" style="--n:4"><span class="bvor-punkt" aria-hidden="true"></span><span class="sr-only">Mensch entscheidet: </span>Unterschrift</li>
           <li class="bvor-schritt mensch" style="--n:5"><span class="bvor-punkt" aria-hidden="true"></span><span class="sr-only">Mensch entscheidet: </span>Rückmeldung</li>
         </ol>
-        <p class="bvor-legende" aria-hidden="true"><span><span class="bvor-punkt baustein"></span>Baustein</span><span><span class="bvor-punkt mensch"></span>Mensch entscheidet</span></p>
+        <p class="bvor-legende" aria-hidden="true"><span><span class="bvor-punkt baustein"></span>Automatik</span><span><span class="bvor-punkt mensch"></span>Mensch entscheidet</span></p>
         <a class="way-go" href="/branchen/arztpraxen/#ablauf-1">Ganzen Ablauf ansehen <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       </div>
 </template>
@@ -300,20 +304,20 @@
         <p class="bvor-label">Ablauf: Von der Baustelle zur Rechnung</p>
         <ol class="bvor-kette">
           <li class="bvor-schritt mensch" style="--n:0"><span class="bvor-punkt" aria-hidden="true"></span><span class="sr-only">Mensch entscheidet: </span>Notizen einsprechen</li>
-          <li class="bvor-schritt baustein" style="--n:1"><span class="bvor-punkt" aria-hidden="true"></span><span class="sr-only">Baustein: </span>Rapport-Entwurf</li>
+          <li class="bvor-schritt baustein" style="--n:1"><span class="bvor-punkt" aria-hidden="true"></span><span class="sr-only">Automatik: </span>Rapport-Entwurf</li>
           <li class="bvor-schritt mensch" style="--n:2"><span class="bvor-punkt" aria-hidden="true"></span><span class="sr-only">Mensch entscheidet: </span>Freigabe</li>
-          <li class="bvor-schritt baustein" style="--n:3"><span class="bvor-punkt" aria-hidden="true"></span><span class="sr-only">Baustein: </span>Regierapport-Entwurf</li>
+          <li class="bvor-schritt baustein" style="--n:3"><span class="bvor-punkt" aria-hidden="true"></span><span class="sr-only">Automatik: </span>Regierapport-Entwurf</li>
           <li class="bvor-schritt mensch" style="--n:4"><span class="bvor-punkt" aria-hidden="true"></span><span class="sr-only">Mensch entscheidet: </span>Gegenzeichnung</li>
-          <li class="bvor-schritt baustein" style="--n:5"><span class="bvor-punkt" aria-hidden="true"></span><span class="sr-only">Baustein: </span>Rechnungsentwurf</li>
+          <li class="bvor-schritt baustein" style="--n:5"><span class="bvor-punkt" aria-hidden="true"></span><span class="sr-only">Automatik: </span>Rechnungsentwurf</li>
           <li class="bvor-schritt mensch" style="--n:6"><span class="bvor-punkt" aria-hidden="true"></span><span class="sr-only">Mensch entscheidet: </span>Freigabe und Versand</li>
         </ol>
-        <p class="bvor-legende" aria-hidden="true"><span><span class="bvor-punkt mensch"></span>Mensch entscheidet</span><span><span class="bvor-punkt baustein"></span>Baustein</span></p>
+        <p class="bvor-legende" aria-hidden="true"><span><span class="bvor-punkt mensch"></span>Mensch entscheidet</span><span><span class="bvor-punkt baustein"></span>Automatik</span></p>
         <a class="way-go" href="/branchen/bauunternehmen/#ablauf-1">Ganzen Ablauf ansehen <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       </div>
 </template>
 <template id="bv-dachdecker-spengler">
       <h3 class="bvor-name">Dachdecker und Spengler</h3>
-      <p class="bvor-nutzen">Offene Rechnungen werden persönlich nachgefasst, Zahlungen aus dem E-Banking automatisch zugeordnet. Erinnerungen an vereinbarte Dachkontrollen sind als weiterer Baustein möglich. Sie geben jede Nachricht frei.</p>
+      <p class="bvor-nutzen">Offene Rechnungen werden persönlich nachgefasst, Zahlungen aus dem E-Banking automatisch zugeordnet. Erinnerungen an vereinbarte Dachkontrollen sind als weiteres Paket möglich. Sie geben jede Nachricht frei.</p>
       <p class="bvor-label">Angebote und Preise</p>
       <ul class="bvor-bausteine">
         <li><a href="/branchen/dachdecker-spengler/#angebote"><span class="bvor-titel">Paket «Mahnwesen»</span><span class="bvor-zeile">ab CHF 89 pro Monat</span></a><span class="status-chip">Paket</span></li>
@@ -346,15 +350,15 @@
       <div class="bvor-ablauf">
         <p class="bvor-label">Ablauf: Von der Anfrage zur Rechnung</p>
         <ol class="bvor-kette">
-          <li class="bvor-schritt baustein" style="--n:0"><span class="bvor-punkt" aria-hidden="true"></span><span class="sr-only">Baustein: </span>Anfrage strukturieren</li>
-          <li class="bvor-schritt baustein" style="--n:1"><span class="bvor-punkt" aria-hidden="true"></span><span class="sr-only">Baustein: </span>Offert-Entwurf</li>
+          <li class="bvor-schritt baustein" style="--n:0"><span class="bvor-punkt" aria-hidden="true"></span><span class="sr-only">Automatik: </span>Anfrage strukturieren</li>
+          <li class="bvor-schritt baustein" style="--n:1"><span class="bvor-punkt" aria-hidden="true"></span><span class="sr-only">Automatik: </span>Offert-Entwurf</li>
           <li class="bvor-schritt mensch" style="--n:2"><span class="bvor-punkt" aria-hidden="true"></span><span class="sr-only">Mensch entscheidet: </span>Preis und Versand</li>
-          <li class="bvor-schritt baustein" style="--n:3"><span class="bvor-punkt" aria-hidden="true"></span><span class="sr-only">Baustein: </span>Materialliste</li>
-          <li class="bvor-schritt baustein" style="--n:4"><span class="bvor-punkt" aria-hidden="true"></span><span class="sr-only">Baustein: </span>Rapport</li>
-          <li class="bvor-schritt baustein" style="--n:5"><span class="bvor-punkt" aria-hidden="true"></span><span class="sr-only">Baustein: </span>Rechnungsentwurf</li>
+          <li class="bvor-schritt baustein" style="--n:3"><span class="bvor-punkt" aria-hidden="true"></span><span class="sr-only">Automatik: </span>Materialliste</li>
+          <li class="bvor-schritt baustein" style="--n:4"><span class="bvor-punkt" aria-hidden="true"></span><span class="sr-only">Automatik: </span>Rapport</li>
+          <li class="bvor-schritt baustein" style="--n:5"><span class="bvor-punkt" aria-hidden="true"></span><span class="sr-only">Automatik: </span>Rechnungsentwurf</li>
           <li class="bvor-schritt mensch" style="--n:6"><span class="bvor-punkt" aria-hidden="true"></span><span class="sr-only">Mensch entscheidet: </span>Freigabe</li>
         </ol>
-        <p class="bvor-legende" aria-hidden="true"><span><span class="bvor-punkt baustein"></span>Baustein</span><span><span class="bvor-punkt mensch"></span>Mensch entscheidet</span></p>
+        <p class="bvor-legende" aria-hidden="true"><span><span class="bvor-punkt baustein"></span>Automatik</span><span><span class="bvor-punkt mensch"></span>Mensch entscheidet</span></p>
         <a class="way-go" href="/branchen/elektro-handwerk/#ablauf-1">Ganzen Ablauf ansehen <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       </div>
 </template>
@@ -437,15 +441,15 @@
       <div class="bvor-ablauf">
         <p class="bvor-label">Ablauf: Neuvermietung</p>
         <ol class="bvor-kette">
-          <li class="bvor-schritt baustein" style="--n:0"><span class="bvor-punkt" aria-hidden="true"></span><span class="sr-only">Baustein: </span>Besichtigung buchen</li>
+          <li class="bvor-schritt baustein" style="--n:0"><span class="bvor-punkt" aria-hidden="true"></span><span class="sr-only">Automatik: </span>Besichtigung buchen</li>
           <li class="bvor-schritt spaeter" style="--n:1"><span class="bvor-punkt" aria-hidden="true"></span><span class="sr-only">Später: </span>Anmeldeformular</li>
           <li class="bvor-schritt mensch" style="--n:2"><span class="bvor-punkt" aria-hidden="true"></span><span class="sr-only">Mensch entscheidet: </span>Auswahl</li>
           <li class="bvor-schritt mensch" style="--n:3"><span class="bvor-punkt" aria-hidden="true"></span><span class="sr-only">Mensch entscheidet: </span>Originalunterlagen</li>
           <li class="bvor-schritt spaeter" style="--n:4"><span class="bvor-punkt" aria-hidden="true"></span><span class="sr-only">Später: </span>Löschroutine</li>
-          <li class="bvor-schritt baustein" style="--n:5"><span class="bvor-punkt" aria-hidden="true"></span><span class="sr-only">Baustein: </span>Übergabeprotokoll</li>
-          <li class="bvor-schritt baustein" style="--n:6"><span class="bvor-punkt" aria-hidden="true"></span><span class="sr-only">Baustein: </span>Schlüsselliste</li>
+          <li class="bvor-schritt baustein" style="--n:5"><span class="bvor-punkt" aria-hidden="true"></span><span class="sr-only">Automatik: </span>Übergabeprotokoll</li>
+          <li class="bvor-schritt baustein" style="--n:6"><span class="bvor-punkt" aria-hidden="true"></span><span class="sr-only">Automatik: </span>Schlüsselliste</li>
         </ol>
-        <p class="bvor-legende" aria-hidden="true"><span><span class="bvor-punkt baustein"></span>Baustein</span><span><span class="bvor-punkt spaeter"></span>Später</span><span><span class="bvor-punkt mensch"></span>Mensch entscheidet</span></p>
+        <p class="bvor-legende" aria-hidden="true"><span><span class="bvor-punkt baustein"></span>Automatik</span><span><span class="bvor-punkt spaeter"></span>Später</span><span><span class="bvor-punkt mensch"></span>Mensch entscheidet</span></p>
         <a class="way-go" href="/branchen/immobilienverwaltungen/#ablauf">Ganzen Ablauf ansehen <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       </div>
 </template>
@@ -497,12 +501,12 @@
         <ol class="bvor-kette">
           <li class="bvor-schritt vorhanden" style="--n:0"><span class="bvor-punkt" aria-hidden="true"></span><span class="sr-only">Ihre Software: </span>Dienstplan</li>
           <li class="bvor-schritt vorhanden" style="--n:1"><span class="bvor-punkt" aria-hidden="true"></span><span class="sr-only">Ihre Software: </span>Leistungserfassung</li>
-          <li class="bvor-schritt baustein" style="--n:2"><span class="bvor-punkt" aria-hidden="true"></span><span class="sr-only">Baustein: </span>Plausibilitätsprüfung</li>
+          <li class="bvor-schritt baustein" style="--n:2"><span class="bvor-punkt" aria-hidden="true"></span><span class="sr-only">Automatik: </span>Plausibilitätsprüfung</li>
           <li class="bvor-schritt vorhanden" style="--n:3"><span class="bvor-punkt" aria-hidden="true"></span><span class="sr-only">Ihre Software: </span>Rechnungsdatei</li>
           <li class="bvor-schritt mensch" style="--n:4"><span class="bvor-punkt" aria-hidden="true"></span><span class="sr-only">Mensch entscheidet: </span>Freigabe</li>
           <li class="bvor-schritt mensch" style="--n:5"><span class="bvor-punkt" aria-hidden="true"></span><span class="sr-only">Mensch entscheidet: </span>Versand</li>
         </ol>
-        <p class="bvor-legende" aria-hidden="true"><span><span class="bvor-punkt vorhanden"></span>Ihre Software</span><span><span class="bvor-punkt baustein"></span>Baustein</span><span><span class="bvor-punkt mensch"></span>Mensch entscheidet</span></p>
+        <p class="bvor-legende" aria-hidden="true"><span><span class="bvor-punkt vorhanden"></span>Ihre Software</span><span><span class="bvor-punkt baustein"></span>Automatik</span><span><span class="bvor-punkt mensch"></span>Mensch entscheidet</span></p>
         <a class="way-go" href="/branchen/pflegeheime-spitex/#ablauf">Ganzen Ablauf ansehen <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       </div>
 </template>
@@ -541,7 +545,7 @@
 </template>
 <template id="bv-schlosserei-metallbau">
       <h3 class="bvor-name">Schlosserei und Metallbau</h3>
-      <p class="bvor-nutzen">Offene Rechnungen werden persönlich nachgefasst, Zahlungen aus dem E-Banking automatisch zugeordnet. Erinnerungen an vereinbarte Wartungen von Toren und Türen sind als weiterer Baustein möglich. Sie geben jede Nachricht frei.</p>
+      <p class="bvor-nutzen">Offene Rechnungen werden persönlich nachgefasst, Zahlungen aus dem E-Banking automatisch zugeordnet. Erinnerungen an vereinbarte Wartungen von Toren und Türen sind als weiteres Paket möglich. Sie geben jede Nachricht frei.</p>
       <p class="bvor-label">Angebote und Preise</p>
       <ul class="bvor-bausteine">
         <li><a href="/branchen/schlosserei-metallbau/#angebote"><span class="bvor-titel">Paket «Mahnwesen»</span><span class="bvor-zeile">ab CHF 89 pro Monat</span></a><span class="status-chip">Paket</span></li>
@@ -585,14 +589,14 @@
       <div class="bvor-ablauf">
         <p class="bvor-label">Ablauf: Jahresstart und Fristen</p>
         <ol class="bvor-kette">
-          <li class="bvor-schritt baustein" style="--n:0"><span class="bvor-punkt" aria-hidden="true"></span><span class="sr-only">Baustein: </span>Fristenkalender</li>
+          <li class="bvor-schritt baustein" style="--n:0"><span class="bvor-punkt" aria-hidden="true"></span><span class="sr-only">Automatik: </span>Fristenkalender</li>
           <li class="bvor-schritt mensch" style="--n:1"><span class="bvor-punkt" aria-hidden="true"></span><span class="sr-only">Mensch entscheidet: </span>Fristen und Sonderfälle prüfen</li>
-          <li class="bvor-schritt baustein" style="--n:2"><span class="bvor-punkt" aria-hidden="true"></span><span class="sr-only">Baustein: </span>Massenfrist-Datei</li>
+          <li class="bvor-schritt baustein" style="--n:2"><span class="bvor-punkt" aria-hidden="true"></span><span class="sr-only">Automatik: </span>Massenfrist-Datei</li>
           <li class="bvor-schritt mensch" style="--n:3"><span class="bvor-punkt" aria-hidden="true"></span><span class="sr-only">Mensch entscheidet: </span>Datei hochladen</li>
-          <li class="bvor-schritt baustein" style="--n:4"><span class="bvor-punkt" aria-hidden="true"></span><span class="sr-only">Baustein: </span>Fehlende Unterlagen</li>
+          <li class="bvor-schritt baustein" style="--n:4"><span class="bvor-punkt" aria-hidden="true"></span><span class="sr-only">Automatik: </span>Fehlende Unterlagen</li>
           <li class="bvor-schritt mensch" style="--n:5"><span class="bvor-punkt" aria-hidden="true"></span><span class="sr-only">Mensch entscheidet: </span>Versand</li>
         </ol>
-        <p class="bvor-legende" aria-hidden="true"><span><span class="bvor-punkt baustein"></span>Baustein</span><span><span class="bvor-punkt mensch"></span>Mensch entscheidet</span></p>
+        <p class="bvor-legende" aria-hidden="true"><span><span class="bvor-punkt baustein"></span>Automatik</span><span><span class="bvor-punkt mensch"></span>Mensch entscheidet</span></p>
         <a class="way-go" href="/branchen/treuhaender/#ablauf-1">Ganzen Ablauf ansehen <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       </div>
 </template>
@@ -631,7 +635,7 @@
       <div class="bvor-ablauf">
         <p class="bvor-label">Ablauf: Patientenreise</p>
         <ol class="bvor-kette">
-          <li class="bvor-schritt baustein" style="--n:0"><span class="bvor-punkt" aria-hidden="true"></span><span class="sr-only">Baustein: </span>Online-Anfrage</li>
+          <li class="bvor-schritt baustein" style="--n:0"><span class="bvor-punkt" aria-hidden="true"></span><span class="sr-only">Automatik: </span>Online-Anfrage</li>
           <li class="bvor-schritt mensch" style="--n:1"><span class="bvor-punkt" aria-hidden="true"></span><span class="sr-only">Mensch entscheidet: </span>Bestätigung</li>
           <li class="bvor-schritt spaeter" style="--n:2"><span class="bvor-punkt" aria-hidden="true"></span><span class="sr-only">Später: </span>Erinnerung</li>
           <li class="bvor-schritt spaeter" style="--n:3"><span class="bvor-punkt" aria-hidden="true"></span><span class="sr-only">Später: </span>Absage und Warteliste</li>
@@ -639,7 +643,7 @@
           <li class="bvor-schritt spaeter" style="--n:5"><span class="bvor-punkt" aria-hidden="true"></span><span class="sr-only">Später: </span>Recall</li>
           <li class="bvor-schritt mensch" style="--n:6"><span class="bvor-punkt" aria-hidden="true"></span><span class="sr-only">Mensch entscheidet: </span>Bewertungsbitte</li>
         </ol>
-        <p class="bvor-legende" aria-hidden="true"><span><span class="bvor-punkt baustein"></span>Baustein</span><span><span class="bvor-punkt mensch"></span>Mensch entscheidet</span><span><span class="bvor-punkt spaeter"></span>Später</span></p>
+        <p class="bvor-legende" aria-hidden="true"><span><span class="bvor-punkt baustein"></span>Automatik</span><span><span class="bvor-punkt mensch"></span>Mensch entscheidet</span><span><span class="bvor-punkt spaeter"></span>Später</span></p>
         <a class="way-go" href="/branchen/zahnarztpraxen/#ablauf">Ganzen Ablauf ansehen <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       </div>
 </template>
@@ -647,9 +651,9 @@
 
 <section id="bausteine" class="dunkel">
   <div class="kopf-mitte r">
-    <span class="s-label">Bausteine und Ratgeber</span>
-    <h2>Bausteine und Ratgeber nach Branche</h2>
-    <p class="s-lead">Alle Bausteinseiten und die passenden Ratgeber auf einen Blick. Was Ihren Betrieb verlässt, geben Sie frei. Automatischen Versand gibt es nur, wenn Sie ihn ausdrücklich einschalten.</p>
+    <span class="s-label">Abläufe und Ratgeber</span>
+    <h2>Abläufe und Ratgeber nach Branche</h2>
+    <p class="s-lead">Alle Ablaufseiten und die passenden Ratgeber auf einen Blick. Was Ihren Betrieb verlässt, geben Sie frei. Automatischen Versand gibt es nur, wenn Sie ihn ausdrücklich einschalten.</p>
   </div>
   <div class="auto-gruppen">
     <div class="auto-gruppe r">
@@ -836,6 +840,6 @@ document.addEventListener('keydown', function(e){
 });
 
 </script>
-<script src="/assets/demos.js?v=2f3c3e7547" defer></script>
+<script src="/assets/demos.js?v=764105c076" defer></script>
 </body>
 </html>

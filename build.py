@@ -12,7 +12,7 @@ Monatlich:      python3 kontrolllauf.py  (Bericht in ~/ms/unternehmen/reports/ko
 
 Neue Branche = eine neue Datei branchen_neu/<slug>.json, kein Code (Auftrag Lionel 07.12.2026). Aktiv ist jede Datei
 ohne «_» am Anfang, ausser "aktiv": false. Felder für den Verkaufsweg:
-  "paket":    Katalog-ID des vorgewählten Bausteins (assets/katalog.json) oder null (Preis nach Aufwand)
+  "paket":    Katalog-ID des vorgewählten Pakets (assets/katalog.json) oder null (Preis nach Aufwand)
   "argument": {"de": "..."} geschärftes Argument im Preistext (optional)
   "rechner":  {"stunden_monat": n, "stundensatz": CHF, "taetigkeit": {de, fr, it, en}} oder null (Rechner und
               Konfigurator-Knopf aus)
@@ -29,7 +29,7 @@ Quellen:
   vorlage_artikel.html     Vorlage für branchen/<slug>/ und ratgeber/<slug>/ aus artikel.json
   vorlage_branche.html     Vorlage für branchen/<slug>/index.html
   vorlage_produkt.html     Vorlage für produkte/<slug>/index.html
-  vorlage_baustein.html    Vorlage für Automatisierungs-Bausteine (Einträge in produkte.json mit Feld "branche");
+  vorlage_baustein.html    Vorlage für Automatisierungs-Pakete (Einträge in produkte.json mit Feld "branche");
                            der Abschnitt "Was sich automatisieren lässt" der Branchenseite kommt aus artikel.json
                            (Feld "automatisierung")
   vorlage_unternehmen.html Vorlage für unternehmen/index.html
@@ -74,19 +74,19 @@ STUFEN = {
         "knopf": "Unverbindlich anfragen",
     },
 }
-# Preisangabe auf jeder Produkt- und Bausteinseite (Geschäftsregel 05.12.2026: kein Gratis-Pilot). Produkte, die ein Baustein
-# des Katalogs sind, zeigen den Katalogpreis und die Kennzeichnung; der Newsletter ist Teil der Bausteine Anfragen und
+# Preisangabe auf jeder Produkt- und Paketseite (Geschäftsregel 05.12.2026: kein Gratis-Pilot). Produkte, die ein Paket
+# des Katalogs sind, zeigen den Katalogpreis und die Kennzeichnung; der Newsletter ist Teil der Pakete Anfragen und
 # Wartung und Service (SaaS-Branch 07.12.2026). Alle übrigen: Preis nach Aufwand (nicht im Katalog).
 PREIS_ANGEBOT = "Preis nach Aufwand, Richtwert auf Anfrage per Mail."
 ANGEBOT_GEPRUEFT = "2026-12-07"
 PRODUKT_KATALOG = {"mail-assistent": "mailassistent", "website-chatbot": "chatbot"}
-PRODUKT_TEIL_VON = {"newsletter": "Der Newsletter ist kein eigener Baustein: Er ist Teil der Bausteine Anfragen und Wartung und Service."}
+PRODUKT_TEIL_VON = {"newsletter": "Der Newsletter ist kein eigenes Paket: Er ist Teil der Pakete Anfragen und Wartung und Service."}
 
 
 def produkt_preis_text(p):
     bid = PRODUKT_KATALOG.get(p["slug"])
     if bid:
-        return "%sBaustein im Monatsabo: %s, monatlich kündbar, ohne Einrichtungsgebühr." % (
+        return "%sPaket im Monatsabo: %s, monatlich kündbar, ohne Einrichtungsgebühr." % (
             "Bald verfügbar. " if KT.bald(bid) else "", PK.preis_satz(bid))
     return PRODUKT_TEIL_VON.get(p["slug"], PREIS_ANGEBOT)
 
@@ -97,11 +97,11 @@ def produkt_stufe(p):
     bid = PRODUKT_KATALOG.get(p["slug"])
     if bid:
         # E-77: Mail-Assistent und Chatbot «bald» bis Vertex steht: keine Startbereitschaft zeigen, nicht bestellbar
-        stufe.update(badge="Bald verfügbar" if KT.bald(bid) else "Baustein im Monatsabo",
-                     text=("Bald verfügbar, noch nicht bestellbar. Schreiben Sie uns, wenn Sie den Baustein vormerken möchten." if KT.bald(bid)
+        stufe.update(badge="Bald verfügbar" if KT.bald(bid) else "Paket im Monatsabo",
+                     text=("Bald verfügbar, noch nicht bestellbar. Schreiben Sie uns, wenn Sie das Paket vormerken möchten." if KT.bald(bid)
                            else KT.start(bid)["text"]), knopf="Anfrage senden")
     elif p["slug"] in PRODUKT_TEIL_VON:
-        stufe.update(badge="Teil der Bausteine Anfragen und Wartung und Service", text=PRODUKT_TEIL_VON[p["slug"]], knopf="Anfrage senden")
+        stufe.update(badge="Teil der Pakete Anfragen und Wartung und Service", text=PRODUKT_TEIL_VON[p["slug"]], knopf="Anfrage senden")
     return stufe
 
 
@@ -112,7 +112,7 @@ def preis_angebot(p):
     if p["slug"] in PRODUKT_KATALOG:
         hinweis += '</a> · <a href="/preise/">Alle Preise ansehen'
     elif p["slug"] in PRODUKT_TEIL_VON:
-        hinweis += '</a> · <a href="/anfragen/">Baustein Anfragen</a> · <a href="/wartung-service/">Baustein Wartung und Service'
+        hinweis += '</a> · <a href="/anfragen/">Paket Anfragen</a> · <a href="/wartung-service/">Paket Wartung und Service'
     return ('<div class="note r pilot-angebot"><p>%s</p><p><a href="#ansicht">%s</a></p><p class="geprueft">Angebot zuletzt geprüft am %s.</p></div>'
             % (html.escape(produkt_preis_text(p)), hinweis, datetime.date.fromisoformat(ANGEBOT_GEPRUEFT).strftime("%d.%m.%Y")))
 # GEO (Auftrag Lionel, 05.12.2026): oben eine direkte Antwort in zwei bis drei Sätzen, Preis als Text und sichtbares
@@ -143,7 +143,7 @@ def geo_preis(art, p=None):
         q, monat = branchen_preis(p)
         return ("Passendes Paket «%s»%s. %sb %s pro Monat, monatlich kündbar."
                 % (q["name"], BRANCHEN_ARGUMENT.get(p, ""), "Bald verfügbar, a" if KT.bald(q["katalog"]) else "A", monat))
-    return ("Bausteine im Monatsabo ab %s pro Monat (%s; bald: %s), monatlich kündbar, ohne Einrichtungsgebühr. %s"
+    return ("Pakete im Monatsabo ab %s pro Monat (%s; bald: %s), monatlich kündbar, ohne Einrichtungsgebühr. %s"
             % (KT.chf(KT.kleinster_monat()), ", ".join(b["name"] for b in KT.bausteine() if not KT.bald(b["id"])),
                ", ".join(b["name"] for b in KT.bausteine() if KT.bald(b["id"])), KT.buendel_text()))
 
@@ -159,7 +159,7 @@ BRANCHEN_PAKET, BRANCHEN_ARGUMENT = {}, {}
 for _slug, _n in BRANCHEN_NEU["branchen"].items():
     if _n.get("paket"):
         if _n["paket"] not in PAKET_NACH_KATALOG:
-            raise SystemExit("branchen_neu/%s.json: Paket «%s» ist kein Baustein im Katalog mit Paketseite" % (_slug, _n["paket"]))
+            raise SystemExit("branchen_neu/%s.json: Paket «%s» ist kein Paket im Katalog mit Paketseite" % (_slug, _n["paket"]))
         KT.baustein(_n["paket"])  # Abbruch, wenn die ID im Katalog fehlt
         BRANCHEN_PAKET[_slug] = PAKET_NACH_KATALOG[_n["paket"]]["slug"]
     if _n.get("argument", {}).get("de"):
@@ -288,22 +288,22 @@ KURZ_MEHRSPRACHIG = {
                  "fr": "Participation numérique pour les communes. Travail de bureau automatisé pour les entreprises.",
                  "it": "Partecipazione digitale per i comuni. Lavoro d'ufficio automatizzato per le aziende.",
                  "en": "Digital participation for municipalities. Automated office work for businesses."},
-        "angebot": {"de": "Gemeinden erhalten eine Plattform für digitale Bürgerbeteiligung, Unternehmen Bausteine, die wiederkehrende Büroarbeit als Entwurf vorbereiten. Was den Betrieb verlässt, geben Sie frei.",
-                 "fr": "Les communes obtiennent une plateforme de participation citoyenne numérique, les entreprises des modules qui préparent le travail de bureau répétitif sous forme de brouillons. Ce qui quitte l'entreprise, c'est vous qui le validez.",
-                 "it": "I comuni ricevono una piattaforma di partecipazione digitale, le aziende moduli che preparano come bozza il lavoro d'ufficio ricorrente. Ciò che lascia l'azienda lo approva Lei.",
-                 "en": "Municipalities get a digital citizen participation platform, businesses get building blocks that prepare recurring office work as drafts. Whatever leaves your business, you approve."},
+        "angebot": {"de": "Gemeinden erhalten eine Plattform für digitale Bürgerbeteiligung, Unternehmen Pakete, die wiederkehrende Büroarbeit als Entwurf vorbereiten. Was den Betrieb verlässt, geben Sie frei.",
+                 "fr": "Les communes obtiennent une plateforme de participation citoyenne numérique, les entreprises des forfaits qui préparent le travail de bureau répétitif sous forme de brouillons. Ce qui quitte l'entreprise, c'est vous qui le validez.",
+                 "it": "I comuni ricevono una piattaforma di partecipazione digitale, le aziende pacchetti che preparano come bozza il lavoro d'ufficio ricorrente. Ciò che lascia l'azienda lo approva Lei.",
+                 "en": "Municipalities get a digital citizen participation platform, businesses get packages that prepare recurring office work as drafts. Whatever leaves your business, you approve."},
         "zeile": {"de": ["Gemeinden ab %(g1)s pro Jahr", "Unternehmen ab %(monat)s pro Monat"],
                   "fr": ["Communes dès %(g1)s par an", "Entreprises dès %(monat)s par mois"],
                   "it": ["Comuni da %(g1)s all'anno", "Aziende da %(monat)s al mese"],
                   "en": ["Municipalities from %(g1)s per year", "Businesses from %(monat)s per month"]},
-        "text": {"de": "Meyssens bietet Gemeinden eine Plattform für digitale Bürgerbeteiligung im Jahresabo nach Einwohnerzahl und Unternehmen Bausteine im Monatsabo, die wiederkehrende Büroarbeit als Entwurf vorbereiten, etwa Mahnwesen, Anfragen, Wartung und Service oder den Mail-Assistenten. Was den Betrieb verlässt, geben Sie frei.",
-                 "fr": "Meyssens propose aux communes une plateforme de participation citoyenne numérique en abonnement annuel selon le nombre d'habitants, et aux entreprises des modules en abonnement mensuel qui préparent le travail de bureau répétitif sous forme de brouillons, par exemple les rappels de paiement, les demandes, l'entretien et le service ou l'assistant e-mail. Ce qui quitte l'entreprise, c'est vous qui le validez.",
-                 "it": "Meyssens offre ai comuni una piattaforma di partecipazione digitale in abbonamento annuale secondo il numero di abitanti e alle aziende moduli in abbonamento mensile che preparano come bozza il lavoro d'ufficio ricorrente, per esempio solleciti, richieste, manutenzione e assistenza o l'assistente e-mail. Ciò che lascia l'azienda lo approva Lei.",
-                 "en": "Meyssens offers municipalities a digital citizen participation platform on an annual subscription by population, and businesses building blocks on a monthly subscription that prepare recurring office work as drafts, such as payment reminders, enquiries, maintenance and service or the e-mail assistant. Whatever leaves your business, you approve."},
-        "preis": {"de": "Gemeinden ab %(g1)s pro Jahr nach Einwohnerzahl, kündbar auf Ende des laufenden Abrechnungsjahres; Unternehmen ab %(monat)s pro Monat je Baustein, monatlich kündbar. Ohne Einrichtungsgebühr.",
-                  "fr": "Communes dès %(g1)s par an selon le nombre d'habitants, résiliable pour la fin de l'année de facturation en cours ; entreprises dès %(monat)s par mois et par module, résiliable chaque mois. Sans frais de mise en place.",
-                  "it": "Comuni da %(g1)s all'anno secondo il numero di abitanti, disdicibile alla fine dell'anno di fatturazione in corso; aziende da %(monat)s al mese per modulo, disdicibile ogni mese. Senza costi di configurazione.",
-                  "en": "Municipalities from %(g1)s per year by population, cancellable at the end of the current billing year; businesses from %(monat)s per month per building block, cancellable monthly. No setup fee."},
+        "text": {"de": "Meyssens bietet Gemeinden eine Plattform für digitale Bürgerbeteiligung im Jahresabo nach Einwohnerzahl und Unternehmen Pakete im Monatsabo, die wiederkehrende Büroarbeit als Entwurf vorbereiten, etwa Mahnwesen, Anfragen, Wartung und Service oder den Mail-Assistenten. Was den Betrieb verlässt, geben Sie frei.",
+                 "fr": "Meyssens propose aux communes une plateforme de participation citoyenne numérique en abonnement annuel selon le nombre d'habitants, et aux entreprises des forfaits en abonnement mensuel qui préparent le travail de bureau répétitif sous forme de brouillons, par exemple les rappels de paiement, les demandes, l'entretien et le service ou l'assistant e-mail. Ce qui quitte l'entreprise, c'est vous qui le validez.",
+                 "it": "Meyssens offre ai comuni una piattaforma di partecipazione digitale in abbonamento annuale secondo il numero di abitanti e alle aziende pacchetti in abbonamento mensile che preparano come bozza il lavoro d'ufficio ricorrente, per esempio solleciti, richieste, manutenzione e assistenza o l'assistente e-mail. Ciò che lascia l'azienda lo approva Lei.",
+                 "en": "Meyssens offers municipalities a digital citizen participation platform on an annual subscription by population, and businesses packages on a monthly subscription that prepare recurring office work as drafts, such as payment reminders, enquiries, maintenance and service or the e-mail assistant. Whatever leaves your business, you approve."},
+        "preis": {"de": "Gemeinden ab %(g1)s pro Jahr nach Einwohnerzahl, kündbar auf Ende des laufenden Abrechnungsjahres; Unternehmen ab %(monat)s pro Monat je Paket, monatlich kündbar. Ohne Einrichtungsgebühr.",
+                  "fr": "Communes dès %(g1)s par an selon le nombre d'habitants, résiliable pour la fin de l'année de facturation en cours ; entreprises dès %(monat)s par mois et par forfait, résiliable chaque mois. Sans frais de mise en place.",
+                  "it": "Comuni da %(g1)s all'anno secondo il numero di abitanti, disdicibile alla fine dell'anno di fatturazione in corso; aziende da %(monat)s al mese per pacchetto, disdicibile ogni mese. Senza costi di configurazione.",
+                  "en": "Municipalities from %(g1)s per year by population, cancellable at the end of the current billing year; businesses from %(monat)s per month per package, cancellable monthly. No setup fee."},
     },
     "gemeinden": {
         "text": {"de": "Meyssens betreibt für Gemeinden eine Plattform für digitale Bürgerbeteiligung auf Basis der Open-Source-Software Decidim, als verwalteten Dienst mit Updates, Backups und Sicherheit. Der Jahrespreis richtet sich nach der Einwohnerzahl; die Gemeinde zahlt per Jahresrechnung.",
@@ -369,15 +369,15 @@ def kurz_deutsch(name, anzahl_branchen=0):
     liste = ", ".join(namen[:-1]) + " und " + namen[-1]
     verfuegbar = [b["name"] for b in KT.bausteine() if not KT.bald(b["id"])]
     texte = {
-        "preise": "Unternehmen stellen Bausteine im Monatsabo zusammen: %s, dazu bald %s; jeder Baustein hat drei Grössen mit festem "
+        "preise": "Unternehmen stellen Pakete im Monatsabo zusammen: %s, dazu bald %s; jedes Paket hat drei Grössen mit festem "
                   "Monatspreis, ohne Einrichtungsgebühr, monatlich kündbar. Gemeinden zahlen einen Jahrespreis nach Einwohnerzahl per Jahresrechnung; "
                   "Bündelrabatt, Jahreszahlung und die Einrichtung durch uns stehen unten." % (
                       ", ".join(verfuegbar[:-1]) + " und " + verfuegbar[-1],
                       " und ".join(b["name"] for b in KT.bausteine() if KT.bald(b["id"]))),
         "unternehmen": "Meyssens automatisiert wiederkehrende Büroarbeit für Schweizer KMU: Erinnerungen, Mahnungen, Antworten auf "
                        "Anfragen und Anfragen nach Unterlagen entstehen als Entwurf, und was den Betrieb verlässt, geben Sie frei. "
-                       "Dafür gibt es Bausteine im Monatsabo (%s); andere Abläufe richten wir nach Aufwand ein." % liste,
-        "branchen": "Für %d Branchen zeigen wir, welcher Baustein passt, mit Ablauf, Beispiel mit erfundenen Daten und Monatspreis, etwa "
+                       "Dafür gibt es Pakete im Monatsabo (%s); andere Abläufe richten wir nach Aufwand ein." % liste,
+        "branchen": "Für %d Branchen zeigen wir, welches Paket passt, mit Ablauf, Beispiel mit erfundenen Daten und Monatspreis, etwa "
                     "Mahnwesen für Bau und Handwerk, Wartung und Service für Garagen sowie Sanitär und Heizung oder Unterlagen "
                     "einfordern für Treuhandbüros. Jede Branchenseite nennt ihre Quellen und das Datum der letzten Prüfung." % anzahl_branchen,
     }
@@ -520,7 +520,7 @@ ABLAUF_KOPF = '\n<link rel="stylesheet" href="/assets/ablaeufe.css">'
 ABLAUF_SKRIPT = '<script src="/assets/ablaeufe.js" defer></script>'
 ERFUNDEN = "Beispiel mit erfundenen Daten"
 PREIS_ABLAUF = "Preis nach Aufwand, Richtwert auf Anfrage."
-PROZESS_CHECK = "Unverbindliches Gespräch per Mail (20 Minuten)"
+PROZESS_CHECK = "Unverbindliches Gespräch per Mail"
 
 
 def ablauf_geraet(titel, buehne, klasse, beschreibung):
@@ -536,7 +536,7 @@ def ablauf_geraet(titel, buehne, klasse, beschreibung):
 
 
 def ablaeufe_abschnitt(daten, schnipsel):
-    # Abschnitt "Automatisierungen und Schnittstellen" auf /unternehmen/: sechs Bausteine mit animiertem Beispiel
+    # Abschnitt "Automatisierungen und Schnittstellen" auf /unternehmen/: sechs Pakete mit animiertem Beispiel
     bloecke = []
     for i, x in enumerate(daten["unternehmen"], 1):
         buehne = teil(schnipsel, "buehne-" + x["id"])
@@ -785,13 +785,13 @@ def startseite_ablauf(root):
     def fest(je):  # gleicher Text in allen Sprachen (Beträge), ohne Schlüssel
         return html.escape(je)
 
-    # Konfigurator-Beispiel: kleinste Staffel je Baustein, Bündelrabatt aus dem Katalog
+    # Konfigurator-Beispiel: kleinste Staffel je Paket, Bündelrabatt aus dem Katalog
     bn = BN.lade(root)["branchen"]
     pos = []
     for bid, slug in d["bausteine"]:
         b = KT.baustein(bid)
         if KT.bald(bid):
-            raise SystemExit("start_ablauf.json: Baustein %s ist nicht verfügbar" % bid)
+            raise SystemExit("start_ablauf.json: Paket %s ist nicht verfügbar" % bid)
         if bn[slug]["paket"] != bid:
             raise SystemExit("start_ablauf.json: %s hat nicht das Paket %s" % (slug, bid))
         pos.append((bid, bn[slug]["paket_name"], b["staffeln"][0]["preis_monat_rappen"]))
@@ -964,7 +964,7 @@ def datum_ch(iso):
 
 
 def ablaeufe_ld(daten, url):
-    # ItemList der sechs Bausteine als Service (ohne Preise und Bewertungen)
+    # ItemList der sechs Pakete als Service (ohne Preise und Bewertungen)
     return {"@type": "ItemList", "@id": url + "#ablaeufe", "name": "Automatisierungen und Schnittstellen",
             "itemListElement": [{"@type": "ListItem", "position": i, "item": {
                 "@type": "Service", "@id": url + "#ablauf-" + x["id"], "name": x["titel"], "description": x["text"],
@@ -981,7 +981,7 @@ def ablauf_beispiel(slug, daten, nach_slug):
     links = ['<li><a href="/unternehmen/#ablaeufe">Alle Automatisierungen und Schnittstellen %s</a></li>' % PFEIL]
     if x.get("baustein"):
         p = nach_slug[x["baustein"]]
-        links.append('<li><a href="/produkte/%s/">Zum Baustein %s %s</a></li>' % (p["slug"], html.escape(p["name"]), PFEIL))
+        links.append('<li><a href="/produkte/%s/">Zum Ablauf %s %s</a></li>' % (p["slug"], html.escape(p["name"]), PFEIL))
     return ('<section id="ablauf-beispiel" class="abl-mini-abschnitt">\n  <div class="abl-block">\n    <div class="abl-text r">\n'
             '      <span class="s-label">Automatisierung</span>\n      <h2>Beispiel: %s</h2>\n      <p>%s</p>\n'
             '      <p class="abl-mensch"><strong>Sie entscheiden:</strong> %s.</p>\n'
@@ -1184,11 +1184,11 @@ def produkt_ansicht(ansichten, p):
     return '<div class="r">\n%s\n</div>\n<p class="ansicht-hinweis">%s</p>' % (bild, hinweis)
 
 
-# Automatisierungs-Bausteine (produkte.json mit Feld "branche")
+# Automatisierungs-Abläufe (produkte.json mit Feld "branche")
 BAUSTEIN_FELDER = ("branche", "mensch", "aufwand", "daten", "quellen", "geprueft")
 AUFWAND = ("klein", "klein bis mittel", "mittel", "mittel bis gross", "gross")
 REGEL = ("Sie geben frei.",
-         "Jeder Baustein bereitet vor: Entwürfe, Listen und Hinweise. Was Ihren Betrieb verlässt, geben Sie frei. Automatischen Versand gibt es nur, wenn Sie ihn ausdrücklich einschalten.")
+         "Jeder Ablauf bereitet vor: Entwürfe, Listen und Hinweise. Was Ihren Betrieb verlässt, geben Sie frei. Automatischen Versand gibt es nur, wenn Sie ihn ausdrücklich einschalten.")
 # Kein Serverstandort (Entscheid nach dem Umzug, SaaS-Branch 07.12.2026)
 BEDINGUNGEN = ("Vertrag zur Auftragsbearbeitung, bevor echte Daten verarbeitet werden",
                "Datenminimierung: nur die Angaben, die der Ablauf wirklich braucht")
@@ -1196,7 +1196,7 @@ KETTE_ART = {"baustein": "Läuft automatisch, als Entwurf", "mensch": "Mensch en
              "vorhanden": "Ihre Software"}
 # Possessivpronomen für den Anfrage-Knopf: "für mein Büro", "für meinen Betrieb", sonst "für meine Praxis"
 MEIN = {"Büro": "mein", "Betrieb": "meinen"}
-AUTO_WORTE = (450, 1300)  # 3 bis 4 Bausteinkarten mit Formular, Ablauf-Kette und Demo
+AUTO_WORTE = (450, 1300)  # 3 bis 4 Ablaufkarten mit Formular, Ablauf-Kette und Demo
 BAUSTEIN_WORTE = (450, 1000)
 
 
@@ -1205,7 +1205,7 @@ def ist_baustein(p):
 
 
 def a_bausteine(artikel, branchen=()):
-    # Alle Bausteine, die auf einer Branchenseite stehen: Abschnitt "Was sich automatisieren lässt" der Langtext-Branchen
+    # Alle Abläufe, die auf einer Branchenseite stehen: Abschnitt "Was sich automatisieren lässt" der Langtext-Branchen
     # oder Feld "bausteine" der Branchen ohne Langtext
     return ({s for a in artikel for s in a.get("automatisierung", {}).get("bausteine", [])} |
             {s for b in branchen for s in b.get("bausteine", [])})
@@ -1228,7 +1228,7 @@ def link_kachel(url, chip, titel, text, knopf):
 
 
 def anfang(text, mindestens=90):
-    # Erste Sätze eines Texts, bis mindestens die angegebene Länge erreicht ist (für die Bausteinkarten)
+    # Erste Sätze eines Texts, bis mindestens die angegebene Länge erreicht ist (für die Ablaufkarten)
     out = ""
     for s in re.split(r"(?<=[.!?])\s+", text):
         out = (out + " " + s).strip()
@@ -1249,18 +1249,18 @@ def ohne_automatisierung(text):
 
 
 def baustein_formular(p, branche, formular_ziel, einwilligung):
-    # Eigenes Anfrage-Formular pro Baustein, aufklappbar in der Bausteinkarte der Branchenseite
+    # Eigenes Anfrage-Formular pro Ablauf, aufklappbar in der Ablaufkarte der Branchenseite
     s, e = p["slug"], html.escape(p["name"])
     feld = ('<div class="fgrp"><label class="flabel" for="%s-%s">%s</label>'
             '<input class="finput" type="%s" id="%s-%s" name="%s" required></div>')
     return ('      <details class="baustein-anfrage">\n'
-            '        <summary>Diesen Baustein anfragen</summary>\n'
+            '        <summary>Diesen Ablauf anfragen</summary>\n'
             '        <form action="%s" method="POST">\n'
-            '          <input type="hidden" name="_subject" value="Bausteinanfrage über meyssens.ch: %s (%s)">\n'
+            '          <input type="hidden" name="_subject" value="Ablaufanfrage über meyssens.ch: %s (%s)">\n'
             '          <input type="hidden" name="branche" value="%s">\n'
             '          <div class="frow">%s%s</div>\n'
             '          %s\n          %s\n'
-            '          <div class="fgrp"><label class="flabel" for="%s-baustein">Baustein</label>'
+            '          <div class="fgrp"><label class="flabel" for="%s-baustein">Ablauf</label>'
             '<input class="finput" type="text" id="%s-baustein" name="baustein" value="%s" readonly></div>\n'
             '          %s\n'
             '          <button type="submit" class="btn-p"><span>%s</span> %s</button>\n'
@@ -1282,7 +1282,7 @@ def baustein_karte(p, branche, formular_ziel, einwilligung):
             '      <h3><a href="/produkte/%s/">%s</a></h3>\n'
             '      <dl class="baustein-teile">\n'
             '        <div><dt>Heute von Hand</dt><dd>%s</dd></div>\n'
-            '        <div><dt>Das übernimmt der Baustein</dt><dd>%s</dd></div>\n'
+            '        <div><dt>Das übernimmt der Ablauf</dt><dd>%s</dd></div>\n'
             '        <div><dt>Das entscheidet der Mensch</dt><dd>%s</dd></div>\n'
             '      </dl>\n'
             '%s'
@@ -1305,8 +1305,8 @@ KETTE_SYMBOL = {
 
 def kette_teile(k, nach_slug, karten=None):
     # Schritte und Legende einer Ablauf-Kette.
-    # Schritte: {titel, art, seite (Bausteinseite oder null), beispiel (1 Satz), hinweis (optional)}
-    # karten: {nr: name} der Bausteinkarten auf derselben Seite; ein Schritt mit "karte" verweist auf die Karte
+    # Schritte: {titel, art, seite (Ablaufseite oder null), beispiel (1 Satz), hinweis (optional)}
+    # karten: {nr: name} der Ablaufkarten auf derselben Seite; ein Schritt mit "karte" verweist auf die Karte
     schritte, arten = [], []
     for i, st in enumerate(k["schritte"], 1):
         art, seite, nr = st["art"], st.get("seite"), st.get("karte")
@@ -1315,21 +1315,21 @@ def kette_teile(k, nach_slug, karten=None):
         if nr is not None and (seite or nr not in (karten or {})):
             raise SystemExit("Kette %s: Schritt %s mit Seite und Karte oder unbekannter Karte" % (k["titel"], st["titel"]))
         if art == "baustein" and not seite and nr is None:
-            raise SystemExit("Kette %s: Schritt %s ohne Bausteinseite" % (k["titel"], st["titel"]))
+            raise SystemExit("Kette %s: Schritt %s ohne Ablaufseite" % (k["titel"], st["titel"]))
         if seite and seite not in nach_slug:
-            raise SystemExit("Kette %s: unbekannter Baustein %s" % (k["titel"], seite))
+            raise SystemExit("Kette %s: unbekannter Ablauf %s" % (k["titel"], seite))
         if len(re.findall(r"[.!?](\s|$)", st["beispiel"])) != 1:
             raise SystemExit("Kette %s: Beispiel zu %s ist nicht genau ein Satz" % (k["titel"], st["titel"]))
         if art not in arten:
             arten.append(art)
         if seite:
-            link = '<a class="ablauf-link" href="/produkte/%s/">Zum Baustein: %s %s</a>' % (
+            link = '<a class="ablauf-link" href="/produkte/%s/">Zum Ablauf: %s %s</a>' % (
                 seite, html.escape(nach_slug[seite]["name"]), PFEIL)
         elif nr is not None:
-            link = '<a class="ablauf-link" href="#baustein-%d">Zum Baustein %d: %s %s</a>' % (
+            link = '<a class="ablauf-link" href="#baustein-%d">Zum Ablauf %d: %s %s</a>' % (
                 nr, nr, html.escape(karten[nr]), PFEIL)
         else:
-            link = ('<a class="ablauf-link" href="#ablauf-anfrage" data-schritt="%s">Noch kein eigener Baustein: '
+            link = ('<a class="ablauf-link" href="#ablauf-anfrage" data-schritt="%s">Noch kein eigener Ablauf: '
                     'Interesse melden %s</a>' % (html.escape(st["titel"]), PFEIL))
         hinweis = '<p class="ablauf-hinweis">%s</p>' % html.escape(st["hinweis"]) if st.get("hinweis") else ""
         schritte.append(
@@ -1385,7 +1385,7 @@ def kette(k, nach_slug, branche, formular_ziel, einwilligung, slug=None):
             '      <div class="ablauf-ziel">\n'
             '        <p class="ablauf-ziel-text">%s</p>\n'
             '        <a class="btn-p ablauf-cta" href="#ablauf-anfrage"><span>%s</span> %s</a>\n'
-            '        <p class="ablauf-mikro">Wir richten die Bausteine individuell für Ihren Betrieb ein. Die Anfrage ist unverbindlich, wir antworten per E-Mail.</p>\n'
+            '        <p class="ablauf-mikro">Wir richten die Abläufe individuell für Ihren Betrieb ein. Die Anfrage ist unverbindlich, wir antworten per E-Mail.</p>\n'
             '      </div>\n'
             '    </div>\n'
             '    <p class="kette-legende">Die Verknüpfung ist eine Einschätzung aus unserer Recherche, kein erprobter Ablauf.</p>\n'
@@ -1416,18 +1416,18 @@ def kette(k, nach_slug, branche, formular_ziel, einwilligung, slug=None):
 
 
 def stand_bausteine(slugs, nach_slug, alle):
-    # Satz zum Stand der Bausteine einer Seite, aus produkte.json: mit Demo namentlich, die übrigen auf Anfrage
+    # Satz zum Stand der Abläufe einer Seite, aus produkte.json: mit Demo namentlich, die übrigen auf Anfrage
     pilot = [nach_slug[s]["name"] for s in slugs if s in nach_slug and nach_slug[s]["status"] == "Demo verfügbar"]
     if not pilot:
         return "%s richten wir individuell auf Anfrage ein" % alle
-    return "Für %s gibt es eine Demo, die übrigen Bausteine auf dieser Seite richten wir individuell auf Anfrage ein" % (
+    return "Für %s gibt es eine Demo, die übrigen Abläufe auf dieser Seite richten wir individuell auf Anfrage ein" % (
         " und ".join("«%s»" % html.escape(n) for n in pilot))
 
 
 def automatisierung(a, nach_slug, ansichten, formular_ziel, einwilligung):
     au = a.get("automatisierung")
     roh = _automatisierung(a, nach_slug, ansichten, formular_ziel, einwilligung)
-    return roh.replace("{{STAND_BAUSTEINE}}", stand_bausteine(au["bausteine"], nach_slug, "Die Bausteine auf dieser Seite")) if au else roh
+    return roh.replace("{{STAND_BAUSTEINE}}", stand_bausteine(au["bausteine"], nach_slug, "Die Abläufe auf dieser Seite")) if au else roh
 
 
 def _automatisierung(a, nach_slug, ansichten, formular_ziel, einwilligung):
@@ -1469,14 +1469,14 @@ def _automatisierung(a, nach_slug, ansichten, formular_ziel, einwilligung):
                             html.escape(d["name"]), html.escape(d["kurzbeschreibung"]), d["slug"], PFEIL, bild, datum))
 
 
-# Branchen ohne Langtext mit Feld "automatisierungen": 10 Bausteine (nur einige mit eigener Seite), 3 Ablauf-Ketten
+# Branchen ohne Langtext mit Feld "automatisierungen": 10 Abläufe (nur einige mit eigener Seite), 3 Ablauf-Ketten
 # und ein gemeinsames Anfrage-Formular
 AUTOMATISIERUNGEN_WORTE = (900, 2400)
 EINTRAG_FELDER = ("nr", "name", "heute", "auto", "mensch", "daten", "aufwand")
 
 
 def eintrag_karte(x, nach_slug):
-    # Kompakte Karte eines der 10 Bausteine: mit eigener Seite verlinkt, sonst Interesse über das Ablauf-Formular
+    # Kompakte Karte eines der 10 Abläufe: mit eigener Seite verlinkt, sonst Interesse über das Ablauf-Formular
     s = x.get("seite")
     name = html.escape(x["name"])
     titel = '<a href="/produkte/%s/">%s</a>' % (s, name) if s else name
@@ -1486,7 +1486,7 @@ def eintrag_karte(x, nach_slug):
     offen = ('      <p class="baustein-offen"><strong>Noch zu klären:</strong> %s</p>\n' % html.escape(x["offen"])
              if x.get("offen") else "")
     link = ('      <a class="mehr" href="/produkte/%s/">Mehr erfahren %s</a>\n' % (s, PFEIL) if s else
-            '      <a class="mehr" href="#ablauf-anfrage" data-baustein="%s">Interesse an diesem Baustein melden %s</a>\n'
+            '      <a class="mehr" href="#ablauf-anfrage" data-baustein="%s">Interesse an diesem Ablauf melden %s</a>\n'
             % (name, PFEIL))
     return ('    <article class="baustein-karte kompakt r" id="baustein-%d">\n'
             '      <div class="baustein-kopf"><span class="baustein-nr" aria-hidden="true">%d</span>%s'
@@ -1494,7 +1494,7 @@ def eintrag_karte(x, nach_slug):
             '      <h3>%s</h3>\n'
             '      <dl class="baustein-teile">\n'
             '        <div><dt>Heute von Hand, Einschätzung</dt><dd>%s</dd></div>\n'
-            '        <div><dt>Das übernimmt der Baustein</dt><dd>%s</dd></div>\n'
+            '        <div><dt>Das übernimmt der Ablauf</dt><dd>%s</dd></div>\n'
             '        <div><dt>Das entscheidet der Mensch</dt><dd>%s</dd></div>\n'
             '      </dl>\n'
             '      <p class="baustein-daten"><strong>Daten:</strong> %s</p>\n'
@@ -1521,7 +1521,7 @@ def ablauf_block(k, nach_slug, branche, nr, slug, karten):
             '      <div class="ablauf-ziel">\n'
             '        <p class="ablauf-ziel-text">%s</p>\n'
             '        <a class="btn-p ablauf-cta" href="#ablauf-anfrage" data-ablauf-wahl="%s"><span>Diesen Ablauf für %s %s anfragen</span> %s</a>\n'
-            '        <p class="ablauf-mikro">Wir richten die Bausteine individuell für Ihren Betrieb ein. Die Anfrage ist unverbindlich, wir antworten per E-Mail.</p>\n'
+            '        <p class="ablauf-mikro">Wir richten die Abläufe individuell für Ihren Betrieb ein. Die Anfrage ist unverbindlich, wir antworten per E-Mail.</p>\n'
             '      </div>\n'
             '    </div>\n'
             '    <p class="kette-legende">Die Verknüpfung ist eine Einschätzung aus unserer Recherche, kein erprobter Ablauf.</p>\n'
@@ -1535,7 +1535,7 @@ def automatisierungen(b, nach_slug, ratgeber, formular_ziel, einwilligung):
     au = b.get("automatisierungen")
     roh = _automatisierungen(b, nach_slug, ratgeber, formular_ziel, einwilligung)
     return roh.replace("{{STAND_BAUSTEINE}}", stand_bausteine([x["seite"] for x in au["liste"] if x.get("seite")], nach_slug,
-                                                             "Die zehn Bausteine auf dieser Seite")) if au else roh
+                                                             "Die zehn Abläufe auf dieser Seite")) if au else roh
 
 
 def _automatisierungen(b, nach_slug, ratgeber, formular_ziel, einwilligung):
@@ -1545,7 +1545,7 @@ def _automatisierungen(b, nach_slug, ratgeber, formular_ziel, einwilligung):
         return ""
     name = b["name"]
     werte = ["%s (%s)" % (k["titel"], name) for k in au["ketten"]]
-    optionen = "".join('<option>%s</option>' % html.escape(w) for w in werte + ["Mehrere Abläufe oder einzelne Bausteine (%s)" % name])
+    optionen = "".join('<option>%s</option>' % html.escape(w) for w in werte + ["Mehrere Ablaufketten oder einzelne Abläufe (%s)" % name])
     betrieb = au["ketten"][0]["betrieb"]
     r = ratgeber[au["ratgeber"]]
     datum = datetime.date.fromisoformat(au["geprueft"]).strftime("%d.%m.%Y")
@@ -1560,7 +1560,7 @@ def _automatisierungen(b, nach_slug, ratgeber, formular_ziel, einwilligung):
             '  <div class="baustein-raster">\n%s\n  </div>\n'
             '  <div class="ablauf-gruppe" id="ablauf">\n'
             '  <div class="kopf-mitte r">\n'
-            '    <h3 class="ablauf-gruppe-titel">Drei Abläufe, in denen die Bausteine zusammenspielen</h3>\n'
+            '    <h3 class="ablauf-gruppe-titel">Drei Ablaufketten, in denen die Abläufe zusammenspielen</h3>\n'
             '    <p class="s-lead">%s</p>\n'
             '  </div>\n'
             '%s\n'
@@ -1612,12 +1612,12 @@ def pruefe_automatisierungen(b, nach_slug, ratgeber_slugs):
     for i, x in enumerate(au["liste"], 1):
         fehlt = [f for f in EINTRAG_FELDER if not x.get(f)]
         if x.get("nr") != i or x.get("aufwand") not in AUFWAND or fehlt:
-            raise SystemExit("Automatisierungen %s, Baustein %s: %s" % (b["slug"], i, ", ".join(fehlt) or "nr oder aufwand"))
+            raise SystemExit("Automatisierungen %s, Ablauf %s: %s" % (b["slug"], i, ", ".join(fehlt) or "nr oder aufwand"))
         s = x.get("seite")
         if s and (s not in b.get("bausteine", []) or nach_slug[s]["aufwand"] != x["aufwand"]):
             raise SystemExit("Automatisierungen %s: %s nicht in bausteine oder Aufwand weicht ab" % (b["slug"], s))
     if sorted(x["seite"] for x in au["liste"] if x.get("seite")) != sorted(b.get("bausteine", [])):
-        raise SystemExit("Automatisierungen %s: jede Bausteinseite braucht genau einen Eintrag in der Liste" % b["slug"])
+        raise SystemExit("Automatisierungen %s: jede Ablaufseite braucht genau einen Eintrag in der Liste" % b["slug"])
     betriebe = {k.get("betrieb") for k in au["ketten"]}
     if len(betriebe) != 1 or not all(k.get(f) for k in au["ketten"] for f in ("titel", "text", "abschluss", "schritte")):
         raise SystemExit("Automatisierungen %s: Kette unvollständig oder Betrieb uneinheitlich" % b["slug"])
@@ -1682,7 +1682,7 @@ def seo_kopf(url):
 
 
 def dienst(p, url, branche=None):
-    # Service für Produkt- und Bausteinseiten; keine Preise, keine Bewertungen
+    # Service für Produkt- und Paketseiten; keine Preise, keine Bewertungen
     d = {"@type": "Service", "@id": url + "#dienst", "name": p["name"], "description": p["kurzbeschreibung"], "url": url,
          "provider": {"@id": DOMAIN + "/#org"}, "areaServed": SCHWEIZ, "availableLanguage": "de-CH",
          "audience": {"@type": "BusinessAudience", "audienceType": branche or ("Vereine und Unternehmen in der Schweiz" if p.get("slug") in VEREINS_PRODUKTE
@@ -1693,11 +1693,28 @@ def dienst(p, url, branche=None):
 
 
 def software(p, url):
-    # SoftwareApplication für Produkt- und Bausteinseiten (webbasiert); bewusst ohne offers und aggregateRating:
+    # SoftwareApplication für Produkt- und Paketseiten (webbasiert); bewusst ohne offers und aggregateRating:
     # keine Preise auf der Website und keine Bewertungen (Meyssens hat noch keine Kunden)
     return {"@type": "SoftwareApplication", "@id": url + "#software", "name": p["name"], "description": p["kurzbeschreibung"],
             "url": url, "applicationCategory": "BusinessApplication", "operatingSystem": "Web (Browser)",
             "inLanguage": "de-CH", "publisher": {"@id": DOMAIN + "/#org"}, "provider": {"@id": DOMAIN + "/#org"}}
+
+
+def knopf_oben(seite, knoepfe=None):
+    # Kopf: Knöpfe direkt unter der Überschrift, dann Einleitung, dann «Kurz gesagt» (Auftrag Lionel 12.12.2026).
+    # knoepfe: HTML der Knopfzeile, falls die Seite noch keine hat (/branchen/).
+    i = seite.index("</h1>") + len("</h1>\n")
+    ende = seite.index("</section>", i)
+    held = seite[i:ende]
+    kn = re.search(r'  <div class="held-knoepfe">.*?</div>\n', held, re.S)
+    ka = re.search(r'  <div class="kurzantwort".*?\n  </div>\n', held, re.S)
+    if not ka or (not kn and not knoepfe):
+        raise SystemExit("knopf_oben: Kopf ohne Kurz gesagt oder Knöpfe")
+    kn_html = kn.group(0) if kn else knoepfe
+    rest = held.replace(ka.group(0), "", 1)
+    if kn:
+        rest = rest.replace(kn.group(0), "", 1)
+    return seite[:i] + kn_html + rest + ka.group(0) + seite[ende:]
 
 
 def h1_html(text):
@@ -1718,7 +1735,7 @@ STUFE_PRODUKTE = ("Produkte", "/produkte/")
 STUFE_UEBER = ("Über uns", "/ueber-uns/")
 OG_STANDARD = ("/og-image.png", "Meyssens – Digitale Infrastruktur für Organisationen")
 # Stand der Seiten ohne eigenes Prüfdatum (Startseite, Übersichten, Über uns, Produkte): bei inhaltlichen Änderungen anpassen
-# Formular-Ziel (eigener Kontakt-Endpunkt, E-117) und Einwilligung der Produkt-, Baustein- und Branchenformulare (vorher aus dem Gemeinden-Formular gelesen)
+# Formular-Ziel (eigener Kontakt-Endpunkt, E-117) und Einwilligung der Produkt-, Paket- und Branchenformulare (vorher aus dem Gemeinden-Formular gelesen)
 FORMULAR_ZIEL = "https://app.meyssens.ch/api/v1/kontakt"
 EINWILLIGUNG = '<div class="fgrp"><label style="display:flex;gap:.6rem;align-items:flex-start;font-size:.8rem;line-height:1.6;color:var(--ink3);cursor:pointer"><input type="checkbox" name="datenschutz-gelesen" required style="margin-top:.25rem;flex:none"><span data-i18n-html="contact.form.consent">Ich habe die <a href="/datenschutz/" style="color:var(--blue)">Datenschutzerklärung</a> gelesen und bin mit der Verarbeitung meiner Angaben zur Bearbeitung der Anfrage einverstanden.</span></label></div>'
 
@@ -1765,7 +1782,7 @@ def og_branche(slug, name):
 
 
 def og_eigen(art, slug, alt, ersatz):
-    # Eigenes teilbares Bild für Ratgeber und Bausteinseiten (bilder.py), sonst das Ersatzbild
+    # Eigenes teilbares Bild für Ratgeber und Paketseiten (bilder.py), sonst das Ersatzbild
     pfad = "/assets/og/%s-%s.png" % (art, slug)
     return (pfad, alt) if (ROOT / pfad.lstrip("/")).is_file() else ersatz
 
@@ -1785,7 +1802,7 @@ SYMBOLE = {
 }
 
 
-KURZ_ART = {"baustein": "Baustein", "mensch": "Mensch entscheidet", "spaeter": "Später", "vorhanden": "Ihre Software"}
+KURZ_ART = {"baustein": "Automatik", "mensch": "Mensch entscheidet", "spaeter": "Später", "vorhanden": "Ihre Software"}
 
 
 SYMBOL_ALLGEMEIN = '<rect x="3.5" y="7" width="17" height="12.5" rx="2"/><path d="M8.5 7V5.5a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2V7"/><path d="M3.5 12.5h17"/>'
@@ -1807,18 +1824,18 @@ def erster_satz(text):
 
 
 def branchen_liste(branchen, artikel_branchen, nach_slug):
-    # Liste aller Branchen; pro Branche eine Vorschau (Nutzen, 3 Beispiel-Bausteine, Kurzfassung von Kette A).
+    # Liste aller Branchen; pro Branche eine Vorschau (Nutzen, 3 Beispiel-Abläufe, Kurzfassung von Kette A).
     # Ohne JavaScript bleibt eine verlinkte Liste mit Kurztext.
     eintraege = []
     for b in branchen:
         au = b.get("automatisierungen")
         if au:
-            eintraege.append((b, "Beispiel-Bausteine", b["bausteine"][:3], au["ketten"][0], "#ablauf-1"))
+            eintraege.append((b, "Beispiel-Abläufe", b["bausteine"][:3], au["ketten"][0], "#ablauf-1"))
         else:
             eintraege.append((b, "Passende Produkte", b["produkte"][:3], None, ""))
     for a in artikel_branchen:
         au = a["automatisierung"]
-        eintraege.append((a, "Beispiel-Bausteine", au["bausteine"][:3], au["kette"], "#ablauf"))
+        eintraege.append((a, "Beispiel-Abläufe", au["bausteine"][:3], au["kette"], "#ablauf"))
     eintraege.sort(key=lambda e: e[0]["name"])
 
     def angebote_punkte(s):
@@ -1892,7 +1909,7 @@ def branchen_liste(branchen, artikel_branchen, nach_slug):
 
 
 def ratgeber_abschnitt(slug, ratgeber, flaeche=False):
-    # Rückverweis von Produkt- und Bausteinseiten auf alle Ratgeber, die das Produkt im Feld "produkte" nennen
+    # Rückverweis von Produkt- und Paketseiten auf alle Ratgeber, die das Produkt im Feld "produkte" nennen
     passend = [r for r in ratgeber if slug in r["produkte"]
                and (slug in VEREINS_PRODUKTE or r["slug"] not in VEREINS_RATGEBER)]
     if not passend:
@@ -1914,7 +1931,7 @@ def branchen_ratgeber(b, ratgeber):
 
 
 def branchen_ratgeber_liste(b, ratgeber):
-    # Alle Ratgeber zur Branche: gemeinsame Produkte/Bausteine oder Weiterlesen-Link auf die Branchenseite
+    # Alle Ratgeber zur Branche: gemeinsame Produkte/Pakete oder Weiterlesen-Link auf die Branchenseite
     eigene = set(b.get("produkte", []) + b.get("bausteine", []))
     url = "/branchen/%s/" % b["slug"]
     passend = [r for r in ratgeber if set(r["produkte"]) & eigene or any(l["url"] == url for l in r["weiterlesen"])
@@ -1950,7 +1967,7 @@ RG_CACHE = {}
 
 def verwandte(netz, info, url, anzahl=3):
     # Thematisch passende Seiten aus den Verknüpfungen der Daten: zuerst je eine andere Seitenart
-    # (Branche, Baustein oder Produkt, Ratgeber), dann weitere direkte Nachbarn, dann Nachbarn der Nachbarn
+    # (Branche, Paket oder Produkt, Ratgeber), dann weitere direkte Nachbarn, dann Nachbarn der Nachbarn
     wunsch = {"branche": ("baustein", "ratgeber", "produkt", "branche"), "baustein": ("branche", "ratgeber", "baustein", "produkt"),
               "ratgeber": ("branche", "baustein", "produkt", "ratgeber")}[info[url]["typ"]]
     eigene = set(netz.get(url, []))
@@ -2174,13 +2191,13 @@ def werkzeug_gespraech(w):
             % (html.escape(g["titel"]), html.escape(g["text"]), html.escape(PREIS_ABLAUF), html.escape(ziel), html.escape(g.get("knopf", "Gespräch vereinbaren")), PFEIL))
 
 
-# Unter jedem Werkzeug-Ergebnis der passende Baustein (Entscheid Lionel 07.12.2026); Preis aus dem Katalog; Schema bleibt mit Preis 0
+# Unter jedem Werkzeug-Ergebnis das passende Paket (Entscheid Lionel 07.12.2026); Preis aus dem Katalog; Schema bleibt mit Preis 0
 WERKZEUG_PAKET = {
     "qr-rechnung": ("mahnwesen", "Rechnungen erstellen Sie hier selbst. Häufen sich offene Rechnungen, bereitet das Paket Erinnerungen und Mahnungen als Entwurf vor und gleicht Zahlungen aus dem E-Banking ab."),
     "rechnung": ("mahnwesen", "Rechnungen erstellen Sie hier selbst. Häufen sich offene Rechnungen, bereitet das Paket Erinnerungen und Mahnungen als Entwurf vor und gleicht Zahlungen aus dem E-Banking ab."),
     "mahnung": ("mahnwesen", "Eine Mahnung schreiben Sie hier selbst. Das Paket bereitet Erinnerungen und Mahnstufen für alle offenen Rechnungen als Entwurf vor und gleicht Zahlungen ab."),
     "mwst-rechner": ("mahnwesen", "Den Betrag rechnen Sie hier selbst. Das Paket erstellt QR-Rechnungen und bereitet Erinnerungen und Mahnungen als Entwurf vor."),
-    "offerte": ("anfragen", "Die Offerte erstellen Sie hier selbst. Der Baustein Anfragen bereitet Antworten aus Ihren Vorlagen als Entwurf vor und fasst offene Anfragen nach."),
+    "offerte": ("anfragen", "Die Offerte erstellen Sie hier selbst. Das Paket Anfragen bereitet Antworten aus Ihren Vorlagen als Entwurf vor und fasst offene Anfragen nach."),
     "arbeitstage": ("unterlagen", "Für Treuhandbüros mit Lohn- und Steuermandaten: Das Paket erkennt pro Mandant, welche Unterlagen fehlen, und bereitet Anfragen und Erinnerungen als Entwurf vor."),
     "arbeitszeit": ("unterlagen", "Für Treuhandbüros mit Lohnmandaten: Das Paket erkennt pro Mandant, welche Unterlagen fehlen, und bereitet Anfragen und Erinnerungen als Entwurf vor."),
     "ferien": ("unterlagen", "Für Treuhandbüros mit Lohnmandaten: Das Paket erkennt pro Mandant, welche Unterlagen fehlen, und bereitet Anfragen und Erinnerungen als Entwurf vor."),
@@ -2191,10 +2208,10 @@ WERKZEUG_PAKET = {
 def werkzeug_paket(slug):
     q = PAKET_NACH_SLUG[WERKZEUG_PAKET[slug][0]]
     bid = q["katalog"]
-    return ('    <div class="ccard wz-paket" style="margin-top:1.25rem">\n      <p class="s-label" style="margin:0 0 .4rem">Passender Baustein</p>\n'
+    return ('    <div class="ccard wz-paket" style="margin-top:1.25rem">\n      <p class="s-label" style="margin:0 0 .4rem">Passendes Paket</p>\n'
             '      <h2 style="font-size:1.15rem;margin:0 0 .4rem"><a href="%s">%s</a></h2>\n      <p style="margin:0 0 .4rem">%s Jede Nachricht geben Sie frei.</p>\n'
             '      <p style="margin:0"><strong>%s, monatlich kündbar.</strong></p>\n    </div>\n'
-            % (q["pfad"], html.escape(q["name"]), html.escape(WERKZEUG_PAKET[slug][1].replace("das Paket", "der Baustein").replace("Das Paket", "Der Baustein")),
+            % (q["pfad"], html.escape(q["name"]), html.escape(WERKZEUG_PAKET[slug][1]),
                ("Bald verfügbar, ab %s pro Monat" if KT.bald(bid) else "Ab %s pro Monat") % KT.chf(KT.ab_monat(bid))))
 
 
@@ -2294,9 +2311,9 @@ def brief_zielseiten(gemeinsam, vorlage_seite, ablaeufe, bekannte_seiten):
             '      <p class="abl-mensch"><strong>Sie entscheiden:</strong> %s.</p>\n    </div>\n    %s\n  </div>\n%s\n</section>\n'
             '%s'
             '<section id="anfrage-bereich">\n  <div class="kopf-mitte r">\n    <span class="s-label">Gespräch</span>\n'
-            '    <h2>Unverbindliches Gespräch per Mail (20 Minuten)</h2>\n'
+            '    <h2>Unverbindliches Gespräch per Mail</h2>\n'
             '    <p class="s-lead">Sie zeigen uns einen Ablauf, wir sagen Ihnen offen, was sich automatisieren lässt und was nicht. '
-            'Die Monatspreise der Bausteine stehen unter <a href="/preise/">Preise</a>. Gespräche per Video oder Telefon nach Vereinbarung.</p>\n  </div>\n%s\n</section>\n'
+            'Die Monatspreise der Pakete stehen unter <a href="/preise/">Preise</a>. Gespräche per Video oder Telefon nach Vereinbarung.</p>\n  </div>\n%s\n</section>\n'
             '<script src="/assets/anfrage.js" defer></script>'
             % (hilfen, html.escape(x["titel"]), html.escape(x["text"]), html.escape(x["mensch"]), mini_geraet(x), ABLAUF_SKRIPT,
                b["zusatz"], anfrage_formular(b["seite"], "Betrieb", False)))
@@ -2409,7 +2426,7 @@ def loesung_inhalt(x, schnipsel, info):
             rumpf += '    <p><a class="btn-s" href="/werkzeuge/qr-rechnung/">Online-Werkzeug: QR-Rechnung erstellen %s</a></p>\n' % PFEIL
         teile.append('<section id="%s"%s>\n  <div class="artikel-text r">\n    <span class="s-label">%s</span>\n    <h2>%s</h2>\n%s  </div>\n</section>\n'
                      % (a["id"], ' class="flaeche"' if i % 2 else "", html.escape(a["label"]), html.escape(a["h2"]), rumpf))
-    # Passende Branchen, Bausteine und Ratgeber: drei Kacheln, weitere als Textlinks
+    # Passende Branchen, Pakete und Ratgeber: drei Kacheln, weitere als Textlinks
     ziele = [("/produkte/%s/" % s_, None) for s_ in x.get("bausteine", [])] + [("/ratgeber/%s/" % s_, "Ratgeber") for s_ in x["ratgeber"]]
     links = [link_kachel(u, chip or info[u]["art"], info[u]["name"], info[u]["text"],
                          "Ratgeber lesen" if chip else "Mehr zu " + html.escape(info[u]["name"])) for u, chip in ziele[:3]]
@@ -2438,7 +2455,7 @@ def loesung_dienst(x, url):
             "availableLanguage": "de-CH", "audience": {"@type": "BusinessAudience", "audienceType": "Unternehmen in der Schweiz"}}
 
 
-# Seiten der Katalog-Bausteine: Paketseite, sonst Produktseite
+# Seiten der Katalog-Pakete: Paketseite, sonst Produktseite
 KATALOG_SEITE = {"mahnwesen": "/mahnwesen/", "anfragen": "/anfragen/", "wartung": "/wartung-service/",
                  "unterlagen": "/unterlagen-einfordern/", "mailassistent": "/produkte/mail-assistent/", "chatbot": "/produkte/website-chatbot/"}
 
@@ -2807,7 +2824,7 @@ def enthalten_text(bid):
 
 
 def baustein_karte_preis(b):
-    # Karte eines Katalog-Bausteins auf /preise/: Staffeln, Enthalten/Bald, Kennzeichnung; «bald» ausgegraut, nicht bestellbar
+    # Karte eines Katalog-Pakets auf /preise/: Staffeln, Enthalten/Bald, Kennzeichnung; «bald» ausgegraut, nicht bestellbar
     bald = KT.bald(b["id"])
     seite = KATALOG_SEITE.get(b["id"])
     name = '<a href="%s">%s</a>' % (seite, html.escape(b["name"])) if seite else html.escape(b["name"])
@@ -2815,7 +2832,7 @@ def baustein_karte_preis(b):
     return ('    <article class="pz-baustein%s"%s>\n      <p class="pz-kopf"><span class="s-label">%s</span></p>\n      <h3>%s</h3>\n'
             '      <p>%s</p>\n%s%s      %s\n    </article>'
             % (" pz-bald" if bald else "", ' aria-label="%s, bald verfügbar"' % html.escape(b["name"]) if bald else "",
-               "Bald verfügbar, noch nicht bestellbar" if bald else "Baustein", name, html.escape(b["kurz"]),
+               "Bald verfügbar, noch nicht bestellbar" if bald else "Paket", name, html.escape(b["kurz"]),
                staffel_tabelle(b["id"], b["name"]), '      <p class="pz-enthalten">%s</p>\n' % html.escape(enthalten) if enthalten else "",
                start_marke(KT.start(b["id"]))))
 
@@ -2840,11 +2857,11 @@ def gemeinde_tabelle():
 
 
 def preise_inhalt():
-    # Unternehmen: Katalog-Bausteine mit Staffeln; Gemeinden: Jahrespreis nach Einwohnerzahl; alles aus katalog.py (07.12.2026)
+    # Unternehmen: Katalog-Pakete mit Staffeln; Gemeinden: Jahrespreis nach Einwohnerzahl; alles aus katalog.py (07.12.2026)
     g_einr, _ = KT.einrichtung_preise()
     gs = KT.gemeinde_start()
-    return (kopf_mitte("bausteine", "Unternehmen", "Bausteine für Unternehmen im Monatsabo",
-                       "Jeder Baustein hat drei Grössen mit festem Monatspreis. Keine Einrichtungsgebühr, monatlich kündbar.", klasse="") +
+    return (kopf_mitte("bausteine", "Unternehmen", "Pakete für Unternehmen im Monatsabo",
+                       "Jedes Paket hat drei Grössen mit festem Monatspreis. Keine Einrichtungsgebühr, monatlich kündbar.", klasse="") +
             '  <div class="pz-bausteine r">\n%s\n  </div>\n' % "\n".join(baustein_karte_preis(b) for b in KT.bausteine()) +
             '  <div class="pz-bedingungen r">\n    <h3>Rabatt, Zahlweise und Einrichtung</h3>\n    <ul>\n%s\n    </ul>\n'
             '    <p>%s</p>\n  </div>\n' % ("\n".join("      <li>%s</li>" % html.escape(x) for x in bedingungen_unternehmen()), konfig_knopf()) +
@@ -2876,7 +2893,7 @@ def preise_faq():
     verfuegbar = [b for b in KT.bausteine() if not KT.bald(b["id"])]
     g_einr, _ = KT.einrichtung_preise()
     return [
-        {"frage": "Was kosten die Bausteine für Unternehmen?", "antwort": " ".join(
+        {"frage": "Was kosten die Pakete für Unternehmen?", "antwort": " ".join(
             "%s: %s pro Monat." % (b["name"], ", ".join(KT.chf(r) for _, _, r in KT.staffeln(b["id"]))) for b in KT.bausteine())
             + " Die Grösse richtet sich nach der Menge, zum Beispiel Rechnungen oder Anfragen pro Monat. "
             + ("Bald verfügbar: %s. " % " und ".join(b["name"] for b in KT.bausteine() if KT.bald(b["id"]))
@@ -2931,7 +2948,7 @@ def paket_preis(p, knopf=True):
     if not bid:
         return ('    <div class="pk-preis">\n      <p class="pkt-zahl"><span>Preis</span><b>Anfrage per Mail</b></p>\n'
                 '      <ul class="pk-bedingungen"><li>%s</li><li>%s</li></ul>\n%s    </div>\n'
-                % (html.escape(PK.NICHT_IM_KATALOG), "Geplant als Funktion des Bausteins Anfragen (bald).",
+                % (html.escape(PK.NICHT_IM_KATALOG), "Geplant als Funktion des Pakets Anfragen (bald).",
                    '      <a class="btn-p" href="#kontakt" data-thema="%s">Per Mail anfragen %s</a>\n' % (html.escape(p["thema"]), PFEIL) if knopf else ""))
     zeilen = "".join('      <p class="pkt-zahl"><span>%s</span><b>%s <small>pro Monat</small></b></p>\n' % (html.escape(text), KT.chf(rp))
                      for _, text, rp in KT.staffeln(bid))
@@ -2965,32 +2982,32 @@ def paket_inhalt(p):
     schritte = "\n".join('    <div class="feat"><h3>%s</h3><p>%s</p></div>' % (html.escape(x["titel"]), html.escape(x["text"])) for x in p["schritte"])
     return (kopf_mitte("ablauf", "Ablauf", "So läuft es ab", klasse="") +
             '  <div class="pk-buehne r">\n%s  </div>\n  <div class="feat-grid vier r">\n%s\n  </div>\n</section>\n' % (paket_ablauf(p), schritte) +
-            kopf_mitte("leistungen", "Im Baustein" if p.get("katalog") else "Umfang", "Was dazugehört") +
+            kopf_mitte("leistungen", "Im Paket" if p.get("katalog") else "Umfang", "Was dazugehört") +
             '  <div class="feat-grid vier r">\n%s\n  </div>\n%s</section>\n' % ("\n".join(karte("", t, x) for t, x in p["leistungen"]),
                 '  <p class="u-hinweis r">Passt für: %s.</p>\n' % html.escape(p["fuer"]) if p.get("fuer") else "") +
             (paket_beispielrechnung(p) if p.get("beispiel") else "") +
             kopf_mitte("preis", "Preis", "Monatspreis und Start", klasse="flaeche") +
             '  <div class="pk-preis-raster r">\n%s    <div class="pk-weg">\n%s    </div>\n  </div>\n</section>\n'
             % (paket_preis(p), lz_ablauf(PK.START_WEG)) +
-            '<section id="weitere">\n  <div class="kopf-mitte r">\n    <span class="s-label">Bausteine</span>\n    <h2>Weitere Bausteine</h2>\n  </div>\n'
+            '<section id="weitere">\n  <div class="kopf-mitte r">\n    <span class="s-label">Pakete</span>\n    <h2>Weitere Pakete</h2>\n  </div>\n'
             '  <div class="feat-grid r">\n%s\n  </div>\n  <p class="u-hinweis r"><a href="/preise/">Alle Preise</a> · <a href="/automatisierung/">Übersicht Automatisierung</a></p>\n</section>\n'
-            % "\n".join(link_kachel(q["pfad"], "Bald verfügbar" if KT.bald(q["katalog"]) else "", q["name"], q["kurz"], "Mehr zum Baustein")
+            % "\n".join(link_kachel(q["pfad"], "Bald verfügbar" if KT.bald(q["katalog"]) else "", q["name"], q["kurz"], "Mehr zum Paket")
                         for q in PK.KATALOG_PAKETE if q is not p) +
             '<section id="fragen" class="flaeche">\n  <div class="r">\n    <span class="s-label">Fragen</span>\n    <h2>Häufige Fragen</h2>\n'
             '  </div>\n  <div class="qa-list r">\n%s\n  </div>\n</section>\n' % qa_liste(p["faq"]))
 
 
-def pakete_karten(titel="Bausteine im Monatsabo, nach Ergebnis", lead=""):
-    # Karten der Katalog-Bausteine mit eigener Seite (Leitseite /automatisierung/)
+def pakete_karten(titel="Pakete im Monatsabo, nach Ergebnis", lead=""):
+    # Karten der Katalog-Pakete mit eigener Seite (Leitseite /automatisierung/)
     karten = "\n".join(
         '    <article class="pk-karte" style="--k:%d">\n      <span class="s-label">%s</span>\n      <h3><a href="%s">%s</a></h3>\n'
         '      <p>%s</p>\n%s    <p class="pkt-zahl"><span>%s</span><b>ab %s <small>pro Monat</small></b></p>\n      %s\n'
-        '      <p class="pk-links"><a class="btn-s" href="%s">Mehr zum Baustein</a></p>\n    </article>'
-        % (i, "Bald verfügbar" if KT.bald(q["katalog"]) else "Baustein", q["pfad"], html.escape(q["name"]), html.escape(q["kurz"]),
+        '      <p class="pk-links"><a class="btn-s" href="%s">Mehr zum Paket</a></p>\n    </article>'
+        % (i, "Bald verfügbar" if KT.bald(q["katalog"]) else "Paket", q["pfad"], html.escape(q["name"]), html.escape(q["kurz"]),
            paket_ablauf(q, kompakt=True), html.escape(KT.staffeln(q["katalog"])[0][1]), KT.chf(KT.ab_monat(q["katalog"])),
            start_marke(KT.start(q["katalog"])), q["pfad"])
         for i, q in enumerate(PK.KATALOG_PAKETE))
-    return (kopf_mitte("pakete", "Bausteine", titel, lead or "Monatsabo je Baustein, monatlich kündbar, ohne Einrichtungsgebühr. " + KT.buendel_text(), klasse="") +
+    return (kopf_mitte("pakete", "Pakete", titel, lead or "Monatsabo je Paket, monatlich kündbar, ohne Einrichtungsgebühr. " + KT.buendel_text(), klasse="") +
             '  <div class="pk-karten r">\n%s\n  </div>\n  <p class="u-hinweis r"><a href="/preise/">Alle Preise und Staffeln</a> · %s</p>\n</section>\n'
             % (karten, html.escape(PK.anbindung())))
 
@@ -3009,7 +3026,7 @@ def jahr_spez(name, rappen):
 
 
 def angebot_ld(p):
-    # Katalog-Baustein: AggregateOffer mit lowPrice/highPrice und priceSpecification pro Monat (unitCode MON) je Staffel.
+    # Katalog-Paket: AggregateOffer mit lowPrice/highPrice und priceSpecification pro Monat (unitCode MON) je Staffel.
     # Auftragserfassung (nicht im Katalog): Offer mit Einrichtung und kleinster Monatsstufe aus pakete.py, unverändert.
     bid = p.get("katalog")
     if bid:
@@ -3029,7 +3046,7 @@ def angebot_ld(p):
 
 def paket_dienst(p, url):
     extra = {"offers": angebot_ld(p)} if p.get("katalog") or p.get("stufen") else {}
-    return {**extra, "@type": "Service", "@id": url + "#dienst", "name": ("Baustein " if p.get("katalog") else "") + p["name"], "description": p["lead"], "url": url,
+    return {**extra, "@type": "Service", "@id": url + "#dienst", "name": ("Paket " if p.get("katalog") else "") + p["name"], "description": p["lead"], "url": url,
             "serviceType": "Büroautomatisierung", "provider": {"@id": DOMAIN + "/#org"}, "areaServed": SCHWEIZ,
             "availableLanguage": "de-CH", "audience": {"@type": "BusinessAudience", "audienceType": "Unternehmen in der Schweiz"}}
 
@@ -3040,17 +3057,17 @@ def paket_seiten(gemeinsam, vorlage_loesung):
             raise SystemExit("pakete.py %s: Titel/Beschreibung zu lang oder ß" % p["pfad"])
         url = DOMAIN + p["pfad"]
         geo_pruefung(p["pfad"], p, p["faq"])
-        kopf, seitenld = seitenkopf((START, UNTERNEHMEN, STUFE_AUTO, (("Baustein " if p.get("katalog") else "") + p["name"], p["pfad"])), p["titel"], datum=PK.PAKETE_STAND)
+        kopf, seitenld = seitenkopf((START, UNTERNEHMEN, STUFE_AUTO, (("Paket " if p.get("katalog") else "") + p["name"], p["pfad"])), p["titel"], datum=PK.PAKETE_STAND)
         werte = dict(gemeinsam, **kopf, **{
             "titel": html.escape(p["titel"]), "beschreibung": html.escape(p["beschreibung"]), "url": url,
             "seo_kopf": (seo_kopf(url) if p["sitemap"] else '<meta name="robots" content="noindex, follow">\n' + seo_kopf(url)),
             "kurzantwort": geo_kasten(p["kurzantwort"], geo_preis("paket", p), PK.PAKETE_STAND),
-            "chip": ("Baustein " if p.get("katalog") else "") + html.escape(p["name"]) + (" · bald verfügbar" if p.get("katalog") and KT.bald(p["katalog"]) else ""),
+            "chip": ("Paket " if p.get("katalog") else "") + html.escape(p["name"]) + (" · bald verfügbar" if p.get("katalog") and KT.bald(p["katalog"]) else ""),
             "h1": h1_html(p["h1"]), "lead": html.escape(p["lead"]), "thema": html.escape(p["thema"]),
             "haupt_knopf": "Anfrage senden", "zweit_url": "#preis" if p.get("katalog") else "#ablauf",
             "zweit_text": "Monatspreis ansehen" if p.get("katalog") else "Ablauf ansehen",
             "inhalt": paket_inhalt(p), "ablauf_kopf": PAKET_KOPF, "kontakt_titel": "%s: Fragen per Mail" % p["name"],
-            "anfrage": anfrage_formular(("Baustein " if p.get("katalog") else "") + p["name"], "Unternehmen / Organisation", False, "Bitte geben Sie Ihr Unternehmen oder Ihre Organisation an."),
+            "anfrage": anfrage_formular(("Paket " if p.get("katalog") else "") + p["name"], "Unternehmen / Organisation", False, "Bitte geben Sie Ihr Unternehmen oder Ihre Organisation an."),
             "ld": ld(*seitenld, paket_dienst(p, url), faq_ld(p["faq"])),
         })
         seite = fuelle(vorlage_loesung, werte)
@@ -3335,8 +3352,8 @@ def llms_txt(branchen, artikel, loesungen=()):
              zeile("Unternehmen", "/unternehmen/", "Büroautomatisierung für Schweizer KMU."),
              zeile("Preise", "/preise/", "Alle Preise und Bedingungen."),
              zeile("Über uns", "/ueber-uns/", "Wer hinter Meyssens steht."), "",
-             "## Bausteine für Unternehmen", ""]
-    teile += [zeile(("Baustein " if q.get("katalog") else "") + q["name"], q["pfad"], q["kurz"]) for q in PK.PAKETE]
+             "## Pakete für Unternehmen", ""]
+    teile += [zeile(("Paket " if q.get("katalog") else "") + q["name"], q["pfad"], q["kurz"]) for q in PK.PAKETE]
     if PK.AE_SCHALTER["index"]:
         teile.append(zeile("Auftragserfassung", PK.AUFTRAGSERFASSUNG["pfad"], PK.AUFTRAGSERFASSUNG["kurzantwort"]))
         teile += [zeile(x["kurztitel"], x["pfad"], x["beschreibung"]) for x in PK.AE_ARTIKEL]
@@ -3345,7 +3362,7 @@ def llms_txt(branchen, artikel, loesungen=()):
         # aktuelle Beschreibung der Seite, empfohlenes Paket mit «ab»-Preis und Stand (SEO-Prüfung 06.12.2026, Befund 7)
         if b["slug"] in BRANCHEN_PAKET:
             q, monat = branchen_preis(b["slug"])
-            paket = " Passender Baustein: %s, %sab %s pro Monat." % (q["name"], "bald verfügbar, " if KT.bald(q["katalog"]) else "", monat)
+            paket = " Passendes Paket: %s, %sab %s pro Monat." % (q["name"], "bald verfügbar, " if KT.bald(q["katalog"]) else "", monat)
             r = BRANCHEN_NEU["branchen"].get(b["slug"], {}).get("rechner")
             if r:
                 paket += " Rechner «Was kostet Sie das heute?»: %s, Beispiel %g Stunden pro Monat (Schätzung)." % (r["taetigkeit"]["de"], r["stunden_monat"])
@@ -3405,7 +3422,7 @@ def main():
             if not all(q["url"].startswith("https://") for q in p.get("quellen", [])):
                 fehlt.append("quellen mit https-Links")
             if fehlt:
-                raise SystemExit("Baustein %s: %s" % (p["slug"], ", ".join(fehlt)))
+                raise SystemExit("Ablauf %s: %s" % (p["slug"], ", ".join(fehlt)))
     nach_slug = {p["slug"]: p for p in produkte}
     allgemein = [p for p in produkte if not ist_baustein(p)]
 
@@ -3442,7 +3459,7 @@ def main():
             return [setze_monat(v, monat, slug) for v in o]
         if isinstance(o, str) and "%(monat)s" in o:
             if not monat:
-                raise SystemExit("%s: Platzhalter %%(monat)s ohne Baustein" % slug)
+                raise SystemExit("%s: Platzhalter %%(monat)s ohne Ablauf" % slug)
             return mit_monat(o, monat)
         return o
     branchen = [setze_monat(b, branchen_preis(b["slug"])[1] if b["slug"] in BRANCHEN_PAKET else None, b["slug"]) for b in branchen]
@@ -3474,25 +3491,25 @@ def main():
             raise SystemExit("Automatisierung %s: %s" % (a["slug"], ", ".join(fehlt) or "nur auf Branchenseiten"))
         for s in au["bausteine"]:
             if s not in nach_slug or nach_slug[s].get("branche") != a["slug"]:
-                raise SystemExit("Automatisierung %s: %s ist kein Baustein dieser Branche" % (a["slug"], s))
+                raise SystemExit("Automatisierung %s: %s ist kein Ablauf dieser Branche" % (a["slug"], s))
         if au["demo"] not in au["bausteine"]:
-            raise SystemExit("Automatisierung %s: Demo muss einer der Bausteine sein" % a["slug"])
+            raise SystemExit("Automatisierung %s: Demo muss einer der Abläufe sein" % a["slug"])
     for b in branchen:
         for x in b.get("bausteine", []):
             if x not in nach_slug or nach_slug[x].get("branche") != b["slug"]:
-                raise SystemExit("Branche %s: %s ist kein Baustein dieser Branche" % (b["slug"], x))
+                raise SystemExit("Branche %s: %s ist kein Ablauf dieser Branche" % (b["slug"], x))
     for p in produkte:
         if ist_baustein(p) and p["slug"] not in a_bausteine(artikel, branchen):
-            raise SystemExit("Baustein %s steht auf keiner Branchenseite" % p["slug"])
+            raise SystemExit("Ablauf %s steht auf keiner Branchenseite" % p["slug"])
         for q in p.get("faq", []):
             if not q.get("frage") or not q.get("antwort"):
-                raise SystemExit("Baustein %s: FAQ unvollständig" % p["slug"])
+                raise SystemExit("Ablauf %s: FAQ unvollständig" % p["slug"])
     ratgeber = [a for a in artikel if a["art"] == "ratgeber"]
     nach_ratgeber = {a["slug"]: a for a in ratgeber}
     for b in (b for b in branchen if b.get("automatisierungen")):
         pruefe_automatisierungen(b, nach_slug, nach_ratgeber)
 
-    # Seiten und ihre Verknüpfungen aus den Daten: Branche ↔ Bausteine/Produkte ↔ Ratgeber
+    # Seiten und ihre Verknüpfungen aus den Daten: Branche ↔ Abläufe/Produkte ↔ Ratgeber
     info, netz = {}, {}
     def verbinde(a, b):
         for x, y in ((a, b), (b, a)):
@@ -3501,7 +3518,7 @@ def main():
                 netz[x].append(y)
     for p in produkte:
         info["/produkte/%s/" % p["slug"]] = {"typ": "baustein" if ist_baustein(p) else "produkt",
-                                             "art": "Baustein" if ist_baustein(p) else "Produkt",
+                                             "art": "Paket" if ist_baustein(p) else "Produkt",
                                              "name": p["name"], "text": anfang(p["kurzbeschreibung"], 70)}
     for b in branchen:
         info["/branchen/%s/" % b["slug"]] = {"typ": "branche", "art": "Branche", "name": b["name"], "text": b["kurz"]}
@@ -3543,7 +3560,7 @@ def main():
     gemeinsam["kopf"] = kopf_allgemein(gemeinsam["kopf"])
     gemeinsam["kurzantwort"] = ""  # nur Branchen-, Ratgeber- und Paketseiten füllen den Kasten «Kurz gesagt»
 
-    # Produkt-, Baustein- und Branchenformulare: Ziel und Einwilligung (FORMULAR_ZIEL, EINWILLIGUNG), Absende-Skript aus der Gemeinden-Seite
+    # Produkt-, Paket- und Branchenformulare: Ziel und Einwilligung (FORMULAR_ZIEL, EINWILLIGUNG), Absende-Skript aus der Gemeinden-Seite
     formular_ziel = FORMULAR_ZIEL
     einwilligung = EINWILLIGUNG
     formular_skript = zwischen(gemeinden, "// --- Kontaktformular", "</script>")
@@ -3622,7 +3639,7 @@ def main():
             "start": KT.start_uebersetzt(KT.START["bausteine"][PAKET_NACH_SLUG[BRANCHEN_PAKET[b["slug"]]]["katalog"]])
                      if b["slug"] in BRANCHEN_PAKET else None,
             "katalog_preise": {s: {"monat": KT.chf(KT.ab_monat(bid)), "bald": KT.bald(bid)} for s, bid in PRODUKT_KATALOG.items()},
-            # E-91 Punkt 9: «Weitere Bausteine» darf auch bestellbare Pakete nennen (Eintrag = Paketpfad, z. B. "/anfragen/")
+            # E-91 Punkt 9: «Weitere Pakete» darf auch bestellbare Pakete nennen (Eintrag = Paketpfad, z. B. "/anfragen/")
             "paket_preise": {q["pfad"]: {"monat": KT.chf(KT.ab_monat(q["katalog"])), "bald": KT.bald(q["katalog"]), "name": q["name"]}
                              for q in PK.PAKETE},
             # Funnel (Auftrag Lionel 07.12.2026): Hauptknopf zum Konfigurator, Rechner mit kleinstem Monatspreis, MWST-Hinweis (E-59)
@@ -3694,7 +3711,7 @@ def main():
             "produkte": "\n".join(angebot(nach_slug[s], ansichten) for s in b["produkte"]),
             "sprung_auto": '<a href="#automatisierung">Automatisierungen</a>' if b.get("automatisierungen") else "",
             "bausteine_abschnitt": automatisierungen(b, nach_slug, nach_ratgeber, formular_ziel, einwilligung) if b.get("automatisierungen") else ('<section id="bausteine">\n  <div class="r">\n    <span class="s-label">Automatisierung</span>\n'
-                                    '    <h2>Bausteine für %s</h2>\n    <p class="s-lead">%s Was Ihren Betrieb verlässt, geben Sie frei. Automatischen Versand gibt es nur, wenn Sie ihn ausdrücklich einschalten.</p>\n  </div>\n  <div class="angebot-raster">\n%s\n  </div>\n'
+                                    '    <h2>Pakete für %s</h2>\n    <p class="s-lead">%s Was Ihren Betrieb verlässt, geben Sie frei. Automatischen Versand gibt es nur, wenn Sie ihn ausdrücklich einschalten.</p>\n  </div>\n  <div class="angebot-raster">\n%s\n  </div>\n'
                                     '</section>\n' % (html.escape(b["name"]), html.escape(b.get("bausteine_intro", "")),
                                                      "\n".join(angebot(nach_slug[x]) for x in b["bausteine"]))
                                     if b.get("bausteine") else ""),
@@ -3720,7 +3737,7 @@ def main():
     bekannte_seiten |= {w["pfad"] for w in WERKZEUGE}
     bekannte_seiten |= {"/produkte/%s/" % s for s in slugs} | {"/branchen/%s/" % s for s in bslugs}
     bekannte_seiten |= {"/%s/%s/" % (ARTEN[a["art"]]["ordner"], a["slug"]) for a in artikel}
-    # Paketseiten der Katalog-Bausteine und Preise (Ratgeber verlinken den passenden Baustein, Auftrag Lionel 08.12.2026)
+    # Paketseiten der Katalog-Pakete und Preise (Ratgeber verlinken das passende Paket, Auftrag Lionel 08.12.2026)
     bekannte_seiten |= {q["pfad"] for q in PK.PAKETE} | {"/preise/"}
 
     vorlage_artikel = lies("vorlage_artikel.html")
@@ -3825,13 +3842,13 @@ def main():
         pfad = "/produkte/%s/" % p["slug"]
         roh = json.dumps(p, ensure_ascii=False)
         if "[Status" in roh or "ß" in roh:
-            raise SystemExit("Baustein %s: Platzhalter [Status ...] oder ß im Text" % p["slug"])
+            raise SystemExit("Ablauf %s: Platzhalter [Status ...] oder ß im Text" % p["slug"])
         andere = [nach_slug[s] for s in reihe if s != p["slug"]]
         daten = ('    <ul class="bedingungen">\n%s\n    </ul>\n' % "\n".join("      <li>%s</li>" % html.escape(x) for x in BEDINGUNGEN)
                  if p["personendaten"] else "")
         kopf, seitenld = seitenkopf((START, STUFE_BRANCHEN, (b["name"], "/branchen/%s/" % b["slug"]), (p["name"], pfad)),
                                p.get("seo_titel") or "%s – Meyssens" % p["name"],
-                               og_eigen("baustein", p["slug"], "Baustein für %s: %s" % (b["name"], p["name"]), og_branche(b["slug"], b["name"])))
+                               og_eigen("baustein", p["slug"], "Ablauf für %s: %s" % (b["name"], p["name"]), og_branche(b["slug"], b["name"])))
         werte = dict(gemeinsam, **kopf, **{
             "verwandt": ratgeber_abschnitt(p["slug"], ratgeber) + verwandt_abschnitt(verwandte(netz, info, pfad)),
             "titel": html.escape(p.get("seo_titel") or "%s – Meyssens" % p["name"]),
@@ -3857,17 +3874,17 @@ def main():
             "regel": "<strong>%s</strong> %s" % REGEL,
             "geprueft": datetime.date.fromisoformat(p["geprueft"]).strftime("%d.%m.%Y"),
             "ansicht": produkt_ansicht(ansichten, p),
-            # Weitere Bausteine der Branche und Weiterlesen-Links
+            # Weitere Abläufe der Branche und Weiterlesen-Links
             "weitere": ('<section id="weitere" class="flaeche">\n  <div class="r">\n    <span class="s-label">%s</span>\n'
                         '    <h2>%s</h2>\n    <p class="s-lead">%s</p>\n  </div>\n  <div class="feat-grid zwei r">\n%s\n  </div>\n</section>\n'
                         % (html.escape(b["name"]),
-                           "Weitere Bausteine für %s" % html.escape(b["name"]) if andere and not p.get("weiterlesen")
-                           else "Weitere Bausteine und passende Seiten" if andere else "Passend zum Thema",
+                           "Weitere Abläufe für %s" % html.escape(b["name"]) if andere and not p.get("weiterlesen")
+                           else "Weitere Abläufe und passende Seiten" if andere else "Passend zum Thema",
                            'Ausgewählt für diese Branche, mit Ablauf-Grafik und Beispiel auf der <a href="/branchen/%s/#automatisierung">'
                            'Branchenseite</a>.' % b["slug"] if langtext else
-                           'Alle zehn geplanten Bausteine für %s und drei Abläufe stehen auf der <a href="/branchen/%s/#automatisierung">'
+                           'Alle zehn geplanten Abläufe für %s und drei Ablaufketten stehen auf der <a href="/branchen/%s/#automatisierung">'
                            'Branchenseite</a>.' % (html.escape(b["name"]), b["slug"]) if b.get("automatisierungen") else
-                           'Alle Bausteine für %s stehen auf der <a href="/branchen/%s/#bausteine">Branchenseite</a>.'
+                           'Alle Abläufe für %s stehen auf der <a href="/branchen/%s/#bausteine">Branchenseite</a>.'
                            % (html.escape(b["name"]), b["slug"]),
                            "\n".join([link_kachel("/produkte/%s/" % x["slug"], STUFEN[x["status"]]["badge"], x["name"],
                                               x["kurzbeschreibung"], "Mehr erfahren") for x in andere] +
@@ -3890,8 +3907,8 @@ def main():
         schreibe(pfad.strip("/") + "/index.html", seite)
 
     def bausteine_gruppen(mit_ratgeber=False):
-        # Bausteine nach Branche: zuerst die Branchen mit Abschnitt "Was sich automatisieren lässt", dann die übrigen.
-        # Auf /branchen/ zusätzlich die Ratgeber, die auf Bausteine der Branche verweisen (direkte Links für alle Unterseiten)
+        # Abläufe nach Branche: zuerst die Branchen mit Abschnitt "Was sich automatisieren lässt", dann die übrigen.
+        # Auf /branchen/ zusätzlich die Ratgeber, die auf Abläufe der Branche verweisen (direkte Links für alle Unterseiten)
         gruppen = []
         for a, anker, liste in ([(a, "#automatisierung", a["automatisierung"]["bausteine"])
                                  for a in artikel_branchen if a.get("automatisierung")] +
@@ -3936,7 +3953,7 @@ def main():
         "ratgeber": "\n".join('    <a href="/ratgeber/%s/">%s %s</a>' % (a["slug"], html.escape(a["name"]), PFEIL)
                                for a in ratgeber if a["slug"] not in VEREINS_RATGEBER),
     })
-    schreibe("unternehmen/index.html", fuelle(lies("vorlage_unternehmen.html"), werte))
+    schreibe("unternehmen/index.html", knopf_oben(fuelle(lies("vorlage_unternehmen.html"), werte)))
 
     # Kaufseiten «Automatisierung» (Leitseite und Unterseiten) und Preisseite
     loesungen = json.loads(lies("loesungen.json"))
@@ -3945,7 +3962,7 @@ def main():
     for x in loesungen:
         for s_ in x.get("bausteine", []):
             if "/produkte/%s/" % s_ not in info:
-                raise SystemExit("loesungen.json %s: unbekannter Baustein %s" % (x["pfad"], s_))
+                raise SystemExit("loesungen.json %s: unbekannter Ablauf %s" % (x["pfad"], s_))
         for s_ in x["ratgeber"]:
             if "/ratgeber/%s/" % s_ not in info:
                 raise SystemExit("loesungen.json %s: unbekannter Ratgeber %s" % (x["pfad"], s_))
@@ -3968,30 +3985,35 @@ def main():
             "ld": ld(*seitenld, *([] if x.get("info_hinweis") else [loesung_dienst(x, url)]), faq_ld(x["faq"])),
         })
         schreibe(x["pfad"].strip("/") + "/index.html", fuelle(vorlage_loesung, werte))
-    kopf, seitenld = seitenkopf((START, ("Preise", "/preise/")), "Preise: Bausteine im Monatsabo | Meyssens")
+    kopf, seitenld = seitenkopf((START, ("Preise", "/preise/")), "Preise: Pakete im Monatsabo | Meyssens")
     faq_p = preise_faq()
     werte = dict(gemeinsam, **kopf, **{
-        "titel": "Preise: Bausteine im Monatsabo | Meyssens", "kurzantwort": kurz_deutsch("preise"),
-        "beschreibung": html.escape("Bausteine für KMU ab %s pro Monat, ohne Einrichtungsgebühr, monatlich kündbar. Gemeinden ab %s pro Jahr. "
+        "titel": "Preise: Pakete im Monatsabo | Meyssens", "kurzantwort": kurz_deutsch("preise"),
+        "beschreibung": html.escape("Pakete für KMU ab %s pro Monat, ohne Einrichtungsgebühr, monatlich kündbar. Gemeinden ab %s pro Jahr. "
                                     "Preise ansehen." % (KT.chf(KT.kleinster_monat()), KT.chf(KT.gemeinde_ab()))),
         "url": DOMAIN + "/preise/", "seo_kopf": seo_kopf(DOMAIN + "/preise/"), "chip": "Preise",
-        "h1": h1_html("Preise: Bausteine im Monatsabo"),
-        "lead": "Für Unternehmen: Bausteine mit festem Monatspreis je Grösse, ohne Einrichtungsgebühr und monatlich kündbar. "
+        "h1": h1_html("Preise: Pakete im Monatsabo"),
+        "lead": "Für Unternehmen: Pakete mit festem Monatspreis je Grösse, ohne Einrichtungsgebühr und monatlich kündbar. "
                 "Für Gemeinden: Jahrespreis nach Einwohnerzahl, per Jahresrechnung.",
         "thema": "Preise: Frage", "haupt_knopf": "Fragen per Mail", "zweit_url": PK.KONFIGURATOR, "zweit_text": PK.KONFIG_KNOPF,
         "inhalt": preise_inhalt() + '<section id="fragen" class="flaeche">\n  <div class="r">\n    <span class="s-label">Fragen</span>\n    <h2>Häufige Fragen</h2>\n'
                   '  </div>\n  <div class="qa-list r">\n%s\n  </div>\n</section>\n' % qa_liste(faq_p),
         "ablauf_kopf": PAKET_KOPF, "kontakt_titel": "Fragen zu den Preisen?",
         "anfrage": anfrage_formular("Unternehmen", "Unternehmen / Gemeinde / Organisation", False, "Bitte geben Sie Ihr Unternehmen, Ihre Gemeinde oder Organisation an."),
-        "ld": ld(*seitenld, {"@type": "OfferCatalog", "@id": DOMAIN + "/preise/#katalog", "name": "Bausteine im Monatsabo",
+        "ld": ld(*seitenld, {"@type": "OfferCatalog", "@id": DOMAIN + "/preise/#katalog", "name": "Pakete im Monatsabo",
                              "url": DOMAIN + "/preise/", "itemListElement": [
                                  dict(angebot_ld({"katalog": b["id"], "name": b["name"], "pfad": KATALOG_SEITE.get(b["id"], "/preise/")}),
                                       itemOffered={"@type": "Service", "name": b["name"], "provider": {"@id": DOMAIN + "/#org"}})
                                  for b in KT.bausteine()] + [gemeinde_angebot_ld()]},
                  faq_ld(faq_p)),
     })
-    schreibe("preise/index.html", fuelle(vorlage_loesung, werte).replace(
-        '<a href="%s" class="btn-s">' % PK.KONFIGURATOR, '<a href="%s" class="btn-s btn-konfig">' % PK.KONFIGURATOR, 1))
+    seite_p = fuelle(vorlage_loesung, werte)
+    kn_alt = re.search(r'  <div class="held-knoepfe">.*?</div>\n', seite_p, re.S).group(0)
+    kn_neu = ('  <div class="held-knoepfe">\n'
+              '    <a href="%s" class="btn-p btn-konfig">%s %s</a>\n'
+              '    <a href="#kontakt" class="btn-s" data-thema="Preise: Frage">Fragen per Mail</a>\n'
+              '  </div>\n' % (PK.KONFIGURATOR, PK.KONFIG_KNOPF, PFEIL))
+    schreibe("preise/index.html", knopf_oben(seite_p.replace(kn_alt, kn_neu, 1)))
     paket_seiten(gemeinsam, vorlage_loesung)
     entwurf_auftragserfassung(gemeinsam, vorlage_loesung)
     # Rückverweise: Branchen- und Ratgeberseiten, die eine Kaufseite empfiehlt, verlinken diese zurück (vor «Das könnte Sie auch interessieren»)
@@ -4029,8 +4051,8 @@ def main():
          "Branchen", "Werkzeuge für <span class=\"hl\">Ihre Branche.</span>",
          "Wählen Sie Ihre Branche: Paket mit Preis, Abläufe und Fragen auf einen Blick. Alle Angaben beziehen sich auf die Schweiz.",
          abschnitt_html("alle", "Branchen", "Alle Branchen", branchen_liste(branchen, artikel_branchen, nach_slug)) + "\n" +
-         '<section id="bausteine" class="dunkel">\n  <div class="kopf-mitte r">\n    <span class="s-label">Bausteine und Ratgeber</span>\n'
-         '    <h2>Bausteine und Ratgeber nach Branche</h2>\n    <p class="s-lead">Alle Bausteinseiten und die passenden Ratgeber auf '
+         '<section id="bausteine" class="dunkel">\n  <div class="kopf-mitte r">\n    <span class="s-label">Abläufe und Ratgeber</span>\n'
+         '    <h2>Abläufe und Ratgeber nach Branche</h2>\n    <p class="s-lead">Alle Ablaufseiten und die passenden Ratgeber auf '
          'einen Blick. Was Ihren Betrieb verlässt, geben Sie frei. Automatischen Versand gibt es nur, wenn Sie ihn ausdrücklich einschalten.</p>\n  </div>\n'
          '  <div class="auto-gruppen">\n%s\n  </div>\n</section>\n' % bausteine_gruppen(mit_ratgeber=True)),
         ((START, STUFE_RATGEBER), "Ratgeber für Schweizer KMU: nDSG, Offerten | Meyssens",
@@ -4041,19 +4063,19 @@ def main():
          "seine Quellen und das Datum der letzten Prüfung. Allgemeine Information, keine Rechtsberatung.",
          abschnitt_html("alle", "Ratgeber", "Alle Ratgeber", raster(
              [eintrag("/ratgeber/%s/" % a["slug"]) for a in ratgeber if a["slug"] not in VEREINS_RATGEBER]))),
-        ((START, STUFE_PRODUKTE), "Produkte und Bausteine für Schweizer KMU | Meyssens",
-         "Umfragen, Newsletter, Website-Chatbot und Bausteine für Praxen, Verwaltungen, Büros und Spitex. Status ehrlich "
+        ((START, STUFE_PRODUKTE), "Produkte und Abläufe für Schweizer KMU | Meyssens",
+         "Umfragen, Newsletter, Website-Chatbot und Abläufe für Praxen, Verwaltungen, Büros und Spitex. Status ehrlich "
          "angegeben. Jetzt ansehen und anfragen.",
-         "Produkte", "Produkte und <span class=\"hl\">Bausteine.</span>",
-         "Für %d Produkte und Bausteine gibt es eine Demo, alle weiteren richten wir individuell auf Anfrage ein. Preis nach "
+         "Produkte", "Produkte und <span class=\"hl\">Abläufe.</span>",
+         "Für %d Produkte und Abläufe gibt es eine Demo, alle weiteren richten wir individuell auf Anfrage ein. Preis nach "
          "Aufwand, Richtwert auf Anfrage; den Stand nennen wir auf jeder Seite." % (pilot + pilot_b),
          abschnitt_html("produkte", "Produkte", "Werkzeuge für Unternehmen",
                         raster([eintrag("/produkte/%s/" % p["slug"]) for p in allgemein
                                 if "/produkte/%s/" % p["slug"] not in VEREINS_SEITEN])) + "\n" +
-         abschnitt_html("bausteine", "Bausteine", "Bausteine nach Branche",
+         abschnitt_html("bausteine", "Abläufe", "Abläufe nach Branche",
                         raster([eintrag("/produkte/%s/" % p["slug"]) for p in produkte if ist_baustein(p)]), "flaeche")),
     ]
-    # E-91 Punkt 9: Zahl der bestellbaren Bausteine aus dem Katalog (Status «verfuegbar»), nicht aus den Produktseiten
+    # E-91 Punkt 9: Zahl der bestellbaren Abläufe aus dem Katalog (Status «verfuegbar»), nicht aus den Produktseiten
     _kat = json.loads((ROOT / "assets" / "katalog.json").read_text(encoding="utf-8"))
     bestellbar = [b["name"] for b in _kat["bausteine"] if b["zielgruppe"] == "unternehmen" and b["status"] == "verfuegbar"]
     bald = [b["name"] for b in _kat["bausteine"] if b["zielgruppe"] == "unternehmen" and b["status"] != "verfuegbar"]
@@ -4069,23 +4091,23 @@ def main():
             '    <p>Für Gemeinden betreiben wir eine Beteiligungsplattform auf Basis der Open-Source-Software Decidim, als '
             'verwalteten Dienst mit Updates, Backups und Sicherheit. Mehr dazu auf der Seite '
             '<a href="/gemeinden/">Für Gemeinden</a>.</p>\n'
-            '    <p>Bestellbar sind heute %d Bausteine für Unternehmen (%s) und die Beteiligungsplattform für Gemeinden. '
+            '    <p>Bestellbar sind heute %d Pakete für Unternehmen (%s) und die Beteiligungsplattform für Gemeinden. '
             '%s kommen bald. Die Übersicht steht unter '
-            '<a href="/produkte/">Produkte und Bausteine</a>, die Branchen unter <a href="/branchen/">Branchen</a>.</p>\n'
+            '<a href="/produkte/">Produkte und Pakete</a>, die Branchen unter <a href="/branchen/">Branchen</a>.</p>\n'
             '  </div>' % (len(bestellbar), ", ".join(bestellbar), " und ".join(bald)), "flaeche") + "\n" +
         abschnitt_html("arbeitsweise", "Arbeitsweise", "Wie wir arbeiten",
             '  <div class="artikel-text r">\n    <ul>\n'
             '      <li><strong>Persönlich:</strong> Sie erreichen uns direkt, ohne Ticketsystem.</li>\n'
-            '      <li><strong>Sie geben frei:</strong> Unsere Bausteine bereiten vor. Was Ihren Betrieb verlässt, geben Sie '
+            '      <li><strong>Sie geben frei:</strong> Unsere Pakete bereiten vor. Was Ihren Betrieb verlässt, geben Sie '
             'frei. Automatischen Versand gibt es nur, wenn Sie ihn ausdrücklich einschalten.</li>\n'
             '      <li><strong>Erst ansehen, dann entscheiden:</strong> Wo es eine Demo oder ein Beispiel gibt, zeigen wir es '
-            'auf der Seite. Die Monatspreise der Bausteine stehen auf der Preisseite.</li>\n'
+            'auf der Seite. Die Monatspreise der Pakete stehen auf der Preisseite.</li>\n'
             '      <li><strong>Ehrliche Angaben:</strong> Jede Produktseite nennt den Status. Angaben zum Aufwand sind als '
             'Einschätzung gekennzeichnet, Ratgeber nennen Quellen und das Datum der letzten Prüfung.</li>\n'
             '    </ul>\n  </div>') + "\n" +
         abschnitt_html("datenschutz-prinzipien", "Datenschutz", "Datenschutz-Prinzipien",
             '  <div class="artikel-text r">\n'
-            '    <p>Für Personendaten in unseren Bausteinen und auf der Beteiligungsplattform für Gemeinden gelten zwei Bedingungen: %s.</p>\n'
+            '    <p>Für Personendaten in unseren Paketen und auf der Beteiligungsplattform für Gemeinden gelten zwei Bedingungen: %s.</p>\n'
             '    <p>Diese Website selbst wird über GitHub Pages (GitHub, Inc., USA) ausgeliefert. Die Einzelheiten stehen in der '
             '<a href="/datenschutz/">'
             'Datenschutzerklärung</a>.</p>\n  </div>' % ", ".join(BEDINGUNGEN), "flaeche") + "\n" +
@@ -4110,7 +4132,13 @@ def main():
             "seo_kopf": seo_kopf(DOMAIN + pfad), "chip": chip, "h1": h1, "lead": html.escape(lead), "inhalt": inhalt,
             "kurzantwort": kurz_deutsch("branchen", len(branchen) + len(artikel_branchen)) if pfad == "/branchen/" else "",
             "ld": ld(*seitenld, *extra)})
-        schreibe(pfad.strip("/") + "/index.html", fuelle(vorlage_seite, werte))
+        seite = fuelle(vorlage_seite, werte)
+        if pfad == "/branchen/":
+            seite = knopf_oben(seite, '  <div class="held-knoepfe">\n'
+                                      '    <a href="%s" class="btn-p btn-konfig">%s %s</a>\n'
+                                      '    <a href="#alle" class="btn-s">Branche wählen</a>\n'
+                                      '  </div>\n' % (PK.KONFIGURATOR, PK.KONFIG_KNOPF, PFEIL))
+        schreibe(pfad.strip("/") + "/index.html", seite)
 
     # SaaS-Entwurf (07.12.2026): Hilfeseiten, Rechts-Entwürfe und Konfigurator, alle noindex, nicht in Sitemap und llms.txt
     saas_seiten.erzeuge(gemeinsam, vorlage_seite, dict(seitenkopf=seitenkopf, schreibe=schreibe, fuelle=fuelle, ld=ld, seo_kopf=seo_kopf,
@@ -4141,7 +4169,7 @@ def main():
         "url": DOMAIN + "/404.html",
         "links": "\n".join('    <a class="feat tile" href="%s">\n      <h3>%s</h3>\n      <p>%s</p>\n      <span class="way-go">Öffnen %s</span>\n    </a>'
                            % (u, html.escape(t), html.escape(x), PFEIL) for u, t, x in (
-                               ("/unternehmen/", "Für Unternehmen", "Werkzeuge und Bausteine für Schweizer KMU, Praxen und Verwaltungen."),
+                               ("/unternehmen/", "Für Unternehmen", "Werkzeuge und Pakete für Schweizer KMU, Praxen und Verwaltungen."),
                                ("/unternehmen/#branchen", "Branchen", "Zahnarztpraxen, Immobilienverwaltungen, Architekturbüros, Pflege und weitere."),
                                ("/unternehmen/#ratgeber", "Ratgeber", "nDSG für KMU, Offertanfragen, Aufbewahrungsfristen, Website-Chatbot."),
                                ("/", "Startseite", "Überblick über Meyssens."))),

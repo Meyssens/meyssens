@@ -67,10 +67,10 @@
   "en": "Your roofing and sheet-metal invoices get paid without you chasing them by phone."
  },
  "nutzen": {
-  "de": "Offene Rechnungen werden persönlich nachgefasst, Zahlungen aus dem E-Banking automatisch zugeordnet. Erinnerungen an vereinbarte Dachkontrollen sind als weiterer Baustein möglich. Sie geben jede Nachricht frei.",
-  "fr": "Les factures ouvertes font l'objet d'une relance personnelle, les paiements de l'e-banking sont attribués automatiquement. Des rappels pour les contrôles de toiture convenus sont possibles avec un module supplémentaire. Vous validez chaque message.",
-  "it": "Le fatture aperte vengono sollecitate in modo personale, i pagamenti dall'e-banking abbinati automaticamente. Promemoria per i controlli del tetto concordati sono possibili con un modulo aggiuntivo. Lei approva ogni messaggio.",
-  "en": "Open invoices are followed up personally, payments from e-banking matched automatically. Reminders for agreed roof inspections are available as a further module. You approve every message."
+  "de": "Offene Rechnungen werden persönlich nachgefasst, Zahlungen aus dem E-Banking automatisch zugeordnet. Erinnerungen an vereinbarte Dachkontrollen sind als weiteres Paket möglich. Sie geben jede Nachricht frei.",
+  "fr": "Les factures ouvertes font l'objet d'une relance personnelle, les paiements de l'e-banking sont attribués automatiquement. Des rappels pour les contrôles de toiture convenus sont possibles avec un forfait supplémentaire. Vous validez chaque message.",
+  "it": "Le fatture aperte vengono sollecitate in modo personale, i pagamenti dall'e-banking abbinati automaticamente. Promemoria per i controlli del tetto concordati sono possibili con un pacchetto aggiuntivo. Lei approva ogni messaggio.",
+  "en": "Open invoices are followed up personally, payments from e-banking matched automatically. Reminders for agreed roof inspections are available as a further package. You approve every message."
  },
  "fluss": {
   "aria": {
@@ -391,10 +391,10 @@
   "en": "See the package in detail (in German)"
  },
  "kurzantwort": {
-  "de": "Ein Dachdecker- oder Spenglereibetrieb kann mit Meyssens das Nachfassen offener Rechnungen vereinfachen: Erinnerungen und Mahnungen entstehen als Entwurf, Zahlungen aus dem E-Banking werden den Rechnungen zugeordnet. Erinnerungen an vereinbarte Dachkontrollen und bald das Nachfassen von Offerten kommen als weitere Bausteine dazu. Jeden Entwurf prüfen Sie und geben ihn selbst frei.",
-  "fr": "Avec Meyssens, une entreprise de couverture ou de ferblanterie simplifie le suivi des factures ouvertes : rappels et relances sont préparés comme brouillons, les paiements de l'e-banking sont attribués aux factures. Les rappels pour les contrôles de toiture convenus et bientôt la relance des offres s'y ajoutent comme modules. Vous relisez et validez vous-même chaque brouillon.",
-  "it": "Con Meyssens un'impresa di copertura o lattoneria semplifica il seguito delle fatture aperte: promemoria e solleciti nascono come bozza, i pagamenti dall'e-banking vengono abbinati alle fatture. I promemoria per i controlli del tetto concordati e presto il sollecito delle offerte si aggiungono come moduli. Ogni bozza la controlla e la approva Lei.",
-  "en": "With Meyssens, a roofing or sheet-metal business makes following up open invoices easier: reminders and dunning letters are prepared as drafts, and payments from e-banking are matched to the invoices. Reminders for agreed roof inspections and, soon, following up quotes come as further modules. You check and approve every draft yourself."
+  "de": "Ein Dachdecker- oder Spenglereibetrieb kann mit Meyssens das Nachfassen offener Rechnungen vereinfachen: Erinnerungen und Mahnungen entstehen als Entwurf, Zahlungen aus dem E-Banking werden den Rechnungen zugeordnet. Erinnerungen an vereinbarte Dachkontrollen und bald das Nachfassen von Offerten kommen als weitere Pakete dazu. Jeden Entwurf prüfen Sie und geben ihn selbst frei.",
+  "fr": "Avec Meyssens, une entreprise de couverture ou de ferblanterie simplifie le suivi des factures ouvertes : rappels et relances sont préparés comme brouillons, les paiements de l'e-banking sont attribués aux factures. Les rappels pour les contrôles de toiture convenus et bientôt la relance des offres s'y ajoutent comme forfaits. Vous relisez et validez vous-même chaque brouillon.",
+  "it": "Con Meyssens un'impresa di copertura o lattoneria semplifica il seguito delle fatture aperte: promemoria e solleciti nascono come bozza, i pagamenti dall'e-banking vengono abbinati alle fatture. I promemoria per i controlli del tetto concordati e presto il sollecito delle offerte si aggiungono come pacchetti. Ogni bozza la controlla e la approva Lei.",
+  "en": "With Meyssens, a roofing or sheet-metal business makes following up open invoices easier: reminders and dunning letters are prepared as drafts, and payments from e-banking are matched to the invoices. Reminders for agreed roof inspections and, soon, following up quotes come as further packages. You check and approve every draft yourself."
  },
  "preis_text": {
   "fr": "Forfait adapté « Gestion des rappels », un suivi personnel plutôt que la seule automatisation : chaque rappel et chaque relance sont prêts sous forme de brouillon, vous les adaptez si besoin et les validez ; les factures payées sortent d'elles-mêmes du processus de relance. Dès %(monat)s par mois, résiliable chaque mois.",
@@ -452,10 +452,10 @@
     "en": "Does Meyssens also send reminders for roof inspections?"
    },
    "antwort": {
-    "de": "Ja, mit dem Baustein «Wartung und Service», für Kundinnen und Kunden mit Wartungsvereinbarung. Die Erinnerung an die Dachkontrolle mit Terminvorschlag liegt als Entwurf bereit, Sie geben sie frei.",
-    "fr": "Oui, avec le module « Entretien et service », pour les clients ayant un contrat d'entretien. Le rappel pour le contrôle de toiture avec proposition de date est prêt en brouillon, vous le validez.",
-    "it": "Sì, con il modulo «Manutenzione e assistenza», per i clienti con un contratto di manutenzione. Il promemoria per il controllo del tetto con proposta di data è pronto come bozza, Lei lo approva.",
-    "en": "Yes, with the “Maintenance and service” module, for customers with a maintenance agreement. The reminder for the roof inspection with a suggested date is ready as a draft, and you approve it."
+    "de": "Ja, mit dem Paket «Wartung und Service», für Kundinnen und Kunden mit Wartungsvereinbarung. Die Erinnerung an die Dachkontrolle mit Terminvorschlag liegt als Entwurf bereit, Sie geben sie frei.",
+    "fr": "Oui, avec le forfait « Entretien et service », pour les clients ayant un contrat d'entretien. Le rappel pour le contrôle de toiture avec proposition de date est prêt en brouillon, vous le validez.",
+    "it": "Sì, con il pacchetto «Manutenzione e assistenza», per i clienti con un contratto di manutenzione. Il promemoria per il controllo del tetto con proposta di data è pronto come bozza, Lei lo approva.",
+    "en": "Yes, with the “Maintenance and service” package, for customers with a maintenance agreement. The reminder for the roof inspection with a suggested date is ready as a draft, and you approve it."
    }
   },
   {

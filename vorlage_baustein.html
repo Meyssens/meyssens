@@ -22,7 +22,7 @@
 {{seo_kopf}}
 <link rel="sitemap" type="application/xml" href="https://meyssens.ch/sitemap.xml">
 {{head}}
-<link rel="stylesheet" href="/assets/stil.css?v=c66665023b">
+<link rel="stylesheet" href="/assets/stil.css?v=31d11ddee9">
 {{ld}}
 </head>
 <body class="stil">
@@ -36,7 +36,7 @@
   <div class="chip"><span class="chip-dot"></span><span>{{status_badge}}</span></div>
   <h1>{{name}}</h1>
   <p class="lead">{{kurzbeschreibung}}</p>
-  <p class="artikel-meta">Baustein für {{branche}} · zuletzt geprüft am {{geprueft}} · Allgemeine Information, keine Rechtsberatung</p>
+  <p class="artikel-meta">Ablauf für {{branche}} · zuletzt geprüft am {{geprueft}} · Allgemeine Information, keine Rechtsberatung</p>
 </section>
 
 <section id="ansicht" class="ansicht-wrap">
@@ -56,8 +56,8 @@
       <p>{{problem}}</p>
     </div>
     <div class="feat">
-      <div class="feat-tag-row">Baustein</div>
-      <h3>Das übernimmt der Baustein</h3>
+      <div class="feat-tag-row">Ablauf</div>
+      <h3>Das übernimmt der Ablauf</h3>
       <p>{{loesung}}</p>
     </div>
     <div class="feat">
@@ -93,7 +93,7 @@
   <div class="artikel-text">
     <span class="s-label">Quellen</span>
     <h2>Quellen und Hinweis</h2>
-    <div class="note"><strong>Allgemeine Information, keine Rechtsberatung.</strong> Diese Seite beschreibt einen geplanten Baustein und fasst öffentlich zugängliche Quellen zusammen. Gesetzestexte haben wir nicht im Wortlaut geprüft; vor einem Einsatz klären wir die rechtlichen Fragen im Einzelfall. Zuletzt geprüft am {{geprueft}}.</div>
+    <div class="note"><strong>Allgemeine Information, keine Rechtsberatung.</strong> Diese Seite beschreibt einen geplanten Ablauf und fasst öffentlich zugängliche Quellen zusammen. Gesetzestexte haben wir nicht im Wortlaut geprüft; vor einem Einsatz klären wir die rechtlichen Fragen im Einzelfall. Zuletzt geprüft am {{geprueft}}.</div>
     <ul class="quellen">
 {{quellen}}
     </ul>
@@ -104,13 +104,13 @@
   <div class="contact-grid">
     <div class="r">
       <span class="s-label">{{status_badge}}</span>
-      <h2>Interesse an diesem Baustein?</h2>
+      <h2>Interesse an diesem Ablauf?</h2>
       <p class="s-lead">Hinterlassen Sie uns Ihre Angaben. Die Anfrage ist unverbindlich.</p>
       <a href="{{branche_url}}{{branche_anker}}" class="back-link">← Zurück zu {{branche}}</a>
     </div>
     <div class="ccard r">
       <form action="{{formular_ziel}}" method="POST">
-        <input type="hidden" name="_subject" value="Bausteinanfrage über meyssens.ch: {{name}} ({{branche}})">
+        <input type="hidden" name="_subject" value="Ablaufanfrage über meyssens.ch: {{name}} ({{branche}})">
         <input type="hidden" name="branche" value="{{branche}}">
         <div class="frow">
           <div class="fgrp"><label class="flabel" for="vorname">Vorname</label><input class="finput" type="text" id="vorname" name="vorname" required></div>
@@ -118,7 +118,7 @@
         </div>
         <div class="fgrp"><label class="flabel" for="organisation">Praxis, Verwaltung, Büro oder Betrieb</label><input class="finput" type="text" id="organisation" name="organisation" required></div>
         <div class="fgrp"><label class="flabel" for="email">E-Mail</label><input class="finput" type="email" id="email" name="email" required></div>
-        <div class="fgrp"><label class="flabel" for="baustein">Baustein</label><input class="finput" type="text" id="baustein" name="baustein" value="{{name}}" readonly></div>
+        <div class="fgrp"><label class="flabel" for="baustein">Ablauf</label><input class="finput" type="text" id="baustein" name="baustein" value="{{name}}" readonly></div>
         <div class="fgrp"><label class="flabel" for="nachricht">Nachricht (optional)</label><textarea class="ftextarea" id="nachricht" name="nachricht" placeholder="Ihre Fragen oder Wünsche..."></textarea></div>
         {{einwilligung}}
         <button type="submit" class="btn-p" id="sbtn" style="width:100%;justify-content:center;border-radius:var(--r-sm)">
@@ -137,7 +137,7 @@
 {{rechtliches}}
 
 {{skripte}}
-<script src="/assets/demos.js?v=2f3c3e7547" defer></script>
+<script src="/assets/demos.js?v=764105c076" defer></script>
 <script>
 {{formular_skript}}</script>
 </body>

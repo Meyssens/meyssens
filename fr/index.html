@@ -5,7 +5,7 @@
 <script>/* Sprachseiten (sprachseiten.py) */window.MS_SPRACHEN={"de": "/", "fr": "/fr/", "it": "/it/", "en": "/en/"};(function(){var c="fr",m=window.MS_SPRACHEN;try{var l=localStorage.getItem("meyssens_lang");if(c==="de"&&l&&l!=="de"&&m[l]){location.replace(m[l]+location.search+location.hash);return}if(c!=="de")localStorage.setItem("meyssens_lang",c)}catch(e){}document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest(".lang-btn");if(!b)return;var z=b.getAttribute("data-lang");if(!m[z])return;e.preventDefault();e.stopImmediatePropagation();try{localStorage.setItem("meyssens_lang",z)}catch(x){}if(z!==c){try{window.umami&&umami.track("sprache-wechseln",{sprache:z})}catch(x){}location.href=m[z]+location.hash}},true)})();</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<script>/* Gespeicherte Sprache FR/IT/EN: Inhalt bis zur Übersetzung verbergen (kein Layoutsprung) und Übersetzungen sofort vorladen */try{var l=localStorage.getItem('meyssens_lang');if(l==='fr'||l==='it'||l==='en'){document.documentElement.classList.add('sprache-laedt');var p=document.createElement('link');p.rel='preload';p.as='script';p.href='/assets/start-sprachen.js?v=e439988947';document.head.appendChild(p)}}catch(e){}</script>
+<script>/* Gespeicherte Sprache FR/IT/EN: Inhalt bis zur Übersetzung verbergen (kein Layoutsprung) und Übersetzungen sofort vorladen */try{var l=localStorage.getItem('meyssens_lang');if(l==='fr'||l==='it'||l==='en'){document.documentElement.classList.add('sprache-laedt');var p=document.createElement('link');p.rel='preload';p.as='script';p.href='/assets/start-sprachen.js?v=53f19407fe';document.head.appendChild(p)}}catch(e){}</script>
 <title>Solutions numériques pour communes et entreprises, Suisse</title>
 <meta name="description" content="Plateforme de participation pour les communes, automatisation des tâches répétitives pour les entreprises. D'un seul interlocuteur.">
 <meta property="og:title" content="Solutions numériques pour communes et entreprises, Suisse">
@@ -45,7 +45,7 @@
 <link rel="preload" href="/assets/schriften/inter-latin.woff2" as="font" type="font/woff2" crossorigin="">
 <link rel="stylesheet" href="/assets/site.css?v=1879708b63">
 <!-- head:ende -->
-<link rel="stylesheet" href="/assets/stil.css?v=c66665023b">
+<link rel="stylesheet" href="/assets/stil.css?v=31d11ddee9">
 <link rel="stylesheet" href="/assets/ablaeufe.css?v=d22c8253de">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://meyssens.ch/#org", "name": "Meyssens", "url": "https://meyssens.ch/", "logo": "https://meyssens.ch/logo.png", "email": "info@meyssens.ch", "address": {"@type": "PostalAddress", "addressLocality": "Gelterkinden", "addressRegion": "BL", "addressCountry": "CH"}}, {"@type": "WebSite", "@id": "https://meyssens.ch/#website", "name": "Meyssens", "url": "https://meyssens.ch/", "inLanguage": "de-CH", "publisher": {"@id": "https://meyssens.ch/#org"}}, {"@type": "WebPage", "@id": "https://meyssens.ch/fr/", "url": "https://meyssens.ch/fr/", "name": "Solutions numériques pour communes et entreprises, Suisse", "inLanguage": "fr-CH", "isPartOf": {"@id": "https://meyssens.ch/#website"}, "translationOfWork": {"@id": "https://meyssens.ch/"}}]}</script>
 <!-- statistik --><script src="/assets/statistik.js?v=f8d27d9a91" defer=""></script><script defer="" src="https://stats.meyssens.ch/script.js" data-website-id="e69aec4e-b2ad-44fa-8d90-60411696ad18" data-domains="meyssens.ch" data-do-not-track="true"></script><!-- /statistik -->
@@ -106,7 +106,7 @@
 </section>
 <section id="angebot" class="st-angebot" aria-label="Angebot">
 <!-- auto:kurz-angebot:start -->
-<p class="st-angebot-intro" data-i18n="ka.angebot">Les communes obtiennent une plateforme de participation citoyenne numérique, les entreprises des modules qui préparent le travail de bureau répétitif sous forme de brouillons. Ce qui quitte l'entreprise, c'est vous qui le validez.</p>
+<p class="st-angebot-intro" data-i18n="ka.angebot">Les communes obtiennent une plateforme de participation citoyenne numérique, les entreprises des forfaits qui préparent le travail de bureau répétitif sous forme de brouillons. Ce qui quitte l'entreprise, c'est vous qui le validez.</p>
 <!-- auto:kurz-angebot:ende -->
 <div class="st-karten" id="karten">
 <article class="st-karte r" id="fuer-gemeinden">
@@ -144,7 +144,7 @@
 </div>
 </div>
 <a href="/unternehmen/#ueberblick" class="btn-p"><span data-i18n="s.u.knopf">Voir des exemples</span> <svg width="14" height="14" viewbox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></a>
-<a href="/automatisierung/#pakete" class="st-mehr" data-i18n="s.u.pakete">Modules avec prix mensuels</a>
+<a href="/automatisierung/#pakete" class="st-mehr" data-i18n="s.u.pakete">Forfaits avec prix mensuels</a>
 <a href="/unternehmen/" class="st-mehr" data-i18n="s.u.mehr">Tout pour les entreprises</a>
 </article>
 </div>
@@ -213,8 +213,8 @@
 </li>
 <li class="sx-schritt" data-sx-nr="2">
 <span class="sx-nr" aria-hidden="true">2</span>
-<h3><span data-i18n="sx.s2">Choisir les modules</span></h3>
-<p class="sx-text" data-i18n="sx.t2">Vous composez les modules en abonnement mensuel et voyez le total mensuel.</p>
+<h3><span data-i18n="sx.s2">Choisir les forfaits</span></h3>
+<p class="sx-text" data-i18n="sx.t2">Vous composez les forfaits en abonnement mensuel et voyez le total mensuel.</p>
 <figure class="sx-bild sx-bild2">
 <div class="sx-dok">
 <p class="sx-dok-kopf"><span class="sx-dok-ic"><svg width="15" height="15" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h10M4 12h10M4 18h10"></path><path d="m16 5.5 1.5 1.5 3-3M16 11.5l1.5 1.5 3-3"></path></svg></span><b data-i18n="sx.k_kopf">Configurateur</b></p>
@@ -1016,7 +1016,7 @@
 </section>
 <!-- auto:kurz:start -->
 <div class="kurzantwort kurz-unten" id="kurz-gesagt">
-<p class="ka-text"><span data-i18n="ka.text">Meyssens propose aux communes une plateforme de participation citoyenne numérique en abonnement annuel selon le nombre d'habitants, et aux entreprises des modules en abonnement mensuel qui préparent le travail de bureau répétitif sous forme de brouillons, par exemple les rappels de paiement, les demandes, l'entretien et le service ou l'assistant e-mail. Ce qui quitte l'entreprise, c'est vous qui le validez.</span> <span data-i18n="ka.preis">Communes dès CHF 1'900 par an selon le nombre d'habitants, résiliable pour la fin de l'année de facturation en cours ; entreprises dès CHF 79 par mois et par module, résiliable chaque mois. Sans frais de mise en place.</span></p>
+<p class="ka-text"><span data-i18n="ka.text">Meyssens propose aux communes une plateforme de participation citoyenne numérique en abonnement annuel selon le nombre d'habitants, et aux entreprises des forfaits en abonnement mensuel qui préparent le travail de bureau répétitif sous forme de brouillons, par exemple les rappels de paiement, les demandes, l'entretien et le service ou l'assistant e-mail. Ce qui quitte l'entreprise, c'est vous qui le validez.</span> <span data-i18n="ka.preis">Communes dès CHF 1'900 par an selon le nombre d'habitants, résiliable pour la fin de l'année de facturation en cours ; entreprises dès CHF 79 par mois et par forfait, résiliable chaque mois. Sans frais de mise en place.</span></p>
 <p class="ka-stand"><span data-i18n="ka.stand.label">Dernière mise à jour le</span> <time datetime="2026-12-09">09.12.2026</time></p>
 </div>
 <!-- auto:kurz:ende -->
@@ -1103,7 +1103,7 @@ document.addEventListener('keydown', function(e){
 </script>
 <!-- skripte:ende -->
 <script src="/assets/ablaeufe.js?v=8ec9a0312a" defer=""></script>
-<script src="/assets/demos.js?v=2f3c3e7547" defer=""></script>
+<script src="/assets/demos.js?v=764105c076" defer=""></script>
 <script>
 // Sprachwahl der Startseite: Übersetzungen (FR/IT/EN) erst laden, wenn eine andere Sprache gewählt ist oder war
 (function(){
@@ -1114,7 +1114,7 @@ document.addEventListener('keydown', function(e){
     if(!warten){
       warten = [];
       var s = document.createElement('script');
-      s.src = '/assets/start-sprachen.js?v=e439988947';
+      s.src = '/assets/start-sprachen.js?v=53f19407fe';
       s.onload = function(){ warten.forEach(function(f){ f(); }); };
       s.onerror = fertigGeladen;
       document.head.appendChild(s);

@@ -58,7 +58,7 @@
         "antwort": "Für diese Branche passt das Paket «Mahnwesen». Preis und Laufzeit stehen oben unter «Ihre Angebote». Persönliches Nachfassen statt nur Automatik: Jede Erinnerung und Mahnung liegt als Entwurf vor, Sie passen sie bei Bedarf an und geben sie frei. Alle Monatspreise stehen auf der Seite Preise."
       },
       {
-        "frage": "Mit welchen Bausteinen fangen wir am besten an?",
+        "frage": "Mit welchen Abläufen fangen wir am besten an?",
         "antwort": "Wir empfehlen den Leistungsverzeichnis-Import, die Materialbestellung und das Subunternehmer-Dossier, weil die ersten beiden ohne Personendaten arbeiten. Das Dossier hilft bei der dokumentierten Sorgfalt, die die Solidarhaftung für Subunternehmer verlangt."
       }
     ],
@@ -77,9 +77,9 @@
       "maengelliste-bau"
     ],
     "automatisierungen": {
-      "intro": "Seit dem 1. Januar 2026 gilt für Werkverträge über Bauten eine Mängelrügefrist von mindestens 60 Tagen; für Verträge, die vorher abgeschlossen wurden, bleibt grundsätzlich das bisherige Recht. Dazu kommen Rapporte, Regie, Bestellungen und die Solidarhaftung für Subunternehmer. Wir haben zehn Bausteine geplant und beginnen mit denen, die ohne sensible Daten auskommen.",
-      "start": "Startempfehlung, Einschätzung: zuerst Baustein 4 (Leistungsverzeichnis-Import), 5 (Materialbestellung) und 7 (Subunternehmer-Dossier). 4 und 5 arbeiten ohne Personendaten. 7 hat einen belegten Nutzen, weil die Solidarhaftung eine dokumentierte Sorgfalt verlangt (SECO). Die Bausteine 1 und 2 rund um Rapporte und Stunden kommen später: Sie betreffen Personendaten, und die Regeln des Landesmantelvertrags sind am Vertragstext zu prüfen.",
-      "ketten_intro": "Die Ketten zeigen, wo ein Baustein vorbereitet und wo ein Mensch entscheidet. Bausteine mit eigener Seite sind verlinkt, die übrigen führen zu ihrer Karte oben.",
+      "intro": "Seit dem 1. Januar 2026 gilt für Werkverträge über Bauten eine Mängelrügefrist von mindestens 60 Tagen; für Verträge, die vorher abgeschlossen wurden, bleibt grundsätzlich das bisherige Recht. Dazu kommen Rapporte, Regie, Bestellungen und die Solidarhaftung für Subunternehmer. Wir haben zehn Abläufe geplant und beginnen mit denen, die ohne sensible Daten auskommen.",
+      "start": "Startempfehlung, Einschätzung: zuerst Ablauf 4 (Leistungsverzeichnis-Import), 5 (Materialbestellung) und 7 (Subunternehmer-Dossier). 4 und 5 arbeiten ohne Personendaten. 7 hat einen belegten Nutzen, weil die Solidarhaftung eine dokumentierte Sorgfalt verlangt (SECO). Die Abläufe 1 und 2 rund um Rapporte und Stunden kommen später: Sie betreffen Personendaten, und die Regeln des Landesmantelvertrags sind am Vertragstext zu prüfen.",
+      "ketten_intro": "Die Ketten zeigen, wo ein Ablauf vorbereitet und wo ein Mensch entscheidet. Abläufe mit eigener Seite sind verlinkt, die übrigen führen zu ihrer Karte oben.",
       "geprueft": "2026-10-28",
       "ratgeber": "maengelruege-abnahme-2026",
       "liste": [
@@ -280,7 +280,7 @@
               "titel": "Abweichung melden",
               "art": "baustein",
               "seite": null,
-              "beispiel": "Der Baustein meldet, dass weniger geliefert als bestellt wurde.",
+              "beispiel": "Der Ablauf meldet, dass weniger geliefert als bestellt wurde.",
               "karte": 6
             },
             {
@@ -296,7 +296,7 @@
         {
           "titel": "Abnahme bis Fristenende",
           "betrieb": "Betrieb",
-          "text": "Nach der Abnahme laufen mehrere Fristen. Die Kette zeigt, wo der Baustein rechnet und wo Menschen entscheiden.",
+          "text": "Nach der Abnahme laufen mehrere Fristen. Die Kette zeigt, wo der Ablauf rechnet und wo Menschen entscheiden.",
           "schritte": [
             {
               "titel": "Abnahmetermin",
@@ -402,7 +402,7 @@
       },
       {
         "frage": "Kann ich meine Offerten weiter in Excel schreiben?",
-        "antwort": "Ja, das bleibt Ihre Entscheidung. Der Baustein «Offert-Entwurf aus der Kundenanfrage» ist geplant und soll Positionen und Textbausteine aus Ihren eigenen früheren Offerten vorschlagen; Preise, Umfang und Versand bestimmt der Betrieb. Ob die Vorlagen in Excel, Word oder einer Branchensoftware liegen und wie sie eingelesen werden, klären wir im Einzelfall. Interessierte Betriebe können sich über das Anfrageformular melden."
+        "antwort": "Ja, das bleibt Ihre Entscheidung. Der Ablauf «Offert-Entwurf aus der Kundenanfrage» ist geplant und soll Positionen und Textbausteine aus Ihren eigenen früheren Offerten vorschlagen; Preise, Umfang und Versand bestimmt der Betrieb. Ob die Vorlagen in Excel, Word oder einer Branchensoftware liegen und wie sie eingelesen werden, klären wir im Einzelfall. Interessierte Betriebe können sich über das Anfrageformular melden."
       },
       {
         "frage": "Was kostet die Automatisierung für einen Elektrobetrieb?",
@@ -428,9 +428,9 @@
       "zeitabgleich-rapporte-handwerk"
     ],
     "automatisierungen": {
-      "intro": "Im Elektro-Handwerk hängen viele Abläufe an Rapporten, Sicherheitsnachweisen und Kontrollterminen. Die Kontrollperioden legt die Verordnung über elektrische Niederspannungsinstallationen (NIV) fest, verantwortlich für die Fristen bleibt die Eigentümerschaft. Wir haben zehn Bausteine geplant und beginnen mit einer Fälligkeitsliste, bei der nichts automatisch versendet wird.",
-      "start": "Startempfehlung, Einschätzung: zuerst Baustein 4 (Fälligkeitsliste), dann 5 (Materialliste) und 9 (Zeitabgleich). Die Fälligkeitsliste beruht auf belegten Fristen und hat wenig Aufwand, die Materialliste arbeitet ohne Personendaten, und der Zeitabgleich bezieht sich auf die gesetzliche Pflicht zur Arbeitszeiterfassung, braucht aber eine bestehende Zeiterfassung. Rapport-Erfassung (2) und Entwurf des Sicherheitsnachweises (3) folgen mit den ersten Betrieben und nach rechtlicher Klärung der Unterschrift.",
-      "ketten_intro": "Die Ketten zeigen, wo ein Baustein vorbereitet und wo ein Mensch entscheidet. Bausteine mit eigener Seite sind verlinkt, die übrigen führen zu ihrer Karte oben.",
+      "intro": "Im Elektro-Handwerk hängen viele Abläufe an Rapporten, Sicherheitsnachweisen und Kontrollterminen. Die Kontrollperioden legt die Verordnung über elektrische Niederspannungsinstallationen (NIV) fest, verantwortlich für die Fristen bleibt die Eigentümerschaft. Wir haben zehn Abläufe geplant und beginnen mit einer Fälligkeitsliste, bei der nichts automatisch versendet wird.",
+      "start": "Startempfehlung, Einschätzung: zuerst Ablauf 4 (Fälligkeitsliste), dann 5 (Materialliste) und 9 (Zeitabgleich). Die Fälligkeitsliste beruht auf belegten Fristen und hat wenig Aufwand, die Materialliste arbeitet ohne Personendaten, und der Zeitabgleich bezieht sich auf die gesetzliche Pflicht zur Arbeitszeiterfassung, braucht aber eine bestehende Zeiterfassung. Rapport-Erfassung (2) und Entwurf des Sicherheitsnachweises (3) folgen mit den ersten Betrieben und nach rechtlicher Klärung der Unterschrift.",
+      "ketten_intro": "Die Ketten zeigen, wo ein Ablauf vorbereitet und wo ein Mensch entscheidet. Abläufe mit eigener Seite sind verlinkt, die übrigen führen zu ihrer Karte oben.",
       "geprueft": "2026-10-28",
       "ratgeber": "sicherheitsnachweis-periodische-kontrolle",
       "liste": [
@@ -554,7 +554,7 @@
               "titel": "Offert-Entwurf",
               "art": "baustein",
               "seite": null,
-              "beispiel": "Aus früheren Offerten schlägt der Baustein Positionen und Textbausteine vor.",
+              "beispiel": "Aus früheren Offerten schlägt der Ablauf Positionen und Textbausteine vor.",
               "karte": 1
             },
             {
@@ -620,7 +620,7 @@
               "seite": null,
               "beispiel": "Die kontrollierende Person trägt die Messwerte ein, bestätigt die Mängelfreiheit und unterschreibt.",
               "karte": 3,
-              "hinweis": "Der Baustein erklärt nie «mängelfrei»."
+              "hinweis": "Der Ablauf erklärt nie «mängelfrei»."
             },
             {
               "titel": "In die Fälligkeitsliste",
@@ -778,8 +778,8 @@
         "antwort": "Für diese Branche passt das Paket «Anfragen». Preis und Laufzeit stehen oben unter «Ihre Angebote». Alle Monatspreise stehen auf der Seite Preise."
       },
       {
-        "frage": "Brauchen die Bausteine Zugriff auf die Krankengeschichte?",
-        "antwort": "Die empfohlenen Startbausteine nicht: Die Online-Terminanfrage erfasst Terminwunsch und Dringlichkeit ohne medizinische Details, Dienstplan und Material betreffen kaum Patientendaten. Der Mahnentwurf arbeitet mit Rechnungsdaten ohne Angaben zur Behandlung und ist erst zu empfehlen, wenn die Rechtslage zum Berufsgeheimnis geklärt ist."
+        "frage": "Brauchen die Abläufe Zugriff auf die Krankengeschichte?",
+        "antwort": "Die empfohlenen ersten Abläufe nicht: Die Online-Terminanfrage erfasst Terminwunsch und Dringlichkeit ohne medizinische Details, Dienstplan und Material betreffen kaum Patientendaten. Der Mahnentwurf arbeitet mit Rechnungsdaten ohne Angaben zur Behandlung und ist erst zu empfehlen, wenn die Rechtslage zum Berufsgeheimnis geklärt ist."
       }
     ],
     "produkte": [
@@ -796,9 +796,9 @@
       "dienstplan-material-arztpraxis"
     ],
     "automatisierungen": {
-      "intro": "In einer Arztpraxis berührt fast jeder Ablauf Gesundheitsdaten, und das Berufsgeheimnis gilt auch für die Hilfspersonen der Ärztin oder des Arztes. Seit dem 1. Januar 2026 wird nach TARDOC und ambulanten Pauschalen abgerechnet. Wir haben zehn Bausteine geplant und beginnen mit denen, die keine Krankengeschichte brauchen.",
-      "start": "Startempfehlung, Einschätzung: zuerst Baustein 7 (Terminanfrage), 10 (Dienstplan und Material) und 6 (Mahnentwurf). Die Terminanfrage braucht keine Anbindung an die Krankengeschichte, Dienstplan und Material betreffen kaum Patientendaten. Der Mahnentwurf arbeitet mit Rechnungsdaten und ist der heikelste der drei: erst zu empfehlen, wenn die Rechtslage zu Dritten unter dem Berufsgeheimnis geklärt ist. Die Bausteine 4 und 5 sind wegen des Tarifwechsels interessant, brauchen aber Leistungsdaten und folgen in einer zweiten Stufe.",
-      "ketten_intro": "Die Ketten zeigen, wo ein Baustein vorbereitet und wo ein Mensch entscheidet. Bausteine mit eigener Seite sind verlinkt, die übrigen führen zu ihrer Karte oben.",
+      "intro": "In einer Arztpraxis berührt fast jeder Ablauf Gesundheitsdaten, und das Berufsgeheimnis gilt auch für die Hilfspersonen der Ärztin oder des Arztes. Seit dem 1. Januar 2026 wird nach TARDOC und ambulanten Pauschalen abgerechnet. Wir haben zehn Abläufe geplant und beginnen mit denen, die keine Krankengeschichte brauchen.",
+      "start": "Startempfehlung, Einschätzung: zuerst Ablauf 7 (Terminanfrage), 10 (Dienstplan und Material) und 6 (Mahnentwurf). Die Terminanfrage braucht keine Anbindung an die Krankengeschichte, Dienstplan und Material betreffen kaum Patientendaten. Der Mahnentwurf arbeitet mit Rechnungsdaten und ist der heikelste der drei: erst zu empfehlen, wenn die Rechtslage zu Dritten unter dem Berufsgeheimnis geklärt ist. Die Abläufe 4 und 5 sind wegen des Tarifwechsels interessant, brauchen aber Leistungsdaten und folgen in einer zweiten Stufe.",
+      "ketten_intro": "Die Ketten zeigen, wo ein Ablauf vorbereitet und wo ein Mensch entscheidet. Abläufe mit eigener Seite sind verlinkt, die übrigen führen zu ihrer Karte oben.",
       "geprueft": "2026-10-28",
       "ratgeber": "patientenformular-datenschutz",
       "liste": [
@@ -975,7 +975,7 @@
               "titel": "Plausibilitätsprüfung",
               "art": "baustein",
               "seite": null,
-              "beispiel": "Der Baustein markiert eine Behandlung, in der TARDOC-Positionen und eine Pauschale gemischt sind.",
+              "beispiel": "Der Ablauf markiert eine Behandlung, in der TARDOC-Positionen und eine Pauschale gemischt sind.",
               "karte": 4
             },
             {
@@ -1043,7 +1043,7 @@
               "titel": "Vollständigkeit prüfen",
               "art": "baustein",
               "seite": null,
-              "beispiel": "Der Baustein zeigt, welche Angaben oder Einwilligungen noch fehlen.",
+              "beispiel": "Der Ablauf zeigt, welche Angaben oder Einwilligungen noch fehlen.",
               "karte": 8
             },
             {
@@ -1057,7 +1057,7 @@
               "titel": "Fälligkeit erkennen",
               "art": "baustein",
               "seite": null,
-              "beispiel": "Ein Jahr später erkennt der Baustein, dass eine Kontrolle fällig ist.",
+              "beispiel": "Ein Jahr später erkennt der Ablauf, dass eine Kontrolle fällig ist.",
               "karte": 9
             },
             {
@@ -1125,7 +1125,7 @@
       },
       {
         "frage": "Sehen wir, wer den Newsletter erhält?",
-        "antwort": "Vorgesehen ist, dass sich Empfängerinnen und Empfänger über einen Bestätigungslink anmelden und Sie jederzeit sehen, wer den Newsletter erhält. Der Newsletter gehört zu den Bausteinen Anfragen sowie Wartung und Service."
+        "antwort": "Vorgesehen ist, dass sich Empfängerinnen und Empfänger über einen Bestätigungslink anmelden und Sie jederzeit sehen, wer den Newsletter erhält. Der Newsletter gehört zu den Abläufen Anfragen sowie Wartung und Service."
       },
       {
         "frage": "Was kostet die Automatisierung für ein Treuhandbüro?",
@@ -1151,9 +1151,9 @@
       "aufbewahrungsregister-treuhand"
     ],
     "automatisierungen": {
-      "intro": "Treuhandbüros arbeiten mit Fristen, die je Kanton verschieden sind, und mit Finanz- und Personendaten ihrer Mandantinnen und Mandanten. Wir haben zehn Bausteine geplant. Drei davon empfehlen wir zuerst, weil sie mit wenigen Angaben auskommen: den Fristenkalender, die Unterlagen-Erinnerung und das Register für Aufbewahrungsfristen.",
-      "start": "Startempfehlung, Einschätzung: zuerst die Bausteine 1, 3 und 10. Baustein 1 braucht nur Mandat, Kanton und Mandatsart, Baustein 10 nur Metadaten, und bei Baustein 3 geht kein Entwurf automatisch hinaus. Für Büros mit Mandaten im Kanton Basel-Landschaft passt Baustein 2 dazu. Die Bausteine 4, 5 und 9 erst nach einer Datenschutzprüfung zu Auftragsbearbeitung, Speicherort und Zugriffen.",
-      "ketten_intro": "Die Ketten zeigen, wo ein Baustein vorbereitet und wo ein Mensch entscheidet. Bausteine mit eigener Seite sind verlinkt, die übrigen führen zu ihrer Karte oben.",
+      "intro": "Treuhandbüros arbeiten mit Fristen, die je Kanton verschieden sind, und mit Finanz- und Personendaten ihrer Mandantinnen und Mandanten. Wir haben zehn Abläufe geplant. Drei davon empfehlen wir zuerst, weil sie mit wenigen Angaben auskommen: den Fristenkalender, die Unterlagen-Erinnerung und das Register für Aufbewahrungsfristen.",
+      "start": "Startempfehlung, Einschätzung: zuerst die Abläufe 1, 3 und 10. Ablauf 1 braucht nur Mandat, Kanton und Mandatsart, Ablauf 10 nur Metadaten, und bei Ablauf 3 geht kein Entwurf automatisch hinaus. Für Büros mit Mandaten im Kanton Basel-Landschaft passt Ablauf 2 dazu. Die Abläufe 4, 5 und 9 erst nach einer Datenschutzprüfung zu Auftragsbearbeitung, Speicherort und Zugriffen.",
+      "ketten_intro": "Die Ketten zeigen, wo ein Ablauf vorbereitet und wo ein Mensch entscheidet. Abläufe mit eigener Seite sind verlinkt, die übrigen führen zu ihrer Karte oben.",
       "geprueft": "2026-10-28",
       "ratgeber": "aufbewahrungsfristen-buchhaltung",
       "liste": [
@@ -1194,7 +1194,7 @@
           "name": "Belegeingang sortieren und ablegen",
           "heute": "Belege kommen per E-Mail, Post und Foto und werden von Hand umbenannt und abgelegt.",
           "auto": "Schlägt Mandat, Periode und Dateinamen vor, erkennt Duplikate und legt Kopien in die Ordnerstruktur; das Original bleibt unverändert.",
-          "mensch": "Das Büro bestätigt alles, was der Baustein nicht eindeutig zuordnen kann.",
+          "mensch": "Das Büro bestätigt alles, was der Ablauf nicht eindeutig zuordnen kann.",
           "daten": "Finanz- und Personendaten, bei Lohn- oder Gesundheitsbelegen besonders schützenswerte Daten.",
           "aufwand": "mittel",
           "offen": "welche Archivlösung die Anforderungen der Geschäftsbücherverordnung erfüllt, und eine Datenschutzprüfung vor dem Einsatz."
@@ -1253,7 +1253,7 @@
           "name": "Register für Aufbewahrungs- und Löschfristen",
           "heute": "Wann ein Dossier gelöscht werden darf, steht selten irgendwo geschrieben.",
           "auto": "Führt pro Dossier Geschäftsjahr und Ablaufdatum, in der Regel zehn Jahre, für bestimmte MWST-Unterlagen zu Immobilien 20 Jahre, und listet fällige Dossiers.",
-          "mensch": "Das Büro entscheidet über Löschung oder längere Aufbewahrung; der Baustein löscht nie selbst.",
+          "mensch": "Das Büro entscheidet über Löschung oder längere Aufbewahrung; der Ablauf löscht nie selbst.",
           "daten": "Nur Metadaten: Dossier, Mandat, Geschäftsjahr, Frist.",
           "aufwand": "klein",
           "seite": "aufbewahrungsregister-treuhand",
@@ -1313,7 +1313,7 @@
         {
           "titel": "MWST-Quartal",
           "betrieb": "Büro",
-          "text": "Vom Quartalsende bis zur eingereichten Abrechnung: Die Bausteine sammeln und prüfen, das Büro klärt und reicht ein.",
+          "text": "Vom Quartalsende bis zur eingereichten Abrechnung: Die Abläufe sammeln und prüfen, das Büro klärt und reicht ein.",
           "schritte": [
             {
               "titel": "Belege ablegen",
@@ -2057,7 +2057,7 @@
       },
       {
         "frage": "Wer stellt das Gesuch um Kostengutsprache?",
-        "antwort": "Die verordnende Ärztin oder der verordnende Arzt. Offene Kostengutsprachen fasst der Baustein Anfragen als Entwurf zur Freigabe nach; die Fristen überwachen Sie selbst."
+        "antwort": "Die verordnende Ärztin oder der verordnende Arzt. Offene Kostengutsprachen fasst der Ablauf Anfragen als Entwurf zur Freigabe nach; die Fristen überwachen Sie selbst."
       },
       {
         "frage": "Was kostet die Automatisierung für eine Physiotherapiepraxis?",

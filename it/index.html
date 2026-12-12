@@ -5,7 +5,7 @@
 <script>/* Sprachseiten (sprachseiten.py) */window.MS_SPRACHEN={"de": "/", "fr": "/fr/", "it": "/it/", "en": "/en/"};(function(){var c="it",m=window.MS_SPRACHEN;try{var l=localStorage.getItem("meyssens_lang");if(c==="de"&&l&&l!=="de"&&m[l]){location.replace(m[l]+location.search+location.hash);return}if(c!=="de")localStorage.setItem("meyssens_lang",c)}catch(e){}document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest(".lang-btn");if(!b)return;var z=b.getAttribute("data-lang");if(!m[z])return;e.preventDefault();e.stopImmediatePropagation();try{localStorage.setItem("meyssens_lang",z)}catch(x){}if(z!==c){try{window.umami&&umami.track("sprache-wechseln",{sprache:z})}catch(x){}location.href=m[z]+location.hash}},true)})();</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<script>/* Gespeicherte Sprache FR/IT/EN: Inhalt bis zur Übersetzung verbergen (kein Layoutsprung) und Übersetzungen sofort vorladen */try{var l=localStorage.getItem('meyssens_lang');if(l==='fr'||l==='it'||l==='en'){document.documentElement.classList.add('sprache-laedt');var p=document.createElement('link');p.rel='preload';p.as='script';p.href='/assets/start-sprachen.js?v=e439988947';document.head.appendChild(p)}}catch(e){}</script>
+<script>/* Gespeicherte Sprache FR/IT/EN: Inhalt bis zur Übersetzung verbergen (kein Layoutsprung) und Übersetzungen sofort vorladen */try{var l=localStorage.getItem('meyssens_lang');if(l==='fr'||l==='it'||l==='en'){document.documentElement.classList.add('sprache-laedt');var p=document.createElement('link');p.rel='preload';p.as='script';p.href='/assets/start-sprachen.js?v=53f19407fe';document.head.appendChild(p)}}catch(e){}</script>
 <title>Soluzioni digitali per comuni e aziende in Svizzera</title>
 <meta name="description" content="Piattaforma di partecipazione per i comuni, automazione del lavoro di routine per le aziende. Un unico interlocutore.">
 <meta property="og:title" content="Soluzioni digitali per comuni e aziende in Svizzera">
@@ -45,7 +45,7 @@
 <link rel="preload" href="/assets/schriften/inter-latin.woff2" as="font" type="font/woff2" crossorigin="">
 <link rel="stylesheet" href="/assets/site.css?v=1879708b63">
 <!-- head:ende -->
-<link rel="stylesheet" href="/assets/stil.css?v=c66665023b">
+<link rel="stylesheet" href="/assets/stil.css?v=31d11ddee9">
 <link rel="stylesheet" href="/assets/ablaeufe.css?v=d22c8253de">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://meyssens.ch/#org", "name": "Meyssens", "url": "https://meyssens.ch/", "logo": "https://meyssens.ch/logo.png", "email": "info@meyssens.ch", "address": {"@type": "PostalAddress", "addressLocality": "Gelterkinden", "addressRegion": "BL", "addressCountry": "CH"}}, {"@type": "WebSite", "@id": "https://meyssens.ch/#website", "name": "Meyssens", "url": "https://meyssens.ch/", "inLanguage": "de-CH", "publisher": {"@id": "https://meyssens.ch/#org"}}, {"@type": "WebPage", "@id": "https://meyssens.ch/it/", "url": "https://meyssens.ch/it/", "name": "Soluzioni digitali per comuni e aziende in Svizzera", "inLanguage": "it-CH", "isPartOf": {"@id": "https://meyssens.ch/#website"}, "translationOfWork": {"@id": "https://meyssens.ch/"}}]}</script>
 <!-- statistik --><script src="/assets/statistik.js?v=f8d27d9a91" defer=""></script><script defer="" src="https://stats.meyssens.ch/script.js" data-website-id="e69aec4e-b2ad-44fa-8d90-60411696ad18" data-domains="meyssens.ch" data-do-not-track="true"></script><!-- /statistik -->
@@ -106,7 +106,7 @@
 </section>
 <section id="angebot" class="st-angebot" aria-label="Angebot">
 <!-- auto:kurz-angebot:start -->
-<p class="st-angebot-intro" data-i18n="ka.angebot">I comuni ricevono una piattaforma di partecipazione digitale, le aziende moduli che preparano come bozza il lavoro d'ufficio ricorrente. Ciò che lascia l'azienda lo approva Lei.</p>
+<p class="st-angebot-intro" data-i18n="ka.angebot">I comuni ricevono una piattaforma di partecipazione digitale, le aziende pacchetti che preparano come bozza il lavoro d'ufficio ricorrente. Ciò che lascia l'azienda lo approva Lei.</p>
 <!-- auto:kurz-angebot:ende -->
 <div class="st-karten" id="karten">
 <article class="st-karte r" id="fuer-gemeinden">
@@ -144,7 +144,7 @@
 </div>
 </div>
 <a href="/unternehmen/#ueberblick" class="btn-p"><span data-i18n="s.u.knopf">Vedere gli esempi</span> <svg width="14" height="14" viewbox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></a>
-<a href="/automatisierung/#pakete" class="st-mehr" data-i18n="s.u.pakete">Moduli con prezzi mensili</a>
+<a href="/automatisierung/#pakete" class="st-mehr" data-i18n="s.u.pakete">Pacchetti con prezzi mensili</a>
 <a href="/unternehmen/" class="st-mehr" data-i18n="s.u.mehr">Tutto per le aziende</a>
 </article>
 </div>
@@ -213,8 +213,8 @@
 </li>
 <li class="sx-schritt" data-sx-nr="2">
 <span class="sx-nr" aria-hidden="true">2</span>
-<h3><span data-i18n="sx.s2">Scegliere i moduli</span></h3>
-<p class="sx-text" data-i18n="sx.t2">Componete i moduli in abbonamento mensile e vedete il totale mensile.</p>
+<h3><span data-i18n="sx.s2">Scegliere i pacchetti</span></h3>
+<p class="sx-text" data-i18n="sx.t2">Componete i pacchetti in abbonamento mensile e vedete il totale mensile.</p>
 <figure class="sx-bild sx-bild2">
 <div class="sx-dok">
 <p class="sx-dok-kopf"><span class="sx-dok-ic"><svg width="15" height="15" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h10M4 12h10M4 18h10"></path><path d="m16 5.5 1.5 1.5 3-3M16 11.5l1.5 1.5 3-3"></path></svg></span><b data-i18n="sx.k_kopf">Configuratore</b></p>
@@ -1016,7 +1016,7 @@
 </section>
 <!-- auto:kurz:start -->
 <div class="kurzantwort kurz-unten" id="kurz-gesagt">
-<p class="ka-text"><span data-i18n="ka.text">Meyssens offre ai comuni una piattaforma di partecipazione digitale in abbonamento annuale secondo il numero di abitanti e alle aziende moduli in abbonamento mensile che preparano come bozza il lavoro d'ufficio ricorrente, per esempio solleciti, richieste, manutenzione e assistenza o l'assistente e-mail. Ciò che lascia l'azienda lo approva Lei.</span> <span data-i18n="ka.preis">Comuni da CHF 1'900 all'anno secondo il numero di abitanti, disdicibile alla fine dell'anno di fatturazione in corso; aziende da CHF 79 al mese per modulo, disdicibile ogni mese. Senza costi di configurazione.</span></p>
+<p class="ka-text"><span data-i18n="ka.text">Meyssens offre ai comuni una piattaforma di partecipazione digitale in abbonamento annuale secondo il numero di abitanti e alle aziende pacchetti in abbonamento mensile che preparano come bozza il lavoro d'ufficio ricorrente, per esempio solleciti, richieste, manutenzione e assistenza o l'assistente e-mail. Ciò che lascia l'azienda lo approva Lei.</span> <span data-i18n="ka.preis">Comuni da CHF 1'900 all'anno secondo il numero di abitanti, disdicibile alla fine dell'anno di fatturazione in corso; aziende da CHF 79 al mese per pacchetto, disdicibile ogni mese. Senza costi di configurazione.</span></p>
 <p class="ka-stand"><span data-i18n="ka.stand.label">Ultimo aggiornamento il</span> <time datetime="2026-12-09">09.12.2026</time></p>
 </div>
 <!-- auto:kurz:ende -->
@@ -1103,7 +1103,7 @@ document.addEventListener('keydown', function(e){
 </script>
 <!-- skripte:ende -->
 <script src="/assets/ablaeufe.js?v=8ec9a0312a" defer=""></script>
-<script src="/assets/demos.js?v=2f3c3e7547" defer=""></script>
+<script src="/assets/demos.js?v=764105c076" defer=""></script>
 <script>
 // Sprachwahl der Startseite: Übersetzungen (FR/IT/EN) erst laden, wenn eine andere Sprache gewählt ist oder war
 (function(){
@@ -1114,7 +1114,7 @@ document.addEventListener('keydown', function(e){
     if(!warten){
       warten = [];
       var s = document.createElement('script');
-      s.src = '/assets/start-sprachen.js?v=e439988947';
+      s.src = '/assets/start-sprachen.js?v=53f19407fe';
       s.onload = function(){ warten.forEach(function(f){ f(); }); };
       s.onerror = fertigGeladen;
       document.head.appendChild(s);

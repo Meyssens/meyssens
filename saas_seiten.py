@@ -49,7 +49,7 @@ HILFE = [
          "Abmelden können Sie sich jederzeit im Konto."]),
       ("Rollen im Konto", {"liste": [
          "Inhaberin oder Inhaber: darf bezahlen, kündigen und Daten exportieren.",
-         "Mitarbeit: arbeitet mit den Bausteinen, darf aber nicht bezahlen, kündigen oder exportieren.",
+         "Mitarbeit: arbeitet mit den Paketen, darf aber nicht bezahlen, kündigen oder exportieren.",
          "Weitere Personen laden Sie per Einladung in Ihr Konto ein."]})]),
     ("zahlung", "Zahlung", "Hilfe: Zahlung auf Rechnung mit QR-Zahlteil | Meyssens",
      "Zahlung auf Rechnung mit QR-Zahlteil: erste Rechnung in 10 Tagen, weitere in 30 Tagen; Einrichtung, Erinnerung und Pause. Hilfe lesen.",
@@ -71,8 +71,8 @@ HILFE = [
       ("Monat oder Jahr", [
          "Unternehmen wählen monatliche oder jährliche Zahlung. Bei jährlicher Zahlung bezahlen Sie 12 Monate zum Preis von 10. "
          "Ein Wechsel der Zahlweise gilt ab der nächsten Periode. Gemeinden zahlen immer jährlich. Die Preise stehen unter <a href=\"/preise/\">Preise</a>."]),
-      ("Wann die Bausteine starten", [
-         "Unternehmen: Die Bausteine starten, sobald die Zahlung der ersten Rechnung eingegangen ist. Gemeinden: Die Einrichtung beginnt mit der Bestellung. "
+      ("Wann die Pakete starten", [
+         "Unternehmen: Die Pakete starten, sobald die Zahlung der ersten Rechnung eingegangen ist. Gemeinden: Die Einrichtung beginnt mit der Bestellung. "
          "Danach führt Sie das Konto durch die Einrichtung."]),
       ("Mehr oder weniger bestellen", {"liste": [
          "Mehr: gilt sofort und wird für den Rest der laufenden Periode anteilig verrechnet.",
@@ -104,7 +104,7 @@ HILFE = [
     ("postfach", "Postfach verbinden", "Hilfe: Postfach verbinden | Meyssens",
      "Postfach über Microsoft 365 oder per IMAP mit App-Passwort verbinden, Verbindung jederzeit trennen. Anleitung lesen.",
      "Postfach verbinden",
-     "Bausteine wie Anfragen oder der Mail-Assistent brauchen Zugriff auf Ihr Postfach. Sie verbinden es im Konto.",
+     "Pakete wie Anfragen oder der Mail-Assistent brauchen Zugriff auf Ihr Postfach. Sie verbinden es im Konto.",
      [("Microsoft 365", [
          "Sie melden sich bei Microsoft an und erlauben den Zugriff. Standard sind Entwürfe: Nachrichten werden als Entwurf "
          "vorbereitet und nicht gesendet. Senden ohne Freigabe gibt es nur, wenn Sie es ausdrücklich einschalten."]),

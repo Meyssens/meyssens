@@ -723,8 +723,8 @@ def pruefe_beispiele(url, abschnitt, anzahl):
         fehler.append("%s: Beschreibung der Beispiele für Screenreader fehlt" % url)
     if abschnitt.count('class="abl-knopf"') != anzahl:
         fehler.append("%s: Knopf zum Anhalten/Abspielen fehlt" % url)
-    if 'href="#anfrage" data-thema="Unverbindliches Gespräch per Mail (20 Minuten)' not in abschnitt:
-        fehler.append("%s: Knopf «Unverbindliches Gespräch per Mail (20 Minuten)» zum Anfrageformular fehlt" % url)
+    if 'href="#anfrage" data-thema="Unverbindliches Gespräch per Mail' not in abschnitt:
+        fehler.append("%s: Knopf «Unverbindliches Gespräch per Mail» zum Anfrageformular fehlt" % url)
     if PROGRAMME.search(abschnitt):
         fehler.append("%s: konkretes Programm genannt (%s)" % (url, PROGRAMME.search(abschnitt).group(0)))
     if "ß" in abschnitt:
@@ -1143,8 +1143,8 @@ for url, (text, _) in seiten.items():
     if w and "/produkte/newsletter/" in w.group(0):
         fehler.append("%s: Newsletter als weiterer Baustein" % url)
 nl = seiten.get("/produkte/newsletter/", ("",))[0]
-if "Teil der Bausteine Anfragen und Wartung und Service" not in nl or "Preis nach Aufwand" in nl:
-    fehler.append("/produkte/newsletter/: nicht als Teil der Bausteine Anfragen und Wartung und Service gekennzeichnet")
+if "Teil der Pakete Anfragen und Wartung und Service" not in nl or "Preis nach Aufwand" in nl:
+    fehler.append("/produkte/newsletter/: nicht als Teil der Pakete Anfragen und Wartung und Service gekennzeichnet")
 # Konfigurator: IDs des Gerüsts (~/ms/saas/katalog/konfigurator_geruest/index.html), noindex, nicht in der Sitemap, Branchenliste
 kf = seiten.get("/konfigurator/", ("",))[0]
 for id_ in ("konfigurator", "teil-unternehmen", "h-bausteine", "branche", "bausteine", "teil-gemeinde", "h-gemeinde", "g-name", "g-einwohner",

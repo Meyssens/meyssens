@@ -1878,3 +1878,6 @@ html:not(.js) [data-abstimmen],html:not(.js) [data-markieren]{display:none}
   .sx-punkte{flex-direction:column;gap:.45rem}
   .sx-knoepfe .btn-p,.sx-knoepfe .btn-s{flex:1 1 220px;justify-content:center}
 }
+
+/* Knöpfe direkt unter der Überschrift (/preise/, /unternehmen/, /branchen/, Lionel 12.12.2026) */
+.page-hero h1 + .held-knoepfe{margin-top:1.75rem;margin-bottom:1.75rem}

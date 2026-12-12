@@ -420,16 +420,16 @@
   },
   {
    "frage": {
-    "de": "Erinnert der Baustein an vorgeschriebene Kontrollen?",
-    "fr": "Le module rappelle-t-il les contrôles obligatoires ?",
-    "it": "Il modulo ricorda i controlli obbligatori?",
-    "en": "Does the building block remind me of required inspections?"
+    "de": "Erinnert das Paket an vorgeschriebene Kontrollen?",
+    "fr": "Le forfait rappelle-t-il les contrôles obligatoires ?",
+    "it": "Il pacchetto ricorda i controlli obbligatori?",
+    "en": "Does the package remind me of required inspections?"
    },
    "antwort": {
-    "de": "Nur, wenn Sie das Intervall in Ihrer Liste führen. Welche Kontrollen vorgeschrieben sind, prüfen Sie selbst; der Baustein kennt die Vorschriften nicht.",
-    "fr": "Seulement si vous gérez l'intervalle dans votre liste. Quels contrôles sont obligatoires, c'est à vous de le vérifier ; le module ne connaît pas les prescriptions.",
-    "it": "Solo se Lei registra l'intervallo nella sua lista. Quali controlli sono obbligatori lo verifica Lei; il modulo non conosce le prescrizioni.",
-    "en": "Only if you keep the interval in your list. You check which inspections are required; the building block does not know the regulations."
+    "de": "Nur, wenn Sie das Intervall in Ihrer Liste führen. Welche Kontrollen vorgeschrieben sind, prüfen Sie selbst; das Paket kennt die Vorschriften nicht.",
+    "fr": "Seulement si vous gérez l'intervalle dans votre liste. Quels contrôles sont obligatoires, c'est à vous de le vérifier ; le forfait ne connaît pas les prescriptions.",
+    "it": "Solo se Lei registra l'intervallo nella sua lista. Quali controlli sono obbligatori lo verifica Lei; il pacchetto non conosce le prescrizioni.",
+    "en": "Only if you keep the interval in your list. You check which inspections are required; the package does not know the regulations."
    }
   },
   {

@@ -7,7 +7,7 @@
   "titel": "Zahnarztpraxis: Terminanfragen geordnet online | Meyssens",
   "beschreibung": "Patienten fragen online einen Termin an, die MPA setzt ihn in den Antwortentwurf ein und gibt ihn frei. Paket Anfragen ab %(monat)s pro Monat. Jetzt anfragen.",
   "h1": "Zahnarztpraxis automatisieren: Terminanfrage, Recall und Laborauftrag",
-  "lead": "Das Telefon klingelt, während am Stuhl behandelt wird. Im Postfach liegen Rechnungsfragen neben Laborpost und Werbung. Ein Chatbot oder ein Mail-Assistent klingt nach Entlastung, doch in der Zahnarztpraxis gelten Berufsgeheimnis und strenger Datenschutz. Dieser Text zeigt, was rechtlich gilt, wo digitale Bausteine sinnvoll sein könnten und wo ihre Grenzen liegen.",
+  "lead": "Das Telefon klingelt, während am Stuhl behandelt wird. Im Postfach liegen Rechnungsfragen neben Laborpost und Werbung. Ein Chatbot oder ein Mail-Assistent klingt nach Entlastung, doch in der Zahnarztpraxis gelten Berufsgeheimnis und strenger Datenschutz. Dieser Text zeigt, was rechtlich gilt, wo digitale Abläufe sinnvoll sein könnten und wo ihre Grenzen liegen.",
   "kurzantwort": "Ja: Eine Zahnarztpraxis kann Terminanfragen, Labor- und Materialbestellungen und Antworten auf Telefon und E-Mail digital vorbereiten lassen, wenn die Praxis jede Nachricht selbst freigibt und externe Dienstleister nur mit einem Vertrag nach Art. 9 DSG eingebunden sind, dem keine Geheimhaltungspflicht entgegensteht. Meyssens richtet dafür die Online-Terminanfrage, die Bestellungen und Textbausteine ein, später auch Terminerinnerung und Recall mit Einwilligung; automatisch versendet wird nichts. Das Berufsgeheimnis nach Art. 321 StGB gilt dabei auch für die Praxisassistenz.",
   "geprueft": "2026-10-25",
   "veroeffentlicht": "2026-10-25",
@@ -104,7 +104,7 @@
    }
   ],
   "automatisierung": {
-   "intro": "Fast jeder Ablauf in einer Praxis berührt Patientendaten. Wir beginnen deshalb mit drei Bausteinen, die mit wenig Gesundheitsangaben auskommen: Terminanfrage, Laborauftrag und Textbausteine. Der vierte Baustein, Terminerinnerung und Recall, kommt erst danach, mit Vertrag zur Auftragsbearbeitung und Einwilligung der Patientinnen und Patienten.",
+   "intro": "Fast jeder Ablauf in einer Praxis berührt Patientendaten. Wir beginnen deshalb mit drei Abläufen, die mit wenig Gesundheitsangaben auskommen: Terminanfrage, Laborauftrag und Textbausteine. Der vierte Ablauf, Terminerinnerung und Recall, kommt erst danach, mit Vertrag zur Auftragsbearbeitung und Einwilligung der Patientinnen und Patienten.",
    "bausteine": [
     "online-terminanfrage-zahnarztpraxis",
     "laborauftrag-zahnarztpraxis",
@@ -113,7 +113,7 @@
    ],
    "kette": {
     "titel": "Patientenreise",
-    "text": "So könnten die Schritte vom ersten Kontakt bis zum nächsten Recall zusammenhängen. Nur der erste Schritt ist ein Baustein dieser Seite, die übrigen zeigen, wo ein Mensch entscheidet oder was erst später dazukommt.",
+    "text": "So könnten die Schritte vom ersten Kontakt bis zum nächsten Recall zusammenhängen. Nur der erste Schritt ist ein Ablauf dieser Seite, die übrigen zeigen, wo ein Mensch entscheidet oder was erst später dazukommt.",
     "schritte": [
      {
       "titel": "Online-Anfrage",
@@ -180,7 +180,7 @@
   "titel": "Immobilienverwaltung: Besichtigung selbst buchen | Meyssens",
   "beschreibung": "In Minuten liegt ein Antwortentwurf bereit, Interessierte buchen die Besichtigung selbst. Sie lesen jede Antwort vorher. Paket Anfragen ab %(monat)s/Monat.",
   "h1": "Immobilienverwaltung automatisieren: Schadenmeldung, Besichtigung, Übergabe",
-  "lead": "Ein Wasserschaden im dritten Stock, drei Anfragen zur Nebenkostenabrechnung, zwölf Bewerbungen für eine Wohnung und die Einladung zur Stockwerkeigentümerversammlung, alles in derselben Woche. In der Verwaltung kommt vieles gleichzeitig, und manches davon ist rechtlich streng geregelt. Dieser Text zeigt den rechtlichen Rahmen und wo digitale Bausteine entlasten könnten.",
+  "lead": "Ein Wasserschaden im dritten Stock, drei Anfragen zur Nebenkostenabrechnung, zwölf Bewerbungen für eine Wohnung und die Einladung zur Stockwerkeigentümerversammlung, alles in derselben Woche. In der Verwaltung kommt vieles gleichzeitig, und manches davon ist rechtlich streng geregelt. Dieser Text zeigt den rechtlichen Rahmen und wo digitale Abläufe entlasten könnten.",
   "kurzantwort": "Eine Immobilienverwaltung kann mit Meyssens Schadenmeldungen mit Triage, Besichtigungstermine und ein digitales Übergabeprotokoll digitalisieren und Mails als Antwortentwürfe vorbereiten lassen; wer eine Wohnung erhält und wer einen Auftrag bekommt, entscheidet die Verwaltung. Kündigungen sind ausdrücklich kein Fall für Automatisierung: Sie brauchen das amtliche Formular und eine eigenhändige Unterschrift, sonst sind sie nichtig (Art. 266l und 266o OR).",
   "geprueft": "2026-10-25",
   "veroeffentlicht": "2026-10-25",
@@ -269,7 +269,7 @@
    }
   ],
   "automatisierung": {
-   "intro": "Die ersten Bausteine setzen dort an, wo heute viel nachgefragt und abgetippt wird: bei Schadenmeldungen, Besichtigungen und Übergaben. Die heiklen Entscheide bleiben bei der Verwaltung. Wer eine Wohnung erhält, was als Mangel gilt und wann ein amtliches Formular hinausgeht, entscheidet immer ein Mensch.",
+   "intro": "Die ersten Abläufe setzen dort an, wo heute viel nachgefragt und abgetippt wird: bei Schadenmeldungen, Besichtigungen und Übergaben. Die heiklen Entscheide bleiben bei der Verwaltung. Wer eine Wohnung erhält, was als Mangel gilt und wann ein amtliches Formular hinausgeht, entscheidet immer ein Mensch.",
    "bausteine": [
     "schadenmeldung-triage",
     "besichtigungstermine-mietobjekt",
@@ -277,7 +277,7 @@
    ],
    "kette": {
     "titel": "Neuvermietung",
-    "text": "So könnte eine Neuvermietung von der Besichtigung bis zum Schlüssel ablaufen. Zwei Schritte decken Bausteine dieser Seite ab, die Auswahl der Mieterschaft bleibt ausdrücklich beim Menschen.",
+    "text": "So könnte eine Neuvermietung von der Besichtigung bis zum Schlüssel ablaufen. Zwei Schritte decken Abläufe dieser Seite ab, die Auswahl der Mieterschaft bleibt ausdrücklich beim Menschen.",
     "schritte": [
      {
       "titel": "Besichtigung buchen",
@@ -342,7 +342,7 @@
   "titel": "Architekturbüro: Honorarofferten nachfassen | Meyssens",
   "beschreibung": "Offene Honorarofferten im Blick, höchstens zwei Nachfragen als Entwurf zur Freigabe. Ab %(monat)s pro Monat. Jetzt ansehen.",
   "h1": "Architekturbüro automatisieren: SIA-Stunden, Akonto und Ausschreibungen",
-  "lead": "Eine Ausschreibung für ein Schulhaus erscheint auf simap, die Eingabefrist läuft, und gleichzeitig will die Bauherrschaft eines laufenden Projekts wissen, ob sich die Küche noch verschieben lässt. Im Architekturbüro konkurrieren Akquisition und Projektarbeit um dieselbe Zeit. Dieser Text zeigt den rechtlichen Rahmen bei öffentlichen Aufträgen und wo digitale Bausteine helfen könnten.",
+  "lead": "Eine Ausschreibung für ein Schulhaus erscheint auf simap, die Eingabefrist läuft, und gleichzeitig will die Bauherrschaft eines laufenden Projekts wissen, ob sich die Küche noch verschieben lässt. Im Architekturbüro konkurrieren Akquisition und Projektarbeit um dieselbe Zeit. Dieser Text zeigt den rechtlichen Rahmen bei öffentlichen Aufträgen und wo digitale Abläufe helfen könnten.",
   "kurzantwort": "Ein Architekturbüro kann vor allem drei Arbeiten automatisieren: die Stundenerfassung nach SIA-Phasen mit daraus entworfenen Akontorechnungen, Entwürfe für Honorarofferten und Sitzungsprotokolle sowie ein Ausschreibungs-Radar für passende öffentliche Aufträge. Die Projektleitung prüft jeden Entwurf und versendet selbst. Bei öffentlichen Aufträgen gilt immer die Frist in der Ausschreibung, und einen Zuschlag des Bundes kann man nur innert 20 Tagen ohne Fristenstillstand anfechten (Art. 56 BöB).",
   "geprueft": "2026-10-25",
   "veroeffentlicht": "2026-10-25",
@@ -442,7 +442,7 @@
       "titel": "Zeiterfassung",
       "art": "baustein",
       "seite": "zeiterfassung-sia-phasen",
-      "beispiel": "Eine Mitarbeiterin bucht Stunden auf «Erweiterung Schulhaus, Vorprojekt», und der Baustein weist auf eine Lücke am Mittwoch hin."
+      "beispiel": "Eine Mitarbeiterin bucht Stunden auf «Erweiterung Schulhaus, Vorprojekt», und der Ablauf weist auf eine Lücke am Mittwoch hin."
      },
      {
       "titel": "Monatsrapport",
@@ -487,8 +487,8 @@
   "titel": "Pflegeheim und Spitex: Anfragen rasch beantwortet | Meyssens",
   "beschreibung": "Anfragen zu Besichtigung oder Aufnahme erhalten einen Antwortentwurf, Sie geben frei, Angehörige buchen den Termin selbst. Anfragen ab %(monat)s pro Monat.",
   "h1": "Pflegeheim und Spitex digitalisieren: Abrechnung, Zeiterfassung, Recht",
-  "lead": "Eine Tochter ruft an und möchte wissen, wie es ihrer Mutter nach dem Sturz geht. Gleichzeitig fragt jemand per E-Mail nach freien Plätzen, und die Spitex-Tour beginnt in zehn Minuten. In der Langzeitpflege ist Kommunikation Alltag, und fast jede Auskunft berührt das Berufsgeheimnis. Dieser Text zeigt, was gilt und wo digitale Bausteine entlasten könnten, ohne Grenzen zu überschreiten.",
-  "kurzantwort": "Pflegeheime und Spitex-Organisationen können mit Meyssens die Arbeitszeiterfassung, die Buchung von Besichtigungen und Informationsgesprächen und die Vorprüfung der Leistungsabrechnung digitalisieren; pflegerische Entscheide bleiben ausserhalb, und freigeben muss immer ein Mensch. Die wichtigste Grenze ist das Berufsgeheimnis nach Art. 321 StGB: Angehörige erhalten Auskunft nur mit ausdrücklicher Einwilligung, und kein Baustein gibt Auskunft zu einzelnen Personen.",
+  "lead": "Eine Tochter ruft an und möchte wissen, wie es ihrer Mutter nach dem Sturz geht. Gleichzeitig fragt jemand per E-Mail nach freien Plätzen, und die Spitex-Tour beginnt in zehn Minuten. In der Langzeitpflege ist Kommunikation Alltag, und fast jede Auskunft berührt das Berufsgeheimnis. Dieser Text zeigt, was gilt und wo digitale Abläufe entlasten könnten, ohne Grenzen zu überschreiten.",
+  "kurzantwort": "Pflegeheime und Spitex-Organisationen können mit Meyssens die Arbeitszeiterfassung, die Buchung von Besichtigungen und Informationsgesprächen und die Vorprüfung der Leistungsabrechnung digitalisieren; pflegerische Entscheide bleiben ausserhalb, und freigeben muss immer ein Mensch. Die wichtigste Grenze ist das Berufsgeheimnis nach Art. 321 StGB: Angehörige erhalten Auskunft nur mit ausdrücklicher Einwilligung, und kein Ablauf gibt Auskunft zu einzelnen Personen.",
   "geprueft": "2026-10-25",
   "veroeffentlicht": "2026-10-25",
   "produkte": [
@@ -571,7 +571,7 @@
    }
   ],
   "automatisierung": {
-   "intro": "Diese Bausteine betreffen nur die Verwaltung, pflegerische und medizinische Entscheide bleiben ausserhalb. Wir beginnen mit Arbeitszeiten und Terminen, die kaum Gesundheitsdaten berühren. Die Vorprüfung der Abrechnung folgt, sobald das kantonale Format feststeht und Vertrag und Rechtsprüfung vorliegen.",
+   "intro": "Diese Abläufe betreffen nur die Verwaltung, pflegerische und medizinische Entscheide bleiben ausserhalb. Wir beginnen mit Arbeitszeiten und Terminen, die kaum Gesundheitsdaten berühren. Die Vorprüfung der Abrechnung folgt, sobald das kantonale Format feststeht und Vertrag und Rechtsprüfung vorliegen.",
    "bausteine": [
     "arbeitszeit-pflege",
     "besichtigung-pflegeheim",
@@ -579,7 +579,7 @@
    ],
    "kette": {
     "titel": "Einsatz bis Rechnung",
-    "text": "So könnte der Weg vom geplanten Einsatz bis zur elektronischen Abrechnung aussehen. Der Baustein prüft nur, entscheiden und versenden bleibt Sache des Betriebs.",
+    "text": "So könnte der Weg vom geplanten Einsatz bis zur elektronischen Abrechnung aussehen. Der Ablauf prüft nur, entscheiden und versenden bleibt Sache des Betriebs.",
     "schritte": [
      {
       "titel": "Dienstplan",
@@ -592,20 +592,20 @@
       "titel": "Leistungserfassung",
       "art": "vorhanden",
       "seite": "abrechnung-vorpruefung",
-      "beispiel": "Die Pflegenden erfassen ihre Leistungen weiter in Ihrer Pflegesoftware, daran ändert der Baustein nichts.",
+      "beispiel": "Die Pflegenden erfassen ihre Leistungen weiter in Ihrer Pflegesoftware, daran ändert der Ablauf nichts.",
       "hinweis": "In Ihrer Pflegesoftware."
      },
      {
       "titel": "Plausibilitätsprüfung",
       "art": "baustein",
       "seite": "abrechnung-vorpruefung",
-      "beispiel": "Der Baustein findet etwa eine Leistung ausserhalb des Einsatzzeitraums und setzt sie auf die Warnliste."
+      "beispiel": "Der Ablauf findet etwa eine Leistung ausserhalb des Einsatzzeitraums und setzt sie auf die Warnliste."
      },
      {
       "titel": "Rechnungsdatei",
       "art": "vorhanden",
       "seite": "abrechnung-vorpruefung",
-      "beispiel": "Die Abrechnungsdatei kommt aus der Pflegesoftware, ihr Format prüft der Baustein, sobald die kantonalen Vorgaben feststehen.",
+      "beispiel": "Die Abrechnungsdatei kommt aus der Pflegesoftware, ihr Format prüft der Ablauf, sobald die kantonalen Vorgaben feststehen.",
       "hinweis": "Export aus der Pflegesoftware."
      },
      {
@@ -624,7 +624,7 @@
      }
     ],
     "betrieb": "Einrichtung",
-    "abschluss": "Ziel: Fehler fallen vor dem Versand auf, nicht erst bei einer Rückweisung. Pflegerische Entscheide trifft der Baustein nie."
+    "abschluss": "Ziel: Fehler fallen vor dem Versand auf, nicht erst bei einer Rückweisung. Pflegerische Entscheide trifft der Ablauf nie."
    },
    "demo": "arbeitszeit-pflege",
    "geprueft": "2026-10-26"
@@ -1238,7 +1238,7 @@
    {
     "url": "/branchen/treuhaender/",
     "titel": "Treuhandbüros digital",
-    "grund": "Zehn geplante Bausteine und drei Abläufe für Fristen, Belege und Mandate."
+    "grund": "Zehn geplante Abläufe und drei Ablaufketten für Fristen, Belege und Mandate."
    },
    {
     "url": "/produkte/aufbewahrungsregister-treuhand/",
@@ -1309,7 +1309,7 @@
    {
     "url": "/branchen/arztpraxen/",
     "titel": "Arztpraxen digital",
-    "grund": "Zehn geplante Bausteine und drei Abläufe, zuerst ohne Krankengeschichte."
+    "grund": "Zehn geplante Abläufe und drei Ablaufketten, zuerst ohne Krankengeschichte."
    },
    {
     "url": "/produkte/online-terminanfrage-arztpraxis/",
@@ -1404,7 +1404,7 @@
    {
     "url": "/branchen/bauunternehmen/",
     "titel": "Bauunternehmen digital",
-    "grund": "Zehn geplante Bausteine und drei Abläufe von der Offerte bis zur Abnahme."
+    "grund": "Zehn geplante Abläufe und drei Ablaufketten von der Offerte bis zur Abnahme."
    },
    {
     "url": "/produkte/maengelliste-bau/",
@@ -1486,7 +1486,7 @@
    {
     "url": "/branchen/elektro-handwerk/",
     "titel": "Elektro-Handwerk digital",
-    "grund": "Zehn geplante Bausteine und drei Abläufe von der Anfrage bis zur Kontrolle."
+    "grund": "Zehn geplante Abläufe und drei Ablaufketten von der Anfrage bis zur Kontrolle."
    },
    {
     "url": "/produkte/faelligkeitsliste-kontrollen-elektro/",
@@ -1577,7 +1577,7 @@
    {
     "url": "/branchen/elektro-handwerk/",
     "titel": "Elektro-Handwerk digital",
-    "grund": "Geplante Bausteine und Abläufe von der Anfrage bis zur Kontrolle."
+    "grund": "Geplante Abläufe und Ablaufketten von der Anfrage bis zur Kontrolle."
    },
    {
     "url": "/produkte/faelligkeitsliste-kontrollen-elektro/",
@@ -1672,7 +1672,7 @@
    {
     "url": "/branchen/elektro-handwerk/",
     "titel": "Elektro-Handwerk digital",
-    "grund": "Geplante Bausteine und Abläufe von der Anfrage bis zur Kontrolle."
+    "grund": "Geplante Abläufe und Ablaufketten von der Anfrage bis zur Kontrolle."
    },
    {
     "url": "/produkte/faelligkeitsliste-kontrollen-elektro/",
@@ -1764,7 +1764,7 @@
    {
     "url": "/branchen/elektro-handwerk/",
     "titel": "Elektro-Handwerk digital",
-    "grund": "Geplante Bausteine und Abläufe von der Anfrage bis zur Kontrolle."
+    "grund": "Geplante Abläufe und Ablaufketten von der Anfrage bis zur Kontrolle."
    },
    {
     "url": "/produkte/materialliste-elektro/",
@@ -2119,7 +2119,7 @@
    {
     "url": "/branchen/bauunternehmen/",
     "titel": "Bauunternehmen digital",
-    "grund": "Zehn geplante Bausteine und drei Abläufe von der Offerte bis zur Abnahme."
+    "grund": "Zehn geplante Abläufe und drei Ablaufketten von der Offerte bis zur Abnahme."
    },
    {
     "url": "/produkte/protokoll-pendenzen/",
@@ -2197,7 +2197,7 @@
    {
     "url": "/branchen/bauunternehmen/",
     "titel": "Bauunternehmen digital",
-    "grund": "Zehn geplante Bausteine und drei Abläufe von der Offerte bis zur Abnahme."
+    "grund": "Zehn geplante Abläufe und drei Ablaufketten von der Offerte bis zur Abnahme."
    },
    {
     "url": "/produkte/subunternehmer-dossier-bau/",
@@ -2280,7 +2280,7 @@
    {
     "url": "/branchen/bauunternehmen/",
     "titel": "Bauunternehmen digital",
-    "grund": "Zehn geplante Bausteine und drei Abläufe von der Offerte bis zur Abnahme."
+    "grund": "Zehn geplante Abläufe und drei Ablaufketten von der Offerte bis zur Abnahme."
    },
    {
     "url": "/produkte/leistungsverzeichnis-import-bau/",
@@ -2671,7 +2671,7 @@
    {
     "url": "/branchen/arztpraxen/",
     "titel": "Arztpraxen digital",
-    "grund": "Berufsgeheimnis, nDSG und die geplanten Bausteine für Praxen."
+    "grund": "Berufsgeheimnis, nDSG und die geplanten Abläufe für Praxen."
    },
    {
     "url": "/produkte/online-terminanfrage-arztpraxis/",
@@ -2769,7 +2769,7 @@
    {
     "url": "/branchen/arztpraxen/",
     "titel": "Arztpraxen digital",
-    "grund": "Berufsgeheimnis, nDSG und die geplanten Bausteine für Praxen."
+    "grund": "Berufsgeheimnis, nDSG und die geplanten Abläufe für Praxen."
    },
    {
     "url": "/produkte/mahnentwurf-arztpraxis/",
@@ -2872,7 +2872,7 @@
    {
     "url": "/branchen/arztpraxen/",
     "titel": "Arztpraxen digital",
-    "grund": "Berufsgeheimnis, nDSG und die geplanten Bausteine für Praxen."
+    "grund": "Berufsgeheimnis, nDSG und die geplanten Abläufe für Praxen."
    },
    {
     "url": "/produkte/terminerinnerung-recall-zahnarztpraxis/",
@@ -2974,7 +2974,7 @@
    {
     "url": "/branchen/zahnarztpraxen/",
     "titel": "Zahnarztpraxen: Recht und Praxis",
-    "grund": "Berufsgeheimnis, nDSG und die ganze Patientenreise mit vier geplanten Bausteinen."
+    "grund": "Berufsgeheimnis, nDSG und die ganze Patientenreise mit vier geplanten Abläufen."
    },
    {
     "url": "/produkte/laborauftrag-zahnarztpraxis/",
@@ -3069,7 +3069,7 @@
    {
     "url": "/branchen/zahnarztpraxen/",
     "titel": "Zahnarztpraxen: Recht und Praxis",
-    "grund": "Berufsgeheimnis, nDSG und die ganze Patientenreise mit vier geplanten Bausteinen."
+    "grund": "Berufsgeheimnis, nDSG und die ganze Patientenreise mit vier geplanten Abläufen."
    },
    {
     "url": "/produkte/terminerinnerung-recall-zahnarztpraxis/",
@@ -3172,7 +3172,7 @@
    {
     "url": "/branchen/zahnarztpraxen/",
     "titel": "Zahnarztpraxen: Recht und Praxis",
-    "grund": "Berufsgeheimnis, nDSG und die ganze Patientenreise mit vier geplanten Bausteinen."
+    "grund": "Berufsgeheimnis, nDSG und die ganze Patientenreise mit vier geplanten Abläufen."
    },
    {
     "url": "/produkte/praxis-textbausteine/",
@@ -3787,7 +3787,7 @@
    {
     "url": "/branchen/treuhaender/",
     "titel": "Treuhandbüros digital",
-    "grund": "Geplante Bausteine und Abläufe für Fristen, Belege und Mandate."
+    "grund": "Geplante Abläufe und Ablaufketten für Fristen, Belege und Mandate."
    },
    {
     "url": "/produkte/fristenkalender-belegeingang-treuhand/",
@@ -3870,7 +3870,7 @@
    {
     "url": "/branchen/treuhaender/",
     "titel": "Treuhandbüros digital",
-    "grund": "Geplante Bausteine und Abläufe für Fristen, Belege und Mandate."
+    "grund": "Geplante Abläufe und Ablaufketten für Fristen, Belege und Mandate."
    },
    {
     "url": "/produkte/fristenkalender-belegeingang-treuhand/",
@@ -3958,7 +3958,7 @@
    {
     "url": "/branchen/treuhaender/",
     "titel": "Treuhandbüros digital",
-    "grund": "Geplante Bausteine und Abläufe für Fristen, Belege und Mandate."
+    "grund": "Geplante Abläufe und Ablaufketten für Fristen, Belege und Mandate."
    },
    {
     "url": "/produkte/unterlagen-erinnerung-treuhand/",

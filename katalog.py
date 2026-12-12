@@ -47,7 +47,7 @@ def baustein(bid):
     for b in KAT["bausteine"]:
         if b["id"] == bid:
             return b
-    raise SystemExit("katalog.json: Baustein %s fehlt" % bid)
+    raise SystemExit("katalog.json: Paket %s fehlt" % bid)
 
 
 def bausteine(zielgruppe="unternehmen"):
@@ -75,7 +75,7 @@ def staffeln(bid):
 
 
 def kleinster_monat():
-    # kleinster Monatspreis aller bestellbaren Bausteine für Unternehmen
+    # kleinster Monatspreis aller bestellbaren Pakete für Unternehmen
     return min(ab_monat(b["id"]) for b in bausteine() if b["status"] == "verfuegbar")
 
 
@@ -101,8 +101,8 @@ def buendel():
 
 
 def buendel_text():
-    # «Bündelrabatt: 10 % ab 2 Bausteinen, 15 % ab 3 Bausteinen.»
-    return "Bündelrabatt: %s." % ", ".join("%d %% ab %d Bausteinen" % (r["prozent"], r["ab_bausteine"]) for r in buendel())
+    # «Bündelrabatt: 10 % ab 2 Paketen, 15 % ab 3 Paketen.»
+    return "Bündelrabatt: %s." % ", ".join("%d %% ab %d Paketen" % (r["prozent"], r["ab_bausteine"]) for r in buendel())
 
 
 def jahres_text():
@@ -126,21 +126,21 @@ def einrichtung_text(zielgruppe):
 
 
 def einrichtung_unternehmen_satz():
-    # «CHF 490 (1 Baustein), CHF 990 (2 Bausteine), CHF 1'500 (ab 3 Bausteinen)»
+    # «CHF 490 (1 Paket), CHF 990 (2 Pakete), CHF 1'500 (ab 3 Paketen)»
     _, st = einrichtung_preise()
     teile = []
     for i, s in enumerate(st):
         n = s["ab_bausteine"]
         if i == len(st) - 1:
-            was = "ab %d Bausteinen" % n
+            was = "ab %d Paketen" % n
         else:
-            was = "%d Baustein%s" % (n, "" if n == 1 else "e")
+            was = "%d Paket%s" % (n, "" if n == 1 else "e")
         teile.append("%s (%s)" % (chf(s["preis_rappen"]), was))
     return ", ".join(teile)
 
 
 def start(bid):
-    """Kennzeichnung eines Bausteins: {modus, werktage, marke, text} aus startbereitschaft.json."""
+    """Kennzeichnung eines Pakets: {modus, werktage, marke, text} aus startbereitschaft.json."""
     e = START["bausteine"].get(bid) or {"modus": "wir_richten_ein", "werktage": 10}
     return _start(e)
 
@@ -246,6 +246,6 @@ def uebersetze(de, werktage=None):
 
 
 def start_uebersetzt(e):
-    """Kennzeichnung {de, fr, it, en} für einen Eintrag aus startbereitschaft.json (Baustein oder Gemeinde-Teil)."""
+    """Kennzeichnung {de, fr, it, en} für einen Eintrag aus startbereitschaft.json (Paket oder Gemeinde-Teil)."""
     werktage = e.get("werktage") or e.get("werktage_auftrag")
     return uebersetze(START["texte"][e["modus"]], werktage)

@@ -467,11 +467,11 @@
    }
   },
   {
-   "de_quelle": "Mit welchen Bausteinen fangen wir am besten an?",
+   "de_quelle": "Mit welchen Abläufen fangen wir am besten an?",
    "frage": {
-    "fr": "Par quels modules vaut-il mieux commencer ?",
-    "it": "Con quali moduli conviene iniziare?",
-    "en": "Which building blocks should we start with?"
+    "fr": "Par quels déroulements vaut-il mieux commencer ?",
+    "it": "Con quali flussi conviene iniziare?",
+    "en": "Which workflows should we start with?"
    },
    "antwort": {
     "fr": "Nous recommandons l'import des descriptifs, la commande de matériel et le dossier des sous-traitants, car les deux premiers fonctionnent sans données personnelles. Le dossier aide à apporter la diligence documentée qu'exige la responsabilité solidaire pour les sous-traitants.",

@@ -454,16 +454,16 @@
    }
   },
   {
-   "de_quelle": "Brauchen die Bausteine Zugriff auf die Krankengeschichte?",
+   "de_quelle": "Brauchen die Abläufe Zugriff auf die Krankengeschichte?",
    "frage": {
-    "fr": "Les modules ont-ils besoin d'accéder au dossier médical ?",
-    "it": "I moduli hanno bisogno di accedere alla cartella clinica?",
-    "en": "Do the building blocks need access to medical records?"
+    "fr": "Les déroulements ont-ils besoin d'accéder au dossier médical ?",
+    "it": "I flussi hanno bisogno di accedere alla cartella clinica?",
+    "en": "Do the workflows need access to medical records?"
    },
    "antwort": {
-    "fr": "Pas les modules de départ recommandés : la demande de rendez-vous en ligne saisit le souhait de rendez-vous et l'urgence sans détails médicaux, le planning et le matériel ne concernent guère de données de patients. Le projet de rappel travaille avec des données de facturation sans indications sur le traitement et n'est à recommander qu'une fois la situation juridique concernant le secret professionnel clarifiée.",
-    "it": "I moduli di partenza consigliati no: la richiesta di appuntamento online registra il desiderio di appuntamento e l'urgenza senza dettagli medici, turni e materiale riguardano a malapena dati dei pazienti. La bozza di sollecito lavora con dati di fatturazione senza indicazioni sul trattamento ed è da consigliare solo quando la situazione giuridica sul segreto professionale è chiarita.",
-    "en": "The recommended starter building blocks do not: the online appointment request records the preferred time and urgency without medical details, and the rota and supplies hardly involve patient data. The draft reminder works with invoice data without details of the treatment and is only advisable once the legal position on professional secrecy has been clarified."
+    "fr": "Pas les déroulements de départ recommandés : la demande de rendez-vous en ligne saisit le souhait de rendez-vous et l'urgence sans détails médicaux, le planning et le matériel ne concernent guère de données de patients. Le projet de rappel travaille avec des données de facturation sans indications sur le traitement et n'est à recommander qu'une fois la situation juridique concernant le secret professionnel clarifiée.",
+    "it": "I flussi di partenza consigliati no: la richiesta di appuntamento online registra il desiderio di appuntamento e l'urgenza senza dettagli medici, turni e materiale riguardano a malapena dati dei pazienti. La bozza di sollecito lavora con dati di fatturazione senza indicazioni sul trattamento ed è da consigliare solo quando la situazione giuridica sul segreto professionale è chiarita.",
+    "en": "The recommended starter workflows do not: the online appointment request records the preferred time and urgency without medical details, and the rota and supplies hardly involve patient data. The draft reminder works with invoice data without details of the treatment and is only advisable once the legal position on professional secrecy has been clarified."
    }
   }
  ],

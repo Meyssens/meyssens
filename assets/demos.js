@@ -232,7 +232,7 @@ alle('[data-scrolly]').forEach(function(s){
   alle('.schritt-bild', s).forEach(function(b){ io.observe(b); });
 });
 
-// --- Bausteine: Ansicht wählen, alle Felder stehen im HTML, nur eines ist sichtbar ---
+// --- Abläufe: Ansicht wählen, alle Felder stehen im HTML, nur eines ist sichtbar ---
 alle('[data-wahl]').forEach(function(w){
   var knoepfe = alle('[data-wahl-knopf]', w), felder = alle('[data-wahl-feld]', w);
   knoepfe.forEach(function(k){
@@ -282,7 +282,7 @@ if(ablaufForm){
       var schritt = a.getAttribute('data-schritt'), baustein = a.getAttribute('data-baustein'),
           wahl = a.getAttribute('data-ablauf-wahl'), feld = ablaufForm.querySelector('textarea'),
           auswahl = ablaufForm.querySelector('select[name="ablauf"]');
-      var zeile = schritt ? 'Interesse am Schritt: ' + schritt : baustein ? 'Interesse am Baustein: ' + baustein : '';
+      var zeile = schritt ? 'Interesse am Schritt: ' + schritt : baustein ? 'Interesse am Ablauf: ' + baustein : '';
       if(zeile && feld && feld.value.indexOf(zeile) < 0){
         feld.value = (feld.value ? feld.value + '\n' : '') + zeile;
       }

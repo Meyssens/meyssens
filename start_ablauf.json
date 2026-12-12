@@ -1,10 +1,10 @@
 {
- "_hinweis": "Startseite, Abschnitt «So läuft es ab» (Lionel 10.12.2026): vier Schritte auf einer Zeitlinie, je ein kleines Vorschaubild. Inhalt nur aus dem bisherigen Text (Gespräch per Mail, Video oder Telefon nach Vereinbarung; Bausteine im Monatsabo; selbst einrichten oder Einrichtung durch uns zum festen Preis; Betrieb persönlich betreut). Keine Zeitangaben. Bausteine im Konfigurator-Bild: Namen aus branchen_neu (paket_name), Preise und Bündelrabatt aus assets/katalog.json (build.py rechnet wie assets/preis.js).",
+ "_hinweis": "Startseite, Abschnitt «So läuft es ab» (Lionel 10.12.2026): vier Schritte auf einer Zeitlinie, je ein kleines Vorschaubild. Inhalt nur aus dem bisherigen Text (Gespräch per Mail, Video oder Telefon nach Vereinbarung; Pakete im Monatsabo; selbst einrichten oder Einrichtung durch uns zum festen Preis; Betrieb persönlich betreut). Keine Zeitangaben. Pakete im Konfigurator-Bild: Namen aus branchen_neu (paket_name), Preise und Bündelrabatt aus assets/katalog.json (build.py rechnet wie assets/preis.js).",
  "bausteine": [["mahnwesen", "malerei-gipserei"], ["wartung", "gebaeudetechnik"]],
  "texte": {
   "de": {
    "s1": "Gespräch", "t1": "Sie schildern Ihr Anliegen per Mail, Video oder Telefon, nach Vereinbarung.",
-   "s2": "Bausteine wählen", "t2": "Sie stellen die Bausteine im Monatsabo zusammen und sehen die Monatssumme.",
+   "s2": "Pakete wählen", "t2": "Sie stellen die Pakete im Monatsabo zusammen und sehen die Monatssumme.",
    "s3": "Einrichten", "t3": "Sie richten selbst ein, Schritt für Schritt geführt, oder bestellen die Einrichtung durch uns zum festen Preis.",
    "s4": "Betrieb", "t4": "Was Ihren Betrieb verlässt, geben Sie frei. Den Betrieb betreuen wir persönlich, vom ersten Gespräch an.",
    "m_kopf": "Nachricht", "m_von": "Von", "m_von_w": "Beispiel GmbH", "m_betreff": "Betreff", "m_betreff_w": "Offene Rechnungen",
@@ -21,7 +21,7 @@
   },
   "fr": {
    "s1": "Entretien", "t1": "Vous décrivez votre besoin par e-mail, vidéo ou téléphone, sur rendez-vous.",
-   "s2": "Choisir les modules", "t2": "Vous composez les modules en abonnement mensuel et voyez le total mensuel.",
+   "s2": "Choisir les forfaits", "t2": "Vous composez les forfaits en abonnement mensuel et voyez le total mensuel.",
    "s3": "Mise en place", "t3": "Vous configurez vous-même, guidé pas à pas, ou commandez la mise en place par nos soins à prix fixe.",
    "s4": "Exploitation", "t4": "Ce qui quitte votre entreprise, vous le validez. Nous assurons l'exploitation personnellement, dès le premier entretien.",
    "m_kopf": "Message", "m_von": "De", "m_von_w": "Exemple Sàrl", "m_betreff": "Objet", "m_betreff_w": "Factures ouvertes",
@@ -38,7 +38,7 @@
   },
   "it": {
    "s1": "Colloquio", "t1": "Ci descrivete la vostra esigenza per e-mail, video o telefono, su appuntamento.",
-   "s2": "Scegliere i moduli", "t2": "Componete i moduli in abbonamento mensile e vedete il totale mensile.",
+   "s2": "Scegliere i pacchetti", "t2": "Componete i pacchetti in abbonamento mensile e vedete il totale mensile.",
    "s3": "Configurazione", "t3": "Configurate voi, guidati passo dopo passo, oppure ordinate la configurazione da parte nostra a prezzo fisso.",
    "s4": "Gestione", "t4": "Ciò che lascia la vostra azienda lo approvate voi. Della gestione ci occupiamo personalmente, dal primo colloquio.",
    "m_kopf": "Messaggio", "m_von": "Da", "m_von_w": "Esempio Sagl", "m_betreff": "Oggetto", "m_betreff_w": "Fatture aperte",
@@ -55,7 +55,7 @@
   },
   "en": {
    "s1": "Conversation", "t1": "You describe what you need by e-mail, video or phone, by appointment.",
-   "s2": "Choose building blocks", "t2": "You put together the building blocks on a monthly subscription and see the monthly total.",
+   "s2": "Choose packages", "t2": "You put together the packages on a monthly subscription and see the monthly total.",
    "s3": "Setup", "t3": "You set things up yourself, guided step by step, or order setup by us at a fixed price.",
    "s4": "Operation", "t4": "Whatever leaves your business, you approve. We look after operation personally, from the first conversation.",
    "m_kopf": "Message", "m_von": "From", "m_von_w": "Example Ltd", "m_betreff": "Subject", "m_betreff_w": "Open invoices",

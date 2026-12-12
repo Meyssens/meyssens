@@ -1,6 +1,6 @@
-"""Bausteine für Unternehmen auf den Paketseiten (Entscheid Lionel, 24.11.2026; neues Preismodell 07.12.2026).
+"""Pakete für Unternehmen auf den Paketseiten (Entscheid Lionel, 24.11.2026; neues Preismodell 07.12.2026).
 
-Preise kommen nur aus dem Katalog (assets/katalog.json über katalog.py): Monatsabo je Baustein mit Staffeln, Bündelrabatt,
+Preise kommen nur aus dem Katalog (assets/katalog.json über katalog.py): Monatsabo je Paket mit Staffeln, Bündelrabatt,
 Jahreszahlung («12 Monate zum Preis von 10») und die Option «Einrichtung durch uns». Keine Pflicht-Einrichtungsgebühr, keine
 Mindestlaufzeit, kein Testlauf. Kennzeichnung «Selbst einrichten» / «Wir richten ein» aus assets/startbereitschaft.json.
 Die URLs bleiben (/mahnwesen/, /anfragen/, /wartung-service/, /unterlagen-einfordern/, /offerten-nachfassen/).
@@ -36,27 +36,27 @@ def preis_satz(bid):
 def preis_faq(bid):
     # Antwort auf «Was kostet …?»: Staffeln, Abrechnung, Bündelrabatt, Einrichtung durch uns, alles aus dem Katalog
     staffeln = "; ".join("%s %s" % (KT.chf(r), t) for _, t, r in KT.staffeln(bid))
-    bald = "Der Baustein ist bald verfügbar. " if KT.bald(bid) else ""
-    return ("%sMonatspreis nach Grösse: %s. %s Keine Einrichtungsgebühr; auf Wunsch richten wir die Bausteine ein, einmalig %s. %s %s"
+    bald = "Das Paket ist bald verfügbar. " if KT.bald(bid) else ""
+    return ("%sMonatspreis nach Grösse: %s. %s Keine Einrichtungsgebühr; auf Wunsch richten wir die Pakete ein, einmalig %s. %s %s"
             % (bald, staffeln, abrechnung(), KT.einrichtung_unternehmen_satz(), KT.buendel_text(), MWST))
 
 
 START_WEG = [
-    {"symbol": "angebot", "titel": "Zusammenstellen", "text": "Bausteine und Grösse wählen; der Monatspreis steht sofort daneben, mit Bündelrabatt ab dem zweiten Baustein."},
+    {"symbol": "angebot", "titel": "Zusammenstellen", "text": "Pakete und Grösse wählen; der Monatspreis steht sofort daneben, mit Bündelrabatt ab dem zweiten Paket."},
     {"symbol": "gespraech", "titel": "Bestellen", "text": "Auf Rechnung mit QR-Zahlteil, monatlich oder jährlich (12 Monate zum Preis von 10); die erste Rechnung ist in 10 Tagen zahlbar. Auf Wunsch mit Einrichtung durch uns."},
-    {"symbol": "betrieb", "titel": "Starten", "text": "Beim Baustein steht, ob Sie ihn selbst einrichten oder ob wir ihn einrichten. Was Ihren Betrieb verlässt, geben Sie frei."},
+    {"symbol": "betrieb", "titel": "Starten", "text": "Beim Paket steht, ob Sie es selbst einrichten oder ob wir es einrichten. Was Ihren Betrieb verlässt, geben Sie frei."},
 ]
 
 PAKETE = [
     {
         "slug": "mahnwesen", "katalog": "mahnwesen", "pfad": "/mahnwesen/", "name": "Mahnwesen", "sitemap": True,
         "kurz": "QR-Rechnung, Erinnerung, Mahnstufen und Zahlungsabgleich; jede Erinnerung und Mahnung als Entwurf zur Freigabe.",
-        "titel": "Mahnwesen automatisieren: Baustein für KMU | Meyssens",
+        "titel": "Mahnwesen automatisieren: Paket für KMU | Meyssens",
         "beschreibung": "QR-Rechnung, Zahlungserinnerung, Mahnstufen und Zahlungsabgleich im Monatsabo, %s. Preis ansehen."
                         % preis_satz("mahnwesen").split(" (")[0],
         "h1": "Mahnwesen: offene Rechnungen im Griff",
         "lead": "Erinnerung, Mahnung und Zahlungsabgleich in einem Ablauf. Was Ihren Betrieb verlässt, geben Sie frei.",
-        "kurzantwort": "Der Baustein Mahnwesen erstellt QR-Rechnungen, bereitet Erinnerungen und Mahnungen als Entwurf vor und ordnet Zahlungen "
+        "kurzantwort": "Das Paket Mahnwesen erstellt QR-Rechnungen, bereitet Erinnerungen und Mahnungen als Entwurf vor und ordnet Zahlungen "
                        "aus dem E-Banking zu, sodass bezahlte Rechnungen aus dem Mahnlauf fallen; Sie geben jede Nachricht frei. Er kostet %s, "
                        "monatlich kündbar und ohne Einrichtungsgebühr." % preis_satz("mahnwesen"),
         "schritte": [
@@ -78,26 +78,26 @@ PAKETE = [
             "nachher": [("Entwürfe prüfen und freigeben", "21 × 1 Min.", 21), ("Ausnahmen beim Abgleich klären", "8 × 3 Min.", 24)],
         },
         "faq": [
-            {"frage": "Was kostet der Baustein Mahnwesen?", "antwort": preis_faq("mahnwesen")},
+            {"frage": "Was kostet das Paket Mahnwesen?", "antwort": preis_faq("mahnwesen")},
             # Frage zur Fristenwache gestrichen (E-84: kein Katalogangebot, kein «kommt bald»)
             {"frage": "Werden Mahnungen ohne mich verschickt?", "antwort": "Nein, ausser Sie wünschen es ausdrücklich. Erinnerungen und Mahnungen entstehen als Entwurf, Sie geben frei."},
-            {"frage": "Funktioniert das mit meiner Buchhaltungssoftware?", "antwort": "Der Baustein arbeitet mit einer Kundenliste als CSV-Datei und mit Zahlungsdateien aus dem E-Banking (camt). " + anbindung()},
+            {"frage": "Funktioniert das mit meiner Buchhaltungssoftware?", "antwort": "Das Paket arbeitet mit einer Kundenliste als CSV-Datei und mit Zahlungsdateien aus dem E-Banking (camt). " + anbindung()},
             {"frage": "Was ist anders als der Mahnlauf meiner Buchhaltung?", "antwort": "Viele Buchhaltungsprogramme mahnen nach festen Regeln und Vorlagen. Bei uns gilt persönliches Nachfassen statt nur Automatik: Jede Erinnerung und Mahnung liegt als Entwurf vor, Sie passen sie bei Bedarf an den Kunden und den Auftrag an und geben sie frei. Bezahlte Rechnungen fallen von selbst aus dem Mahnlauf. Besonders gefragt ist das in Bau, Elektro, Schreinerei und Gartenbau."},
             {"frage": "Wie hoch ist der Verzugszins?", "antwort": "Fünf Prozent pro Jahr nach Art. 104 OR, ausser vertraglich ist mehr vereinbart. Ob und ab welcher Stufe er erscheint, legen Sie fest."},
         ],
-        "thema": "Baustein Mahnwesen",
+        "thema": "Paket Mahnwesen",
     },
     {
         "slug": "anfragen", "katalog": "anfragen", "pfad": "/anfragen/", "name": "Anfragen", "sitemap": True,
         "kurz": "Antwortentwürfe aus Ihren Vorlagen, Nachfassen und Terminbuchung: Interessenten erhalten rasch eine Antwort und einen Termin.",
-        "titel": "Anfragen beantworten: Baustein für KMU | Meyssens",
+        "titel": "Anfragen beantworten: Paket für KMU | Meyssens",
         "beschreibung": "Anfragen mit Entwürfen aus Ihren Vorlagen beantworten, nachfassen und Termine buchen lassen, im Monatsabo %s. Preis ansehen."
                         % preis_satz("anfragen").split(" (")[0],
         "h1": "Anfragen: Antwort aus Ihren Vorlagen",
         "lead": "Aus Ihren Textvorlagen entsteht zu jeder Anfrage ein Antwortentwurf mit Name, Datum und Anliegen; Sie ergänzen und geben frei. Offene Anfragen werden nachgefasst, und Interessenten buchen selbst einen Termin.",
-        "kurzantwort": "Der Baustein Anfragen sammelt Anfragen aus Kontaktformular und Postfach, bereitet aus Ihren Vorlagen einen Antwortentwurf "
+        "kurzantwort": "Das Paket Anfragen sammelt Anfragen aus Kontaktformular und Postfach, bereitet aus Ihren Vorlagen einen Antwortentwurf "
                        "mit Platzhaltern wie Name, Datum und Anliegen vor und fasst offene Anfragen nach; Interessenten buchen selbst einen freien Termin aus Ihrem Kalender. Antworten "
-                       "und Nachfassen entstehen als Entwurf, Sie geben frei. Der Baustein kostet %s, monatlich kündbar und ohne Einrichtungsgebühr."
+                       "und Nachfassen entstehen als Entwurf, Sie geben frei. Das Paket kostet %s, monatlich kündbar und ohne Einrichtungsgebühr."
                        % preis_satz("anfragen"),
         "schritte": [
             {"symbol": "eingang", "titel": "Anfrage", "zeile": "Website, 14:02", "text": "Anfragen aus Formular und E-Mail landen an einem Ort."},
@@ -117,13 +117,13 @@ PAKETE = [
             "nachher": [("Antwortentwürfe prüfen und senden", "40 × 3 Min.", 120), ("Nachfassen freigeben", "20 × 1 Min.", 20), ("Gebuchte Termine bestätigen", "15 × 1 Min.", 15)],
         },
         "faq": [
-            {"frage": "Was kostet der Baustein Anfragen?", "antwort": preis_faq("anfragen")},
+            {"frage": "Was kostet das Paket Anfragen?", "antwort": preis_faq("anfragen")},
             {"frage": "Antwortet ein Programm an meiner Stelle?", "antwort": "Nein. Es bereitet die Antwort vor, Sie oder Ihr Team geben frei. Auf Wunsch können einfache Eingangsbestätigungen direkt gehen."},
             {"frage": "Welche Postfächer und Kalender lassen sich anbinden?", "antwort": "Das Postfach verbinden Sie über Microsoft 365 oder per IMAP mit App-Passwort. " + anbindung()},
-            {"frage": "Für welche Branchen eignet sich der Baustein besonders?", "antwort": "Für Immobilienverwaltungen, Arztpraxen sowie Pflegeheime und Spitex. Die Fachsoftware führt dort Objekte, Patientendaten oder Pflegeleistungen; der Baustein ergänzt sie um Antwortentwürfe aus Vorlagen, die Terminbuchung durch die Interessenten selbst und das Nachfassen bei offenen Anfragen."},
+            {"frage": "Für welche Branchen eignet sich das Paket besonders?", "antwort": "Für Immobilienverwaltungen, Arztpraxen sowie Pflegeheime und Spitex. Die Fachsoftware führt dort Objekte, Patientendaten oder Pflegeleistungen; das Paket ergänzt sie um Antwortentwürfe aus Vorlagen, die Terminbuchung durch die Interessenten selbst und das Nachfassen bei offenen Anfragen."},
             {"frage": "Was passiert mit den Daten der Interessenten?", "antwort": "Wir bearbeiten sie in Ihrem Auftrag. Vor dem Start schliessen wir einen Vertrag zur Auftragsbearbeitung ab."},
         ],
-        "thema": "Baustein Anfragen",
+        "thema": "Paket Anfragen",
     },
     {
         "slug": "wartung", "katalog": "wartung", "pfad": "/wartung-service/", "name": "Wartung und Service", "sitemap": True,
@@ -134,7 +134,7 @@ PAKETE = [
                         % ("A" + preis_satz("wartung").split(" (")[0][1:]),
         "h1": "Wartung und Service: rechtzeitig erinnert",
         "lead": "Wer fällig ist, erhält eine kurze Nachricht mit einem Terminvorschlag. Sie geben jede Nachricht frei.",
-        "kurzantwort": "Der Baustein Wartung und Service erkennt in Ihrer Kunden- oder Anlagenliste, wer fällig ist, zum Beispiel für Service, "
+        "kurzantwort": "Das Paket Wartung und Service erkennt in Ihrer Kunden- oder Anlagenliste, wer fällig ist, zum Beispiel für Service, "
                        "Reifenwechsel, MFK-Vorbereitung, Heizungs- oder Boilerwartung, und bereitet eine kurze Erinnerung mit Terminvorschlag per SMS "
                        "oder E-Mail vor; jede Nachricht geben Sie frei, jede enthält einen Abmeldelink. Er kostet %s, monatlich kündbar und ohne "
                        "Einrichtungsgebühr." % preis_satz("wartung"),
@@ -151,25 +151,25 @@ PAKETE = [
             ("Freigabe und Abmeldung", "Jede Nachricht liegt als Entwurf vor, Sie geben frei. Jede enthält einen Abmeldelink; wer sich abmeldet, erhält nichts mehr."),
         ],
         "faq": [
-            {"frage": "Was kostet der Baustein Wartung und Service?", "antwort": preis_faq("wartung")},
+            {"frage": "Was kostet das Paket Wartung und Service?", "antwort": preis_faq("wartung")},
             {"frage": "Welche Daten brauchen Sie?", "antwort": "Eine Liste mit Kunde, Kontakt, Fahrzeug oder Anlage und dem Datum der letzten Wartung, zum Beispiel als Excel- oder CSV-Export aus Ihrem Programm. Die Intervalle legen Sie fest."},
             {"frage": "Wird etwas ohne mich verschickt?", "antwort": "Nein. Jede Erinnerung liegt als Entwurf vor, Sie geben frei. Jede Nachricht enthält einen Abmeldelink."},
             {"frage": "Wen schreiben Sie an?", "antwort": "Kundinnen und Kunden, die bei Ihnen Service oder Wartung beziehen. Frühere Kunden (bald) nur, wenn Sie bestätigen, dass sie beim Kauf auf die Möglichkeit hingewiesen wurden, Werbung abzulehnen. Wer keine Nachrichten möchte, wird sofort ausgetragen."},
             {"frage": "Wer erhält die Bitte um eine Bewertung?", "antwort": "Die Bewertungsbitte kommt bald dazu. Sie geht dann an alle Kundinnen und Kunden nach dem Termin, nie nur an die zufriedenen. Auch diese Nachricht geben Sie frei."},
-            {"frage": "Mein Programm erinnert schon. Brauche ich das?", "antwort": "Wenn Ihr Programm Erinnerungen bereits gut versendet, eher nicht. Der Baustein lohnt sich, wenn Sie heute mit Excel, einem Rechnungsprogramm oder von Hand erinnern."},
+            {"frage": "Mein Programm erinnert schon. Brauche ich das?", "antwort": "Wenn Ihr Programm Erinnerungen bereits gut versendet, eher nicht. Das Paket lohnt sich, wenn Sie heute mit Excel, einem Rechnungsprogramm oder von Hand erinnern."},
         ],
-        "thema": "Baustein Wartung und Service",
+        "thema": "Paket Wartung und Service",
     },
     {
         "slug": "unterlagen", "katalog": "unterlagen", "pfad": "/unterlagen-einfordern/", "name": "Unterlagen einfordern", "sitemap": True,
         "fuer": "Treuhandbüros",
         "kurz": "Fehlende Unterlagen pro Mandant erkennen, freundlich anfordern und nachfassen, bis das Dossier vollständig ist.",
-        "titel": "Unterlagen einfordern: Baustein für Treuhandbüros | Meyssens",
+        "titel": "Unterlagen einfordern: Paket für Treuhandbüros | Meyssens",
         "beschreibung": "Fehlende Belege freundlich anfordern und nachfassen, jede Nachricht geben Sie frei. %s. Preis ansehen."
                         % preis_satz("unterlagen").split(" (")[0].replace("ab ", "Ab ", 1),
         "h1": "Unterlagen einfordern: vollständig vor dem Termin",
         "lead": "Für jeden Mandanten wissen Sie, was noch fehlt. Erinnerungen entstehen als Entwurf, Sie geben frei.",
-        "kurzantwort": "Der Baustein Unterlagen einfordern erstellt für jeden Mandanten eine Liste der Unterlagen, die für Steuererklärung oder "
+        "kurzantwort": "Das Paket Unterlagen einfordern erstellt für jeden Mandanten eine Liste der Unterlagen, die für Steuererklärung oder "
                        "Abschluss noch fehlen, und bereitet Anfragen mit persönlichem Hochlade-Link und Erinnerungen als Entwurf vor; Sie prüfen und "
                        "geben frei. Er kostet %s, monatlich kündbar." % preis_satz("unterlagen"),
         "schritte": [
@@ -185,12 +185,12 @@ PAKETE = [
             ("Eingang abhaken", "Eingetroffene Unterlagen werden der Liste zugeordnet, die Erinnerungen hören auf."),
         ],
         "faq": [
-            {"frage": "Was kostet der Baustein Unterlagen einfordern?", "antwort": preis_faq("unterlagen")},
+            {"frage": "Was kostet das Paket Unterlagen einfordern?", "antwort": preis_faq("unterlagen")},
             {"frage": "Wird etwas ohne mich verschickt?", "antwort": "Nein. Jede Anfrage und Erinnerung liegt als Entwurf vor, Sie geben frei."},
             {"frage": "Brauche ich ein neues Programm?", "antwort": "Nein. Wir arbeiten mit Ihrer Mandantenliste und Ihren Vorlagen. " + anbindung()},
             {"frage": "Wo liegen die Daten?", "antwort": "Das regeln wir vor dem Start schriftlich in einem Vertrag zur Auftragsbearbeitung, vor dem ersten Datenaustausch."},
         ],
-        "thema": "Baustein Unterlagen einfordern",
+        "thema": "Paket Unterlagen einfordern",
     },
     {
         "slug": "offerten", "katalog": "offerten", "pfad": "/offerten-nachfassen/", "name": "Offerten nachfassen", "sitemap": True,
@@ -203,7 +203,7 @@ PAKETE = [
         "lead": "Sie sehen, welche Offerten noch offen sind. Nachfragen entstehen als Entwurf, Sie geben frei.",
         "kurzantwort": "Offerten nachfassen zeigt Ihnen, welche Offerten noch ohne Antwort sind, und bereitet nach 7 und nach 14 Tagen eine kurze, "
                        "persönliche Nachfrage als Entwurf vor; Sie prüfen und geben frei, und bei Antwort oder Auftrag hört das Nachfassen auf. "
-                       "Der Baustein ist im Konfigurator bestellbar, %s, monatlich kündbar." % preis_satz("offerten"),
+                       "Das Paket ist im Konfigurator bestellbar, %s, monatlich kündbar." % preis_satz("offerten"),
         "schritte": [
             {"symbol": "daten", "titel": "Offen", "zeile": "Offerte 2027-044, 7 Tage", "text": "Offene Offerten aus Ihrer Software (zum Beispiel als Export) oder aus dem Postfach."},
             {"symbol": "eingang", "titel": "Nachfrage", "zeile": "Kurz und persönlich", "text": "Kurze Nachfrage als Entwurf zur Freigabe, höchstens zweimal."},
@@ -217,7 +217,7 @@ PAKETE = [
             ("Monatsübersicht", "Offen, angenommen, abgesagt."),
         ],
         "faq": [
-            {"frage": "Was kostet Offerten nachfassen?", "antwort": "Offerten nachfassen ist ein eigener Baustein im Katalog und kostet %s, monatlich kündbar." % preis_satz("offerten")},
+            {"frage": "Was kostet Offerten nachfassen?", "antwort": "Offerten nachfassen ist ein eigenes Paket im Katalog und kostet %s, monatlich kündbar." % preis_satz("offerten")},
             {"frage": "Wirkt das nicht aufdringlich?", "antwort": "Höchstens zwei kurze Nachfragen, im Ton, den Sie festlegen. Jede Nachricht geben Sie frei."},
             {"frage": "Woher kommen die Offerten?", "antwort": "Aus Ihrer Software (zum Beispiel als Export) oder aus dem Ordner der gesendeten Offerten in Ihrem Postfach. Das klären wir per Mail."},
             {"frage": "Wird etwas ohne mich verschickt?", "antwort": "Nein. Jede Nachfrage liegt als Entwurf vor, Sie geben frei."},
