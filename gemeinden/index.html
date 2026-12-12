@@ -4,7 +4,7 @@
 <script>/* Sprachseiten (sprachseiten.py) */window.MS_SPRACHEN={"de": "/gemeinden/", "fr": "/fr/gemeinden/", "it": "/it/gemeinden/", "en": "/en/gemeinden/"};(function(){var c="de",m=window.MS_SPRACHEN;try{var l=localStorage.getItem("meyssens_lang");if(c==="de"&&l&&l!=="de"&&m[l]){location.replace(m[l]+location.search+location.hash);return}if(c!=="de")localStorage.setItem("meyssens_lang",c)}catch(e){}document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest(".lang-btn");if(!b)return;var z=b.getAttribute("data-lang");if(!m[z])return;e.preventDefault();e.stopImmediatePropagation();try{localStorage.setItem("meyssens_lang",z)}catch(x){}if(z!==c){try{window.umami&&umami.track("sprache-wechseln",{sprache:z})}catch(x){}location.href=m[z]+location.hash}},true)})();</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<script>/* Gespeicherte Sprache FR/IT/EN: Inhalt bis zur Übersetzung verbergen (kein Layoutsprung) und Übersetzungen sofort vorladen */try{var l=localStorage.getItem('meyssens_lang');if(l==='fr'||l==='it'||l==='en'){document.documentElement.classList.add('sprache-laedt');var p=document.createElement('link');p.rel='preload';p.as='script';p.href='/assets/gemeinden-sprachen.js?v=008f609807';document.head.appendChild(p)}}catch(e){}</script>
+<script>/* Gespeicherte Sprache FR/IT/EN: Inhalt bis zur Übersetzung verbergen (kein Layoutsprung) und Übersetzungen sofort vorladen */try{var l=localStorage.getItem('meyssens_lang');if(l==='fr'||l==='it'||l==='en'){document.documentElement.classList.add('sprache-laedt');var p=document.createElement('link');p.rel='preload';p.as='script';p.href='/assets/gemeinden-sprachen.js?v=5a9a82bc30';document.head.appendChild(p)}}catch(e){}</script>
 <title>Bürgerbeteiligung für Städte und Gemeinden – Meyssens</title>
 <meta name="keywords" content="digitale Bürgerbeteiligung Schweiz, Bürgerbeteiligungsplattform Gemeinde, Decidim, Online Bürgerbeteiligung, partizipatives Budget Gemeinde, digitale Partizipation Städte und Gemeinden">
 <meta name="description" content="Digitale Bürgerbeteiligung für Gemeinden in der Schweiz: Plattform auf Basis von Decidim, Jahrespreis nach Einwohnerzahl. Preise ansehen.">
@@ -89,7 +89,7 @@
       "name": "Wie lange dauert die Einrichtung?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Die Plattform steht in der Regel innerhalb von 5 Werktagen bereit. Logo, Farben und Inhalte richten Sie selbst ein oder bestellen «Einrichtung durch uns» (einmalig CHF 490)."
+        "text": "Die Einrichtung beginnt mit der Bestellung. Logo, Farben und Inhalte richten Sie selbst ein oder bestellen «Einrichtung durch uns» (einmalig CHF 490)."
       }
     },
     {
@@ -428,7 +428,7 @@
       <div class="schritt-text">
         <span class="schritt-nr">02 / 03</span>
         <h3 data-i18n="ablauf3.s2.h">Einrichtung</h3>
-        <p data-i18n="ablauf3.s2.p">Die Plattform steht innerhalb von 5 Werktagen bereit. Mit «Einrichtung durch uns» (einmalig CHF 490) richten wir sie mit Ihrem Logo, Ihren Themen und einem ersten Projekt ein.</p>
+        <p data-i18n="ablauf3.s2.p">Die Einrichtung beginnt mit der Bestellung. Mit «Einrichtung durch uns» (einmalig CHF 490) richten wir sie mit Ihrem Logo, Ihren Themen und einem ersten Projekt ein.</p>
         <span class="step-tag" data-i18n="ablauf.s2.tag">Wenige Wochen</span>
       </div>
       <div class="schritt-bild" style="--z:2">
@@ -556,7 +556,7 @@
     <div class="faq-item r d1"><button class="faq-q" aria-expanded="false"><span data-i18n="faq.q1">Brauchen wir eine eigene IT-Infrastruktur?</span><span class="faq-icon"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="var(--blue)" stroke-width="2" stroke-linecap="round"><path d="M6 2v8M2 6h8"/></svg></span></button><div class="faq-a" role="region"><p class="faq-a-inner" data-i18n="faq.a1">Nein. Meyssens ist ein vollständig verwalteter Dienst (Managed Service). Wir kümmern uns um Hosting, Updates, Backups und Sicherheit. Ihre Gemeinde braucht keine eigene Server-Infrastruktur und kein internes IT-Know-how.</p></div></div>
     <div class="faq-item r d2"><button class="faq-q" aria-expanded="false"><span data-i18n="faq.q2">Ist eine öffentliche Ausschreibung nötig?</span><span class="faq-icon"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="var(--blue)" stroke-width="2" stroke-linecap="round"><path d="M6 2v8M2 6h8"/></svg></span></button><div class="faq-a" role="region"><p class="faq-a-inner" data-i18n="faq.a2">Für kleine Aufträge ist oft eine Direktvergabe möglich; die Grenzen hängen von Ihrer Gemeinde und Ihrem Land ab, wir klären das gern im Gespräch.</p></div></div>
     <div class="faq-item r d3"><button class="faq-q" aria-expanded="false"><span data-i18n="faq.q3">Was ist Decidim und warum setzt Meyssens darauf?</span><span class="faq-icon"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="var(--blue)" stroke-width="2" stroke-linecap="round"><path d="M6 2v8M2 6h8"/></svg></span></button><div class="faq-a" role="region"><p class="faq-a-inner" data-i18n="faq.a3">Meyssens basiert auf Decidim, einer Open-Source-Plattform, die Städte weltweit einsetzen. Der Quellcode ist offen, es gibt keine Bindung an einen Hersteller, und Ihre Daten lassen sich jederzeit exportieren.</p></div></div>
-    <div class="faq-item r"><button class="faq-q" aria-expanded="false"><span data-i18n="faq.q4">Wie lange dauert die Einrichtung?</span><span class="faq-icon"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="var(--blue)" stroke-width="2" stroke-linecap="round"><path d="M6 2v8M2 6h8"/></svg></span></button><div class="faq-a" role="region"><p class="faq-a-inner" data-i18n="faq.a4">Die Plattform steht in der Regel innerhalb von 5 Werktagen bereit. Logo, Farben und Inhalte richten Sie selbst ein oder bestellen «Einrichtung durch uns» (einmalig CHF 490).</p></div></div>
+    <div class="faq-item r"><button class="faq-q" aria-expanded="false"><span data-i18n="faq.q4">Wie lange dauert die Einrichtung?</span><span class="faq-icon"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="var(--blue)" stroke-width="2" stroke-linecap="round"><path d="M6 2v8M2 6h8"/></svg></span></button><div class="faq-a" role="region"><p class="faq-a-inner" data-i18n="faq.a4">Die Einrichtung beginnt mit der Bestellung. Logo, Farben und Inhalte richten Sie selbst ein oder bestellen «Einrichtung durch uns» (einmalig CHF 490).</p></div></div>
     <div class="faq-item r"><button class="faq-q" aria-expanded="false"><span data-i18n="faq.q5">Welche Sprachen werden unterstützt?</span><span class="faq-icon"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="var(--blue)" stroke-width="2" stroke-linecap="round"><path d="M6 2v8M2 6h8"/></svg></span></button><div class="faq-a" role="region"><p class="faq-a-inner" data-i18n="faq.a5">Die Plattform unterstützt Deutsch, Französisch und Italienisch. Mehrsprachige Gemeinden können die Plattform vollständig in mehreren Sprachen betreiben.</p></div></div>
     <div class="faq-item r"><button class="faq-q" aria-expanded="false"><span data-i18n="faq.q6">Wie sicher sind die Daten unserer Einwohnerinnen und Einwohner?</span><span class="faq-icon"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="var(--blue)" stroke-width="2" stroke-linecap="round"><path d="M6 2v8M2 6h8"/></svg></span></button><div class="faq-a" role="region"><p class="faq-a-inner" data-i18n="faq.a6">Datenschutz nach Schweizer Recht, Vereinbarung über die Auftragsbearbeitung (AVV) in jeder Bestellung. Wir bearbeiten nur die Daten, die die Plattform braucht (Datenminimierung).</p></div></div>
     <div class="faq-item r"><button class="faq-q" aria-expanded="false"><span data-i18n="faq.q7">Was passiert mit unseren Daten bei einer Kündigung?</span><span class="faq-icon"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="var(--blue)" stroke-width="2" stroke-linecap="round"><path d="M6 2v8M2 6h8"/></svg></span></button><div class="faq-a" role="region"><p class="faq-a-inner" data-i18n="faq.a7">Sie erhalten alle Ihre Daten in einem standardisierten Format (Export). Da Decidim Open Source ist, können Sie die Plattform jederzeit selbst weiterbetreiben oder zu einem anderen Anbieter wechseln. Es gibt keinen Lock-in.</p></div></div>
@@ -791,7 +791,7 @@ document.querySelectorAll('form[action*="app.meyssens.ch/api/v1/kontakt"]:not([d
     if(!warten){
       warten = [];
       var s = document.createElement('script');
-      s.src = '/assets/gemeinden-sprachen.js?v=008f609807';
+      s.src = '/assets/gemeinden-sprachen.js?v=5a9a82bc30';
       s.onload = function(){ warten.forEach(function(f){ f(); }); };
       s.onerror = fertigGeladen;
       document.head.appendChild(s);
