@@ -14,7 +14,7 @@
             <span class="klein">${esc(START.texte[e.modus].replace("{werktage}", w))}</span>`;
   }
   function karten() {
-    $("#bausteine").innerHTML = KAT.bausteine.filter(b => b.zielgruppe === "unternehmen").map(b => {
+    $("#bausteine").innerHTML = KAT.bausteine.filter(b => b.zielgruppe === "unternehmen" && b.sichtbar !== "nur_branchenseite").map(b => {   // E-156: nur auf der Branchenseite
       const bald = b.status !== "verfuegbar";
       const opt = b.staffeln.map(s => `<option value="${s.id}">bis ${s.bis.toLocaleString("de-CH")} ${esc(s.bis === 1 && b.einheit_einzahl ? b.einheit_einzahl : b.einheit)}: ${MeyssensPreis.chf(s.preis_monat_rappen)} pro Monat</option>`).join("");
       const extra = (b.enthaelt || []).concat((b.enthaelt_bald || []).map(x => x + " (bald)"));

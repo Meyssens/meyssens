@@ -38,11 +38,20 @@ def p_chf(bid):
     return KT.chf(KT.ab_monat(bid))
 
 
+def p_branche(slug, bid, seite=False):
+    # «ab»-Preis: Branchenpaket im Tiefenausbau (Katalog oder lokaler Entwurf), sonst das Katalogpaket. Ausserhalb der Branchenseite
+    # (llms.txt, Fragen) gilt das Branchenpaket erst, wenn es bestellbar ist; auf der Seite selbst (seite=True) immer.
+    n = BN.lade(ROOT)["branchen"].get(slug, {})
+    if n.get("tief") and (seite or not BN.tief_paket(n, KT, ROOT)["bald"]):
+        return BN.chf_rappen(BN.tief_paket(n, KT, ROOT)["stufen"][0]["preis_monat_rappen"])
+    return p_chf(bid)
+
+
 # 15 typische Fragen: (Frage, erwartete Seite, Stichworte, die in der Antwort stehen müssen). Preise nur aus dem Katalog.
 FRAGEN = [
     ("Was kostet ein automatisches Mahnwesen für ein Bauunternehmen?", "/branchen/bauunternehmen/", ["Mahnwesen", p_chf("mahnwesen")]),
     ("Welche Software hilft einer Arztpraxis, Anfragen schneller zu beantworten?", "/branchen/arztpraxen/", ["Anfragen", p_chf("anfragen")]),
-    ("Wie fordert ein Treuhandbüro fehlende Unterlagen bei Mandanten ein?", "/branchen/treuhaender/", ["Unterlagen einfordern", p_chf("unterlagen")]),
+    ("Wie fordert ein Treuhandbüro fehlende Unterlagen bei Mandanten ein?", "/branchen/treuhaender/", ["Unterlagen einfordern", p_branche("treuhaender", "unterlagen")]),
     ("Gibt es ein Werkzeug, um Honorarofferten im Architekturbüro nachzufassen?", "/branchen/architekturbueros/", ["Offerten nachfassen"]),
     ("Wie erinnere ich Kundinnen und Kunden an fällige Wartungen (Sanitär, Heizung)?", "/branchen/sanitaer-heizung/", ["Wartung und Service", p_chf("wartung")]),
     ("Was kostet die Automatisierung für eine Zahnarztpraxis?", "/branchen/zahnarztpraxen/", ["Anfragen", p_chf("anfragen")]),
@@ -93,7 +102,7 @@ def pruefe_links(seiten):
 
 def pruefe_preise(seiten):
     befunde = []
-    betraege = KT.betraege()
+    betraege = KT.betraege() | BN.entwurf_betraege(ROOT, KT)  # Entwurfspakete (nur lokal, branchen_neu/_pakete_entwurf.json)
     for url, t in seiten.items():
         de = re.sub(r"^/(fr|it|en)/", "/", url)
         if de.startswith(AUSNAHMEN_BETRAG):
@@ -125,8 +134,8 @@ def pruefe_preise(seiten):
     for slug, n in BN.lade(ROOT)["branchen"].items():
         if n.get("paket"):
             t = seiten.get("/branchen/%s/" % slug, "")
-            if "<strong>%s</strong>" % p_chf(n["paket"]) not in t[t.find('<section class="bn-held">'):t.find('<section class="bn-kurz')]:
-                befunde.append("/branchen/%s/: Paketpreis %s (Katalog %s) fehlt im ersten Bildschirm" % (slug, p_chf(n["paket"]), n["paket"]))
+            if "<strong>%s</strong>" % p_branche(slug, n["paket"], True) not in t[t.find('<section class="bn-held">'):t.find('<section class="bn-kurz')]:
+                befunde.append("/branchen/%s/: Paketpreis %s (Katalog %s) fehlt im ersten Bildschirm" % (slug, p_branche(slug, n["paket"], True), n["paket"]))
     llms = (ROOT / "llms.txt").read_text(encoding="utf-8")
     for m in BETRAG.finditer(llms):
         rp = int(re.sub(r"\D", "", m.group(1))) * 100 + int(m.group(2) or 0)

@@ -61,6 +61,230 @@ STIL2 = ("\n<style>.bn .bn-kurz-abschnitt{padding-top:0;padding-bottom:.75rem}"
          ".bn .bn-r-fazit{margin:.7rem 0 0;color:var(--ink2);line-height:1.55}.bn .bn-r-fazit[hidden]{display:none}</style>")
 
 
+# Abschnitt «Abläufe» im Standardaufbau (früher fest in vorlage_branche_neu.html; Ausgabe byte-gleich)
+ABLAEUFE_ABSCHNITT = ('<section id="ablaeufe" class="bn-flaeche">\n'
+                      '  <span class="bn-label" data-i18n="b.ablaeufe.label">Abläufe</span>\n'
+                      '  <h2 data-i18n="b.ablaeufe.titel">So läuft es im Alltag</h2>\n'
+                      '  <p class="bn-lead" data-i18n="b.ablaeufe.lead">Jeder Ablauf bereitet die Arbeit vor. Was Ihren Betrieb verlässt, geben Sie frei.</p>\n'
+                      '  <div class="bn-ablaeufe">\n%s\n  </div>\n</section>')
+
+# Tiefenausbau (Auftrag Lionel 13.12.2026, Pilot Treuhand): Block «tief» in branchen_neu/<slug>.json. Eigenes Branchenpaket mit
+# Stufenpreisen, je Ablauf Nutzen, Schritte, Preis, Knopf und animiertes Beispiel (assets/branche-tief.css/.js, nur auf diesen
+# Seiten geladen). Gemeinsame Texte in branchen_neu/_tief.json, Preise aus dem Katalog oder bis zur Aufnahme durch web aus
+# branchen_neu/_pakete_entwurf.json (nur lokal; veröffentlicht wird erst nach Bestätigung der Lieferbarkeit und Freigabe).
+ENTWURF_DATEI = "_pakete_entwurf.json"
+TIEF_DATEI = "_tief.json"
+MODUL_DATEI = "_module.json"
+TIEF_STATUS = ("ok", "offen", "frist", "entwurf")
+TIEF_KOPF = ('\n<link rel="stylesheet" href="/assets/branche-tief.css">'
+             '\n<script src="/assets/branche-tief.js" defer></script>')  # ?v=… setzt build.py (versioniere_assets)
+
+
+def entwurf_pakete(root):
+    """Branchenpakete, die noch nicht im Katalog stehen ({id: {name, einheit, stufen}})."""
+    p = root / ORDNER / ENTWURF_DATEI
+    if not p.exists():
+        return {}
+    return {k: v for k, v in json.loads(p.read_text(encoding="utf-8")).items() if not k.startswith("_")}
+
+
+def tief_paket(n, KT, root):
+    """Branchenpaket des Tiefenausbaus {name, einheit (je Sprache), stufen [{bis, preis_monat_rappen}], bald}: aus dem Katalog
+    (Übersetzungen von Name und Einheit aus dem Block «tief»), sonst aus dem lokalen Entwurf. Abbruch, wenn es an beiden Orten steht."""
+    x = n["tief"]
+    pid = x["paket"]
+    entwurf = entwurf_pakete(root)
+    alle = {b["id"]: b for b in KT.KAT["bausteine"]}
+    alle.update(getattr(KT, "VERBORGEN", {}))  # im Build ausgeblendete Branchenpakete («bald», nur Branchenseite)
+    if pid in alle:
+        if pid in entwurf:
+            raise SystemExit("Paket %s steht im Katalog und in %s: Entwurf löschen" % (pid, ENTWURF_DATEI))
+        b = alle[pid]
+        for k in ("name", "einheit"):
+            if x[k]["de"] != b[k]:
+                raise SystemExit("%s: tief.%s.de «%s» weicht vom Katalog ab («%s»)" % (DATEI, k, x[k]["de"], b[k]))
+        return {"name": x["name"], "einheit": x["einheit"], "bald": b["status"] != "verfuegbar",
+                "stufen": [{"bis": s["bis"], "preis_monat_rappen": s["preis_monat_rappen"]} for s in b["staffeln"]]}
+    if pid in entwurf:
+        return dict(entwurf[pid], bald=False)
+    raise SystemExit("Paket %s weder im Katalog noch in %s" % (pid, ENTWURF_DATEI))
+
+
+def entwurf_betraege(root, KT=None):
+    """Monatspreise, die nur auf Branchenseiten stehen, in Rappen (für die Preisprüfungen in test_seiten.py und kontrolllauf.py):
+    Entwurfspakete, im Build ausgeblendete Katalogpakete («bald», nur Branchenseite) und Module «bald verfügbar» (_module.json)."""
+    r = {s["preis_monat_rappen"] for p in entwurf_pakete(root).values() for s in p["stufen"]}
+    if KT is not None:
+        r |= {s["preis_monat_rappen"] for b in getattr(KT, "VERBORGEN", {}).values() for s in b["staffeln"]}
+    r |= {s["preis_monat_rappen"] for m in module(root).values() for s in m.get("staffeln", [])}
+    return r
+
+
+def module(root):
+    """Module «bald verfügbar» (nicht im Katalog, nur auf ihren Branchenseiten): branchen_neu/_module.json."""
+    p = root / ORDNER / MODUL_DATEI
+    if not p.exists():
+        return {}
+    return {k: v for k, v in json.loads(p.read_text(encoding="utf-8")).items() if not k.startswith("_")}
+
+
+def chf_rappen(rp):
+    return "CHF " + "{:,}".format(rp // 100).replace(",", "'") + (".%02d" % (rp % 100) if rp % 100 else "")
+
+
+def tief_mockup(t, key, m):
+    """Animiertes Beispiel eines Ergebnisdokuments: Kopf, Zeilen mit Status, Fusszeile. Ohne JavaScript und bei reduzierter
+    Bewegung steht der Endzustand; für Screenreader eine Beschreibung des ganzen Dokuments (übersetzt)."""
+    zeilen, aria = [], {s: [] for s in ("de",) + SPRACHEN}
+    for i, z in enumerate(m["zeilen"], 1):
+        if z["status"] not in TIEF_STATUS:
+            raise SystemExit("%s %s: Status %s unbekannt" % (DATEI, key, z["status"]))
+        zeilen.append('        <li class="tb-z tb-z-%s" style="--i:%d"><span class="tb-z-text" data-i18n="%s.m%d">%s</span>'
+                      '<span class="tb-z-wert" data-i18n="%s.m%d.w">%s</span></li>'
+                      % (z["status"], i - 1, key, i, t.setze("%s.m%d" % (key, i), z["text"]), key, i, t.setze("%s.m%d.w" % (key, i), z["wert"])))
+        for s in aria:
+            aria[s].append("%s: %s" % (z["text"][s], z["wert"][s]))
+    beispiel = {"de": "Beispiel mit erfundenen Daten", "fr": "Exemple avec des données fictives",
+                "it": "Esempio con dati inventati", "en": "Example with made-up data"}
+    beschr = {s: "%s. %s: %s. %s." % (beispiel[s], m["titel"][s], "; ".join(aria[s]), m["fuss"][s]) for s in aria}
+    return ('      <figure class="tb-dok" data-tb-dok>\n'
+            '        <div class="tb-dok-kopf"><span class="tb-dok-titel" data-i18n="%s.mt">%s</span>'
+            '<span class="tb-dok-marke" data-i18n="b.beispiel">Beispiel mit erfundenen Daten</span></div>\n'
+            '        <div class="tb-dok-flaeche" role="img" aria-label="%s" data-i18n-aria="%s.aria">\n'
+            '        <ul class="tb-zeilen" aria-hidden="true">\n%s\n        </ul>\n'
+            '        <p class="tb-dok-fuss" aria-hidden="true" data-i18n="%s.mf">%s</p>\n'
+            '        </div>\n      </figure>'
+            % (key, t.setze(key + ".mt", m["titel"]), t.setze(key + ".aria", beschr), key, "\n".join(zeilen),
+               key, t.setze(key + ".mf", m["fuss"])))
+
+
+def tief_teile(t, slug, n, tp, allg, aktion, preiszeile, paket_name):
+    """Paketkarte mit Stufenpreisen und die Ablauf-Blöcke des Branchenpakets. tp: Paket mit name, einheit, stufen."""
+    x = n["tief"]
+    stufen = []
+    for i, s in enumerate(tp["stufen"], 1):
+        bis = "{:,}".format(s["bis"]).replace(",", "'")
+        bis_l = {"de": bis, "fr": "{:,}".format(s["bis"]).replace(",", " "), "it": "{:,}".format(s["bis"]).replace(",", "."), "en": "{:,}".format(s["bis"])}
+        stufen.append('        <li><span data-i18n="bt.st%d">%s</span><span class="tb-stufe-preis" data-i18n-html="bt.st%d.p">%s</span></li>'
+                      % (i, t.setze("bt.st%d" % i, {s_: x["stufe"][s_] % {"bis": bis_l[s_], "einheit": tp["einheit"][s_]} for s_ in ("de",) + SPRACHEN}),
+                         i, t.setze("bt.st%d.p" % i, allg["b.t.stufe.preis"], roh=True, fmt={"preis": chf_rappen(s["preis_monat_rappen"])})))
+    # Zusatz (z. B. GwG-Prüfung bei Treuhand): im Paket enthalten, aber kein Hauptargument; ohne Beispiel-Dokument, schlicht dargestellt
+    liste = "\n".join('        <li%s>%s<a href="#tb-%s"><strong data-i18n="bt.a%d.t">%s</strong></a> <span data-i18n="bt.a%d.n">%s</span></li>'
+                      % (' class="tb-zusatz"' if a.get("zusatz") else "",
+                         '<span data-i18n="bt.zusatz_kurz">%s</span> ' % t.setze("bt.zusatz_kurz", x["zusatz_kurz"]) if a.get("zusatz") else "",
+                         a["id"], i, t.setze("bt.a%d.t" % i, a["titel"]), i, t.setze("bt.a%d.n" % i, a["nutzen"]))
+                      for i, a in enumerate(x["ablaeufe"], 1))
+    karte = ('    <article class="bn-paket tb-paket">\n'
+             '      <div class="tb-paket-kopf">\n'
+             '        <p class="bn-angebot-art"><span class="bn-marke" data-i18n="b.paket">Paket</span></p>\n'
+             '        <h3 class="bn-angebot-name"><span data-i18n="b.q.auf">«</span><span data-i18n="bn.paket_name">%s</span><span data-i18n="b.q.zu">»</span></h3>\n'
+             '        <p class="tb-stufen-titel" data-i18n="bt.stufen_titel">%s</p>\n'
+             '        <ul class="tb-stufen">\n%s\n        </ul>\n'
+             '        <p class="bn-laufzeit" data-i18n="b.laufzeit">%s</p>\n'
+             '        <p class="bn-aktion">%s</p>\n'
+             '      </div>\n'
+             '      <div class="tb-paket-inhalt">\n'
+             '        <p class="tb-enthalten" data-i18n="bt.enthalten">%s</p>\n'
+             '        <ul class="tb-liste">\n%s\n        </ul>\n'
+             '      </div>\n'
+             '    </article>'
+             % (paket_name, t.setze("bt.stufen_titel", x["stufen_titel"]), "\n".join(stufen), html.escape(allg["b.laufzeit"]["de"]),
+                aktion["paket"], t.setze("bt.enthalten", x["enthalten"]), liste))
+    knopf = aktion["paket"].replace('class="btn-p"', 'class="btn-s"', 1)
+    bloecke = []
+    for i, a in enumerate(x["ablaeufe"], 1):
+        key = "bt.a%d" % i
+        if len(a["schritte"]) != 4:
+            raise SystemExit("%s %s: Ablauf %s braucht genau 4 Schritte" % (DATEI, slug, a["id"]))
+        schritte = "\n".join('          <li data-i18n="%s.s%d">%s</li>' % (key, j, t.setze("%s.s%d" % (key, j), s))
+                             for j, s in enumerate(a["schritte"], 1))
+        hinweis = ('        <p class="tb-hinweis" data-i18n="%s.h">%s</p>\n' % (key, t.setze(key + ".h", a["hinweis"]))
+                   if a.get("hinweis") else "")
+        art = ('<span data-i18n="bt.zusatz_label">%s</span>' % t.setze("bt.zusatz_label", x["zusatz_label"]) if a.get("zusatz")
+               else '<span class="bn-marke" data-i18n="b.paket">Paket</span> <span data-i18n="bt.im_paket">%s</span>' % t.setze("bt.im_paket", x["im_paket"]))
+        bloecke.append(
+            '    <article class="tb-ablauf%s" id="tb-%s">\n'
+            '      <div class="tb-text">\n'
+            '        <p class="tb-art">%s</p>\n'
+            '        <h3 data-i18n="%s.t">%s</h3>\n'
+            '        <p class="tb-nutzen"><strong data-i18n="bt.nutzen_label">%s</strong> <span data-i18n="%s.n">%s</span></p>\n'
+            '        <ol class="tb-schritte">\n%s\n        </ol>\n'
+            '%s%s'
+            '      </div>\n%s\n'
+            '    </article>'
+            % (" tb-ablauf-zusatz" if a.get("zusatz") else "", a["id"], art, key, html.escape(a["titel"]["de"]),
+               t.setze("bt.nutzen_label", x["nutzen_label"]), key, html.escape(a["nutzen"]["de"]), schritte, hinweis,
+               "" if a.get("zusatz") else  # Zusatz: kein eigener Preis und kein eigener Knopf (gehört zum Paket)
+               '        <p class="tb-preis"><span data-i18n-html="b.preiszeile">%s</span> · <a href="#angebote" data-i18n="bt.stufen_titel">%s</a></p>\n'
+               '        <p class="bn-aktion">%s</p>\n' % (preiszeile, html.escape(x["stufen_titel"]["de"]), knopf),
+               tief_mockup(t, key, a["mockup"]) if a.get("mockup") else ""))
+    return karte, bloecke
+
+
+def modul_abschnitt(t, n, mods, allg, slug):
+    """Abschnitt «Bald verfügbar» (Lionel 13.12.2026): Module, die noch nicht im Katalog stehen, nur auf ihrer Branchenseite.
+    Je Modul ein Ablauf-Block wie im Tiefenausbau (Nutzen, vier Schritte, Hinweis, Beispiel-Dokument), Preis aus
+    branchen_neu/_module.json und Knopf «Bald verfügbar: vormerken» zum Anfrageformular (Thema vorausgefüllt)."""
+    bloecke = []
+    for i, m in enumerate(n["module"], 1):
+        md = mods.get(m["modul"])
+        if not md:
+            raise SystemExit("%s: Modul %s fehlt in %s" % (DATEI, m["modul"], MODUL_DATEI))
+        a, key = m["ablauf"], "bm.a%d" % i
+        if len(a["schritte"]) != 4:
+            raise SystemExit("%s: Modul %s braucht genau 4 Schritte" % (DATEI, m["modul"]))
+        preis = {"p%d" % j: chf_rappen(s["preis_monat_rappen"]) for j, s in enumerate(md["staffeln"], 1)}
+        if not md.get("bald", True):
+            # Modul ist inzwischen bestellbar: Preiszeile wie die übrigen Pakete, Knopf zum Konfigurator
+            md = dict(md, preis=allg["b.preiszeile"], bestellbar=True)
+            preis = {"monat": preis["p1"]}
+        schritte = "\n".join('          <li data-i18n="%s.s%d">%s</li>' % (key, j, t.setze("%s.s%d" % (key, j), s)) for j, s in enumerate(a["schritte"], 1))
+        hinweis = ('        <p class="tb-hinweis" data-i18n="%s.h">%s</p>\n' % (key, t.setze(key + ".h", a["hinweis"])) if a.get("hinweis") else "")
+        bloecke.append(
+            '    <article class="tb-ablauf bn-angebot tb-modul" id="bm-%s">\n'
+            '      <div class="tb-text">\n'
+            '        <p class="tb-art">%s <span data-i18n="%s.name">%s</span></p>\n'
+            '        <h3 class="bn-angebot-name" data-i18n="%s.t">%s</h3>\n'
+            '        <p class="tb-nutzen"><strong data-i18n="b.m.nutzen">%s</strong> <span data-i18n="%s.n">%s</span></p>\n'
+            '        <ol class="tb-schritte">\n%s\n        </ol>\n%s'
+            '        <p class="tb-preis" data-i18n-html="%s.preis">%s</p>\n'
+            '        <p class="bn-aktion">%s</p>\n'
+            '      </div>\n%s\n'
+            '    </article>'
+            % (a["id"], ('<span class="bn-marke" data-i18n="b.paket">Paket</span>' if md.get("bestellbar") else
+                         '<span class="bn-marke tb-marke-bald" data-i18n="b.m.label">%s</span>' % t.setze("b.m.label", allg["b.m.label"])),
+               key, t.setze(key + ".name", md["name"]),
+               key, t.setze(key + ".t", a["titel"]), t.setze("b.m.nutzen", allg["b.m.nutzen"]), key, t.setze(key + ".n", a["nutzen"]),
+               schritte, hinweis, key, t.setze(key + ".preis", md["preis"], roh=True, fmt=preis),
+               ('<a href="/konfigurator/?branche=%s" class="btn-s" data-i18n="b.zusammenstellen">%s</a>' % (slug, t.setze("b.zusammenstellen", allg["b.zusammenstellen"]))
+                if md.get("bestellbar") else
+                '<a href="#anfrage" class="btn-s" data-anfrage-thema data-i18n="b.vormerken">%s</a>' % t.setze("b.vormerken", allg["b.vormerken"])),
+               tief_mockup(t, key, a["mockup"])))
+    return ('<section id="bald" class="bn-flaeche tb-bald" aria-labelledby="bm-titel">\n'
+            '  <span class="bn-label" data-i18n="b.m.label">%s</span>\n'
+            '  <h2 id="bm-titel" data-i18n="b.m.titel">%s</h2>\n'
+            '  <p class="bn-lead" data-i18n="b.m.lead">%s</p>\n'
+            '  <div class="tb-bloecke">\n%s\n  </div>\n'
+            '</section>'
+            % (t.setze("b.m.label", allg["b.m.label"]), t.setze("b.m.titel", allg["b.m.titel"]), t.setze("b.m.lead", allg["b.m.lead"]), "\n".join(bloecke)))
+
+
+def tief_abschnitt(t, x, bloecke, weitere, allg):
+    """Abschnitt «Abläufe» im Tiefenausbau: Blöcke des Branchenpakets, danach die übrigen Abläufe nach Mass (falls vorhanden)."""
+    rest = [a for a in weitere if a.startswith("    <article")]
+    anker = [a for a in weitere if not a.startswith("    <article")]
+    return ('<section id="ablaeufe" class="bn-flaeche tb-ablaeufe">\n%s'
+            '  <span class="bn-label" data-i18n="b.ablaeufe.label">Abläufe</span>\n'
+            '  <h2 data-i18n="bt.ablaeufe_titel">%s</h2>\n'
+            '  <p class="bn-lead" data-i18n="bt.ablaeufe_lead">%s</p>\n'
+            '  <div class="tb-bloecke">\n%s\n  </div>\n%s'
+            '</section>'
+            % ("".join("  " + a + "\n" for a in anker), t.setze("bt.ablaeufe_titel", x["ablaeufe_titel"]), t.setze("bt.ablaeufe_lead", x["ablaeufe_lead"]),
+               "\n".join(bloecke),
+               ('  <h3 class="tb-weitere-titel" data-i18n="bt.weitere_titel">%s</h3>\n  <div class="bn-ablaeufe">\n%s\n  </div>\n'
+                % (t.setze("bt.weitere_titel", x["weitere_titel"]), "\n".join(rest))) if rest else ""))
+
+
 def symbol(art):
     return ('<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" '
             'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">%s</svg>' % SYMBOLE[art])
@@ -281,10 +505,17 @@ def baue(b, n, allg, ctx):
     if v2:
         allg = dict(allg, **ctx.get("allgemein2", {}))
     allg = dict(allg, **n.get("allgemein", {}))
+    # Abläufe nach Mass, die ein Modul ersetzt (Feld «ersetzt_durch»), fallen weg, sobald das Modul bestellbar ist (Lionel 13.12.2026)
+    weg = [a for a in n["ablaeufe"] if a.get("ersetzt_durch") and not ctx.get("module", {}).get(a["ersetzt_durch"], {}).get("bald", True)]
+    if weg:
+        n = dict(n, ablaeufe=[a for a in n["ablaeufe"] if a not in weg])
+    tief = n.get("tief")
+    if tief or n.get("module"):
+        allg = dict(allg, **ctx["tief_allgemein"])
     t = Texte()
     for key, werte in allg.items():
         if key in ("b.preiszeile", "b.preiszeile.bald", "b.leiste", "b.ka.stand", "b.langtext.hinweis", "b.weitere.ab", "b.weitere.ab.bald",
-                   "b.mwst") or key.startswith("b.testlauf."):
+                   "b.mwst") or key.startswith(("b.testlauf.", "b.t.")):
             continue
         t.setze(key, werte, roh=True)
     # MWST-Hinweis wörtlich aus dem Katalog (E-59), übersetzt über katalog.py; steht bei jedem Preis der Seite
@@ -300,6 +531,16 @@ def baue(b, n, allg, ctx):
         preis = {}
         preiszeile = t.setze("b.preiszeile", allg["b.preis.aufwand"], roh=True)
         leiste = t.setze("bn.leiste", allg["b.leiste.aufwand"])
+    monat_katalog = monat
+    if tief:
+        # Branchenpaket mit Stufen (Katalog oder Entwurf): kleinster Monatspreis im Kopf, in der Leiste und im Rechner
+        tp = ctx["tief_paket"]
+        monat = chf_rappen(tp["stufen"][0]["preis_monat_rappen"])
+        preis = {"monat": monat}
+        preiszeile = t.setze("b.preiszeile", allg["b.preiszeile.bald" if tp["bald"] else "b.preiszeile"], roh=True, fmt=preis)  # wie die übrigen Pakete (ohne Einrichtungsgebühr, Lionel 13.12.2026)
+        leiste = t.setze("bn.leiste", allg["b.leiste"], fmt=preis)
+        if not any("kostet" in f["frage"] and "«%s»" % tp["name"]["de"] in f["antwort"] for f in b["faq"]):
+            raise SystemExit("%s %s: Preisfrage nennt das Paket «%s» nicht" % (DATEI, slug, tp["name"]["de"]))
     # Keine Kennzeichnung «Sofort startbereit» und keine Zeitangabe zur Einrichtung auf der Branchenseite (Auftrag Lionel 12.12.2026)
     stand_iso = ctx.get("stand") or b["aktualisiert"]
     stand_ch = datetime.date.fromisoformat(stand_iso).strftime("%d.%m.%Y")
@@ -310,7 +551,7 @@ def baue(b, n, allg, ctx):
     if b.get("schweiz"):
         pruefe_quelle(slug, "Schweiz-Text", n["schweiz"], b["schweiz"])
     if v2 and not b.get("nur_json"):
-        pruefe_quelle(slug, "Preistext", {"de_quelle": n["preis_text"].get("de_quelle", "").replace("%(monat)s", monat or "")}, ctx["preis_text"])
+        pruefe_quelle(slug, "Preistext", {"de_quelle": n["preis_text"].get("de_quelle", "").replace("%(monat)s", monat_katalog or "")}, ctx["preis_text"])
     if [f.get("de_quelle") for f in n["faq"]] != [f["frage"] for f in b["faq"]]:
         raise SystemExit("%s %s: FAQ in branchen.json geändert, bitte FR/IT/EN nachziehen" % (DATEI, slug))
     quell_ablaeufe = {a["titel"]: a for a in ctx["ablaeufe"]["ablaeufe"]}
@@ -323,7 +564,7 @@ def baue(b, n, allg, ctx):
     t.nur_uebersetzung("bn.fluss.aria", n["fluss"]["aria"])
     fluss = fluss_html(t, "bn.fluss", [(s["titel"], s["text"]) for s in n["fluss"]["schritte"]],
                        aria=html.escape(n["fluss"]["aria"]["de"]))
-    paket_name = t.setze("bn.paket_name", n["paket_name"])
+    paket_name = t.setze("bn.paket_name", ctx["tief_paket"]["name"] if tief else n["paket_name"])
     aktion = aktion_knopf(t, slug, q, ctx, n, allg)
     paket_kurz = ('    <div class="bn-paket-kurz">\n'
                   '      <p class="bn-paket-titel"><span data-i18n="b.paket">Paket</span> <span data-i18n="b.q.auf">«</span><span data-i18n="bn.paket_name">%s</span><span data-i18n="b.q.zu">»</span></p>\n'
@@ -339,6 +580,8 @@ def baue(b, n, allg, ctx):
     ablaeufe = []
     gezeigt = set()
     for i, a in enumerate(n["ablaeufe"], 1):
+        if tief and a.get("paket"):
+            continue  # im Tiefenausbau ersetzt das Branchenpaket den bisherigen Paket-Ablauf
         if v2 and a.get("de_quelle"):
             # Aufbau 2: Anker wie bisher (#ba-<id> aus branchen_ablaeufe.json), Links von /unternehmen/ und Startseite bleiben gültig
             a = dict(a, id=quell_ablaeufe[a["de_quelle"]]["id"])
@@ -379,6 +622,9 @@ def baue(b, n, allg, ctx):
                 '      <p class="bn-laufzeit" data-i18n="b.laufzeit">%s</p>\n' % html.escape(allg["b.laufzeit"]["de"]) if q else "",
                 aktion["paket"], q["pfad"] if q else n["paket_pfad"], t.setze("bn.paket_link", n["paket_link"]), leistungen))
     angebote = [paket]
+    if tief:
+        karte, bloecke = tief_teile(t, slug, n, ctx["tief_paket"], allg, aktion, preiszeile, paket_name)
+        angebote = [karte]
     als_karte = set()
     for i, a in enumerate(n["ablaeufe"], 1):
         if a.get("paket"):
@@ -439,13 +685,14 @@ def baue(b, n, allg, ctx):
     angebote_html = ('<section id="angebote" class="bn-angebote" aria-labelledby="bn-angebote-titel">\n'
                      '  <span class="bn-anker" id="paket"></span><span class="bn-anker" id="automatisierung"></span><span class="bn-anker" id="bausteine"></span>\n'
                      '  <span class="bn-label" data-i18n="b.angebote.label">%s</span>\n'
-                     '  <h2 id="bn-angebote-titel" data-i18n="bn.angebote.titel">%s</h2>\n'
+                     '  <h2 id="bn-angebote-titel" data-i18n="bn.angebote.titel">%s</h2>\n%s'
                      '  <div class="bn-angebote-raster">\n%s\n  </div>\n%s'
                      '  <p class="bn-klein bn-mwst" data-i18n="b.mwst">%s</p>\n'
                      '  <span hidden id="bn-anfrage-zu" data-i18n="b.anfrage.zu">%s</span>\n'
                      '</section>\n\n'
                      % (t.setze("b.angebote.label", allg["b.angebote.label"]),
-                        t.setze("bn.angebote.titel", {s: allg["b.angebote.titel"][s] % n["name"][s] for s in ("de",) + SPRACHEN}),
+                        t.setze("bn.angebote.titel", tief["titel"] if tief else {s: allg["b.angebote.titel"][s] % n["name"][s] for s in ("de",) + SPRACHEN}),
+                        '  <p class="bn-lead" data-i18n="bt.lead">%s</p>\n' % t.setze("bt.lead", tief["lead"]) if tief else "",
                         "\n".join(angebote), weitere_html, mwst, t.setze("b.anfrage.zu", allg["b.anfrage.zu"])))
 
     # Kurzantwort (GEO), Schweiz, FAQ
@@ -503,10 +750,11 @@ def baue(b, n, allg, ctx):
         "nutzen": t.setze("bn.nutzen", n["nutzen"]),
         "fluss": fluss,
         "paket_kurz": paket_kurz,
-        "ablaeufe": "\n".join(ablaeufe),
+        "ablaeufe_abschnitt": ABLAEUFE_ABSCHNITT % "\n".join(ablaeufe) if not tief else tief_abschnitt(t, tief, bloecke, ablaeufe, allg),
         "angebote": angebote_html,
         "fragen_vorne": fragen_vorne,
-        "stil2": STIL2 if v2 else "",
+        "stil2": (STIL2 if v2 else "") + (TIEF_KOPF if tief or n.get("module") else ""),
+        "bald_abschnitt": "\n" + modul_abschnitt(t, n, ctx["module"], allg, slug) if n.get("module") else "",
         "langtext": langtext,
         "faq": "\n".join(faq),
         "quellen": quellen,

@@ -154,6 +154,12 @@ PAKET_NACH_SLUG_PFADE = {q["pfad"] for q in PK.PAKETE}
 # (Felder «paket»: Katalog-ID oder null, «argument»: {"de": ...}); Zuordnung Lionel 06./07.12.2026. Hier nur abgeleitet,
 # damit eine neue Branche keine Codeänderung braucht. Vereine (alter Aufbau, keine Datei) und Schulen: kein Paket.
 BRANCHEN_NEU = BN.lade(ROOT)
+# Branchenpakete im Status «bald» erscheinen nur auf ihrer Branchenseite, nicht in /preise/, llms.txt, Preissätzen, Startseite oder
+# Konfigurator, bis sie bestellbar sind (Entscheid Lionel 13.12.2026). katalog.json bleibt byte-gleich mit web; hier nur ausgeblendet.
+KT.VERBORGEN = {b["id"]: b for b in KT.KAT["bausteine"]
+                if b.get("sichtbar") == "nur_branchenseite"  # Feld von web (E-156)
+                or (b["status"] != "verfuegbar" and any(n.get("tief", {}).get("paket") == b["id"] for n in BRANCHEN_NEU["branchen"].values()))}
+KT.KAT["bausteine"] = [b for b in KT.KAT["bausteine"] if b["id"] not in KT.VERBORGEN]
 PAKET_NACH_KATALOG = {q["katalog"]: q for q in PK.PAKETE if q.get("katalog")}
 BRANCHEN_PAKET, BRANCHEN_ARGUMENT = {}, {}
 for _slug, _n in BRANCHEN_NEU["branchen"].items():
@@ -174,6 +180,34 @@ def branchen_paket_ld(slug, name, burl):
     return [{"@type": "Service", "@id": DOMAIN + burl + "#paket", "name": "Paket %s für %s" % (q["name"], name),
              "description": q["kurz"], "url": DOMAIN + q["pfad"], "provider": {"@id": DOMAIN + "/#org"}, "areaServed": SCHWEIZ,
              "isRelatedTo": {"@id": DOMAIN + q["pfad"] + "#dienst"}, "offers": angebot_ld(q)}]
+
+
+def module_mit_katalog():
+    # Module der Branchenseiten: Staffeln und Status aus dem Katalog (auch ausgeblendete, E-156), sonst aus branchen_neu/_module.json («bald»)
+    kat = {b["id"]: b for b in KT.KAT["bausteine"]}
+    kat.update(KT.VERBORGEN)
+    r = {}
+    for k, m in BN.module(ROOT).items():
+        if m.get("katalog"):
+            if k not in kat:
+                raise SystemExit("branchen_neu/_module.json: Modul %s soll aus dem Katalog kommen, fehlt dort" % k)
+            r[k] = dict(m, staffeln=kat[k]["staffeln"], bald=kat[k]["status"] != "verfuegbar")
+        else:
+            r[k] = dict(m, bald=True)
+    return r
+
+
+def tief_paket(slug):
+    # Branchenpaket des Tiefenausbaus (Katalog; vor der Aufnahme durch web nur lokal aus branchen_neu/_pakete_entwurf.json)
+    return BN.tief_paket(BRANCHEN_NEU["branchen"][slug], KT, ROOT)
+
+
+def branchen_monat(slug):
+    # «ab»-Monatspreis, den die Branchenseite nennt: Branchenpaket des Tiefenausbaus, sonst das zugeordnete Katalogpaket
+    n = BRANCHEN_NEU["branchen"].get(slug, {})
+    if n.get("tief"):
+        return BN.chf_rappen(tief_paket(slug)["stufen"][0]["preis_monat_rappen"])
+    return branchen_preis(slug)[1]
 
 
 def branchen_preis(slug):
@@ -222,6 +256,12 @@ def geo_pruefung(name, eintrag, faq):
 
 PFEIL = ('<svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" '
          'stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>')
+
+
+def und_liste(namen):
+    # «A», «A und B», «A, B und C»
+    namen = list(namen)
+    return " und ".join([", ".join(namen[:-1]), namen[-1]] if len(namen) > 1 else namen)
 
 
 def lies(pfad):
@@ -373,7 +413,7 @@ def kurz_deutsch(name, anzahl_branchen=0):
                   "Monatspreis, ohne Einrichtungsgebühr, monatlich kündbar. Gemeinden zahlen einen Jahrespreis nach Einwohnerzahl per Jahresrechnung; "
                   "Bündelrabatt, Jahreszahlung und die Einrichtung durch uns stehen unten." % (
                       ", ".join(verfuegbar[:-1]) + " und " + verfuegbar[-1],
-                      " und ".join(b["name"] for b in KT.bausteine() if KT.bald(b["id"]))),
+                      und_liste(b["name"] for b in KT.bausteine() if KT.bald(b["id"]))),
         "unternehmen": "Meyssens automatisiert wiederkehrende Büroarbeit für Schweizer KMU: Erinnerungen, Mahnungen, Antworten auf "
                        "Anfragen und Anfragen nach Unterlagen entstehen als Entwurf, und was den Betrieb verlässt, geben Sie frei. "
                        "Dafür gibt es Pakete im Monatsabo (%s); andere Abläufe richten wir nach Aufwand ein." % liste,
@@ -2555,9 +2595,19 @@ def gemeinde_angebot_ld():
             "description": "Jahrespreis nach Einwohnerzahl, per Jahresrechnung, kündbar auf Ende des laufenden Abrechnungsjahres."}
 
 
+def kopf_text(slug, n, feld):
+    # Konfigurator-Kopf: Texte der Branchenseite; solange das Branchenpaket «bald» ist, der bisherige Stand (tief.solange_bald)
+    if n.get("tief") and BN.tief_paket(n, KT, ROOT)["bald"]:
+        return n["tief"]["solange_bald"][feld]
+    return n[feld]["de"]
+
+
 def konfigurator_vorwahl():
     # {Branchen-Slug: Katalog-ID des vorgewählten Pakets} aus branchen_neu/<slug>.json (Feld «paket»), für assets/konfigurator-schritte.js
-    return json.dumps({s: n["paket"] for s, n in sorted(BRANCHEN_NEU["branchen"].items()) if n.get("paket")},
+    # Tiefenausbau: das Branchenpaket, sobald es bestellbar ist (solange «bald», bleibt das bisherige Paket vorgewählt)
+    def wahl(n):
+        return n["tief"]["paket"] if n.get("tief") and not BN.tief_paket(n, KT, ROOT)["bald"] else n["paket"]
+    return json.dumps({s: wahl(n) for s, n in sorted(BRANCHEN_NEU["branchen"].items()) if n.get("paket")},
                       ensure_ascii=False).replace("</", "<\\/")
 
 
@@ -2567,6 +2617,11 @@ KA_SYMBOL = {  # Kopf der Baustein-Vorschauen im Konfigurator
     "wartung": '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="m9 15 2 2 4-4"/>',
     "unterlagen": '<path d="M12 15V4"/><path d="m7 9 5-5 5 5"/><path d="M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/>',
     "offerten": '<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><path d="m10 15 2 2 3-4"/>',
+    # Branchenpakete und Module (bisher «bald», Vorschau schon vorbereitet, damit der Build beim Wechsel auf bestellbar nicht abbricht)
+    "kanzlei": '<rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M9 8h6M9 12h6M9 16h3"/>',
+    "fristwaechter": '<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5"/><path d="M9 2h6"/>',
+    "wartungsheft": '<path d="M5 4h11l3 3v13H5z"/><path d="M9 10h6M9 14h6"/><path d="M12 2v2"/>',
+    "gavcheck": '<path d="M9 11l2 2 4-4"/><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/>',
 }
 KA_WER_SYMBOL = {
     "gemeinde": '<path d="M3 21h18"/><path d="M5 21V10l7-5 7 5v11"/><path d="M9 21v-6h6v6"/>',
@@ -2589,6 +2644,8 @@ def konfigurator_adaptiv(root):
     reihe, namen = {}, {}
     for s, n in bn.items():
         r = [n["paket"]] if n.get("paket") in alle else []
+        if n.get("tief") and n["tief"]["paket"] in alle:
+            r.insert(0, n["tief"]["paket"])  # Branchenpaket zuerst (solange «bald»: sichtbar, nicht wählbar, am Ende)
         for w in n.get("weitere", []):
             i = KA_WEITERE.get(w.strip("/"))
             if i and i not in r:
@@ -2621,7 +2678,7 @@ def konfigurator_adaptiv(root):
             '      <article class="ka-branche" data-b="%s" hidden>\n        <div class="ka-branche-text">\n'
             '          <p class="ka-chip-klein">%s<span>%s</span></p>\n          <p class="ka-branche-titel">%s</p>\n          <p>%s</p>\n'
             '          <a class="ka-textlink" href="/branchen/%s/">%s %s</a>\n        </div>\n%s\n      </article>\n'
-            % (s, bx_svg(n["icon"], 14), e(n["chip"]["de"]), e(n["h1"]["de"]), e(n["nutzen"]["de"]), s, e(d["branche_link"]), PFEIL, fluss))
+            % (s, bx_svg(n["icon"], 14), e(n["chip"]["de"]), e(kopf_text(s, n, "h1")), e(kopf_text(s, n, "nutzen")), s, e(d["branche_link"]), PFEIL, fluss))
     koepfe.append('      <article class="ka-branche ka-branche-ohne" data-b="" hidden>\n        <div class="ka-branche-text">\n'
                   '          <p class="ka-branche-titel">%s</p>\n          <p>%s</p>\n        </div>\n      </article>\n'
                   % (e(d["unternehmen_allgemein"]["titel"]), e(d["unternehmen_allgemein"]["text"])))
@@ -2669,7 +2726,7 @@ def konfigurator_adaptiv(root):
         '    <div class="ka-mitwirkung">\n      <h3>%s</h3>\n      <p class="klein">%s</p>\n      <div class="ka-pf-raster">\n%s\n      </div>\n'
         '      <p class="ka-enthalten"><strong>%s:</strong></p><ul class="ka-enthalten-liste">%s</ul>\n    </div>\n'
         % (e(g["stufen_titel"]), stufen, e(g["mitwirkung_titel"]), e(g["mitwirkung_text"]), "\n".join(kacheln), e(g["enthalten"]), enthalten))
-    js_daten = {"reihe": reihe, "namen": namen, "ansichten": d["ansichten"], "pfad": d["pfad"], "summe": d["summe"],
+    js_daten = {"reihe": reihe, "namen": namen, "verborgen": sorted(KT.VERBORGEN), "ansichten": d["ansichten"], "pfad": d["pfad"], "summe": d["summe"],
                 "paket": d["paket"], "sprache": d["sprache"], "vorschlag": d["vorschlag"], "pro_monat": d["pro_monat"]}
     return {
         "wer": wer, "chips": chips, "koepfe": "".join(koepfe), "rabatt": e(rabatt), "vorschauen": "".join(vorschauen),
@@ -2896,7 +2953,7 @@ def preise_faq():
         {"frage": "Was kosten die Pakete für Unternehmen?", "antwort": " ".join(
             "%s: %s pro Monat." % (b["name"], ", ".join(KT.chf(r) for _, _, r in KT.staffeln(b["id"]))) for b in KT.bausteine())
             + " Die Grösse richtet sich nach der Menge, zum Beispiel Rechnungen oder Anfragen pro Monat. "
-            + ("Bald verfügbar: %s. " % " und ".join(b["name"] for b in KT.bausteine() if KT.bald(b["id"]))
+            + ("Bald verfügbar: %s. " % und_liste(b["name"] for b in KT.bausteine() if KT.bald(b["id"]))
                if any(KT.bald(b["id"]) for b in KT.bausteine()) else "") + KT.MWST + " " + KT.MWST_KLAUSEL},
         {"frage": "Gibt es Rabatte?", "antwort": KT.buendel_text() + " Dazu die Jahreszahlung: 12 Monate zum Preis von 10. Weitere Rabatte gibt es nicht."},
         {"frage": "Wie lange läuft das Abo?", "antwort": "Das Monatsabo ist monatlich kündbar. " + KT.jahres_text() + " Eine Einrichtungsgebühr gibt es nicht."},
@@ -3360,7 +3417,19 @@ def llms_txt(branchen, artikel, loesungen=()):
 
     def branche_zeile(b, beschreibung, stand_b):
         # aktuelle Beschreibung der Seite, empfohlenes Paket mit «ab»-Preis und Stand (SEO-Prüfung 06.12.2026, Befund 7)
-        if b["slug"] in BRANCHEN_PAKET:
+        tief = BRANCHEN_NEU["branchen"].get(b["slug"], {}).get("tief")
+        if tief and tief_paket(b["slug"])["bald"]:
+            # Branchenpaket «bald»: nicht in llms.txt (Lionel 13.12.2026); Zeile wie bisher mit dem Katalogpaket der Branche
+            beschreibung = mit_monat(BRANCHEN_NEU["branchen"][b["slug"]]["tief"]["solange_bald"]["llms"], branchen_preis(b["slug"])[1])
+            tief = None
+        if tief:
+            tp = tief_paket(b["slug"])
+            paket = " Passendes Paket: %s, %sab %s pro Monat, Preis nach Anzahl %s." % (tp["name"]["de"], "bald verfügbar, " if tp["bald"] else "",
+                                                                                     branchen_monat(b["slug"]), tp["einheit"]["de"])
+            r = BRANCHEN_NEU["branchen"][b["slug"]].get("rechner")
+            if r:
+                paket += " Rechner «Was kostet Sie das heute?»: %s, Beispiel %g Stunden pro Monat (Schätzung)." % (r["taetigkeit"]["de"], r["stunden_monat"])
+        elif b["slug"] in BRANCHEN_PAKET:
             q, monat = branchen_preis(b["slug"])
             paket = " Passendes Paket: %s, %sab %s pro Monat." % (q["name"], "bald verfügbar, " if KT.bald(q["katalog"]) else "", monat)
             r = BRANCHEN_NEU["branchen"].get(b["slug"], {}).get("rechner")
@@ -3462,7 +3531,7 @@ def main():
                 raise SystemExit("%s: Platzhalter %%(monat)s ohne Ablauf" % slug)
             return mit_monat(o, monat)
         return o
-    branchen = [setze_monat(b, branchen_preis(b["slug"])[1] if b["slug"] in BRANCHEN_PAKET else None, b["slug"]) for b in branchen]
+    branchen = [setze_monat(b, branchen_monat(b["slug"]) if b["slug"] in BRANCHEN_PAKET else None, b["slug"]) for b in branchen]
     artikel = [setze_monat(a, branchen_preis(a["slug"])[1] if a["art"] == "branche" and a["slug"] in BRANCHEN_PAKET else None, a["slug"])
                for a in artikel]
     for a in artikel:
@@ -3634,8 +3703,13 @@ def main():
         allg.update(n.get("allgemein", {}))
         werte_bn, sprachen_js, texte_bn = BN.baue(b, n, branchen_neu["allgemein"], {
             "allgemein2": branchen_neu["allgemein2"],
+            # Tiefenausbau (Pilot Treuhand, 13.12.2026): Branchenpaket mit Stufen, gemeinsame Texte aus branchen_neu/_tief.json
+            "tief_paket": tief_paket(b["slug"]) if n.get("tief") else None,
+            "tief_allgemein": json.loads((ROOT / BN.ORDNER / BN.TIEF_DATEI).read_text(encoding="utf-8")) if n.get("tief") or n.get("module") else {},
+            # Module «bald»: Staffeln aus dem Katalog (E-156, sichtbar nur_branchenseite), sonst aus branchen_neu/_module.json
+            "module": module_mit_katalog(),
             "preis": branchen_preis(b["slug"]) if b["slug"] in BRANCHEN_PAKET else None,
-            "bald": b["slug"] in BRANCHEN_PAKET and KT.bald(PAKET_NACH_SLUG[BRANCHEN_PAKET[b["slug"]]]["katalog"]),
+            "bald": tief_paket(b["slug"])["bald"] if n.get("tief") else b["slug"] in BRANCHEN_PAKET and KT.bald(PAKET_NACH_SLUG[BRANCHEN_PAKET[b["slug"]]]["katalog"]),
             "start": KT.start_uebersetzt(KT.START["bausteine"][PAKET_NACH_SLUG[BRANCHEN_PAKET[b["slug"]]]["katalog"]])
                      if b["slug"] in BRANCHEN_PAKET else None,
             "katalog_preise": {s: {"monat": KT.chf(KT.ab_monat(bid)), "bald": KT.bald(bid)} for s, bid in PRODUKT_KATALOG.items()},
@@ -3644,7 +3718,8 @@ def main():
                              for q in PK.PAKETE},
             # Funnel (Auftrag Lionel 07.12.2026): Hauptknopf zum Konfigurator, Rechner mit kleinstem Monatspreis, MWST-Hinweis (E-59)
             "start_modus": KT.start(n["paket"])["modus"] if n.get("paket") else None,
-            "preis_rappen": KT.ab_monat(n["paket"]) if n.get("paket") else None,
+            "preis_rappen": (tief_paket(b["slug"])["stufen"][0]["preis_monat_rappen"] if n.get("tief")
+                             else KT.ab_monat(n["paket"]) if n.get("paket") else None),
             "mwst": mwst_uebersetzt(),
             "preis_text": preis_text,
             "stand": stand_b,
@@ -3674,14 +3749,14 @@ def main():
         fuer = b["fuer"]
         burl = "/branchen/%s/" % b["slug"]
         geo_pruefung(burl, b, b["faq"])
-        if b["slug"] in BRANCHEN_PAKET:
-            branchen_preis_pruefung(b["slug"], b["faq"])
+        if b["slug"] in BRANCHEN_PAKET and not branchen_neu["branchen"].get(b["slug"], {}).get("tief"):
+            branchen_preis_pruefung(b["slug"], b["faq"])  # Tiefenausbau: Prüfung der Preisfrage in branche_neu.baue
         kopf, seitenld = seitenkopf((START, STUFE_BRANCHEN, (b["name"], burl)), b.get("seo_titel") or titel_branche(b),
                                og_branche(b["slug"], b["name"]), stand(b, b["aktualisiert"]))
         if b["slug"] in branchen_neu["branchen"]:
             bn_seite(b, burl, kopf, seitenld, b.get("seo_titel") or titel_branche(b), b.get("seo_beschreibung") or b["beschreibung"],
                      b.get("quellen", []), geo_preis("verein") if b["slug"] not in BRANCHEN_PAKET else geo_preis("branche", b["slug"]),
-                     b["aktualisiert"], branchen_paket_ld(b["slug"], b["name"], burl), "")
+                     b["aktualisiert"], [] if branchen_neu["branchen"][b["slug"]].get("tief") else branchen_paket_ld(b["slug"], b["name"], burl), "")
             continue
         werte = dict(gemeinsam, **kopf, **{
             "verwandt": branchen_ratgeber(b, ratgeber) + branchen_quellen(b) + verwandt_abschnitt(verwandte(netz, info, burl)),
@@ -4078,7 +4153,7 @@ def main():
     # E-91 Punkt 9: Zahl der bestellbaren Abläufe aus dem Katalog (Status «verfuegbar»), nicht aus den Produktseiten
     _kat = json.loads((ROOT / "assets" / "katalog.json").read_text(encoding="utf-8"))
     bestellbar = [b["name"] for b in _kat["bausteine"] if b["zielgruppe"] == "unternehmen" and b["status"] == "verfuegbar"]
-    bald = [b["name"] for b in _kat["bausteine"] if b["zielgruppe"] == "unternehmen" and b["status"] != "verfuegbar"]
+    bald = [b["name"] for b in _kat["bausteine"] if b["zielgruppe"] == "unternehmen" and b["status"] != "verfuegbar" and b["id"] not in KT.VERBORGEN]
     ueber_inhalt = (
         abschnitt_html("wer", "Wer", "Wer hinter Meyssens steht",
             '  <div class="artikel-text r">\n'
@@ -4094,7 +4169,7 @@ def main():
             '    <p>Bestellbar sind heute %d Pakete für Unternehmen (%s) und die Beteiligungsplattform für Gemeinden. '
             '%s kommen bald. Die Übersicht steht unter '
             '<a href="/produkte/">Produkte und Pakete</a>, die Branchen unter <a href="/branchen/">Branchen</a>.</p>\n'
-            '  </div>' % (len(bestellbar), ", ".join(bestellbar), " und ".join(bald)), "flaeche") + "\n" +
+            '  </div>' % (len(bestellbar), ", ".join(bestellbar), und_liste(bald)), "flaeche") + "\n" +
         abschnitt_html("arbeitsweise", "Arbeitsweise", "Wie wir arbeiten",
             '  <div class="artikel-text r">\n    <ul>\n'
             '      <li><strong>Persönlich:</strong> Sie erreichen uns direkt, ohne Ticketsystem.</li>\n'

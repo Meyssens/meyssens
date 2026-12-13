@@ -1081,7 +1081,7 @@
     "kurz": "Mandantenanfragen schneller beantworten und Mandanten regelmässig informieren.",
     "beschreibung": "Digitale Werkzeuge für Treuhandbüros: Mandantenanfragen ordnen, wiederkehrende Fragen beantworten und Mandanten informieren, mit Blick auf Vertraulichkeit.",
     "intro": "Treuhandbüros arbeiten mit Fristen, Unterlagen und vielen Rückfragen. Besonders in intensiven Phasen, etwa rund um Steuererklärungen und Jahresabschlüsse, wächst das Postfach schneller, als es abgearbeitet werden kann. Gleichzeitig ist Vertraulichkeit selbstverständlich. Digitale Helfer können Routinearbeit verringern, solange die fachliche Verantwortung beim Büro bleibt.",
-    "kurzantwort": "Ein Treuhandbüro kann mit Meyssens fehlende Unterlagen bei Mandanten einfordern. Ein Fristenkalender pro Mandat und ein Register für Aufbewahrungs- und Löschfristen sind Ideen für Abläufe nach Mass, nicht im Abo; Fristen überwachen Sie selbst. Alle Mails entstehen als Entwurf, nichts geht ohne Freigabe hinaus, und die fachliche Verantwortung bleibt beim Büro.",
+    "kurzantwort": "Ein Treuhandbüro kann mit dem Paket «Kanzlei» von Meyssens Unterlagen einfordern und Fristen pro Mandat im Kalender führen, mit Erinnerungen per Mail. Der Kalender ist ein Hilfsmittel; massgebend sind die Fristen der Behörden. Alle Mails an Mandanten entstehen als Entwurf, und nichts geht ohne Freigabe hinaus.",
     "probleme": [
       {
         "titel": "Wiederkehrende Rückfragen",
@@ -1129,11 +1129,15 @@
       },
       {
         "frage": "Was kostet die Automatisierung für ein Treuhandbüro?",
-        "antwort": "Für diese Branche passt das Paket «Unterlagen einfordern». Preis und Laufzeit stehen oben unter «Ihre Angebote». Für jeden Mandanten liegt die Liste der fehlenden Unterlagen bereit, Anfragen und Erinnerungen entstehen als Entwurf zur Freigabe. Alle Monatspreise stehen auf der Seite Preise."
+        "antwort": "Für diese Branche passt das Paket «Kanzlei»: Checkliste pro Mandat, Fristenkalender mit Erinnerungen und als Zusatz eine einfache GwG-Prüfung. Preis und Laufzeit stehen oben unter «Ihre Angebote», gestaffelt nach Anzahl Mandate."
       },
       {
         "frage": "Welche Angaben braucht der Fristenkalender?",
-        "antwort": "Nur Kanton, Rechtsform und Mandatsart pro Mandat. Daraus entsteht ein Kalender mit Fristen wie der MWST innert 60 Tagen nach Periodenende."
+        "antwort": "Die Fristen sind pro Mandat vorbelegt: MWST 60 Tage nach Periodenende, auch die Akontoraten bei jährlicher Abrechnung (Art. 71 und 86a MWSTG); AHV-Jahresabrechnung bis 30. Januar (Art. 36 Abs. 2 und 3 AHVV); GV innert 6 Monaten nach Geschäftsjahresende mit Einberufung (Art. 699 Abs. 2 OR für die AG, Art. 805 Abs. 2 OR für die GmbH); kantonale Regelfrist der Steuererklärung, wo amtlich belegt, sonst «bitte selbst eintragen»; Feiertage aller Kantone. Jede Frist können Sie überschreiben, und jede zeigt ihre Quelle. Hilfsmittel; massgebend sind die Fristen der Behörden."
+      },
+      {
+        "frage": "Was prüft der GwG-Zusatz?",
+        "antwort": "Nicht alle Treuhandbüros sind dem GwG unterstellt. Der Zusatz prüft einfach, ob ein Geschäft unter Art. 2 Abs. 3bis oder 3ter GwG fällt, und zeigt eine Dokumentenliste; für die Formulare verweist er auf Ihre SRO. Erfasst sind berufsmässig: Mitwirkung bei Grundstückgeschäften, Gründung oder Verwaltung nicht operativer Gesellschaften wie Sitzgesellschaften, Gründungen mit Sitz im Ausland und ein Domizil für Gesellschaften länger als sechs Monate. Normale Buchhaltung, Steuern und Löhne für KMU sind nicht erfasst. Sie entscheiden mit Ihrer SRO; wir leisten keine Rechtsberatung."
       }
     ],
     "produkte": [
@@ -1141,10 +1145,10 @@
       "website-chatbot",
       "newsletter"
     ],
-    "seo_titel": "Treuhand: Mandantenunterlagen vollständig | Meyssens",
-    "seo_beschreibung": "Fehlende Unterlagen pro Mandant erkennen, Anfragen und Erinnerungen als Entwurf, Sie geben frei. Paket Unterlagen einfordern ab %(monat)s pro Monat.",
+    "seo_titel": "Treuhand: Unterlagen und Fristen pro Mandat | Meyssens",
+    "seo_beschreibung": "Für jedes Mandat sehen Sie, was fehlt und welche Frist naht, jede Frist mit Quelle. Paket Kanzlei ab %(monat)s pro Monat. Jetzt ansehen.",
     "h1": "Treuhandbüro automatisieren: Belege, Fristen und Mandantenanfragen",
-    "schweiz": "Treuhandbüros in der Schweiz bearbeiten Mandantendaten nach dem nDSG, oft zusätzlich unter vertraglicher Verschwiegenheit. Für Personendaten gelten bei uns zwei Bedingungen: Vertrag zur Auftragsbearbeitung und Datenminimierung.",
+    "schweiz": "Treuhandbüros in der Schweiz bearbeiten Mandantendaten nach dem nDSG, oft zusätzlich unter vertraglicher Verschwiegenheit. Für Personendaten gelten bei uns zwei Bedingungen: Vertrag zur Auftragsbearbeitung und Datenminimierung. Meyssens ist ein Schweizer Unternehmen mit Sitz in Gelterkinden.",
     "bausteine": [
       "fristenkalender-belegeingang-treuhand",
       "unterlagen-erinnerung-treuhand",

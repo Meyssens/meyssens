@@ -77,8 +77,14 @@ def pruefe(slug, n, sitemap, llms, konfig):
         q = {x.get("katalog"): x for x in PK.PAKETE}.get(bid)
         if not q:
             f.append("Paket %s ohne Paketseite in pakete.py" % bid)
-        preis = KT.chf(KT.ab_monat(bid))
-        bald = KT.bald(bid)
+        # Tiefenausbau (Block «tief»): Branchenpaket mit Stufen aus dem Katalog bzw. bis dahin aus branchen_neu/_pakete_entwurf.json
+        try:
+            tief = BN.tief_paket(n, KT, ROOT) if n.get("tief") else None
+        except SystemExit as e:
+            return f + ["Tiefenausbau: %s" % e]
+        ab_rp = tief["stufen"][0]["preis_monat_rappen"] if tief else KT.ab_monat(bid)
+        preis = BN.chf_rappen(ab_rp) if tief else KT.chf(ab_rp)
+        bald = tief["bald"] if tief else KT.bald(bid)
         held = block(seite, '<section class="bn-held">')
         kurz = block(held, '<div class="bn-paket-kurz">', "</div>")
         if "<strong>%s</strong>" % preis not in kurz:
@@ -98,6 +104,8 @@ def pruefe(slug, n, sitemap, llms, konfig):
             f.append("Angebote: Paketkarte ohne Preis %s (Katalog)" % preis)
         # Jede Preisangabe in «Ihre Angebote» stammt aus dem Katalog (Paket der Branche oder Paket des Ablaufs) oder ist «nach Aufwand»
         katalog_monate = {KT.chf(KT.ab_monat(x["katalog"])) for x in PK.PAKETE} | {KT.chf(KT.ab_monat(b)) for b in ("mailassistent", "chatbot")}
+        if tief:
+            katalog_monate |= {BN.chf_rappen(x["preis_monat_rappen"]) for x in tief["stufen"]}
         for b_ in re.findall(r"CHF\s?[\d'’]+(?:\.\d\d)?", sichtbar(angebote)):
             if b_ not in katalog_monate:
                 f.append("Angebote: Betrag %s nicht im Katalog" % b_)
@@ -113,7 +121,10 @@ def pruefe(slug, n, sitemap, llms, konfig):
                 f.append("JSON-LD nicht lesbar: %s" % e)
                 continue
             angebote += [g.get("offers") for g in graph if g.get("@type") == "Service" and g.get("@id", "").endswith("#paket")]
-        if not angebote or not all(o and round(float(o.get("lowPrice", o.get("price", -1))) * 100) == KT.ab_monat(bid)
+        if tief:
+            if angebote:
+                f.append("JSON-LD: Tiefenausbau ohne Katalogeintrag darf kein Angebot #paket enthalten")
+        elif not angebote or not all(o and round(float(o.get("lowPrice", o.get("price", -1))) * 100) == KT.ab_monat(bid)
                                    and o.get("priceCurrency") == "CHF" for o in angebote):
             f.append("JSON-LD: Service #paket ohne Angebot zum Katalogpreis %s" % preis)
         # Rechner und Knopf
@@ -124,7 +135,7 @@ def pruefe(slug, n, sitemap, llms, konfig):
             if not rechner:
                 f.append("Rechner fehlt auf der Seite")
             else:
-                if 'data-preis-rappen="%d"' % KT.ab_monat(bid) not in rechner:
+                if 'data-preis-rappen="%d"' % ab_rp not in rechner:
                     f.append("Rechner: Paketpreis nicht aus dem Katalog")
                 if 'id="bn-r-stunden"' not in rechner or 'value="%g"' % r["stunden_monat"] not in rechner \
                         or 'value="%g"' % r["stundensatz"] not in rechner:
@@ -136,7 +147,7 @@ def pruefe(slug, n, sitemap, llms, konfig):
                     f.append("Rechner: Ergebnis ohne JavaScript nicht %s" % soll)
                 if "<strong>%s</strong>" % preis not in rechner:
                     f.append("Rechner: Paketpreis %s fehlt" % preis)
-                mehr = r["stunden_monat"] * r["stundensatz"] * 100 > KT.ab_monat(bid)
+                mehr = r["stunden_monat"] * r["stundensatz"] * 100 > ab_rp
                 if ('data-r="mehr" hidden' in rechner) == mehr or ('data-r="weniger" hidden' in rechner) != mehr:
                     f.append("Rechner: falsches Fazit sichtbar")
             link = 'href="%s?branche=%s"' % (PK.KONFIGURATOR, slug)

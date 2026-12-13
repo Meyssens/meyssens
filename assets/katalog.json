@@ -242,6 +242,182 @@
    "braucht": [],
    "verbindungen": [],
    "bald_text": "bald verfügbar"
+  },
+  {
+   "id": "kanzlei",
+   "zielgruppe": "unternehmen",
+   "name": "Kanzlei",
+   "kurz": "Für Treuhandbüros: Checkliste pro Mandat, Fristenkalender und GwG-Dossier",
+   "status": "bald",
+   "einheit": "Mandate",
+   "einheit_einzahl": "Mandat",
+   "staffeln": [
+    {
+     "id": "s",
+     "bis": 50,
+     "preis_monat_rappen": 29900
+    },
+    {
+     "id": "m",
+     "bis": 200,
+     "preis_monat_rappen": 54900
+    },
+    {
+     "id": "l",
+     "bis": 1000,
+     "preis_monat_rappen": 89900
+    }
+   ],
+   "enthaelt": [
+    "Checkliste pro Mandat",
+    "Fristenkalender",
+    "GwG-Dossier"
+   ],
+   "braucht": [],
+   "verbindungen": [],
+   "bald_text": "bald verfügbar",
+   "sichtbar": "nur_branchenseite"
+  },
+  {
+   "id": "fristwaechter",
+   "zielgruppe": "unternehmen",
+   "name": "Fristwächter",
+   "status": "bald",
+   "einheit": "Projekte",
+   "einheit_einzahl": "Projekt",
+   "staffeln": [
+    {
+     "id": "s",
+     "bis": 20,
+     "preis_monat_rappen": 7900
+    },
+    {
+     "id": "m",
+     "bis": 100,
+     "preis_monat_rappen": 14900
+    }
+   ],
+   "kurz": "Für Bau, Elektro und Sanitär/Heizung: Fristen zu Bauhandwerkerpfandrecht, Mängelrüge, Verjährung und Schlechtwetter im Blick",
+   "sichtbar": "nur_branchenseite",
+   "staffeln_vorschlag": true,
+   "braucht": [],
+   "verbindungen": [],
+   "bald_text": "bald verfügbar"
+  },
+  {
+   "id": "wartungsheft",
+   "zielgruppe": "unternehmen",
+   "name": "Wartungsheft",
+   "status": "bald",
+   "einheit": "Anlagen",
+   "einheit_einzahl": "Anlage",
+   "staffeln": [
+    {
+     "id": "s",
+     "bis": 30,
+     "preis_monat_rappen": 4900
+    },
+    {
+     "id": "m",
+     "bis": 150,
+     "preis_monat_rappen": 9900
+    }
+   ],
+   "kurz": "Für Kälte, Klima und Wärmepumpen: Anlagenbuch und Prüffristen nach ChemRRV",
+   "sichtbar": "nur_branchenseite",
+   "staffeln_vorschlag": true,
+   "braucht": [],
+   "verbindungen": [],
+   "bald_text": "bald verfügbar"
+  },
+  {
+   "id": "gavcheck",
+   "zielgruppe": "unternehmen",
+   "name": "GAV-Check Reinigung",
+   "status": "bald",
+   "einheit": "Mitarbeitende",
+   "einheit_einzahl": "Mitarbeitende Person",
+   "staffeln": [
+    {
+     "id": "s",
+     "bis": 20,
+     "preis_monat_rappen": 4900
+    },
+    {
+     "id": "m",
+     "bis": 80,
+     "preis_monat_rappen": 9900
+    }
+   ],
+   "kurz": "Für Reinigungsbetriebe: Mindestlöhne und Zuschläge nach GAV Reinigung prüfen",
+   "sichtbar": "nur_branchenseite",
+   "staffeln_vorschlag": true,
+   "braucht": [],
+   "verbindungen": [],
+   "bald_text": "bald verfügbar"
+  },
+  {
+   "id": "buero_start",
+   "zielgruppe": "unternehmen",
+   "name": "Büro Start",
+   "kurz": "Für Betriebe mit 1 bis 5 Mitarbeitenden: Branchenpaket, Mail-Assistent, Mahnwesen, Unterlagen und Offerten nachfassen, eingerichtet durch uns",
+   "status": "bald",
+   "sichtbar": "nur_branchenseite",
+   "einheit": "Mitarbeitende",
+   "einheit_einzahl": "Mitarbeitende Person",
+   "staffeln": [
+    {
+     "id": "s",
+     "bis": 5,
+     "preis_monat_rappen": 59000
+    }
+   ],
+   "staffeln_vorschlag": true,
+   "braucht": [],
+   "verbindungen": [],
+   "bald_text": "bald verfügbar"
+  },
+  {
+   "id": "buero_plus",
+   "zielgruppe": "unternehmen",
+   "name": "Büro Plus",
+   "kurz": "Wie Büro Start, dazu eigenes Postfach mit Einordnung, Antwortentwürfen und Tageszusammenfassung sowie Offerten- und Rechnungsentwürfe aus Vorlagen",
+   "status": "bald",
+   "sichtbar": "nur_branchenseite",
+   "einheit": "Mitarbeitende",
+   "einheit_einzahl": "Mitarbeitende Person",
+   "staffeln": [
+    {
+     "id": "s",
+     "bis": 10,
+     "preis_monat_rappen": 109000
+    }
+   ],
+   "staffeln_vorschlag": true,
+   "braucht": [],
+   "verbindungen": [],
+   "bald_text": "bald verfügbar"
+  },
+  {
+   "id": "buero_komplett",
+   "zielgruppe": "unternehmen",
+   "name": "Büro komplett",
+   "kurz": "Wie Büro Plus, dazu Ablage mit Suche, Terminvorschläge, Nachweismappe und Monatsbericht",
+   "status": "bald",
+   "sichtbar": "nur_branchenseite",
+   "einheit": "Mitarbeitende",
+   "einheit_einzahl": "Mitarbeitende Person",
+   "staffeln": [
+    {
+     "id": "s",
+     "bis": 20,
+     "preis_monat_rappen": 189000
+    }
+   ],
+   "staffeln_vorschlag": true,
+   "braucht": [],
+   "verbindungen": [],
+   "bald_text": "bald verfügbar"
   }
  ],
  "gemeinde_pakete": [

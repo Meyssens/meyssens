@@ -1051,7 +1051,7 @@ if sichtbar_text(pr).count("selbst einrichten:") + sichtbar_text(pr).count("wir 
 AUSNAHMEN_BETRAG = ("/auftragserfassung/", "/ratgeber/", "/werkzeuge/", "/vorschau-")
 BETRAG = re.compile(r"CHF\s?(\d{1,3}(?:['’\u2009 ]\d{3})*|\d+)(?:\.(\d{2}))?")
 PREIS_SATZ = re.compile(r"pro Monat|im Monat|par mois|al mese|per month|monatlich|Monatspreis|Monatsabo|einmalig|Einrichtung|ab CHF|kostet|Preis|Bündelrabatt|Jahreszahlung", re.I)
-KATALOG_BETRAEGE = KT.betraege()
+KATALOG_BETRAEGE = KT.betraege() | BN_hub.entwurf_betraege(ROOT, KT)  # dazu Entwurfspakete (nur lokal, branchen_neu/_pakete_entwurf.json, falls vorhanden)
 GANZE_SEITE = ("/preise/", "/konfigurator/", "/gemeinden/", "/hilfe/", "/agb/", "/datenschutz/", "/avv/")
 ALT_BEGRIFF = re.compile(r"Mindestlaufzeit|Testlauf|\bkostenlos\w*|\bgratis\b|\bPilot\w*|Einrichtung ab CHF 1['’]500|Einrichtung ab CHF 3['’]500|"
                          r"Einrichtung ab CHF 4['’]500|\binkl\.? ?MWST|inklusive MWST|inkl\.? Mehrwertsteuer|verbindliche[nr]? Preis nach|Preis nach Gespräch|30 Tage Rückerstattung|Laufzeit 12 Monate", re.I)
@@ -1432,8 +1432,11 @@ _e91 += [("assets/anfrage.js", (ROOT / "assets" / "anfrage.js").read_text(encodi
 for _u, _t in _e91:
     if _u.startswith(("/ratgeber/", "/artikel/")):
         continue  # Ratgeber zitieren Gesetz und Gerichte (z. B. «zwei bis drei Werktage»), keine Leistungsaussagen
+    # E-156 (Lionel 13.12.2026): Modul «Fristwächter» ist entschieden und steht als «Bald verfügbar» nur im Abschnitt «bald»
+    # der Branchenseiten; dort ist der Name erlaubt, überall sonst gilt E-91 Punkt 5 weiter
+    _ohne_bald = re.sub(r'<section id="bald".*?</section>', " ", _t, flags=re.S)
     for _m, _was in E91_VERBOTEN:
-        _h = re.search(_m, _t)
+        _h = re.search(_m, _ohne_bald if _m.startswith("Fristwächter") else _t)
         if _h:
             fehler.append("%s: «%s» (E-91, %s)" % (_u, _h.group(0), _was))
 

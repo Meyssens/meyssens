@@ -476,5 +476,149 @@
    "it": "Chatbot per il sito",
    "en": "Website chatbot"
   }
- }
+ },
+ "module": [
+  {
+   "modul": "wartungsheft",
+   "ablauf": {
+    "id": "wartungsheft",
+    "titel": {
+     "de": "Wartungsheft für Kälteanlagen und Wärmepumpen",
+     "fr": "Carnet d'entretien pour installations frigorifiques et pompes à chaleur",
+     "it": "Libretto di manutenzione per impianti di refrigerazione e pompe di calore",
+     "en": "Maintenance logbook for refrigeration systems and heat pumps"
+    },
+    "nutzen": {
+     "de": "Das Wartungsheft nach ChemRRV Anhang 2.10 (Fassung ab 1. Januar 2027) digital, mit allen Pflichtangaben.",
+     "fr": "Le carnet d'entretien selon l'ORRChim, annexe 2.10 (version dès le 1er janvier 2027), en numérique, avec toutes les indications obligatoires.",
+     "it": "Il libretto di manutenzione secondo l'ORRPChim, allegato 2.10 (versione dal 1° gennaio 2027), in digitale, con tutte le indicazioni obbligatorie.",
+     "en": "The maintenance logbook under ChemRRV Annex 2.10 (version from 1 January 2027), digital, with all mandatory details."
+    },
+    "schritte": [
+     {
+      "de": "Pro Anlage ergeben sich die Pflichten aus Kältemittel und Menge, zum Beispiel Dichtigkeit und Leckage-Erkennung",
+      "fr": "Pour chaque installation, les obligations découlent du fluide et de la quantité, par exemple l'étanchéité et la détection des fuites",
+      "it": "Per ogni impianto gli obblighi derivano da refrigerante e quantità, ad esempio tenuta e rilevamento delle perdite",
+      "en": "For each system the duties follow from refrigerant and quantity, for example leak tightness and leak detection"
+     },
+     {
+      "de": "Einträge mit allen Pflichtangaben, auch ob das Kältemittel neu oder regeneriert ist (Ziff. 3.5); unvollständige werden abgelehnt",
+      "fr": "Entrées avec toutes les indications obligatoires, y compris si le fluide est neuf ou régénéré (ch. 3.5) ; les entrées incomplètes sont refusées",
+      "it": "Voci con tutte le indicazioni obbligatorie, anche se il refrigerante è nuovo o rigenerato (n. 3.5); quelle incomplete vengono respinte",
+      "en": "Entries with all mandatory details, including whether the refrigerant is new or regenerated (no. 3.5); incomplete entries are rejected"
+     },
+     {
+      "de": "Gespeicherte Einträge sind nicht nachträglich änderbar, das Heft ist druckbar",
+      "fr": "Les entrées enregistrées ne peuvent pas être modifiées après coup, le carnet est imprimable",
+      "it": "Le voci salvate non sono modificabili in seguito, il libretto è stampabile",
+      "en": "Saved entries cannot be changed afterwards, and the logbook can be printed"
+     },
+     {
+      "de": "Bei stationären Anlagen mit mehr als 3 kg Kältemittel erinnert das Paket an die Meldung ans BAFU (Anhang 2.10 Ziff. 5.1) und bereitet den Hinweis an die Inhaberin als Entwurf vor",
+      "fr": "Pour les installations stationnaires de plus de 3 kg de fluide, le forfait rappelle l'annonce à l'OFEV (annexe 2.10, ch. 5.1) et prépare la note à la détentrice en brouillon",
+      "it": "Per gli impianti fissi con più di 3 kg di refrigerante il pacchetto ricorda la notifica all'UFAM (allegato 2.10 n. 5.1) e prepara l'avviso alla detentrice in bozza",
+      "en": "For stationary systems with more than 3 kg of refrigerant, the package reminds you of the FOEN report (Annex 2.10 no. 5.1) and drafts the note to the owner"
+     }
+    ],
+    "hinweis": {
+     "de": "Die Intervalle der Dichtigkeitskontrolle setzt Ihr Betrieb nach der Empfehlung des BAFU, nicht das Gesetz. Der Hinweis zur Meldung ans BAFU ist nur ein Entwurf. Hilfsmittel; massgebend sind die Fristen der Behörden. Keine Rechtsberatung.",
+     "fr": "Les intervalles du contrôle d'étanchéité sont fixés par votre entreprise selon la recommandation de l'OFEV, pas par la loi. La note sur l'annonce à l'OFEV n'est qu'un brouillon. Outil d'aide ; les délais des autorités font foi. Pas de conseil juridique.",
+     "it": "Gli intervalli del controllo di tenuta li fissa la sua azienda secondo la raccomandazione dell'UFAM, non la legge. L'avviso sulla notifica all'UFAM è solo una bozza. Strumento di supporto; fanno stato le scadenze delle autorità. Nessuna consulenza legale.",
+     "en": "Your firm sets the leak-check intervals according to the FOEN recommendation, not the law. The note on the FOEN report is only a draft. An aid only; the authorities' deadlines are authoritative. No legal advice."
+    },
+    "mockup": {
+     "titel": {
+      "de": "Wartungsheft · Wärmepumpe MFH Beispielweg",
+      "fr": "Carnet · pompe à chaleur immeuble Beispielweg",
+      "it": "Libretto · pompa di calore stabile Beispielweg",
+      "en": "Logbook · heat pump Beispielweg building"
+     },
+     "zeilen": [
+      {
+       "text": {
+        "de": "Dichtigkeitskontrolle 12.03.",
+        "fr": "Contrôle d'étanchéité 12.03.",
+        "it": "Controllo di tenuta 12.03.",
+        "en": "Leak check 12 Mar"
+       },
+       "status": "ok",
+       "wert": {
+        "de": "Eingetragen",
+        "fr": "Inscrit",
+        "it": "Registrato",
+        "en": "Recorded"
+       }
+      },
+      {
+       "text": {
+        "de": "Nachfüllung · neu oder regeneriert",
+        "fr": "Remplissage · neuf ou régénéré",
+        "it": "Rabbocco · nuovo o rigenerato",
+        "en": "Refill · new or regenerated"
+       },
+       "status": "offen",
+       "wert": {
+        "de": "Angabe fehlt",
+        "fr": "Indication manquante",
+        "it": "Indicazione mancante",
+        "en": "Detail missing"
+       }
+      },
+      {
+       "text": {
+        "de": "Nächste Kontrolle",
+        "fr": "Prochain contrôle",
+        "it": "Prossimo controllo",
+        "en": "Next check"
+       },
+       "status": "frist",
+       "wert": {
+        "de": "nach Ihrem Intervall",
+        "fr": "selon votre intervalle",
+        "it": "secondo il suo intervallo",
+        "en": "per your interval"
+       }
+      },
+      {
+       "text": {
+        "de": "Hinweis Meldung ans BAFU an die Inhaberin",
+        "fr": "Note annonce OFEV pour la détentrice",
+        "it": "Avviso notifica UFAM alla detentrice",
+        "en": "Note on FOEN report for the owner"
+       },
+       "status": "entwurf",
+       "wert": {
+        "de": "Entwurf",
+        "fr": "Brouillon",
+        "it": "Bozza",
+        "en": "Draft"
+       }
+      }
+     ],
+     "fuss": {
+      "de": "Gespeicherte Einträge nicht änderbar",
+      "fr": "Entrées enregistrées non modifiables",
+      "it": "Voci salvate non modificabili",
+      "en": "Saved entries cannot be changed"
+     }
+    }
+   }
+  }
+ ],
+ "quellen": [
+  {
+   "titel": {
+    "de": "ChemRRV, Anhang 2.10 (Fassung ab 1. Januar 2027)",
+    "fr": "ORRChim, annexe 2.10 (version dès le 1er janvier 2027)",
+    "it": "ORRPChim, allegato 2.10 (versione dal 1° gennaio 2027)",
+    "en": "ChemRRV, Annex 2.10 (version from 1 January 2027)"
+   },
+   "url": {
+    "de": "https://www.fedlex.admin.ch/eli/cc/2005/478/de",
+    "fr": "https://www.fedlex.admin.ch/eli/cc/2005/478/fr",
+    "it": "https://www.fedlex.admin.ch/eli/cc/2005/478/it",
+    "en": "https://www.fedlex.admin.ch/eli/cc/2005/478/de"
+   }
+  }
+ ]
 }

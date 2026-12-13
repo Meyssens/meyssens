@@ -1,0 +1,64 @@
+/* Branchenseiten im Tiefenausbau (branche_neu.py, Block «tief»): Paket mit Stufenpreisen, Ablauf-Blöcke mit Beispiel-Dokument.
+   Nur auf diesen Seiten geladen; Farben aus stil.css und branche.css. Animation nur mit JavaScript, sonst Endzustand. */
+.bn .tb-paket{grid-template-columns:1fr;grid-column:1/-1}
+@media (min-width:860px){.bn .tb-paket{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}}
+.bn .tb-stufen-titel{font-size:.88rem;font-weight:600;color:var(--ink2);margin:.75rem 0 .4rem}
+.bn .tb-stufen{list-style:none;margin:0 0 .9rem;padding:0;border:1px solid var(--bn-rand);border-radius:var(--r-lg);overflow:hidden}
+.bn .tb-stufen li{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding:.65rem .9rem;color:var(--ink2)}
+.bn .tb-stufen li+li{border-top:1px solid var(--bn-rand)}
+.bn .tb-stufen strong{color:var(--ink);font-weight:700}
+.bn .tb-enthalten{font-weight:600;color:var(--ink);margin:0 0 .6rem}
+.bn .tb-liste{list-style:none;margin:0;padding:0;display:grid;gap:.7rem}
+.bn .tb-liste li{padding-left:1.6rem;position:relative;color:var(--ink2);line-height:1.5}
+.bn .tb-liste li::before{content:"";position:absolute;left:0;top:.35em;width:1rem;height:1rem;border-radius:50%;background:var(--bn-gruen-hell) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230a7a3d' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center/62% no-repeat}
+.bn .tb-liste a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--bn-rand);text-underline-offset:3px}
+.bn .tb-liste a:hover{text-decoration-color:var(--blue)}
+
+.bn .tb-bloecke{display:grid;gap:1.25rem}
+.bn .tb-ablauf{display:grid;grid-template-columns:1fr;gap:1.25rem 2.5rem;align-items:center;background:#fff;border:1px solid var(--bn-rand);border-radius:var(--r-xl);padding:1.5rem;box-shadow:var(--shadow-sm);scroll-margin-top:80px}
+@media (min-width:900px){.bn .tb-ablauf{grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding:2rem 2.25rem}
+  .bn .tb-ablauf:nth-child(even) .tb-text{order:2}}
+.bn .tb-art{margin:0 0 .5rem;font-size:.85rem;color:var(--ink3)}
+.bn .tb-ablauf h3{font-size:clamp(1.15rem,2vw,1.35rem);margin:0 0 .5rem;color:var(--ink)}
+.bn .tb-nutzen{margin:0 0 .9rem;color:var(--ink2);line-height:1.55}
+.bn .tb-nutzen strong{display:block;font-size:.78rem;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--bn-gruen);margin-bottom:.15rem}
+.bn .tb-schritte{margin:0 0 .9rem;padding-left:1.3rem;color:var(--ink2);line-height:1.5;display:grid;gap:.3rem}
+.bn .tb-hinweis{font-size:.88rem;color:var(--ink3);line-height:1.5;margin:0 0 .9rem;padding-left:.75rem;border-left:3px solid var(--bn-rand)}
+.bn .tb-preis{margin:0 0 .75rem;color:var(--ink2)}
+.bn .tb-preis strong{color:var(--ink)}
+.bn .tb-preis a{color:var(--blue);text-underline-offset:3px}
+.bn .tb-ablauf .bn-aktion{margin:0}
+.bn .tb-weitere-titel{font-size:1.1rem;margin:2.25rem 0 1rem;color:var(--ink)}
+
+/* Beispiel-Dokument */
+.bn .tb-dok{margin:0;background:var(--bg2,#f6f8fb);border:1px solid var(--bn-rand);border-radius:var(--r-lg);padding:1rem;min-width:0}
+.bn .tb-dok-kopf{display:flex;justify-content:space-between;align-items:baseline;gap:.75rem;flex-wrap:wrap;margin-bottom:.75rem}
+.bn .tb-dok-titel{font-weight:700;color:var(--ink);font-size:.98rem}
+.bn .tb-dok-marke{font-size:.72rem;font-weight:600;color:var(--ink3);letter-spacing:.03em}
+.bn .tb-zeilen{list-style:none;margin:0;padding:0;display:grid;gap:.45rem}
+.bn .tb-z{display:flex;justify-content:space-between;align-items:center;gap:.6rem;flex-wrap:wrap;background:#fff;border:1px solid var(--bn-rand);border-radius:10px;padding:.55rem .75rem;font-size:.9rem;color:var(--ink)}
+.bn .tb-z-text{min-width:0;overflow-wrap:anywhere}
+.bn .tb-z-wert{font-size:.78rem;font-weight:600;border-radius:100px;padding:.15rem .6rem;white-space:nowrap}
+.bn .tb-z-ok .tb-z-wert{background:var(--bn-gruen-hell);color:var(--bn-gruen)}
+.bn .tb-z-offen .tb-z-wert{background:#eef1f5;color:#47505e}
+.bn .tb-z-frist .tb-z-wert{background:#fff4dc;color:#7a4b00}
+.bn .tb-z-entwurf{border-style:dashed;border-color:var(--blue)}
+.bn .tb-z-entwurf .tb-z-wert{background:var(--blue-hell);color:var(--blue-dunkel)}
+.bn .tb-dok-fuss{margin:.7rem 0 0;font-size:.82rem;color:var(--ink3)}
+@media (max-width:420px){.bn .tb-z-wert{white-space:normal}}
+
+.js .bn [data-tb-dok] .tb-z{opacity:0;transform:translateY(6px);transition:opacity .45s ease,transform .45s ease}
+.js .bn [data-tb-dok] .tb-z.an{opacity:1;transform:none}
+.js .bn [data-tb-dok] .tb-z-entwurf.an{animation:tb-puls 1.6s ease 1}
+@keyframes tb-puls{0%{box-shadow:0 0 0 0 rgba(0,84,209,.28)}100%{box-shadow:0 0 0 10px rgba(0,84,209,0)}}
+@media (prefers-reduced-motion:reduce){.js .bn [data-tb-dok] .tb-z{opacity:1;transform:none;transition:none;animation:none}}
+
+/* Zusatz im Paket (kein Hauptargument): schlicht, ohne Beispiel-Dokument */
+.bn .tb-ablauf-zusatz{grid-template-columns:1fr;background:transparent;box-shadow:none;border-style:dashed}
+@media (min-width:900px){.bn .tb-ablauf-zusatz{grid-template-columns:minmax(0,46rem)}.bn .tb-ablauf-zusatz .tb-text{order:0}}
+.bn .tb-ablauf-zusatz .tb-art{font-weight:600;color:var(--ink2)}
+.bn .tb-liste li.tb-zusatz{color:var(--ink3)}
+
+/* Module «Bald verfügbar» (nur auf ihren Branchenseiten, nicht bestellbar) */
+.bn .tb-marke-bald{background:#eef1f5;color:#47505e}
+.bn .tb-modul .tb-preis strong{color:var(--ink)}

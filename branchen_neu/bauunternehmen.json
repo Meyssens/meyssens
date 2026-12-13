@@ -273,7 +273,8 @@
     "it": "Oggetto Beispielweg 7: CHF 18 400 aperti, ultimo lavoro il 02.09, l'oggetto è in cima all'elenco.",
     "en": "Site Beispielweg 7: CHF 18,400 open, last work on 2 Sept, the site is at the top of the list."
    },
-   "nach_mass": true
+   "nach_mass": true,
+   "ersetzt_durch": "fristwaechter"
   },
   {
    "id": "schlechtwetter",
@@ -316,7 +317,8 @@
     "it": "Cantiere Beispielhof, novembre: 2 giorni persi, notifica entro il 5.12, conteggio entro fine febbraio.",
     "en": "Beispielhof site, November: 2 days lost, notice due on 5 Dec, claim by the end of February."
    },
-   "nach_mass": true
+   "nach_mass": true,
+   "ersetzt_durch": "fristwaechter"
   }
  ],
  "paket_leistungen": [
@@ -495,5 +497,413 @@
    "it": "Richieste",
    "en": "Enquiries"
   }
- }
+ },
+ "module": [
+  {
+   "modul": "fristwaechter",
+   "ablauf": {
+    "id": "fristwaechter",
+    "titel": {
+     "de": "Fristwächter",
+     "fr": "Veille des délais",
+     "it": "Sorveglianza delle scadenze",
+     "en": "Deadline monitor"
+    },
+    "nutzen": {
+     "de": "Pfandrecht, Mängelrüge, Verjährung und Schlechtwetter stehen pro Projekt mit Quelle bereit.",
+     "fr": "Hypothèque légale, avis des défauts, prescription et intempéries sont prêts par projet, avec leur source.",
+     "it": "Ipoteca legale, notifica dei difetti, prescrizione e intemperie sono pronti per progetto, con la fonte.",
+     "en": "Builders' lien, notice of defects, limitation and bad weather are ready per project, with their source."
+    },
+    "schritte": [
+     {
+      "de": "Sie erfassen das Ereignis: Vollendung, Abnahme, entdeckter Mangel oder Schlechtwettermonat",
+      "fr": "Vous saisissez l'événement : achèvement, réception, défaut découvert ou mois d'intempéries",
+      "it": "Lei registra l'evento: compimento, collaudo, difetto scoperto o mese di intemperie",
+      "en": "You record the event: completion, acceptance, a defect found or a bad-weather month"
+     },
+     {
+      "de": "Daraus folgen die gesetzlichen Fristen mit Quelle; fällt eine auf Wochenende oder Feiertag, gilt intern der Arbeitstag davor",
+      "fr": "Il en découle les délais légaux avec leur source ; si l'un tombe un week-end ou un jour férié, le jour ouvrable précédent vaut en interne",
+      "it": "Ne derivano le scadenze legali con la fonte; se una cade nel fine settimana o in un giorno festivo, vale internamente il giorno lavorativo precedente",
+      "en": "The statutory deadlines follow, each with its source; if one falls on a weekend or public holiday, the working day before applies internally"
+     },
+     {
+      "de": "Erinnerung 30, 14 und 3 Tage vorher, dazu eine Kalenderdatei",
+      "fr": "Rappel 30, 14 et 3 jours avant, avec un fichier agenda",
+      "it": "Promemoria 30, 14 e 3 giorni prima, con un file calendario",
+      "en": "Reminder 30, 14 and 3 days before, plus a calendar file"
+     },
+     {
+      "de": "Erledigtes wird abgehakt",
+      "fr": "Ce qui est fait est coché",
+      "it": "Ciò che è fatto viene spuntato",
+      "en": "Completed items are ticked off"
+     }
+    ],
+    "hinweis": {
+     "de": "Bauhandwerkerpfandrecht: Eintragung spätestens 4 Monate nach Vollendung der Arbeit (Art. 839 Abs. 2 ZGB). Mängelrüge bei Bauwerken: seit 1. Januar 2026 innert 60 Tagen, bei verdeckten Mängeln ab Entdeckung (Art. 367 Abs. 1bis und Art. 370 Abs. 4 OR); kürzere Fristen im Vertrag sind unwirksam. Verjährung der Mängelansprüche: 5 Jahre nach der Abnahme (Art. 371 Abs. 2 OR). Schlechtwetter: Meldung spätestens am 5. Tag des Folgemonats (Art. 69 Abs. 1 AVIV), Geltendmachung innert 3 Monaten nach Ablauf der Abrechnungsperiode (Art. 47 Abs. 1 AVIG). Massgebend sind Gesetz und Vertrag. Hilfsmittel; massgebend sind die Fristen der Behörden. Keine Rechtsberatung.",
+     "fr": "Hypothèque légale des artisans et entrepreneurs : inscription au plus tard 4 mois après l'achèvement des travaux (art. 839, al. 2, CC). Avis des défauts pour les ouvrages immobiliers : depuis le 1er janvier 2026 dans les 60 jours, pour les défauts cachés dès leur découverte (art. 367, al. 1bis, et art. 370, al. 4, CO) ; des délais plus courts dans le contrat sont sans effet. Prescription des droits pour les défauts : 5 ans après la réception (art. 371, al. 2, CO). Intempéries : annonce jusqu'au 5 du mois suivant (art. 69 OACI), demande dans les 3 mois (art. 47 LACI). La loi et le contrat font foi. Outil d'aide ; les délais des autorités font foi. Pas de conseil juridique.",
+     "it": "Ipoteca legale degli artigiani e imprenditori: iscrizione al più tardi 4 mesi dopo il compimento del lavoro (art. 839 cpv. 2 CC). Notifica dei difetti per le opere immobiliari: dal 1° gennaio 2026 entro 60 giorni, per i difetti occulti dalla scoperta (art. 367 cpv. 1bis e art. 370 cpv. 4 CO); termini più brevi nel contratto non sono validi. Prescrizione dei diritti per i difetti: 5 anni dal collaudo (art. 371 cpv. 2 CO). Intemperie: notifica entro il 5 del mese successivo (art. 69 OADI), richiesta entro 3 mesi (art. 47 LADI). Fanno stato la legge e il contratto. Strumento di supporto; fanno stato le scadenze delle autorità. Nessuna consulenza legale.",
+     "en": "Builders' lien: registration no later than 4 months after completion of the work (Art. 839 para. 2 Civil Code). Notice of defects for buildings: since 1 January 2026 within 60 days, for hidden defects from discovery (Art. 367 para. 1bis and Art. 370 para. 4 CO); shorter periods in the contract are invalid. Limitation of defect claims: 5 years after acceptance (Art. 371 para. 2 CO). Bad weather: report by the 5th of the following month (Art. 69 AVIV), claim within 3 months (Art. 47 AVIG). The law and the contract are authoritative. An aid only; the authorities' deadlines are authoritative. No legal advice."
+    },
+    "mockup": {
+     "titel": {
+      "de": "Fristen · Beispiel Bau AG",
+      "fr": "Délais · Beispiel Bau AG",
+      "it": "Scadenze · Beispiel Bau AG",
+      "en": "Deadlines · Beispiel Bau AG"
+     },
+     "zeilen": [
+      {
+       "text": {
+        "de": "Pfandrecht Überbauung Sonnhalde · vollendet 15.02.",
+        "fr": "Hypothèque légale Sonnhalde · achevé le 15.02.",
+        "it": "Ipoteca legale Sonnhalde · compiuto il 15.02.",
+        "en": "Builders' lien Sonnhalde · completed 15 Feb"
+       },
+       "status": "frist",
+       "wert": {
+        "de": "Eintragung bis 15.06.",
+        "fr": "Inscription jusqu'au 15.06.",
+        "it": "Iscrizione entro il 15.06.",
+        "en": "Register by 15 Jun"
+       }
+      },
+      {
+       "text": {
+        "de": "Mängelrüge Hallenboden · entdeckt 03.03.",
+        "fr": "Avis des défauts sol de halle · découvert le 03.03.",
+        "it": "Notifica difetti pavimento · scoperto il 03.03.",
+        "en": "Notice of defect hall floor · found 3 Mar"
+       },
+       "status": "frist",
+       "wert": {
+        "de": "Rüge bis 02.05.",
+        "fr": "Avis jusqu'au 02.05.",
+        "it": "Notifica entro il 02.05.",
+        "en": "Notice by 2 May"
+       }
+      },
+      {
+       "text": {
+        "de": "Schlechtwetter Februar",
+        "fr": "Intempéries février",
+        "it": "Intemperie febbraio",
+        "en": "Bad weather February"
+       },
+       "status": "ok",
+       "wert": {
+        "de": "Gemeldet",
+        "fr": "Annoncé",
+        "it": "Notificato",
+        "en": "Reported"
+       }
+      },
+      {
+       "text": {
+        "de": "Verjährung Mängel Schulhaus Muster",
+        "fr": "Prescription défauts école Muster",
+        "it": "Prescrizione difetti scuola Muster",
+        "en": "Limitation defects Muster school"
+       },
+       "status": "offen",
+       "wert": {
+        "de": "Quelle: Art. 371 OR",
+        "fr": "Source : art. 371 CO",
+        "it": "Fonte: art. 371 CO",
+        "en": "Source: Art. 371 CO"
+       }
+      }
+     ],
+     "fuss": {
+      "de": "Erinnerung 30, 14 und 3 Tage vorher",
+      "fr": "Rappel 30, 14 et 3 jours avant",
+      "it": "Promemoria 30, 14 e 3 giorni prima",
+      "en": "Reminder 30, 14 and 3 days before"
+     }
+    }
+   }
+  },
+  {
+   "modul": "baupaket",
+   "ablauf": {
+    "id": "meldungen-bau",
+    "titel": {
+     "de": "Meldungen am Bau",
+     "fr": "Annonces sur le chantier",
+     "it": "Notifiche in cantiere",
+     "en": "Construction reports"
+    },
+    "nutzen": {
+     "de": "Die Meldungen entstehen als Entwurf aus Ihren Rapporten, die Frist bleibt im Blick.",
+     "fr": "Les annonces sont créées en brouillon à partir de vos rapports, le délai reste en vue.",
+     "it": "Le notifiche nascono in bozza dai suoi rapporti, la scadenza resta in vista.",
+     "en": "Reports are drafted from your time sheets, and the deadline stays in view."
+    },
+    "schritte": [
+     {
+      "de": "Aus Ihren Rapporten: Schlechtwettertage, Kurzarbeit und Samstagsarbeit",
+      "fr": "À partir de vos rapports : jours d'intempéries, réduction de l'horaire de travail et travail du samedi",
+      "it": "Dai suoi rapporti: giorni di intemperie, lavoro ridotto e lavoro del sabato",
+      "en": "From your time sheets: bad-weather days, short-time work and Saturday work"
+     },
+     {
+      "de": "Meldung als Formular-Entwurf, auch der Arbeitszeitkalender",
+      "fr": "Annonce en brouillon de formulaire, de même que le calendrier du temps de travail",
+      "it": "Notifica come bozza di modulo, anche il calendario dell'orario di lavoro",
+      "en": "Report as a draft form, including the working-time calendar"
+     },
+     {
+      "de": "Sie prüfen und reichen ein",
+      "fr": "Vous vérifiez et déposez",
+      "it": "Lei verifica e inoltra",
+      "en": "You check and submit"
+     },
+     {
+      "de": "Erinnerung vor der Frist, Erledigtes wird abgehakt",
+      "fr": "Rappel avant le délai, ce qui est fait est coché",
+      "it": "Promemoria prima della scadenza, ciò che è fatto viene spuntato",
+      "en": "Reminder before the deadline, completed items are ticked off"
+     }
+    ],
+    "hinweis": {
+     "de": "Schlechtwetter: Meldung spätestens am 5. Tag des Folgemonats (Art. 69 Abs. 1 AVIV), Geltendmachung innert 3 Monaten nach Ablauf der Abrechnungsperiode (Art. 47 Abs. 1 AVIG). Hilfsmittel; massgebend sind die Fristen der Behörden. Keine Rechtsberatung.",
+     "fr": "Intempéries : annonce jusqu'au 5 du mois suivant (art. 69 OACI), demande dans les 3 mois (art. 47 LACI). Outil d'aide ; les délais des autorités font foi. Pas de conseil juridique.",
+     "it": "Intemperie: notifica entro il 5 del mese successivo (art. 69 OADI), richiesta entro 3 mesi (art. 47 LADI). Strumento di supporto; fanno stato le scadenze delle autorità. Nessuna consulenza legale.",
+     "en": "Bad weather: report by the 5th of the following month (Art. 69 AVIV), claim within 3 months (Art. 47 AVIG). An aid only; the authorities' deadlines are authoritative. No legal advice."
+    },
+    "mockup": {
+     "titel": {
+      "de": "Meldungen · Beispiel Bau AG",
+      "fr": "Annonces · Beispiel Bau AG",
+      "it": "Notifiche · Beispiel Bau AG",
+      "en": "Reports · Beispiel Bau AG"
+     },
+     "zeilen": [
+      {
+       "text": {
+        "de": "Schlechtwetter Februar · 4 Tage",
+        "fr": "Intempéries février · 4 jours",
+        "it": "Intemperie febbraio · 4 giorni",
+        "en": "Bad weather February · 4 days"
+       },
+       "status": "frist",
+       "wert": {
+        "de": "Meldung bis 05.03.",
+        "fr": "Annonce jusqu'au 05.03.",
+        "it": "Notifica entro il 05.03.",
+        "en": "Report by 5 Mar"
+       }
+      },
+      {
+       "text": {
+        "de": "Samstagsarbeit Baustelle Sonnhalde",
+        "fr": "Travail du samedi chantier Sonnhalde",
+        "it": "Lavoro del sabato cantiere Sonnhalde",
+        "en": "Saturday work Sonnhalde site"
+       },
+       "status": "entwurf",
+       "wert": {
+        "de": "Entwurf, wartet auf Freigabe",
+        "fr": "Brouillon, attend votre validation",
+        "it": "Bozza, in attesa di approvazione",
+        "en": "Draft, waiting for approval"
+       }
+      },
+      {
+       "text": {
+        "de": "Arbeitszeitkalender",
+        "fr": "Calendrier du temps de travail",
+        "it": "Calendario dell'orario di lavoro",
+        "en": "Working-time calendar"
+       },
+       "status": "offen",
+       "wert": {
+        "de": "Entwurf offen",
+        "fr": "Brouillon à faire",
+        "it": "Bozza da fare",
+        "en": "Draft pending"
+       }
+      }
+     ],
+     "fuss": {
+      "de": "Sie reichen selbst ein",
+      "fr": "Vous déposez vous-même",
+      "it": "Inoltra Lei",
+      "en": "You submit yourself"
+     }
+    }
+   }
+  },
+  {
+   "modul": "baupaket",
+   "ablauf": {
+    "id": "garantien",
+    "titel": {
+     "de": "Garantien und Sicherheiten zurückfordern",
+     "fr": "Récupérer garanties et sûretés",
+     "it": "Richiedere la restituzione di garanzie e sicurezze",
+     "en": "Reclaim guarantees and securities"
+    },
+    "nutzen": {
+     "de": "Keine Garantie und kein Rückbehalt bleibt liegen, Sie sehen die Summe der offenen Sicherheiten.",
+     "fr": "Aucune garantie ni retenue ne reste en suspens, vous voyez le total des sûretés ouvertes.",
+     "it": "Nessuna garanzia né trattenuta resta in sospeso, vede il totale delle sicurezze aperte.",
+     "en": "No guarantee or retention is forgotten, and you see the total of open securities."
+    },
+    "schritte": [
+     {
+      "de": "Sie erfassen jede Sicherheit mit Ablaufdatum aus Urkunde oder Werkvertrag",
+      "fr": "Vous saisissez chaque sûreté avec sa date d'échéance selon l'acte ou le contrat d'entreprise",
+      "it": "Lei registra ogni sicurezza con la scadenza dal documento o dal contratto d'appalto",
+      "en": "You record each security with its expiry date from the deed or the works contract"
+     },
+     {
+      "de": "Erinnerung 30, 14 und 3 Tage vorher; 60 Tage vorher die Empfehlung, die Garantieabnahme zu vereinbaren",
+      "fr": "Rappel 30, 14 et 3 jours avant ; 60 jours avant, la recommandation de fixer la réception de garantie",
+      "it": "Promemoria 30, 14 e 3 giorni prima; 60 giorni prima, il consiglio di fissare il collaudo di garanzia",
+      "en": "Reminder 30, 14 and 3 days before; 60 days before, a recommendation to arrange the guarantee inspection"
+     },
+     {
+      "de": "Brief für Rückgabe oder Freigabe als Entwurf, Sie geben frei",
+      "fr": "Lettre de restitution ou de libération en brouillon, vous validez",
+      "it": "Lettera di restituzione o svincolo in bozza, Lei approva",
+      "en": "Letter for return or release as a draft, you approve"
+     },
+     {
+      "de": "Übersicht mit der Summe der offenen Sicherheiten",
+      "fr": "Vue d'ensemble avec le total des sûretés ouvertes",
+      "it": "Panoramica con il totale delle sicurezze aperte",
+      "en": "Overview with the total of open securities"
+     }
+    ],
+    "hinweis": {
+     "de": "Mängelansprüche bei Bauwerken verjähren 5 Jahre nach der Abnahme (Art. 371 Abs. 2 OR). Die Rügefrist beträgt 60 Tage, bei verdeckten Mängeln ab Entdeckung; kürzere Fristen im Vertrag sind unwirksam (Art. 367 Abs. 1bis und Art. 370 Abs. 4 OR). Massgebend sind Gesetz und Vertrag. Hilfsmittel; massgebend sind die Fristen der Behörden. Keine Rechtsberatung.",
+     "fr": "Les droits pour les défauts des ouvrages immobiliers se prescrivent par 5 ans dès la réception (art. 371, al. 2, CO). Le délai d'avis est de 60 jours, pour les défauts cachés dès leur découverte ; des délais plus courts dans le contrat sont sans effet (art. 367, al. 1bis, et art. 370, al. 4, CO). La loi et le contrat font foi. Outil d'aide ; les délais des autorités font foi. Pas de conseil juridique.",
+     "it": "I diritti per i difetti delle opere immobiliari si prescrivono in 5 anni dal collaudo (art. 371 cpv. 2 CO). Il termine di notifica è di 60 giorni, per i difetti occulti dalla scoperta; termini più brevi nel contratto non sono validi (art. 367 cpv. 1bis e art. 370 cpv. 4 CO). Fanno stato la legge e il contratto. Strumento di supporto; fanno stato le scadenze delle autorità. Nessuna consulenza legale.",
+     "en": "Defect claims for buildings become time-barred 5 years after acceptance (Art. 371 para. 2 CO). The notice period is 60 days, for hidden defects from discovery; shorter periods in the contract are invalid (Art. 367 para. 1bis and Art. 370 para. 4 CO). The law and the contract are authoritative. An aid only; the authorities' deadlines are authoritative. No legal advice."
+    },
+    "mockup": {
+     "titel": {
+      "de": "Sicherheiten · Beispiel Bau AG",
+      "fr": "Sûretés · Beispiel Bau AG",
+      "it": "Sicurezze · Beispiel Bau AG",
+      "en": "Securities · Beispiel Bau AG"
+     },
+     "zeilen": [
+      {
+       "text": {
+        "de": "Garantieschein Überbauung Sonnhalde",
+        "fr": "Garantie Sonnhalde",
+        "it": "Garanzia Sonnhalde",
+        "en": "Guarantee Sonnhalde"
+       },
+       "status": "frist",
+       "wert": {
+        "de": "Ablauf 30.06.",
+        "fr": "Échéance 30.06.",
+        "it": "Scadenza 30.06.",
+        "en": "Expires 30 Jun"
+       }
+      },
+      {
+       "text": {
+        "de": "Solidarbürgschaft Schulhaus Muster",
+        "fr": "Cautionnement solidaire école Muster",
+        "it": "Fideiussione solidale scuola Muster",
+        "en": "Joint surety Muster school"
+       },
+       "status": "ok",
+       "wert": {
+        "de": "Zurückerhalten",
+        "fr": "Récupéré",
+        "it": "Restituita",
+        "en": "Returned"
+       }
+      },
+      {
+       "text": {
+        "de": "Brief Rückgabe Sonnhalde",
+        "fr": "Lettre de restitution Sonnhalde",
+        "it": "Lettera restituzione Sonnhalde",
+        "en": "Return letter Sonnhalde"
+       },
+       "status": "entwurf",
+       "wert": {
+        "de": "Entwurf, wartet auf Freigabe",
+        "fr": "Brouillon, attend votre validation",
+        "it": "Bozza, in attesa di approvazione",
+        "en": "Draft, waiting for approval"
+       }
+      }
+     ],
+     "fuss": {
+      "de": "Offene Sicherheiten: 2",
+      "fr": "Sûretés ouvertes : 2",
+      "it": "Sicurezze aperte: 2",
+      "en": "Open securities: 2"
+     }
+    }
+   }
+  }
+ ],
+ "quellen": [
+  {
+   "titel": {
+    "de": "Zivilgesetzbuch (ZGB), Art. 839",
+    "fr": "Code civil (CC), art. 839",
+    "it": "Codice civile (CC), art. 839",
+    "en": "Civil Code, Art. 839"
+   },
+   "url": {
+    "de": "https://www.fedlex.admin.ch/eli/cc/24/233_245_233/de",
+    "fr": "https://www.fedlex.admin.ch/eli/cc/24/233_245_233/fr",
+    "it": "https://www.fedlex.admin.ch/eli/cc/24/233_245_233/it",
+    "en": "https://www.fedlex.admin.ch/eli/cc/24/233_245_233/en"
+   }
+  },
+  {
+   "titel": {
+    "de": "Obligationenrecht (OR), Art. 257e, 367, 370, 371",
+    "fr": "Code des obligations (CO), art. 257e, 367, 370, 371",
+    "it": "Codice delle obbligazioni (CO), art. 257e, 367, 370, 371",
+    "en": "Code of Obligations (CO), Art. 257e, 367, 370, 371"
+   },
+   "url": {
+    "de": "https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de",
+    "fr": "https://www.fedlex.admin.ch/eli/cc/27/317_321_377/fr",
+    "it": "https://www.fedlex.admin.ch/eli/cc/27/317_321_377/it",
+    "en": "https://www.fedlex.admin.ch/eli/cc/27/317_321_377/en"
+   }
+  },
+  {
+   "titel": {
+    "de": "Arbeitslosenversicherungsverordnung (AVIV), Art. 69",
+    "fr": "Ordonnance sur l'assurance-chômage (OACI), art. 69",
+    "it": "Ordinanza sull'assicurazione contro la disoccupazione (OADI), art. 69",
+    "en": "Unemployment Insurance Ordinance (AVIV), Art. 69"
+   },
+   "url": {
+    "de": "https://www.fedlex.admin.ch/eli/cc/1983/1205_1205_1205/de",
+    "fr": "https://www.fedlex.admin.ch/eli/cc/1983/1205_1205_1205/fr",
+    "it": "https://www.fedlex.admin.ch/eli/cc/1983/1205_1205_1205/it",
+    "en": "https://www.fedlex.admin.ch/eli/cc/1983/1205_1205_1205/de"
+   }
+  },
+  {
+   "titel": {
+    "de": "Arbeitslosenversicherungsgesetz (AVIG), Art. 47",
+    "fr": "Loi sur l'assurance-chômage (LACI), art. 47",
+    "it": "Legge sull'assicurazione contro la disoccupazione (LADI), art. 47",
+    "en": "Unemployment Insurance Act (AVIG), Art. 47"
+   },
+   "url": {
+    "de": "https://www.fedlex.admin.ch/eli/cc/1982/2184_2184_2184/de",
+    "fr": "https://www.fedlex.admin.ch/eli/cc/1982/2184_2184_2184/fr",
+    "it": "https://www.fedlex.admin.ch/eli/cc/1982/2184_2184_2184/it",
+    "en": "https://www.fedlex.admin.ch/eli/cc/1982/2184_2184_2184/de"
+   }
+  }
+ ]
 }

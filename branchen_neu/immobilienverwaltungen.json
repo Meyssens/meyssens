@@ -493,5 +493,119 @@
    "it": "Assistente e-mail",
    "en": "E-mail assistant"
   }
- }
+ },
+ "module": [
+  {
+   "modul": "fristwaechter",
+   "ablauf": {
+    "id": "kautionsfrist",
+    "titel": {
+     "de": "Fristwächter: Mietkaution",
+     "fr": "Veille des délais : garantie de loyer",
+     "it": "Sorveglianza delle scadenze: deposito di garanzia",
+     "en": "Deadline monitor: rent deposit"
+    },
+    "nutzen": {
+     "de": "Die Jahresfrist für jede Mietkaution steht mit Quelle bereit.",
+     "fr": "Le délai d'un an pour chaque garantie de loyer est prêt, avec sa source.",
+     "it": "Il termine di un anno per ogni deposito è pronto, con la fonte.",
+     "en": "The one-year period for each rent deposit is ready, with its source."
+    },
+    "schritte": [
+     {
+      "de": "Sie erfassen das Mietende pro Mietverhältnis mit Kaution",
+      "fr": "Vous saisissez la fin du bail pour chaque bail avec garantie",
+      "it": "Lei registra la fine della locazione per ogni contratto con deposito",
+      "en": "You record the end of each lease with a deposit"
+     },
+     {
+      "de": "Daraus folgen die gesetzlichen Fristen mit Quelle; fällt eine auf Wochenende oder Feiertag, gilt intern der Arbeitstag davor",
+      "fr": "Il en découle les délais légaux avec leur source ; si l'un tombe un week-end ou un jour férié, le jour ouvrable précédent vaut en interne",
+      "it": "Ne derivano le scadenze legali con la fonte; se una cade nel fine settimana o in un giorno festivo, vale internamente il giorno lavorativo precedente",
+      "en": "The statutory deadlines follow, each with its source; if one falls on a weekend or public holiday, the working day before applies internally"
+     },
+     {
+      "de": "Erinnerung 30, 14 und 3 Tage vorher, dazu eine Kalenderdatei",
+      "fr": "Rappel 30, 14 et 3 jours avant, avec un fichier agenda",
+      "it": "Promemoria 30, 14 e 3 giorni prima, con un file calendario",
+      "en": "Reminder 30, 14 and 3 days before, plus a calendar file"
+     },
+     {
+      "de": "Erledigtes wird abgehakt",
+      "fr": "Ce qui est fait est coché",
+      "it": "Ciò che è fatto viene spuntato",
+      "en": "Completed items are ticked off"
+     }
+    ],
+    "hinweis": {
+     "de": "Mietkaution: Hat die Vermieterschaft innert einem Jahr nach Ende des Mietverhältnisses keinen Anspruch rechtlich geltend gemacht, kann die Mieterschaft von der Bank die Rückerstattung verlangen (Art. 257e Abs. 3 OR). Hilfsmittel; massgebend sind die Fristen der Behörden. Keine Rechtsberatung.",
+     "fr": "Garantie de loyer : si le bailleur n'a fait valoir aucune prétention juridiquement dans l'année qui suit la fin du bail, le locataire peut exiger de la banque la restitution (art. 257e, al. 3, CO). Outil d'aide ; les délais des autorités font foi. Pas de conseil juridique.",
+     "it": "Deposito di garanzia: se entro un anno dalla fine della locazione il locatore non ha fatto valere giudizialmente alcuna pretesa, il conduttore può esigere dalla banca la restituzione (art. 257e cpv. 3 CO). Strumento di supporto; fanno stato le scadenze delle autorità. Nessuna consulenza legale.",
+     "en": "Rent deposit: if the landlord has not legally asserted a claim within one year after the end of the lease, the tenant may demand repayment from the bank (Art. 257e para. 3 CO). An aid only; the authorities' deadlines are authoritative. No legal advice."
+    },
+    "mockup": {
+     "titel": {
+      "de": "Mietkautionen · Beispiel Verwaltung AG",
+      "fr": "Garanties de loyer · Beispiel Verwaltung AG",
+      "it": "Depositi · Beispiel Verwaltung AG",
+      "en": "Rent deposits · Beispiel Verwaltung AG"
+     },
+     "zeilen": [
+      {
+       "text": {
+        "de": "Musterstrasse 5 · Mietende 31.03.",
+        "fr": "Musterstrasse 5 · fin du bail 31.03.",
+        "it": "Musterstrasse 5 · fine locazione 31.03.",
+        "en": "Musterstrasse 5 · lease ends 31 Mar"
+       },
+       "status": "frist",
+       "wert": {
+        "de": "Jahresfrist läuft",
+        "fr": "Délai d'un an en cours",
+        "it": "Termine di un anno in corso",
+        "en": "One-year period running"
+       }
+      },
+      {
+       "text": {
+        "de": "Beispielweg 2 · Mietende 30.09.",
+        "fr": "Beispielweg 2 · fin du bail 30.09.",
+        "it": "Beispielweg 2 · fine locazione 30.09.",
+        "en": "Beispielweg 2 · lease ends 30 Sep"
+       },
+       "status": "ok",
+       "wert": {
+        "de": "Erledigt",
+        "fr": "Fait",
+        "it": "Fatto",
+        "en": "Done"
+       }
+      }
+     ],
+     "fuss": {
+      "de": "Erinnerung 30, 14 und 3 Tage vorher",
+      "fr": "Rappel 30, 14 et 3 jours avant",
+      "it": "Promemoria 30, 14 e 3 giorni prima",
+      "en": "Reminder 30, 14 and 3 days before"
+     }
+    }
+   }
+  }
+ ],
+ "quellen": [
+  {
+   "titel": {
+    "de": "Obligationenrecht (OR), Art. 257e, 367, 370, 371",
+    "fr": "Code des obligations (CO), art. 257e, 367, 370, 371",
+    "it": "Codice delle obbligazioni (CO), art. 257e, 367, 370, 371",
+    "en": "Code of Obligations (CO), Art. 257e, 367, 370, 371"
+   },
+   "url": {
+    "de": "https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de",
+    "fr": "https://www.fedlex.admin.ch/eli/cc/27/317_321_377/fr",
+    "it": "https://www.fedlex.admin.ch/eli/cc/27/317_321_377/it",
+    "en": "https://www.fedlex.admin.ch/eli/cc/27/317_321_377/en"
+   }
+  }
+ ]
 }

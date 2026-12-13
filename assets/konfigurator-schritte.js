@@ -88,6 +88,8 @@
   function ordne(slug) {
     var box = $("#bausteine");
     ((D.reihe || {})[slug] || (D.reihe || {})[""] || []).forEach(function (id) { var k = karte(id); if (k) box.appendChild(k); });
+    // Branchenpakete «bald» nur auf der Branchenseite zeigen, nicht im Konfigurator (Lionel 13.12.2026)
+    (D.verborgen || []).forEach(function (id) { var k = karte(id); if (k) k.hidden = true; });
     $$(".karte").forEach(function (k) { k.classList.toggle("ka-vorschlag", !!slug && VORWAHL[slug] === k.dataset.ka); });
   }
   function setzeBranche(slug, vorwaehlen) {

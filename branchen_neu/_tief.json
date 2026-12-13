@@ -1,0 +1,32 @@
+{
+ "b.t.stufe.preis": {
+  "de": "<strong>%(preis)s</strong> pro Monat",
+  "fr": "<strong>%(preis)s</strong> par mois",
+  "it": "<strong>%(preis)s</strong> al mese",
+  "en": "<strong>%(preis)s</strong> per month"
+ },
+ "b.m.label": {
+  "de": "Bald verfügbar",
+  "fr": "Bientôt disponible",
+  "it": "Presto disponibile",
+  "en": "Available soon"
+ },
+ "b.m.titel": {
+  "de": "Bald verfügbar für Ihren Betrieb",
+  "fr": "Bientôt disponible pour votre entreprise",
+  "it": "Presto disponibile per la sua azienda",
+  "en": "Coming soon for your business"
+ },
+ "b.m.lead": {
+  "de": "Noch nicht bestellbar. Mit «Bald verfügbar: vormerken» senden Sie uns eine Anfrage dazu.",
+  "fr": "Pas encore commandable. Avec « Bientôt disponible : être prévenu », vous nous envoyez une demande.",
+  "it": "Non ancora ordinabile. Con «Presto disponibile: essere avvisati» ci invia una richiesta.",
+  "en": "Not yet available to order. With “Available soon: get notified” you send us a request."
+ },
+ "b.m.nutzen": {
+  "de": "Ihr Nutzen",
+  "fr": "Votre avantage",
+  "it": "Il suo vantaggio",
+  "en": "What you get"
+ }
+}

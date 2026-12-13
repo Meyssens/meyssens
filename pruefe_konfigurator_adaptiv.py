@@ -32,6 +32,8 @@ def chf(rp):  # wie MeyssensPreis.chf
 
 
 bn = BN.lade(ROOT)["branchen"]
+# Branchenpakete «bald» mit Sichtbarkeit nur auf der Branchenseite (E-156) bzw. Tiefenausbau im Status «bald»
+BALD_NUR_BRANCHE = {b["id"] for b in KT.KAT["bausteine"] if b["status"] != "verfuegbar"}
 seite = (ROOT / "konfigurator" / "index.html").read_text(encoding="utf-8")
 daten = json.loads(seite.split('id="konfigurator-daten">')[1].split("</script>")[0].replace("<\\/", "</"))
 staffel_s = {b["id"]: b["staffeln"][0]["preis_monat_rappen"] for b in KT.bausteine("unternehmen")}
@@ -87,7 +89,11 @@ with sync_playwright() as pw:
         lade(s, "?branche=" + slug)
         kopf = s.locator('.ka-branche[data-b="%s"]' % slug)
         t = kopf.inner_text() if kopf.is_visible() else ""
-        ok_text = n["h1"]["de"] in t and n["nutzen"]["de"] in t and all(x["text"]["de"] in t for x in n["fluss"]["schritte"])
+        # Tiefenausbau: solange das Branchenpaket «bald» ist, zeigt der Konfigurator den bisherigen Kopf (tief.solange_bald)
+        h1, nutzen = n["h1"]["de"], n["nutzen"]["de"]
+        if n.get("tief") and n["tief"]["paket"] in BALD_NUR_BRANCHE:
+            h1, nutzen = n["tief"]["solange_bald"]["h1"], n["tief"]["solange_bald"]["nutzen"]
+        ok_text = h1 in t and nutzen in t and all(x["text"]["de"] in t for x in n["fluss"]["schritte"])
         pruef(slug + ": Überschrift, Nutzen, Ablauf der Branchenseite", ok_text and s.locator(".ka-branche:visible").count() == 1)
         reihe = s.eval_on_selector_all("#bausteine .karte", "ks => ks.map(k => k.dataset.ka)")
         pruef(slug + ": Reihenfolge", reihe == daten["reihe"][slug] and reihe[0] == n["paket"], reihe)

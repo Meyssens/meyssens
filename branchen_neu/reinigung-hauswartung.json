@@ -263,7 +263,8 @@
     "fr": "Collaboratrice 11 : 168 heures sur 6 objets, pause du 14.11 manquante, solde plus 4 heures.",
     "it": "Collaboratrice 11: 168 ore su 6 oggetti, pausa del 14.11 mancante, saldo più 4 ore.",
     "en": "Employee 11: 168 hours across 6 sites, break on 14 Nov missing, balance plus 4 hours."
-   }
+   },
+   "ersetzt_durch": "gavcheck"
   },
   {
    "id": "ueberstunden-stichtag",
@@ -483,5 +484,191 @@
    "it": "Chatbot per il sito",
    "en": "Website chatbot"
   }
- }
+ },
+ "module": [
+  {
+   "modul": "gavcheck",
+   "ablauf": {
+    "id": "gav-check",
+    "titel": {
+     "de": "GAV-Check Reinigung",
+     "fr": "Contrôle CCT nettoyage",
+     "it": "Verifica CCL pulizia",
+     "en": "CLA check for cleaning"
+    },
+    "nutzen": {
+     "de": "Monatsprüfung nach dem allgemeinverbindlich erklärten GAV Reinigung Deutschschweiz, ohne Wechsel Ihrer Lohnsoftware.",
+     "fr": "Contrôle mensuel selon la CCT nettoyage de Suisse alémanique déclarée de force obligatoire, sans changer de logiciel de salaires.",
+     "it": "Verifica mensile secondo il CCL pulizia della Svizzera tedesca dichiarato di obbligatorietà generale, senza cambiare software salariale.",
+     "en": "Monthly check against the generally binding CLA for cleaning in German-speaking Switzerland, without changing your payroll software."
+    },
+    "schritte": [
+     {
+      "de": "Monatlich Zeit- und Lohndaten als CSV aus Ihrer Software",
+      "fr": "Chaque mois, données de temps et de salaires en CSV depuis votre logiciel",
+      "it": "Ogni mese dati di tempo e salario in CSV dal suo software",
+      "en": "Each month, time and pay data as CSV from your software"
+     },
+     {
+      "de": "Prüfung der Mindestlöhne; für Betriebe ab 6 Mitarbeitenden auch Arbeitszeitkontrolle (Art. 6.3), Wochen über 42 Stunden (Art. 6.2) und Vollzugskostenbeitrag 0,55 % seit 1. Mai 2026",
+      "fr": "Contrôle des salaires minimaux ; pour les entreprises dès 6 collaborateurs, aussi contrôle du temps de travail (art. 6.3), semaines de plus de 42 heures (art. 6.2) et contribution aux frais d'exécution de 0,55 % depuis le 1er mai 2026",
+      "it": "Verifica dei salari minimi; per le aziende da 6 collaboratori anche controllo dell'orario di lavoro (art. 6.3), settimane oltre 42 ore (art. 6.2) e contributo alle spese d'esecuzione dello 0,55 % dal 1° maggio 2026",
+      "en": "Check of minimum wages; for firms with 6 or more employees also working-time records (Art. 6.3), weeks over 42 hours (Art. 6.2) and the enforcement cost contribution of 0.55% since 1 May 2026"
+     },
+     {
+      "de": "Ergebnis pro Person mit Hinweisen, Sie entscheiden",
+      "fr": "Résultat par personne avec remarques, vous décidez",
+      "it": "Risultato per persona con indicazioni, decide Lei",
+      "en": "Result per person with notes, you decide"
+     },
+     {
+      "de": "Mitteilung zum Arbeitszeitkonto pro Person vorbereitet",
+      "fr": "Communication du compte de temps de travail préparée par personne",
+      "it": "Comunicazione del conto ore preparata per persona",
+      "en": "Working-time account statement prepared per person"
+     }
+    ],
+    "hinweis": {
+     "de": "Für Betriebe unter 6 Mitarbeitenden gilt nur ein Teil des GAV (erleichterte Allgemeinverbindlicherklärung); die Prüfung trennt danach. Zeit- und Lohndaten werden nicht gespeichert. Keine Rechtsberatung.",
+     "fr": "Pour les entreprises de moins de 6 collaborateurs, seule une partie de la CCT s'applique (extension facilitée) ; le contrôle en tient compte. Les données de temps et de salaires ne sont pas enregistrées. Pas de conseil juridique.",
+     "it": "Per le aziende con meno di 6 collaboratori vale solo una parte del CCL (conferimento agevolato); la verifica ne tiene conto. I dati di tempo e salario non vengono salvati. Nessuna consulenza legale.",
+     "en": "For firms with fewer than 6 employees only part of the CLA applies (simplified extension); the check distinguishes accordingly. Time and pay data are not stored. No legal advice."
+    },
+    "mockup": {
+     "titel": {
+      "de": "GAV-Check April · Beispiel Reinigung GmbH",
+      "fr": "Contrôle CCT avril · Beispiel Reinigung GmbH",
+      "it": "Verifica CCL aprile · Beispiel Reinigung GmbH",
+      "en": "CLA check April · Beispiel Reinigung GmbH"
+     },
+     "zeilen": [
+      {
+       "text": {
+        "de": "A. Muster · Unterhaltsreinigung I",
+        "fr": "A. Muster · nettoyage d'entretien I",
+        "it": "A. Muster · pulizia di manutenzione I",
+        "en": "A. Muster · maintenance cleaning I"
+       },
+       "status": "ok",
+       "wert": {
+        "de": "Mindestlohn eingehalten",
+        "fr": "Salaire minimal respecté",
+        "it": "Salario minimo rispettato",
+        "en": "Minimum wage met"
+       }
+      },
+      {
+       "text": {
+        "de": "B. Beispiel · Arbeitszeitkontrolle",
+        "fr": "B. Beispiel · contrôle du temps de travail",
+        "it": "B. Beispiel · controllo orario",
+        "en": "B. Beispiel · working-time records"
+       },
+       "status": "offen",
+       "wert": {
+        "de": "Pause fehlt an 2 Tagen",
+        "fr": "Pause manquante sur 2 jours",
+        "it": "Pausa mancante in 2 giorni",
+        "en": "Break missing on 2 days"
+       }
+      },
+      {
+       "text": {
+        "de": "C. Muster · Woche 15",
+        "fr": "C. Muster · semaine 15",
+        "it": "C. Muster · settimana 15",
+        "en": "C. Muster · week 15"
+       },
+       "status": "frist",
+       "wert": {
+        "de": "43,5 Stunden",
+        "fr": "43,5 heures",
+        "it": "43,5 ore",
+        "en": "43.5 hours"
+       }
+      },
+      {
+       "text": {
+        "de": "Vollzugskostenbeitrag",
+        "fr": "Contribution aux frais d'exécution",
+        "it": "Contributo alle spese d'esecuzione",
+        "en": "Enforcement cost contribution"
+       },
+       "status": "ok",
+       "wert": {
+        "de": "0,55 % abgezogen",
+        "fr": "0,55 % déduits",
+        "it": "0,55 % dedotto",
+        "en": "0.55% deducted"
+       }
+      }
+     ],
+     "fuss": {
+      "de": "Daten nach der Prüfung nicht gespeichert",
+      "fr": "Données non enregistrées après le contrôle",
+      "it": "Dati non salvati dopo la verifica",
+      "en": "Data not stored after the check"
+     }
+    }
+   }
+  }
+ ],
+ "quellen": [
+  {
+   "titel": {
+    "de": "Allgemeinverbindlicherklärung GAV Reinigung, BBl 2021 2129 (Betriebe ab 6 Arbeitnehmenden)",
+    "fr": "Extension du champ d'application CCT nettoyage, FF 2021 2129 (en allemand)",
+    "it": "Conferimento del carattere obbligatorio generale CCL pulizia, FF 2021 2129 (in tedesco)",
+    "en": "Generally binding CLA for cleaning, BBl 2021 2129 (in German)"
+   },
+   "url": {
+    "de": "https://fedlex.data.admin.ch/filestore/fedlex.data.admin.ch/eli/fga/2021/2129/de/pdf-a/fedlex-data-admin-ch-eli-fga-2021-2129-de-pdf-a.pdf",
+    "fr": "https://fedlex.data.admin.ch/filestore/fedlex.data.admin.ch/eli/fga/2021/2129/de/pdf-a/fedlex-data-admin-ch-eli-fga-2021-2129-de-pdf-a.pdf",
+    "it": "https://fedlex.data.admin.ch/filestore/fedlex.data.admin.ch/eli/fga/2021/2129/de/pdf-a/fedlex-data-admin-ch-eli-fga-2021-2129-de-pdf-a.pdf",
+    "en": "https://fedlex.data.admin.ch/filestore/fedlex.data.admin.ch/eli/fga/2021/2129/de/pdf-a/fedlex-data-admin-ch-eli-fga-2021-2129-de-pdf-a.pdf"
+   }
+  },
+  {
+   "titel": {
+    "de": "Erleichterte Allgemeinverbindlicherklärung GAV Reinigung, BBl 2021 2128 (alle Betriebe)",
+    "fr": "Extension facilitée CCT nettoyage, FF 2021 2128 (en allemand)",
+    "it": "Conferimento agevolato CCL pulizia, FF 2021 2128 (in tedesco)",
+    "en": "Simplified extension of the cleaning CLA, BBl 2021 2128 (in German)"
+   },
+   "url": {
+    "de": "https://fedlex.data.admin.ch/filestore/fedlex.data.admin.ch/eli/fga/2021/2128/de/pdf-a/fedlex-data-admin-ch-eli-fga-2021-2128-de-pdf-a.pdf",
+    "fr": "https://fedlex.data.admin.ch/filestore/fedlex.data.admin.ch/eli/fga/2021/2128/de/pdf-a/fedlex-data-admin-ch-eli-fga-2021-2128-de-pdf-a.pdf",
+    "it": "https://fedlex.data.admin.ch/filestore/fedlex.data.admin.ch/eli/fga/2021/2128/de/pdf-a/fedlex-data-admin-ch-eli-fga-2021-2128-de-pdf-a.pdf",
+    "en": "https://fedlex.data.admin.ch/filestore/fedlex.data.admin.ch/eli/fga/2021/2128/de/pdf-a/fedlex-data-admin-ch-eli-fga-2021-2128-de-pdf-a.pdf"
+   }
+  },
+  {
+   "titel": {
+    "de": "Vollzugskostenbeitrag GAV Reinigung, BBl 2026 965",
+    "fr": "Contribution aux frais d'exécution CCT nettoyage, FF 2026 965 (en allemand)",
+    "it": "Contributo alle spese d'esecuzione CCL pulizia, FF 2026 965 (in tedesco)",
+    "en": "Enforcement cost contribution, cleaning CLA, BBl 2026 965 (in German)"
+   },
+   "url": {
+    "de": "https://fedlex.data.admin.ch/filestore/fedlex.data.admin.ch/eli/fga/2026/965/de/html/fedlex-data-admin-ch-eli-fga-2026-965-de-html.html",
+    "fr": "https://fedlex.data.admin.ch/filestore/fedlex.data.admin.ch/eli/fga/2026/965/de/html/fedlex-data-admin-ch-eli-fga-2026-965-de-html.html",
+    "it": "https://fedlex.data.admin.ch/filestore/fedlex.data.admin.ch/eli/fga/2026/965/de/html/fedlex-data-admin-ch-eli-fga-2026-965-de-html.html",
+    "en": "https://fedlex.data.admin.ch/filestore/fedlex.data.admin.ch/eli/fga/2026/965/de/html/fedlex-data-admin-ch-eli-fga-2026-965-de-html.html"
+   }
+  },
+  {
+   "titel": {
+    "de": "Mindestlöhne GAV Reinigung, BBl 2025 3268",
+    "fr": "Salaires minimaux CCT nettoyage, FF 2025 3268 (en allemand)",
+    "it": "Salari minimi CCL pulizia, FF 2025 3268 (in tedesco)",
+    "en": "Minimum wages, cleaning CLA, BBl 2025 3268 (in German)"
+   },
+   "url": {
+    "de": "https://fedlex.data.admin.ch/filestore/fedlex.data.admin.ch/eli/fga/2025/3268/de/pdf-a/fedlex-data-admin-ch-eli-fga-2025-3268-de-pdf-a.pdf",
+    "fr": "https://fedlex.data.admin.ch/filestore/fedlex.data.admin.ch/eli/fga/2025/3268/de/pdf-a/fedlex-data-admin-ch-eli-fga-2025-3268-de-pdf-a.pdf",
+    "it": "https://fedlex.data.admin.ch/filestore/fedlex.data.admin.ch/eli/fga/2025/3268/de/pdf-a/fedlex-data-admin-ch-eli-fga-2025-3268-de-pdf-a.pdf",
+    "en": "https://fedlex.data.admin.ch/filestore/fedlex.data.admin.ch/eli/fga/2025/3268/de/pdf-a/fedlex-data-admin-ch-eli-fga-2025-3268-de-pdf-a.pdf"
+   }
+  }
+ ]
 }

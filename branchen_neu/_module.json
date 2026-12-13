@@ -1,0 +1,70 @@
+{
+ "_hinweis": "Module «bald verfügbar», nur auf ihren Branchenseiten (Lionel 13.12.2026, E-156). Mit katalog=true kommen die Staffeln aus katalog.json (sichtbar nur_branchenseite); sonst stehen sie hier (Bau-Paket, Startpreis Lionel). Inhalte nach mail, nur belegte Aussagen.",
+ "fristwaechter": {
+  "name": {
+   "de": "Fristwächter",
+   "fr": "Veille des délais",
+   "it": "Sorveglianza delle scadenze",
+   "en": "Deadline monitor"
+  },
+  "preis": {
+   "de": "Bald verfügbar · <strong>%(p1)s</strong> oder <strong>%(p2)s</strong> pro Monat, je nach Zahl der Projekte",
+   "fr": "Bientôt disponible · <strong>%(p1)s</strong> ou <strong>%(p2)s</strong> par mois, selon le nombre de projets",
+   "it": "Presto disponibile · <strong>%(p1)s</strong> o <strong>%(p2)s</strong> al mese, secondo il numero di progetti",
+   "en": "Available soon · <strong>%(p1)s</strong> or <strong>%(p2)s</strong> per month, depending on the number of projects"
+  },
+  "katalog": true
+ },
+ "wartungsheft": {
+  "name": {
+   "de": "Wartungsheft",
+   "fr": "Carnet d'entretien",
+   "it": "Libretto di manutenzione",
+   "en": "Maintenance logbook"
+  },
+  "preis": {
+   "de": "Bald verfügbar · <strong>%(p1)s</strong> oder <strong>%(p2)s</strong> pro Monat, je nach Zahl der Anlagen",
+   "fr": "Bientôt disponible · <strong>%(p1)s</strong> ou <strong>%(p2)s</strong> par mois, selon le nombre d'installations",
+   "it": "Presto disponibile · <strong>%(p1)s</strong> o <strong>%(p2)s</strong> al mese, secondo il numero di impianti",
+   "en": "Available soon · <strong>%(p1)s</strong> or <strong>%(p2)s</strong> per month, depending on the number of systems"
+  },
+  "katalog": true
+ },
+ "gavcheck": {
+  "name": {
+   "de": "GAV-Check Reinigung",
+   "fr": "Contrôle CCT nettoyage",
+   "it": "Verifica CCL pulizia",
+   "en": "CLA check for cleaning"
+  },
+  "preis": {
+   "de": "Bald verfügbar · <strong>%(p1)s</strong> oder <strong>%(p2)s</strong> pro Monat, je nach Zahl der Mitarbeitenden",
+   "fr": "Bientôt disponible · <strong>%(p1)s</strong> ou <strong>%(p2)s</strong> par mois, selon le nombre de collaborateurs",
+   "it": "Presto disponibile · <strong>%(p1)s</strong> o <strong>%(p2)s</strong> al mese, secondo il numero di collaboratori",
+   "en": "Available soon · <strong>%(p1)s</strong> or <strong>%(p2)s</strong> per month, depending on the number of employees"
+  },
+  "katalog": true
+ },
+ "baupaket": {
+  "name": {
+   "de": "Bau-Paket «Baustelle bis Schlussrechnung»",
+   "fr": "Forfait construction « Du chantier au décompte final »",
+   "it": "Pacchetto edilizia «Dal cantiere alla fattura finale»",
+   "en": "Construction package “Site to final invoice”"
+  },
+  "staffeln": [
+   {
+    "preis_monat_rappen": 44900
+   },
+   {
+    "preis_monat_rappen": 59900
+   }
+  ],
+  "preis": {
+   "de": "Bald verfügbar · im Bau-Paket <strong>%(p1)s</strong> pro Monat, mit Mahnwesen <strong>%(p2)s</strong> pro Monat",
+   "fr": "Bientôt disponible · dans le forfait construction <strong>%(p1)s</strong> par mois, avec relances <strong>%(p2)s</strong> par mois",
+   "it": "Presto disponibile · nel pacchetto edilizia <strong>%(p1)s</strong> al mese, con solleciti <strong>%(p2)s</strong> al mese",
+   "en": "Available soon · in the construction package <strong>%(p1)s</strong> per month, with dunning <strong>%(p2)s</strong> per month"
+  }
+ }
+}

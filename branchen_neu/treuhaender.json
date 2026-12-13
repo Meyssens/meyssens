@@ -5,13 +5,13 @@
   "de": "damit Dossiers vor dem Termin vollständig sind: Fehlendes pro Mandant erkennen, freundlich anfordern und nachfassen, jede Nachricht als Entwurf zur Freigabe"
  },
  "rechner": {
-  "stunden_monat": 8,
+  "stunden_monat": 12,
   "stundensatz": 85,
   "taetigkeit": {
-   "de": "Fehlende Unterlagen der Mandanten heraussuchen, anfordern und nachfassen",
-   "fr": "Repérer les documents manquants des clients, les demander et relancer",
-   "it": "Individuare i documenti mancanti dei clienti, richiederli e sollecitare",
-   "en": "Tracking down missing client documents, requesting them and following up"
+   "de": "Unterlagen anfordern, Fristen nachführen und nachfassen",
+   "fr": "Demander des documents, tenir les délais à jour et relancer",
+   "it": "Richiedere documenti, aggiornare le scadenze e sollecitare",
+   "en": "Requesting documents, tracking deadlines and following up"
   }
  },
  "icon": "<rect x=\"5\" y=\"3\" width=\"14\" height=\"18\" rx=\"2.5\"/><path d=\"M8.5 6.5h7v3h-7z\"/><path d=\"M8.7 13.5h.01M12 13.5h.01M15.3 13.5h.01M8.7 17h.01M12 17h.01M15.3 17h.01\"/>",
@@ -31,16 +31,16 @@
  },
  "meta": {
   "fr": {
-   "title": "Fiduciaires : réclamer les documents des clients | Meyssens",
-   "desc": "Pour chaque client, la liste des documents manquants est prête, demandes et rappels en brouillon. Vous validez chaque message. Dès %(monat)s par mois."
+   "title": "Fiduciaire : documents et délais par mandat | Meyssens",
+   "desc": "Pour chaque mandat, vous voyez ce qui manque et quel délai approche. Demandes et rappels en brouillon. Forfait Cabinet dès %(monat)s par mois."
   },
   "it": {
-   "title": "Fiduciarie: richiedere i documenti ai clienti | Meyssens",
-   "desc": "Per ogni cliente è pronto l'elenco dei documenti mancanti, richieste e promemoria sono in bozza. Lei approva ogni messaggio. Da %(monat)s al mese."
+   "title": "Fiduciaria: documenti e scadenze per mandato | Meyssens",
+   "desc": "Per ogni mandato vede cosa manca e quale scadenza si avvicina. Richieste e promemoria in bozza, Lei approva. Pacchetto Studio da %(monat)s al mese."
   },
   "en": {
-   "title": "Fiduciary firms: request client documents | Meyssens",
-   "desc": "For each client a list of missing documents is ready, with requests and reminders prepared as drafts. You approve every message. From %(monat)s per month."
+   "title": "Fiduciary firms: documents and deadlines | Meyssens",
+   "desc": "For every mandate you see what is missing and which deadline is near. Requests and reminders as drafts. Practice package from %(monat)s per month."
   }
  },
  "name": {
@@ -56,16 +56,16 @@
   "en": "For fiduciary and accounting firms"
  },
  "h1": {
-  "de": "Die Unterlagen Ihrer Mandanten sind vollständig, bevor Sie anfangen.",
-  "fr": "Les documents de vos clients sont complets avant que vous ne commenciez.",
-  "it": "I documenti dei suoi clienti sono completi prima che Lei inizi.",
-  "en": "Your clients' documents are complete before you start."
+  "de": "Für jedes Mandat sehen Sie, was fehlt und welche Frist naht.",
+  "fr": "Pour chaque mandat, vous voyez ce qui manque et quel délai approche.",
+  "it": "Per ogni mandato vede cosa manca e quale scadenza si avvicina.",
+  "en": "For every mandate you see what is missing and which deadline is coming up."
  },
  "nutzen": {
-  "de": "Für jeden Mandanten liegt eine Liste der fehlenden Unterlagen bereit, Anfragen und Erinnerungen sind vorbereitet. Sie geben jede Nachricht frei.",
-  "fr": "Pour chaque client, une liste des documents manquants est prête, les demandes et les rappels sont préparés. Vous validez chaque message.",
-  "it": "Per ogni cliente è pronto un elenco dei documenti mancanti, richieste e promemoria sono preparati. Lei approva ogni messaggio.",
-  "en": "For each client a list of missing documents is ready, and requests and reminders are prepared. You approve every message."
+  "de": "Was pro Mandat fehlt und welche Frist naht, liegt bereit, jede Frist mit Quelle. Nachforderungen an Mandanten entstehen als Entwurf, Sie geben jede Nachricht frei.",
+  "fr": "Ce qui manque par mandat et quel délai approche est prêt, chaque délai avec sa source. Les demandes aux clients sont créées en brouillon, vous validez chaque message.",
+  "it": "Cosa manca per mandato e quale scadenza si avvicina è pronto, ogni scadenza con la sua fonte. Le richieste ai clienti nascono in bozza, Lei approva ogni messaggio.",
+  "en": "What is missing per mandate and which deadline is coming up is ready, each deadline with its source. Requests to clients are created as drafts, and you approve every message."
  },
  "fluss": {
   "aria": {
@@ -389,10 +389,10 @@
   "en": "See the package in detail (in German)"
  },
  "kurzantwort": {
-  "de_quelle": "Ein Treuhandbüro kann mit Meyssens fehlende Unterlagen bei Mandanten einfordern. Ein Fristenkalender pro Mandat und ein Register für Aufbewahrungs- und Löschfristen sind Ideen für Abläufe nach Mass, nicht im Abo; Fristen überwachen Sie selbst. Alle Mails entstehen als Entwurf, nichts geht ohne Freigabe hinaus, und die fachliche Verantwortung bleibt beim Büro.",
-  "fr": "Avec Meyssens, une fiduciaire peut réclamer les documents manquants à ses clients. Un calendrier des délais par mandat et un registre des délais de conservation et de suppression sont des idées de processus sur mesure, hors abonnement ; vous surveillez vous-même les délais. Tous les e-mails sont créés comme brouillons, rien ne part sans validation, et la responsabilité professionnelle reste à la fiduciaire.",
-  "it": "Con Meyssens una fiduciaria può richiedere ai clienti i documenti mancanti. Un calendario delle scadenze per mandato e un registro dei termini di conservazione e cancellazione sono idee per processi su misura, non inclusi nell'abbonamento; le scadenze le sorveglia Lei. Tutte le e-mail nascono come bozza, nulla parte senza approvazione, e la responsabilità professionale resta allo studio.",
-  "en": "With Meyssens, a fiduciary firm can request missing documents from clients. A deadline calendar per mandate and a register of retention and deletion periods are ideas for custom processes, not part of the subscription; you monitor the deadlines yourself. All e-mails are created as drafts, nothing goes out without approval, and professional responsibility stays with the firm."
+  "de_quelle": "Ein Treuhandbüro kann mit dem Paket «Kanzlei» von Meyssens Unterlagen einfordern und Fristen pro Mandat im Kalender führen, mit Erinnerungen per Mail. Der Kalender ist ein Hilfsmittel; massgebend sind die Fristen der Behörden. Alle Mails an Mandanten entstehen als Entwurf, und nichts geht ohne Freigabe hinaus.",
+  "fr": "Avec le forfait « Cabinet » de Meyssens, une fiduciaire peut réclamer des documents et tenir un calendrier des délais par mandat, avec des rappels par e-mail. Le calendrier est un outil d'aide ; les délais des autorités font foi. Tous les e-mails aux clients sont créés comme brouillons, et rien ne part sans validation.",
+  "it": "Con il pacchetto «Studio» di Meyssens una fiduciaria può richiedere documenti e tenere un calendario delle scadenze per mandato, con promemoria per e-mail. Il calendario è uno strumento di supporto; fanno stato le scadenze delle autorità. Tutte le e-mail ai clienti nascono come bozza, e nulla parte senza approvazione.",
+  "en": "With the Meyssens “Practice” package, a fiduciary firm can request documents and keep a deadline calendar per mandate, with e-mail reminders. The calendar is an aid only; the authorities' deadlines are authoritative. All e-mails to clients are created as drafts, and nothing goes out without approval."
  },
  "preis_text": {
   "de_quelle": "Passendes Paket «Unterlagen einfordern», damit Dossiers vor dem Termin vollständig sind: Fehlendes pro Mandant erkennen, freundlich anfordern und nachfassen, jede Nachricht als Entwurf zur Freigabe. Ab %(monat)s pro Monat, monatlich kündbar.",
@@ -401,10 +401,10 @@
   "en": "Suitable package “Document requests”, so that files are complete before the appointment: spot what is missing for each client, request it in a friendly way and follow up, each message as a draft for approval. From %(monat)s per month, cancellable monthly."
  },
  "schweiz": {
-  "de_quelle": "Treuhandbüros in der Schweiz bearbeiten Mandantendaten nach dem nDSG, oft zusätzlich unter vertraglicher Verschwiegenheit. Für Personendaten gelten bei uns zwei Bedingungen: Vertrag zur Auftragsbearbeitung und Datenminimierung.",
-  "fr": "En Suisse, les fiduciaires traitent les données de leurs clients selon la nLPD, souvent aussi sous une obligation contractuelle de confidentialité. Pour les données personnelles, deux conditions s'appliquent chez nous : contrat de sous-traitance et minimisation des données.",
-  "it": "In Svizzera le fiduciarie trattano i dati dei clienti secondo la nLPD, spesso anche con un obbligo contrattuale di riservatezza. Per i dati personali da noi valgono due condizioni: contratto di elaborazione su mandato e minimizzazione dei dati.",
-  "en": "Fiduciary firms in Switzerland process client data under the revised FADP, often also under a contractual duty of confidentiality. For personal data we apply two conditions: a data processing agreement and data minimisation."
+  "de_quelle": "Treuhandbüros in der Schweiz bearbeiten Mandantendaten nach dem nDSG, oft zusätzlich unter vertraglicher Verschwiegenheit. Für Personendaten gelten bei uns zwei Bedingungen: Vertrag zur Auftragsbearbeitung und Datenminimierung. Meyssens ist ein Schweizer Unternehmen mit Sitz in Gelterkinden.",
+  "fr": "En Suisse, les fiduciaires traitent les données de leurs clients selon la nLPD, souvent aussi sous une obligation contractuelle de confidentialité. Pour les données personnelles, deux conditions s'appliquent chez nous : contrat de sous-traitance et minimisation des données. Meyssens est une entreprise suisse dont le siège est à Gelterkinden.",
+  "it": "In Svizzera le fiduciarie trattano i dati dei clienti secondo la nLPD, spesso anche con un obbligo contrattuale di riservatezza. Per i dati personali da noi valgono due condizioni: contratto di elaborazione su mandato e minimizzazione dei dati. Meyssens è un'azienda svizzera con sede a Gelterkinden.",
+  "en": "Fiduciary firms in Switzerland process client data under the revised FADP, often also under a contractual duty of confidentiality. For personal data we apply two conditions: a data processing agreement and data minimisation. Meyssens is a Swiss company based in Gelterkinden."
  },
  "faq": [
   {
@@ -454,9 +454,9 @@
     "en": "What does automation cost for a fiduciary firm?"
    },
    "antwort": {
-    "fr": "Pour ce secteur, le forfait « Collecte des documents » convient. Prix et durée : voir « Vos offres » plus haut. Pour chaque client, la liste des documents manquants est prête, les demandes et les rappels sont créés comme brouillons à valider. Tous les prix mensuels figurent sur la page Prix.",
-    "it": "Per questo settore è adatto il pacchetto «Richiesta dei documenti». Prezzo e durata: vedi «Le sue offerte» più in alto. Per ogni cliente è pronto l'elenco dei documenti mancanti, richieste e promemoria nascono come bozza da approvare. Tutti i prezzi mensili si trovano nella pagina Prezzi.",
-    "en": "For this industry the “Document requests” package fits. Price and term: see “Your options” above. For each client the list of missing documents is ready, and requests and reminders are created as drafts for approval. All monthly prices are on the Prices page."
+    "fr": "Pour ce secteur, le forfait « Cabinet » convient : liste de contrôle par mandat, calendrier des délais avec rappels et, en complément, une vérification LBA simple. Prix et durée : voir « Vos offres » plus haut, échelonnés selon le nombre de mandats.",
+    "it": "Per questo settore è adatto il pacchetto «Studio»: checklist per mandato, calendario delle scadenze con promemoria e, come complemento, una semplice verifica LRD. Prezzo e durata: vedi «Le sue offerte» più in alto, scaglionati secondo il numero di mandati.",
+    "en": "For this industry the “Practice” package fits: checklist per mandate, deadline calendar with reminders and, as an add-on, a simple AMLA check. Price and term: see “Your options” above, tiered by number of mandates."
    }
   },
   {
@@ -467,9 +467,22 @@
     "en": "What information does the deadline calendar need?"
    },
    "antwort": {
-    "fr": "Seulement le canton, la forme juridique et le type de mandat pour chaque mandat. Il en résulte un calendrier avec des délais comme celui de la TVA, dans les 60 jours suivant la fin de la période.",
-    "it": "Solo cantone, forma giuridica e tipo di mandato per ogni mandato. Ne risulta un calendario con scadenze come quella dell'IVA, entro 60 giorni dalla fine del periodo.",
-    "en": "Only the canton, legal form and type of mandate for each mandate. From this a calendar is created with deadlines such as VAT within 60 days of the end of the period."
+    "fr": "Les délais sont pré-remplis par mandat : TVA 60 jours après la fin de la période, y compris les acomptes en cas de décompte annuel (art. 71 et 86a LTVA) ; décompte AVS annuel au 30 janvier (art. 36, al. 2 et 3, RAVS) ; AG dans les 6 mois après la clôture de l'exercice, avec convocation (art. 699, al. 2, CO pour la SA, art. 805, al. 2, CO pour la Sàrl) ; délai ordinaire cantonal de la déclaration d'impôt lorsqu'il est attesté officiellement, sinon « à saisir par vos soins » ; jours fériés de tous les cantons. Vous pouvez modifier chaque délai, et chacun indique sa source. Outil d'aide ; les délais des autorités font foi.",
+    "it": "Le scadenze sono precompilate per mandato: IVA 60 giorni dopo la fine del periodo, anche gli acconti in caso di rendiconto annuale (art. 71 e 86a LIVA); conteggio AVS annuale entro il 30 gennaio (art. 36 cpv. 2 e 3 OAVS); AG entro 6 mesi dalla chiusura dell'esercizio, con convocazione (art. 699 cpv. 2 CO per la SA, art. 805 cpv. 2 CO per la Sagl); termine ordinario cantonale della dichiarazione d'imposta se documentato ufficialmente, altrimenti «da inserire»; giorni festivi di tutti i cantoni. Ogni scadenza è modificabile e indica la sua fonte. Strumento di supporto; fanno stato le scadenze delle autorità.",
+    "en": "Deadlines are pre-filled per mandate: VAT 60 days after the end of the period, including instalments for annual returns (Art. 71 and 86a VAT Act); the annual AHV return by 30 January (Art. 36 para. 2 and 3 AHVV); the AGM within 6 months of the financial year end, with notice (Art. 699 para. 2 CO for the AG, Art. 805 para. 2 CO for the GmbH); the cantonal standard deadline for the tax return where officially documented, otherwise “please enter”; and public holidays of all cantons. You can override any deadline, and each shows its source. An aid only; the authorities' deadlines are authoritative."
+   }
+  },
+  {
+   "de_quelle": "Was prüft der GwG-Zusatz?",
+   "frage": {
+    "fr": "Que vérifie le complément LBA ?",
+    "it": "Che cosa verifica il complemento LRD?",
+    "en": "What does the AMLA add-on check?"
+   },
+   "antwort": {
+    "fr": "Toutes les fiduciaires ne sont pas soumises à la LBA. Le complément vérifie simplement si une affaire relève de l'art. 2, al. 3bis ou 3ter, LBA, et affiche une liste des documents ; pour les formulaires, il renvoie à votre OAR. Sont concernés, à titre professionnel : opérations immobilières, constitution ou gestion de sociétés non opérationnelles comme des sociétés de domicile, constitutions avec siège à l'étranger et domicile fourni à des sociétés pendant plus de six mois. La comptabilité courante, les impôts et les salaires des PME ne le sont pas. Vous décidez avec votre OAR ; nous ne fournissons pas de conseil juridique.",
+    "it": "Non tutti gli studi fiduciari sono assoggettati alla LRD. Il complemento verifica semplicemente se un'operazione rientra nell'art. 2 cpv. 3bis o 3ter LRD e mostra un elenco dei documenti; per i moduli rinvia al suo OAD. Sono interessati, a titolo professionale: operazioni immobiliari, costituzione o gestione di società non operative come le società di sede, costituzioni con sede all'estero e domicilio offerto a società per più di sei mesi. Contabilità ordinaria, imposte e salari delle PMI no. Decide Lei con il suo OAD; non forniamo consulenza legale.",
+    "en": "Not all fiduciary firms are subject to AMLA. The add-on simply checks whether a transaction falls under Art. 2 para. 3bis or 3ter AMLA and shows a document list; for forms it refers you to your SRO. Covered, on a professional basis: real estate transactions, setting up or managing non-operational companies such as holding companies, formations with a registered office abroad, and providing a domicile for companies for more than six months. Ordinary bookkeeping, tax and payroll for SMEs are not. You decide with your SRO; we do not provide legal advice."
    }
   }
  ],
@@ -500,5 +513,568 @@
    "it": "Promemoria documenti per fiduciarie",
    "en": "Document reminders for fiduciary firms"
   }
- }
+ },
+ "tief": {
+  "paket": "kanzlei",
+  "titel": {
+   "de": "Das Paket «Kanzlei» für Ihr Treuhandbüro",
+   "fr": "Le forfait « Cabinet » pour votre fiduciaire",
+   "it": "Il pacchetto «Studio» per la sua fiduciaria",
+   "en": "The “Practice” package for your fiduciary firm"
+  },
+  "lead": {
+   "de": "Checkliste pro Mandat und Fristenkalender mit Erinnerungen, dazu als Zusatz eine einfache GwG-Prüfung. Der Preis richtet sich nach der Anzahl Mandate.",
+   "fr": "Liste de contrôle par mandat et calendrier des délais avec rappels, plus en complément une vérification LBA simple. Le prix dépend du nombre de mandats.",
+   "it": "Checklist per mandato e calendario delle scadenze con promemoria, in più come complemento una semplice verifica LRD. Il prezzo dipende dal numero di mandati.",
+   "en": "Checklist per mandate and deadline calendar with reminders, plus a simple AMLA check as an add-on. The price depends on the number of mandates."
+  },
+  "stufe": {
+   "de": "bis %(bis)s %(einheit)s",
+   "fr": "jusqu'à %(bis)s %(einheit)s",
+   "it": "fino a %(bis)s %(einheit)s",
+   "en": "up to %(bis)s %(einheit)s"
+  },
+  "stufen_titel": {
+   "de": "Preis nach Anzahl Mandate",
+   "fr": "Prix selon le nombre de mandats",
+   "it": "Prezzo secondo il numero di mandati",
+   "en": "Price by number of mandates"
+  },
+  "enthalten": {
+   "de": "Enthalten:",
+   "fr": "Inclus :",
+   "it": "Incluso:",
+   "en": "Included:"
+  },
+  "im_paket": {
+   "de": "Im Paket «Kanzlei» enthalten",
+   "fr": "Inclus dans le forfait « Cabinet »",
+   "it": "Incluso nel pacchetto «Studio»",
+   "en": "Included in the “Practice” package"
+  },
+  "ablaeufe_titel": {
+   "de": "Die Abläufe im Paket «Kanzlei»",
+   "fr": "Les déroulements du forfait « Cabinet »",
+   "it": "I flussi del pacchetto «Studio»",
+   "en": "The workflows in the “Practice” package"
+  },
+  "ablaeufe_lead": {
+   "de": "Jeder Ablauf bereitet die Arbeit vor. Was Ihr Büro verlässt, geben Sie frei. Die fachliche Verantwortung bleibt bei Ihnen.",
+   "fr": "Chaque déroulement prépare le travail. Ce qui quitte votre fiduciaire, vous le validez. La responsabilité professionnelle reste la vôtre.",
+   "it": "Ogni flusso prepara il lavoro. Ciò che lascia il suo studio, lo approva Lei. La responsabilità professionale resta Sua.",
+   "en": "Each workflow prepares the work. Whatever leaves your firm, you approve. Professional responsibility stays with you."
+  },
+  "weitere_titel": {
+   "de": "Weitere Abläufe nach Mass",
+   "fr": "Autres déroulements sur mesure",
+   "it": "Altri flussi su misura",
+   "en": "Other custom workflows"
+  },
+  "nutzen_label": {
+   "de": "Ihr Nutzen",
+   "fr": "Votre avantage",
+   "it": "Il suo vantaggio",
+   "en": "What you get"
+  },
+  "ablaeufe": [
+   {
+    "id": "checkliste",
+    "titel": {
+     "de": "Checkliste pro Mandat",
+     "fr": "Liste de contrôle par mandat",
+     "it": "Checklist per mandato",
+     "en": "Checklist per mandate"
+    },
+    "nutzen": {
+     "de": "Das Dossier ist vollständig, bevor die Arbeit beginnt.",
+     "fr": "Le dossier est complet avant que le travail ne commence.",
+     "it": "Il dossier è completo prima che inizi il lavoro.",
+     "en": "The file is complete before the work begins."
+    },
+    "schritte": [
+     {
+      "de": "Die Liste pro Mandat entsteht aus Ihren Leistungen: Buchhaltung, Abschluss, Steuern, MWST, Lohn, GV",
+      "fr": "La liste par mandat découle de vos prestations : comptabilité, bouclement, impôts, TVA, salaires, AG",
+      "it": "L'elenco per mandato nasce dalle sue prestazioni: contabilità, chiusura, imposte, IVA, salari, AG",
+      "en": "The list per mandate follows from your services: bookkeeping, year-end, tax, VAT, payroll, AGM"
+     },
+     {
+      "de": "Fehlende Unterlagen stehen in einer Nachforderung an den Mandanten, als Mail-Entwurf",
+      "fr": "Les documents manquants figurent dans une demande au client, en brouillon d'e-mail",
+      "it": "I documenti mancanti figurano in una richiesta al cliente, come bozza di e-mail",
+      "en": "Missing documents go into a follow-up request to the client, as an e-mail draft"
+     },
+     {
+      "de": "Gesendet wird erst nach Ihrer Freigabe",
+      "fr": "L'envoi n'a lieu qu'après votre validation",
+      "it": "L'invio avviene solo dopo la sua approvazione",
+      "en": "Nothing is sent until you approve it"
+     },
+     {
+      "de": "Erhaltenes wird abgehakt, Fehlendes bleibt sichtbar",
+      "fr": "Ce qui est reçu est coché, ce qui manque reste visible",
+      "it": "Ciò che è ricevuto viene spuntato, ciò che manca resta visibile",
+      "en": "Received items are ticked off, anything missing stays visible"
+     }
+    ],
+    "mockup": {
+     "titel": {
+      "de": "Abschluss 2026 · Muster GmbH",
+      "fr": "Bouclement 2026 · Muster GmbH",
+      "it": "Chiusura 2026 · Muster GmbH",
+      "en": "Year-end 2026 · Muster GmbH"
+     },
+     "zeilen": [
+      {
+       "text": {
+        "de": "Kontoauszüge Dezember",
+        "fr": "Relevés de décembre",
+        "it": "Estratti conto di dicembre",
+        "en": "December bank statements"
+       },
+       "status": "ok",
+       "wert": {
+        "de": "Eingegangen",
+        "fr": "Reçu",
+        "it": "Ricevuto",
+        "en": "Received"
+       }
+      },
+      {
+       "text": {
+        "de": "Lohnausweise 2026",
+        "fr": "Certificats de salaire 2026",
+        "it": "Certificati di salario 2026",
+        "en": "2026 salary statements"
+       },
+       "status": "ok",
+       "wert": {
+        "de": "Eingegangen",
+        "fr": "Reçu",
+        "it": "Ricevuto",
+        "en": "Received"
+       }
+      },
+      {
+       "text": {
+        "de": "Debitorenliste per 31.12.",
+        "fr": "Liste des débiteurs au 31.12.",
+        "it": "Elenco debitori al 31.12.",
+        "en": "Accounts receivable at 31 Dec"
+       },
+       "status": "offen",
+       "wert": {
+        "de": "Fehlt",
+        "fr": "Manquant",
+        "it": "Manca",
+        "en": "Missing"
+       }
+      },
+      {
+       "text": {
+        "de": "Inventarliste",
+        "fr": "Liste d'inventaire",
+        "it": "Elenco inventario",
+        "en": "Inventory list"
+       },
+       "status": "offen",
+       "wert": {
+        "de": "Fehlt",
+        "fr": "Manquant",
+        "it": "Manca",
+        "en": "Missing"
+       }
+      },
+      {
+       "text": {
+        "de": "Nachforderung mit Liste",
+        "fr": "Demande complémentaire avec liste",
+        "it": "Richiesta con elenco",
+        "en": "Follow-up request with list"
+       },
+       "status": "entwurf",
+       "wert": {
+        "de": "Entwurf, wartet auf Freigabe",
+        "fr": "Brouillon, attend votre validation",
+        "it": "Bozza, in attesa di approvazione",
+        "en": "Draft, waiting for approval"
+       }
+      }
+     ],
+     "fuss": {
+      "de": "2 von 4 Unterlagen da",
+      "fr": "2 documents sur 4 reçus",
+      "it": "2 documenti su 4 ricevuti",
+      "en": "2 of 4 documents received"
+     }
+    }
+   },
+   {
+    "id": "fristen",
+    "titel": {
+     "de": "Fristenkalender pro Mandat",
+     "fr": "Calendrier des délais par mandat",
+     "it": "Calendario delle scadenze per mandato",
+     "en": "Deadline calendar per mandate"
+    },
+    "nutzen": {
+     "de": "Die Fristen pro Mandat sind vorbelegt, jede mit ihrer Quelle.",
+     "fr": "Les délais par mandat sont pré-remplis, chacun avec sa source.",
+     "it": "Le scadenze per mandato sono precompilate, ciascuna con la sua fonte.",
+     "en": "Deadlines per mandate are pre-filled, each with its source."
+    },
+    "hinweis": {
+     "de": "Hilfsmittel; massgebend sind die Fristen der Behörden.",
+     "fr": "Outil d'aide ; les délais des autorités font foi.",
+     "it": "Strumento di supporto; fanno stato le scadenze delle autorità.",
+     "en": "An aid only; the authorities' deadlines are authoritative."
+    },
+    "schritte": [
+     {
+      "de": "MWST mit Akontoraten bei jährlicher Abrechnung, AHV-Jahresabrechnung, GV und Einberufung bei AG und GmbH",
+      "fr": "TVA avec acomptes en cas de décompte annuel, décompte AVS annuel, AG et convocation pour SA et Sàrl",
+      "it": "IVA con acconti in caso di rendiconto annuale, conteggio AVS annuale, AG e convocazione per SA e Sagl",
+      "en": "VAT with instalments for annual returns, annual AHV return, AGM and notice for AG and GmbH"
+     },
+     {
+      "de": "Kantonale Regelfrist der Steuererklärung automatisch, wo amtlich belegt (u. a. BL, BS, SO, AG, ZH, BE); sonst steht «bitte selbst eintragen»",
+      "fr": "Délai ordinaire cantonal de la déclaration d'impôt automatique lorsqu'il est attesté officiellement (notamment BL, BS, SO, AG, ZH, BE) ; sinon « à saisir par vos soins »",
+      "it": "Termine ordinario cantonale della dichiarazione d'imposta automatico se documentato ufficialmente (tra cui BL, BS, SO, AG, ZH, BE); altrimenti «da inserire»",
+      "en": "Cantonal standard deadline for the tax return set automatically where officially documented (including BL, BS, SO, AG, ZH, BE); otherwise “please enter”"
+     },
+     {
+      "de": "Feiertage aller Kantone sind berücksichtigt, jede Frist können Sie überschreiben",
+      "fr": "Les jours fériés de tous les cantons sont pris en compte, vous pouvez modifier chaque délai",
+      "it": "Sono considerati i giorni festivi di tutti i cantoni, ogni scadenza è modificabile",
+      "en": "Public holidays of all cantons are taken into account, and you can override any deadline"
+     },
+     {
+      "de": "Jede Frist zeigt ihre Quelle, Erledigtes wird abgehakt",
+      "fr": "Chaque délai indique sa source, ce qui est fait est coché",
+      "it": "Ogni scadenza indica la sua fonte, ciò che è fatto viene spuntato",
+      "en": "Each deadline shows its source, completed items are ticked off"
+     }
+    ],
+    "mockup": {
+     "titel": {
+      "de": "Fristen · Januar bis März",
+      "fr": "Délais · janvier à mars",
+      "it": "Scadenze · gennaio–marzo",
+      "en": "Deadlines · January to March"
+     },
+     "zeilen": [
+      {
+       "text": {
+        "de": "Alpha Holding AG · AHV-Jahresabrechnung",
+        "fr": "Alpha Holding AG · décompte AVS annuel",
+        "it": "Alpha Holding AG · conteggio AVS annuale",
+        "en": "Alpha Holding AG · annual AHV return"
+       },
+       "status": "ok",
+       "wert": {
+        "de": "Erledigt",
+        "fr": "Fait",
+        "it": "Fatto",
+        "en": "Done"
+       }
+      },
+      {
+       "text": {
+        "de": "Beispiel GmbH · MWST-Abrechnung Q4",
+        "fr": "Beispiel GmbH · décompte TVA T4",
+        "it": "Beispiel GmbH · rendiconto IVA T4",
+        "en": "Beispiel GmbH · Q4 VAT return"
+       },
+       "status": "frist",
+       "wert": {
+        "de": "Quelle: MWSTG",
+        "fr": "Source : LTVA",
+        "it": "Fonte: LIVA",
+        "en": "Source: VAT Act"
+       }
+      },
+      {
+       "text": {
+        "de": "Muster AG · Steuererklärung, Kanton BL",
+        "fr": "Muster AG · déclaration d'impôt, canton BL",
+        "it": "Muster AG · dichiarazione d'imposta, cantone BL",
+        "en": "Muster AG · tax return, canton BL"
+       },
+       "status": "frist",
+       "wert": {
+        "de": "Quelle: Kanton",
+        "fr": "Source : canton",
+        "it": "Fonte: cantone",
+        "en": "Source: canton"
+       }
+      },
+      {
+       "text": {
+        "de": "Muster GmbH · Steuererklärung, Kanton LU",
+        "fr": "Muster GmbH · déclaration d'impôt, canton LU",
+        "it": "Muster GmbH · dichiarazione d'imposta, cantone LU",
+        "en": "Muster GmbH · tax return, canton LU"
+       },
+       "status": "offen",
+       "wert": {
+        "de": "Bitte selbst eintragen",
+        "fr": "À saisir par vos soins",
+        "it": "Da inserire",
+        "en": "Please enter"
+       }
+      }
+     ],
+     "fuss": {
+      "de": "Beispiel mit erfundenen Mandaten",
+      "fr": "Exemple avec des mandats fictifs",
+      "it": "Esempio con mandati inventati",
+      "en": "Example with made-up mandates"
+     }
+    }
+   },
+   {
+    "id": "erinnerungen",
+    "titel": {
+     "de": "Erinnerungen an Ihr Büro",
+     "fr": "Rappels pour votre fiduciaire",
+     "it": "Promemoria per il suo studio",
+     "en": "Reminders for your firm"
+    },
+    "nutzen": {
+     "de": "Was ansteht, kommt rechtzeitig per Mail und in Ihren Kalender.",
+     "fr": "Ce qui approche arrive par e-mail et dans votre agenda.",
+     "it": "Ciò che si avvicina arriva per e-mail e nel suo calendario.",
+     "en": "Whatever is coming up reaches you by e-mail and in your calendar."
+    },
+    "hinweis": {
+     "de": "Hilfsmittel; massgebend sind die Fristen der Behörden.",
+     "fr": "Outil d'aide ; les délais des autorités font foi.",
+     "it": "Strumento di supporto; fanno stato le scadenze delle autorità.",
+     "en": "An aid only; the authorities' deadlines are authoritative."
+    },
+    "schritte": [
+     {
+      "de": "Voreingestellt 30, 14 und 3 Tage vor der Frist, einstellbar",
+      "fr": "Par défaut 30, 14 et 3 jours avant le délai, réglable",
+      "it": "Predefinito 30, 14 e 3 giorni prima della scadenza, regolabile",
+      "en": "By default 30, 14 and 3 days before the deadline, adjustable"
+     },
+     {
+      "de": "Höchstens eine Mail pro Tag an Ihr Büro",
+      "fr": "Au maximum un e-mail par jour à votre fiduciaire",
+      "it": "Al massimo un'e-mail al giorno al suo studio",
+      "en": "At most one e-mail a day to your firm"
+     },
+     {
+      "de": "Kalenderdatei für Outlook und andere Kalender",
+      "fr": "Fichier agenda pour Outlook et d'autres agendas",
+      "it": "File calendario per Outlook e altri calendari",
+      "en": "Calendar file for Outlook and other calendars"
+     },
+     {
+      "de": "Jederzeit abbestellbar",
+      "fr": "Désabonnement possible à tout moment",
+      "it": "Disdicibile in qualsiasi momento",
+      "en": "Unsubscribe at any time"
+     }
+    ],
+    "mockup": {
+     "titel": {
+      "de": "Erinnerungen · diese Woche",
+      "fr": "Rappels · cette semaine",
+      "it": "Promemoria · questa settimana",
+      "en": "Reminders · this week"
+     },
+     "zeilen": [
+      {
+       "text": {
+        "de": "30 Tage vorher · Steuererklärung Muster AG",
+        "fr": "30 jours avant · déclaration d'impôt Muster AG",
+        "it": "30 giorni prima · dichiarazione d'imposta Muster AG",
+        "en": "30 days before · Muster AG tax return"
+       },
+       "status": "ok",
+       "wert": {
+        "de": "Mail gesendet",
+        "fr": "E-mail envoyé",
+        "it": "E-mail inviata",
+        "en": "E-mail sent"
+       }
+      },
+      {
+       "text": {
+        "de": "14 Tage vorher · MWST Beispiel GmbH",
+        "fr": "14 jours avant · TVA Beispiel GmbH",
+        "it": "14 giorni prima · IVA Beispiel GmbH",
+        "en": "14 days before · VAT Beispiel GmbH"
+       },
+       "status": "frist",
+       "wert": {
+        "de": "Geplant",
+        "fr": "Prévu",
+        "it": "Pianificato",
+        "en": "Scheduled"
+       }
+      },
+      {
+       "text": {
+        "de": "Kalenderdatei",
+        "fr": "Fichier agenda",
+        "it": "File calendario",
+        "en": "Calendar file"
+       },
+       "status": "ok",
+       "wert": {
+        "de": "Bereit",
+        "fr": "Prêt",
+        "it": "Pronto",
+        "en": "Ready"
+       }
+      }
+     ],
+     "fuss": {
+      "de": "Höchstens eine Mail pro Tag",
+      "fr": "Au maximum un e-mail par jour",
+      "it": "Al massimo un'e-mail al giorno",
+      "en": "At most one e-mail a day"
+     }
+    }
+   },
+   {
+    "id": "gwg",
+    "titel": {
+     "de": "GwG-Prüfung",
+     "fr": "Vérification LBA",
+     "it": "Verifica LRD",
+     "en": "AMLA check"
+    },
+    "nutzen": {
+     "de": "Eine einfache Prüfung, ob ein Geschäft unter das GwG fällt, und eine Dokumentenliste.",
+     "fr": "Une vérification simple pour savoir si une affaire relève de la LBA, et une liste des documents.",
+     "it": "Una semplice verifica se un'operazione rientra nella LRD, e un elenco dei documenti.",
+     "en": "A simple check of whether a transaction falls under AMLA, and a document list."
+    },
+    "hinweis": {
+     "de": "Nicht alle Treuhandbüros sind dem GwG unterstellt. Seit 1. Oktober 2026 gelten neue GwG-Pflichten für Büros, die berufsmässig bei Grundstückgeschäften mitwirken, nicht operative Gesellschaften wie Sitzgesellschaften gründen oder verwalten, Gesellschaften mit Sitz im Ausland gründen oder länger als sechs Monate ein Domizil für Gesellschaften anbieten (Art. 2 Abs. 3bis und 3ter GwG). Normale Buchhaltung, Steuern und Löhne für KMU sind nicht erfasst. Ob ein Geschäft erfasst ist, entscheiden Sie mit Ihrer SRO. Keine Rechtsberatung.",
+     "fr": "Toutes les fiduciaires ne sont pas soumises à la LBA. Depuis le 1er octobre 2026, de nouvelles obligations LBA s'appliquent aux fiduciaires qui, à titre professionnel, participent à des opérations immobilières, constituent ou gèrent des sociétés non opérationnelles comme des sociétés de domicile, constituent des sociétés avec siège à l'étranger ou fournissent un domicile à des sociétés pendant plus de six mois (art. 2, al. 3bis et 3ter, LBA). La comptabilité courante, les impôts et les salaires des PME ne sont pas concernés. C'est vous qui décidez avec votre OAR si une affaire est concernée. Pas de conseil juridique.",
+     "it": "Non tutti gli studi fiduciari sono assoggettati alla LRD. Dal 1° ottobre 2026 valgono nuovi obblighi LRD per gli studi che, a titolo professionale, partecipano a operazioni immobiliari, costituiscono o gestiscono società non operative come le società di sede, costituiscono società con sede all'estero o offrono un domicilio a società per più di sei mesi (art. 2 cpv. 3bis e 3ter LRD). La contabilità ordinaria, le imposte e i salari delle PMI non sono interessati. Se un'operazione è interessata lo decide Lei con il suo OAD. Nessuna consulenza legale.",
+     "en": "Not all fiduciary firms are subject to AMLA. Since 1 October 2026, new AMLA obligations apply to firms that, on a professional basis, take part in real estate transactions, set up or manage non-operational companies such as holding companies, set up companies with a registered office abroad or provide a domicile for companies for more than six months (Art. 2 para. 3bis and 3ter AMLA). Ordinary bookkeeping, tax and payroll for SMEs are not covered. You decide with your SRO whether a transaction is covered. No legal advice."
+    },
+    "schritte": [
+     {
+      "de": "Pro Geschäft: Fällt es unter Art. 2 Abs. 3bis oder 3ter GwG?",
+      "fr": "Pour chaque affaire : relève-t-elle de l'art. 2, al. 3bis ou 3ter, LBA ?",
+      "it": "Per ogni operazione: rientra nell'art. 2 cpv. 3bis o 3ter LRD?",
+      "en": "For each transaction: does it fall under Art. 2 para. 3bis or 3ter AMLA?"
+     },
+     {
+      "de": "Wenn ja: Dokumentenliste mit Fundstellen",
+      "fr": "Si oui : liste des documents avec références",
+      "it": "Se sì: elenco dei documenti con riferimenti",
+      "en": "If so: document list with references"
+     },
+     {
+      "de": "Sie prüfen und entscheiden",
+      "fr": "Vous vérifiez et décidez",
+      "it": "Lei verifica e decide",
+      "en": "You review and decide"
+     },
+     {
+      "de": "Formulare und Weiteres über Ihre SRO",
+      "fr": "Formulaires et suite via votre OAR",
+      "it": "Moduli e altro tramite il suo OAD",
+      "en": "Forms and next steps via your SRO"
+     }
+    ],
+    "zusatz": true
+   }
+  ],
+  "name": {
+   "de": "Kanzlei",
+   "fr": "Cabinet",
+   "it": "Studio",
+   "en": "Practice"
+  },
+  "einheit": {
+   "de": "Mandate",
+   "fr": "mandats",
+   "it": "mandati",
+   "en": "mandates"
+  },
+  "zusatz_label": {
+   "de": "Zusatz im Paket «Kanzlei»",
+   "fr": "Complément inclus dans le forfait « Cabinet »",
+   "it": "Complemento incluso nel pacchetto «Studio»",
+   "en": "Add-on included in the “Practice” package"
+  },
+  "zusatz_kurz": {
+   "de": "Zusatz:",
+   "fr": "Complément :",
+   "it": "Complemento:",
+   "en": "Add-on:"
+  },
+  "solange_bald": {
+   "h1": "Die Unterlagen Ihrer Mandanten sind vollständig, bevor Sie anfangen.",
+   "nutzen": "Für jeden Mandanten liegt eine Liste der fehlenden Unterlagen bereit, Anfragen und Erinnerungen sind vorbereitet. Sie geben jede Nachricht frei.",
+   "llms": "Fehlende Unterlagen pro Mandant erkennen, Anfragen und Erinnerungen als Entwurf, Sie geben frei. Paket Unterlagen einfordern ab %(monat)s pro Monat."
+  }
+ },
+ "quellen": [
+  {
+   "titel": {
+    "de": "Geldwäschereigesetz (GwG), SR 955.0",
+    "fr": "Loi sur le blanchiment d'argent (LBA), RS 955.0",
+    "it": "Legge sul riciclaggio di denaro (LRD), RS 955.0",
+    "en": "Anti-Money Laundering Act (AMLA), SR 955.0"
+   },
+   "url": {
+    "de": "https://www.fedlex.admin.ch/eli/cc/1998/892_892_892/de",
+    "fr": "https://www.fedlex.admin.ch/eli/cc/1998/892_892_892/fr",
+    "it": "https://www.fedlex.admin.ch/eli/cc/1998/892_892_892/it",
+    "en": "https://www.fedlex.admin.ch/eli/cc/1998/892_892_892/en"
+   }
+  },
+  {
+   "titel": {
+    "de": "Mehrwertsteuergesetz (MWSTG), SR 641.20",
+    "fr": "Loi sur la TVA (LTVA), RS 641.20",
+    "it": "Legge sull'IVA (LIVA), RS 641.20",
+    "en": "VAT Act (MWSTG), SR 641.20"
+   },
+   "url": {
+    "de": "https://www.fedlex.admin.ch/eli/cc/2009/615/de",
+    "fr": "https://www.fedlex.admin.ch/eli/cc/2009/615/fr",
+    "it": "https://www.fedlex.admin.ch/eli/cc/2009/615/it",
+    "en": "https://www.fedlex.admin.ch/eli/cc/2009/615/de"
+   }
+  },
+  {
+   "titel": {
+    "de": "Verordnung über die AHV (AHVV), SR 831.101",
+    "fr": "Règlement sur l'AVS (RAVS), RS 831.101",
+    "it": "Ordinanza sull'AVS (OAVS), RS 831.101",
+    "en": "AHV Ordinance (AHVV), SR 831.101"
+   },
+   "url": {
+    "de": "https://www.fedlex.admin.ch/eli/cc/63/1185_1183_1185/de",
+    "fr": "https://www.fedlex.admin.ch/eli/cc/63/1185_1183_1185/fr",
+    "it": "https://www.fedlex.admin.ch/eli/cc/63/1185_1183_1185/it",
+    "en": "https://www.fedlex.admin.ch/eli/cc/63/1185_1183_1185/de"
+   }
+  },
+  {
+   "titel": {
+    "de": "Obligationenrecht (OR), SR 220",
+    "fr": "Code des obligations (CO), RS 220",
+    "it": "Codice delle obbligazioni (CO), RS 220",
+    "en": "Code of Obligations (CO), SR 220"
+   },
+   "url": {
+    "de": "https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de",
+    "fr": "https://www.fedlex.admin.ch/eli/cc/27/317_321_377/fr",
+    "it": "https://www.fedlex.admin.ch/eli/cc/27/317_321_377/it",
+    "en": "https://www.fedlex.admin.ch/eli/cc/27/317_321_377/en"
+   }
+  }
+ ]
 }

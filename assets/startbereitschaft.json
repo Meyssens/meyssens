@@ -85,6 +85,52 @@
    ],
    "stockt_nach_werktagen": 3,
    "werktage_auftrag": 5
+  },
+  "kanzlei": {
+   "modus": "sofort",
+   "braucht": [],
+   "optional": [],
+   "stockt_nach_werktagen": 5,
+   "werktage_auftrag": 5
+  },
+  "fristwaechter": {
+   "modus": "sofort",
+   "braucht": [],
+   "optional": [],
+   "stockt_nach_werktagen": 5,
+   "werktage_auftrag": 5
+  },
+  "wartungsheft": {
+   "modus": "sofort",
+   "braucht": [],
+   "optional": [],
+   "stockt_nach_werktagen": 5,
+   "werktage_auftrag": 5
+  },
+  "gavcheck": {
+   "modus": "sofort",
+   "braucht": [],
+   "optional": [],
+   "stockt_nach_werktagen": 5,
+   "werktage_auftrag": 5
+  },
+  "buero_start": {
+   "modus": "wir_richten_ein",
+   "braucht": [],
+   "optional": [],
+   "werktage": 10
+  },
+  "buero_plus": {
+   "modus": "wir_richten_ein",
+   "braucht": [],
+   "optional": [],
+   "werktage": 10
+  },
+  "buero_komplett": {
+   "modus": "wir_richten_ein",
+   "braucht": [],
+   "optional": [],
+   "werktage": 10
   }
  },
  "gemeinde": {

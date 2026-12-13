@@ -267,7 +267,8 @@
     "it": "Oggetto Beispielweg 7: fattura di CHF 18 400 aperta, ultimo lavoro il 02.09.",
     "en": "Site Beispielweg 7: invoice of CHF 18,400 open, last work on 2 Sept."
    },
-   "nach_mass": true
+   "nach_mass": true,
+   "ersetzt_durch": "fristwaechter"
   },
   {
    "id": "meldewesen",
@@ -500,5 +501,148 @@
    "it": "Radar degli appalti",
    "en": "Tender radar"
   }
- }
+ },
+ "module": [
+  {
+   "modul": "fristwaechter",
+   "ablauf": {
+    "id": "fristwaechter",
+    "titel": {
+     "de": "Fristwächter",
+     "fr": "Veille des délais",
+     "it": "Sorveglianza delle scadenze",
+     "en": "Deadline monitor"
+    },
+    "nutzen": {
+     "de": "Pfandrecht, Mängelrüge und Verjährung stehen pro Projekt mit Quelle bereit.",
+     "fr": "Hypothèque légale, avis des défauts et prescription sont prêts par projet, avec leur source.",
+     "it": "Ipoteca legale, notifica dei difetti e prescrizione sono pronti per progetto, con la fonte.",
+     "en": "Builders' lien, notice of defects and limitation are ready per project, with their source."
+    },
+    "schritte": [
+     {
+      "de": "Sie erfassen das Ereignis: Vollendung, Abnahme oder entdeckter Mangel",
+      "fr": "Vous saisissez l'événement : achèvement, réception ou défaut découvert",
+      "it": "Lei registra l'evento: compimento, collaudo o difetto scoperto",
+      "en": "You record the event: completion, acceptance or a defect found"
+     },
+     {
+      "de": "Daraus folgen die gesetzlichen Fristen mit Quelle; fällt eine auf Wochenende oder Feiertag, gilt intern der Arbeitstag davor",
+      "fr": "Il en découle les délais légaux avec leur source ; si l'un tombe un week-end ou un jour férié, le jour ouvrable précédent vaut en interne",
+      "it": "Ne derivano le scadenze legali con la fonte; se una cade nel fine settimana o in un giorno festivo, vale internamente il giorno lavorativo precedente",
+      "en": "The statutory deadlines follow, each with its source; if one falls on a weekend or public holiday, the working day before applies internally"
+     },
+     {
+      "de": "Erinnerung 30, 14 und 3 Tage vorher, dazu eine Kalenderdatei",
+      "fr": "Rappel 30, 14 et 3 jours avant, avec un fichier agenda",
+      "it": "Promemoria 30, 14 e 3 giorni prima, con un file calendario",
+      "en": "Reminder 30, 14 and 3 days before, plus a calendar file"
+     },
+     {
+      "de": "Erledigtes wird abgehakt",
+      "fr": "Ce qui est fait est coché",
+      "it": "Ciò che è fatto viene spuntato",
+      "en": "Completed items are ticked off"
+     }
+    ],
+    "hinweis": {
+     "de": "Bauhandwerkerpfandrecht: Eintragung spätestens 4 Monate nach Vollendung der Arbeit (Art. 839 Abs. 2 ZGB). Mängelrüge bei Bauwerken: seit 1. Januar 2026 innert 60 Tagen, bei verdeckten Mängeln ab Entdeckung (Art. 367 Abs. 1bis und Art. 370 Abs. 4 OR); kürzere Fristen im Vertrag sind unwirksam. Verjährung der Mängelansprüche: 5 Jahre nach der Abnahme (Art. 371 Abs. 2 OR). Massgebend sind Gesetz und Vertrag. Hilfsmittel; massgebend sind die Fristen der Behörden. Keine Rechtsberatung.",
+     "fr": "Hypothèque légale des artisans et entrepreneurs : inscription au plus tard 4 mois après l'achèvement des travaux (art. 839, al. 2, CC). Avis des défauts pour les ouvrages immobiliers : depuis le 1er janvier 2026 dans les 60 jours, pour les défauts cachés dès leur découverte (art. 367, al. 1bis, et art. 370, al. 4, CO) ; des délais plus courts dans le contrat sont sans effet. Prescription des droits pour les défauts : 5 ans après la réception (art. 371, al. 2, CO). La loi et le contrat font foi. Outil d'aide ; les délais des autorités font foi. Pas de conseil juridique.",
+     "it": "Ipoteca legale degli artigiani e imprenditori: iscrizione al più tardi 4 mesi dopo il compimento del lavoro (art. 839 cpv. 2 CC). Notifica dei difetti per le opere immobiliari: dal 1° gennaio 2026 entro 60 giorni, per i difetti occulti dalla scoperta (art. 367 cpv. 1bis e art. 370 cpv. 4 CO); termini più brevi nel contratto non sono validi. Prescrizione dei diritti per i difetti: 5 anni dal collaudo (art. 371 cpv. 2 CO). Fanno stato la legge e il contratto. Strumento di supporto; fanno stato le scadenze delle autorità. Nessuna consulenza legale.",
+     "en": "Builders' lien: registration no later than 4 months after completion of the work (Art. 839 para. 2 Civil Code). Notice of defects for buildings: since 1 January 2026 within 60 days, for hidden defects from discovery (Art. 367 para. 1bis and Art. 370 para. 4 CO); shorter periods in the contract are invalid. Limitation of defect claims: 5 years after acceptance (Art. 371 para. 2 CO). The law and the contract are authoritative. An aid only; the authorities' deadlines are authoritative. No legal advice."
+    },
+    "mockup": {
+     "titel": {
+      "de": "Fristen · Beispiel Haustechnik GmbH",
+      "fr": "Délais · Beispiel Haustechnik GmbH",
+      "it": "Scadenze · Beispiel Haustechnik GmbH",
+      "en": "Deadlines · Beispiel Haustechnik GmbH"
+     },
+     "zeilen": [
+      {
+       "text": {
+        "de": "Pfandrecht Überbauung Sonnhalde · vollendet 15.02.",
+        "fr": "Hypothèque légale Sonnhalde · achevé le 15.02.",
+        "it": "Ipoteca legale Sonnhalde · compiuto il 15.02.",
+        "en": "Builders' lien Sonnhalde · completed 15 Feb"
+       },
+       "status": "frist",
+       "wert": {
+        "de": "Eintragung bis 15.06.",
+        "fr": "Inscription jusqu'au 15.06.",
+        "it": "Iscrizione entro il 15.06.",
+        "en": "Register by 15 Jun"
+       }
+      },
+      {
+       "text": {
+        "de": "Mängelrüge Hallenboden · entdeckt 03.03.",
+        "fr": "Avis des défauts sol de halle · découvert le 03.03.",
+        "it": "Notifica difetti pavimento · scoperto il 03.03.",
+        "en": "Notice of defect hall floor · found 3 Mar"
+       },
+       "status": "frist",
+       "wert": {
+        "de": "Rüge bis 02.05.",
+        "fr": "Avis jusqu'au 02.05.",
+        "it": "Notifica entro il 02.05.",
+        "en": "Notice by 2 May"
+       }
+      },
+      {
+       "text": {
+        "de": "Verjährung Mängel MFH Beispielweg",
+        "fr": "Prescription défauts immeuble Beispielweg",
+        "it": "Prescrizione difetti stabile Beispielweg",
+        "en": "Limitation defects Beispielweg building"
+       },
+       "status": "offen",
+       "wert": {
+        "de": "Quelle: Art. 371 OR",
+        "fr": "Source : art. 371 CO",
+        "it": "Fonte: art. 371 CO",
+        "en": "Source: Art. 371 CO"
+       }
+      }
+     ],
+     "fuss": {
+      "de": "Erinnerung 30, 14 und 3 Tage vorher",
+      "fr": "Rappel 30, 14 et 3 jours avant",
+      "it": "Promemoria 30, 14 e 3 giorni prima",
+      "en": "Reminder 30, 14 and 3 days before"
+     }
+    }
+   }
+  }
+ ],
+ "quellen": [
+  {
+   "titel": {
+    "de": "Zivilgesetzbuch (ZGB), Art. 839",
+    "fr": "Code civil (CC), art. 839",
+    "it": "Codice civile (CC), art. 839",
+    "en": "Civil Code, Art. 839"
+   },
+   "url": {
+    "de": "https://www.fedlex.admin.ch/eli/cc/24/233_245_233/de",
+    "fr": "https://www.fedlex.admin.ch/eli/cc/24/233_245_233/fr",
+    "it": "https://www.fedlex.admin.ch/eli/cc/24/233_245_233/it",
+    "en": "https://www.fedlex.admin.ch/eli/cc/24/233_245_233/en"
+   }
+  },
+  {
+   "titel": {
+    "de": "Obligationenrecht (OR), Art. 257e, 367, 370, 371",
+    "fr": "Code des obligations (CO), art. 257e, 367, 370, 371",
+    "it": "Codice delle obbligazioni (CO), art. 257e, 367, 370, 371",
+    "en": "Code of Obligations (CO), Art. 257e, 367, 370, 371"
+   },
+   "url": {
+    "de": "https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de",
+    "fr": "https://www.fedlex.admin.ch/eli/cc/27/317_321_377/fr",
+    "it": "https://www.fedlex.admin.ch/eli/cc/27/317_321_377/it",
+    "en": "https://www.fedlex.admin.ch/eli/cc/27/317_321_377/en"
+   }
+  }
+ ]
 }
