@@ -1390,8 +1390,9 @@ MESS_EREIGNISSE = {"konfigurator-1-branche", "konfigurator-1-gemeinde", "konfigu
                    "branche-preise", "branche-anfrage", "branche-rechner", "scrolltiefe", "ratgeber-gelesen", "herkunft",
                    "sprache-wechseln", "ausgehend", "mailto-link", "gespraech-vereinbaren", "demo-ansehen",
                    "beispiele-ansehen", "paket-klick", "branche-klick", "abacus-anfrage", "abacus-seite-klick",
-                   "pilotformular-abgeschickt"}
-MESS_EIGENSCHAFTEN = {"branche", "ort", "sprache"}
+                   "pilotformular-abgeschickt", "konfigurator-ansicht", "konfigurator-weiter", "konfigurator-zurueck",
+                   "konfigurator-abbruch", "vormerken", "preise-klick", "kontakt-klick", "telefon-link"}  # Ergänzung 15.12.2026
+MESS_EIGENSCHAFTEN = {"branche", "ort", "sprache", "paket", "bereich"}
 _konzept = (ROOT / "MESSKONZEPT.md").read_text(encoding="utf-8")
 for _e in sorted(MESS_EREIGNISSE):
     if "`%s`" % _e not in _konzept:

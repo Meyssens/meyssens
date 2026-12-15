@@ -51,7 +51,7 @@ def inhalt(d, KT, anfrage, mwst):
         st = b["staffeln"][0]
         bald = b["status"] != "verfuegbar"
         preis = ("%s<strong>%s</strong> pro Monat" % ("Bald verfügbar · " if bald else "", KT.chf(st["preis_monat_rappen"])))
-        knopf = ('<a href="#anfrage-bereich" class="btn-p" data-thema="%s vormerken">Bald verfügbar: vormerken</a>' % e(s["name"]) if bald
+        knopf = ('<a href="#anfrage-bereich" class="btn-p" data-thema="%s vormerken" data-vormerken="%s">Bald verfügbar: vormerken</a>' % (e(s["name"]), s["id"]) if bald
                  else '<a href="#anfrage-bereich" class="btn-p" data-thema="%s">Anfrage senden</a>' % e(s["name"]))
         karten.append(
             '    <article class="bu-stufe" id="%s">\n'

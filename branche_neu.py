@@ -258,7 +258,7 @@ def modul_abschnitt(t, n, mods, allg, slug):
                schritte, hinweis, key, t.setze(key + ".preis", md["preis"], roh=True, fmt=preis),
                ('<a href="/konfigurator/?branche=%s" class="btn-s" data-i18n="b.zusammenstellen">%s</a>' % (slug, t.setze("b.zusammenstellen", allg["b.zusammenstellen"]))
                 if md.get("bestellbar") else
-                '<a href="#anfrage" class="btn-s" data-anfrage-thema data-i18n="b.vormerken">%s</a>' % t.setze("b.vormerken", allg["b.vormerken"])),
+                '<a href="#anfrage" class="btn-s" data-anfrage-thema data-vormerken="%s" data-i18n="b.vormerken">%s</a>' % (m["modul"], t.setze("b.vormerken", allg["b.vormerken"]))),
                tief_mockup(t, key, a["mockup"])))
     return ('<section id="bald" class="bn-flaeche tb-bald" aria-labelledby="bm-titel">\n'
             '  <span class="bn-label" data-i18n="b.m.label">%s</span>\n'
@@ -420,7 +420,8 @@ def aktion_knopf(t, slug, q, ctx, n, allg):
         return {"held": (knopf % ' bn-haupt" id="bn-haupt') + neben, "paket": knopf % "", "leiste": knopf % " bn-leiste-knopf"}
     if q and n.get("rechner") and ctx.get("bald"):
         text = t.setze("b.vormerken", allg["b.vormerken"])
-        knopf = '<a href="#anfrage" class="btn-p%%s" data-i18n="b.vormerken">%s</a>' % text
+        pid = n["tief"]["paket"] if n.get("tief") else n.get("paket") or slug
+        knopf = '<a href="#anfrage" class="btn-p%%s" data-vormerken="%s" data-i18n="b.vormerken">%s</a>' % (pid, text)
         return {"held": knopf % ' bn-haupt" id="bn-haupt', "paket": knopf % "", "leiste": knopf % " bn-leiste-knopf"}
     knopf = '<a href="#anfrage" class="btn-p%s" data-i18n="b.anfrage">Anfrage senden</a>'
     return {"held": knopf % ' bn-haupt" id="bn-haupt', "paket": knopf % "", "leiste": knopf % " bn-leiste-knopf"}

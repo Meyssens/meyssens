@@ -361,6 +361,8 @@
         if (r.top < 0 || r.top > innerHeight * 0.5) W.scrollIntoView({behavior: still ? "auto" : "smooth", block: "start"});
       }
     }
+    // Statistik (assets/statistik.js hört zu): nur Schritt und Name der Ansicht, keine Eingaben
+    try { W.dispatchEvent(new CustomEvent("ka-schritt", {detail: {schritt: n, ansicht: ansicht}})); } catch (e) { /* alte Browser */ }
   }
   function adresse(n, a) {
     if (n === 2) return location.pathname + "?schritt=2";

@@ -4541,6 +4541,10 @@ def statistik_attribute(text, rel):
     text = STATISTIK_ATTR.sub("", text)
     text = re.sub(r'(<button class="lang-btn[^"]*" data-lang="(de|fr|it|en)")',
                   r'\1 data-umami-event="sprache-wechseln" data-umami-event-sprache="\2"', text)
+    # «Bald verfügbar: vormerken» (Branchenseiten, /buero/): Ereignis «vormerken» mit Paket (Katalog-ID bzw. Modul), Auftrag Lionel 15.12.2026
+    text = re.sub(r'<a ([^>]*?)data-vormerken="([a-z0-9_-]+)"([^>]*)>',
+                  lambda v: '<a %sdata-vormerken="%s"%s data-umami-event="vormerken" data-umami-event-paket="%s" data-umami-event-bereich="%s">'
+                  % (v.group(1), v.group(2), v.group(3), v.group(2), re.sub(r"[^a-z0-9-]", "", (rel.split("/")[1] if re.match(r"(fr|it|en)/", rel) else rel.split("/")[0]).replace("index.html", "start"))[:40] or "start"), text)
     m = re.match(r"(?:(?:fr|it|en)/)?branchen/([a-z0-9-]+)/index\.html$", rel)
     i = text.find("<main")
     if not m or i < 0:
@@ -4549,6 +4553,8 @@ def statistik_attribute(text, rel):
 
     def knopf(k):
         href, rest = k.group(1), k.group(2)
+        if "data-vormerken=" in rest:
+            return k.group(0)  # schon als «vormerken» erfasst
         name = "branche-einrichten" if href.startswith("/konfigurator/") else "branche-preise" if href == "/preise/" else "branche-anfrage"
         ort = "oben" if "bn-haupt" in rest else "leiste" if "bn-leiste-knopf" in rest else "seite"
         return ('<a href="%s"%s data-umami-event="%s" data-umami-event-branche="%s" data-umami-event-ort="%s">'

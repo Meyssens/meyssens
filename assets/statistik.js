@@ -57,7 +57,9 @@
     if (!f || !/app\.meyssens\.ch\/api\/v1\/kontakt/.test(f.getAttribute("action") || "")) return;
     if (typeof f.checkValidity === "function" && !f.checkValidity()) return;
     var knopf = f.querySelector('button[type="submit"], button:not([type]), input[type="submit"]');
-    var pilot = f.hasAttribute("data-anfrage") || /Pilot/.test(knopf ? (knopf.value || text(knopf)) : "");
+    // Korrektur 15.12.2026: alle Anfrageformulare tragen data-anfrage; sie zählen als «anfrage-abgeschickt» (vorher fälschlich
+    // als «pilotformular-abgeschickt»). Ein Pilotformular gibt es nicht mehr; der Name bleibt nur für einen Knopf mit «Pilot».
+    var pilot = /Pilot/.test(knopf ? (knopf.value || text(knopf)) : "");
     melde(pilot ? "pilotformular-abgeschickt" : "anfrage-abgeschickt", { bereich: bereich() });
   }, true);
 
@@ -164,7 +166,43 @@
     }
     document.addEventListener("click", function (ev) {
       var a = ev.target && ev.target.closest ? ev.target.closest("#weiter") : null;
-      if (a && a.getAttribute("aria-disabled") === "false") melde("konfigurator-5-bestellen");
+      if (a && a.getAttribute("aria-disabled") === "false") { bestellt = true; melde("konfigurator-5-bestellen"); }
     }, true);
+    // Ergänzung 15.12.2026 (Auftrag Lionel): Ansichten und Schritte des adaptiven Konfigurators (assets/konfigurator-schritte.js
+    // meldet «ka-schritt»), Weiter, Zurück, Branchen-Chip und Abbruch. Nur feste Namen, keine Eingaben.
+    var ANSICHTEN = { wer: 1, branche: 1, bausteine: 1, gemeinde: 1 }, jetzt = { schritt: "1", ansicht: "wer" }, bestellt = false, begonnen = false;
+    W.addEventListener("ka-schritt", function (ev) {
+      var d = ev.detail || {}, a = ANSICHTEN[d.ansicht] ? d.ansicht : "wer", n = d.schritt === 2 ? "2" : "1";
+      jetzt = { schritt: n, ansicht: a };
+      if (a !== "wer" || n !== "1") begonnen = true;
+      if (einmal(schritte, "ansicht:" + n + a)) melde("konfigurator-ansicht", { schritt: n, ansicht: a });
+    });
+    W.addEventListener("click", function (ev) {
+      var t = ev.target && ev.target.closest ? ev.target : null;
+      if (!t) return;
+      if (t.closest("#schritt-weiter")) melde("konfigurator-weiter", { schritt: jetzt.schritt, ansicht: jetzt.ansicht });
+      else if (t.closest("#schritt-zurueck")) melde("konfigurator-zurueck", { schritt: jetzt.schritt, ansicht: jetzt.ansicht });
+      var chip = t.closest(".ka-chip[data-b]");
+      if (chip) {
+        var b = wert(chip.getAttribute("data-b")) || "ohne";
+        if (einmal(schritte, "branche:" + b)) melde("konfigurator-1-branche", { branche: b, vorwahl: "nein" });
+      }
+    }, true);
+    window.addEventListener("pagehide", function () {
+      if (begonnen && !bestellt && einmal(schritte, "abbruch")) melde("konfigurator-abbruch", { schritt: jetzt.schritt, ansicht: jetzt.ansicht });
+    });
   }
+
+  // Ergänzung 15.12.2026: Klicks auf Preis-, Kontakt- und Telefonlinks (nur Ziel-Art und Bereich der Seite). Knöpfe mit eigenem
+  // data-umami-event (Branchenseiten, «vormerken») meldet Umami selbst; sie zählen hier nicht doppelt.
+  document.addEventListener("click", function (ev) {
+    var a = ev.target && ev.target.closest ? ev.target.closest("a[href]") : null;
+    if (!a || a.hasAttribute("data-umami-event")) return;
+    var href = a.getAttribute("href") || "";
+    if (/^tel:/i.test(href)) return melde("telefon-link", { bereich: bereich() });
+    if (a.hostname !== location.hostname) return;
+    var p = a.pathname.replace(/^\/(fr|it|en)\//, "/");
+    if (p === "/preise/") return melde("preise-klick", { bereich: bereich() });
+    if (p === "/kontakt/" || /^#(kontakt|anfrage|anfrage-bereich)$/.test(a.hash)) melde("kontakt-klick", { bereich: bereich() });
+  }, true);
 })();

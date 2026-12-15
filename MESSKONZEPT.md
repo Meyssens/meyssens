@@ -67,6 +67,23 @@ nie Namen oder Adressen der Empfänger.
 | `ausgehend` | `ziel` (nur Domain), `bereich` | Klick auf Link zu anderer Domain (inkl. app.meyssens.ch, demo.meyssens.ch) | Wohin Besucher die Website verlassen |
 | `mailto-link` | – | Klick auf E-Mail-Link | Kontaktwunsch |
 
+### 6 Ergänzung 15.12.2026 (Auftrag Lionel)
+
+| Ereignis | Eigenschaften | Wann | Zweck |
+|---|---|---|---|
+| `konfigurator-ansicht` | `schritt` (1/2), `ansicht` (wer, branche, bausteine, gemeinde) | Ansicht oder Schritt des adaptiven Konfigurators gezeigt (je Kombination einmal pro Seitenaufruf; Signal «ka-schritt» aus konfigurator-schritte.js) | Trichter über die Ansichten |
+| `konfigurator-weiter` | `schritt`, `ansicht` | Knopf «Weiter» geklickt | Fortschritt |
+| `konfigurator-zurueck` | `schritt`, `ansicht` | Knopf «Zurück» geklickt | Wo Besucher umkehren |
+| `konfigurator-abbruch` | `schritt`, `ansicht` | Seite verlassen, nachdem der Konfigurator begonnen wurde, ohne «Bestellen» | Wo Besucher aussteigen |
+| `vormerken` | `paket` (Katalog-ID oder Modul, z. B. kanzlei, fristwaechter, baupaket, buero_plus), `bereich` | Klick auf «Bald verfügbar: vormerken» (Branchenseiten, /buero/; data-umami-event) | Nachfrage nach Paketen, die noch nicht bestellbar sind |
+| `preise-klick` | `bereich` | Klick auf einen Link zu /preise/ (ohne eigene Knöpfe mit data-umami-event) | Preisinteresse je Bereich |
+| `kontakt-klick` | `bereich` | Klick auf einen Link zu Kontakt oder Anfrageformular (#kontakt, #anfrage, #anfrage-bereich, /kontakt/) | Kontaktabsicht |
+| `telefon-link` | `bereich` | Klick auf einen tel:-Link (heute ohne Telefonnummer auf der Website, für später) | Telefonkontakt |
+
+Korrektur: Anfrageformulare zählen jetzt als `anfrage-abgeschickt`; bisher meldete jedes Formular wegen des Attributs `data-anfrage` fälschlich `pilotformular-abgeschickt`, das Ziel «Anfrage gesendet» blieb leer.
+
+Ein Branchen-Chip im Konfigurator meldet `konfigurator-1-branche` mit `vorwahl: nein` (gleicher Name wie bisher, je Branche einmal).
+
 ### Bestehende Ereignisse (seit 05.12.2026, unverändert)
 
 `gespraech-vereinbaren` (thema), `demo-ansehen`, `beispiele-ansehen`, `paket-klick` (paket), `branche-klick` (branche),
@@ -89,6 +106,10 @@ Website meyssens.ch → «Ziele» bzw. «Trichter».
 | Trichter: Konfigurator mit Zusatz | Trichter, 60 min | 1-branche → 2-paket → 3-zusatz → 4-zusammenfassung → 5-bestellen |
 | Trichter: Branchenseite bis Bestellung | Trichter, 60 min | branche-einrichten → /konfigurator/ → 4-zusammenfassung → 5-bestellen |
 | Trichter: Konfigurator bis Anfrage | Trichter, 24 h | 1-branche → anfrage-abgeschickt |
+
+| Trichter: Konfigurator-Ansichten | Trichter, 60 min | konfigurator-ansicht (wer) → konfigurator-ansicht (bausteine) → konfigurator-weiter → konfigurator-5-bestellen |
+| Ziel: Vormerken | Ziel | Ereignis `vormerken` (Eigenschaft `paket`) |
+| Trichter: Vormerken bis Anfrage | Trichter, 60 min | vormerken → anfrage-abgeschickt |
 
 Auswertung nach Branche: im Trichter bzw. unter «Ereignisse» die Eigenschaft `branche` wählen (Umami: Event-Daten).
 
