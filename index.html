@@ -4,7 +4,7 @@
 <script>/* Sprachseiten (sprachseiten.py) */window.MS_SPRACHEN={"de": "/", "fr": "/fr/", "it": "/it/", "en": "/en/"};(function(){var c="de",m=window.MS_SPRACHEN;try{var l=localStorage.getItem("meyssens_lang");if(c==="de"&&l&&l!=="de"&&m[l]){location.replace(m[l]+location.search+location.hash);return}if(c!=="de")localStorage.setItem("meyssens_lang",c)}catch(e){}document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest(".lang-btn");if(!b)return;var z=b.getAttribute("data-lang");if(!m[z])return;e.preventDefault();e.stopImmediatePropagation();try{localStorage.setItem("meyssens_lang",z)}catch(x){}if(z!==c){try{window.umami&&umami.track("sprache-wechseln",{sprache:z})}catch(x){}location.href=m[z]+location.hash}},true)})();</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<script>/* Gespeicherte Sprache FR/IT/EN: Inhalt bis zur Übersetzung verbergen (kein Layoutsprung) und Übersetzungen sofort vorladen */try{var l=localStorage.getItem('meyssens_lang');if(l==='fr'||l==='it'||l==='en'){document.documentElement.classList.add('sprache-laedt');var p=document.createElement('link');p.rel='preload';p.as='script';p.href='/assets/start-sprachen.js?v=53f19407fe';document.head.appendChild(p)}}catch(e){}</script>
+<script>/* Gespeicherte Sprache FR/IT/EN: Inhalt bis zur Übersetzung verbergen (kein Layoutsprung) und Übersetzungen sofort vorladen */try{var l=localStorage.getItem('meyssens_lang');if(l==='fr'||l==='it'||l==='en'){document.documentElement.classList.add('sprache-laedt');var p=document.createElement('link');p.rel='preload';p.as='script';p.href='/assets/start-sprachen.js?v=fe387d6cee';document.head.appendChild(p)}}catch(e){}</script>
 <title>Beteiligung für Gemeinden, KMU-Automatisierung | Meyssens</title>
 <meta name="description" content="Gemeinden: Beteiligungsplattform mit Jahrespreis nach Einwohnerzahl. KMU: Mahnwesen, Anfragen, Wartung und Service im Monatsabo. Beispiele ansehen.">
 <meta property="og:title" content="Bürgerbeteiligung für Gemeinden, Automatisierung für KMU">
@@ -1006,7 +1006,7 @@
     <div class="st-kontakt-text r">
       <span class="s-label" data-i18n="s.kontakt.label">Kontakt</span>
       <h2 data-i18n="s.ende.titel">Sprechen wir über Ihr Vorhaben.</h2>
-      <p data-i18n="s.ende.text">Schreiben Sie uns per E-Mail oder über das Kontaktformular. Sie erhalten in der Regel innert 1 Werktag eine Antwort. Gespräche per Video oder Telefon nach Vereinbarung.</p>
+      <p data-i18n="s.ende.text">Schreiben Sie uns per E-Mail oder über das Kontaktformular. Sie erhalten eine Antwort per E-Mail. Gespräche per Video oder Telefon nach Vereinbarung.</p>
       <div class="held-knoepfe">
         <a href="mailto:info@meyssens.ch?subject=Gespr%C3%A4ch%20vereinbaren" class="btn-p"><span data-i18n="s.gespraech">Gespräch vereinbaren</span> <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         <a href="/unternehmen/#kontakt" class="btn-s"><span data-i18n="s.formular">Kontaktformular</span> <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
@@ -1016,7 +1016,7 @@
       <h3 data-i18n="s.kontakt.karte">So erreichen Sie uns</h3>
       <ul class="st-kontakt-liste">
         <li><span class="st-ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span><a href="mailto:info@meyssens.ch">info@meyssens.ch</a></li>
-        <li><span class="st-ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span data-i18n="s.kontakt.antwort">Antwort in der Regel innert 1 Werktag</span></li>
+        <li><span class="st-ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span data-i18n="s.kontakt.antwort">Antwort per E-Mail</span></li>
         <li><span class="st-ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><span data-i18n="s.kontakt.sitz">Schweizer Unternehmen mit Sitz in Gelterkinden</span></li>
       </ul>
     </div>
@@ -1127,7 +1127,7 @@ document.addEventListener('keydown', function(e){
     if(!warten){
       warten = [];
       var s = document.createElement('script');
-      s.src = '/assets/start-sprachen.js?v=53f19407fe';
+      s.src = '/assets/start-sprachen.js?v=fe387d6cee';
       s.onload = function(){ warten.forEach(function(f){ f(); }); };
       s.onerror = fertigGeladen;
       document.head.appendChild(s);

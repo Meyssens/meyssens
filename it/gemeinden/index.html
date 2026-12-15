@@ -5,7 +5,7 @@
 <script>/* Sprachseiten (sprachseiten.py) */window.MS_SPRACHEN={"de": "/gemeinden/", "fr": "/fr/gemeinden/", "it": "/it/gemeinden/", "en": "/en/gemeinden/"};(function(){var c="it",m=window.MS_SPRACHEN;try{var l=localStorage.getItem("meyssens_lang");if(c==="de"&&l&&l!=="de"&&m[l]){location.replace(m[l]+location.search+location.hash);return}if(c!=="de")localStorage.setItem("meyssens_lang",c)}catch(e){}document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest(".lang-btn");if(!b)return;var z=b.getAttribute("data-lang");if(!m[z])return;e.preventDefault();e.stopImmediatePropagation();try{localStorage.setItem("meyssens_lang",z)}catch(x){}if(z!==c){try{window.umami&&umami.track("sprache-wechseln",{sprache:z})}catch(x){}location.href=m[z]+location.hash}},true)})();</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<script>/* Gespeicherte Sprache FR/IT/EN: Inhalt bis zur Übersetzung verbergen (kein Layoutsprung) und Übersetzungen sofort vorladen */try{var l=localStorage.getItem('meyssens_lang');if(l==='fr'||l==='it'||l==='en'){document.documentElement.classList.add('sprache-laedt');var p=document.createElement('link');p.rel='preload';p.as='script';p.href='/assets/gemeinden-sprachen.js?v=6e90756315';document.head.appendChild(p)}}catch(e){}</script>
+<script>/* Gespeicherte Sprache FR/IT/EN: Inhalt bis zur Übersetzung verbergen (kein Layoutsprung) und Übersetzungen sofort vorladen */try{var l=localStorage.getItem('meyssens_lang');if(l==='fr'||l==='it'||l==='en'){document.documentElement.classList.add('sprache-laedt');var p=document.createElement('link');p.rel='preload';p.as='script';p.href='/assets/gemeinden-sprachen.js?v=804e420203';document.head.appendChild(p)}}catch(e){}</script>
 <title>Partecipazione digitale per i comuni | Meyssens</title>
 <meta name="keywords" content="digitale Bürgerbeteiligung Schweiz, Bürgerbeteiligungsplattform Gemeinde, Decidim, Online Bürgerbeteiligung, partizipatives Budget Gemeinde, digitale Partizipation Städte und Gemeinden">
 <meta name="description" content="Partecipazione digitale dei cittadini per i comuni in Svizzera: piattaforma basata su Decidim, prezzo annuale secondo il numero di abitanti.">
@@ -415,7 +415,7 @@
 <tr><th scope="row"><span data-i18n="gp.mehr">oltre 100'000 abitanti</span></th><td><span data-i18n="gp.anfrage">Richiesta per e-mail</span></td></tr>
 </tbody>
 </table>
-<p class="gp-text"><strong data-i18n="gp.enthalten">Compreso:</strong> <span data-i18n="gp.enth">indirizzo proprio (nome.mitwirken.meyssens.ch o dominio proprio); nome, colori, logo, testi; fasi, categorie, mappa; tedesco, francese, italiano, inglese; partecipanti e procedure illimitati; esportazione dei suoi dati in qualsiasi momento; supporto per e-mail entro un giorno lavorativo.</span></p>
+<p class="gp-text"><strong data-i18n="gp.enthalten">Compreso:</strong> <span data-i18n="gp.enth">indirizzo proprio (nome.mitwirken.meyssens.ch o dominio proprio); nome, colori, logo, testi; fasi, categorie, mappa; tedesco, francese, italiano, inglese; partecipanti e procedure illimitati; esportazione dei suoi dati in qualsiasi momento; supporto per e-mail.</span></p>
 <p class="gp-text"><span data-i18n="gp.abo">Abbonamento annuale con fattura annuale, disdicibile alla fine dell'anno di fatturazione in corso.</span></p>
 <p class="gp-text" data-i18n="gp.einr">Su richiesta «configurazione da parte nostra» per CHF 490: Configuriamo la piattaforma secondo le Sue indicazioni (una tantum).</p>
 <p class="start-marke start-sofort" data-i18n="gp.start1">Configurazione in autonomia: l'assistente La guida passo dopo passo, l'avvio avviene dopo la Sua approvazione. Nome, colori, logo, testi, fasi e categorie li sceglie Lei stesso nell'assistente.</p>
@@ -654,10 +654,10 @@ document.addEventListener('keydown', function(e){
 
 // --- Kontaktformular ohne Seitenwechsel absenden ---
 const FORM_MSG = {
-  de: {ok:"Vielen Dank! Sie erhalten in der Regel innert 1 Werktag eine Antwort per E-Mail. Gespräche per Video oder Telefon nach Vereinbarung.", err:"Das hat leider nicht geklappt. Bitte schreiben Sie uns direkt an info@meyssens.ch."},
-  fr: {ok:"Merci ! Vous recevrez une réponse par e-mail en règle générale dans un délai d'un jour ouvrable. Entretiens par vidéo ou téléphone, sur rendez-vous.", err:"Cela n'a malheureusement pas fonctionné. Écrivez-nous directement à info@meyssens.ch."},
-  it: {ok:"Grazie! Riceverete una risposta per e-mail di regola entro 1 giorno lavorativo. Colloqui in video o per telefono, su appuntamento.", err:"Purtroppo non ha funzionato. Scriveteci direttamente a info@meyssens.ch."},
-  en: {ok:"Thank you! You will receive a reply by e-mail usually within 1 working day. Video or phone calls by appointment.", err:"Sorry, that did not work. Please write to us directly at info@meyssens.ch."}
+  de: {ok:"Vielen Dank! Sie erhalten eine Antwort per E-Mail. Gespräche per Video oder Telefon nach Vereinbarung.", err:"Das hat leider nicht geklappt. Bitte schreiben Sie uns direkt an info@meyssens.ch."},
+  fr: {ok:"Merci ! Vous recevrez une réponse par e-mail. Entretiens par vidéo ou téléphone, sur rendez-vous.", err:"Cela n'a malheureusement pas fonctionné. Écrivez-nous directement à info@meyssens.ch."},
+  it: {ok:"Grazie! Riceverete una risposta per e-mail. Colloqui in video o per telefono, su appuntamento.", err:"Purtroppo non ha funzionato. Scriveteci direttamente a info@meyssens.ch."},
+  en: {ok:"Thank you! You will receive a reply by e-mail. Video or phone calls by appointment.", err:"Sorry, that did not work. Please write to us directly at info@meyssens.ch."}
 };
 // Alle Formulare der Seite (Kontakt und, auf Branchenseiten, je ein Formular pro Baustein);
 // ohne das Anfrageformular (data-anfrage), das assets/anfrage.js mit Prüfung und E-Mail-Rückfall sendet
@@ -693,7 +693,7 @@ document.querySelectorAll('form[action*="app.meyssens.ch/api/v1/kontakt"]:not([d
     if(!warten){
       warten = [];
       var s = document.createElement('script');
-      s.src = '/assets/gemeinden-sprachen.js?v=6e90756315';
+      s.src = '/assets/gemeinden-sprachen.js?v=804e420203';
       s.onload = function(){ warten.forEach(function(f){ f(); }); };
       s.onerror = fertigGeladen;
       document.head.appendChild(s);
@@ -709,6 +709,6 @@ document.querySelectorAll('form[action*="app.meyssens.ch/api/v1/kontakt"]:not([d
 })();
 </script>
 <script src="/assets/demos.js?v=764105c076" defer=""></script>
-<script src="/assets/anfrage.js?v=50c8d4b638" defer=""></script>
+<script src="/assets/anfrage.js?v=74a2de33db" defer=""></script>
 </body>
 </html>

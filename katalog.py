@@ -229,8 +229,7 @@ UEBERSETZT = {
                                                 "en": "unlimited participants and processes"},
     "Export Ihrer Daten jederzeit": {"fr": "export de vos données à tout moment", "it": "esportazione dei suoi dati in qualsiasi momento",
                                      "en": "export of your data at any time"},
-    "Support per Mail innert eines Werktags": {"fr": "support par e-mail dans un délai d'un jour ouvrable", "it": "supporto per e-mail entro un giorno lavorativo",
-                                               "en": "support by e-mail within one working day"},
+    "Support per Mail": {"fr": "support par e-mail", "it": "supporto per e-mail", "en": "support by e-mail"},
 }
 
 

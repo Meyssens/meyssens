@@ -5,7 +5,7 @@
 <script>/* Sprachseiten (sprachseiten.py) */window.MS_SPRACHEN={"de": "/", "fr": "/fr/", "it": "/it/", "en": "/en/"};(function(){var c="fr",m=window.MS_SPRACHEN;try{var l=localStorage.getItem("meyssens_lang");if(c==="de"&&l&&l!=="de"&&m[l]){location.replace(m[l]+location.search+location.hash);return}if(c!=="de")localStorage.setItem("meyssens_lang",c)}catch(e){}document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest(".lang-btn");if(!b)return;var z=b.getAttribute("data-lang");if(!m[z])return;e.preventDefault();e.stopImmediatePropagation();try{localStorage.setItem("meyssens_lang",z)}catch(x){}if(z!==c){try{window.umami&&umami.track("sprache-wechseln",{sprache:z})}catch(x){}location.href=m[z]+location.hash}},true)})();</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<script>/* Gespeicherte Sprache FR/IT/EN: Inhalt bis zur Übersetzung verbergen (kein Layoutsprung) und Übersetzungen sofort vorladen */try{var l=localStorage.getItem('meyssens_lang');if(l==='fr'||l==='it'||l==='en'){document.documentElement.classList.add('sprache-laedt');var p=document.createElement('link');p.rel='preload';p.as='script';p.href='/assets/start-sprachen.js?v=53f19407fe';document.head.appendChild(p)}}catch(e){}</script>
+<script>/* Gespeicherte Sprache FR/IT/EN: Inhalt bis zur Übersetzung verbergen (kein Layoutsprung) und Übersetzungen sofort vorladen */try{var l=localStorage.getItem('meyssens_lang');if(l==='fr'||l==='it'||l==='en'){document.documentElement.classList.add('sprache-laedt');var p=document.createElement('link');p.rel='preload';p.as='script';p.href='/assets/start-sprachen.js?v=fe387d6cee';document.head.appendChild(p)}}catch(e){}</script>
 <title>Solutions numériques pour communes et entreprises, Suisse</title>
 <meta name="description" content="Plateforme de participation pour les communes, automatisation des tâches répétitives pour les entreprises. D'un seul interlocuteur.">
 <meta property="og:title" content="Solutions numériques pour communes et entreprises, Suisse">
@@ -998,7 +998,7 @@
 <div class="st-kontakt-text r">
 <span class="s-label" data-i18n="s.kontakt.label">Contact</span>
 <h2 data-i18n="s.ende.titel">Parlons de votre projet.</h2>
-<p data-i18n="s.ende.text">Écrivez-nous par e-mail ou via le formulaire de contact. Vous recevrez une réponse en règle générale dans un délai d'un jour ouvrable. Entretiens par vidéo ou téléphone, sur rendez-vous.</p>
+<p data-i18n="s.ende.text">Écrivez-nous par e-mail ou via le formulaire de contact. Vous recevrez une réponse par e-mail. Entretiens par vidéo ou téléphone, sur rendez-vous.</p>
 <div class="held-knoepfe">
 <a href="mailto:info@meyssens.ch?subject=Gespr%C3%A4ch%20vereinbaren" class="btn-p"><span data-i18n="s.gespraech">Prendre rendez-vous</span> <svg width="14" height="14" viewbox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></a>
 <a href="/unternehmen/#kontakt" class="btn-s"><span data-i18n="s.formular">Formulaire de contact</span> <svg width="14" height="14" viewbox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></a>
@@ -1008,7 +1008,7 @@
 <h3 data-i18n="s.kontakt.karte">Comment nous joindre</h3>
 <ul class="st-kontakt-liste">
 <li><span class="st-ic" aria-hidden="true"><svg width="20" height="20" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M3 7l9 6 9-6"></path></svg></span><a href="mailto:info@meyssens.ch">info@meyssens.ch</a></li>
-<li><span class="st-ic" aria-hidden="true"><svg width="20" height="20" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg></span><span data-i18n="s.kontakt.antwort">Réponse en règle générale dans un délai d'un jour ouvrable</span></li>
+<li><span class="st-ic" aria-hidden="true"><svg width="20" height="20" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg></span><span data-i18n="s.kontakt.antwort">Réponse par e-mail</span></li>
 <li><span class="st-ic" aria-hidden="true"><svg width="20" height="20" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"></path><circle cx="12" cy="9.5" r="2.5"></circle></svg></span><span data-i18n="s.kontakt.sitz">Entreprise suisse dont le siège est à Gelterkinden</span></li>
 </ul>
 </div>
@@ -1114,7 +1114,7 @@ document.addEventListener('keydown', function(e){
     if(!warten){
       warten = [];
       var s = document.createElement('script');
-      s.src = '/assets/start-sprachen.js?v=53f19407fe';
+      s.src = '/assets/start-sprachen.js?v=fe387d6cee';
       s.onload = function(){ warten.forEach(function(f){ f(); }); };
       s.onerror = fertigGeladen;
       document.head.appendChild(s);

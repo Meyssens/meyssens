@@ -5,7 +5,7 @@
  "beschreibung": "Drei Stufen für Kleinbetriebe bis 20 Mitarbeitende: Post eingeordnet, Antworten, Offerten und Rechnungen als Entwurf. Bald verfügbar, jetzt vormerken.",
  "chip": "Bald verfügbar",
  "h1": "Büro komplett: Die Büroarbeit liegt vorbereitet bereit, Sie entscheiden.",
- "lead": "Drei Stufen für Kleinbetriebe bis 20 Mitarbeitende. Wir richten ein, Ihre Post wird eingeordnet, Antworten, Offerten und Rechnungen entstehen als Entwurf, und eine Tageszusammenfassung zeigt, was ansteht. Jede Mail an Dritte geht erst nach Ihrer Freigabe raus.",
+ "lead": "Drei Stufen für Kleinbetriebe bis 20 Mitarbeitende. Wir richten ein, Ihre Post wird eingeordnet, Antworten, Offerten und Rechnungen entstehen als Entwurf, und eine Tageszusammenfassung zeigt, was ansteht. Jede Mail an Dritte geht erst nach Ihrer Freigabe raus. Entlastung für Ihr Team, kein Ersatz.",
  "stufen": [
   {
    "id": "buero_start",
@@ -55,6 +55,7 @@
   "Telefon",
   "Zahlungen"
  ],
+ "ausschluss": "Für Arztpraxen, Anwaltskanzleien und Notariate bieten wir «Büro komplett» derzeit nicht an.",
  "heikel": "Heikle Daten wie Arztzeugnisse werden nur eingeordnet und nicht von der KI verarbeitet.",
  "ki": "Entwürfe entstehen mit KI-Unterstützung. Was Ihren Betrieb verlässt, prüfen und geben Sie frei.",
  "kapazitaet": "Wir nehmen im ersten Halbjahr höchstens drei Betriebe auf; danach führen wir eine Warteliste.",

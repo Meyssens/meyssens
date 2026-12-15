@@ -80,7 +80,7 @@ def inhalt(d, KT, anfrage, mwst):
         '  <div class="bu-bilder">\n%s\n  </div>\n</section>\n'
         '<section id="nicht" aria-labelledby="bu-nicht-titel">\n  <span class="bn-label">Grenzen</span>\n'
         '  <h2 id="bu-nicht-titel">Was nicht dazugehört</h2>\n  <ul class="bu-nicht">\n%s\n  </ul>\n'
-        '  <p class="bn-lead">%s</p>\n  <p class="bn-lead">%s</p>\n</section>\n'
+        '  <p class="bn-lead">%s</p>\n  <p class="bn-lead">%s</p>\n  <p class="bn-lead">%s</p>\n</section>\n'
         '<section id="kapazitaet" class="bn-flaeche" aria-labelledby="bu-kap-titel">\n  <span class="bn-label">Kapazität</span>\n'
         '  <h2 id="bu-kap-titel">Begrenzte Plätze</h2>\n  <p class="bn-lead">%s</p>\n  <p class="bn-lead">%s</p>\n'
         '  <p class="bn-klein">%s</p>\n</section>\n'
@@ -90,4 +90,4 @@ def inhalt(d, KT, anfrage, mwst):
         '    <p class="s-lead">Nennen Sie uns die Stufe und die Zahl Ihrer Mitarbeitenden. Wir antworten per E-Mail.</p>\n  </div>\n%s\n</section>\n'
         '<script src="/assets/anfrage.js" defer></script>\n<script src="/assets/ablaeufe.js" defer></script>'
         % (e(d["vormerken"]), "\n".join(karten), mwst, "\n".join(mockup(m) for m in d["mockups"]),
-           nicht, e(d["heikel"]), e(d["ki"]), e(d["kapazitaet"]), e(d["vormerken"]), e(d["firma"]), anfrage))
+           nicht, e(d["ausschluss"]), e(d["heikel"]), e(d["ki"]), e(d["kapazitaet"]), e(d["vormerken"]), e(d["firma"]), anfrage))

@@ -447,8 +447,8 @@ const I18N = {
     "s.v3.titel": "Protection des données selon le droit suisse", "s.v3.text": "Contrat de sous-traitance (AVV) dans chaque commande.",
     "s.v4.titel": "Prix transparents", "s.v4.text": "Prix mensuels publiés sur la page des prix, sans frais de mise en place. Communes : prix annuel selon le nombre d'habitants.",
     "s.v5.titel": "Résiliable chaque mois", "s.v5.text": "L'abonnement mensuel est résiliable pour la fin de la période payée, l'abonnement annuel pour la fin de l'année de facturation en cours. Pour les communes : abonnement annuel selon le nombre d'habitants, résiliable pour la fin de l'année de facturation en cours.",
-    "s.kontakt.label": "Contact", "s.kontakt.karte": "Comment nous joindre", "s.kontakt.antwort": "Réponse en règle générale dans un délai d'un jour ouvrable", "s.kontakt.sitz": "Entreprise suisse dont le siège est à Gelterkinden",
-    "s.formular": "Formulaire de contact", "s.ende.titel": "Parlons de votre projet.", "s.ende.text": "Écrivez-nous par e-mail ou via le formulaire de contact. Vous recevrez une réponse en règle générale dans un délai d'un jour ouvrable. Entretiens par vidéo ou téléphone, sur rendez-vous."
+    "s.kontakt.label": "Contact", "s.kontakt.karte": "Comment nous joindre", "s.kontakt.antwort": "Réponse par e-mail", "s.kontakt.sitz": "Entreprise suisse dont le siège est à Gelterkinden",
+    "s.formular": "Formulaire de contact", "s.ende.titel": "Parlons de votre projet.", "s.ende.text": "Écrivez-nous par e-mail ou via le formulaire de contact. Vous recevrez une réponse par e-mail. Entretiens par vidéo ou téléphone, sur rendez-vous."
   },
   it: {
     /* auto:kurz:start */
@@ -887,8 +887,8 @@ const I18N = {
     "s.v3.titel": "Protezione dei dati secondo il diritto svizzero", "s.v3.text": "Accordo sul trattamento dei dati (AVV) in ogni ordinazione.",
     "s.v4.titel": "Prezzi trasparenti", "s.v4.text": "Prezzi mensili pubblicati sulla pagina dei prezzi, senza costi di configurazione. Comuni: prezzo annuale secondo il numero di abitanti.",
     "s.v5.titel": "Disdicibile ogni mese", "s.v5.text": "L'abbonamento mensile è disdicibile alla fine del periodo pagato, quello annuale alla fine dell'anno di fatturazione in corso. Per i comuni: abbonamento annuale secondo il numero di abitanti, disdicibile alla fine dell'anno di fatturazione in corso.",
-    "s.kontakt.label": "Contatto", "s.kontakt.karte": "Come raggiungerci", "s.kontakt.antwort": "Risposta di regola entro 1 giorno lavorativo", "s.kontakt.sitz": "Azienda svizzera con sede a Gelterkinden",
-    "s.formular": "Modulo di contatto", "s.ende.titel": "Parliamo del vostro progetto.", "s.ende.text": "Scriveteci per e-mail o tramite il modulo di contatto. Riceverete una risposta di regola entro 1 giorno lavorativo. Colloqui in video o per telefono, su appuntamento."
+    "s.kontakt.label": "Contatto", "s.kontakt.karte": "Come raggiungerci", "s.kontakt.antwort": "Risposta per e-mail", "s.kontakt.sitz": "Azienda svizzera con sede a Gelterkinden",
+    "s.formular": "Modulo di contatto", "s.ende.titel": "Parliamo del vostro progetto.", "s.ende.text": "Scriveteci per e-mail o tramite il modulo di contatto. Riceverete una risposta per e-mail. Colloqui in video o per telefono, su appuntamento."
   },
   en: {
     /* auto:kurz:start */
@@ -1327,8 +1327,8 @@ const I18N = {
     "s.v3.titel": "Data protection under Swiss law", "s.v3.text": "Data processing agreement (AVV) in every order.",
     "s.v4.titel": "Transparent prices", "s.v4.text": "Monthly prices published on the prices page, no setup fee. Municipalities: annual price by population.",
     "s.v5.titel": "Cancellable monthly", "s.v5.text": "The monthly subscription can be cancelled at the end of the paid period, the annual subscription at the end of the current billing year. For municipalities: annual subscription by population, cancellable at the end of the current billing year.",
-    "s.kontakt.label": "Contact", "s.kontakt.karte": "How to reach us", "s.kontakt.antwort": "Reply usually within 1 working day", "s.kontakt.sitz": "Swiss company based in Gelterkinden",
-    "s.formular": "Contact form", "s.ende.titel": "Let's talk about your project.", "s.ende.text": "Write to us by e-mail or through the contact form. You will receive a reply usually within 1 working day. Video or phone calls by appointment."
+    "s.kontakt.label": "Contact", "s.kontakt.karte": "How to reach us", "s.kontakt.antwort": "Reply by e-mail", "s.kontakt.sitz": "Swiss company based in Gelterkinden",
+    "s.formular": "Contact form", "s.ende.titel": "Let's talk about your project.", "s.ende.text": "Write to us by e-mail or through the contact form. You will receive a reply by e-mail. Video or phone calls by appointment."
   }
 };
 
