@@ -1,0 +1,20 @@
+/* Seite /buero/ «Büro komplett»: Stufenkarten und Bildschirm-Beispiele (Komponenten aus branche.css und branche-tief.css) */
+.bu section{padding-left:max(16px,calc((100% - 1160px)/2));padding-right:max(16px,calc((100% - 1160px)/2))}
+.bn .bu-raster{display:grid;gap:1rem;grid-template-columns:1fr;margin-top:1.25rem}
+@media (min-width:900px){.bn .bu-raster{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.bn .bu-stufe{display:flex;flex-direction:column;gap:.5rem;border:1px solid var(--bn-rand);border-radius:var(--r-xl);padding:1.5rem;background:#fff;box-shadow:var(--shadow-sm)}
+.bn .bu-stufe h3{font-size:clamp(1.2rem,2.2vw,1.45rem);margin:0;color:var(--ink)}
+.bn .bu-marke{margin:0}
+.bn .bu-preis{margin:0;color:var(--ink2)}
+.bn .bu-preis strong{color:var(--ink);font-size:1.15rem}
+.bn .bu-fuer{margin:0 0 .4rem;font-size:.9rem;color:var(--ink3)}
+.bn .bu-teil{margin:.6rem 0 .1rem;font-size:.78rem;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--ink3)}
+.bn .bu-frei{margin:0;padding-left:1.2rem;color:var(--ink2);line-height:1.5}
+.bn .bu-stufe .bn-aktion{margin-top:auto;padding-top:.8rem}
+.bn .bu-bilder{display:grid;gap:1.25rem;grid-template-columns:1fr}
+@media (min-width:860px){.bn .bu-bilder{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.bn .bu-bild{background:#fff;box-shadow:var(--shadow-sm)}
+.bn .bu-leiste{display:flex;gap:6px;margin:-.25rem 0 .75rem}
+.bn .bu-leiste i{width:10px;height:10px;border-radius:50%;background:var(--bn-rand)}
+.bn .bu-text{margin-top:.8rem;font-size:.92rem;color:var(--ink2);line-height:1.5}
+.bn .bu-nicht{margin:0 0 1rem;padding-left:1.2rem;color:var(--ink2);line-height:1.7;max-width:44rem}

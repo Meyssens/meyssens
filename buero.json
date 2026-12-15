@@ -1,0 +1,168 @@
+{
+ "_hinweis": "Seite /buero/ «Büro komplett» (Entscheid Lionel E-164, Auftrag AN_zus_buero_komplett.md). Preise und Grenzen aus katalog.json (buero_start, buero_plus, buero_komplett; Status bald, sichtbar nur_branchenseite). Nur Deutsch. noindex, nicht in Sitemap und llms.txt, nirgends verlinkt, bis Lionel entscheidet. Keine Einsparzahlen, keine Ersatz-Versprechen, keine Zeitversprechen.",
+ "pfad": "/buero/",
+ "titel": "Büro komplett: vorbereitet, Sie geben frei | Meyssens",
+ "beschreibung": "Drei Stufen für Kleinbetriebe bis 20 Mitarbeitende: Post eingeordnet, Antworten, Offerten und Rechnungen als Entwurf. Bald verfügbar, jetzt vormerken.",
+ "chip": "Bald verfügbar",
+ "h1": "Büro komplett: Die Büroarbeit liegt vorbereitet bereit, Sie entscheiden.",
+ "lead": "Drei Stufen für Kleinbetriebe bis 20 Mitarbeitende. Wir richten ein, Ihre Post wird eingeordnet, Antworten, Offerten und Rechnungen entstehen als Entwurf, und eine Tageszusammenfassung zeigt, was ansteht. Jede Mail an Dritte geht erst nach Ihrer Freigabe raus.",
+ "stufen": [
+  {
+   "id": "buero_start",
+   "name": "Büro Start",
+   "vorbereitet": [
+    "Einrichtung durch uns",
+    "Ein Paket für Ihre Branche, zum Beispiel «Kanzlei» für Treuhandbüros",
+    "Mail-Assistent: Post einordnen und Antworten als Entwurf",
+    "Mahnwesen, Unterlagen einfordern und Offerten nachfassen"
+   ],
+   "freigabe": [
+    "Jede Antwort, Mahnung und Anfrage an Kundschaft, Lieferanten oder Behörden"
+   ]
+  },
+  {
+   "id": "buero_plus",
+   "name": "Büro Plus",
+   "vorbereitet": [
+    "Alles aus Büro Start",
+    "Eigenes Postfach für Ihren Betrieb, zum Beispiel als Weiterleitung von info@",
+    "Tageszusammenfassung: Neues, Entwürfe und Fristen",
+    "Offerten aus Anfrage und Vorlage, QR-Rechnungen für Ihre Kundschaft, beides als Entwurf"
+   ],
+   "freigabe": [
+    "Jede Mail an Dritte",
+    "Jede Offerte und jede Rechnung vor dem Versand"
+   ]
+  },
+  {
+   "id": "buero_komplett",
+   "name": "Büro komplett",
+   "vorbereitet": [
+    "Alles aus Büro Plus",
+    "Ablage mit Suche für Anhänge aus dem Postfach",
+    "Terminvorschläge als Entwurf, auch als Kalenderdatei",
+    "Nachweismappe und Monatsbericht"
+   ],
+   "freigabe": [
+    "Jede Mail an Dritte, jede Offerte, Rechnung und jeder Terminvorschlag"
+   ]
+  }
+ ],
+ "nicht": [
+  "Buchhaltung und MWST",
+  "Lohn",
+  "Rechts- und Steuerberatung",
+  "Telefon",
+  "Zahlungen"
+ ],
+ "heikel": "Heikle Daten wie Arztzeugnisse werden nur eingeordnet und nicht von der KI verarbeitet.",
+ "ki": "Entwürfe entstehen mit KI-Unterstützung. Was Ihren Betrieb verlässt, prüfen und geben Sie frei.",
+ "kapazitaet": "Wir nehmen im ersten Halbjahr höchstens drei Betriebe auf; danach führen wir eine Warteliste.",
+ "vormerken": "Bestellen lässt sich noch nichts. Mit «Bald verfügbar: vormerken» senden Sie uns eine Anfrage; das Thema ist vorausgefüllt.",
+ "firma": "Meyssens ist ein Schweizer Unternehmen mit Sitz in Gelterkinden.",
+ "mockups": [
+  {
+   "titel": "Tageszusammenfassung · Dienstag",
+   "text": "Eine Mail pro Tag: was neu ist, was auf Ihre Freigabe wartet und welche Frist naht.",
+   "zeilen": [
+    [
+     "3 neue Anfragen, eingeordnet",
+     "ok",
+     "Eingeordnet"
+    ],
+    [
+     "2 Antwortentwürfe",
+     "entwurf",
+     "Warten auf Freigabe"
+    ],
+    [
+     "MWST-Abrechnung Q4",
+     "frist",
+     "Frist in 14 Tagen"
+    ],
+    [
+     "Arztzeugnis eingegangen",
+     "offen",
+     "Nur eingeordnet"
+    ]
+   ],
+   "fuss": "Muster Haustechnik GmbH, erfundene Daten"
+  },
+  {
+   "titel": "Posteingang · info@",
+   "text": "Jede Mail wird eingeordnet; wo eine Antwort nötig ist, liegt ein Entwurf bereit.",
+   "zeilen": [
+    [
+     "Anfrage Badumbau · R. Beispiel",
+     "entwurf",
+     "Antwortentwurf bereit"
+    ],
+    [
+     "Rechnung Lieferant Muster AG",
+     "ok",
+     "Abgelegt"
+    ],
+    [
+     "Terminwunsch Heizungsservice",
+     "frist",
+     "Terminvorschlag"
+    ],
+    [
+     "Arztzeugnis Mitarbeiter",
+     "offen",
+     "Personal, nicht an die KI"
+    ]
+   ],
+   "fuss": "Versand erst nach Ihrer Freigabe"
+  },
+  {
+   "titel": "Offerte aus Anfrage · Badumbau Familie Beispiel",
+   "text": "Aus Anfrage und Ihrer Vorlage entsteht ein Offertentwurf; was unklar ist, ist markiert.",
+   "zeilen": [
+    [
+     "Position 1 · Demontage",
+     "ok",
+     "Aus Vorlage"
+    ],
+    [
+     "Position 2 · Apparate",
+     "ok",
+     "Aus Vorlage"
+    ],
+    [
+     "Position 3 · Montage",
+     "offen",
+     "Menge prüfen"
+    ],
+    [
+     "Offerte an Familie Beispiel",
+     "entwurf",
+     "Entwurf, wartet auf Freigabe"
+    ]
+   ],
+   "fuss": "Erfundene Daten"
+  },
+  {
+   "titel": "QR-Rechnung · Muster AG",
+   "text": "Die Rechnung mit QR-Zahlteil liegt als Entwurf bereit, Sie prüfen und geben sie frei.",
+   "zeilen": [
+    [
+     "Heizungsservice März",
+     "ok",
+     "Aus Rapport"
+    ],
+    [
+     "QR-Zahlteil",
+     "ok",
+     "Erstellt"
+    ],
+    [
+     "Versand an Muster AG",
+     "entwurf",
+     "Entwurf, wartet auf Freigabe"
+    ]
+   ],
+   "fuss": "Erfundene Daten"
+  }
+ ]
+}

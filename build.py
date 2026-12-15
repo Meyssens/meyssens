@@ -2334,6 +2334,20 @@ BRIEF_SEITEN = [
 ]
 
 
+def buero_seite(gemeinsam, vorlage_seite):
+    # «Büro komplett» (Entscheid Lionel E-164): buero.py, buero.json; noindex, nicht in Sitemap/llms.txt, nirgends verlinkt
+    import buero as BU
+    d = BU.lade(ROOT)
+    kopf, seitenld = seitenkopf((START, ("Büro komplett", d["pfad"])), d["titel"])
+    werte = dict(gemeinsam, **kopf, **{
+        "titel": html.escape(d["titel"]), "beschreibung": html.escape(d["beschreibung"]), "url": DOMAIN + d["pfad"],
+        "seo_kopf": '<meta name="robots" content="noindex, follow">\n' + seo_kopf(DOMAIN + d["pfad"]), "chip": html.escape(d["chip"]),
+        "h1": html.escape(d["h1"]), "lead": html.escape(d["lead"]),
+        "inhalt": BU.inhalt(d, KT, anfrage_formular("Büro komplett", "Betrieb", False), html.escape(KT.MWST + " " + KT.MWST_KLAUSEL)),
+        "ld": ld(*seitenld)})
+    schreibe(d["pfad"].strip("/") + "/index.html", fuelle(vorlage_seite, werte))
+
+
 def brief_zielseiten(gemeinsam, vorlage_seite, ablaeufe, bekannte_seiten):
     for b in BRIEF_SEITEN:
         x = ablaeufe["branchen"][b["branche"]]
@@ -4236,6 +4250,7 @@ def main():
         werkzeug_seite(w, inhalt, w["skripte"], gemeinsam, bekannte_seiten)
     werkzeug_uebersicht(gemeinsam)
     brief_zielseiten(gemeinsam, vorlage_seite, ablaeufe, bekannte_seiten)
+    buero_seite(gemeinsam, vorlage_seite)
 
     # 404-Seite (GitHub Pages liefert /404.html mit Status 404 aus): nicht indexieren, nicht in der Sitemap
     werte = dict(gemeinsam, **{
