@@ -643,10 +643,10 @@
     },
     "schritte": [
      {
-      "de": "Aus Ihren Rapporten: Schlechtwettertage, Kurzarbeit und Samstagsarbeit",
-      "fr": "À partir de vos rapports : jours d'intempéries, réduction de l'horaire de travail et travail du samedi",
-      "it": "Dai suoi rapporti: giorni di intemperie, lavoro ridotto e lavoro del sabato",
-      "en": "From your time sheets: bad-weather days, short-time work and Saturday work"
+      "de": "Aus Ihren Rapporten: Schlechtwettertage und Kurzarbeit",
+      "fr": "À partir de vos rapports : jours d'intempéries et réduction de l'horaire de travail",
+      "it": "Dai suoi rapporti: giorni di intemperie e lavoro ridotto",
+      "en": "From your time sheets: bad-weather days and short-time work"
      },
      {
       "de": "Meldung als Formular-Entwurf, auch der Arbeitszeitkalender",
@@ -694,21 +694,6 @@
         "fr": "Annonce jusqu'au 05.03.",
         "it": "Notifica entro il 05.03.",
         "en": "Report by 5 Mar"
-       }
-      },
-      {
-       "text": {
-        "de": "Samstagsarbeit Baustelle Sonnhalde",
-        "fr": "Travail du samedi chantier Sonnhalde",
-        "it": "Lavoro del sabato cantiere Sonnhalde",
-        "en": "Saturday work Sonnhalde site"
-       },
-       "status": "entwurf",
-       "wert": {
-        "de": "Entwurf, wartet auf Freigabe",
-        "fr": "Brouillon, attend votre validation",
-        "it": "Bozza, in attesa di approvazione",
-        "en": "Draft, waiting for approval"
        }
       },
       {

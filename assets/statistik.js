@@ -28,6 +28,22 @@
       if (++versuche < 40) setTimeout(nochmals, 250); else warten = [];
     })();
   }
+  // Beim Verlassen der Seite startet umami.track() die Anfrage zu spät (Seite schon weg). Darum dort direkt mit keepalive
+  // senden, mit denselben Angaben wie Umami und denselben Sperren (umami.disabled, Do Not Track, data-domains).
+  function sofort(name, daten) {
+    try {
+      var s = document.querySelector("script[data-website-id]");
+      if (!s || localStorage.getItem("umami.disabled")) return;
+      if (s.getAttribute("data-do-not-track") === "true" && (navigator.doNotTrack === "1" || window.doNotTrack === "1")) return;
+      var dom = (s.getAttribute("data-domains") || "").split(",").map(function (d) { return d.trim(); }).filter(Boolean);
+      if (dom.length && dom.indexOf(location.hostname) < 0) return;
+      fetch(new URL("/api/send", s.src).href, { method: "POST", keepalive: true, credentials: "omit",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ type: "event", payload: { website: s.getAttribute("data-website-id"), hostname: location.hostname,
+          language: navigator.language, screen: screen.width + "x" + screen.height, title: document.title,
+          url: location.pathname + location.search, referrer: document.referrer, name: name, data: daten } }) });
+    } catch (e) { /* Statistik darf die Seite nie stören */ }
+  }
   function text(el) { return (el.textContent || "").replace(/\s+/g, " ").trim(); }
 
   var PAKETE = { "/mahnwesen/": "mahnwesen", "/anfragen/": "anfragen", "/garage/": "wartung", "/wartung-service/": "wartung", "/unterlagen-einfordern/": "unterlagen", "/offerten-nachfassen/": "offerten" };
@@ -189,7 +205,7 @@
       }
     }, true);
     window.addEventListener("pagehide", function () {
-      if (begonnen && !bestellt && einmal(schritte, "abbruch")) melde("konfigurator-abbruch", { schritt: jetzt.schritt, ansicht: jetzt.ansicht });
+      if (begonnen && !bestellt && einmal(schritte, "abbruch")) sofort("konfigurator-abbruch", { schritt: jetzt.schritt, ansicht: jetzt.ansicht });
     });
   }
 
