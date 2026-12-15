@@ -66,5 +66,41 @@
    "it": "Presto disponibile · nel pacchetto edilizia <strong>%(p1)s</strong> al mese, con solleciti <strong>%(p2)s</strong> al mese",
    "en": "Available soon · in the construction package <strong>%(p1)s</strong> per month, with dunning <strong>%(p2)s</strong> per month"
   }
+ },
+ "freigabe": {
+  "name": {
+   "de": "Freigabe per Link",
+   "fr": "Validation par lien",
+   "it": "Approvazione tramite link",
+   "en": "Approval by link"
+  },
+  "ohne_preis": true
+ },
+ "abmahnung": {
+  "name": {
+   "de": "Abmahnung und Anzeige (Vorlage)",
+   "fr": "Avis et mise en garde (modèle)",
+   "it": "Avviso e diffida (modello)",
+   "en": "Notice and warning (template)"
+  },
+  "ohne_preis": true
+ },
+ "garten_nachweis": {
+  "name": {
+   "de": "Garten-Nachweis",
+   "fr": "Preuves jardin",
+   "it": "Prove giardino",
+   "en": "Garden records"
+  },
+  "ohne_preis": true
+ },
+ "kanzlei_plus": {
+  "name": {
+   "de": "Kanzlei Plus, Zusatz zur Kanzlei",
+   "fr": "Kanzlei Plus, complément à Kanzlei",
+   "it": "Kanzlei Plus, complemento a Kanzlei",
+   "en": "Kanzlei Plus, add-on to Kanzlei"
+  },
+  "ohne_preis": true
  }
 }

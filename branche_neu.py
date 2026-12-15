@@ -233,8 +233,9 @@ def modul_abschnitt(t, n, mods, allg, slug):
         a, key = m["ablauf"], "bm.a%d" % i
         if len(a["schritte"]) != 4:
             raise SystemExit("%s: Modul %s braucht genau 4 Schritte" % (DATEI, m["modul"]))
-        preis = {"p%d" % j: chf_rappen(s["preis_monat_rappen"]) for j, s in enumerate(md["staffeln"], 1)}
-        if not md.get("bald", True):
+        # Bausteine ohne Staffeln (E-172): Preise sind nur Vorschläge und erscheinen nirgends, darum keine Preiszeile
+        preis = {"p%d" % j: chf_rappen(s["preis_monat_rappen"]) for j, s in enumerate(md.get("staffeln", []), 1)}
+        if not md.get("bald", True) and md.get("staffeln"):
             # Modul ist inzwischen bestellbar: Preiszeile wie die übrigen Pakete, Knopf zum Konfigurator
             md = dict(md, preis=allg["b.preiszeile"], bestellbar=True)
             preis = {"monat": preis["p1"]}
@@ -247,7 +248,7 @@ def modul_abschnitt(t, n, mods, allg, slug):
             '        <h3 class="bn-angebot-name" data-i18n="%s.t">%s</h3>\n'
             '        <p class="tb-nutzen"><strong data-i18n="b.m.nutzen">%s</strong> <span data-i18n="%s.n">%s</span></p>\n'
             '        <ol class="tb-schritte">\n%s\n        </ol>\n%s'
-            '        <p class="tb-preis" data-i18n-html="%s.preis">%s</p>\n'
+            '%s'
             '        <p class="bn-aktion">%s</p>\n'
             '      </div>\n%s\n'
             '    </article>'
@@ -255,7 +256,9 @@ def modul_abschnitt(t, n, mods, allg, slug):
                          '<span class="bn-marke tb-marke-bald" data-i18n="b.m.label">%s</span>' % t.setze("b.m.label", allg["b.m.label"])),
                key, t.setze(key + ".name", md["name"]),
                key, t.setze(key + ".t", a["titel"]), t.setze("b.m.nutzen", allg["b.m.nutzen"]), key, t.setze(key + ".n", a["nutzen"]),
-               schritte, hinweis, key, t.setze(key + ".preis", md["preis"], roh=True, fmt=preis),
+               schritte, hinweis,
+               ('        <p class="tb-preis" data-i18n-html="%s.preis">%s</p>\n' % (key, t.setze(key + ".preis", md["preis"], roh=True, fmt=preis))
+                if md.get("preis") else ""),
                ('<a href="/konfigurator/?branche=%s" class="btn-s" data-i18n="b.zusammenstellen">%s</a>' % (slug, t.setze("b.zusammenstellen", allg["b.zusammenstellen"]))
                 if md.get("bestellbar") else
                 '<a href="#anfrage" class="btn-s" data-anfrage-thema data-vormerken="%s" data-i18n="b.vormerken">%s</a>' % (m["modul"], t.setze("b.vormerken", allg["b.vormerken"]))),

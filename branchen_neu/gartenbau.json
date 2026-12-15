@@ -487,5 +487,118 @@
    "it": "Chatbot per il sito",
    "en": "Website chatbot"
   }
- }
+ },
+ "module": [
+  {
+   "modul": "garten_nachweis",
+   "ablauf": {
+    "id": "garten-nachweis",
+    "titel": {
+     "de": "Garten-Nachweis",
+     "fr": "Preuves jardin",
+     "it": "Prove giardino",
+     "en": "Garden records"
+    },
+    "nutzen": {
+     "de": "Vor dem Einsatz von Pflanzenschutzmitteln ist geprüft, ob er am Ort erlaubt ist, und die Abnahme ist mit Pflegeanleitung festgehalten.",
+     "fr": "Avant d'utiliser des produits phytosanitaires, vous vérifiez si c'est permis à cet endroit, et la réception est consignée avec les instructions d'entretien.",
+     "it": "Prima di usare prodotti fitosanitari si verifica se è consentito sul posto, e il collaudo è registrato con le istruzioni di cura.",
+     "en": "Before using plant protection products you check whether it is allowed at that location, and the handover is recorded with care instructions."
+    },
+    "schritte": [
+     {
+      "de": "Vor dem Einsatz: Checkliste «darf ich hier?» je Ort, mit Fundstelle",
+      "fr": "Avant l'utilisation : liste de contrôle « est-ce permis ici ? » par lieu, avec base légale",
+      "it": "Prima dell'uso: lista di controllo «è consentito qui?» per luogo, con base legale",
+      "en": "Before use: checklist “am I allowed here?” per location, with legal reference"
+     },
+     {
+      "de": "Anwendungsprotokoll per Link vom Telefon aus, Fachbewilligungen der Mitarbeitenden in der Übersicht",
+      "fr": "Journal d'application par lien depuis le téléphone, permis des collaborateurs en un coup d'œil",
+      "it": "Registro d'applicazione tramite link dal telefono, autorizzazioni dei collaboratori in sintesi",
+      "en": "Application log by link from the phone, staff permits at a glance"
+     },
+     {
+      "de": "Abnahme mit Fotos und Pflegeanleitung, die Rügefrist steht im Kalender",
+      "fr": "Réception avec photos et instructions d'entretien, le délai d'avis des défauts est dans l'agenda",
+      "it": "Collaudo con foto e istruzioni di cura, il termine di notifica dei difetti è in agenda",
+      "en": "Handover with photos and care instructions; the notice period for defects is in the calendar"
+     },
+     {
+      "de": "Pflanzliste geprüft gegen die verbotenen invasiven Pflanzen",
+      "fr": "Liste des plantes vérifiée par rapport aux plantes envahissantes interdites",
+      "it": "Lista delle piante verificata rispetto alle piante invasive vietate",
+      "en": "Plant list checked against the banned invasive plants"
+     }
+    ],
+    "hinweis": {
+     "de": "Verdeckte Mängel eines unbeweglichen Werks: Anzeige innert 60 Tagen nach Entdeckung (Art. 370 Abs. 4 OR). Invasive gebietsfremde Pflanzen: Umgang und Inverkehrbringen nach Art. 15 Abs. 2 und 3 FrSV, Anhang 2.1 und 2.2. Hilfsmittel; massgebend sind Gesetz und Vertrag. Keine Rechtsberatung.",
+     "fr": "Défauts cachés d'un ouvrage immobilier : avis dans les 60 jours après leur découverte (art. 370, al. 4, CO). Plantes exotiques envahissantes : utilisation et mise en circulation selon l'art. 15, al. 2 et 3, ODE, annexes 2.1 et 2.2. Outil d'aide ; la loi et le contrat font foi. Pas de conseil juridique.",
+     "it": "Difetti occulti di un'opera immobiliare: avviso entro 60 giorni dalla scoperta (art. 370 cpv. 4 CO). Piante esotiche invasive: utilizzazione e immissione in commercio secondo l'art. 15 cpv. 2 e 3 OEDA, allegati 2.1 e 2.2. Strumento di supporto; fanno stato la legge e il contratto. Nessuna consulenza legale.",
+     "en": "Hidden defects in immovable work: notice within 60 days of discovery (Art. 370 para. 4 CO). Invasive alien plants: handling and placing on the market under Art. 15 paras. 2 and 3 of the Release Ordinance, Annexes 2.1 and 2.2. An aid only; the law and the contract are authoritative. No legal advice."
+    },
+    "mockup": {
+     "titel": {
+      "de": "Garten-Nachweis · Beispiel Gartenbau GmbH",
+      "fr": "Preuves jardin · Beispiel Gartenbau GmbH",
+      "it": "Prove giardino · Beispiel Gartenbau GmbH",
+      "en": "Garden records · Beispiel Gartenbau GmbH"
+     },
+     "zeilen": [
+      {
+       "text": {
+        "de": "Ort-Prüfung Garten Muster",
+        "fr": "Contrôle du lieu jardin Muster",
+        "it": "Verifica del luogo giardino Muster",
+        "en": "Location check Muster garden"
+       },
+       "status": "ok",
+       "wert": {
+        "de": "Erledigt 14.04.",
+        "fr": "Fait le 14.04.",
+        "it": "Fatto il 14.04.",
+        "en": "Done 14 Apr"
+       }
+      },
+      {
+       "text": {
+        "de": "Pflanzliste Neubau Sonnhalde",
+        "fr": "Liste des plantes nouvelle construction Sonnhalde",
+        "it": "Lista piante nuova costruzione Sonnhalde",
+        "en": "Plant list new build Sonnhalde"
+       },
+       "status": "entwurf",
+       "wert": {
+        "de": "1 Pflanze auf der Verbotsliste",
+        "fr": "1 plante sur la liste d'interdiction",
+        "it": "1 pianta nella lista dei divieti",
+        "en": "1 plant on the banned list"
+       }
+      },
+      {
+       "text": {
+        "de": "Abnahme Garten Muster · 20.04.",
+        "fr": "Réception jardin Muster · 20.04.",
+        "it": "Collaudo giardino Muster · 20.04.",
+        "en": "Handover Muster garden · 20 Apr"
+       },
+       "status": "frist",
+       "wert": {
+        "de": "Rügefrist im Kalender",
+        "fr": "Délai d'avis dans l'agenda",
+        "it": "Termine di notifica in agenda",
+        "en": "Notice period in calendar"
+       }
+      }
+     ],
+     "fuss": {
+      "de": "Pflegeanleitung und Fotos beim Auftrag",
+      "fr": "Instructions d'entretien et photos avec le mandat",
+      "it": "Istruzioni di cura e foto con l'incarico",
+      "en": "Care instructions and photos with the job"
+     }
+    }
+   }
+  }
+ ]
 }

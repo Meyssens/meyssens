@@ -1076,5 +1076,118 @@
     "en": "https://www.fedlex.admin.ch/eli/cc/27/317_321_377/en"
    }
   }
+ ],
+ "module": [
+  {
+   "modul": "kanzlei_plus",
+   "ablauf": {
+    "id": "kanzlei-plus",
+    "titel": {
+     "de": "Kanzlei Plus",
+     "fr": "Kanzlei Plus",
+     "it": "Kanzlei Plus",
+     "en": "Kanzlei Plus"
+    },
+    "nutzen": {
+     "de": "Zusatz zur Kanzlei: Meldungen neuer Mitarbeitender, Einsprachefristen und die Revisionsstelle Ihrer Mandanten mit Frist im Blick.",
+     "fr": "Complément à Kanzlei : annonces de nouveaux collaborateurs, délais de réclamation et organe de révision de vos mandants, avec leurs délais.",
+     "it": "Complemento a Kanzlei: notifiche di nuovi collaboratori, termini di reclamo e ufficio di revisione dei Suoi mandanti, con le scadenze.",
+     "en": "Add-on to Kanzlei: reports of new employees, objection deadlines and your clients' auditors, with their deadlines in view."
+    },
+    "schritte": [
+     {
+      "de": "Meldung neuer Mitarbeitender mit Frist: Ihr Mandant meldet per Link, ohne KI",
+      "fr": "Annonce de nouveaux collaborateurs avec délai : votre mandant annonce par lien, sans IA",
+      "it": "Notifica di nuovi collaboratori con scadenza: il Suo mandante notifica tramite link, senza IA",
+      "en": "Reporting new employees with a deadline: your client reports by link, without AI"
+     },
+     {
+      "de": "Veranlagung erfasst, die Einsprachefrist steht im Kalender",
+      "fr": "Taxation saisie, le délai de réclamation est dans l'agenda",
+      "it": "Tassazione registrata, il termine di reclamo è in agenda",
+      "en": "Assessment entered, and the objection deadline is in the calendar"
+     },
+     {
+      "de": "Revisionsstelle und Verzicht auf die eingeschränkte Revision je Mandat im Blick",
+      "fr": "Organe de révision et renonciation au contrôle restreint suivis par mandat",
+      "it": "Ufficio di revisione e rinuncia alla revisione limitata seguiti per mandato",
+      "en": "Auditor and opting out of the limited audit tracked per client"
+     },
+     {
+      "de": "Ausweise, Kurse und Bewilligungen mit Ablaufdatum, nur Datum und Art",
+      "fr": "Attestations, cours et autorisations avec date d'échéance, uniquement date et type",
+      "it": "Attestati, corsi e permessi con data di scadenza, solo data e tipo",
+      "en": "Certificates, courses and permits with expiry date, only date and type"
+     }
+    ],
+    "hinweis": {
+     "de": "Nur für quellensteuerpflichtige Personen: Meldung an die Steuerbehörde innert acht Tagen ab Stellenantritt (Art. 5 Abs. 1 QStV). Einsprache gegen die Veranlagung der direkten Bundessteuer innert 30 Tagen nach Zustellung (Art. 132 Abs. 1 DBG). Verzicht auf die eingeschränkte Revision vor Beginn des Geschäftsjahres anmelden (Art. 727a Abs. 2 OR). Hilfsmittel; massgebend sind die Fristen der Behörden. Keine Rechtsberatung.",
+     "fr": "Uniquement pour les personnes soumises à l'impôt à la source : annonce à l'autorité fiscale dans les huit jours dès l'entrée en fonction (art. 5, al. 1, OIS). Réclamation contre la taxation de l'impôt fédéral direct dans les 30 jours dès la notification (art. 132, al. 1, LIFD). Renonciation au contrôle restreint à annoncer avant le début de l'exercice (art. 727a, al. 2, CO). Outil d'aide ; les délais des autorités font foi. Pas de conseil juridique.",
+     "it": "Solo per le persone assoggettate all'imposta alla fonte: notifica all'autorità fiscale entro otto giorni dall'inizio dell'attività (art. 5 cpv. 1 OIFo). Reclamo contro la tassazione dell'imposta federale diretta entro 30 giorni dalla notificazione (art. 132 cpv. 1 LIFD). Rinuncia alla revisione limitata da notificare prima dell'inizio dell'esercizio (art. 727a cpv. 2 CO). Strumento di supporto; fanno stato le scadenze delle autorità. Nessuna consulenza legale.",
+     "en": "Only for people subject to withholding tax: report to the tax authority within eight days of starting work (Art. 5 para. 1 Withholding Tax Ordinance). Objection to the direct federal tax assessment within 30 days of notification (Art. 132 para. 1 DBG). Register opting out of the limited audit before the financial year begins (Art. 727a para. 2 CO). An aid only; the authorities' deadlines are authoritative. No legal advice."
+    },
+    "mockup": {
+     "titel": {
+      "de": "Kanzlei Plus · Beispiel Treuhand AG",
+      "fr": "Kanzlei Plus · Beispiel Treuhand AG",
+      "it": "Kanzlei Plus · Beispiel Treuhand AG",
+      "en": "Kanzlei Plus · Beispiel Treuhand AG"
+     },
+     "zeilen": [
+      {
+       "text": {
+        "de": "Neue Mitarbeiterin · Muster AG · Antritt 01.03.",
+        "fr": "Nouvelle collaboratrice · Muster AG · entrée 01.03.",
+        "it": "Nuova collaboratrice · Muster AG · inizio 01.03.",
+        "en": "New employee · Muster AG · start 1 Mar"
+       },
+       "status": "frist",
+       "wert": {
+        "de": "Meldung bis 09.03.",
+        "fr": "Annonce jusqu'au 09.03.",
+        "it": "Notifica entro il 09.03.",
+        "en": "Report by 9 Mar"
+       }
+      },
+      {
+       "text": {
+        "de": "Veranlagung Beispiel GmbH · zugestellt 10.02.",
+        "fr": "Taxation Beispiel GmbH · notifiée le 10.02.",
+        "it": "Tassazione Beispiel GmbH · notificata il 10.02.",
+        "en": "Assessment Beispiel GmbH · served 10 Feb"
+       },
+       "status": "frist",
+       "wert": {
+        "de": "Einsprache bis 12.03.",
+        "fr": "Réclamation jusqu'au 12.03.",
+        "it": "Reclamo entro il 12.03.",
+        "en": "Objection by 12 Mar"
+       }
+      },
+      {
+       "text": {
+        "de": "Verzicht Revision · Muster AG",
+        "fr": "Renonciation révision · Muster AG",
+        "it": "Rinuncia revisione · Muster AG",
+        "en": "Audit opt-out · Muster AG"
+       },
+       "status": "ok",
+       "wert": {
+        "de": "Angemeldet",
+        "fr": "Annoncé",
+        "it": "Notificato",
+        "en": "Registered"
+       }
+      }
+     ],
+     "fuss": {
+      "de": "Ohne KI · Sie reichen selbst ein",
+      "fr": "Sans IA · vous déposez vous-même",
+      "it": "Senza IA · inoltra Lei",
+      "en": "Without AI · you submit yourself"
+     }
+    }
+   }
+  }
  ]
 }
