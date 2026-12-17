@@ -2293,6 +2293,8 @@ def werkzeug_seite(w, inhalt, skripte, gemeinsam, bekannte_seiten):
 def werkzeug_uebersicht(gemeinsam):
     u = WERKZEUGE_UEBERSICHT
     alle = [dict(QR_WERKZEUG, slug="qr-rechnung", kurz="Zahlteil mit Empfangsschein nach SIX-Standard als PDF, im Browser.")] + WERKZEUGE
+    # Fristen-Vorschau 2027 (E-184 Punkt 5) als Karte in der Übersicht, damit sie von der Startseite erreichbar ist
+    alle = alle + [{"pfad": "/fristen/", "name": "Fristen-Vorschau 2027", "kurz": "Fristen aus dem Bundesrecht je Branche, mit Gesetzesstelle, Stand-Datum und Kalenderdatei."}]
     karten = "\n".join(
         '    <a class="wz-karte ccard" href="%s"><h2>%s</h2><p>%s</p><span class="way-go">Werkzeug öffnen %s</span></a>'
         % (w["pfad"], html.escape(w["name"]), html.escape(w["kurz"]), PFEIL) for w in alle)
@@ -2332,6 +2334,9 @@ BRIEF_SEITEN = [
 # 07.12.2026 (Lionel): kein Angebot «4 Monate ohne Monatsbetrag»; geprüft: es wurden keine Briefe verschickt
 # (brief_auswahlliste_80.csv ohne Auswahl, Absender noch Platzhalter, nur Musterbrief)
 ]
+
+
+FRISTEN_SEITEN = []
 
 
 def buero_seite(gemeinsam, vorlage_seite):
@@ -4251,6 +4256,11 @@ def main():
     werkzeug_uebersicht(gemeinsam)
     brief_zielseiten(gemeinsam, vorlage_seite, ablaeufe, bekannte_seiten)
     buero_seite(gemeinsam, vorlage_seite)
+    # Fristen-Vorschau 2027 (E-184 Punkt 5): fristen_vorschau.py aus fristen_2027.json (Daten von mail), indexiert, in der Sitemap
+    import fristen_vorschau as FV
+    global FRISTEN_SEITEN
+    FRISTEN_SEITEN = FV.erzeuge(ROOT, gemeinsam, dict(seitenkopf=seitenkopf, schreibe=schreibe, fuelle=fuelle, ld=ld, seo_kopf=seo_kopf,
+                                                    START=START, DOMAIN=DOMAIN, vorlage_seite=vorlage_seite))
 
     # 404-Seite (GitHub Pages liefert /404.html mit Status 404 aus): nicht indexieren, nicht in der Sitemap
     werte = dict(gemeinsam, **{
@@ -4341,6 +4351,7 @@ def main():
     seiten += [(x["pfad"], "0.8" if x["pfad"] == STUFE_AUTO[1] else "0.7", LOESUNGEN_STAND) for x in loesungen]
     seiten.append(("/preise/", "0.6", max(LOESUNGEN_STAND, SEITEN_GEAENDERT["/preise/"])))
     seiten += [(q["pfad"], "0.7", PK.PAKETE_STAND) for q in PK.PAKETE if q["sitemap"]]
+    seiten += [(pfad, "0.6", datum) for pfad, datum in FRISTEN_SEITEN]
     if PK.AE_SCHALTER["index"]:
         seiten += [(PK.AUFTRAGSERFASSUNG["pfad"], "0.7", PK.AE_STAND)] + [(x["pfad"], "0.6", stand(x, x["geprueft"])) for x in PK.AE_ARTIKEL]
     # lastmod nie älter als das dateModified im JSON-LD derselben Seite (SEO-Prüfung 06.12.2026, Befund 6);

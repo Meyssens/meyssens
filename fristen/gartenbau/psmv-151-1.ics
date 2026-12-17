@@ -1,0 +1,20 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Meyssens//Fristen-Vorschau 2027//DE
+CALSCALE:GREGORIAN
+X-WR-CALNAME:Übergang endet am 31. Dezember 2026
+BEGIN:VEVENT
+UID:psmv-151-1-a4baad96aef1a408@meyssens.ch
+DTSTAMP:20261217T000000Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:Übergang endet am 31. Dezember 2026 (Art. 151 Abs. 1 PSMV)
+DESCRIPTION:Art. 151 Abs. 1 PSMV\nwie Art. 81 Abs. 1\nGesetzestext: https:/
+ /www.fedlex.admin.ch/eli/cc/2025/565/de#art_151\nFassung vom 1.1.2027\, St
+ and 17.12.2026.\nDatum rechnerisch\, ohne Verschiebung auf Werktage. Orien
+ tierung\, keine Rechtsberatung. Massgebend sind Gesetz\, Vertrag und die P
+ rüfung im Einzelfall.
+URL:https://www.fedlex.admin.ch/eli/cc/2025/565/de#art_151
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

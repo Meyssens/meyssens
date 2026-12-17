@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Meyssens//Fristen-Vorschau 2027//DE
+CALSCALE:GREGORIAN
+X-WR-CALNAME:Geschäftsbericht innert sechs Monaten nach Ablauf des Geschä
+ ftsjahres
+BEGIN:VEVENT
+UID:or-958-3-66319ccacf41870c@meyssens.ch
+DTSTAMP:20261217T000000Z
+DTSTART;VALUE=DATE:20270630
+DTEND;VALUE=DATE:20270701
+SUMMARY:Geschäftsbericht innert sechs Monaten nach Ablauf des Geschäftsja
+ hres (Art. 958 Abs. 3 OR)
+DESCRIPTION:Art. 958 Abs. 3 OR\nzur Rechnungslegung verpflichtet\; Datum gi
+ lt für Geschäftsjahr = Kalenderjahr 2026\nGesetzestext: https://www.fedl
+ ex.admin.ch/eli/cc/27/317_321_377/de#art_958\nFassung vom 1.10.2026\, Stan
+ d 17.12.2026.\nDatum rechnerisch\, ohne Verschiebung auf Werktage. Orienti
+ erung\, keine Rechtsberatung. Massgebend sind Gesetz\, Vertrag und die Pr
+ üfung im Einzelfall.
+URL:https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_958
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

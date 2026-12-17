@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Meyssens//Fristen-Vorschau 2027//DE
+CALSCALE:GREGORIAN
+X-WR-CALNAME:Aufzeichnungen über die Verwendung von Pflanzenschutzmitteln:
+  mindestens drei Jahre
+BEGIN:VEVENT
+UID:psmv-86-3-0d8b24a5d7ba9df3@meyssens.ch
+DTSTAMP:20261217T000000Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270102
+SUMMARY:Aufzeichnungen über die Verwendung von Pflanzenschutzmitteln: mind
+ estens drei Jahre (Art. 86 Abs. 3 PSMV)
+DESCRIPTION:Art. 86 Abs. 3 PSMV\nberufliche Verwendung von Pflanzenschutzmi
+ tteln\; gilt in dieser Fassung ab 1.1.2027\nGesetzestext: https://www.fedl
+ ex.admin.ch/eli/cc/2025/565/de#art_86\nFassung vom 1.1.2027\, Stand 17.12.
+ 2026.\nDatum rechnerisch\, ohne Verschiebung auf Werktage. Orientierung\, 
+ keine Rechtsberatung. Massgebend sind Gesetz\, Vertrag und die Prüfung im
+  Einzelfall.
+URL:https://www.fedlex.admin.ch/eli/cc/2025/565/de#art_86
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

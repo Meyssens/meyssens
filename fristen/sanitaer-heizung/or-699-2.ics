@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Meyssens//Fristen-Vorschau 2027//DE
+CALSCALE:GREGORIAN
+X-WR-CALNAME:AG: ordentliche Generalversammlung innert sechs Monaten nach A
+ bschluss des Geschäftsjahres
+BEGIN:VEVENT
+UID:or-699-2-ea02c3e75b0b9a98@meyssens.ch
+DTSTAMP:20261217T000000Z
+DTSTART;VALUE=DATE:20270630
+DTEND;VALUE=DATE:20270701
+SUMMARY:AG: ordentliche Generalversammlung innert sechs Monaten nach Abschl
+ uss des Geschäftsjahres (Art. 699 Abs. 2 OR)
+DESCRIPTION:Art. 699 Abs. 2 OR\nGeschäftsjahr = Kalenderjahr 2026\nGesetze
+ stext: https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_699\nFassu
+ ng vom 1.10.2026\, Stand 17.12.2026.\nDatum rechnerisch\, ohne Verschiebun
+ g auf Werktage. Orientierung\, keine Rechtsberatung. Massgebend sind Geset
+ z\, Vertrag und die Prüfung im Einzelfall.
+URL:https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_699
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

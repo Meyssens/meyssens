@@ -1,0 +1,834 @@
+{
+ "erstellt": "2026-12-17",
+ "von": "mail",
+ "grundlage": "E-184 Entscheid 5, E-185",
+ "jahr": 2027,
+ "hinweis": "Orientierung, keine Rechtsberatung. Massgebend sind Gesetz, Vertrag und die Prüfung im Einzelfall.",
+ "erklaerung": {
+  "beitragstauglich": "ja, wenn die Regel für jeden Betrieb der Branche gilt (unabhängig von Rechtsform, Kanton und einzelnem Auftrag); Voraussetzung im Feld «voraussetzung»",
+  "beispiel": "auftragsbezogene Fristen nur als Beispiel mit erfundenen Daten",
+  "termine": "rechnerisch, ohne Verschiebung auf Werktage",
+  "branche_rechtsform_kanton": "Eine Frist gilt für jede Kombination aus «branchen» × «rechtsformen» × «kantone»"
+ },
+ "branchen": {
+  "bau": "https://meyssens.ch/branchen/bauunternehmen/",
+  "treuhand": "https://meyssens.ch/branchen/treuhaender/",
+  "immobilien": "https://meyssens.ch/branchen/immobilienverwaltungen/",
+  "garten": "https://meyssens.ch/branchen/gartenbau/",
+  "maler_gipser": "https://meyssens.ch/branchen/malerei-gipserei/",
+  "elektro": "https://meyssens.ch/branchen/elektro-handwerk/",
+  "sanitaer_heizung": "https://meyssens.ch/branchen/sanitaer-heizung/",
+  "reinigung": "https://meyssens.ch/branchen/reinigung-hauswartung/",
+  "garagen": "https://meyssens.ch/branchen/garagen/"
+ },
+ "fristen": [
+  {
+   "id": "or_367_1bis",
+   "erlass": "OR",
+   "artikel": "367",
+   "absatz": "1_bis",
+   "anzeige": "Art. 367 Abs. 1bis OR",
+   "titel": "Mängelrüge bei unbeweglichen Werken: 60 Tage",
+   "zitat": "Die Frist für die Mängelrüge beträgt bei einem unbeweglichen Werk 60 Tage.",
+   "art": "auftragsbezogen",
+   "branchen": [
+    "bau",
+    "maler_gipser",
+    "elektro",
+    "sanitaer_heizung"
+   ],
+   "beitragstauglich": true,
+   "voraussetzung": "Werkvertrag über ein unbewegliches Werk oder ein darin integriertes Werk",
+   "beispiel": {
+    "text": "Beispiel mit erfundenen Daten: Ablieferung 15.3.2027, Rügefrist 60 Tage",
+    "datum": "2027-05-14"
+   },
+   "sr": "220",
+   "fedlex_link": "https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_367",
+   "fassung_vom": "2026-10-01",
+   "stand": "2026-12-17",
+   "quelle": "Fedlex, OR (SR 220), Fassung vom 2026-10-01",
+   "sha256": "f45e1d6720ba1e5ee503f3449725535ee3fc1bc8702be334c132848da9df1d32",
+   "gesperrt": false,
+   "rechtsformen": [
+    "alle"
+   ],
+   "kantone": [
+    "BL",
+    "BS",
+    "SO",
+    "AG"
+   ],
+   "branchenseiten": [
+    "https://meyssens.ch/branchen/bauunternehmen/",
+    "https://meyssens.ch/branchen/malerei-gipserei/",
+    "https://meyssens.ch/branchen/elektro-handwerk/",
+    "https://meyssens.ch/branchen/sanitaer-heizung/"
+   ],
+   "hinweis": "Orientierung, keine Rechtsberatung. Massgebend sind Gesetz, Vertrag und die Prüfung im Einzelfall."
+  },
+  {
+   "id": "or_370_4",
+   "erlass": "OR",
+   "artikel": "370",
+   "absatz": "4",
+   "anzeige": "Art. 370 Abs. 4 OR",
+   "titel": "Verdeckte Mängel unbeweglicher Werke: Anzeige innert 60 Tagen nach Entdeckung",
+   "zitat": "sind innert 60 Tagen nach ihrer Entdeckung anzuzeigen.",
+   "art": "auftragsbezogen",
+   "branchen": [
+    "bau",
+    "maler_gipser",
+    "elektro",
+    "sanitaer_heizung",
+    "garten"
+   ],
+   "beitragstauglich": true,
+   "voraussetzung": "unbewegliches Werk; bei Gartenanlagen im Einzelfall zu beurteilen",
+   "beispiel": {
+    "text": "Beispiel mit erfundenen Daten: Mangel entdeckt am 2.9.2027",
+    "datum": "2027-11-01"
+   },
+   "sr": "220",
+   "fedlex_link": "https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_370",
+   "fassung_vom": "2026-10-01",
+   "stand": "2026-12-17",
+   "quelle": "Fedlex, OR (SR 220), Fassung vom 2026-10-01",
+   "sha256": "99689a94f474d96b3037a02354158fba9a7c56f7de3a5c41d9187e355b929ead",
+   "gesperrt": false,
+   "rechtsformen": [
+    "alle"
+   ],
+   "kantone": [
+    "BL",
+    "BS",
+    "SO",
+    "AG"
+   ],
+   "branchenseiten": [
+    "https://meyssens.ch/branchen/bauunternehmen/",
+    "https://meyssens.ch/branchen/malerei-gipserei/",
+    "https://meyssens.ch/branchen/elektro-handwerk/",
+    "https://meyssens.ch/branchen/sanitaer-heizung/",
+    "https://meyssens.ch/branchen/gartenbau/"
+   ],
+   "hinweis": "Orientierung, keine Rechtsberatung. Massgebend sind Gesetz, Vertrag und die Prüfung im Einzelfall."
+  },
+  {
+   "id": "or_371_2",
+   "erlass": "OR",
+   "artikel": "371",
+   "absatz": "2",
+   "anzeige": "Art. 371 Abs. 2 OR",
+   "titel": "Mängelansprüche bei unbeweglichen Werken verjähren nach fünf Jahren seit Abnahme",
+   "zitat": "mit Ablauf von fünf Jahren seit der Abnahme des Werkes.",
+   "art": "auftragsbezogen",
+   "branchen": [
+    "bau",
+    "maler_gipser",
+    "elektro",
+    "sanitaer_heizung"
+   ],
+   "beitragstauglich": true,
+   "voraussetzung": "unbewegliches Werk",
+   "beispiel": {
+    "text": "Beispiel mit erfundenen Daten: Abnahme 30.4.2027, fünf Jahre",
+    "datum": "2032-04-30"
+   },
+   "sr": "220",
+   "fedlex_link": "https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_371",
+   "fassung_vom": "2026-10-01",
+   "stand": "2026-12-17",
+   "quelle": "Fedlex, OR (SR 220), Fassung vom 2026-10-01",
+   "sha256": "8b0fcf8fe1b81745bc48bad29fc7fa6cb4da3d75bc6c05ed656fed55ca357ef8",
+   "gesperrt": false,
+   "rechtsformen": [
+    "alle"
+   ],
+   "kantone": [
+    "BL",
+    "BS",
+    "SO",
+    "AG"
+   ],
+   "branchenseiten": [
+    "https://meyssens.ch/branchen/bauunternehmen/",
+    "https://meyssens.ch/branchen/malerei-gipserei/",
+    "https://meyssens.ch/branchen/elektro-handwerk/",
+    "https://meyssens.ch/branchen/sanitaer-heizung/"
+   ],
+   "hinweis": "Orientierung, keine Rechtsberatung. Massgebend sind Gesetz, Vertrag und die Prüfung im Einzelfall."
+  },
+  {
+   "id": "zgb_839_2",
+   "erlass": "ZGB",
+   "artikel": "839",
+   "absatz": "2",
+   "anzeige": "Art. 839 Abs. 2 ZGB",
+   "titel": "Bauhandwerkerpfandrecht: Eintragung bis spätestens vier Monate nach Vollendung der Arbeit",
+   "zitat": "Die Eintragung hat bis spätestens vier Monate nach der Vollendung der Arbeit zu erfolgen.",
+   "art": "auftragsbezogen",
+   "branchen": [
+    "bau",
+    "maler_gipser",
+    "elektro",
+    "sanitaer_heizung"
+   ],
+   "beitragstauglich": true,
+   "voraussetzung": "Arbeiten an einem Grundstück",
+   "beispiel": {
+    "text": "Beispiel mit erfundenen Daten: Arbeit vollendet am 20.4.2027, vier Monate",
+    "datum": "2027-08-20"
+   },
+   "sr": "210",
+   "fedlex_link": "https://www.fedlex.admin.ch/eli/cc/24/233_245_233/de#art_839",
+   "fassung_vom": "2027-01-01",
+   "stand": "2026-12-17",
+   "quelle": "Fedlex, ZGB (SR 210), Fassung vom 2027-01-01",
+   "sha256": "b77dd0192d28d3f52b549191437dac6e5490e3665d332271a74d2bc85c192bd7",
+   "gesperrt": false,
+   "rechtsformen": [
+    "alle"
+   ],
+   "kantone": [
+    "BL",
+    "BS",
+    "SO",
+    "AG"
+   ],
+   "branchenseiten": [
+    "https://meyssens.ch/branchen/bauunternehmen/",
+    "https://meyssens.ch/branchen/malerei-gipserei/",
+    "https://meyssens.ch/branchen/elektro-handwerk/",
+    "https://meyssens.ch/branchen/sanitaer-heizung/"
+   ],
+   "hinweis": "Orientierung, keine Rechtsberatung. Massgebend sind Gesetz, Vertrag und die Prüfung im Einzelfall."
+  },
+  {
+   "id": "psmv_81_1",
+   "erlass": "PSMV",
+   "artikel": "81",
+   "absatz": "1",
+   "anzeige": "Art. 81 Abs. 1 PSMV",
+   "titel": "Pflanzenschutz im Siedlungsgebiet: nur Mittel nach Anhang 9",
+   "zitat": "In Siedlungsgebieten dürfen Pflanzenschutzmittel und Zusatzstoffe, die für die berufliche Verwendung zugelassen sind, nur verwendet werden, wenn sie die Voraussetzungen nach Anhang 9 erfüllen.",
+   "art": "stichtag",
+   "branchen": [
+    "garten"
+   ],
+   "beitragstauglich": true,
+   "voraussetzung": "berufliche Verwendung von Pflanzenschutzmitteln im Siedlungsgebiet; kantonale Ausnahmen nach Art. 81 Abs. 4, landwirtschaftliche Produktionsflächen nach Art. 81 Abs. 2",
+   "termine": [
+    "2027-01-01"
+   ],
+   "sr": "916.161",
+   "fedlex_link": "https://www.fedlex.admin.ch/eli/cc/2025/565/de#art_81",
+   "fassung_vom": "2027-01-01",
+   "stand": "2026-12-17",
+   "quelle": "Fedlex, PSMV (SR 916.161), Fassung vom 2027-01-01",
+   "sha256": "af554cc2a145b11ddfee9684f824eddc71c89e665a899378e4404a085ecd4b9d",
+   "gesperrt": false,
+   "rechtsformen": [
+    "alle"
+   ],
+   "kantone": [
+    "BL",
+    "BS",
+    "SO",
+    "AG"
+   ],
+   "branchenseiten": [
+    "https://meyssens.ch/branchen/gartenbau/"
+   ],
+   "hinweis": "Orientierung, keine Rechtsberatung. Massgebend sind Gesetz, Vertrag und die Prüfung im Einzelfall."
+  },
+  {
+   "id": "psmv_151_1",
+   "erlass": "PSMV",
+   "artikel": "151",
+   "absatz": "1",
+   "anzeige": "Art. 151 Abs. 1 PSMV",
+   "titel": "Übergang endet am 31. Dezember 2026",
+   "zitat": "noch bis zum 31. Dezember 2026 in Siedlungsgebieten verwendet werden.",
+   "art": "stichtag",
+   "branchen": [
+    "garten"
+   ],
+   "beitragstauglich": true,
+   "voraussetzung": "wie Art. 81 Abs. 1",
+   "termine": [
+    "2026-12-31"
+   ],
+   "sr": "916.161",
+   "fedlex_link": "https://www.fedlex.admin.ch/eli/cc/2025/565/de#art_151",
+   "fassung_vom": "2027-01-01",
+   "stand": "2026-12-17",
+   "quelle": "Fedlex, PSMV (SR 916.161), Fassung vom 2027-01-01",
+   "sha256": "e435e99e30bf4e0376c1dd55a1b6e129584893b00de792c072599e62045a9e7b",
+   "gesperrt": false,
+   "rechtsformen": [
+    "alle"
+   ],
+   "kantone": [
+    "BL",
+    "BS",
+    "SO",
+    "AG"
+   ],
+   "branchenseiten": [
+    "https://meyssens.ch/branchen/gartenbau/"
+   ],
+   "hinweis": "Orientierung, keine Rechtsberatung. Massgebend sind Gesetz, Vertrag und die Prüfung im Einzelfall."
+  },
+  {
+   "id": "psmv_86_3",
+   "erlass": "PSMV",
+   "artikel": "86",
+   "absatz": "3",
+   "anzeige": "Art. 86 Abs. 3 PSMV",
+   "titel": "Aufzeichnungen über die Verwendung von Pflanzenschutzmitteln: mindestens drei Jahre",
+   "zitat": "über mindestens drei Jahre Aufzeichnungen führen.",
+   "art": "aufbewahrung",
+   "branchen": [
+    "garten"
+   ],
+   "beitragstauglich": true,
+   "voraussetzung": "berufliche Verwendung von Pflanzenschutzmitteln; gilt in dieser Fassung ab 1.1.2027",
+   "termine": [
+    "2027-01-01"
+   ],
+   "sr": "916.161",
+   "fedlex_link": "https://www.fedlex.admin.ch/eli/cc/2025/565/de#art_86",
+   "fassung_vom": "2027-01-01",
+   "stand": "2026-12-17",
+   "quelle": "Fedlex, PSMV (SR 916.161), Fassung vom 2027-01-01",
+   "sha256": "ad8f43df15e2397c7f79f101bd449d73b4f2fa6661d36988a23c845015b11a48",
+   "gesperrt": false,
+   "rechtsformen": [
+    "alle"
+   ],
+   "kantone": [
+    "BL",
+    "BS",
+    "SO",
+    "AG"
+   ],
+   "branchenseiten": [
+    "https://meyssens.ch/branchen/gartenbau/"
+   ],
+   "hinweis": "Orientierung, keine Rechtsberatung. Massgebend sind Gesetz, Vertrag und die Prüfung im Einzelfall."
+  },
+  {
+   "id": "qstv_5_1",
+   "erlass": "QStV",
+   "artikel": "5",
+   "absatz": "1",
+   "anzeige": "Art. 5 Abs. 1 QStV",
+   "titel": "Quellensteuer: Neueintritt innert acht Tagen melden",
+   "zitat": "innert acht Tagen ab Stellenantritt auf dem dafür vorgesehenen Formular melden.",
+   "art": "auftragsbezogen",
+   "branchen": [
+    "treuhand",
+    "reinigung"
+   ],
+   "beitragstauglich": true,
+   "voraussetzung": "Beschäftigung quellensteuerpflichtiger Personen; bei elektronischer Abrechnung Meldung mit der monatlichen Abrechnung möglich (Abs. 2)",
+   "beispiel": {
+    "text": "Beispiel mit erfundenen Daten: Stellenantritt 1.3.2027",
+    "datum": "2027-03-09"
+   },
+   "sr": "642.118.2",
+   "fedlex_link": "https://www.fedlex.admin.ch/eli/cc/2018/274/de#art_5",
+   "fassung_vom": "2027-01-01",
+   "stand": "2026-12-17",
+   "quelle": "Fedlex, QStV (SR 642.118.2), Fassung vom 2027-01-01",
+   "sha256": "6d9bdde116bf4f7956edc3dbb56cb6643ade1e26e31e6630d6e724074d11d18f",
+   "gesperrt": false,
+   "rechtsformen": [
+    "alle"
+   ],
+   "kantone": [
+    "BL",
+    "BS",
+    "SO",
+    "AG"
+   ],
+   "branchenseiten": [
+    "https://meyssens.ch/branchen/treuhaender/",
+    "https://meyssens.ch/branchen/reinigung-hauswartung/"
+   ],
+   "hinweis": "Orientierung, keine Rechtsberatung. Massgebend sind Gesetz, Vertrag und die Prüfung im Einzelfall."
+  },
+  {
+   "id": "dbg_132_1",
+   "erlass": "DBG",
+   "artikel": "132",
+   "absatz": "1",
+   "anzeige": "Art. 132 Abs. 1 DBG",
+   "titel": "Einsprache gegen die Veranlagung der direkten Bundessteuer: 30 Tage",
+   "zitat": "innert 30 Tagen nach Zustellung bei der Veranlagungsbehörde schriftlich Einsprache erheben.",
+   "art": "auftragsbezogen",
+   "branchen": [
+    "treuhand"
+   ],
+   "beitragstauglich": true,
+   "voraussetzung": "Veranlagungsverfügung direkte Bundessteuer; Fristbeginn und Wochenende nach Art. 133 Abs. 1",
+   "beispiel": {
+    "text": "Beispiel mit erfundenen Daten: Zustellung 2.4.2027 (Fristbeginn am Folgetag); fällt das Ende auf Samstag, Sonntag oder Feiertag, läuft die Frist am nächsten Werktag ab",
+    "datum": "2027-05-03"
+   },
+   "sr": "642.11",
+   "fedlex_link": "https://www.fedlex.admin.ch/eli/cc/1991/1184_1184_1184/de#art_132",
+   "fassung_vom": "2027-01-01",
+   "stand": "2026-12-17",
+   "quelle": "Fedlex, DBG (SR 642.11), Fassung vom 2027-01-01",
+   "sha256": "5c3fdc9d30949f2085b8dfcd7fd2d7adb4ddbb7d8c2f839a13c571de8b8893fe",
+   "gesperrt": false,
+   "rechtsformen": [
+    "alle"
+   ],
+   "kantone": [
+    "BL",
+    "BS",
+    "SO",
+    "AG"
+   ],
+   "branchenseiten": [
+    "https://meyssens.ch/branchen/treuhaender/"
+   ],
+   "hinweis": "Orientierung, keine Rechtsberatung. Massgebend sind Gesetz, Vertrag und die Prüfung im Einzelfall."
+  },
+  {
+   "id": "or_269d_1",
+   "erlass": "OR",
+   "artikel": "269_d",
+   "absatz": "1",
+   "anzeige": "Art. 269d Abs. 1 OR",
+   "titel": "Mietzinserhöhung: mindestens zehn Tage vor Beginn der Kündigungsfrist, auf amtlichem Formular",
+   "zitat": "mindestens zehn Tage vor Beginn der Kündigungsfrist auf einem vom Kanton genehmigten Formular mitteilen und begründen.",
+   "art": "auftragsbezogen",
+   "branchen": [
+    "immobilien"
+   ],
+   "beitragstauglich": true,
+   "voraussetzung": "Mietverhältnis über Wohn- oder Geschäftsräume",
+   "beispiel": {
+    "text": "Beispiel mit erfundenen Daten: Kündigungsfrist beginnt am 1.7.2027; Mitteilung mindestens zehn Tage vorher (Zugang beim Mieter im Einzelfall prüfen)",
+    "datum": null
+   },
+   "sr": "220",
+   "fedlex_link": "https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_269_d",
+   "fassung_vom": "2026-10-01",
+   "stand": "2026-12-17",
+   "quelle": "Fedlex, OR (SR 220), Fassung vom 2026-10-01",
+   "sha256": "18fba6e90a6c02e4af6062406e20e54125d908c4bd70d825c86d4058033a7d3b",
+   "gesperrt": false,
+   "rechtsformen": [
+    "alle"
+   ],
+   "kantone": [
+    "BL",
+    "BS",
+    "SO",
+    "AG"
+   ],
+   "branchenseiten": [
+    "https://meyssens.ch/branchen/immobilienverwaltungen/"
+   ],
+   "hinweis": "Orientierung, keine Rechtsberatung. Massgebend sind Gesetz, Vertrag und die Prüfung im Einzelfall."
+  },
+  {
+   "id": "ahvv_34_3",
+   "erlass": "AHVV",
+   "artikel": "34",
+   "absatz": "3",
+   "anzeige": "Art. 34 Abs. 3 AHVV",
+   "titel": "AHV-Beiträge: innert zehn Tagen nach Ablauf der Zahlungsperiode",
+   "zitat": "Die für eine Zahlungsperiode geschuldeten Beiträge sind innert zehn Tagen nach deren Ablauf zu bezahlen.",
+   "art": "wiederkehrend",
+   "branchen": [
+    "bau",
+    "treuhand",
+    "immobilien",
+    "garten",
+    "maler_gipser",
+    "elektro",
+    "sanitaer_heizung",
+    "reinigung",
+    "garagen"
+   ],
+   "beitragstauglich": true,
+   "voraussetzung": "Arbeitgeber; Zahlungsperiode monatlich, bei Lohnsumme bis 200 000 Franken vierteljährlich (Art. 34 Abs. 1)",
+   "termine": [
+    "2027-02-10",
+    "2027-03-10",
+    "2027-04-10",
+    "2027-05-10",
+    "2027-06-10",
+    "2027-07-10",
+    "2027-08-10",
+    "2027-09-10",
+    "2027-10-10",
+    "2027-11-10",
+    "2027-12-10",
+    "2028-01-10"
+   ],
+   "sr": "831.101",
+   "fedlex_link": "https://www.fedlex.admin.ch/eli/cc/63/1185_1183_1185/de#art_34",
+   "fassung_vom": "2027-01-01",
+   "stand": "2026-12-17",
+   "quelle": "Fedlex, AHVV (SR 831.101), Fassung vom 2027-01-01",
+   "sha256": "68504b31b13999e8fce5e1046109be0920a2f92ab94467700d48865fc6881d68",
+   "gesperrt": false,
+   "rechtsformen": [
+    "alle"
+   ],
+   "kantone": [
+    "BL",
+    "BS",
+    "SO",
+    "AG"
+   ],
+   "branchenseiten": [
+    "https://meyssens.ch/branchen/bauunternehmen/",
+    "https://meyssens.ch/branchen/treuhaender/",
+    "https://meyssens.ch/branchen/immobilienverwaltungen/",
+    "https://meyssens.ch/branchen/gartenbau/",
+    "https://meyssens.ch/branchen/malerei-gipserei/",
+    "https://meyssens.ch/branchen/elektro-handwerk/",
+    "https://meyssens.ch/branchen/sanitaer-heizung/",
+    "https://meyssens.ch/branchen/reinigung-hauswartung/",
+    "https://meyssens.ch/branchen/garagen/"
+   ],
+   "hinweis": "Orientierung, keine Rechtsberatung. Massgebend sind Gesetz, Vertrag und die Prüfung im Einzelfall."
+  },
+  {
+   "id": "ahvv_36_2",
+   "erlass": "AHVV",
+   "artikel": "36",
+   "absatz": "2",
+   "anzeige": "Art. 36 Abs. 2 AHVV",
+   "titel": "AHV-Lohnabrechnung: innert 30 Tagen nach Ablauf der Abrechnungsperiode",
+   "zitat": "Die Arbeitgeber haben die Löhne innert 30 Tagen nach Ablauf der Abrechnungsperiode abzurechnen.",
+   "art": "wiederkehrend",
+   "branchen": [
+    "bau",
+    "treuhand",
+    "immobilien",
+    "garten",
+    "maler_gipser",
+    "elektro",
+    "sanitaer_heizung",
+    "reinigung",
+    "garagen"
+   ],
+   "beitragstauglich": true,
+   "voraussetzung": "Arbeitgeber; Abrechnungsperiode nicht am Wortlaut belegt, darum ohne Datum",
+   "sr": "831.101",
+   "fedlex_link": "https://www.fedlex.admin.ch/eli/cc/63/1185_1183_1185/de#art_36",
+   "fassung_vom": "2027-01-01",
+   "stand": "2026-12-17",
+   "quelle": "Fedlex, AHVV (SR 831.101), Fassung vom 2027-01-01",
+   "sha256": "9f8bcbfb5e26af31195e59f947430d85e1d56ea19d97c87f6fb42d94a2de5607",
+   "gesperrt": false,
+   "rechtsformen": [
+    "alle"
+   ],
+   "kantone": [
+    "BL",
+    "BS",
+    "SO",
+    "AG"
+   ],
+   "branchenseiten": [
+    "https://meyssens.ch/branchen/bauunternehmen/",
+    "https://meyssens.ch/branchen/treuhaender/",
+    "https://meyssens.ch/branchen/immobilienverwaltungen/",
+    "https://meyssens.ch/branchen/gartenbau/",
+    "https://meyssens.ch/branchen/malerei-gipserei/",
+    "https://meyssens.ch/branchen/elektro-handwerk/",
+    "https://meyssens.ch/branchen/sanitaer-heizung/",
+    "https://meyssens.ch/branchen/reinigung-hauswartung/",
+    "https://meyssens.ch/branchen/garagen/"
+   ],
+   "hinweis": "Orientierung, keine Rechtsberatung. Massgebend sind Gesetz, Vertrag und die Prüfung im Einzelfall."
+  },
+  {
+   "id": "aviv_69_1",
+   "erlass": "AVIV",
+   "artikel": "69",
+   "absatz": "1",
+   "anzeige": "Art. 69 Abs. 1 AVIV",
+   "titel": "Schlechtwetter: Meldung spätestens am fünften Tag des Folgemonats",
+   "zitat": "spätestens am fünften Tag des folgenden Kalendermonats mit dem Formular der Ausgleichsstelle der Arbeitslosenversicherung melden.",
+   "art": "wiederkehrend",
+   "branchen": [
+    "bau",
+    "garten"
+   ],
+   "beitragstauglich": true,
+   "voraussetzung": "wetterbedingter Arbeitsausfall, für den Schlechtwetterentschädigung beansprucht wird; verspätete Meldung verschiebt den Anspruch (Abs. 2)",
+   "termine": [
+    "2027-02-05",
+    "2027-03-05",
+    "2027-04-05",
+    "2027-05-05",
+    "2027-06-05",
+    "2027-07-05",
+    "2027-08-05",
+    "2027-09-05",
+    "2027-10-05",
+    "2027-11-05",
+    "2027-12-05",
+    "2028-01-05"
+   ],
+   "sr": "837.02",
+   "fedlex_link": "https://www.fedlex.admin.ch/eli/cc/1983/1205_1205_1205/de#art_69",
+   "fassung_vom": "2027-01-01",
+   "stand": "2026-12-17",
+   "quelle": "Fedlex, AVIV (SR 837.02), Fassung vom 2027-01-01",
+   "sha256": "4fae52cb87f89fa6c18827270eadff1c5aa9e19bfee70551758755687c6219e1",
+   "gesperrt": false,
+   "rechtsformen": [
+    "alle"
+   ],
+   "kantone": [
+    "BL",
+    "BS",
+    "SO",
+    "AG"
+   ],
+   "branchenseiten": [
+    "https://meyssens.ch/branchen/bauunternehmen/",
+    "https://meyssens.ch/branchen/gartenbau/"
+   ],
+   "hinweis": "Orientierung, keine Rechtsberatung. Massgebend sind Gesetz, Vertrag und die Prüfung im Einzelfall."
+  },
+  {
+   "id": "mwstg_71_1",
+   "erlass": "MWSTG",
+   "artikel": "71",
+   "absatz": "1",
+   "anzeige": "Art. 71 Abs. 1 MWSTG",
+   "titel": "MWST-Abrechnung: innert 60 Tagen nach Ablauf der Abrechnungsperiode",
+   "zitat": "innert 60 Tagen nach Ablauf der Abrechnungsperiode unaufgefordert in der vorgeschriebenen Form über die Steuerforderung abzurechnen.",
+   "art": "wiederkehrend",
+   "branchen": [
+    "bau",
+    "treuhand",
+    "immobilien",
+    "garten",
+    "maler_gipser",
+    "elektro",
+    "sanitaer_heizung",
+    "reinigung",
+    "garagen"
+   ],
+   "beitragstauglich": true,
+   "voraussetzung": "MWST-pflichtig; Abrechnung vierteljährlich, mit Saldosteuersatz halbjährlich (Art. 35 Abs. 1); Zahlung ebenfalls innert 60 Tagen (Art. 86 Abs. 1)",
+   "termine": [
+    "2027-03-01",
+    "2027-05-30",
+    "2027-08-29",
+    "2027-11-29"
+   ],
+   "sr": "641.20",
+   "fedlex_link": "https://www.fedlex.admin.ch/eli/cc/2009/615/de#art_71",
+   "fassung_vom": "2025-03-31",
+   "stand": "2026-12-17",
+   "quelle": "Fedlex, MWSTG (SR 641.20), Fassung vom 2025-03-31",
+   "sha256": "6f0883001a7128b553ae2ca0688dd35ab93bc7189e567adcc73472b880587a17",
+   "gesperrt": false,
+   "rechtsformen": [
+    "alle"
+   ],
+   "kantone": [
+    "BL",
+    "BS",
+    "SO",
+    "AG"
+   ],
+   "branchenseiten": [
+    "https://meyssens.ch/branchen/bauunternehmen/",
+    "https://meyssens.ch/branchen/treuhaender/",
+    "https://meyssens.ch/branchen/immobilienverwaltungen/",
+    "https://meyssens.ch/branchen/gartenbau/",
+    "https://meyssens.ch/branchen/malerei-gipserei/",
+    "https://meyssens.ch/branchen/elektro-handwerk/",
+    "https://meyssens.ch/branchen/sanitaer-heizung/",
+    "https://meyssens.ch/branchen/reinigung-hauswartung/",
+    "https://meyssens.ch/branchen/garagen/"
+   ],
+   "hinweis": "Orientierung, keine Rechtsberatung. Massgebend sind Gesetz, Vertrag und die Prüfung im Einzelfall."
+  },
+  {
+   "id": "or_958_3",
+   "erlass": "OR",
+   "artikel": "958",
+   "absatz": "3",
+   "anzeige": "Art. 958 Abs. 3 OR",
+   "titel": "Geschäftsbericht innert sechs Monaten nach Ablauf des Geschäftsjahres",
+   "zitat": "Der Geschäftsbericht muss innerhalb von sechs Monaten nach Ablauf des Geschäftsjahres erstellt und dem zuständigen Organ oder den zuständigen Personen zur Genehmigung vorgelegt werden.",
+   "art": "jaehrlich",
+   "branchen": [
+    "bau",
+    "treuhand",
+    "immobilien",
+    "garten",
+    "maler_gipser",
+    "elektro",
+    "sanitaer_heizung",
+    "reinigung",
+    "garagen"
+   ],
+   "rechtsformen": [
+    "AG",
+    "GmbH",
+    "Genossenschaft"
+   ],
+   "beitragstauglich": false,
+   "voraussetzung": "zur Rechnungslegung verpflichtet; Datum gilt für Geschäftsjahr = Kalenderjahr 2026",
+   "termine": [
+    "2027-06-30"
+   ],
+   "sr": "220",
+   "fedlex_link": "https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_958",
+   "fassung_vom": "2026-10-01",
+   "stand": "2026-12-17",
+   "quelle": "Fedlex, OR (SR 220), Fassung vom 2026-10-01",
+   "sha256": "1309324fbd5ed69cf896b2678363ebfd0c88f93f1bccc2a462a6b5d665537ba1",
+   "gesperrt": false,
+   "kantone": [
+    "BL",
+    "BS",
+    "SO",
+    "AG"
+   ],
+   "branchenseiten": [
+    "https://meyssens.ch/branchen/bauunternehmen/",
+    "https://meyssens.ch/branchen/treuhaender/",
+    "https://meyssens.ch/branchen/immobilienverwaltungen/",
+    "https://meyssens.ch/branchen/gartenbau/",
+    "https://meyssens.ch/branchen/malerei-gipserei/",
+    "https://meyssens.ch/branchen/elektro-handwerk/",
+    "https://meyssens.ch/branchen/sanitaer-heizung/",
+    "https://meyssens.ch/branchen/reinigung-hauswartung/",
+    "https://meyssens.ch/branchen/garagen/"
+   ],
+   "hinweis": "Orientierung, keine Rechtsberatung. Massgebend sind Gesetz, Vertrag und die Prüfung im Einzelfall."
+  },
+  {
+   "id": "or_699_2",
+   "erlass": "OR",
+   "artikel": "699",
+   "absatz": "2",
+   "anzeige": "Art. 699 Abs. 2 OR",
+   "titel": "AG: ordentliche Generalversammlung innert sechs Monaten nach Abschluss des Geschäftsjahres",
+   "zitat": "Die ordentliche Generalversammlung findet jährlich innerhalb von sechs Monaten nach Abschluss des Geschäftsjahres statt.",
+   "art": "jaehrlich",
+   "branchen": [
+    "bau",
+    "treuhand",
+    "immobilien",
+    "garten",
+    "maler_gipser",
+    "elektro",
+    "sanitaer_heizung",
+    "reinigung",
+    "garagen"
+   ],
+   "rechtsformen": [
+    "AG"
+   ],
+   "beitragstauglich": false,
+   "voraussetzung": "Geschäftsjahr = Kalenderjahr 2026",
+   "termine": [
+    "2027-06-30"
+   ],
+   "sr": "220",
+   "fedlex_link": "https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_699",
+   "fassung_vom": "2026-10-01",
+   "stand": "2026-12-17",
+   "quelle": "Fedlex, OR (SR 220), Fassung vom 2026-10-01",
+   "sha256": "2c772e1249f5f4a5676e75432877736e08e0dc5f53e9f9a07a245f417d97af79",
+   "gesperrt": false,
+   "kantone": [
+    "BL",
+    "BS",
+    "SO",
+    "AG"
+   ],
+   "branchenseiten": [
+    "https://meyssens.ch/branchen/bauunternehmen/",
+    "https://meyssens.ch/branchen/treuhaender/",
+    "https://meyssens.ch/branchen/immobilienverwaltungen/",
+    "https://meyssens.ch/branchen/gartenbau/",
+    "https://meyssens.ch/branchen/malerei-gipserei/",
+    "https://meyssens.ch/branchen/elektro-handwerk/",
+    "https://meyssens.ch/branchen/sanitaer-heizung/",
+    "https://meyssens.ch/branchen/reinigung-hauswartung/",
+    "https://meyssens.ch/branchen/garagen/"
+   ],
+   "hinweis": "Orientierung, keine Rechtsberatung. Massgebend sind Gesetz, Vertrag und die Prüfung im Einzelfall."
+  },
+  {
+   "id": "or_805_2",
+   "erlass": "OR",
+   "artikel": "805",
+   "absatz": "2",
+   "anzeige": "Art. 805 Abs. 2 OR",
+   "titel": "GmbH: ordentliche Gesellschafterversammlung innert sechs Monaten nach Schluss des Geschäftsjahres",
+   "zitat": "Die ordentliche Versammlung findet alljährlich innerhalb von sechs Monaten nach Schluss des Geschäftsjahres statt.",
+   "art": "jaehrlich",
+   "branchen": [
+    "bau",
+    "treuhand",
+    "immobilien",
+    "garten",
+    "maler_gipser",
+    "elektro",
+    "sanitaer_heizung",
+    "reinigung",
+    "garagen"
+   ],
+   "rechtsformen": [
+    "GmbH"
+   ],
+   "beitragstauglich": false,
+   "voraussetzung": "Geschäftsjahr = Kalenderjahr 2026",
+   "termine": [
+    "2027-06-30"
+   ],
+   "sr": "220",
+   "fedlex_link": "https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_805",
+   "fassung_vom": "2026-10-01",
+   "stand": "2026-12-17",
+   "quelle": "Fedlex, OR (SR 220), Fassung vom 2026-10-01",
+   "sha256": "ece0614e3f13e1359a76f32dc0af617a3893db742f15802f4d2e57e67a6ef2a0",
+   "gesperrt": false,
+   "kantone": [
+    "BL",
+    "BS",
+    "SO",
+    "AG"
+   ],
+   "branchenseiten": [
+    "https://meyssens.ch/branchen/bauunternehmen/",
+    "https://meyssens.ch/branchen/treuhaender/",
+    "https://meyssens.ch/branchen/immobilienverwaltungen/",
+    "https://meyssens.ch/branchen/gartenbau/",
+    "https://meyssens.ch/branchen/malerei-gipserei/",
+    "https://meyssens.ch/branchen/elektro-handwerk/",
+    "https://meyssens.ch/branchen/sanitaer-heizung/",
+    "https://meyssens.ch/branchen/reinigung-hauswartung/",
+    "https://meyssens.ch/branchen/garagen/"
+   ],
+   "hinweis": "Orientierung, keine Rechtsberatung. Massgebend sind Gesetz, Vertrag und die Prüfung im Einzelfall."
+  }
+ ],
+ "offen": [
+  "Kantonale Steuern (Steuererklärung, Einsprache Staats- und Gemeindesteuern) für BL, BS, SO, AG: noch nicht an der kantonalen Quelle gelesen, darum nicht enthalten.",
+  "AHV: Abrechnungsperiode (Art. 36 AHVV) nicht am Wortlaut belegt, darum Frist ohne Datum.",
+  "Rechtsform ohne Handelsregistereintrag: bewusst nicht aufgeführt (Wortwahl mit Lionel klären)."
+ ]
+}
