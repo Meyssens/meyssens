@@ -500,6 +500,17 @@ def rechner_html(t, n, q, ctx, allg, preiszeile, paket_name, mwst):
                html.escape(allg["b.rechner.hinweis"]["de"])))
 
 
+FRISTEN_VORSCHAU = {"bauunternehmen": "bau", "malerei-gipserei": "maler-gipser", "elektro-handwerk": "elektro",
+                    "sanitaer-heizung": "sanitaer-heizung", "gartenbau": "gartenbau", "treuhaender": "treuhand",
+                    "immobilienverwaltungen": "immobilien", "reinigung-hauswartung": "reinigung"}
+FRISTEN_TEXT = {
+    "de": 'Fristen 2027 mit Gesetzesstelle und Kalenderdatei: <a href="%s">Fristen-Vorschau 2027 ansehen</a>. Orientierung, keine Rechtsberatung.',
+    "fr": 'Délais 2027 avec disposition légale et fichier de calendrier : <a href="%s">voir l’aperçu des délais 2027</a> (en allemand). Orientation, pas de conseil juridique.',
+    "it": 'Scadenze 2027 con disposizione di legge e file calendario: <a href="%s">vedere la panoramica delle scadenze 2027</a> (in tedesco). Orientamento, nessuna consulenza legale.',
+    "en": 'Deadlines 2027 with legal provision and calendar file: <a href="%s">view the 2027 deadline overview</a> (in German). Orientation, not legal advice.',
+}
+
+
 def baue(b, n, allg, ctx):
     """b: Eintrag aus branchen.json, n: Block aus branchen_neu.json, allg: Block «allgemein», ctx: Werte aus build.py."""
     slug = b["slug"]
@@ -735,7 +746,13 @@ def baue(b, n, allg, ctx):
         t.nur_uebersetzung("bn.quelle%d" % i, {s: a(s) for s in SPRACHEN})
         quellen_li.append('    <li data-i18n-html="bn.quelle%d">%s</li>' % (i, a("de")))
     quellen = "\n".join(quellen_li)
-    weiterlesen = ('  <p class="bn-weiterlesen"><strong data-i18n="b.weiterlesen">Weiterlesen:</strong> %s</p>'
+    # Linkziel Welle 1 (E-184 Punkt 2): Branchenseite verweist auf ihre Fristen-Vorschau /fristen/<slug>/ (nur Deutsch); Garagen nicht
+    fristen_link = ""
+    if slug in FRISTEN_VORSCHAU:
+        ziel = "/fristen/%s/" % FRISTEN_VORSCHAU[slug]
+        t.nur_uebersetzung("bn.fristen", {s: x % ziel for s, x in FRISTEN_TEXT.items()})
+        fristen_link = '  <p class="bn-weiterlesen bn-fristen" data-i18n-html="bn.fristen">%s</p>\n' % (FRISTEN_TEXT["de"] % ziel)
+    weiterlesen = fristen_link + ('  <p class="bn-weiterlesen"><strong data-i18n="b.weiterlesen">Weiterlesen:</strong> %s</p>'
                    % " · ".join('<a href="%s">%s</a>' % (u, html.escape(name)) for u, name in ctx["weiterlesen"])
                    if ctx["weiterlesen"] else "")
 
