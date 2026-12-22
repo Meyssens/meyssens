@@ -2,6 +2,7 @@ BEGIN:VCALENDAR
 VERSION:2.0
 PRODID:-//Meyssens//Fristen-Vorschau 2027//DE
 CALSCALE:GREGORIAN
+METHOD:PUBLISH
 X-WR-CALNAME:Pflanzenschutz im Siedlungsgebiet: nur Mittel nach Anhang 9
 BEGIN:VEVENT
 UID:psmv-81-1-e0c8d5c9c4ced4d5@meyssens.ch

@@ -2,6 +2,7 @@ BEGIN:VCALENDAR
 VERSION:2.0
 PRODID:-//Meyssens//Fristen-Vorschau 2027//DE
 CALSCALE:GREGORIAN
+METHOD:PUBLISH
 X-WR-CALNAME:AG: ordentliche Generalversammlung innert sechs Monaten nach A
  bschluss des Geschäftsjahres
 BEGIN:VEVENT

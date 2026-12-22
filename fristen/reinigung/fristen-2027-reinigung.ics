@@ -2,6 +2,7 @@ BEGIN:VCALENDAR
 VERSION:2.0
 PRODID:-//Meyssens//Fristen-Vorschau 2027//DE
 CALSCALE:GREGORIAN
+METHOD:PUBLISH
 X-WR-CALNAME:Fristen 2027 Reinigung/Hauswartung (Meyssens)
 BEGIN:VEVENT
 UID:ahvv-34-3-c3b28130cb287f01@meyssens.ch
@@ -193,6 +194,23 @@ DESCRIPTION:Art. 34 Abs. 3 AHVV\nArbeitgeber\; Zahlungsperiode monatlich\,
  bung auf Werktage. Orientierung\, keine Rechtsberatung. Massgebend sind Ge
  setz\, Vertrag und die Prüfung im Einzelfall.
 URL:https://www.fedlex.admin.ch/eli/cc/63/1185_1183_1185/de#art_34
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ahvv-36-2-6a86ffba1eadb6d0@meyssens.ch
+DTSTAMP:20261217T000000Z
+DTSTART;VALUE=DATE:20270130
+DTEND;VALUE=DATE:20270131
+SUMMARY:AHV-Lohnabrechnung: innert 30 Tagen nach Ablauf der Abrechnungsperi
+ ode (Art. 36 Abs. 2 AHVV)
+DESCRIPTION:Art. 36 Abs. 2 AHVV\nArbeitgeber\; Abrechnungsperiode ist das K
+ alenderjahr (Art. 36 Abs. 3)\, Datum für das Jahr 2026\; werden die Beitr
+ äge nach Art. 35 Abs. 3 entrichtet\, gilt die Zahlungsperiode\nGesetzeste
+ xt: https://www.fedlex.admin.ch/eli/cc/63/1185_1183_1185/de#art_36\nFassun
+ g vom 1.1.2027\, Stand 22.12.2026.\nDatum rechnerisch\, ohne Verschiebung 
+ auf Werktage. Orientierung\, keine Rechtsberatung. Massgebend sind Gesetz\
+ , Vertrag und die Prüfung im Einzelfall.
+URL:https://www.fedlex.admin.ch/eli/cc/63/1185_1183_1185/de#art_36
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT

@@ -30,9 +30,19 @@ RECHTSFORM = {"or_958_3": "Alle zur Rechnungslegung verpflichteten Unternehmen",
 KANTONE = ("BL", "BS", "SO", "AG")
 
 
+# Prüfung vor dem Live-Gang (Lionel 22.12.2026, jede Frist gegen die Gesetzesstelle in der 2027 geltenden Fassung):
+# - psmv_151_1: Stichtag 31.12.2026, keine Frist im Jahr 2027 -> nicht auf den Seiten (Übergang steht im Hinweis der Gartenbau-Seite)
+# - ahvv_36_2: Abrechnungsperiode am Wortlaut belegt (Art. 36 Abs. 3 AHVV, Fassung 1.1.2027: «Die Abrechnungsperiode umfasst
+#   das Kalenderjahr.») -> Datum 30.1.2027 für das Kalenderjahr 2026; mail informiert, damit daten_2027.json nachzieht
+NICHT_2027 = {"psmv_151_1"}
+ERGAENZT = {"ahvv_36_2": {"termine": ["2027-01-30"], "stand": "2026-12-22",
+                          "voraussetzung": "Arbeitgeber; Abrechnungsperiode ist das Kalenderjahr (Art. 36 Abs. 3), Datum für das Jahr 2026; "
+                                           "werden die Beiträge nach Art. 35 Abs. 3 entrichtet, gilt die Zahlungsperiode"}}
+
+
 def lade(root):
     d = json.loads((Path(root) / DATEI).read_text(encoding="utf-8"))
-    d["fristen"] = [f for f in d["fristen"] if not f.get("gesperrt")]
+    d["fristen"] = [dict(f, **ERGAENZT.get(f["id"], {})) for f in d["fristen"] if not f.get("gesperrt") and f["id"] not in NICHT_2027]
     return d
 
 
@@ -78,7 +88,7 @@ def _ics_falten(zeile):
 
 
 def ics(fristen, name, stempel):
-    z = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Meyssens//Fristen-Vorschau 2027//DE", "CALSCALE:GREGORIAN",
+    z = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Meyssens//Fristen-Vorschau 2027//DE", "CALSCALE:GREGORIAN", "METHOD:PUBLISH",
          "X-WR-CALNAME:" + _ics_text(name)]
     for f in fristen:
         for iso in f.get("termine") or []:
@@ -125,14 +135,13 @@ def frist_karte(f, slug):
 
 
 def hinweis_block(d):
-    offen = "".join("<li>%s</li>" % e(o) for o in d.get("offen", []))
+    # Interne Notizen aus «offen» (Daten von mail) erscheinen nicht auf der Seite (Lionel 22.12.2026)
     return """<section class="fr-hinweis-ab">
   <div class="fr-hinweis" role="note">
     <p><strong>%s</strong> %s</p>
     <p>Nur Bundesrecht; die Fristen gelten gleich in den Kantonen %s. Kantonale Steuerfristen sind noch nicht enthalten. Daten sind rechnerisch, ohne Verschiebung auf Werktage; massgebend ist der jeweilige Erlass.</p>
-    <details><summary>Noch offen</summary><ul>%s</ul></details>
   </div>
-</section>""" % (e(HINWEIS_KURZ), e(d["hinweis"].replace(HINWEIS_KURZ, "").strip()), ", ".join(KANTONE), offen)
+</section>""" % (e(HINWEIS_KURZ), e(d["hinweis"].replace(HINWEIS_KURZ, "").strip()), ", ".join(KANTONE))
 
 
 def branche_inhalt(d, key, slug, name, seite_url):
