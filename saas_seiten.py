@@ -197,7 +197,7 @@ def quelle(name, freigegeben):
 def fuer_website(roh, wo):
     # Titel und Hinweis-Kästen weg, interne Notizen in eckigen Klammern weg, Spalte «Ort» weg, Unterlisten zusammenziehen
     md = re.sub(r"^# .*\n", "", roh, count=1)
-    md = re.sub(r"^Fassung \d{4}-\d{2}-\d{2}\.?[ \t]*\n?", "", md.lstrip("\n"), count=1)
+    md = re.sub(r"^Fassung \d{4}-\d{2}-\d{2}(?:-\d+)?\.?[ \t]*\n?", "", md.lstrip("\n"), count=1)
     md = re.sub(r"^>.*\n", "", md, flags=re.M)
     md = re.sub(r"[ \t]*\[[^\]\n]*\]", "", md)
     md = _ohne_spalte(md, "Ort")
