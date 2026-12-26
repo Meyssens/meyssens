@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "2026-12-26.2",
+  "version": "2026-12-26.3",
   "gueltig_ab": "2027-01-04",
   "waehrung": "CHF",
   "mwst_hinweis": "Alle Preise in CHF. Endpreise: Meyssens ist nicht MWST-pflichtig, es wird keine MWST verrechnet.",
@@ -20,7 +20,7 @@
       "id": "mahnwesen",
       "zielgruppe": "unternehmen",
       "name": "Mahnwesen",
-      "kurz": "QR-Rechnung, Erinnerung, Mahnstufen, Zahlungsabgleich (camt)",
+      "kurz": "Erinnerung, Mahnstufen und Zahlungsabgleich (camt) für Ihre bestehenden Rechnungen",
       "status": "verfuegbar",
       "einheit": "Rechnungen pro Monat",
       "staffeln": [
