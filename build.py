@@ -4271,7 +4271,7 @@ def main():
         werkzeug_seite(w, inhalt, w["skripte"], gemeinsam, bekannte_seiten)
     werkzeug_uebersicht(gemeinsam)
     brief_zielseiten(gemeinsam, vorlage_seite, ablaeufe, bekannte_seiten)
-    buero_seite(gemeinsam, vorlage_seite)
+    # buero_seite(gemeinsam, vorlage_seite)  # /buero/ nicht mehr bauen: Katalog 2026-12-26.2 ohne Büro Start/Plus/komplett (Lionel 26.12.2026)
     # Fristen-Vorschau 2027 (E-184 Punkt 5): fristen_vorschau.py aus fristen_2027.json (Daten von mail), indexiert, in der Sitemap
     import fristen_vorschau as FV
     global FRISTEN_SEITEN

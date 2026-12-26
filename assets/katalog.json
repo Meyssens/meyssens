@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "2026-12-26.1",
+  "version": "2026-12-26.2",
   "gueltig_ab": "2027-01-04",
   "waehrung": "CHF",
   "mwst_hinweis": "Alle Preise in CHF. Endpreise: Meyssens ist nicht MWST-pflichtig, es wird keine MWST verrechnet.",
@@ -351,69 +351,6 @@
       ],
       "kurz": "Für Reinigungsbetriebe: Mindestlöhne und Zuschläge nach GAV Reinigung prüfen",
       "sichtbar": "nur_branchenseite",
-      "staffeln_vorschlag": true,
-      "braucht": [],
-      "verbindungen": [],
-      "bald_text": "bald verfügbar"
-    },
-    {
-      "id": "buero_start",
-      "zielgruppe": "unternehmen",
-      "name": "Büro Start",
-      "kurz": "Für Betriebe mit 1 bis 5 Mitarbeitenden: Branchenpaket, Mail-Assistent, Mahnwesen, Unterlagen und Offerten nachfassen, eingerichtet durch uns",
-      "status": "bald",
-      "sichtbar": "nur_branchenseite",
-      "einheit": "Mitarbeitende",
-      "einheit_einzahl": "Mitarbeitende Person",
-      "staffeln": [
-        {
-          "id": "s",
-          "bis": 5,
-          "preis_monat_rappen": 59000
-        }
-      ],
-      "staffeln_vorschlag": true,
-      "braucht": [],
-      "verbindungen": [],
-      "bald_text": "bald verfügbar"
-    },
-    {
-      "id": "buero_plus",
-      "zielgruppe": "unternehmen",
-      "name": "Büro Plus",
-      "kurz": "Wie Büro Start, dazu eigenes Postfach mit Einordnung, Antwortentwürfen und Tageszusammenfassung sowie Offerten- und Rechnungsentwürfe aus Vorlagen",
-      "status": "bald",
-      "sichtbar": "nur_branchenseite",
-      "einheit": "Mitarbeitende",
-      "einheit_einzahl": "Mitarbeitende Person",
-      "staffeln": [
-        {
-          "id": "s",
-          "bis": 10,
-          "preis_monat_rappen": 109000
-        }
-      ],
-      "staffeln_vorschlag": true,
-      "braucht": [],
-      "verbindungen": [],
-      "bald_text": "bald verfügbar"
-    },
-    {
-      "id": "buero_komplett",
-      "zielgruppe": "unternehmen",
-      "name": "Büro komplett",
-      "kurz": "Wie Büro Plus, dazu Ablage mit Suche, Terminvorschläge, Nachweismappe und Monatsbericht",
-      "status": "bald",
-      "sichtbar": "nur_branchenseite",
-      "einheit": "Mitarbeitende",
-      "einheit_einzahl": "Mitarbeitende Person",
-      "staffeln": [
-        {
-          "id": "s",
-          "bis": 20,
-          "preis_monat_rappen": 189000
-        }
-      ],
       "staffeln_vorschlag": true,
       "braucht": [],
       "verbindungen": [],
