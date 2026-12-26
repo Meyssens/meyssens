@@ -2882,6 +2882,18 @@ def konfigurator_seite(gemeinsam, vorlage_seite, alle_branchen):
     schreibe(PK.KONFIGURATOR.strip("/") + "/index.html", fuelle(vorlage_seite, werte))
 
 
+def paket_tabelle(b):
+    # Büro-Paket (Feld paket_enthaelt, E-201 N4): keine Grössenwahl, sondern Inhalt mit Grösse je Paket und ein fester Monatspreis
+    zeilen = "\n".join('        <tr><th scope="row">%s</th><td>%s</td></tr>'
+                       % (html.escape(KT.baustein(e["id"])["name"]),
+                          html.escape(next(t for i, t, _ in KT.staffeln(e["id"]) if i == e["staffel"]))) for e in b["paket_enthaelt"])
+    return ('      <table class="pz-stufen pz-staffeln"><caption class="sr-only">Inhalt und Monatspreis %s</caption>\n'
+            '        <thead><tr><th scope="col">Enthalten</th><th scope="col">Grösse</th></tr></thead>\n      <tbody>\n%s\n'
+            '        <tr><th scope="row">Preis</th><td>%s <small>pro Monat</small></td></tr>\n      </tbody></table>\n'
+            '      <p class="pz-enthalten">Feste Zusammenstellung, ohne Bündelrabatt.</p>\n'
+            % (html.escape(b["name"]), zeilen, KT.chf(b["staffeln"][0]["preis_monat_rappen"])))
+
+
 def staffel_tabelle(bid, titel):
     zeilen = "\n".join('        <tr><th scope="row">%s</th><td>%s <small>pro Monat</small></td></tr>' % (html.escape(text), KT.chf(rp))
                        for _, text, rp in KT.staffeln(bid))
@@ -2912,7 +2924,7 @@ def baustein_karte_preis(b):
             '      <p>%s</p>\n%s%s      %s\n    </article>'
             % (" pz-bald" if bald else "", ' aria-label="%s, bald verfügbar"' % html.escape(b["name"]) if bald else "",
                "Bald verfügbar, noch nicht bestellbar" if bald else "Paket", name, html.escape(b["kurz"]),
-               staffel_tabelle(b["id"], b["name"]), '      <p class="pz-enthalten">%s</p>\n' % html.escape(enthalten) if enthalten else "",
+               paket_tabelle(b) if b.get("paket_enthaelt") else staffel_tabelle(b["id"], b["name"]), '      <p class="pz-enthalten">%s</p>\n' % html.escape(enthalten) if enthalten else "",
                start_marke(KT.start(b["id"]))))
 
 
@@ -2940,7 +2952,8 @@ def preise_inhalt():
     g_einr, _ = KT.einrichtung_preise()
     gs = KT.gemeinde_start()
     return (kopf_mitte("bausteine", "Unternehmen", "Pakete für Unternehmen im Monatsabo",
-                       "Jedes Paket hat drei Grössen mit festem Monatspreis. Keine Einrichtungsgebühr, monatlich kündbar.", klasse="") +
+                       ("Jedes Paket hat drei Grössen mit festem Monatspreis; Büro-Pakete haben einen festen Preis." if KT.pakete_sichtbar()
+                        else "Jedes Paket hat drei Grössen mit festem Monatspreis.") + " Keine Einrichtungsgebühr, monatlich kündbar.", klasse="") +
             '  <div class="pz-bausteine r">\n%s\n  </div>\n' % "\n".join(baustein_karte_preis(b) for b in KT.bausteine()) +
             '  <div class="pz-bedingungen r">\n    <h3>Rabatt, Zahlweise und Einrichtung</h3>\n    <ul>\n%s\n    </ul>\n'
             '    <p>%s</p>\n  </div>\n' % ("\n".join("      <li>%s</li>" % html.escape(x) for x in bedingungen_unternehmen()), konfig_knopf()) +
