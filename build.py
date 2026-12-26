@@ -2899,7 +2899,7 @@ def paket_tabelle(b):
     return ('      <table class="pz-stufen pz-staffeln"><caption class="sr-only">Inhalt und Monatspreis %s</caption>\n'
             '        <thead><tr><th scope="col">Enthalten</th><th scope="col">Grösse</th></tr></thead>\n      <tbody>\n%s\n'
             '        <tr><th scope="row">Preis</th><td>%s <small>pro Monat</small></td></tr>\n      </tbody></table>\n'
-            '      <p class="pz-enthalten">Feste Zusammenstellung, ohne Bündelrabatt.</p>\n'
+            '      <p class="pz-enthalten">Feste Zusammenstellung.</p>\n'
             % (html.escape(b["name"]), zeilen, KT.chf(b["staffeln"][0]["preis_monat_rappen"])))
 
 

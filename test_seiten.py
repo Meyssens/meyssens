@@ -1030,7 +1030,12 @@ for url, text in [("/gemeinden/", seiten["/gemeinden/"][0])] + [(u, x) for u, x 
     m = GEMEINDE_MONAT.search(sichtbar_text(text))
     if m:
         fehler.append("%s: Gemeinden zahlen nur jährlich, gefunden «%s»" % (url, m.group(0)))
+# Beträge, die auch ein Unternehmenspreis sind (Katalog .5: Büro-Paket Gross CHF 1'190 = 11'900/10), zählen nicht als Gemeinde-Monatspreis
+_u_preise = {st["preis_monat_rappen"] for b_ in json.load(open(ROOT / "assets" / "katalog.json", encoding="utf-8"))["bausteine"]
+             if b_.get("zielgruppe") == "unternehmen" for st in b_.get("staffeln", []) if "preis_monat_rappen" in st}
 for g in KT.gemeinde_pakete():
+    if g["preis_monat_rappen"] in _u_preise:
+        continue
     if KT.chf(g["preis_monat_rappen"]) + " pro Monat" in html.unescape(seiten["/preise/"][0]):
         fehler.append("/preise/: Gemeinde-Monatspreis %s" % KT.chf(g["preis_monat_rappen"]))
 # Kennzeichnung bei jedem Baustein (Paketseiten, Branchenseiten mit Paket, /preise/) nur aus startbereitschaft.json

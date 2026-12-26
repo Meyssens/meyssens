@@ -106,7 +106,7 @@ def buendel_text():
     return "Bündelrabatt: %s.%s" % (", ".join("%d %% ab %d Paketen" % (r["prozent"], r["ab_bausteine"]) for r in buendel()), PAKET_HINWEIS if pakete_sichtbar() else "")
 
 
-PAKET_HINWEIS = " Büro-Pakete ohne Bündelrabatt."
+PAKET_HINWEIS = ""   # Lionel 26.12.2026 (Katalog .5): Hinweis «ohne Bündelrabatt» gestrichen
 
 
 def pakete_sichtbar():
