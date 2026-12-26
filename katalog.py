@@ -149,6 +149,11 @@ def einrichtung_unternehmen_satz():
 
 def start(bid):
     """Kennzeichnung eines Pakets: {modus, werktage, marke, text} aus startbereitschaft.json."""
+    pk = None if bid in START["bausteine"] else next((b.get("paket_enthaelt") for b in KAT["bausteine"] if b["id"] == bid), None)
+    if pk:  # Büro-Paket: richtet sich so ein wie seine Pakete (gleiche Regel wie konfigurator.js, E-201 N3)
+        alle = [START["bausteine"].get(x["id"]) or {"modus": "wir_richten_ein", "werktage": 10} for x in pk]
+        return _start({"modus": "sofort" if all(x["modus"] == "sofort" for x in alle) else "wir_richten_ein",
+                       "werktage": max(x.get("werktage") or x.get("werktage_auftrag") or 0 for x in alle)})
     e = START["bausteine"].get(bid) or {"modus": "wir_richten_ein", "werktage": 10}
     return _start(e)
 
