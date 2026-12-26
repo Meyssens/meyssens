@@ -35,8 +35,8 @@
       return `<div class="karte" ${bald ? 'aria-disabled="true"' : ""}>
         <label class="zeile"><input type="checkbox" data-id="${b.id}" ${paket(b) ? 'data-paket="' + (b.paket_enthaelt || []).map(e => e.id).join(" ") + '"' : ""} ${bald ? "disabled" : ""}> <strong>${esc(b.name)}</strong>${bald ? " (bald verfügbar)" : ""}</label>
         <p class="klein">${esc(b.kurz)}</p>${extra.length ? `<p class="klein">Enthalten: ${extra.map(esc).join("; ")}</p>` : ""}
-        ${paket(b) && b.staffeln.length === 1   // E-201 N4: Paket hat nur eine Grösse, darum keine Auswahl, nur der Preis (ohne Bündelrabatt)
-          ? `<input type="hidden" data-staffel="${b.id}" value="${b.staffeln[0].id}"><p class="klein">Feste Zusammenstellung, ohne Bündelrabatt</p>`
+        ${paket(b) && b.staffeln.length === 1   // E-201 N4: Paket hat nur eine Grösse, darum keine Auswahl, nur der Preis (eigene Gesamtleistung, E-211)
+          ? `<input type="hidden" data-staffel="${b.id}" value="${b.staffeln[0].id}"><p class="klein">Feste Zusammenstellung</p>`
           : `<label for="st-${b.id}">Grösse</label><select id="st-${b.id}" data-staffel="${b.id}" ${bald ? "disabled" : ""}>${opt}</select>`}
         <p>${startLabel(b.id)}</p></div>`;
     }).join("");
