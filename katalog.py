@@ -102,7 +102,15 @@ def buendel():
 
 def buendel_text():
     # «Bündelrabatt: 10 % ab 2 Paketen, 15 % ab 3 Paketen.»
-    return "Bündelrabatt: %s." % ", ".join("%d %% ab %d Paketen" % (r["prozent"], r["ab_bausteine"]) for r in buendel())
+    # Büro-Pakete (Feld paket_enthaelt) zählen nicht mit und erhalten keinen Rabatt (preis.js, E-201); Hinweis nur, solange eines angeboten wird
+    return "Bündelrabatt: %s.%s" % (", ".join("%d %% ab %d Paketen" % (r["prozent"], r["ab_bausteine"]) for r in buendel()), PAKET_HINWEIS if pakete_sichtbar() else "")
+
+
+PAKET_HINWEIS = " Büro-Pakete ohne Bündelrabatt."
+
+
+def pakete_sichtbar():
+    return any(b.get("paket_enthaelt") and b["status"] == "verfuegbar" for b in KAT["bausteine"])
 
 
 def jahres_text():

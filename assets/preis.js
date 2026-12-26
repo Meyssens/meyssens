@@ -36,19 +36,31 @@
       if (gesehen[b.id]) throw fehler("baustein_doppelt", "Baustein «" + b.name + "» ist doppelt.", "bausteine");
       gesehen[b.id] = true;
       if (b.status !== "verfuegbar") throw fehler("baustein_bald", "«" + b.name + "» ist noch nicht bestellbar.", "bausteine");
+      if (b.nur_im_paket) {   // E-201 Nachtrag 3: nie einzeln, nur innerhalb eines Pakets
+        var inP = kat.bausteine.filter(function (x) { return (x.paket_enthaelt || []).some(function (e) { return e.id === b.id; }); })
+          .map(function (x) { return "«" + x.name + "»"; });
+        throw fehler("nur_im_paket", "«" + b.name + "» gibt es nur im " + inP.join(" oder im ") + ".", "bausteine");
+      }
       var s = b.staffeln.find(function (s) { return s.id === w.staffel; });
       if (!s) throw fehler("staffel_unbekannt", "Staffel für «" + b.name + "» fehlt oder ist ungültig.", "bausteine");
-      pos.push({id: b.id, staffel: s.id, text: b.name + " bis " + tausender(s.bis) + " " + b.einheit, preis_monat_rappen: s.preis_monat_rappen});
+      var paket = (b.paket_enthaelt || []).length > 0;
+      pos.push({id: b.id, staffel: s.id, text: paket ? b.name : b.name + " bis " + tausender(s.bis) + " " + b.einheit, preis_monat_rappen: s.preis_monat_rappen});
       ids.push(b.id);
     });
+    var imPaket = {}, nImPaket = 0;   // E-201 Nachtrag 3: nichts doppelt (Paket + enthaltener Baustein, Pakete mit Überschneidung)
+    ids.forEach(function (i) { (nachId[i].paket_enthaelt || []).forEach(function (e) {
+      if (gesehen[e.id] || imPaket[e.id]) throw fehler("im_paket_enthalten", "«" + nachId[e.id].name + "» ist im «" + nachId[i].name + "» schon enthalten.", "bausteine");
+      imPaket[e.id] = i; nImPaket++; }); });
+    Object.keys(imPaket).forEach(function (k) { gesehen[k] = true; });
+    var einzeln = ids.filter(function (i) { return !(nachId[i].paket_enthaelt || []).length; });   // Pakete ohne Bündelrabatt
     ids.forEach(function (i) { (nachId[i].braucht || []).forEach(function (n) {
       if (!gesehen[n]) throw fehler("braucht", "«" + nachId[i].name + "» braucht «" + nachId[n].name + "».", "bausteine"); }); });
     if (!pos.length) throw fehler("leer", "Bitte mindestens einen Baustein wählen.", "bausteine");
     var zw = pos.reduce(function (a, p) { return a + p.preis_monat_rappen; }, 0);
-    var basis = pos.filter(function (p) { return ids.indexOf(p.id) >= 0; }).reduce(function (a, p) { return a + p.preis_monat_rappen; }, 0);
+    var basis = pos.filter(function (p) { return einzeln.indexOf(p.id) >= 0; }).reduce(function (a, p) { return a + p.preis_monat_rappen; }, 0);
     var proz = 0;
     if (zg === "unternehmen") (kat.buendel_rabatt || []).slice().sort(function (a, b) { return a.ab_bausteine - b.ab_bausteine; })
-      .forEach(function (r) { if (ids.length >= r.ab_bausteine) proz = r.prozent; });
+      .forEach(function (r) { if (einzeln.length >= r.ab_bausteine) proz = r.prozent; });
     var total = runde5(zw - basis * proz / 100);
     var jahr = zahlweise === "jahr" ? total * (12 - ((kat.jahreszahlung || {}).rabatt_monate || 0)) : null;
     var einmalig = 0;
@@ -56,7 +68,7 @@
       var e = kat.einrichtung_durch_uns || {};
       if (zg === "gemeinde") einmalig = e.gemeinde.preis_rappen;
       else e.unternehmen.staffeln.slice().sort(function (a, b) { return a.ab_bausteine - b.ab_bausteine; })
-        .forEach(function (st) { if (ids.length >= st.ab_bausteine) einmalig = st.preis_rappen; });
+        .forEach(function (st) { if (einzeln.length + nImPaket >= st.ab_bausteine) einmalig = st.preis_rappen; });
     }
     return {katalog_version: kat.version, positionen: pos, zwischensumme_rappen: zw, rabatt_prozent: proz,
             rabatt_rappen: zw - total, total_monat_rappen: total, zahlweise: zahlweise, total_jahr_rappen: jahr,

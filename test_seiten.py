@@ -794,7 +794,7 @@ if sorted(k_chips) != alle_branchen or sorted(k_koepfe) != alle_branchen:
     fehler.append("/konfigurator/: nicht genau ein Chip und ein Kopf je Branche (%d/%d von %d)" % (len(k_chips), len(k_koepfe), len(alle_branchen)))
 import katalog as KT
 k_frei = sorted(b["id"] for b in KT.bausteine("unternehmen") if not KT.bald(b["id"]))
-if sorted(re.findall(r'<figure class="ka-dok" data-vorschau="([a-z]+)">', k_text)) != k_frei:
+if sorted(re.findall(r'<figure class="ka-dok" data-vorschau="([a-z_]+)">', k_text)) != k_frei:
     fehler.append("/konfigurator/: Vorschau fehlt für einen bestellbaren Baustein")
 if k_text.count("Beispiel mit erfundenen Daten") < len(k_frei) + len(alle_branchen):
     fehler.append("/konfigurator/: Vorschauen nicht als Beispiel mit erfundenen Daten gekennzeichnet")

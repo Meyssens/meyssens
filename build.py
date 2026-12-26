@@ -158,7 +158,9 @@ BRANCHEN_NEU = BN.lade(ROOT)
 # Konfigurator, bis sie bestellbar sind (Entscheid Lionel 13.12.2026). katalog.json bleibt byte-gleich mit web; hier nur ausgeblendet.
 KT.VERBORGEN = {b["id"]: b for b in KT.KAT["bausteine"]
                 if b.get("sichtbar") == "nur_branchenseite"  # Feld von web (E-156)
-                or (b["status"] != "verfuegbar" and any(n.get("tief", {}).get("paket") == b["id"] for n in BRANCHEN_NEU["branchen"].values()))}
+                or (b["status"] != "verfuegbar" and any(n.get("tief", {}).get("paket") == b["id"] for n in BRANCHEN_NEU["branchen"].values()))
+                # Büro-Pakete (Feld paket_enthaelt) erst zeigen, wenn bestellbar; nie einzeln angebotene Bausteine nie (wie konfigurator.js, E-201)
+                or (b.get("paket_enthaelt") and b["status"] != "verfuegbar") or b.get("nur_im_paket")}
 KT.KAT["bausteine"] = [b for b in KT.KAT["bausteine"] if b["id"] not in KT.VERBORGEN]
 PAKET_NACH_KATALOG = {q["katalog"]: q for q in PK.PAKETE if q.get("katalog")}
 BRANCHEN_PAKET, BRANCHEN_ARGUMENT = {}, {}
@@ -2636,6 +2638,7 @@ KA_SYMBOL = {  # Kopf der Baustein-Vorschauen im Konfigurator
     "wartung": '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="m9 15 2 2 4-4"/>',
     "unterlagen": '<path d="M12 15V4"/><path d="m7 9 5-5 5 5"/><path d="M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/>',
     "offerten": '<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><path d="m10 15 2 2 3-4"/>',
+    "paket_basis": '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M8 12h8M8 16h5"/>',
     # Branchenpakete und Module (bisher «bald», Vorschau schon vorbereitet, damit der Build beim Wechsel auf bestellbar nicht abbricht)
     "kanzlei": '<rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M9 8h6M9 12h6M9 16h3"/>',
     "fristwaechter": '<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5"/><path d="M9 2h6"/>',
@@ -2702,7 +2705,7 @@ def konfigurator_adaptiv(root):
                   '          <p class="ka-branche-titel">%s</p>\n          <p>%s</p>\n        </div>\n      </article>\n'
                   % (e(d["unternehmen_allgemein"]["titel"]), e(d["unternehmen_allgemein"]["text"])))
     rb = sorted(KT.KAT["buendel_rabatt"], key=lambda r: r["ab_bausteine"])
-    rabatt = d["rabatt"] % {"a1": rb[0]["ab_bausteine"], "p1": rb[0]["prozent"], "a2": rb[1]["ab_bausteine"], "p2": rb[1]["prozent"]}
+    rabatt = d["rabatt"] % {"a1": rb[0]["ab_bausteine"], "p1": rb[0]["prozent"], "a2": rb[1]["ab_bausteine"], "p2": rb[1]["prozent"]} + (KT.PAKET_HINWEIS if KT.pakete_sichtbar() else "")
     # Vorschauen je Baustein (erfundene Daten); JavaScript setzt sie in die Karten von konfigurator.js
     vorschauen = []
     for bid in frei:

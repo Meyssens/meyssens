@@ -1,524 +1,680 @@
 {
- "schema": 1,
- "version": "2026-12-09.1",
- "gueltig_ab": "2027-01-04",
- "waehrung": "CHF",
- "mwst_hinweis": "Alle Preise in CHF. Endpreise: Meyssens ist nicht MWST-pflichtig, es wird keine MWST verrechnet.",
- "abrechnung": "Unternehmen: monatlich oder jährlich im Voraus; Monatsabo auf Ende des laufenden Abrechnungsmonats, Jahresabo auf Ende des laufenden Abrechnungsjahres kündbar. Gemeinden: nur Jahresrechnung, kündbar auf Ende des laufenden Abrechnungsjahres. Keine Pflicht-Einrichtungsgebühr.",
- "buendel_rabatt": [
-  {
-   "ab_bausteine": 2,
-   "prozent": 10
-  },
-  {
-   "ab_bausteine": 3,
-   "prozent": 15
-  }
- ],
- "bausteine": [
-  {
-   "id": "mahnwesen",
-   "zielgruppe": "unternehmen",
-   "name": "Mahnwesen",
-   "kurz": "QR-Rechnung, Erinnerung, Mahnstufen, Zahlungsabgleich (camt)",
-   "status": "verfuegbar",
-   "einheit": "Rechnungen pro Monat",
-   "staffeln": [
+  "schema": 1,
+  "version": "2026-12-26.1",
+  "gueltig_ab": "2027-01-04",
+  "waehrung": "CHF",
+  "mwst_hinweis": "Alle Preise in CHF. Endpreise: Meyssens ist nicht MWST-pflichtig, es wird keine MWST verrechnet.",
+  "abrechnung": "Unternehmen: monatlich oder jährlich im Voraus; Monatsabo auf Ende des laufenden Abrechnungsmonats, Jahresabo auf Ende des laufenden Abrechnungsjahres kündbar. Gemeinden: nur Jahresrechnung, kündbar auf Ende des laufenden Abrechnungsjahres. Keine Pflicht-Einrichtungsgebühr.",
+  "buendel_rabatt": [
     {
-     "id": "s",
-     "bis": 50,
-     "preis_monat_rappen": 8900
+      "ab_bausteine": 2,
+      "prozent": 10
     },
     {
-     "id": "m",
-     "bis": 200,
-     "preis_monat_rappen": 14900
-    },
-    {
-     "id": "l",
-     "bis": 1000,
-     "preis_monat_rappen": 24900
+      "ab_bausteine": 3,
+      "prozent": 15
     }
-   ],
-   "braucht": [],
-   "verbindungen": [
-    "csv_kunden",
-    "camt_upload",
-    "imap",
-    "microsoft365"
-   ],
-   "enthaelt": []
-  },
-  {
-   "id": "anfragen",
-   "zielgruppe": "unternehmen",
-   "name": "Anfragen",
-   "kurz": "Antwortentwürfe aus Ihren Vorlagen mit Platzhaltern (Name, Datum, Anliegen) zur Freigabe, Nachfassen, Terminbuchung",
-   "status": "verfuegbar",
-   "einheit": "Anfragen pro Monat",
-   "staffeln": [
-    {
-     "id": "s",
-     "bis": 50,
-     "preis_monat_rappen": 9900
-    },
-    {
-     "id": "m",
-     "bis": 200,
-     "preis_monat_rappen": 17900
-    },
-    {
-     "id": "l",
-     "bis": 600,
-     "preis_monat_rappen": 29900
-    }
-   ],
-   "braucht": [],
-   "verbindungen": [
-    "imap",
-    "microsoft365"
-   ],
-   "enthaelt": [
-    "Newsletter an die eigene Kundenliste (mit Abmeldelink)"
-   ],
-   "hinweis": "Die Entwürfe entstehen aus Ihren Textvorlagen; Sie ergänzen und geben frei. KI-formulierte Entwürfe folgen später."
-  },
-  {
-   "id": "wartung",
-   "zielgruppe": "unternehmen",
-   "name": "Wartung und Service",
-   "kurz": "Service-, MFK- und Wartungserinnerungen an Ihre Kundschaft, mit Terminvorschlag",
-   "status": "verfuegbar",
-   "einheit": "Kundinnen und Kunden in der Liste",
-   "staffeln": [
-    {
-     "id": "s",
-     "bis": 300,
-     "preis_monat_rappen": 8900
-    },
-    {
-     "id": "m",
-     "bis": 1500,
-     "preis_monat_rappen": 15900
-    },
-    {
-     "id": "l",
-     "bis": 5000,
-     "preis_monat_rappen": 25900
-    }
-   ],
-   "braucht": [],
-   "verbindungen": [
-    "csv_kunden",
-    "imap",
-    "microsoft365"
-   ],
-   "enthaelt": [
-    "Newsletter an die eigene Kundenliste (mit Abmeldelink)"
-   ],
-   "enthaelt_bald": [
-    "Reaktivierung früherer Kundschaft (nur mit Bestätigung des Werbehinweises beim Kauf)",
-    "Bewertungsbitte an Kundschaft"
-   ]
-  },
-  {
-   "id": "mailassistent",
-   "zielgruppe": "unternehmen",
-   "name": "Mail-Assistent",
-   "kurz": "Ordnet Mails nach Ihren Regeln, erkennt Fristen, schlägt Antworten vor (nur Entwürfe)",
-   "status": "bald",
-   "einheit": "Postfächer",
-   "staffeln": [
-    {
-     "id": "s",
-     "bis": 1,
-     "preis_monat_rappen": 7900
-    },
-    {
-     "id": "m",
-     "bis": 3,
-     "preis_monat_rappen": 14900
-    },
-    {
-     "id": "l",
-     "bis": 10,
-     "preis_monat_rappen": 29900
-    }
-   ],
-   "braucht": [],
-   "verbindungen": [
-    "imap",
-    "microsoft365"
-   ],
-   "bald_text": "bald verfügbar",
-   "einheit_einzahl": "Postfach"
-  },
-  {
-   "id": "unterlagen",
-   "zielgruppe": "unternehmen",
-   "name": "Unterlagen einfordern",
-   "kurz": "Unterlagen anfordern, persönlicher Hochlade-Link je Empfänger, Fortschritt und Erinnerungen (nur nach Freigabe)",
-   "status": "verfuegbar",
-   "einheit": "Empfängerinnen und Empfänger",
-   "staffeln": [
-    {
-     "id": "s",
-     "bis": 50,
-     "preis_monat_rappen": 7900
-    },
-    {
-     "id": "m",
-     "bis": 200,
-     "preis_monat_rappen": 14900
-    },
-    {
-     "id": "l",
-     "bis": 1000,
-     "preis_monat_rappen": 24900
-    }
-   ],
-   "braucht": [],
-   "verbindungen": [
-    "csv_kunden",
-    "imap",
-    "microsoft365"
-   ]
-  },
-  {
-   "id": "offerten",
-   "zielgruppe": "unternehmen",
-   "name": "Offerten nachfassen",
-   "kurz": "Offene Offerten im Blick, Nachfass-Entwürfe nach Ihren Fristen, Rückmeldungen erfasst",
-   "status": "verfuegbar",
-   "einheit": "Offerten pro Monat",
-   "staffeln": [
-    {
-     "id": "s",
-     "bis": 30,
-     "preis_monat_rappen": 7900
-    },
-    {
-     "id": "m",
-     "bis": 100,
-     "preis_monat_rappen": 14900
-    },
-    {
-     "id": "l",
-     "bis": 400,
-     "preis_monat_rappen": 24900
-    }
-   ],
-   "braucht": [],
-   "verbindungen": [
-    "csv_kunden",
-    "imap",
-    "microsoft365"
-   ]
-  },
-  {
-   "id": "chatbot",
-   "zielgruppe": "unternehmen",
-   "name": "Chatbot",
-   "kurz": "KI-Assistent auf Ihrer Website, antwortet nur aus Ihren Inhalten, Weiterleitung an einen Menschen",
-   "status": "bald",
-   "einheit": "Gespräche pro Monat",
-   "staffeln": [
-    {
-     "id": "s",
-     "bis": 300,
-     "preis_monat_rappen": 9900
-    },
-    {
-     "id": "m",
-     "bis": 1500,
-     "preis_monat_rappen": 19900
-    },
-    {
-     "id": "l",
-     "bis": 5000,
-     "preis_monat_rappen": 34900
-    }
-   ],
-   "braucht": [],
-   "verbindungen": [],
-   "bald_text": "bald verfügbar"
-  },
-  {
-   "id": "kanzlei",
-   "zielgruppe": "unternehmen",
-   "name": "Kanzlei",
-   "kurz": "Für Treuhandbüros: Checkliste pro Mandat, Fristenkalender und GwG-Dossier",
-   "status": "bald",
-   "einheit": "Mandate",
-   "einheit_einzahl": "Mandat",
-   "staffeln": [
-    {
-     "id": "s",
-     "bis": 50,
-     "preis_monat_rappen": 29900
-    },
-    {
-     "id": "m",
-     "bis": 200,
-     "preis_monat_rappen": 54900
-    },
-    {
-     "id": "l",
-     "bis": 1000,
-     "preis_monat_rappen": 89900
-    }
-   ],
-   "enthaelt": [
-    "Checkliste pro Mandat",
-    "Fristenkalender",
-    "GwG-Dossier"
-   ],
-   "braucht": [],
-   "verbindungen": [],
-   "bald_text": "bald verfügbar",
-   "sichtbar": "nur_branchenseite"
-  },
-  {
-   "id": "fristwaechter",
-   "zielgruppe": "unternehmen",
-   "name": "Fristwächter",
-   "status": "bald",
-   "einheit": "Projekte",
-   "einheit_einzahl": "Projekt",
-   "staffeln": [
-    {
-     "id": "s",
-     "bis": 20,
-     "preis_monat_rappen": 7900
-    },
-    {
-     "id": "m",
-     "bis": 100,
-     "preis_monat_rappen": 14900
-    }
-   ],
-   "kurz": "Für Bau, Elektro und Sanitär/Heizung: Fristen zu Bauhandwerkerpfandrecht, Mängelrüge, Verjährung und Schlechtwetter im Blick",
-   "sichtbar": "nur_branchenseite",
-   "staffeln_vorschlag": true,
-   "braucht": [],
-   "verbindungen": [],
-   "bald_text": "bald verfügbar"
-  },
-  {
-   "id": "wartungsheft",
-   "zielgruppe": "unternehmen",
-   "name": "Wartungsheft",
-   "status": "bald",
-   "einheit": "Anlagen",
-   "einheit_einzahl": "Anlage",
-   "staffeln": [
-    {
-     "id": "s",
-     "bis": 30,
-     "preis_monat_rappen": 4900
-    },
-    {
-     "id": "m",
-     "bis": 150,
-     "preis_monat_rappen": 9900
-    }
-   ],
-   "kurz": "Für Kälte, Klima und Wärmepumpen: Anlagenbuch und Prüffristen nach ChemRRV",
-   "sichtbar": "nur_branchenseite",
-   "staffeln_vorschlag": true,
-   "braucht": [],
-   "verbindungen": [],
-   "bald_text": "bald verfügbar"
-  },
-  {
-   "id": "gavcheck",
-   "zielgruppe": "unternehmen",
-   "name": "GAV-Check Reinigung",
-   "status": "bald",
-   "einheit": "Mitarbeitende",
-   "einheit_einzahl": "Mitarbeitende Person",
-   "staffeln": [
-    {
-     "id": "s",
-     "bis": 20,
-     "preis_monat_rappen": 4900
-    },
-    {
-     "id": "m",
-     "bis": 80,
-     "preis_monat_rappen": 9900
-    }
-   ],
-   "kurz": "Für Reinigungsbetriebe: Mindestlöhne und Zuschläge nach GAV Reinigung prüfen",
-   "sichtbar": "nur_branchenseite",
-   "staffeln_vorschlag": true,
-   "braucht": [],
-   "verbindungen": [],
-   "bald_text": "bald verfügbar"
-  },
-  {
-   "id": "buero_start",
-   "zielgruppe": "unternehmen",
-   "name": "Büro Start",
-   "kurz": "Für Betriebe mit 1 bis 5 Mitarbeitenden: Branchenpaket, Mail-Assistent, Mahnwesen, Unterlagen und Offerten nachfassen, eingerichtet durch uns",
-   "status": "bald",
-   "sichtbar": "nur_branchenseite",
-   "einheit": "Mitarbeitende",
-   "einheit_einzahl": "Mitarbeitende Person",
-   "staffeln": [
-    {
-     "id": "s",
-     "bis": 5,
-     "preis_monat_rappen": 59000
-    }
-   ],
-   "staffeln_vorschlag": true,
-   "braucht": [],
-   "verbindungen": [],
-   "bald_text": "bald verfügbar"
-  },
-  {
-   "id": "buero_plus",
-   "zielgruppe": "unternehmen",
-   "name": "Büro Plus",
-   "kurz": "Wie Büro Start, dazu eigenes Postfach mit Einordnung, Antwortentwürfen und Tageszusammenfassung sowie Offerten- und Rechnungsentwürfe aus Vorlagen",
-   "status": "bald",
-   "sichtbar": "nur_branchenseite",
-   "einheit": "Mitarbeitende",
-   "einheit_einzahl": "Mitarbeitende Person",
-   "staffeln": [
-    {
-     "id": "s",
-     "bis": 10,
-     "preis_monat_rappen": 109000
-    }
-   ],
-   "staffeln_vorschlag": true,
-   "braucht": [],
-   "verbindungen": [],
-   "bald_text": "bald verfügbar"
-  },
-  {
-   "id": "buero_komplett",
-   "zielgruppe": "unternehmen",
-   "name": "Büro komplett",
-   "kurz": "Wie Büro Plus, dazu Ablage mit Suche, Terminvorschläge, Nachweismappe und Monatsbericht",
-   "status": "bald",
-   "sichtbar": "nur_branchenseite",
-   "einheit": "Mitarbeitende",
-   "einheit_einzahl": "Mitarbeitende Person",
-   "staffeln": [
-    {
-     "id": "s",
-     "bis": 20,
-     "preis_monat_rappen": 189000
-    }
-   ],
-   "staffeln_vorschlag": true,
-   "braucht": [],
-   "verbindungen": [],
-   "bald_text": "bald verfügbar"
-  }
- ],
- "gemeinde_pakete": [
-  {
-   "id": "g_2000",
-   "name": "Beteiligungsplattform bis 2'000 Einwohner",
-   "bis_einwohner": 2000,
-   "preis_monat_rappen": 19000,
-   "preis_jahr_rappen": 190000
-  },
-  {
-   "id": "g_5000",
-   "name": "Beteiligungsplattform bis 5'000 Einwohner",
-   "bis_einwohner": 5000,
-   "preis_monat_rappen": 32000,
-   "preis_jahr_rappen": 320000
-  },
-  {
-   "id": "g_10000",
-   "name": "Beteiligungsplattform bis 10'000 Einwohner",
-   "bis_einwohner": 10000,
-   "preis_monat_rappen": 49000,
-   "preis_jahr_rappen": 490000
-  },
-  {
-   "id": "g_30000",
-   "name": "Beteiligungsplattform bis 30'000 Einwohner",
-   "bis_einwohner": 30000,
-   "preis_monat_rappen": 79000,
-   "preis_jahr_rappen": 790000
-  },
-  {
-   "id": "g_100000",
-   "name": "Beteiligungsplattform bis 100'000 Einwohner",
-   "bis_einwohner": 100000,
-   "preis_monat_rappen": 119000,
-   "preis_jahr_rappen": 1190000
-  }
- ],
- "gemeinde_enthalten": [
-  "eigene Adresse (name.mitwirken.meyssens.ch oder eigene Domain)",
-  "Name, Farben, Logo, Texte",
-  "Phasen, Kategorien, Karte",
-  "Deutsch, Französisch, Italienisch, Englisch",
-  "unbeschränkt Teilnehmende und Verfahren",
-  "Export Ihrer Daten jederzeit",
-  "Support per Mail"
- ],
- "jahreszahlung": {
-  "rabatt_monate": 2,
-  "text": "Jahreszahlung: 12 Monate zum Preis von 10, kündbar auf Ende des laufenden Abrechnungsjahres.",
-  "gemeinde": "Gemeinden zahlen nur per Jahresrechnung (Jahrespreis = 10 Monatspreise); kein Monatsabo.",
-  "nur_jahr_zielgruppen": [
-   "gemeinde"
-  ]
- },
- "einrichtung_durch_uns": {
-  "gemeinde": {
-   "preis_rappen": 49000,
-   "text": "Wir richten die Plattform nach Ihren Angaben ein (einmalig)."
-  },
-  "unternehmen": {
-   "staffeln": [
-    {
-     "ab_bausteine": 1,
-     "preis_rappen": 49000
-    },
-    {
-     "ab_bausteine": 2,
-     "preis_rappen": 99000
-    },
-    {
-     "ab_bausteine": 3,
-     "preis_rappen": 150000
-    }
-   ],
-   "text": "Wir richten die Pakete ein: Postfach, Kundenliste und Vorlagen (einmalig)."
-  }
- },
- "support": {
-  "einrichtung": "Die Einrichtung beginnt mit dem Zahlungseingang bzw. der Bestellung (Gemeinden)",
-  "antwort": "Support per Mail",
-  "ansprechpartner": "Persönlicher Ansprechpartner",
-  "gespraech": "Gespräche per Video oder Telefon nach Vereinbarung"
- },
- "mwst_klausel": "Wird Meyssens MWST-pflichtig, werden die Preise zuzüglich der gesetzlichen MWST in Rechnung gestellt.",
- "zahlarten": {
-  "unternehmen": [
-   {
-    "id": "rechnung",
-    "name": "Rechnung",
-    "text": "Rechnung mit QR-Zahlteil; erste Rechnung zahlbar in 10 Tagen, die Einrichtung beginnt mit dem Zahlungseingang; weitere Rechnungen zu Beginn jeder Periode, zahlbar in 30 Tagen"
-   }
   ],
-  "gemeinde": [
-   {
-    "id": "rechnung",
-    "name": "Rechnung",
-    "text": "Jahresrechnung mit QR-Zahlteil, zahlbar in 30 Tagen; die Einrichtung beginnt mit der Bestellung"
-   }
+  "bausteine": [
+    {
+      "id": "mahnwesen",
+      "zielgruppe": "unternehmen",
+      "name": "Mahnwesen",
+      "kurz": "QR-Rechnung, Erinnerung, Mahnstufen, Zahlungsabgleich (camt)",
+      "status": "verfuegbar",
+      "einheit": "Rechnungen pro Monat",
+      "staffeln": [
+        {
+          "id": "s",
+          "bis": 50,
+          "preis_monat_rappen": 8900
+        },
+        {
+          "id": "m",
+          "bis": 200,
+          "preis_monat_rappen": 14900
+        },
+        {
+          "id": "l",
+          "bis": 1000,
+          "preis_monat_rappen": 24900
+        }
+      ],
+      "braucht": [],
+      "verbindungen": [
+        "csv_kunden",
+        "camt_upload",
+        "imap",
+        "microsoft365"
+      ],
+      "enthaelt": []
+    },
+    {
+      "id": "anfragen",
+      "zielgruppe": "unternehmen",
+      "name": "Anfragen",
+      "kurz": "Antwortentwürfe aus Ihren Vorlagen mit Platzhaltern (Name, Datum, Anliegen) zur Freigabe, Nachfassen, Terminbuchung",
+      "status": "verfuegbar",
+      "einheit": "Anfragen pro Monat",
+      "staffeln": [
+        {
+          "id": "s",
+          "bis": 50,
+          "preis_monat_rappen": 9900
+        },
+        {
+          "id": "m",
+          "bis": 200,
+          "preis_monat_rappen": 17900
+        },
+        {
+          "id": "l",
+          "bis": 600,
+          "preis_monat_rappen": 29900
+        }
+      ],
+      "braucht": [],
+      "verbindungen": [
+        "imap",
+        "microsoft365"
+      ],
+      "enthaelt": [
+        "Newsletter an die eigene Kundenliste (mit Abmeldelink)"
+      ],
+      "hinweis": "Die Entwürfe entstehen aus Ihren Textvorlagen; Sie ergänzen und geben frei. KI-formulierte Entwürfe folgen später."
+    },
+    {
+      "id": "wartung",
+      "zielgruppe": "unternehmen",
+      "name": "Wartung und Service",
+      "kurz": "Service-, MFK- und Wartungserinnerungen an Ihre Kundschaft, mit Terminvorschlag",
+      "status": "verfuegbar",
+      "einheit": "Kundinnen und Kunden in der Liste",
+      "staffeln": [
+        {
+          "id": "s",
+          "bis": 300,
+          "preis_monat_rappen": 8900
+        },
+        {
+          "id": "m",
+          "bis": 1500,
+          "preis_monat_rappen": 15900
+        },
+        {
+          "id": "l",
+          "bis": 5000,
+          "preis_monat_rappen": 25900
+        }
+      ],
+      "braucht": [],
+      "verbindungen": [
+        "csv_kunden",
+        "imap",
+        "microsoft365"
+      ],
+      "enthaelt": [
+        "Newsletter an die eigene Kundenliste (mit Abmeldelink)"
+      ],
+      "enthaelt_bald": [
+        "Reaktivierung früherer Kundschaft (nur mit Bestätigung des Werbehinweises beim Kauf)",
+        "Bewertungsbitte an Kundschaft"
+      ]
+    },
+    {
+      "id": "mailassistent",
+      "zielgruppe": "unternehmen",
+      "name": "Mail-Assistent",
+      "kurz": "Ordnet Mails nach Ihren Regeln, erkennt Fristen, schlägt Antworten vor (nur Entwürfe)",
+      "status": "bald",
+      "einheit": "Postfächer",
+      "staffeln": [
+        {
+          "id": "s",
+          "bis": 1,
+          "preis_monat_rappen": 7900
+        },
+        {
+          "id": "m",
+          "bis": 3,
+          "preis_monat_rappen": 14900
+        },
+        {
+          "id": "l",
+          "bis": 10,
+          "preis_monat_rappen": 29900
+        }
+      ],
+      "braucht": [],
+      "verbindungen": [
+        "imap",
+        "microsoft365"
+      ],
+      "bald_text": "bald verfügbar",
+      "einheit_einzahl": "Postfach"
+    },
+    {
+      "id": "unterlagen",
+      "zielgruppe": "unternehmen",
+      "name": "Unterlagen einfordern",
+      "kurz": "Unterlagen anfordern, persönlicher Hochlade-Link je Empfänger, Fortschritt und Erinnerungen (nur nach Freigabe)",
+      "status": "verfuegbar",
+      "einheit": "Empfängerinnen und Empfänger",
+      "staffeln": [
+        {
+          "id": "s",
+          "bis": 50,
+          "preis_monat_rappen": 7900
+        },
+        {
+          "id": "m",
+          "bis": 200,
+          "preis_monat_rappen": 14900
+        },
+        {
+          "id": "l",
+          "bis": 1000,
+          "preis_monat_rappen": 24900
+        }
+      ],
+      "braucht": [],
+      "verbindungen": [
+        "csv_kunden",
+        "imap",
+        "microsoft365"
+      ]
+    },
+    {
+      "id": "offerten",
+      "zielgruppe": "unternehmen",
+      "name": "Offerten nachfassen",
+      "kurz": "Offene Offerten im Blick, Nachfass-Entwürfe nach Ihren Fristen, Rückmeldungen erfasst",
+      "status": "verfuegbar",
+      "einheit": "Offerten pro Monat",
+      "staffeln": [
+        {
+          "id": "s",
+          "bis": 30,
+          "preis_monat_rappen": 7900
+        },
+        {
+          "id": "m",
+          "bis": 100,
+          "preis_monat_rappen": 14900
+        },
+        {
+          "id": "l",
+          "bis": 400,
+          "preis_monat_rappen": 24900
+        }
+      ],
+      "braucht": [],
+      "verbindungen": [
+        "csv_kunden",
+        "imap",
+        "microsoft365"
+      ]
+    },
+    {
+      "id": "chatbot",
+      "zielgruppe": "unternehmen",
+      "name": "Chatbot",
+      "kurz": "KI-Assistent auf Ihrer Website, antwortet nur aus Ihren Inhalten, Weiterleitung an einen Menschen",
+      "status": "bald",
+      "einheit": "Gespräche pro Monat",
+      "staffeln": [
+        {
+          "id": "s",
+          "bis": 300,
+          "preis_monat_rappen": 9900
+        },
+        {
+          "id": "m",
+          "bis": 1500,
+          "preis_monat_rappen": 19900
+        },
+        {
+          "id": "l",
+          "bis": 5000,
+          "preis_monat_rappen": 34900
+        }
+      ],
+      "braucht": [],
+      "verbindungen": [],
+      "bald_text": "bald verfügbar"
+    },
+    {
+      "id": "kanzlei",
+      "zielgruppe": "unternehmen",
+      "name": "Kanzlei",
+      "kurz": "Für Treuhandbüros: Checkliste pro Mandat, Fristenkalender und GwG-Dossier",
+      "status": "bald",
+      "einheit": "Mandate",
+      "einheit_einzahl": "Mandat",
+      "staffeln": [
+        {
+          "id": "s",
+          "bis": 50,
+          "preis_monat_rappen": 29900
+        },
+        {
+          "id": "m",
+          "bis": 200,
+          "preis_monat_rappen": 54900
+        },
+        {
+          "id": "l",
+          "bis": 1000,
+          "preis_monat_rappen": 89900
+        }
+      ],
+      "enthaelt": [
+        "Checkliste pro Mandat",
+        "Fristenkalender",
+        "GwG-Dossier"
+      ],
+      "braucht": [],
+      "verbindungen": [],
+      "bald_text": "bald verfügbar",
+      "sichtbar": "nur_branchenseite"
+    },
+    {
+      "id": "fristwaechter",
+      "zielgruppe": "unternehmen",
+      "name": "Fristwächter",
+      "status": "bald",
+      "einheit": "Projekte",
+      "einheit_einzahl": "Projekt",
+      "staffeln": [
+        {
+          "id": "s",
+          "bis": 20,
+          "preis_monat_rappen": 7900
+        },
+        {
+          "id": "m",
+          "bis": 100,
+          "preis_monat_rappen": 14900
+        }
+      ],
+      "kurz": "Für Bau, Elektro und Sanitär/Heizung: Fristen zu Bauhandwerkerpfandrecht, Mängelrüge, Verjährung und Schlechtwetter im Blick",
+      "sichtbar": "nur_branchenseite",
+      "staffeln_vorschlag": true,
+      "braucht": [],
+      "verbindungen": [],
+      "bald_text": "bald verfügbar"
+    },
+    {
+      "id": "wartungsheft",
+      "zielgruppe": "unternehmen",
+      "name": "Wartungsheft",
+      "status": "bald",
+      "einheit": "Anlagen",
+      "einheit_einzahl": "Anlage",
+      "staffeln": [
+        {
+          "id": "s",
+          "bis": 30,
+          "preis_monat_rappen": 4900
+        },
+        {
+          "id": "m",
+          "bis": 150,
+          "preis_monat_rappen": 9900
+        }
+      ],
+      "kurz": "Für Kälte, Klima und Wärmepumpen: Anlagenbuch und Prüffristen nach ChemRRV",
+      "sichtbar": "nur_branchenseite",
+      "staffeln_vorschlag": true,
+      "braucht": [],
+      "verbindungen": [],
+      "bald_text": "bald verfügbar"
+    },
+    {
+      "id": "gavcheck",
+      "zielgruppe": "unternehmen",
+      "name": "GAV-Check Reinigung",
+      "status": "bald",
+      "einheit": "Mitarbeitende",
+      "einheit_einzahl": "Mitarbeitende Person",
+      "staffeln": [
+        {
+          "id": "s",
+          "bis": 20,
+          "preis_monat_rappen": 4900
+        },
+        {
+          "id": "m",
+          "bis": 80,
+          "preis_monat_rappen": 9900
+        }
+      ],
+      "kurz": "Für Reinigungsbetriebe: Mindestlöhne und Zuschläge nach GAV Reinigung prüfen",
+      "sichtbar": "nur_branchenseite",
+      "staffeln_vorschlag": true,
+      "braucht": [],
+      "verbindungen": [],
+      "bald_text": "bald verfügbar"
+    },
+    {
+      "id": "buero_start",
+      "zielgruppe": "unternehmen",
+      "name": "Büro Start",
+      "kurz": "Für Betriebe mit 1 bis 5 Mitarbeitenden: Branchenpaket, Mail-Assistent, Mahnwesen, Unterlagen und Offerten nachfassen, eingerichtet durch uns",
+      "status": "bald",
+      "sichtbar": "nur_branchenseite",
+      "einheit": "Mitarbeitende",
+      "einheit_einzahl": "Mitarbeitende Person",
+      "staffeln": [
+        {
+          "id": "s",
+          "bis": 5,
+          "preis_monat_rappen": 59000
+        }
+      ],
+      "staffeln_vorschlag": true,
+      "braucht": [],
+      "verbindungen": [],
+      "bald_text": "bald verfügbar"
+    },
+    {
+      "id": "buero_plus",
+      "zielgruppe": "unternehmen",
+      "name": "Büro Plus",
+      "kurz": "Wie Büro Start, dazu eigenes Postfach mit Einordnung, Antwortentwürfen und Tageszusammenfassung sowie Offerten- und Rechnungsentwürfe aus Vorlagen",
+      "status": "bald",
+      "sichtbar": "nur_branchenseite",
+      "einheit": "Mitarbeitende",
+      "einheit_einzahl": "Mitarbeitende Person",
+      "staffeln": [
+        {
+          "id": "s",
+          "bis": 10,
+          "preis_monat_rappen": 109000
+        }
+      ],
+      "staffeln_vorschlag": true,
+      "braucht": [],
+      "verbindungen": [],
+      "bald_text": "bald verfügbar"
+    },
+    {
+      "id": "buero_komplett",
+      "zielgruppe": "unternehmen",
+      "name": "Büro komplett",
+      "kurz": "Wie Büro Plus, dazu Ablage mit Suche, Terminvorschläge, Nachweismappe und Monatsbericht",
+      "status": "bald",
+      "sichtbar": "nur_branchenseite",
+      "einheit": "Mitarbeitende",
+      "einheit_einzahl": "Mitarbeitende Person",
+      "staffeln": [
+        {
+          "id": "s",
+          "bis": 20,
+          "preis_monat_rappen": 189000
+        }
+      ],
+      "staffeln_vorschlag": true,
+      "braucht": [],
+      "verbindungen": [],
+      "bald_text": "bald verfügbar"
+    },
+    {
+      "id": "rechnung_kunde",
+      "zielgruppe": "unternehmen",
+      "name": "Rechnungen schreiben",
+      "kurz": "Rechnung aus Offerte oder Vorlage, MWST je Satz, QR-Zahlteil, Versand erst nach Ihrer Freigabe, danach im Mahnwesen",
+      "status": "bald",
+      "sichtbar": "nur_branchenseite",
+      "einheit": "Rechnungen pro Monat",
+      "einheit_einzahl": "Rechnung",
+      "staffeln": [
+        {
+          "id": "s",
+          "bis": 50,
+          "preis_monat_rappen": 7900
+        },
+        {
+          "id": "m",
+          "bis": 200,
+          "preis_monat_rappen": 14900
+        },
+        {
+          "id": "l",
+          "bis": 1000,
+          "preis_monat_rappen": 24900
+        }
+      ],
+      "braucht": [],
+      "verbindungen": [
+        "csv_kunden"
+      ],
+      "bald_text": "bald verfügbar",
+      "nur_im_paket": true
+    },
+    {
+      "id": "paket_basis",
+      "zielgruppe": "unternehmen",
+      "name": "Büro-Paket Basis",
+      "kurz": "Mahnwesen, Offerten nachfassen, Wartung und Service",
+      "status": "verfuegbar",
+      "einheit": "Paket",
+      "einheit_einzahl": "Paket",
+      "staffeln": [
+        {
+          "id": "s",
+          "bis": 1,
+          "preis_monat_rappen": 25700
+        }
+      ],
+      "paket_enthaelt": [
+        {
+          "id": "mahnwesen",
+          "staffel": "s"
+        },
+        {
+          "id": "offerten",
+          "staffel": "s"
+        },
+        {
+          "id": "wartung",
+          "staffel": "s"
+        }
+      ],
+      "braucht": [],
+      "verbindungen": [],
+      "bald_text": "bald verfügbar"
+    },
+    {
+      "id": "paket_buero",
+      "zielgruppe": "unternehmen",
+      "name": "Büro-Paket",
+      "kurz": "Basis, dazu Anfragen, Unterlagen einfordern und Rechnungen schreiben",
+      "status": "bald",
+      "einheit": "Paket",
+      "einheit_einzahl": "Paket",
+      "staffeln": [
+        {
+          "id": "s",
+          "bis": 1,
+          "preis_monat_rappen": 51400
+        }
+      ],
+      "paket_enthaelt": [
+        {
+          "id": "mahnwesen",
+          "staffel": "s"
+        },
+        {
+          "id": "offerten",
+          "staffel": "s"
+        },
+        {
+          "id": "wartung",
+          "staffel": "s"
+        },
+        {
+          "id": "anfragen",
+          "staffel": "s"
+        },
+        {
+          "id": "unterlagen",
+          "staffel": "s"
+        },
+        {
+          "id": "rechnung_kunde",
+          "staffel": "s"
+        }
+      ],
+      "braucht": [],
+      "verbindungen": [],
+      "bald_text": "bald verfügbar"
+    },
+    {
+      "id": "paket_gross",
+      "zielgruppe": "unternehmen",
+      "name": "Büro-Paket Gross",
+      "kurz": "Die sechs Bausteine des Büro-Pakets in der Staffel M",
+      "status": "bald",
+      "einheit": "Paket",
+      "einheit_einzahl": "Paket",
+      "staffeln": [
+        {
+          "id": "s",
+          "bis": 1,
+          "preis_monat_rappen": 93400
+        }
+      ],
+      "paket_enthaelt": [
+        {
+          "id": "mahnwesen",
+          "staffel": "m"
+        },
+        {
+          "id": "offerten",
+          "staffel": "m"
+        },
+        {
+          "id": "wartung",
+          "staffel": "m"
+        },
+        {
+          "id": "anfragen",
+          "staffel": "m"
+        },
+        {
+          "id": "unterlagen",
+          "staffel": "m"
+        },
+        {
+          "id": "rechnung_kunde",
+          "staffel": "m"
+        }
+      ],
+      "braucht": [],
+      "verbindungen": [],
+      "bald_text": "bald verfügbar"
+    }
   ],
-  "hinweis": "Zahlung auf Rechnung mit QR-Zahlteil."
- }
+  "gemeinde_pakete": [
+    {
+      "id": "g_2000",
+      "name": "Beteiligungsplattform bis 2'000 Einwohner",
+      "bis_einwohner": 2000,
+      "preis_monat_rappen": 19000,
+      "preis_jahr_rappen": 190000
+    },
+    {
+      "id": "g_5000",
+      "name": "Beteiligungsplattform bis 5'000 Einwohner",
+      "bis_einwohner": 5000,
+      "preis_monat_rappen": 32000,
+      "preis_jahr_rappen": 320000
+    },
+    {
+      "id": "g_10000",
+      "name": "Beteiligungsplattform bis 10'000 Einwohner",
+      "bis_einwohner": 10000,
+      "preis_monat_rappen": 49000,
+      "preis_jahr_rappen": 490000
+    },
+    {
+      "id": "g_30000",
+      "name": "Beteiligungsplattform bis 30'000 Einwohner",
+      "bis_einwohner": 30000,
+      "preis_monat_rappen": 79000,
+      "preis_jahr_rappen": 790000
+    },
+    {
+      "id": "g_100000",
+      "name": "Beteiligungsplattform bis 100'000 Einwohner",
+      "bis_einwohner": 100000,
+      "preis_monat_rappen": 119000,
+      "preis_jahr_rappen": 1190000
+    }
+  ],
+  "gemeinde_enthalten": [
+    "eigene Adresse (name.mitwirken.meyssens.ch oder eigene Domain)",
+    "Name, Farben, Logo, Texte",
+    "Phasen, Kategorien, Karte",
+    "Deutsch, Französisch, Italienisch, Englisch",
+    "unbeschränkt Teilnehmende und Verfahren",
+    "Export Ihrer Daten jederzeit",
+    "Support per Mail"
+  ],
+  "jahreszahlung": {
+    "rabatt_monate": 2,
+    "text": "Jahreszahlung: 12 Monate zum Preis von 10, kündbar auf Ende des laufenden Abrechnungsjahres.",
+    "gemeinde": "Gemeinden zahlen nur per Jahresrechnung (Jahrespreis = 10 Monatspreise); kein Monatsabo.",
+    "nur_jahr_zielgruppen": [
+      "gemeinde"
+    ]
+  },
+  "einrichtung_durch_uns": {
+    "gemeinde": {
+      "preis_rappen": 49000,
+      "text": "Wir richten die Plattform nach Ihren Angaben ein (einmalig)."
+    },
+    "unternehmen": {
+      "staffeln": [
+        {
+          "ab_bausteine": 1,
+          "preis_rappen": 49000
+        },
+        {
+          "ab_bausteine": 2,
+          "preis_rappen": 99000
+        },
+        {
+          "ab_bausteine": 3,
+          "preis_rappen": 150000
+        }
+      ],
+      "text": "Wir richten die Pakete ein: Postfach, Kundenliste und Vorlagen (einmalig)."
+    }
+  },
+  "support": {
+    "einrichtung": "Die Einrichtung beginnt mit dem Zahlungseingang bzw. der Bestellung (Gemeinden)",
+    "antwort": "Support per Mail",
+    "ansprechpartner": "Persönlicher Ansprechpartner",
+    "gespraech": "Gespräche per Video oder Telefon nach Vereinbarung"
+  },
+  "mwst_klausel": "Wird Meyssens MWST-pflichtig, werden die Preise zuzüglich der gesetzlichen MWST in Rechnung gestellt.",
+  "zahlarten": {
+    "unternehmen": [
+      {
+        "id": "rechnung",
+        "name": "Rechnung",
+        "text": "Rechnung mit QR-Zahlteil; erste Rechnung zahlbar in 10 Tagen, die Einrichtung beginnt mit dem Zahlungseingang; weitere Rechnungen zu Beginn jeder Periode, zahlbar in 30 Tagen"
+      }
+    ],
+    "gemeinde": [
+      {
+        "id": "rechnung",
+        "name": "Rechnung",
+        "text": "Jahresrechnung mit QR-Zahlteil, zahlbar in 30 Tagen; die Einrichtung beginnt mit der Bestellung"
+      }
+    ],
+    "hinweis": "Zahlung auf Rechnung mit QR-Zahlteil."
+  }
 }
