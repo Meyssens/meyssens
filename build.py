@@ -2639,6 +2639,8 @@ KA_SYMBOL = {  # Kopf der Baustein-Vorschauen im Konfigurator
     "unterlagen": '<path d="M12 15V4"/><path d="m7 9 5-5 5 5"/><path d="M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/>',
     "offerten": '<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><path d="m10 15 2 2 3-4"/>',
     "paket_basis": '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M8 12h8M8 16h5"/>',
+    "paket_buero": '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M8 12h8M8 16h5"/>',
+    "paket_gross": '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M8 12h8M8 16h5"/>',
     # Branchenpakete und Module (bisher «bald», Vorschau schon vorbereitet, damit der Build beim Wechsel auf bestellbar nicht abbricht)
     "kanzlei": '<rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M9 8h6M9 12h6M9 16h3"/>',
     "fristwaechter": '<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5"/><path d="M9 2h6"/>',
@@ -2882,11 +2884,18 @@ def konfigurator_seite(gemeinsam, vorlage_seite, alle_branchen):
     schreibe(PK.KONFIGURATOR.strip("/") + "/index.html", fuelle(vorlage_seite, werte))
 
 
+def paket_teil(e):
+    # (Name, «bis 50 Rechnungen pro Monat») eines Paket-Bestandteils; auch für ausgeblendete, nie einzeln angebotene Bausteine (KT.VERBORGEN)
+    x = KT.VERBORGEN.get(e["id"]) or KT.baustein(e["id"])
+    st = next(s for s in x["staffeln"] if s["id"] == e["staffel"])
+    einheit = x.get("einheit_einzahl") if st["bis"] == 1 and x.get("einheit_einzahl") else x["einheit"]
+    return x["name"], "bis %s %s" % (KT.tausender(st["bis"]), einheit)
+
+
 def paket_tabelle(b):
     # Büro-Paket (Feld paket_enthaelt, E-201 N4): keine Grössenwahl, sondern Inhalt mit Grösse je Paket und ein fester Monatspreis
     zeilen = "\n".join('        <tr><th scope="row">%s</th><td>%s</td></tr>'
-                       % (html.escape(KT.baustein(e["id"])["name"]),
-                          html.escape(next(t for i, t, _ in KT.staffeln(e["id"]) if i == e["staffel"]))) for e in b["paket_enthaelt"])
+                       % (html.escape(paket_teil(e)[0]), html.escape(paket_teil(e)[1])) for e in b["paket_enthaelt"])
     return ('      <table class="pz-stufen pz-staffeln"><caption class="sr-only">Inhalt und Monatspreis %s</caption>\n'
             '        <thead><tr><th scope="col">Enthalten</th><th scope="col">Grösse</th></tr></thead>\n      <tbody>\n%s\n'
             '        <tr><th scope="row">Preis</th><td>%s <small>pro Monat</small></td></tr>\n      </tbody></table>\n'
@@ -2923,7 +2932,7 @@ def baustein_karte_preis(b):
     return ('    <article class="pz-baustein%s"%s>\n      <p class="pz-kopf"><span class="s-label">%s</span></p>\n      <h3>%s</h3>\n'
             '      <p>%s</p>\n%s%s      %s\n    </article>'
             % (" pz-bald" if bald else "", ' aria-label="%s, bald verfügbar"' % html.escape(b["name"]) if bald else "",
-               "Bald verfügbar, noch nicht bestellbar" if bald else "Paket", name, html.escape(b["kurz"]),
+               "Bald verfügbar, noch nicht bestellbar" if bald else ("Empfehlung für Betriebe" if b["id"] == "paket_buero" else "Paket"), name, html.escape(b["kurz"]),
                paket_tabelle(b) if b.get("paket_enthaelt") else staffel_tabelle(b["id"], b["name"]), '      <p class="pz-enthalten">%s</p>\n' % html.escape(enthalten) if enthalten else "",
                start_marke(KT.start(b["id"]))))
 
@@ -4187,7 +4196,8 @@ def main():
     ]
     # E-91 Punkt 9: Zahl der bestellbaren Abläufe aus dem Katalog (Status «verfuegbar»), nicht aus den Produktseiten
     _kat = json.loads((ROOT / "assets" / "katalog.json").read_text(encoding="utf-8"))
-    bestellbar = [b["name"] for b in _kat["bausteine"] if b["zielgruppe"] == "unternehmen" and b["status"] == "verfuegbar"]
+    bestellbar = [b["name"] for b in _kat["bausteine"] if b["zielgruppe"] == "unternehmen" and b["status"] == "verfuegbar"
+                  and b["id"] not in KT.VERBORGEN]  # nie einzeln angebotene Bausteine (Rechnungen schreiben) nicht mitzählen
     bald = [b["name"] for b in _kat["bausteine"] if b["zielgruppe"] == "unternehmen" and b["status"] != "verfuegbar" and b["id"] not in KT.VERBORGEN]
     ueber_inhalt = (
         abschnitt_html("wer", "Wer", "Wer hinter Meyssens steht",

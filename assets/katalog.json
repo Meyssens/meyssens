@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "2026-12-26.3",
+  "version": "2026-12-26.4",
   "gueltig_ab": "2027-01-04",
   "waehrung": "CHF",
   "mwst_hinweis": "Alle Preise in CHF. Endpreise: Meyssens ist nicht MWST-pflichtig, es wird keine MWST verrechnet.",
@@ -361,7 +361,7 @@
       "zielgruppe": "unternehmen",
       "name": "Rechnungen schreiben",
       "kurz": "Rechnung aus Offerte oder Vorlage, MWST je Satz, QR-Zahlteil, Versand erst nach Ihrer Freigabe, danach im Mahnwesen",
-      "status": "bald",
+      "status": "verfuegbar",
       "sichtbar": "nur_branchenseite",
       "einheit": "Rechnungen pro Monat",
       "einheit_einzahl": "Rechnung",
@@ -427,7 +427,7 @@
       "zielgruppe": "unternehmen",
       "name": "Büro-Paket",
       "kurz": "Basis, dazu Anfragen, Unterlagen einfordern und Rechnungen schreiben",
-      "status": "bald",
+      "status": "verfuegbar",
       "einheit": "Paket",
       "einheit_einzahl": "Paket",
       "staffeln": [
@@ -472,7 +472,7 @@
       "zielgruppe": "unternehmen",
       "name": "Büro-Paket Gross",
       "kurz": "Die sechs Bausteine des Büro-Pakets in der Staffel M",
-      "status": "bald",
+      "status": "verfuegbar",
       "einheit": "Paket",
       "einheit_einzahl": "Paket",
       "staffeln": [
