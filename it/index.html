@@ -5,7 +5,7 @@
 <script>/* Sprachseiten (sprachseiten.py) */window.MS_SPRACHEN={"de": "/", "fr": "/fr/", "it": "/it/", "en": "/en/"};(function(){var c="it",m=window.MS_SPRACHEN;try{var l=localStorage.getItem("meyssens_lang");if(c==="de"&&l&&l!=="de"&&m[l]){location.replace(m[l]+location.search+location.hash);return}if(c!=="de")localStorage.setItem("meyssens_lang",c)}catch(e){}document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest(".lang-btn");if(!b)return;var z=b.getAttribute("data-lang");if(!m[z])return;e.preventDefault();e.stopImmediatePropagation();try{localStorage.setItem("meyssens_lang",z)}catch(x){}if(z!==c){try{window.umami&&umami.track("sprache-wechseln",{sprache:z})}catch(x){}location.href=m[z]+location.hash}},true)})();</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<script>/* Gespeicherte Sprache FR/IT/EN: Inhalt bis zur Übersetzung verbergen (kein Layoutsprung) und Übersetzungen sofort vorladen */try{var l=localStorage.getItem('meyssens_lang');if(l==='fr'||l==='it'||l==='en'){document.documentElement.classList.add('sprache-laedt');var p=document.createElement('link');p.rel='preload';p.as='script';p.href='/assets/start-sprachen.js?v=fe387d6cee';document.head.appendChild(p)}}catch(e){}</script>
+<script>/* Gespeicherte Sprache FR/IT/EN: Inhalt bis zur Übersetzung verbergen (kein Layoutsprung) und Übersetzungen sofort vorladen */try{var l=localStorage.getItem('meyssens_lang');if(l==='fr'||l==='it'||l==='en'){document.documentElement.classList.add('sprache-laedt');var p=document.createElement('link');p.rel='preload';p.as='script';p.href='/assets/start-sprachen.js?v=530549db00';document.head.appendChild(p)}}catch(e){}</script>
 <title>Soluzioni digitali per comuni e aziende in Svizzera</title>
 <meta name="description" content="Piattaforma di partecipazione per i comuni, automazione del lavoro di routine per le aziende. Un unico interlocutore.">
 <meta property="og:title" content="Soluzioni digitali per comuni e aziende in Svizzera">
@@ -231,11 +231,11 @@
 <li class="sx-schritt" data-sx-nr="3">
 <span class="sx-nr" aria-hidden="true">3</span>
 <h3><span data-i18n="sx.s3">Configurazione</span></h3>
-<p class="sx-text" data-i18n="sx.t3">Configurate voi, guidati passo dopo passo, oppure ordinate la configurazione da parte nostra a prezzo fisso.</p>
+<p class="sx-text" data-i18n="sx.t3">Configurate voi, guidati passo dopo passo, oppure ordinate la configurazione da parte nostra a prezzo fisso, data da concordare.</p>
 <figure class="sx-bild sx-bild3">
 <div class="sx-dok">
 <p class="sx-dok-kopf"><span class="sx-dok-ic"><svg width="15" height="15" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"></path></svg></span><b data-i18n="sx.s3">Configurazione</b></p>
-<div class="sx-optionen"><p class="sx-z sx-z1 sx-opt"><span data-i18n="sx.e_a">Configurare da soli, passo dopo passo</span></p><span class="sx-oder"><span data-i18n="sx.e_oder">oppure</span></span><p class="sx-z sx-z2 sx-opt"><span data-i18n="sx.e_b">Configurazione da parte nostra a prezzo fisso</span></p></div>
+<div class="sx-optionen"><p class="sx-z sx-z1 sx-opt"><span data-i18n="sx.e_a">Configurare da soli, passo dopo passo</span></p><span class="sx-oder"><span data-i18n="sx.e_oder">oppure</span></span><p class="sx-z sx-z2 sx-opt"><span data-i18n="sx.e_b">Configurazione da parte nostra a prezzo fisso, data da concordare</span></p></div>
 </div>
 <figcaption><span data-i18n="sx.bsp_kurz">Esempio</span></figcaption>
 </figure>
@@ -1114,7 +1114,7 @@ document.addEventListener('keydown', function(e){
     if(!warten){
       warten = [];
       var s = document.createElement('script');
-      s.src = '/assets/start-sprachen.js?v=fe387d6cee';
+      s.src = '/assets/start-sprachen.js?v=530549db00';
       s.onload = function(){ warten.forEach(function(f){ f(); }); };
       s.onerror = fertigGeladen;
       document.head.appendChild(s);
