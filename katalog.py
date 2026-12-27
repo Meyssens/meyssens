@@ -27,7 +27,7 @@ ZAHLUNG = KAT["zahlarten"]["hinweis"]
 ZAHLUNG_U = KAT["zahlarten"]["unternehmen"][0]["text"]
 ZAHLUNG_G = KAT["zahlarten"]["gemeinde"][0]["text"]
 # Supportzusage (E-59), wörtlich aus dem Katalog
-SUPPORT = [KAT["support"][x] for x in ("einrichtung", "antwort", "ansprechpartner", "gespraech")]
+SUPPORT = [KAT["support"][x] for x in ("einrichtung", "antwort", "gespraech")]   # E-216 (9): «persönlicher Ansprechpartner» gestrichen
 ABRECHNUNG = KAT["abrechnung"]
 # Punkte in gemeinde_enthalten, die einen Speicherort nennen (nicht anzeigen)
 ORT_WORTE = re.compile(r"Schweiz|\bEU\b|EWR|Rechenzentrum|Datenhaltung|Hosting|Server", re.I)
