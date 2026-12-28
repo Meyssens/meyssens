@@ -2943,7 +2943,7 @@ def konfig_knopf(klasse="btn-p"):
 
 def bedingungen_unternehmen():
     return [KT.buendel_text(), "Monatsabo monatlich kündbar. " + KT.jahres_text(),
-            "Keine Einrichtungsgebühr. Auf Wunsch «Einrichtung durch uns»: %s Einmalig %s, Termin nach Absprache (E-213)." % (KT.einrichtung_text("unternehmen"), KT.einrichtung_unternehmen_satz()),
+            "Keine Einrichtungsgebühr. Auf Wunsch «Einrichtung durch uns»: %s Einmalig %s, Termin nach Absprache." % (KT.einrichtung_text("unternehmen"), KT.einrichtung_unternehmen_satz()),
             PK.anbindung(), KT.ZAHLUNG + " " + KT.ZAHLUNG_U[0].upper() + KT.ZAHLUNG_U[1:] + ".", KT.MWST + " " + KT.MWST_KLAUSEL]
 
 
@@ -2980,7 +2980,7 @@ def preise_inhalt():
             % (gemeinde_tabelle(),
                "\n".join("      <li>%s</li>" % html.escape(x) for x in
                          ["Enthalten: " + "; ".join(KT.gemeinde_enthalten()) + ".", "Jahresabo per Jahresrechnung, kündbar auf Ende des laufenden Abrechnungsjahres.",
-                          "Auf Wunsch «Einrichtung durch uns»: %s Einmalig %s, Termin nach Absprache (E-213)." % (KT.einrichtung_text("gemeinde"), KT.chf(g_einr)),
+                          "Auf Wunsch «Einrichtung durch uns»: %s Einmalig %s, Termin nach Absprache." % (KT.einrichtung_text("gemeinde"), KT.chf(g_einr)),
                           KT.ZAHLUNG + " " + KT.ZAHLUNG_G[0].upper() + KT.ZAHLUNG_G[1:] + ".", KT.MWST + " " + KT.MWST_KLAUSEL]),
                start_marke(dict(KT._start(KT.START["gemeinde"]["assistent"]))), start_marke(gs), PFEIL) +
             kopf_mitte("werkzeuge", "Werkzeuge", "Werkzeug und Vorlagen") +
@@ -3002,7 +3002,7 @@ def preise_faq():
         {"frage": "Gibt es Rabatte?", "antwort": KT.buendel_text() + " Dazu die Jahreszahlung: 12 Monate zum Preis von 10. Weitere Rabatte gibt es nicht."},
         {"frage": "Wie lange läuft das Abo?", "antwort": "Das Monatsabo ist monatlich kündbar. " + KT.jahres_text() + " Eine Einrichtungsgebühr gibt es nicht."},
         {"frage": "Was kostet die Einrichtung durch Sie?", "antwort": "Sie ist freiwillig. " + KT.einrichtung_text("unternehmen") + " Einmalig "
-                   + KT.einrichtung_unternehmen_satz() + ". Für Gemeinden: " + KT.chf(g_einr) + ". Termin nach Absprache (E-213)."},
+                   + KT.einrichtung_unternehmen_satz() + ". Für Gemeinden: " + KT.chf(g_einr) + ". Termin nach Absprache."},
         {"frage": "Was kostet die Anbindung an meine Software?", "antwort": PK.anbindung()},
         {"frage": "Was kostet die Beteiligungsplattform für Gemeinden?", "antwort": "Jahrespreis nach Einwohnerzahl: "
                    + "; ".join("%s bis %s Einwohner" % (KT.chf(KT.gemeinde_jahr(g)), KT.tausender(g["bis_einwohner"])) for g in KT.gemeinde_pakete())
