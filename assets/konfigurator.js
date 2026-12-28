@@ -84,7 +84,7 @@
         z += `<tr><td><strong>Pro Monat</strong></td><td class="zahl"><strong>${MeyssensPreis.chf(a.total_monat_rappen)}</strong></td></tr>`;
         if (a.total_jahr_rappen) z += `<tr><td>Jährlich bezahlt</td><td class="zahl">${MeyssensPreis.chf(a.total_jahr_rappen)}</td></tr>`;
       }
-      if (a.einmalig_rappen) z += `<tr><td>Einrichtung durch uns, einmalig</td><td class="zahl">${MeyssensPreis.chf(a.einmalig_rappen)}</td></tr>`;
+      if (a.einmalig_rappen) z += `<tr><td>Einrichtung durch uns, einmalig, Termin nach Absprache</td><td class="zahl">${MeyssensPreis.chf(a.einmalig_rappen)}</td></tr>`;
       $("#positionen").innerHTML = `<table>${z}</table><p class="klein">${a.hinweise.map(esc).join(" ")}</p>`;
       weiter.href = `${APP}/start?k=${b64url(JSON.stringify(k))}`; weiter.setAttribute("aria-disabled", "false");
       if (zg() === "gemeinde") { const gi = START.gemeinde.instanz; $("#g-label").textContent = START.texte[gi.modus].replace("{werktage}", gi.werktage) + " " + gi.text; }

@@ -62,7 +62,7 @@ HILFE = [
          "Bezahlen Sie mit dem QR-Zahlteil im E-Banking. Die Rechnungsnummer in der Mitteilung ordnet Ihre Zahlung automatisch zu."]}),
       ("Wenn die erste Rechnung offen bleibt (Unternehmen)", {"liste": [
          "5 Tage nach Fälligkeit: freundliche Erinnerung per Mail.",
-         "21 Tage nach Fälligkeit verfällt die Bestellung ohne Kosten. Sie erhalten eine Mitteilung per Mail."]}),
+         "Ohne Zahlung verfällt die Bestellung danach ohne Kosten. Sie erhalten eine Mitteilung per Mail."]}),
       ("Wenn eine spätere Rechnung offen bleibt", {"liste": [
          "7 Tage nach Fälligkeit: freundliche Erinnerung per Mail.",
          "Nach 14 Tagen: Mahnung mit dem Datum, ab dem Ihr Konto pausiert wird.",

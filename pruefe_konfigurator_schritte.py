@@ -36,7 +36,7 @@ with sync_playwright() as pw:
             s.wait_for_timeout(300)
             bild(s, str(Z / f"web_s1_{ziel}_{breite}.png"))
             s.click("#schritt-weiter"); s.wait_for_timeout(300)
-            pruef(f"{breite} {ziel}: Schritt 2, ?schritt=2", "schritt=2" in s.url and "Schritt 2 von 4" in s.inner_text("#schritte-text") and s.is_visible("text=Selbst einrichten"))
+            pruef(f"{breite} {ziel}: Schritt 2, ?schritt=2", "schritt=2" in s.url and "Schritt 2 von 4" in s.inner_text("#schritte-text") and s.locator(".wahlkarte", has_text="Selbst einrichten").is_visible())   # nicht die verborgenen Marken der Bausteinkarten (Hinweis web 27.12.)
             pruef(f"{breite} {ziel}: Preis Einrichtung durch uns aus Katalog", "Einmalig CHF" in s.inner_text("#einrichtung-karte-preis"))
             s.click("text=Einrichtung durch uns"); s.wait_for_timeout(200)
             k = k_aus(s.get_attribute("#weiter", "href"))
