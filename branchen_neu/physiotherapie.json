@@ -216,17 +216,17 @@
      "en": "The practice team checks the slot and approves the reply"
     },
     {
-     "de": "Termin gebucht; ohne Rückmeldung liegt ein Nachfass-Entwurf bereit",
-     "fr": "Rendez-vous réservé ; sans retour, une relance est prête en brouillon",
-     "it": "Appuntamento prenotato; senza risposta è pronta una bozza di sollecito",
-     "en": "Appointment booked; if no reply comes, a follow-up draft is ready"
+     "de": "Termin gebucht (in Vorbereitung); ohne Rückmeldung liegt ein Nachfass-Entwurf bereit",
+     "fr": "Rendez-vous réservé (en préparation) ; sans retour, une relance est prête en brouillon",
+     "it": "Appuntamento prenotato (in preparazione); senza risposta è pronta una bozza di sollecito",
+     "en": "Appointment booked (in preparation); if no reply comes, a follow-up draft is ready"
     }
    ],
    "beispiel": {
-    "de": "Herr Beispiel fragt nach einem Termin vor der Arbeit: Vorschlag Dienstag, 07.15 Uhr, vom Praxisteam freigegeben und gebucht.",
-    "fr": "M. Exemple demande un rendez-vous avant le travail : proposition mardi à 7 h 15, validée par l'équipe du cabinet et réservée.",
-    "it": "Il signor Esempio chiede un appuntamento prima del lavoro: proposta martedì alle 7.15, approvata dal team dello studio e prenotata.",
-    "en": "Mr Example asks for a slot before work: Tuesday at 7.15 suggested, approved by the practice team and booked."
+    "de": "Herr Beispiel fragt nach einem Termin vor der Arbeit: Vorschlag Dienstag, 07.15 Uhr, vom Praxisteam freigegeben und gebucht (in Vorbereitung).",
+    "fr": "M. Exemple demande un rendez-vous avant le travail : proposition mardi à 7 h 15, validée par l'équipe du cabinet et réservée (en préparation).",
+    "it": "Il signor Esempio chiede un appuntamento prima del lavoro: proposta martedì alle 7.15, approvata dal team dello studio e prenotata (in preparazione).",
+    "en": "Mr Example asks for a slot before work: Tuesday at 7.15 suggested, approved by the practice team and booked (in preparation)."
    }
   },
   {
@@ -360,16 +360,16 @@
   },
   {
    "titel": {
-    "de": "Terminbuchung",
+    "de": "Terminbuchung (in Vorbereitung)",
     "fr": "Réservation",
     "it": "Prenotazione",
-    "en": "Booking"
+    "en": "Booking (in preparation)"
    },
    "text": {
-    "de": "Patientinnen und Patienten buchen selbst einen freien Termin aus Ihrem Kalender.",
-    "fr": "Les patients réservent eux-mêmes un créneau libre dans votre agenda.",
-    "it": "I pazienti prenotano da soli un orario libero dalla sua agenda.",
-    "en": "Patients book a free slot from your calendar themselves."
+    "de": "Patientinnen und Patienten buchen selbst einen freien Termin aus Ihrem Kalender (in Vorbereitung).",
+    "fr": "Les patients réservent eux-mêmes un créneau libre dans votre agenda (en préparation).",
+    "it": "I pazienti prenotano da soli un orario libero dalla sua agenda (in preparazione).",
+    "en": "Patients book a free slot from your calendar themselves (in preparation)."
    }
   }
  ],

@@ -37,7 +37,7 @@
   },
   "en": {
    "title": "Hotels and restaurants: answer enquiries quickly | Meyssens",
-   "desc": "Group, event and guest enquiries quickly get a draft reply, with follow-ups and booking prepared. You approve. From %(monat)s per month."
+   "desc": "Group, event and guest enquiries quickly get a draft reply, with follow-ups and booking prepared (in preparation). You approve. From %(monat)s per month."
   }
  },
  "name": {
@@ -66,10 +66,10 @@
  },
  "fluss": {
   "aria": {
-   "de": "Beispiel mit erfundenen Daten: Die Muster GmbH fragt nach einem Seminarraum, ein Antwortentwurf mit Ihren Angaben wird vorbereitet, Ihr Team ergänzt Verfügbarkeit und Angebot und sendet, und die Besichtigung ist am Dienstag, 10.30 Uhr, gebucht.",
-   "fr": "Exemple avec des données fictives : Muster GmbH demande une salle de séminaire, un projet de réponse avec vos indications est préparé, votre équipe ajoute la disponibilité et l'offre puis l'envoie, et la visite est réservée mardi à 10 h 30.",
-   "it": "Esempio con dati inventati: la Muster GmbH chiede una sala per un seminario, viene preparata una bozza di risposta con le sue indicazioni, il suo team aggiunge disponibilità e offerta e la invia, e il sopralluogo è prenotato martedì alle 10.30.",
-   "en": "Example with made-up data: Muster GmbH asks about a seminar room, a draft reply with your details is prepared, your team adds availability and the offer and sends it, and the viewing is booked for Tuesday at 10.30."
+   "de": "Beispiel mit erfundenen Daten: Die Muster GmbH fragt nach einem Seminarraum, ein Antwortentwurf mit Ihren Angaben wird vorbereitet, Ihr Team ergänzt Verfügbarkeit und Angebot und sendet, und die Besichtigung ist am Dienstag, 10.30 Uhr, gebucht (in Vorbereitung).",
+   "fr": "Exemple avec des données fictives : Muster GmbH demande une salle de séminaire, un projet de réponse avec vos indications est préparé, votre équipe ajoute la disponibilité et l'offre puis l'envoie, et la visite est réservée mardi à 10 h 30 (en préparation).",
+   "it": "Esempio con dati inventati: la Muster GmbH chiede una sala per un seminario, viene preparata una bozza di risposta con le sue indicazioni, il suo team aggiunge disponibilità e offerta e la invia, e il sopralluogo è prenotato martedì alle 10.30 (in preparazione).",
+   "en": "Example with made-up data: Muster GmbH asks about a seminar room, a draft reply with your details is prepared, your team adds availability and the offer and sends it, and the viewing is booked for Tuesday at 10.30 (in preparation)."
   },
   "schritte": [
    {
@@ -116,10 +116,10 @@
    },
    {
     "titel": {
-     "de": "Besichtigung gebucht",
-     "fr": "Visite réservée",
-     "it": "Sopralluogo prenotato",
-     "en": "Viewing booked"
+     "de": "Besichtigung gebucht (in Vorbereitung)",
+     "fr": "Visite réservée (en préparation)",
+     "it": "Sopralluogo prenotato (in preparazione)",
+     "en": "Viewing booked (in preparation)"
     },
     "text": {
      "de": "Dienstag, 10.30 Uhr, steht im Kalender",
@@ -204,10 +204,10 @@
      "en": "Your team checks availability, adds the offer and sends it"
     },
     {
-     "de": "Nachfassen als Entwurf, Besichtigung im Kalender gebucht",
-     "fr": "Relance en brouillon, visite réservée dans l'agenda",
-     "it": "Sollecito come bozza, sopralluogo prenotato in agenda",
-     "en": "Follow-up as a draft, viewing booked in the calendar"
+     "de": "Nachfassen als Entwurf, Besichtigung im Kalender gebucht (in Vorbereitung)",
+     "fr": "Relance en brouillon, visite réservée dans l'agenda (en préparation)",
+     "it": "Sollecito come bozza, sopralluogo prenotato in agenda (in preparazione)",
+     "en": "Follow-up as a draft, viewing booked in the calendar (in preparation)"
     }
    ],
    "beispiel": {
@@ -347,16 +347,16 @@
   },
   {
    "titel": {
-    "de": "Terminbuchung",
+    "de": "Terminbuchung (in Vorbereitung)",
     "fr": "Prise de rendez-vous",
     "it": "Prenotazione",
-    "en": "Booking"
+    "en": "Booking (in preparation)"
    },
    "text": {
-    "de": "Interessenten buchen Besichtigung oder Vorbesprechung selbst, aus Ihren freien Terminen.",
-    "fr": "Les intéressés réservent eux-mêmes une visite ou un entretien préalable parmi vos créneaux libres.",
-    "it": "Gli interessati prenotano da soli un sopralluogo o un colloquio preliminare tra i suoi orari liberi.",
-    "en": "Prospects book a viewing or planning meeting themselves from your free slots."
+    "de": "Interessenten buchen Besichtigung oder Vorbesprechung selbst (in Vorbereitung), aus Ihren freien Terminen.",
+    "fr": "Les intéressés réservent eux-mêmes une visite (en préparation) ou un entretien préalable parmi vos créneaux libres.",
+    "it": "Gli interessati prenotano da soli un sopralluogo (in preparazione) o un colloquio preliminare tra i suoi orari liberi.",
+    "en": "Prospects book a viewing (in preparation) or planning meeting themselves from your free slots."
    }
   }
  ],

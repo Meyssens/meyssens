@@ -2,7 +2,7 @@
  "aufbau": 2,
  "paket": "anfragen",
  "argument": {
-  "de": "als Ergänzung zu Ihrer Fachsoftware: Antwortentwurf, Terminbuchung durch die Interessenten selbst und Nachfassen bei offenen Anfragen, jeweils als Entwurf zur Freigabe"
+  "de": "als Ergänzung zu Ihrer Fachsoftware: Antwortentwurf, Terminbuchung durch die Interessenten selbst (in Vorbereitung) und Nachfassen bei offenen Anfragen, jeweils als Entwurf zur Freigabe"
  },
  "rechner": {
   "stunden_monat": 10,
@@ -32,15 +32,15 @@
  "meta": {
   "fr": {
    "title": "Gérances : répondre vite aux locataires | Meyssens",
-   "desc": "Projet de réponse pour locataires et intéressés, ces derniers réservent eux-mêmes la visite. Vous validez. Dès %(monat)s par mois."
+   "desc": "Projet de réponse pour locataires et intéressés, ces derniers réservent eux-mêmes la visite (en préparation). Vous validez. Dès %(monat)s par mois."
   },
   "it": {
    "title": "Gestione immobili: risposte rapide agli inquilini | Meyssens",
-   "desc": "Bozza di risposta per inquilini e interessati, questi ultimi prenotano da soli la visita. Lei approva. Da %(monat)s al mese."
+   "desc": "Bozza di risposta per inquilini e interessati, questi ultimi prenotano da soli la visita (in preparazione). Lei approva. Da %(monat)s al mese."
   },
   "en": {
    "title": "Property management: quick replies to tenants | Meyssens",
-   "desc": "Tenants and prospective tenants get a draft reply, and prospects book the viewing themselves. You approve. From %(monat)s per month."
+   "desc": "Tenants and prospective tenants get a draft reply, and prospects book the viewing themselves (in preparation). You approve. From %(monat)s per month."
   }
  },
  "name": {
@@ -56,10 +56,10 @@
   "en": "For property management firms"
  },
  "h1": {
-  "de": "Mietinteressenten erhalten rasch eine Antwort und buchen die Besichtigung selbst.",
-  "fr": "Les intéressés reçoivent vite une réponse et réservent eux-mêmes la visite.",
-  "it": "Gli interessati ricevono subito una risposta e prenotano da soli la visita.",
-  "en": "Prospective tenants get a quick reply and book the viewing themselves."
+  "de": "Mietinteressenten erhalten rasch eine Antwort und buchen die Besichtigung selbst (in Vorbereitung).",
+  "fr": "Les intéressés reçoivent vite une réponse et réservent eux-mêmes la visite (en préparation).",
+  "it": "Gli interessati ricevono subito una risposta e prenotano da soli la visita (in preparazione).",
+  "en": "Prospective tenants get a quick reply and book the viewing themselves (in preparation)."
  },
  "nutzen": {
   "de": "Für jede Anfrage liegt ein Antwortentwurf bereit, Interessierte wählen selbst einen freien Besichtigungstermin. Sie lesen jede Antwort vorher, und wer die Wohnung erhält, entscheiden weiterhin Sie.",
@@ -69,10 +69,10 @@
  },
  "fluss": {
   "aria": {
-   "de": "Beispiel mit erfundenen Daten: Andrea Muster fragt nach einer freien Wohnung, ein Antwortentwurf mit Besichtigungsterminen wird vorbereitet, Sie lesen ihn und senden, und die Besichtigung ist am Samstag, 10.00 Uhr, gebucht.",
-   "fr": "Exemple avec des données fictives : Andrea Muster demande si un appartement est libre, un projet de réponse avec des créneaux de visite est préparé, vous le relisez et l'envoyez, et la visite est réservée samedi à 10 h.",
-   "it": "Esempio con dati inventati: Andrea Muster chiede di un appartamento libero, viene preparata una bozza di risposta con appuntamenti per la visita, Lei la legge e la invia, e la visita è prenotata sabato alle 10.00.",
-   "en": "Example with made-up data: Andrea Muster asks about a vacant flat, a draft reply with viewing slots is prepared, you read and send it, and the viewing is booked for Saturday at 10.00."
+   "de": "Beispiel mit erfundenen Daten: Andrea Muster fragt nach einer freien Wohnung, ein Antwortentwurf mit Besichtigungsterminen wird vorbereitet, Sie lesen ihn und senden, und die Besichtigung ist am Samstag, 10.00 Uhr, gebucht (in Vorbereitung).",
+   "fr": "Exemple avec des données fictives : Andrea Muster demande si un appartement est libre, un projet de réponse avec des créneaux de visite est préparé, vous le relisez et l'envoyez, et la visite est réservée samedi à 10 h (en préparation).",
+   "it": "Esempio con dati inventati: Andrea Muster chiede di un appartamento libero, viene preparata una bozza di risposta con appuntamenti per la visita, Lei la legge e la invia, e la visita è prenotata sabato alle 10.00 (in preparazione).",
+   "en": "Example with made-up data: Andrea Muster asks about a vacant flat, a draft reply with viewing slots is prepared, you read and send it, and the viewing is booked for Saturday at 10.00 (in preparation)."
   },
   "schritte": [
    {
@@ -119,10 +119,10 @@
    },
    {
     "titel": {
-     "de": "Besichtigung gebucht",
-     "fr": "Visite réservée",
-     "it": "Visita prenotata",
-     "en": "Viewing booked"
+     "de": "Besichtigung gebucht (in Vorbereitung)",
+     "fr": "Visite réservée (en préparation)",
+     "it": "Visita prenotata (in preparazione)",
+     "en": "Viewing booked (in preparation)"
     },
     "text": {
      "de": "Samstag, 10.00 Uhr, steht im Kalender",
@@ -156,10 +156,10 @@
     "en": "Less back and forth"
    },
    "text": {
-    "de": "Interessierte buchen die Besichtigung selbst, nur mit Name und Kontakt. Bleibt eine Anfrage offen, liegt ein freundliches Nachfassen als Entwurf bereit.",
-    "fr": "Les intéressés réservent eux-mêmes la visite, avec seulement leur nom et leurs coordonnées. Si une demande reste en suspens, une relance aimable est prête sous forme de brouillon.",
-    "it": "Gli interessati prenotano da soli la visita, solo con nome e contatto. Se una richiesta resta aperta, un cortese sollecito è pronto come bozza.",
-    "en": "Prospects book the viewing themselves, with just their name and contact details. If an enquiry stays open, a friendly follow-up is ready as a draft."
+    "de": "Interessierte buchen die Besichtigung selbst (in Vorbereitung), nur mit Name und Kontakt. Bleibt eine Anfrage offen, liegt ein freundliches Nachfassen als Entwurf bereit.",
+    "fr": "Les intéressés réservent eux-mêmes la visite (en préparation), avec seulement leur nom et leurs coordonnées. Si une demande reste en suspens, une relance aimable est prête sous forme de brouillon.",
+    "it": "Gli interessati prenotano da soli la visita (in preparazione), solo con nome e contatto. Se una richiesta resta aperta, un cortese sollecito è pronto come bozza.",
+    "en": "Prospects book the viewing themselves (in preparation), with just their name and contact details. If an enquiry stays open, a friendly follow-up is ready as a draft."
    }
   },
   {
@@ -213,17 +213,17 @@
      "en": "You check, add to it and approve"
     },
     {
-     "de": "Interessierte buchen selbst; ohne Antwort liegt ein Nachfassen bereit",
-     "fr": "Les intéressés réservent ; sans réponse, une relance est prête",
-     "it": "Gli interessati prenotano; senza risposta è pronto un sollecito",
-     "en": "Prospects book themselves; if no reply comes, a follow-up is ready"
+     "de": "Interessierte buchen selbst (in Vorbereitung); ohne Antwort liegt ein Nachfassen bereit",
+     "fr": "Les intéressés réservent (en préparation) ; sans réponse, une relance est prête",
+     "it": "Gli interessati prenotano (in preparazione); senza risposta è pronto un sollecito",
+     "en": "Prospects book themselves (in preparation); if no reply comes, a follow-up is ready"
     }
    ],
    "beispiel": {
-    "de": "Andrea Muster fragt nach der Wohnung 2.1, der Entwurf ist um 14.04 Uhr bereit, die Besichtigung am Samstag um 10.00 Uhr gebucht.",
-    "fr": "Andrea Muster demande l'appartement 2.1, le projet est prêt à 14 h 04, la visite est réservée samedi à 10 h.",
-    "it": "Andrea Muster chiede dell'appartamento 2.1, la bozza è pronta alle 14.04, la visita è prenotata sabato alle 10.00.",
-    "en": "Andrea Muster asks about flat 2.1, the draft is ready at 14.04, and the viewing is booked for Saturday at 10.00."
+    "de": "Andrea Muster fragt nach der Wohnung 2.1, der Entwurf ist um 14.04 Uhr bereit, die Besichtigung am Samstag um 10.00 Uhr gebucht (in Vorbereitung).",
+    "fr": "Andrea Muster demande l'appartement 2.1, le projet est prêt à 14 h 04, la visite est réservée samedi à 10 h (en préparation).",
+    "it": "Andrea Muster chiede dell'appartamento 2.1, la bozza è pronta alle 14.04, la visita è prenotata sabato alle 10.00 (in preparazione).",
+    "en": "Andrea Muster asks about flat 2.1, the draft is ready at 14.04, and the viewing is booked for Saturday at 10.00 (in preparation)."
    }
   },
   {
@@ -356,16 +356,16 @@
   },
   {
    "titel": {
-    "de": "Terminbuchung",
+    "de": "Terminbuchung (in Vorbereitung)",
     "fr": "Prise de rendez-vous",
     "it": "Prenotazione",
-    "en": "Booking"
+    "en": "Booking (in preparation)"
    },
    "text": {
-    "de": "Interessierte buchen Besichtigungen selbst, aus den freien Terminen in Ihrem Kalender.",
-    "fr": "Les intéressés réservent eux-mêmes les visites parmi les créneaux libres de votre agenda.",
-    "it": "Gli interessati prenotano da soli le visite, tra gli appuntamenti liberi della sua agenda.",
-    "en": "Prospects book viewings themselves from the free slots in your calendar."
+    "de": "Interessierte buchen Besichtigungen selbst (in Vorbereitung), aus den freien Terminen in Ihrem Kalender.",
+    "fr": "Les intéressés réservent eux-mêmes les visites parmi les créneaux libres de votre agenda (en préparation).",
+    "it": "Gli interessati prenotano da soli le visite (in preparazione), tra gli appuntamenti liberi della sua agenda.",
+    "en": "Prospects book viewings themselves from the free slots in your calendar (in preparation)."
    }
   }
  ],
@@ -394,10 +394,10 @@
   "en": "With Meyssens, a property management firm can digitise damage reports with triage, viewing appointments and a digital handover report, and have e-mails prepared as draft replies; the management firm decides who gets a flat and who is awarded a job. Terminations are explicitly not a case for automation: they require the official form and a handwritten signature, otherwise they are void (Art. 266l and 266o CO)."
  },
  "preis_text": {
-  "de_quelle": "Passendes Paket «Anfragen», als Ergänzung zu Ihrer Fachsoftware: Antwortentwurf, Terminbuchung durch die Interessenten selbst und Nachfassen bei offenen Anfragen, jeweils als Entwurf zur Freigabe. Ab %(monat)s pro Monat, monatlich kündbar.",
-  "fr": "Forfait adapté « Demandes », en complément de votre logiciel métier : projet de réponse, prise de rendez-vous par les intéressés eux-mêmes et relance des demandes en suspens, à chaque fois sous forme de brouillon à valider. Dès %(monat)s par mois, résiliable chaque mois.",
-  "it": "Pacchetto adatto «Richieste», a complemento del suo software specialistico: bozza di risposta, prenotazione dell'appuntamento da parte degli interessati stessi e sollecito delle richieste aperte, sempre come bozza da approvare. Da %(monat)s al mese, disdicibile ogni mese.",
-  "en": "Suitable package “Enquiries”, as an addition to your specialist software: a draft reply, booking by prospects themselves and follow-up on open enquiries, each as a draft for approval. From %(monat)s per month, cancellable monthly."
+  "de_quelle": "Passendes Paket «Anfragen», als Ergänzung zu Ihrer Fachsoftware: Antwortentwurf, Terminbuchung durch die Interessenten selbst (in Vorbereitung) und Nachfassen bei offenen Anfragen, jeweils als Entwurf zur Freigabe. Ab %(monat)s pro Monat, monatlich kündbar.",
+  "fr": "Forfait adapté « Demandes », en complément de votre logiciel métier : projet de réponse, prise de rendez-vous par les intéressés eux-mêmes (en préparation) et relance des demandes en suspens, à chaque fois sous forme de brouillon à valider. Dès %(monat)s par mois, résiliable chaque mois.",
+  "it": "Pacchetto adatto «Richieste», a complemento del suo software specialistico: bozza di risposta, prenotazione dell'appuntamento da parte degli interessati stessi (in preparazione) e sollecito delle richieste aperte, sempre come bozza da approvare. Da %(monat)s al mese, disdicibile ogni mese.",
+  "en": "Suitable package “Enquiries”, as an addition to your specialist software: a draft reply, booking by prospects themselves (in preparation) and follow-up on open enquiries, each as a draft for approval. From %(monat)s per month, cancellable monthly."
  },
  "faq": [
   {

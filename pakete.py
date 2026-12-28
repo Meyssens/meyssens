@@ -89,38 +89,38 @@ PAKETE = [
     },
     {
         "slug": "anfragen", "katalog": "anfragen", "pfad": "/anfragen/", "name": "Anfragen", "sitemap": True,
-        "kurz": "Antwortentwürfe aus Ihren Vorlagen, Nachfassen und Terminbuchung: Interessenten erhalten rasch eine Antwort und einen Termin.",
+        "kurz": "Antwortentwürfe aus Ihren Vorlagen, Nachfassen und Terminbuchung (in Vorbereitung): Interessenten erhalten rasch eine Antwort und einen Termin.",
         "titel": "Anfragen beantworten: Paket für KMU | Meyssens",
-        "beschreibung": "Anfragen mit Entwürfen aus Ihren Vorlagen beantworten, nachfassen und Termine buchen lassen, im Monatsabo %s. Preis ansehen."
+        "beschreibung": "Anfragen mit Entwürfen aus Ihren Vorlagen beantworten und nachfassen, Terminbuchung (in Vorbereitung), im Monatsabo %s. Preis ansehen."
                         % preis_satz("anfragen").split(" (")[0],
         "h1": "Anfragen: Antwort aus Ihren Vorlagen",
-        "lead": "Aus Ihren Textvorlagen entsteht zu jeder Anfrage ein Antwortentwurf mit Name, Datum und Anliegen; Sie ergänzen und geben frei. Offene Anfragen werden nachgefasst, und Interessenten buchen selbst einen Termin.",
+        "lead": "Aus Ihren Textvorlagen entsteht zu jeder Anfrage ein Antwortentwurf mit Name, Datum und Anliegen; Sie ergänzen und geben frei. Offene Anfragen werden nachgefasst, und Interessenten buchen selbst einen Termin (in Vorbereitung).",
         "kurzantwort": "Das Paket Anfragen sammelt Anfragen aus Kontaktformular und Postfach, bereitet aus Ihren Vorlagen einen Antwortentwurf "
-                       "mit Platzhaltern wie Name, Datum und Anliegen vor und fasst offene Anfragen nach; Interessenten buchen selbst einen freien Termin aus Ihrem Kalender. Antworten "
+                       "mit Platzhaltern wie Name, Datum und Anliegen vor und fasst offene Anfragen nach; Interessenten buchen selbst einen freien Termin aus Ihrem Kalender (in Vorbereitung). Antworten "
                        "und Nachfassen entstehen als Entwurf, Sie geben frei. Das Paket kostet %s, monatlich kündbar und ohne Einrichtungsgebühr."
                        % preis_satz("anfragen"),
         "schritte": [
             {"symbol": "eingang", "titel": "Anfrage", "zeile": "Website, 14:02", "text": "Anfragen aus Formular und E-Mail landen an einem Ort."},
             {"symbol": "vorschlag", "titel": "Antwort", "zeile": "Entwurf bereit, 14:04", "text": "Antwortentwurf aus Ihrer Vorlage, Name und Anliegen eingesetzt, bereit zur Freigabe."},
             {"symbol": "gespraech", "titel": "Nachfassen", "zeile": "Nach 3 Tagen", "text": "Bleibt die Antwort aus, liegt ein Nachfass-Entwurf bereit."},
-            {"symbol": "freigabe", "titel": "Termin gebucht", "zeile": "Di, 10:30", "text": "Interessenten wählen selbst einen freien Termin aus Ihrem Kalender."},
+            {"symbol": "freigabe", "titel": "Termin gebucht (in Vorbereitung)", "zeile": "Di, 10:30", "text": "Interessenten wählen selbst einen freien Termin aus Ihrem Kalender (in Vorbereitung)."},
         ],
         "leistungen": [
             ("Anfragen sammeln", "Anfragen aus dem Kontaktformular und aus dem Postfach an einem Ort."),
             ("Antwort aus Vorlagen", "Antwortentwurf aus Ihren Textvorlagen mit Platzhaltern (Name, Datum, Anliegen); Sie ergänzen und geben frei."),
             ("Nachfassen", "Freundliches Nachfassen nach Tagen, die Sie festlegen, als Entwurf."),
-            ("Terminbuchung", "Freie Termine aus Ihrem Kalender, die Interessenten selbst buchen."),
+            ("Terminbuchung (in Vorbereitung)", "Freie Termine aus Ihrem Kalender, die Interessenten selbst buchen."),
         ],
         "beispiel": {
             "annahme": "Annahmen: 40 Anfragen pro Monat, davon 20 mit Nachfassen und 15 mit Termin.",
             "vorher": [("Antworten schreiben", "40 × 12 Min.", 480), ("Nachfassen", "20 × 5 Min.", 100), ("Termin abstimmen", "15 × 10 Min.", 150)],
-            "nachher": [("Antwortentwürfe prüfen und senden", "40 × 3 Min.", 120), ("Nachfassen freigeben", "20 × 1 Min.", 20), ("Gebuchte Termine bestätigen", "15 × 1 Min.", 15)],
+            "nachher": [("Antwortentwürfe prüfen und senden", "40 × 3 Min.", 120), ("Nachfassen freigeben", "20 × 1 Min.", 20), ("Gebuchte Termine bestätigen (in Vorbereitung)", "15 × 1 Min.", 15)],
         },
         "faq": [
             {"frage": "Was kostet das Paket Anfragen?", "antwort": preis_faq("anfragen")},
             {"frage": "Antwortet ein Programm an meiner Stelle?", "antwort": "Nein. Es bereitet die Antwort vor, Sie oder Ihr Team geben frei. Auf Wunsch können einfache Eingangsbestätigungen direkt gehen."},
             {"frage": "Welche Postfächer und Kalender lassen sich anbinden?", "antwort": "Das Postfach verbinden Sie über Microsoft 365 oder per IMAP mit App-Passwort. " + anbindung()},
-            {"frage": "Für welche Branchen eignet sich das Paket besonders?", "antwort": "Für Immobilienverwaltungen, Arztpraxen sowie Pflegeheime und Spitex. Die Fachsoftware führt dort Objekte, Patientendaten oder Pflegeleistungen; das Paket ergänzt sie um Antwortentwürfe aus Vorlagen, die Terminbuchung durch die Interessenten selbst und das Nachfassen bei offenen Anfragen."},
+            {"frage": "Für welche Branchen eignet sich das Paket besonders?", "antwort": "Für Immobilienverwaltungen, Arztpraxen sowie Pflegeheime und Spitex. Die Fachsoftware führt dort Objekte, Patientendaten oder Pflegeleistungen; das Paket ergänzt sie um Antwortentwürfe aus Vorlagen, die Terminbuchung durch die Interessenten selbst (in Vorbereitung) und das Nachfassen bei offenen Anfragen."},
             {"frage": "Was passiert mit den Daten der Interessenten?", "antwort": "Wir bearbeiten sie in Ihrem Auftrag. Vor dem Start schliessen wir einen Vertrag zur Auftragsbearbeitung ab."},
         ],
         "thema": "Paket Anfragen",
