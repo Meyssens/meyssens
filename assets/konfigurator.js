@@ -71,7 +71,8 @@
     const k = konfiguration(), weiter = $("#weiter"), m = $("#meldung");
     const e = KAT.einrichtung_durch_uns || {};
     $("#einrichtung-preis").textContent = zg() === "gemeinde" ? MeyssensPreis.chf(e.gemeinde.preis_rappen)
-      : "ab " + MeyssensPreis.chf(e.unternehmen.staffeln[0].preis_rappen) + " (je nach Anzahl Bausteine)";
+      : "ab " + MeyssensPreis.chf(e.unternehmen.staffeln[0].preis_rappen) + (e.unternehmen.paket_zaehlt_als_eins   // Katalog .6: ein Büro-Paket zählt als 1
+        ? " (je nach Anzahl Bausteine; ein Büro-Paket zählt als 1)" : " (je nach Anzahl Bausteine)");
     try {
       const a = MeyssensPreis.angebot(KAT, k); m.textContent = "";
       let z;
@@ -85,7 +86,9 @@
         if (a.total_jahr_rappen) z += `<tr><td>Jährlich bezahlt</td><td class="zahl">${MeyssensPreis.chf(a.total_jahr_rappen)}</td></tr>`;
       }
       if (a.einmalig_rappen) z += `<tr><td>Einrichtung durch uns, einmalig, Termin nach Absprache</td><td class="zahl">${MeyssensPreis.chf(a.einmalig_rappen)}</td></tr>`;
-      $("#positionen").innerHTML = `<table>${z}</table><p class="klein">${a.hinweise.map(esc).join(" ")}</p>`;
+      const pv = a.paket_vorschlag;   // Katalog .6 (Lionel 28.12.2026): Paket günstiger als die gewählten Bausteine, ohne Prozentangabe
+      const vorschlag = pv ? `<div class="paket-vorschlag" role="status"><p><strong>Günstiger im Paket:</strong> ${esc(pv.name)} für ${MeyssensPreis.chf(pv.preis_monat_rappen)} pro Monat enthält alles, was Sie gewählt haben${pv.zusaetzlich.length ? ", dazu " + pv.zusaetzlich.map(esc).join(", ") : ""}. Sie zahlen ${MeyssensPreis.chf(pv.ersparnis_rappen)} pro Monat weniger.</p><button type="button" class="btn-s" data-paket-waehlen="${esc(pv.id)}">Paket wählen</button></div>` : "";
+      $("#positionen").innerHTML = `<table>${z}</table>${vorschlag}<p class="klein">${a.hinweise.map(esc).join(" ")}</p>`;
       weiter.href = `${APP}/start?k=${b64url(JSON.stringify(k))}`; weiter.setAttribute("aria-disabled", "false");
       if (zg() === "gemeinde") { const gi = START.gemeinde.instanz; $("#g-label").textContent = START.texte[gi.modus].replace("{werktage}", gi.werktage) + " " + gi.text; }
     } catch (err) {
@@ -95,7 +98,14 @@
   }
   Promise.all([fetch(A + "katalog.json").then(r => r.json()), fetch(A + "startbereitschaft.json").then(r => r.json())]).then(([k, s]) => {
     KAT = k; START = s; karten();
-    W.addEventListener("input", rechnen); W.addEventListener("change", rechnen); rechnen();
+    W.addEventListener("input", rechnen); W.addEventListener("change", rechnen);
+    W.addEventListener("click", ev => {   // «Paket wählen»: Einzelwahl durch das vorgeschlagene Paket ersetzen
+      const k = ev.target.closest("[data-paket-waehlen]"); if (!k) return;
+      W.querySelectorAll("input[data-id]:checked").forEach(c => { c.checked = false; });
+      const p = W.querySelector(`input[data-id="${k.dataset.paketWaehlen}"]`); if (p) { p.checked = true; p.closest(".karte")?.scrollIntoView({block: "nearest"}); }
+      rechnen();
+    });
+    rechnen();
     fetch(APP + "/api/v1/status").then(r => r.json()).then(st => { if (st.hinweis) $("#betrieb-hinweis").textContent = st.hinweis; }).catch(() => {});
   }).catch(() => { $("#meldung").textContent = "Die Preise konnten nicht geladen werden. Bitte Seite neu laden."; });
 })();
