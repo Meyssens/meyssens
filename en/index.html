@@ -5,7 +5,7 @@
 <script>/* Sprachseiten (sprachseiten.py) */window.MS_SPRACHEN={"de": "/", "fr": "/fr/", "it": "/it/", "en": "/en/"};(function(){var c="en",m=window.MS_SPRACHEN;try{var l=localStorage.getItem("meyssens_lang");if(c==="de"&&l&&l!=="de"&&m[l]){location.replace(m[l]+location.search+location.hash);return}if(c!=="de")localStorage.setItem("meyssens_lang",c)}catch(e){}document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest(".lang-btn");if(!b)return;var z=b.getAttribute("data-lang");if(!m[z])return;e.preventDefault();e.stopImmediatePropagation();try{localStorage.setItem("meyssens_lang",z)}catch(x){}if(z!==c){try{window.umami&&umami.track("sprache-wechseln",{sprache:z})}catch(x){}location.href=m[z]+location.hash}},true)})();</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<script>/* Gespeicherte Sprache FR/IT/EN: Inhalt bis zur Übersetzung verbergen (kein Layoutsprung) und Übersetzungen sofort vorladen */try{var l=localStorage.getItem('meyssens_lang');if(l==='fr'||l==='it'||l==='en'){document.documentElement.classList.add('sprache-laedt');var p=document.createElement('link');p.rel='preload';p.as='script';p.href='/assets/start-sprachen.js?v=817b30eaec';document.head.appendChild(p)}}catch(e){}</script>
+<script>/* Gespeicherte Sprache FR/IT/EN: Inhalt bis zur Übersetzung verbergen (kein Layoutsprung) und Übersetzungen sofort vorladen */try{var l=localStorage.getItem('meyssens_lang');if(l==='fr'||l==='it'||l==='en'){document.documentElement.classList.add('sprache-laedt');var p=document.createElement('link');p.rel='preload';p.as='script';p.href='/assets/start-sprachen.js?v=d344ef32ee';document.head.appendChild(p)}}catch(e){}</script>
 <title>Digital solutions for municipalities and businesses, Switzerland</title>
 <meta name="description" content="A participation platform for municipalities, automation of routine work for businesses. From a single provider.">
 <meta property="og:title" content="Digital solutions for municipalities and businesses, Switzerland">
@@ -45,7 +45,7 @@
 <link rel="preload" href="/assets/schriften/inter-latin.woff2" as="font" type="font/woff2" crossorigin="">
 <link rel="stylesheet" href="/assets/site.css?v=1879708b63">
 <!-- head:ende -->
-<link rel="stylesheet" href="/assets/stil.css?v=12271acbfe">
+<link rel="stylesheet" href="/assets/stil.css?v=31d11ddee9">
 <link rel="stylesheet" href="/assets/ablaeufe.css?v=d22c8253de">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://meyssens.ch/#org", "name": "Meyssens", "url": "https://meyssens.ch/", "logo": "https://meyssens.ch/logo.png", "email": "info@meyssens.ch", "address": {"@type": "PostalAddress", "addressLocality": "Gelterkinden", "addressRegion": "BL", "addressCountry": "CH"}}, {"@type": "WebSite", "@id": "https://meyssens.ch/#website", "name": "Meyssens", "url": "https://meyssens.ch/", "inLanguage": "de-CH", "publisher": {"@id": "https://meyssens.ch/#org"}}, {"@type": "WebPage", "@id": "https://meyssens.ch/en/", "url": "https://meyssens.ch/en/", "name": "Digital solutions for municipalities and businesses, Switzerland", "inLanguage": "en", "isPartOf": {"@id": "https://meyssens.ch/#website"}, "translationOfWork": {"@id": "https://meyssens.ch/"}}]}</script>
 <!-- statistik --><script src="/assets/statistik.js?v=b9ae26f055" defer=""></script><script defer="" src="https://stats.meyssens.ch/script.js" data-website-id="e69aec4e-b2ad-44fa-8d90-60411696ad18" data-domains="meyssens.ch" data-do-not-track="true"></script><!-- /statistik -->
@@ -101,7 +101,7 @@
 <a href="/unternehmen/" class="btn-s"><span data-i18n="s.held.u">For businesses</span> <svg width="14" height="14" viewbox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></a>
 </div>
 <!-- auto:kurz-preis:start -->
-<p class="sh-preiszeile"><span data-i18n="ka.zeile.0">Municipalities from CHF 1'900 per year</span> <span class="sh-preis-trenner" aria-hidden="true">·</span> <span data-i18n="ka.zeile.1">Businesses from CHF 119 per month</span></p>
+<p class="sh-preiszeile"><span data-i18n="ka.zeile.0">Municipalities from CHF 1'900 per year</span> <span class="sh-preis-trenner" aria-hidden="true">·</span> <span data-i18n="ka.zeile.1">Businesses from CHF 79 per month</span></p>
 <!-- auto:kurz-preis:ende -->
 </section>
 <section id="angebot" class="st-angebot" aria-label="Angebot">
@@ -149,21 +149,6 @@
 </article>
 </div>
 </section>
-<!-- auto:buero-paket:start -->
-<section id="buero-paket" class="bp" aria-labelledby="bp-titel">
-<div class="bp-kopf">
-<h2 id="bp-titel" data-i18n="bp.titel">The Büro-Paket</h2>
-<p data-i18n="bp.lead">Several modules at one fixed monthly price, less than the same modules on their own. Meyssens prepares everything, you approve.</p>
-</div>
-<ul class="bp-liste">
-<li class="bp-z"><b class="bp-name">Büro-Paket Basis</b><span class="bp-inhalt" data-i18n="bp.paket_basis">Payment reminders, quote follow-up, maintenance and service</span><span class="bp-preis"><b>CHF 279</b> <span data-i18n="bp.pm">per month</span></span></li>
-<li class="bp-z"><b class="bp-name">Büro-Paket</b><span class="bp-inhalt" data-i18n="bp.paket_buero">Plus enquiries, document requests and invoicing</span><span class="bp-preis"><b>CHF 690</b> <span data-i18n="bp.pm">per month</span></span></li>
-<li class="bp-z"><b class="bp-name">Büro-Paket Gross</b><span class="bp-inhalt" data-i18n="bp.paket_gross">The six modules of the Büro-Paket in size M</span><span class="bp-preis"><b>CHF 1'190</b> <span data-i18n="bp.pm">per month</span></span></li>
-</ul>
-<p class="bp-einr" data-i18n="bp.einr">Set-up by us on request: CHF 490 once per Büro-Paket, date by arrangement. Cancellable monthly.</p>
-<p class="bp-knopf"><a class="btn-p" href="/konfigurator/"><span data-i18n="bp.knopf">Choose the Büro-Paket</span></a> <a class="st-mehr" href="/preise/"><span data-i18n="bp.preise">All prices</span></a></p>
-</section>
-<!-- auto:buero-paket:ende -->
 <section id="so-sieht-es-aus" class="st-zeigen">
 <div class="kopf-mitte r">
 <span class="s-label" data-i18n="s.bsp.label">Examples</span>
@@ -234,9 +219,10 @@
 <div class="sx-dok">
 <p class="sx-dok-kopf"><span class="sx-dok-ic"><svg width="15" height="15" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h10M4 12h10M4 18h10"></path><path d="m16 5.5 1.5 1.5 3-3M16 11.5l1.5 1.5 3-3"></path></svg></span><b data-i18n="sx.k_kopf">Configurator</b></p>
 <ul class="sx-konf">
-<li class="sx-z sx-z1 sx-wahl"><span class="sx-box"><svg width="12" height="12" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"></path></svg></span><span data-i18n="sx.k.mahnwesen">Payment reminders</span><b>CHF 129</b></li>
-<li class="sx-z sx-z2 sx-wahl"><span class="sx-box"><svg width="12" height="12" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"></path></svg></span><span data-i18n="sx.k.wartung">Maintenance and service</span><b>CHF 119</b></li>
-<li class="sx-z sx-z4 sx-summe"><span data-i18n="sx.k_summe">Monthly total</span><b>CHF 248</b></li>
+<li class="sx-z sx-z1 sx-wahl"><span class="sx-box"><svg width="12" height="12" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"></path></svg></span><span data-i18n="sx.k.mahnwesen">Payment reminders</span><b>CHF 89</b></li>
+<li class="sx-z sx-z2 sx-wahl"><span class="sx-box"><svg width="12" height="12" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"></path></svg></span><span data-i18n="sx.k.wartung">Maintenance and service</span><b>CHF 89</b></li>
+<li class="sx-z sx-z3 sx-rabatt"><span data-i18n="sx.k_rabatt">Bundle discount 10 %</span><b>− CHF 17.80</b></li>
+<li class="sx-z sx-z4 sx-summe"><span data-i18n="sx.k_summe">Monthly total</span><b>CHF 160.20</b></li>
 </ul>
 </div>
 <figcaption><span data-i18n="sx.bsp_kurz">Example</span></figcaption>
@@ -552,7 +538,7 @@
 <p class="bx-branche"><span data-i18n="bx.architekturbueros.name">Architecture practices</span></p>
 <h3><span data-i18n="bx.architekturbueros.titel">Follow-up on the fee proposal, ready as a draft</span></h3>
 <ol class="bx-fluss">
-<li class="bx-s1"><span class="bx-ic"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13h5l1.5 3h5L16 13h5"></path><path d="M5 6h14l2 7v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5z"></path></svg></span><b><span data-i18n="bx.eingang">Input</span></b><span data-i18n="bx.architekturbueros.s1">Open quotes from your software</span></li>
+<li class="bx-s1"><span class="bx-ic"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13h5l1.5 3h5L16 13h5"></path><path d="M5 6h14l2 7v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5z"></path></svg></span><b><span data-i18n="bx.eingang">Input</span></b><span data-i18n="bx.architekturbueros.s1">Open quotes from your software or inbox</span></li>
 <li class="bx-s2"><span class="bx-ic"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1L7 17M17 7l2.1-2.1"></path></svg></span><b><span data-i18n="bx.verarbeitung">Processing</span></b><span data-i18n="bx.architekturbueros.s2">After 7 and 14 days, a short follow-up</span></li>
 <li class="bx-s3"><span class="bx-ic"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"></path><path d="M14 3v4h4"></path><path d="M9.5 14l2 2 3.5-3.5"></path></svg></span><b><span data-i18n="bx.ergebnis">Result</span></b><span data-i18n="bx.architekturbueros.s3">A reply, order or refusal stops follow-ups</span></li>
 </ol>
@@ -575,7 +561,7 @@
 <p class="bx-branche"><span data-i18n="bx.arztpraxen.name">Medical practices</span></p>
 <h3><span data-i18n="bx.arztpraxen.titel">Reply with a suggested slot, ready for approval</span></h3>
 <ol class="bx-fluss">
-<li class="bx-s1"><span class="bx-ic"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13h5l1.5 3h5L16 13h5"></path><path d="M5 6h14l2 7v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5z"></path></svg></span><b><span data-i18n="bx.eingang">Input</span></b><span data-i18n="bx.arztpraxen.s1">Preferred time and urgency, no symptoms given</span></li>
+<li class="bx-s1"><span class="bx-ic"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13h5l1.5 3h5L16 13h5"></path><path d="M5 6h14l2 7v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5z"></path></svg></span><b><span data-i18n="bx.eingang">Input</span></b><span data-i18n="bx.arztpraxen.s1">Preferred time and urgency via form, no symptoms</span></li>
 <li class="bx-s2"><span class="bx-ic"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1L7 17M17 7l2.1-2.1"></path></svg></span><b><span data-i18n="bx.verarbeitung">Processing</span></b><span data-i18n="bx.arztpraxen.s2">Draft reply with a free slot</span></li>
 <li class="bx-s3"><span class="bx-ic"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"></path><path d="M14 3v4h4"></path><path d="M9.5 14l2 2 3.5-3.5"></path></svg></span><b><span data-i18n="bx.ergebnis">Result</span></b><span data-i18n="bx.arztpraxen.s3">Appointment in the software, patient gets confirmation</span></li>
 </ol>
@@ -621,9 +607,9 @@
 <p class="bx-branche"><span data-i18n="bx.fotografie-eventtechnik.name">Photography and event technology</span></p>
 <h3><span data-i18n="bx.fotografie-eventtechnik.titel">Reply with slots for a first call, ready for approval</span></h3>
 <ol class="bx-fluss">
-<li class="bx-s1"><span class="bx-ic"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13h5l1.5 3h5L16 13h5"></path><path d="M5 6h14l2 7v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5z"></path></svg></span><b><span data-i18n="bx.eingang">Input</span></b><span data-i18n="bx.fotografie-eventtechnik.s1">Enquiries from your inbox in one place</span></li>
+<li class="bx-s1"><span class="bx-ic"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13h5l1.5 3h5L16 13h5"></path><path d="M5 6h14l2 7v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5z"></path></svg></span><b><span data-i18n="bx.eingang">Input</span></b><span data-i18n="bx.fotografie-eventtechnik.s1">Enquiries from form and inbox in one place</span></li>
 <li class="bx-s2"><span class="bx-ic"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1L7 17M17 7l2.1-2.1"></path></svg></span><b><span data-i18n="bx.verarbeitung">Processing</span></b><span data-i18n="bx.fotografie-eventtechnik.s2">Draft reply with questions and free slots</span></li>
-<li class="bx-s3"><span class="bx-ic"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"></path><path d="M14 3v4h4"></path><path d="M9.5 14l2 2 3.5-3.5"></path></svg></span><b><span data-i18n="bx.ergebnis">Result</span></b><span data-i18n="bx.fotografie-eventtechnik.s3">Once approved, it goes from your inbox</span></li>
+<li class="bx-s3"><span class="bx-ic"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"></path><path d="M14 3v4h4"></path><path d="M9.5 14l2 2 3.5-3.5"></path></svg></span><b><span data-i18n="bx.ergebnis">Result</span></b><span data-i18n="bx.fotografie-eventtechnik.s3">The customer books the first call (in preparation)</span></li>
 </ol>
 <a class="btn-p bx-knopf" href="/en/branchen/fotografie-eventtechnik/#ba-anfragen"><span data-i18n="bx.knopf">See the process for your industry</span> <svg width="14" height="14" viewbox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></a>
 </div>
@@ -665,11 +651,11 @@
 <article class="bx-karte" id="bx-gebaeudetechnik" data-b="gebaeudetechnik">
 <div class="bx-text">
 <p class="bx-branche"><span data-i18n="bx.gebaeudetechnik.name">Building services</span></p>
-<h3><span data-i18n="bx.gebaeudetechnik.titel">Service due: reminder ready as a draft</span></h3>
+<h3><span data-i18n="bx.gebaeudetechnik.titel">Service slot chosen: reminder with two suggested dates</span></h3>
 <ol class="bx-fluss">
 <li class="bx-s1"><span class="bx-ic"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13h5l1.5 3h5L16 13h5"></path><path d="M5 6h14l2 7v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5z"></path></svg></span><b><span data-i18n="bx.eingang">Input</span></b><span data-i18n="bx.gebaeudetechnik.s1">Systems due, from your customer or system list</span></li>
-<li class="bx-s2"><span class="bx-ic"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1L7 17M17 7l2.1-2.1"></path></svg></span><b><span data-i18n="bx.verarbeitung">Processing</span></b><span data-i18n="bx.gebaeudetechnik.s2">Short e-mail reminder, as a draft</span></li>
-<li class="bx-s3"><span class="bx-ic"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"></path><path d="M14 3v4h4"></path><path d="M9.5 14l2 2 3.5-3.5"></path></svg></span><b><span data-i18n="bx.ergebnis">Result</span></b><span data-i18n="bx.gebaeudetechnik.s3">The customer replies, you arrange the date</span></li>
+<li class="bx-s2"><span class="bx-ic"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1L7 17M17 7l2.1-2.1"></path></svg></span><b><span data-i18n="bx.verarbeitung">Processing</span></b><span data-i18n="bx.gebaeudetechnik.s2">Reminder with two suggested slots, as a draft</span></li>
+<li class="bx-s3"><span class="bx-ic"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"></path><path d="M14 3v4h4"></path><path d="M9.5 14l2 2 3.5-3.5"></path></svg></span><b><span data-i18n="bx.ergebnis">Result</span></b><span data-i18n="bx.gebaeudetechnik.s3">The customer chooses, you enter it</span></li>
 </ol>
 <a class="btn-p bx-knopf" href="/en/branchen/gebaeudetechnik/#ba-wartung"><span data-i18n="bx.knopf">See the process for your industry</span> <svg width="14" height="14" viewbox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></a>
 </div>
@@ -688,11 +674,11 @@
 <article class="bx-karte" id="bx-immobilienverwaltungen" data-b="immobilienverwaltungen">
 <div class="bx-text">
 <p class="bx-branche"><span data-i18n="bx.immobilienverwaltungen.name">Property management</span></p>
-<h3><span data-i18n="bx.immobilienverwaltungen.titel">Reply to the flat enquiry, ready for approval</span></h3>
+<h3><span data-i18n="bx.immobilienverwaltungen.titel">Viewing booked (in preparation): reply to the flat enquiry</span></h3>
 <ol class="bx-fluss">
-<li class="bx-s1"><span class="bx-ic"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13h5l1.5 3h5L16 13h5"></path><path d="M5 6h14l2 7v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5z"></path></svg></span><b><span data-i18n="bx.eingang">Input</span></b><span data-i18n="bx.immobilienverwaltungen.s1">Enquiries from your inbox</span></li>
+<li class="bx-s1"><span class="bx-ic"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13h5l1.5 3h5L16 13h5"></path><path d="M5 6h14l2 7v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5z"></path></svg></span><b><span data-i18n="bx.eingang">Input</span></b><span data-i18n="bx.immobilienverwaltungen.s1">Enquiries from the form and inbox</span></li>
 <li class="bx-s2"><span class="bx-ic"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1L7 17M17 7l2.1-2.1"></path></svg></span><b><span data-i18n="bx.verarbeitung">Processing</span></b><span data-i18n="bx.immobilienverwaltungen.s2">Draft reply with details and viewing slots</span></li>
-<li class="bx-s3"><span class="bx-ic"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"></path><path d="M14 3v4h4"></path><path d="M9.5 14l2 2 3.5-3.5"></path></svg></span><b><span data-i18n="bx.ergebnis">Result</span></b><span data-i18n="bx.immobilienverwaltungen.s3">Reply approved, or a follow-up draft is ready</span></li>
+<li class="bx-s3"><span class="bx-ic"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"></path><path d="M14 3v4h4"></path><path d="M9.5 14l2 2 3.5-3.5"></path></svg></span><b><span data-i18n="bx.ergebnis">Result</span></b><span data-i18n="bx.immobilienverwaltungen.s3">Prospects book themselves (in preparation), else a follow-up waits</span></li>
 </ol>
 <a class="btn-p bx-knopf" href="/en/branchen/immobilienverwaltungen/#ba-anfrage-besichtigung"><span data-i18n="bx.knopf">See the process for your industry</span> <svg width="14" height="14" viewbox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></a>
 </div>
@@ -713,7 +699,7 @@
 <p class="bx-branche"><span data-i18n="bx.kindergaerten-schulen.name">Kindergartens and schools</span></p>
 <h3><span data-i18n="bx.kindergaerten-schulen.titel">Reply to parents from your template, ready for approval</span></h3>
 <ol class="bx-fluss">
-<li class="bx-s1"><span class="bx-ic"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13h5l1.5 3h5L16 13h5"></path><path d="M5 6h14l2 7v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5z"></path></svg></span><b><span data-i18n="bx.eingang">Input</span></b><span data-i18n="bx.kindergaerten-schulen.s1">Enquiries from your inbox in one place</span></li>
+<li class="bx-s1"><span class="bx-ic"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13h5l1.5 3h5L16 13h5"></path><path d="M5 6h14l2 7v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5z"></path></svg></span><b><span data-i18n="bx.eingang">Input</span></b><span data-i18n="bx.kindergaerten-schulen.s1">Enquiries from form and inbox in one place</span></li>
 <li class="bx-s2"><span class="bx-ic"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1L7 17M17 7l2.1-2.1"></path></svg></span><b><span data-i18n="bx.verarbeitung">Processing</span></b><span data-i18n="bx.kindergaerten-schulen.s2">Matching template with name, date and request</span></li>
 <li class="bx-s3"><span class="bx-ic"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"></path><path d="M14 3v4h4"></path><path d="M9.5 14l2 2 3.5-3.5"></path></svg></span><b><span data-i18n="bx.ergebnis">Result</span></b><span data-i18n="bx.kindergaerten-schulen.s3">The reply goes out from your inbox</span></li>
 </ol>
@@ -736,7 +722,7 @@
 <p class="bx-branche"><span data-i18n="bx.kuechenbau-moebelbau.name">Kitchen and furniture making</span></p>
 <h3><span data-i18n="bx.kuechenbau-moebelbau.titel">Follow-up on the quote, ready as a draft</span></h3>
 <ol class="bx-fluss">
-<li class="bx-s1"><span class="bx-ic"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13h5l1.5 3h5L16 13h5"></path><path d="M5 6h14l2 7v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5z"></path></svg></span><b><span data-i18n="bx.eingang">Input</span></b><span data-i18n="bx.kuechenbau-moebelbau.s1">Open quotes from your software</span></li>
+<li class="bx-s1"><span class="bx-ic"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13h5l1.5 3h5L16 13h5"></path><path d="M5 6h14l2 7v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5z"></path></svg></span><b><span data-i18n="bx.eingang">Input</span></b><span data-i18n="bx.kuechenbau-moebelbau.s1">Open quotes from your software or inbox</span></li>
 <li class="bx-s2"><span class="bx-ic"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1L7 17M17 7l2.1-2.1"></path></svg></span><b><span data-i18n="bx.verarbeitung">Processing</span></b><span data-i18n="bx.kuechenbau-moebelbau.s2">After the days you set, a short follow-up</span></li>
 <li class="bx-s3"><span class="bx-ic"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"></path><path d="M14 3v4h4"></path><path d="M9.5 14l2 2 3.5-3.5"></path></svg></span><b><span data-i18n="bx.ergebnis">Result</span></b><span data-i18n="bx.kuechenbau-moebelbau.s3">A reply, order or refusal stops follow-ups</span></li>
 </ol>
@@ -780,11 +766,11 @@
 <article class="bx-karte" id="bx-pflegeheime-spitex" data-b="pflegeheime-spitex">
 <div class="bx-text">
 <p class="bx-branche"><span data-i18n="bx.pflegeheime-spitex.name">Care homes and home care</span></p>
-<h3><span data-i18n="bx.pflegeheime-spitex.titel">Reply with general details, ready for approval</span></h3>
+<h3><span data-i18n="bx.pflegeheime-spitex.titel">Viewing booked (in preparation): reply with general details</span></h3>
 <ol class="bx-fluss">
-<li class="bx-s1"><span class="bx-ic"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13h5l1.5 3h5L16 13h5"></path><path d="M5 6h14l2 7v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5z"></path></svg></span><b><span data-i18n="bx.eingang">Input</span></b><span data-i18n="bx.pflegeheime-spitex.s1">Enquiries from your inbox in one place</span></li>
+<li class="bx-s1"><span class="bx-ic"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13h5l1.5 3h5L16 13h5"></path><path d="M5 6h14l2 7v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5z"></path></svg></span><b><span data-i18n="bx.eingang">Input</span></b><span data-i18n="bx.pflegeheime-spitex.s1">Enquiries from form and inbox in one place</span></li>
 <li class="bx-s2"><span class="bx-ic"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1L7 17M17 7l2.1-2.1"></path></svg></span><b><span data-i18n="bx.verarbeitung">Processing</span></b><span data-i18n="bx.pflegeheime-spitex.s2">Draft reply with general details and free slots</span></li>
-<li class="bx-s3"><span class="bx-ic"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"></path><path d="M14 3v4h4"></path><path d="M9.5 14l2 2 3.5-3.5"></path></svg></span><b><span data-i18n="bx.ergebnis">Result</span></b><span data-i18n="bx.pflegeheime-spitex.s3">Only your team discusses individuals</span></li>
+<li class="bx-s3"><span class="bx-ic"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"></path><path d="M14 3v4h4"></path><path d="M9.5 14l2 2 3.5-3.5"></path></svg></span><b><span data-i18n="bx.ergebnis">Result</span></b><span data-i18n="bx.pflegeheime-spitex.s3">Slot booked (in preparation); only your team discusses individuals</span></li>
 </ol>
 <a class="btn-p bx-knopf" href="/en/branchen/pflegeheime-spitex/#ba-anfrage-besichtigung"><span data-i18n="bx.knopf">See the process for your industry</span> <svg width="14" height="14" viewbox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></a>
 </div>
@@ -794,7 +780,7 @@
 <dl>
 <div class="bx-z bx-z1"><dt><span data-i18n="bx.pflegeheime-spitex.z1l">From</span></dt><dd><span data-i18n="bx.pflegeheime-spitex.z1w">Andrea Muster</span></dd></div>
 <div class="bx-z bx-z2"><dt><span data-i18n="bx.pflegeheime-spitex.z2l">Request</span></dt><dd><span data-i18n="bx.pflegeheime-spitex.z2w">viewing for her father</span></dd></div>
-<div class="bx-z bx-z3"><dt><span data-i18n="bx.pflegeheime-spitex.z3l">Suggested</span></dt><dd><span data-i18n="bx.pflegeheime-spitex.z3w">Wednesday, 14.00</span></dd></div>
+<div class="bx-z bx-z3"><dt><span data-i18n="bx.pflegeheime-spitex.z3l">Booked</span></dt><dd><span data-i18n="bx.pflegeheime-spitex.z3w">Wednesday, 14.00</span></dd></div>
 </dl>
 </div>
 <figcaption><span data-i18n="bx.bsp">Example with made-up data</span></figcaption>
@@ -803,11 +789,11 @@
 <article class="bx-karte" id="bx-physiotherapie" data-b="physiotherapie">
 <div class="bx-text">
 <p class="bx-branche"><span data-i18n="bx.physiotherapie.name">Physiotherapy</span></p>
-<h3><span data-i18n="bx.physiotherapie.titel">Reply with a suggested slot, ready for approval</span></h3>
+<h3><span data-i18n="bx.physiotherapie.titel">Appointment booked (in preparation): reply with a slot from your calendar</span></h3>
 <ol class="bx-fluss">
-<li class="bx-s1"><span class="bx-ic"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13h5l1.5 3h5L16 13h5"></path><path d="M5 6h14l2 7v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5z"></path></svg></span><b><span data-i18n="bx.eingang">Input</span></b><span data-i18n="bx.physiotherapie.s1">Requests from your inbox in one place</span></li>
+<li class="bx-s1"><span class="bx-ic"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13h5l1.5 3h5L16 13h5"></path><path d="M5 6h14l2 7v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5z"></path></svg></span><b><span data-i18n="bx.eingang">Input</span></b><span data-i18n="bx.physiotherapie.s1">Requests from form and inbox in one place</span></li>
 <li class="bx-s2"><span class="bx-ic"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1L7 17M17 7l2.1-2.1"></path></svg></span><b><span data-i18n="bx.verarbeitung">Processing</span></b><span data-i18n="bx.physiotherapie.s2">Draft reply with a free slot</span></li>
-<li class="bx-s3"><span class="bx-ic"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"></path><path d="M14 3v4h4"></path><path d="M9.5 14l2 2 3.5-3.5"></path></svg></span><b><span data-i18n="bx.ergebnis">Result</span></b><span data-i18n="bx.physiotherapie.s3">Reply approved, or a follow-up draft is ready</span></li>
+<li class="bx-s3"><span class="bx-ic"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"></path><path d="M14 3v4h4"></path><path d="M9.5 14l2 2 3.5-3.5"></path></svg></span><b><span data-i18n="bx.ergebnis">Result</span></b><span data-i18n="bx.physiotherapie.s3">Booked, or a follow-up draft is ready</span></li>
 </ol>
 <a class="btn-p bx-knopf" href="/en/branchen/physiotherapie/#ba-terminanfrage"><span data-i18n="bx.knopf">See the process for your industry</span> <svg width="14" height="14" viewbox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></a>
 </div>
@@ -849,11 +835,11 @@
 <article class="bx-karte" id="bx-sanitaer-heizung" data-b="sanitaer-heizung">
 <div class="bx-text">
 <p class="bx-branche"><span data-i18n="bx.sanitaer-heizung.name">Plumbing and heating</span></p>
-<h3><span data-i18n="bx.sanitaer-heizung.titel">Service due: reminder ready as a draft</span></h3>
+<h3><span data-i18n="bx.sanitaer-heizung.titel">Service slot chosen: reminder with two suggested dates</span></h3>
 <ol class="bx-fluss">
 <li class="bx-s1"><span class="bx-ic"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13h5l1.5 3h5L16 13h5"></path><path d="M5 6h14l2 7v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5z"></path></svg></span><b><span data-i18n="bx.eingang">Input</span></b><span data-i18n="bx.sanitaer-heizung.s1">Systems due, from your customer or system list</span></li>
-<li class="bx-s2"><span class="bx-ic"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1L7 17M17 7l2.1-2.1"></path></svg></span><b><span data-i18n="bx.verarbeitung">Processing</span></b><span data-i18n="bx.sanitaer-heizung.s2">Short e-mail reminder, as a draft</span></li>
-<li class="bx-s3"><span class="bx-ic"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"></path><path d="M14 3v4h4"></path><path d="M9.5 14l2 2 3.5-3.5"></path></svg></span><b><span data-i18n="bx.ergebnis">Result</span></b><span data-i18n="bx.sanitaer-heizung.s3">The customer replies, you arrange the date</span></li>
+<li class="bx-s2"><span class="bx-ic"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1L7 17M17 7l2.1-2.1"></path></svg></span><b><span data-i18n="bx.verarbeitung">Processing</span></b><span data-i18n="bx.sanitaer-heizung.s2">Reminder with two suggested slots, as a draft</span></li>
+<li class="bx-s3"><span class="bx-ic"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"></path><path d="M14 3v4h4"></path><path d="M9.5 14l2 2 3.5-3.5"></path></svg></span><b><span data-i18n="bx.ergebnis">Result</span></b><span data-i18n="bx.sanitaer-heizung.s3">The customer chooses, you enter it</span></li>
 </ol>
 <a class="btn-p bx-knopf" href="/en/branchen/sanitaer-heizung/#ba-wartungserinnerung"><span data-i18n="bx.knopf">See the process for your industry</span> <svg width="14" height="14" viewbox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></a>
 </div>
@@ -918,11 +904,11 @@
 <article class="bx-karte" id="bx-umzug-reinigung" data-b="umzug-reinigung">
 <div class="bx-text">
 <p class="bx-branche"><span data-i18n="bx.umzug-reinigung.name">Removals and cleaning</span></p>
-<h3><span data-i18n="bx.umzug-reinigung.titel">Reply to the removal enquiry, ready for approval</span></h3>
+<h3><span data-i18n="bx.umzug-reinigung.titel">Survey visit booked (in preparation): reply to the removal enquiry</span></h3>
 <ol class="bx-fluss">
-<li class="bx-s1"><span class="bx-ic"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13h5l1.5 3h5L16 13h5"></path><path d="M5 6h14l2 7v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5z"></path></svg></span><b><span data-i18n="bx.eingang">Input</span></b><span data-i18n="bx.umzug-reinigung.s1">Enquiries from your inbox in one place</span></li>
+<li class="bx-s1"><span class="bx-ic"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13h5l1.5 3h5L16 13h5"></path><path d="M5 6h14l2 7v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5z"></path></svg></span><b><span data-i18n="bx.eingang">Input</span></b><span data-i18n="bx.umzug-reinigung.s1">Enquiries from form and inbox in one place</span></li>
 <li class="bx-s2"><span class="bx-ic"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1L7 17M17 7l2.1-2.1"></path></svg></span><b><span data-i18n="bx.verarbeitung">Processing</span></b><span data-i18n="bx.umzug-reinigung.s2">Draft reply with questions and survey slots</span></li>
-<li class="bx-s3"><span class="bx-ic"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"></path><path d="M14 3v4h4"></path><path d="M9.5 14l2 2 3.5-3.5"></path></svg></span><b><span data-i18n="bx.ergebnis">Result</span></b><span data-i18n="bx.umzug-reinigung.s3">Once approved, it goes from your inbox</span></li>
+<li class="bx-s3"><span class="bx-ic"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"></path><path d="M14 3v4h4"></path><path d="M9.5 14l2 2 3.5-3.5"></path></svg></span><b><span data-i18n="bx.ergebnis">Result</span></b><span data-i18n="bx.umzug-reinigung.s3">The customer books the survey visit (in preparation)</span></li>
 </ol>
 <a class="btn-p bx-knopf" href="/en/branchen/umzug-reinigung/#ba-anfragen"><span data-i18n="bx.knopf">See the process for your industry</span> <svg width="14" height="14" viewbox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></a>
 </div>
@@ -966,7 +952,7 @@
 <p class="bx-branche"><span data-i18n="bx.zahnarztpraxen.name">Dental practices</span></p>
 <h3><span data-i18n="bx.zahnarztpraxen.titel">Appointment confirmed: reply as a draft, slot set by the assistant</span></h3>
 <ol class="bx-fluss">
-<li class="bx-s1"><span class="bx-ic"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13h5l1.5 3h5L16 13h5"></path><path d="M5 6h14l2 7v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5z"></path></svg></span><b><span data-i18n="bx.eingang">Input</span></b><span data-i18n="bx.zahnarztpraxen.s1">Requests from the practice inbox</span></li>
+<li class="bx-s1"><span class="bx-ic"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13h5l1.5 3h5L16 13h5"></path><path d="M5 6h14l2 7v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5z"></path></svg></span><b><span data-i18n="bx.eingang">Input</span></b><span data-i18n="bx.zahnarztpraxen.s1">Requests from the form and practice inbox</span></li>
 <li class="bx-s2"><span class="bx-ic"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1L7 17M17 7l2.1-2.1"></path></svg></span><b><span data-i18n="bx.verarbeitung">Processing</span></b><span data-i18n="bx.zahnarztpraxen.s2">Draft confirmation with your practice details</span></li>
 <li class="bx-s3"><span class="bx-ic"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"></path><path d="M14 3v4h4"></path><path d="M9.5 14l2 2 3.5-3.5"></path></svg></span><b><span data-i18n="bx.ergebnis">Result</span></b><span data-i18n="bx.zahnarztpraxen.s3">Confirmed, or a follow-up draft is ready</span></li>
 </ol>
@@ -1030,8 +1016,8 @@
 </section>
 <!-- auto:kurz:start -->
 <div class="kurzantwort kurz-unten" id="kurz-gesagt">
-<p class="ka-text"><span data-i18n="ka.text">Meyssens offers municipalities a digital citizen participation platform on an annual subscription by population, and businesses packages on a monthly subscription that prepare recurring office work as drafts, such as payment reminders, enquiries, and maintenance and service. Whatever leaves your business, you approve.</span> <span data-i18n="ka.preis">Municipalities from CHF 1'900 per year by population, cancellable at the end of the current billing year; businesses from CHF 119 per month per package, cancellable monthly. No setup fee.</span></p>
-<p class="ka-stand"><span data-i18n="ka.stand.label">Last updated on</span> <time datetime="2026-12-28">28.12.2026</time></p>
+<p class="ka-text"><span data-i18n="ka.text">Meyssens offers municipalities a digital citizen participation platform on an annual subscription by population, and businesses packages on a monthly subscription that prepare recurring office work as drafts, such as payment reminders, enquiries, maintenance and service or the e-mail assistant. Whatever leaves your business, you approve.</span> <span data-i18n="ka.preis">Municipalities from CHF 1'900 per year by population, cancellable at the end of the current billing year; businesses from CHF 79 per month per package, cancellable monthly. No setup fee.</span></p>
+<p class="ka-stand"><span data-i18n="ka.stand.label">Last updated on</span> <time datetime="2026-12-09">09.12.2026</time></p>
 </div>
 <!-- auto:kurz:ende -->
 </main>
@@ -1128,7 +1114,7 @@ document.addEventListener('keydown', function(e){
     if(!warten){
       warten = [];
       var s = document.createElement('script');
-      s.src = '/assets/start-sprachen.js?v=817b30eaec';
+      s.src = '/assets/start-sprachen.js?v=d344ef32ee';
       s.onload = function(){ warten.forEach(function(f){ f(); }); };
       s.onerror = fertigGeladen;
       document.head.appendChild(s);

@@ -103,8 +103,6 @@ def buendel():
 def buendel_text():
     # «Bündelrabatt: 10 % ab 2 Paketen, 15 % ab 3 Paketen.»
     # Büro-Pakete (Feld paket_enthaelt) zählen nicht mit und erhalten keinen Rabatt (preis.js, E-201); Hinweis nur, solange eines angeboten wird
-    if not buendel():  # Katalog .6: kein Bündelrabatt, kein Satz (Lionel 28.12.2026)
-        return ""
     return "Bündelrabatt: %s.%s" % (", ".join("%d %% ab %d Paketen" % (r["prozent"], r["ab_bausteine"]) for r in buendel()), PAKET_HINWEIS if pakete_sichtbar() else "")
 
 
@@ -146,11 +144,7 @@ def einrichtung_unternehmen_satz():
         else:
             was = "%d Paket%s" % (n, "" if n == 1 else "e")
         teile.append("%s (%s)" % (chf(s["preis_rappen"]), was))
-    satz = ", ".join(teile)
-    if KAT["einrichtung_durch_uns"]["unternehmen"].get("paket_zaehlt_als_eins") and pakete_sichtbar():
-        # Katalog .6 (Lionel 28.12.2026): ein Büro-Paket zählt als EIN Paket
-        satz += "; ein Büro-Paket zählt als 1 Paket, also %s" % chf(st[0]["preis_rappen"])
-    return satz
+    return ", ".join(teile)
 
 
 def start(bid):

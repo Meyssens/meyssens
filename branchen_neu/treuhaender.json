@@ -142,10 +142,10 @@
     "en": "You see what is missing"
    },
    "text": {
-    "de": "Was für Steuererklärung oder Abschluss noch fehlt, halten Sie in Ihrer Checkliste fest. Daraus entsteht die Anfrage an den Mandanten.",
-    "fr": "Ce qui manque encore pour la déclaration d'impôt ou le bouclement, vous le notez dans votre liste de contrôle. La demande au client en découle.",
-    "it": "Ciò che manca ancora per la dichiarazione d'imposta o la chiusura lo annota nella sua lista di controllo. Da lì nasce la richiesta al cliente.",
-    "en": "You note in your checklist what is still missing for the tax return or year-end accounts. The request to the client is built from it."
+    "de": "Für jeden Mandanten zeigt eine Liste, welche Unterlagen für Steuererklärung oder Abschluss noch fehlen, aus Ihrer Checkliste oder dem Vorjahr.",
+    "fr": "Pour chaque client, une liste montre quels documents manquent encore pour la déclaration d'impôt ou le bouclement, d'après votre liste de contrôle ou l'année précédente.",
+    "it": "Per ogni cliente un elenco mostra quali documenti mancano ancora per la dichiarazione d'imposta o la chiusura, in base alla sua lista di controllo o all'anno precedente.",
+    "en": "For each client a list shows which documents are still missing for the tax return or the year-end accounts, based on your checklist or the previous year."
    }
   },
   {
@@ -195,10 +195,10 @@
    },
    "schritte": [
     {
-     "de": "Ihre Checkliste nennt, was der Mandant liefern muss",
-     "fr": "Votre liste indique ce que le client doit fournir",
-     "it": "La sua lista indica cosa deve fornire il cliente",
-     "en": "Your checklist names what the client must supply"
+     "de": "Vorjahr oder Ihre Checkliste zeigt, was pro Mandant fehlt",
+     "fr": "L'année précédente ou votre liste montre ce qui manque par client",
+     "it": "L'anno precedente o la sua lista mostra cosa manca per cliente",
+     "en": "The previous year or your checklist shows what each client lacks"
     },
     {
      "de": "Freundliche Anfrage mit der Liste als Entwurf, Erinnerung vorbereitet",
@@ -315,16 +315,16 @@
  "paket_leistungen": [
   {
    "titel": {
-    "de": "Liste pro Mandant (in Vorbereitung)",
-    "fr": "Liste par client (en préparation)",
-    "it": "Elenco per cliente (in preparazione)",
-    "en": "List per client (in preparation)"
+    "de": "Liste pro Mandant",
+    "fr": "Liste par client",
+    "it": "Elenco per cliente",
+    "en": "List per client"
    },
    "text": {
-    "de": "Was für Steuererklärung oder Abschluss fehlt, aus Ihrer Vorlage und im Vergleich mit dem Vorjahr.",
-    "fr": "Ce qui manque pour la déclaration d'impôt ou le bouclement, d'après votre modèle et en comparaison avec l'année précédente.",
-    "it": "Ciò che manca per la dichiarazione d'imposta o la chiusura, dal suo modello e a confronto con l'anno precedente.",
-    "en": "What is missing for the tax return or year-end accounts, from your template and compared with the previous year."
+    "de": "Was für Steuererklärung oder Abschluss fehlt, aus Ihrer Vorlage oder dem Vorjahr.",
+    "fr": "Ce qui manque pour la déclaration d'impôt ou le bouclement, d'après votre modèle ou l'année précédente.",
+    "it": "Ciò che manca per la dichiarazione d'imposta o la chiusura, dal suo modello o dall'anno precedente.",
+    "en": "What is missing for the tax return or year-end accounts, from your template or the previous year."
    }
   },
   {
