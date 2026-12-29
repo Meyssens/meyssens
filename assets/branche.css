@@ -218,5 +218,3 @@ h2.bn-label{font-size:.78rem;letter-spacing:.06em;line-height:1.4}
 .bn #fragen .bn-kurz{margin:1rem 0 1rem}
 .bn #fragen .bn-schweiz{max-width:52rem;margin:0 0 1.5rem;color:var(--ink2);line-height:1.6}
 .bn .bn-aktion .btn-s{min-height:44px}
-/* E-243: Zeile «Kommt als Nächstes (in Vorbereitung)» nach der Leistungsliste, gedämpft, ohne Blaufläche */
-.bn-paket .kommt-naechstes,.kommt-naechstes{margin:1rem 0 0;font-size:.88rem;color:var(--ink2);line-height:1.5;border-top:1px solid var(--line,rgba(0,0,0,.1));padding-top:.75rem}
