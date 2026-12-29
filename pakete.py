@@ -37,12 +37,12 @@ def preis_faq(bid):
     # Antwort auf «Was kostet …?»: Staffeln, Abrechnung, Bündelrabatt, Einrichtung durch uns, alles aus dem Katalog
     staffeln = "; ".join("%s %s" % (KT.chf(r), t) for _, t, r in KT.staffeln(bid))
     bald = "Das Paket ist bald verfügbar. " if KT.bald(bid) else ""
-    return ("%sMonatspreis nach Grösse: %s. %s Keine Einrichtungsgebühr; auf Wunsch richten wir die Pakete ein, einmalig %s, Termin nach Absprache. %s%s"
-            % (bald, staffeln, abrechnung(), KT.einrichtung_unternehmen_satz(), (KT.buendel_text() + " ") if KT.buendel_text() else "", MWST))
+    return ("%sMonatspreis nach Grösse: %s. %s Keine Einrichtungsgebühr; auf Wunsch richten wir die Pakete ein, einmalig %s, Termin nach Absprache. %s %s"
+            % (bald, staffeln, abrechnung(), KT.einrichtung_unternehmen_satz(), KT.buendel_text(), MWST))
 
 
 START_WEG = [
-    {"symbol": "angebot", "titel": "Zusammenstellen", "text": "Pakete und Grösse wählen; der Monatspreis steht sofort daneben."},
+    {"symbol": "angebot", "titel": "Zusammenstellen", "text": "Pakete und Grösse wählen; der Monatspreis steht sofort daneben, mit Bündelrabatt ab dem zweiten Paket."},
     {"symbol": "gespraech", "titel": "Bestellen", "text": "Auf Rechnung mit QR-Zahlteil, monatlich oder jährlich (12 Monate zum Preis von 10); die erste Rechnung ist in 10 Tagen zahlbar. Auf Wunsch mit Einrichtung durch uns, Termin nach Absprache."},
     {"symbol": "betrieb", "titel": "Starten", "text": "Beim Paket steht, ob Sie es selbst einrichten oder ob wir es einrichten. Was Ihren Betrieb verlässt, geben Sie frei."},
 ]
@@ -50,25 +50,25 @@ START_WEG = [
 PAKETE = [
     {
         "slug": "mahnwesen", "katalog": "mahnwesen", "pfad": "/mahnwesen/", "name": "Mahnwesen", "sitemap": True,
-        "kurz": "Erinnerung und Mahnung mit QR-Zahlteil und Zahlungsabgleich; jede Erinnerung und Mahnung als Entwurf zur Freigabe.",
+        "kurz": "QR-Rechnung, Erinnerung, Mahnstufen und Zahlungsabgleich; jede Erinnerung und Mahnung als Entwurf zur Freigabe.",
         "titel": "Mahnwesen automatisieren: Paket für KMU | Meyssens",
-        "beschreibung": "Zahlungserinnerung und Mahnung mit QR-Zahlteil, dazu der Zahlungsabgleich, im Monatsabo %s. Preis ansehen."
+        "beschreibung": "QR-Rechnung, Zahlungserinnerung, Mahnstufen und Zahlungsabgleich im Monatsabo, %s. Preis ansehen."
                         % preis_satz("mahnwesen").split(" (")[0],
         "h1": "Mahnwesen: offene Rechnungen im Griff",
         "lead": "Erinnerung, Mahnung und Zahlungsabgleich in einem Ablauf. Was Ihren Betrieb verlässt, geben Sie frei.",
-        "kurzantwort": "Das Paket Mahnwesen bereitet Erinnerungen und Mahnungen mit PDF und QR-Zahlteil als Entwurf vor und ordnet Zahlungen "
+        "kurzantwort": "Das Paket Mahnwesen erstellt QR-Rechnungen, bereitet Erinnerungen und Mahnungen als Entwurf vor und ordnet Zahlungen "
                        "aus dem E-Banking zu, sodass bezahlte Rechnungen aus dem Mahnlauf fallen; Sie geben jede Nachricht frei. Er kostet %s, "
                        "monatlich kündbar und ohne Einrichtungsgebühr." % preis_satz("mahnwesen"),
         "schritte": [
-            {"symbol": "qr", "titel": "Rechnung", "zeile": "2027-018 · CHF 2 400.00", "text": "Offene Rechnungen aus Ihrer Software, als Liste übernommen."},
+            {"symbol": "qr", "titel": "Rechnung", "zeile": "2027-018 · CHF 2 400.00", "text": "QR-Rechnung nach SIX-Standard, aus Ihrer Software oder neu erstellt."},
             {"symbol": "eingang", "titel": "Erinnerung", "zeile": "Fällig seit 10 Tagen", "text": "Freundliche Erinnerung als Entwurf, sobald die Frist abläuft."},
-            {"symbol": "vorschlag", "titel": "Mahnung", "zeile": "Mit Verzugszins", "text": "Mahnung nach Ihren Fristen, mit QR-Zahlteil und Verzugszins, wenn Sie das wollen."},
+            {"symbol": "vorschlag", "titel": "Mahnung", "zeile": "2. Stufe, mit Verzugszins", "text": "Mahnstufen nach Ihren Regeln, mit Verzugszins, wenn Sie das wollen."},
             {"symbol": "zahlung", "titel": "Zahlung eingegangen", "zeile": "Abgeglichen, Mahnlauf gestoppt", "text": "Zahlungen aus dem E-Banking werden den offenen Rechnungen zugeordnet."},
         ],
         "leistungen": [
-            ("QR-Zahlteil", "Erinnerung und Mahnung als PDF mit QR-Zahlteil nach den Vorgaben der SIX; ohne PDF geht keine Mail hinaus."),
+            ("QR-Rechnung", "Rechnungen mit QR-Zahlteil nach den Vorgaben der SIX, mit Referenz für den automatischen Abgleich."),
             ("Erinnerung", "Freundliche Zahlungserinnerung kurz nach Ablauf der Frist, als Entwurf zur Freigabe."),
-            ("Mahnung", "Mahnung nach Ihren Fristen; Verzugszins nach Obligationenrecht auf Wunsch."),
+            ("Mahnstufen", "Mahnung und letzte Mahnung nach Ihren Fristen; Verzugszins nach Obligationenrecht auf Wunsch."),
             ("Zahlungsabgleich", "Zahlungseingänge aus dem E-Banking (zum Beispiel als camt-Datei) werden zugeordnet; bezahlte Rechnungen fallen aus dem Mahnlauf."),
         ],
         "beispiel": {
@@ -80,106 +80,106 @@ PAKETE = [
         "faq": [
             {"frage": "Was kostet das Paket Mahnwesen?", "antwort": preis_faq("mahnwesen")},
             # Frage zur Fristenwache gestrichen (E-84: kein Katalogangebot, kein «kommt bald»)
-            {"frage": "Werden Mahnungen ohne mich verschickt?", "antwort": "Nein. Erinnerungen und Mahnungen entstehen als Entwurf, und Sie geben jede frei. In den Büro-Paketen geben immer Sie frei."},
+            {"frage": "Werden Mahnungen ohne mich verschickt?", "antwort": "Nein, ausser Sie wünschen es ausdrücklich. Erinnerungen und Mahnungen entstehen als Entwurf, Sie geben frei."},
             {"frage": "Funktioniert das mit meiner Buchhaltungssoftware?", "antwort": "Das Paket arbeitet mit einer Kundenliste als CSV-Datei und mit Zahlungsdateien aus dem E-Banking (camt). " + anbindung()},
             {"frage": "Was ist anders als der Mahnlauf meiner Buchhaltung?", "antwort": "Viele Buchhaltungsprogramme mahnen nach festen Regeln und Vorlagen. Bei uns gilt persönliches Nachfassen statt nur Automatik: Jede Erinnerung und Mahnung liegt als Entwurf vor, Sie passen sie bei Bedarf an den Kunden und den Auftrag an und geben sie frei. Bezahlte Rechnungen fallen von selbst aus dem Mahnlauf. Besonders gefragt ist das in Bau, Elektro, Schreinerei und Gartenbau."},
             {"frage": "Wie hoch ist der Verzugszins?", "antwort": "Fünf Prozent pro Jahr nach Art. 104 OR, ausser vertraglich ist mehr vereinbart. Ob und ab welcher Stufe er erscheint, legen Sie fest."},
         ],
-        "kommt": "QR-Rechnungen neu erstellen mit Referenz für den Abgleich, Stufen «Mahnung» und «letzte Mahnung», automatischer Versand auf Wunsch (nicht in den Büro-Paketen).",
         "thema": "Paket Mahnwesen",
     },
     {
         "slug": "anfragen", "katalog": "anfragen", "pfad": "/anfragen/", "name": "Anfragen", "sitemap": True,
-        "kurz": "Antwortentwürfe aus Ihren Vorlagen und Nachfassen: Interessenten erhalten rasch eine persönliche Antwort.",
+        "kurz": "Antwortentwürfe aus Ihren Vorlagen, Nachfassen und Terminbuchung (in Vorbereitung): Interessenten erhalten rasch eine Antwort und einen Termin.",
         "titel": "Anfragen beantworten: Paket für KMU | Meyssens",
-        "beschreibung": "Anfragen mit Entwürfen aus Ihren Vorlagen beantworten und nachfassen, im Monatsabo %s. Preis ansehen."
+        "beschreibung": "Anfragen mit Entwürfen aus Ihren Vorlagen beantworten und nachfassen, Terminbuchung (in Vorbereitung), im Monatsabo %s. Preis ansehen."
                         % preis_satz("anfragen").split(" (")[0],
         "h1": "Anfragen: Antwort aus Ihren Vorlagen",
-        "lead": "Aus Ihren Textvorlagen entsteht zu jeder Anfrage ein Antwortentwurf mit Name, Datum und Anliegen; Sie ergänzen und geben frei. Offene Anfragen werden nachgefasst.",
-        "kurzantwort": "Das Paket Anfragen sammelt Anfragen aus Ihrem Postfach, bereitet aus Ihren Vorlagen einen Antwortentwurf "
-                       "mit Platzhaltern wie Name, Datum und Anliegen vor und fasst offene Anfragen nach. Antworten "
+        "lead": "Aus Ihren Textvorlagen entsteht zu jeder Anfrage ein Antwortentwurf mit Name, Datum und Anliegen; Sie ergänzen und geben frei. Offene Anfragen werden nachgefasst, und Interessenten buchen selbst einen Termin (in Vorbereitung).",
+        "kurzantwort": "Das Paket Anfragen sammelt Anfragen aus Kontaktformular und Postfach, bereitet aus Ihren Vorlagen einen Antwortentwurf "
+                       "mit Platzhaltern wie Name, Datum und Anliegen vor und fasst offene Anfragen nach; Interessenten buchen selbst einen freien Termin aus Ihrem Kalender (in Vorbereitung). Antworten "
                        "und Nachfassen entstehen als Entwurf, Sie geben frei. Das Paket kostet %s, monatlich kündbar und ohne Einrichtungsgebühr."
                        % preis_satz("anfragen"),
         "schritte": [
-            {"symbol": "eingang", "titel": "Anfrage", "zeile": "Postfach, 14:02", "text": "Anfragen aus Ihrem Postfach landen an einem Ort."},
+            {"symbol": "eingang", "titel": "Anfrage", "zeile": "Website, 14:02", "text": "Anfragen aus Formular und E-Mail landen an einem Ort."},
             {"symbol": "vorschlag", "titel": "Antwort", "zeile": "Entwurf bereit, 14:04", "text": "Antwortentwurf aus Ihrer Vorlage, Name und Anliegen eingesetzt, bereit zur Freigabe."},
-            {"symbol": "gespraech", "titel": "Nachfassen", "zeile": "Nach 7 Tagen", "text": "Bleibt die Antwort aus, liegt ein Nachfass-Entwurf bereit."},
-            {"symbol": "freigabe", "titel": "Freigegeben", "zeile": "Di, 10:30", "text": "Sie geben die Antwort frei, sie geht über Ihr Postfach hinaus."},
+            {"symbol": "gespraech", "titel": "Nachfassen", "zeile": "Nach 3 Tagen", "text": "Bleibt die Antwort aus, liegt ein Nachfass-Entwurf bereit."},
+            {"symbol": "freigabe", "titel": "Termin gebucht (in Vorbereitung)", "zeile": "Di, 10:30", "text": "Interessenten wählen selbst einen freien Termin aus Ihrem Kalender (in Vorbereitung)."},
         ],
         "leistungen": [
-            ("Anfragen sammeln", "Anfragen aus Ihrem Postfach an einem Ort."),
+            ("Anfragen sammeln", "Anfragen aus dem Kontaktformular und aus dem Postfach an einem Ort."),
             ("Antwort aus Vorlagen", "Antwortentwurf aus Ihren Textvorlagen mit Platzhaltern (Name, Datum, Anliegen); Sie ergänzen und geben frei."),
             ("Nachfassen", "Freundliches Nachfassen nach Tagen, die Sie festlegen, als Entwurf."),
-            ("Textvorlagen", "Vorlagen Ihrer Branche zum Übernehmen und Anpassen; Stellen in eckigen Klammern ergänzen Sie vor der Freigabe."),
+            ("Terminbuchung (in Vorbereitung)", "Freie Termine aus Ihrem Kalender, die Interessenten selbst buchen."),
         ],
         "beispiel": {
-            "annahme": "Annahmen: 40 Anfragen pro Monat, davon 20 mit Nachfassen.",
-            "vorher": [("Antworten schreiben", "40 × 12 Min.", 480), ("Nachfassen", "20 × 5 Min.", 100)],
-            "nachher": [("Antwortentwürfe prüfen und senden", "40 × 3 Min.", 120), ("Nachfassen freigeben", "20 × 1 Min.", 20)],
+            "annahme": "Annahmen: 40 Anfragen pro Monat, davon 20 mit Nachfassen und 15 mit Termin.",
+            "vorher": [("Antworten schreiben", "40 × 12 Min.", 480), ("Nachfassen", "20 × 5 Min.", 100), ("Termin abstimmen", "15 × 10 Min.", 150)],
+            "nachher": [("Antwortentwürfe prüfen und senden", "40 × 3 Min.", 120), ("Nachfassen freigeben", "20 × 1 Min.", 20), ("Gebuchte Termine bestätigen (in Vorbereitung)", "15 × 1 Min.", 15)],
         },
         "faq": [
             {"frage": "Was kostet das Paket Anfragen?", "antwort": preis_faq("anfragen")},
-            {"frage": "Antwortet ein Programm an meiner Stelle?", "antwort": "Nein. Es bereitet die Antwort vor, Sie oder Ihr Team geben jede frei."},
-            {"frage": "Welche Postfächer lassen sich anbinden?", "antwort": "Das Postfach verbinden Sie per IMAP mit App-Passwort, etwa bei Infomaniak, Hostpoint, Bluewin oder Gmail. " + anbindung()},
-            {"frage": "Für welche Branchen eignet sich das Paket besonders?", "antwort": "Für Immobilienverwaltungen, Arztpraxen sowie Pflegeheime und Spitex. Die Fachsoftware führt dort Objekte, Patientendaten oder Pflegeleistungen; das Paket ergänzt sie um Antwortentwürfe aus Vorlagen und das Nachfassen bei offenen Anfragen."},
+            {"frage": "Antwortet ein Programm an meiner Stelle?", "antwort": "Nein. Es bereitet die Antwort vor, Sie oder Ihr Team geben frei. Auf Wunsch können einfache Eingangsbestätigungen direkt gehen."},
+            {"frage": "Welche Postfächer und Kalender lassen sich anbinden?", "antwort": "Das Postfach verbinden Sie über Microsoft 365 oder per IMAP mit App-Passwort. " + anbindung()},
+            {"frage": "Für welche Branchen eignet sich das Paket besonders?", "antwort": "Für Immobilienverwaltungen, Arztpraxen sowie Pflegeheime und Spitex. Die Fachsoftware führt dort Objekte, Patientendaten oder Pflegeleistungen; das Paket ergänzt sie um Antwortentwürfe aus Vorlagen, die Terminbuchung durch die Interessenten selbst (in Vorbereitung) und das Nachfassen bei offenen Anfragen."},
             {"frage": "Was passiert mit den Daten der Interessenten?", "antwort": "Wir bearbeiten sie in Ihrem Auftrag. Vor dem Start schliessen wir einen Vertrag zur Auftragsbearbeitung ab."},
         ],
-        "kommt": "Terminbuchung durch Interessenten, Anfragen aus dem Kontaktformular Ihrer Website, Postfach über Microsoft 365, einfache Eingangsbestätigungen direkt auf Wunsch.",
         "thema": "Paket Anfragen",
     },
     {
         "slug": "wartung", "katalog": "wartung", "pfad": "/wartung-service/", "name": "Wartung und Service", "sitemap": True,
         "fuer": "Garagen, Sanitär und Heizung, Elektro (Service- und Wartungsverträge)",
-        "kurz": "Erinnerung, wenn Wartung oder Service fällig sind: jede Nachricht als Entwurf zur Freigabe.",
+        "kurz": "Erinnerung an Wartung und Service mit Terminvorschlag: jede Nachricht als Entwurf zur Freigabe.",
         "titel": "Wartung und Service: Erinnerungen für Betriebe | Meyssens",
-        "beschreibung": "Kundinnen und Kunden an fällige Wartung und Service erinnern. Jede Nachricht geben Sie frei. %s. Preis ansehen."
+        "beschreibung": "Kundinnen und Kunden an Wartung und Service erinnern, mit Terminvorschlag. Jede Nachricht geben Sie frei. %s. Preis ansehen."
                         % ("A" + preis_satz("wartung").split(" (")[0][1:]),
         "h1": "Wartung und Service: rechtzeitig erinnert",
-        "lead": "Wer fällig ist, erhält eine kurze Erinnerung per E-Mail. Sie geben jede Nachricht frei.",
+        "lead": "Wer fällig ist, erhält eine kurze Nachricht mit einem Terminvorschlag. Sie geben jede Nachricht frei.",
         "kurzantwort": "Das Paket Wartung und Service erkennt in Ihrer Kunden- oder Anlagenliste, wer fällig ist, zum Beispiel für Service, "
-                       "Reifenwechsel, MFK-Vorbereitung, Heizungs- oder Boilerwartung, und bereitet eine kurze Erinnerung per E-Mail "
-                       "vor; jede Nachricht geben Sie frei, jede enthält einen Abmeldelink. Er kostet %s, monatlich kündbar und ohne "
+                       "Reifenwechsel, MFK-Vorbereitung, Heizungs- oder Boilerwartung, und bereitet eine kurze Erinnerung mit Terminvorschlag per SMS "
+                       "oder E-Mail vor; jede Nachricht geben Sie frei, jede enthält einen Abmeldelink. Er kostet %s, monatlich kündbar und ohne "
                        "Einrichtungsgebühr." % preis_satz("wartung"),
         "schritte": [
-            {"symbol": "daten", "titel": "Fällig", "zeile": "Boiler, fällig im März", "text": "Fällige Wartungen und Services aus Ihrer Kunden- oder Anlagenliste."},
-            {"symbol": "eingang", "titel": "Erinnerung", "zeile": "Per E-Mail", "text": "Kurze Erinnerung per E-Mail, als Entwurf zur Freigabe."},
+            {"symbol": "daten", "titel": "Fällig", "zeile": "Boiler, letzte Wartung 2024", "text": "Fällige Wartungen und Services aus Ihrer Kunden- oder Anlagenliste, nach Ihren Intervallen."},
+            {"symbol": "eingang", "titel": "Erinnerung", "zeile": "Zwei Terminvorschläge", "text": "Kurze Erinnerung per SMS oder E-Mail mit Terminvorschlag, als Entwurf zur Freigabe."},
             {"symbol": "freigabe", "titel": "Sie geben frei", "zeile": "Ein Klick", "text": "Sie lesen kurz und geben frei; jede Nachricht enthält einen Abmeldelink."},
-            {"symbol": "gespraech", "titel": "Antwort", "zeile": "Termin vereinbart", "text": "Antwortet die Kundin oder der Kunde, vereinbaren Sie den Termin wie gewohnt."},
+            {"symbol": "gespraech", "titel": "Termin bestätigt", "zeile": "Di, 08:00", "text": "Den bestätigten Termin tragen Sie wie gewohnt ein."},
         ],
         "leistungen": [
-            ("Erinnerung", "Fällige Wartungen und Services aus Ihrer Kunden- oder Anlagenliste, als Erinnerung per E-Mail."),
+            ("Erinnerung", "Fällige Wartungen und Services nach Datum der letzten Wartung und Ihren Intervallen, mit Terminvorschlag per SMS oder E-Mail."),
+            ("Reaktivierung (bald)", "Frühere Kundinnen und Kunden erhalten eine Nachricht, aber nur, wenn Sie bestätigen, dass sie beim Kauf auf die Möglichkeit hingewiesen wurden, Werbung abzulehnen."),
+            ("Bewertungsbitte (bald)", "Nach dem Termin geht die Bitte um eine Bewertung an alle Kundinnen und Kunden, nie nur an zufriedene."),
             ("Freigabe und Abmeldung", "Jede Nachricht liegt als Entwurf vor, Sie geben frei. Jede enthält einen Abmeldelink; wer sich abmeldet, erhält nichts mehr."),
         ],
         "faq": [
             {"frage": "Was kostet das Paket Wartung und Service?", "antwort": preis_faq("wartung")},
-            {"frage": "Welche Daten brauchen Sie?", "antwort": "Eine Liste mit Kunde, Kontakt, Fahrzeug oder Anlage und wann Wartung oder Service fällig sind, zum Beispiel als Excel- oder CSV-Export aus Ihrem Programm."},
+            {"frage": "Welche Daten brauchen Sie?", "antwort": "Eine Liste mit Kunde, Kontakt, Fahrzeug oder Anlage und dem Datum der letzten Wartung, zum Beispiel als Excel- oder CSV-Export aus Ihrem Programm. Die Intervalle legen Sie fest."},
             {"frage": "Wird etwas ohne mich verschickt?", "antwort": "Nein. Jede Erinnerung liegt als Entwurf vor, Sie geben frei. Jede Nachricht enthält einen Abmeldelink."},
-            {"frage": "Wen schreiben Sie an?", "antwort": "Kundinnen und Kunden, die bei Ihnen Service oder Wartung beziehen. Wer keine Nachrichten möchte, meldet sich über den Link ab und erhält keine Erinnerungen mehr."},
+            {"frage": "Wen schreiben Sie an?", "antwort": "Kundinnen und Kunden, die bei Ihnen Service oder Wartung beziehen. Frühere Kunden (bald) nur, wenn Sie bestätigen, dass sie beim Kauf auf die Möglichkeit hingewiesen wurden, Werbung abzulehnen. Wer keine Nachrichten möchte, wird sofort ausgetragen."},
+            {"frage": "Wer erhält die Bitte um eine Bewertung?", "antwort": "Die Bewertungsbitte kommt bald dazu. Sie geht dann an alle Kundinnen und Kunden nach dem Termin, nie nur an die zufriedenen. Auch diese Nachricht geben Sie frei."},
             {"frage": "Mein Programm erinnert schon. Brauche ich das?", "antwort": "Wenn Ihr Programm Erinnerungen bereits gut versendet, eher nicht. Das Paket lohnt sich, wenn Sie heute mit Excel, einem Rechnungsprogramm oder von Hand erinnern."},
         ],
-        "kommt": "Fälligkeit aus letzter Wartung und Ihren Intervallen, Terminvorschläge per SMS oder E-Mail, Nachricht an frühere Kundinnen und Kunden mit Ihrer Bestätigung, Bewertungsbitte an alle nach dem Termin.",
         "thema": "Paket Wartung und Service",
     },
     {
         "slug": "unterlagen", "katalog": "unterlagen", "pfad": "/unterlagen-einfordern/", "name": "Unterlagen einfordern", "sitemap": True,
         "fuer": "Treuhandbüros",
-        "kurz": "Unterlagen pro Mandant freundlich anfordern und nachfassen, bis das Dossier vollständig ist.",
+        "kurz": "Fehlende Unterlagen pro Mandant erkennen, freundlich anfordern und nachfassen, bis das Dossier vollständig ist.",
         "titel": "Unterlagen einfordern: Paket für Treuhandbüros | Meyssens",
         "beschreibung": "Fehlende Belege freundlich anfordern und nachfassen, jede Nachricht geben Sie frei. %s. Preis ansehen."
                         % preis_satz("unterlagen").split(" (")[0].replace("ab ", "Ab ", 1),
         "h1": "Unterlagen einfordern: vollständig vor dem Termin",
-        "lead": "Sie fordern Unterlagen freundlich an und sehen, was eingetroffen ist. Erinnerungen entstehen als Entwurf, Sie geben frei.",
-        "kurzantwort": "Das Paket Unterlagen einfordern bereitet für jeden Mandanten die Anfrage nach den Unterlagen für Steuererklärung oder "
-                       "Abschluss aus Ihrer Checkliste vor, dazu Anfragen mit persönlichem Hochlade-Link und Erinnerungen als Entwurf vor; Sie prüfen und "
+        "lead": "Für jeden Mandanten wissen Sie, was noch fehlt. Erinnerungen entstehen als Entwurf, Sie geben frei.",
+        "kurzantwort": "Das Paket Unterlagen einfordern erstellt für jeden Mandanten eine Liste der Unterlagen, die für Steuererklärung oder "
+                       "Abschluss noch fehlen, und bereitet Anfragen mit persönlichem Hochlade-Link und Erinnerungen als Entwurf vor; Sie prüfen und "
                        "geben frei. Er kostet %s, monatlich kündbar." % preis_satz("unterlagen"),
         "schritte": [
-            {"symbol": "daten", "titel": "Fehlt", "zeile": "Lohnausweise, Kontoauszug", "text": "Ihre Checkliste zeigt, welche Unterlagen Sie beim Mandanten anfordern."},
+            {"symbol": "daten", "titel": "Fehlt", "zeile": "Lohnausweise, Kontoauszug", "text": "Der Vergleich mit dem Vorjahr oder Ihrer Checkliste zeigt, was pro Mandant noch fehlt."},
             {"symbol": "eingang", "titel": "Anfrage", "zeile": "Nachricht mit Liste", "text": "Freundliche Anfrage mit der Liste, als Entwurf zur Freigabe."},
             {"symbol": "freigabe", "titel": "Sie geben frei", "zeile": "Ein Klick", "text": "Sie lesen kurz und senden."},
             {"symbol": "zahlung", "titel": "Eingetroffen", "zeile": "2 von 2, vollständig", "text": "Eingetroffene Unterlagen werden abgehakt, die Erinnerungen hören auf."},
         ],
         "leistungen": [
-            ("Checkliste", "Die Unterlagen für Steuererklärung oder Abschluss aus Ihrer Vorlage."),
+            ("Liste pro Mandant", "Was für Steuererklärung oder Abschluss fehlt, aus Ihrer Vorlage oder dem Vorjahr."),
             ("Anfrage und Erinnerung", "Freundliche Nachricht mit der Liste und einem persönlichen Hochlade-Link, als Entwurf zur Freigabe; Erinnerung nach Ihren Abständen."),
             ("Übersicht", "Welche Dossiers vollständig sind und wo es hängt."),
             ("Eingang abhaken", "Eingetroffene Unterlagen werden der Liste zugeordnet, die Erinnerungen hören auf."),
@@ -190,7 +190,6 @@ PAKETE = [
             {"frage": "Brauche ich ein neues Programm?", "antwort": "Nein. Wir arbeiten mit Ihrer Mandantenliste und Ihren Vorlagen. " + anbindung()},
             {"frage": "Wo liegen die Daten?", "antwort": "Das regeln wir vor dem Start schriftlich in einem Vertrag zur Auftragsbearbeitung, vor dem ersten Datenaustausch."},
         ],
-        "kommt": "Liste pro Mandant aus dem Vergleich mit dem Vorjahr.",
         "thema": "Paket Unterlagen einfordern",
     },
     {
@@ -206,13 +205,13 @@ PAKETE = [
                        "persönliche Nachfrage als Entwurf vor; Sie prüfen und geben frei, und bei Antwort oder Auftrag hört das Nachfassen auf. "
                        "Das Paket ist im Konfigurator bestellbar, %s, monatlich kündbar." % preis_satz("offerten"),
         "schritte": [
-            {"symbol": "daten", "titel": "Offen", "zeile": "Offerte 2027-044, 7 Tage", "text": "Offene Offerten aus Ihrer Software, zum Beispiel als Export."},
+            {"symbol": "daten", "titel": "Offen", "zeile": "Offerte 2027-044, 7 Tage", "text": "Offene Offerten aus Ihrer Software (zum Beispiel als Export) oder aus dem Postfach."},
             {"symbol": "eingang", "titel": "Nachfrage", "zeile": "Kurz und persönlich", "text": "Kurze Nachfrage als Entwurf zur Freigabe, höchstens zweimal."},
             {"symbol": "freigabe", "titel": "Sie geben frei", "zeile": "Ein Klick", "text": "Sie lesen kurz und senden."},
             {"symbol": "gespraech", "titel": "Antwort", "zeile": "Auftrag erteilt", "text": "Bei Antwort, Auftrag oder Absage hört das Nachfassen auf."},
         ],
         "leistungen": [
-            ("Übersicht", "Offene Offerten aus Ihrer Software, zum Beispiel als Export."),
+            ("Übersicht", "Offene Offerten aus Ihrer Software (zum Beispiel als Export) oder aus dem Postfach."),
             ("Nachfrage", "Nach 7 und nach 14 Tagen, höchstens zweimal, als Entwurf zur Freigabe; Abstände nach Ihrem Wunsch."),
             ("Stopp", "Bei Antwort, Auftrag oder Absage hört das Nachfassen auf."),
             ("Monatsübersicht", "Offen, angenommen, abgesagt."),
@@ -220,10 +219,9 @@ PAKETE = [
         "faq": [
             {"frage": "Was kostet Offerten nachfassen?", "antwort": "Offerten nachfassen ist ein eigenes Paket im Katalog und kostet %s, monatlich kündbar." % preis_satz("offerten")},
             {"frage": "Wirkt das nicht aufdringlich?", "antwort": "Höchstens zwei kurze Nachfragen, im Ton, den Sie festlegen. Jede Nachricht geben Sie frei."},
-            {"frage": "Woher kommen die Offerten?", "antwort": "Aus Ihrer Software, zum Beispiel als Export. Antworten erkennt das System in Ihrem Postfach; dann hört das Nachfassen auf."},
+            {"frage": "Woher kommen die Offerten?", "antwort": "Aus Ihrer Software (zum Beispiel als Export) oder aus dem Ordner der gesendeten Offerten in Ihrem Postfach. Das klären wir per Mail."},
             {"frage": "Wird etwas ohne mich verschickt?", "antwort": "Nein. Jede Nachfrage liegt als Entwurf vor, Sie geben frei."},
         ],
-        "kommt": "Offene Offerten direkt aus dem Ordner «Gesendet» Ihres Postfachs.",
         "thema": "Offerten nachfassen: Anfrage",
     },
 ]
