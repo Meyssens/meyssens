@@ -1,34 +1,43 @@
 {
  "schema": 1,
- "version": "2026-12-28.6",
+ "version": "2026-12-26.5",
  "gueltig_ab": "2027-01-04",
  "waehrung": "CHF",
  "mwst_hinweis": "Alle Preise in CHF. Endpreise: Meyssens ist nicht MWST-pflichtig, es wird keine MWST verrechnet.",
  "abrechnung": "Unternehmen: monatlich oder jährlich im Voraus; Monatsabo auf Ende des laufenden Abrechnungsmonats, Jahresabo auf Ende des laufenden Abrechnungsjahres kündbar. Gemeinden: nur Jahresrechnung, kündbar auf Ende des laufenden Abrechnungsjahres. Keine Pflicht-Einrichtungsgebühr.",
- "buendel_rabatt": [],
+ "buendel_rabatt": [
+  {
+   "ab_bausteine": 2,
+   "prozent": 10
+  },
+  {
+   "ab_bausteine": 3,
+   "prozent": 15
+  }
+ ],
  "bausteine": [
   {
    "id": "mahnwesen",
    "zielgruppe": "unternehmen",
    "name": "Mahnwesen",
-   "kurz": "Erinnerung, Mahnstufen und Zahlungsabgleich für Ihre bestehenden Rechnungen",
+   "kurz": "Erinnerung, Mahnstufen und Zahlungsabgleich (camt) für Ihre bestehenden Rechnungen",
    "status": "verfuegbar",
    "einheit": "Rechnungen pro Monat",
    "staffeln": [
     {
      "id": "s",
      "bis": 50,
-     "preis_monat_rappen": 12900
+     "preis_monat_rappen": 8900
     },
     {
      "id": "m",
      "bis": 200,
-     "preis_monat_rappen": 22900
+     "preis_monat_rappen": 14900
     },
     {
      "id": "l",
      "bis": 1000,
-     "preis_monat_rappen": 37900
+     "preis_monat_rappen": 24900
     }
    ],
    "braucht": [],
@@ -44,30 +53,33 @@
    "id": "anfragen",
    "zielgruppe": "unternehmen",
    "name": "Anfragen",
-   "kurz": "Antwortentwürfe aus Ihren Vorlagen mit Platzhaltern (Name, Datum, Anliegen) zur Freigabe, Nachfassen",
+   "kurz": "Antwortentwürfe aus Ihren Vorlagen mit Platzhaltern (Name, Datum, Anliegen) zur Freigabe, Nachfassen, Terminbuchung (in Vorbereitung)",
    "status": "verfuegbar",
    "einheit": "Anfragen pro Monat",
    "staffeln": [
     {
      "id": "s",
      "bis": 50,
-     "preis_monat_rappen": 19900
+     "preis_monat_rappen": 9900
     },
     {
      "id": "m",
      "bis": 200,
-     "preis_monat_rappen": 32900
+     "preis_monat_rappen": 17900
     },
     {
      "id": "l",
      "bis": 600,
-     "preis_monat_rappen": 52900
+     "preis_monat_rappen": 29900
     }
    ],
    "braucht": [],
    "verbindungen": [
     "imap",
     "microsoft365"
+   ],
+   "enthaelt": [
+    "Newsletter an die eigene Kundenliste (mit Abmeldelink)"
    ],
    "hinweis": "Die Entwürfe entstehen aus Ihren Textvorlagen; Sie ergänzen und geben frei. KI-formulierte Entwürfe folgen später."
   },
@@ -75,24 +87,24 @@
    "id": "wartung",
    "zielgruppe": "unternehmen",
    "name": "Wartung und Service",
-   "kurz": "Service-, MFK- und Wartungserinnerungen an Ihre Kundschaft, mit der Bitte um einen Termin",
+   "kurz": "Service-, MFK- und Wartungserinnerungen an Ihre Kundschaft, mit Terminvorschlag",
    "status": "verfuegbar",
    "einheit": "Kundinnen und Kunden in der Liste",
    "staffeln": [
     {
      "id": "s",
      "bis": 300,
-     "preis_monat_rappen": 11900
+     "preis_monat_rappen": 8900
     },
     {
      "id": "m",
      "bis": 1500,
-     "preis_monat_rappen": 22900
+     "preis_monat_rappen": 15900
     },
     {
      "id": "l",
      "bis": 5000,
-     "preis_monat_rappen": 37900
+     "preis_monat_rappen": 25900
     }
    ],
    "braucht": [],
@@ -100,6 +112,13 @@
     "csv_kunden",
     "imap",
     "microsoft365"
+   ],
+   "enthaelt": [
+    "Newsletter an die eigene Kundenliste (mit Abmeldelink)"
+   ],
+   "enthaelt_bald": [
+    "Reaktivierung früherer Kundschaft (nur mit Bestätigung des Werbehinweises beim Kauf)",
+    "Bewertungsbitte an Kundschaft"
    ]
   },
   {
@@ -145,17 +164,17 @@
     {
      "id": "s",
      "bis": 50,
-     "preis_monat_rappen": 14900
+     "preis_monat_rappen": 7900
     },
     {
      "id": "m",
      "bis": 200,
-     "preis_monat_rappen": 24900
+     "preis_monat_rappen": 14900
     },
     {
      "id": "l",
      "bis": 1000,
-     "preis_monat_rappen": 39900
+     "preis_monat_rappen": 24900
     }
    ],
    "braucht": [],
@@ -176,17 +195,17 @@
     {
      "id": "s",
      "bis": 30,
-     "preis_monat_rappen": 11900
+     "preis_monat_rappen": 7900
     },
     {
      "id": "m",
      "bis": 100,
-     "preis_monat_rappen": 21900
+     "preis_monat_rappen": 14900
     },
     {
      "id": "l",
      "bis": 400,
-     "preis_monat_rappen": 36900
+     "preis_monat_rappen": 24900
     }
    ],
    "braucht": [],
@@ -452,7 +471,7 @@
    "id": "paket_gross",
    "zielgruppe": "unternehmen",
    "name": "Büro-Paket Gross",
-   "kurz": "Die sechs Bausteine des Büro-Pakets mit den grösseren Mengen",
+   "kurz": "Die sechs Bausteine des Büro-Pakets in der Staffel M",
    "status": "verfuegbar",
    "einheit": "Paket",
    "einheit_einzahl": "Paket",
@@ -568,8 +587,7 @@
      "preis_rappen": 150000
     }
    ],
-   "text": "Wir richten die Pakete ein: Postfach, Kundenliste und Vorlagen (einmalig).",
-   "paket_zaehlt_als_eins": true
+   "text": "Wir richten die Pakete ein: Postfach, Kundenliste und Vorlagen (einmalig)."
   }
  },
  "support": {
@@ -595,8 +613,5 @@
    }
   ],
   "hinweis": "Zahlung auf Rechnung mit QR-Zahlteil."
- },
- "auch_gueltig": [
-  "2026-12-26.5"
- ]
+ }
 }
