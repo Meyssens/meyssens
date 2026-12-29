@@ -212,7 +212,7 @@ PAKETE = [
             {"symbol": "gespraech", "titel": "Antwort", "zeile": "Auftrag erteilt", "text": "Bei Antwort, Auftrag oder Absage hört das Nachfassen auf."},
         ],
         "leistungen": [
-            ("Übersicht", "Offene Offerten aus Ihrer Software, zum Beispiel als Export."),
+            ("Übersicht", "Offene Offerten von Hand im Konto, als Liste aus Ihrer Software oder auf Klick aus dem Ordner «Gesendet» Ihres Postfachs (IMAP)."),
             ("Nachfrage", "Nach 7 und nach 14 Tagen, höchstens zweimal, als Entwurf zur Freigabe; Abstände nach Ihrem Wunsch."),
             ("Stopp", "Bei Antwort, Auftrag oder Absage hört das Nachfassen auf."),
             ("Monatsübersicht", "Offen, angenommen, abgesagt."),
@@ -220,10 +220,10 @@ PAKETE = [
         "faq": [
             {"frage": "Was kostet Offerten nachfassen?", "antwort": "Offerten nachfassen ist ein eigenes Paket im Katalog und kostet %s, monatlich kündbar." % preis_satz("offerten")},
             {"frage": "Wirkt das nicht aufdringlich?", "antwort": "Höchstens zwei kurze Nachfragen, im Ton, den Sie festlegen. Jede Nachricht geben Sie frei."},
-            {"frage": "Woher kommen die Offerten?", "antwort": "Aus Ihrer Software, zum Beispiel als Export. Antworten erkennt das System in Ihrem Postfach; dann hört das Nachfassen auf."},
+            {"frage": "Woher kommen die Offerten?", "antwort": "Von Hand im Konto, als Liste aus Ihrer Software oder auf Klick aus dem Ordner «Gesendet» Ihres Postfachs (IMAP): Mails mit Offerte und PDF erscheinen als Vorschlag, Sie bestätigen. Antworten erkennt das System in Ihrem Postfach; dann hört das Nachfassen auf."},
             {"frage": "Wird etwas ohne mich verschickt?", "antwort": "Nein. Jede Nachfrage liegt als Entwurf vor, Sie geben frei."},
         ],
-        "kommt": "Offene Offerten direkt aus dem Ordner «Gesendet» Ihres Postfachs.",
+        "kommt": "Offene Offerten aus «Gesendet» auch bei Postfächern über Microsoft 365.",
         "thema": "Offerten nachfassen: Anfrage",
     },
 ]
