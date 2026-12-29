@@ -11,7 +11,7 @@
    "id": "mahnwesen",
    "zielgruppe": "unternehmen",
    "name": "Mahnwesen",
-   "kurz": "Erinnerung, Mahnstufen und Zahlungsabgleich (camt) für Ihre bestehenden Rechnungen",
+   "kurz": "Erinnerung, Mahnstufen und Zahlungsabgleich für Ihre bestehenden Rechnungen",
    "status": "verfuegbar",
    "einheit": "Rechnungen pro Monat",
    "staffeln": [
@@ -44,7 +44,7 @@
    "id": "anfragen",
    "zielgruppe": "unternehmen",
    "name": "Anfragen",
-   "kurz": "Antwortentwürfe aus Ihren Vorlagen mit Platzhaltern (Name, Datum, Anliegen) zur Freigabe, Nachfassen, Terminbuchung (in Vorbereitung)",
+   "kurz": "Antwortentwürfe aus Ihren Vorlagen mit Platzhaltern (Name, Datum, Anliegen) zur Freigabe, Nachfassen",
    "status": "verfuegbar",
    "einheit": "Anfragen pro Monat",
    "staffeln": [
@@ -69,16 +69,13 @@
     "imap",
     "microsoft365"
    ],
-   "enthaelt": [
-    "Newsletter an die eigene Kundenliste (mit Abmeldelink)"
-   ],
    "hinweis": "Die Entwürfe entstehen aus Ihren Textvorlagen; Sie ergänzen und geben frei. KI-formulierte Entwürfe folgen später."
   },
   {
    "id": "wartung",
    "zielgruppe": "unternehmen",
    "name": "Wartung und Service",
-   "kurz": "Service-, MFK- und Wartungserinnerungen an Ihre Kundschaft, mit Terminvorschlag",
+   "kurz": "Service-, MFK- und Wartungserinnerungen an Ihre Kundschaft, mit der Bitte um einen Termin",
    "status": "verfuegbar",
    "einheit": "Kundinnen und Kunden in der Liste",
    "staffeln": [
@@ -103,13 +100,6 @@
     "csv_kunden",
     "imap",
     "microsoft365"
-   ],
-   "enthaelt": [
-    "Newsletter an die eigene Kundenliste (mit Abmeldelink)"
-   ],
-   "enthaelt_bald": [
-    "Reaktivierung früherer Kundschaft (nur mit Bestätigung des Werbehinweises beim Kauf)",
-    "Bewertungsbitte an Kundschaft"
    ]
   },
   {
@@ -462,7 +452,7 @@
    "id": "paket_gross",
    "zielgruppe": "unternehmen",
    "name": "Büro-Paket Gross",
-   "kurz": "Die sechs Bausteine des Büro-Pakets in der Staffel M",
+   "kurz": "Die sechs Bausteine des Büro-Pakets mit den grösseren Mengen",
    "status": "verfuegbar",
    "einheit": "Paket",
    "einheit_einzahl": "Paket",

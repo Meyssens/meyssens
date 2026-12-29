@@ -1618,6 +1618,9 @@ html:not(.js) [data-abstimmen],html:not(.js) [data-markieren]{display:none}
 .pz-enthalten{font-size:.88rem;color:var(--ink3)}
 .pz-bald{background:#f4f6f9;border-style:dashed}
 .pz-bald .s-label{color:var(--ink2)}
+.pz-hervor{border:2px solid var(--blue)}
+.pz-einzeln{margin-top:1.25rem}
+.pz-spaeter-titel{max-width:1200px;margin:2rem auto .75rem;font-size:1.1rem}
 .pz-bedingungen{max-width:1200px;margin:1.5rem auto 0;background:var(--surface);border-radius:20px;padding:clamp(1.1rem,2.5vw,1.6rem)}
 .pz-bedingungen h3{margin:0 0 .6rem;font-size:1.1rem}
 .pz-bedingungen ul{margin:0 0 1rem;padding-left:1.2rem;display:grid;gap:.4rem;color:var(--ink2);line-height:1.55}

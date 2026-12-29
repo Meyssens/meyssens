@@ -527,15 +527,15 @@ window.BN_SPRACHEN = {
 },
 "meta": {
 "en": {
-"desc": "Reminders with a suggested appointment for ventilation, air-con and refrigeration under contract, as drafts. From CHF 119 per month.",
+"desc": "Reminders asking for an appointment for ventilation, air-con and refrigeration under contract, as drafts. From CHF 119 per month.",
 "title": "Building services: maintenance on time | Meyssens"
 },
 "fr": {
-"desc": "Rappels avec proposition de rendez-vous pour ventilation, climatisation et froid sous contrat, en brouillon. Dès CHF 119 par mois.",
+"desc": "Rappels avec demande de rendez-vous pour ventilation, climatisation et froid sous contrat, en brouillon. Dès CHF 119 par mois.",
 "title": "Technique du bâtiment : entretiens à temps | Meyssens"
 },
 "it": {
-"desc": "Promemoria con proposta di appuntamento per impianti di ventilazione, clima e freddo con contratto, in bozza. Da CHF 119 al mese.",
+"desc": "Promemoria con richiesta di appuntamento per impianti di ventilazione, clima e freddo con contratto, in bozza. Da CHF 119 al mese.",
 "title": "Tecnica della costruzione: manutenzioni | Meyssens"
 }
 }

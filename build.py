@@ -752,7 +752,8 @@ def startseite_branchen(root):
                         ' aria-current="true"' if aktiv else "", bx_svg(bn[s]["icon"], 16), w("bx.%s.name" % s, name)))
         nach_mass = next(a for a in bn[s]["ablaeufe"] if a["id"] == x["ablauf"]).get("nach_mass")
         etikett = ('        <p class="bx-etikett">%s <small>%s</small></p>\n' % (wt("bx.nm", tx["nm_label"], "span", ' class="bx-pille"'),
-                                                                                    w("bx.nm.frist", tx["nm_frist"]))) if nach_mass else ""
+                                                                                    w("bx.nm.frist", tx["nm_frist"]))) if nach_mass else (
+            '        <p class="bx-etikett">%s</p>\n' % wt("bx.bp", tx["bp_label"], "span", ' class="bx-pille"') if x.get("buero_paket") else "")
         schritte = "".join(
             '          <li class="bx-s%d"><span class="bx-ic">%s</span><b>%s</b>%s</li>\n'
             % (j, sym, w("bx.%s" % name_s, {"de": de_s, "fr": fr_s, "it": it_s, "en": en_s}), wt("bx.%s.s%d" % (s, j), je("s%d" % j), "span"))
@@ -817,8 +818,8 @@ BP_TEXT = {
                     "it": "Solleciti di pagamento, seguito delle offerte, manutenzione e assistenza", "en": "Payment reminders, quote follow-up, maintenance and service"},
     "paket_buero": {"de": "Dazu Anfragen, Unterlagen einfordern und Rechnungen schreiben", "fr": "En plus : demandes, demande de documents et factures",
                     "it": "In più: richieste, richiesta di documenti e fatture", "en": "Plus enquiries, document requests and invoicing"},
-    "paket_gross": {"de": "Die sechs Bausteine des Büro-Pakets in der Grösse M", "fr": "Les six modules du Büro-Paket en taille M",
-                    "it": "I sei moduli del Büro-Paket in taglia M", "en": "The six modules of the Büro-Paket in size M"},
+    "paket_gross": {"de": "Die sechs Bausteine des Büro-Pakets mit den grösseren Mengen", "fr": "Les six modules du Büro-Paket avec les quantités plus élevées",
+                    "it": "I sei moduli del Büro-Paket con le quantità maggiori", "en": "The six modules of the Büro-Paket with the larger volumes"},
 }
 
 def startseite_buero():
@@ -847,9 +848,9 @@ def einrichtung_paket_rappen():
     return st[0]["preis_rappen"]
 
 
-SX_SYMBOL = {  # Kopf der Vorschaubilder je Schritt
-    1: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
-    2: '<path d="M4 6h10M4 12h10M4 18h10"/><path d="m16 5.5 1.5 1.5 3-3M16 11.5l1.5 1.5 3-3"/>',
+SX_SYMBOL = {  # Kopf der Vorschaubilder je Schritt (1 Konfigurator, 2 Bestellbestätigung, Lionel 29.12.2026)
+    1: '<path d="M4 6h10M4 12h10M4 18h10"/><path d="m16 5.5 1.5 1.5 3-3M16 11.5l1.5 1.5 3-3"/>',
+    2: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
     3: '<circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/>',
     4: '<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><path d="M10 12h5M10 16h5"/>',
 }
@@ -907,14 +908,14 @@ def startseite_ablauf(root):
         return ('        <figure class="sx-bild sx-bild%d">\n          <div class="sx-dok">\n'
                 '            <p class="sx-dok-kopf"><span class="sx-dok-ic">%s</span>%s</p>\n%s          </div>\n'
                 '          <figcaption>%s</figcaption>\n        </figure>\n'
-                % (nr, bx_svg(SX_SYMBOL[nr], 15), k({1: "m_kopf", 2: "k_kopf", 3: "s3", 4: "f_kopf"}[nr], "b"), inhalt, k(unten)))
+                % (nr, bx_svg(SX_SYMBOL[nr], 15), k({1: "k_kopf", 2: "m_kopf", 3: "s3", 4: "f_kopf"}[nr], "b"), inhalt, k(unten)))
 
-    inhalt = {
-        1: ('            <dl class="sx-kopfzeilen"><div class="sx-z sx-z1"><dt>%s</dt><dd>%s</dd></div>'
+    inhalt = {  # Lionel 29.12.2026: 1 Paket wählen (Konfigurator), 2 Bestellen (Bestätigung), 3 Einrichten, 4 Freigeben
+        2: ('            <dl class="sx-kopfzeilen"><div class="sx-z sx-z1"><dt>%s</dt><dd>%s</dd></div>'
             '<div class="sx-z sx-z2"><dt>%s</dt><dd>%s</dd></div></dl>\n'
             '            <p class="sx-z sx-z3 sx-nachricht">%s</p>\n'
             % (k("m_von"), k("m_von_w"), k("m_betreff"), k("m_betreff_w"), k("m_text"))),
-        2: '            <ul class="sx-konf">\n%s            </ul>\n' % zeilen_k,
+        1: '            <ul class="sx-konf">\n%s            </ul>\n' % zeilen_k,
         3: ('            <div class="sx-optionen"><p class="sx-z sx-z1 sx-opt">%s</p><span class="sx-oder">%s</span>'
             '<p class="sx-z sx-z2 sx-opt">%s</p></div>\n' % (k("e_a"), k("e_oder"), k("e_b"))),
         4: ('            <dl class="sx-kopfzeilen"><div class="sx-z sx-z1"><dt>%s</dt><dd>%s</dd></div>'
@@ -929,7 +930,7 @@ def startseite_ablauf(root):
         '        <span class="sx-nr" aria-hidden="true">%d</span>\n'
         '        <h3>%s</h3>\n'
         '        %s\n%s      </li>\n'
-        % (nr, nr, k("s%d" % nr), k("t%d" % nr, "p", ' class="sx-text"'), bild(nr, inhalt[nr], "bsp_kurz" if nr in (2, 3) else "bsp"))
+        % (nr, nr, k("s%d" % nr), k("t%d" % nr, "p", ' class="sx-text"'), bild(nr, inhalt[nr], "bsp_kurz" if nr in (1, 3) else "bsp"))
         for nr in (1, 2, 3, 4))
     punkte = "".join('        <li>%s%s</li>\n' % (haken, k("p%d" % i)) for i in (1, 2, 3))
     html_teil = (
@@ -2961,15 +2962,25 @@ def staffel_tabelle(bid, titel):
             % (html.escape(titel), zeilen))
 
 
+# Lionel 29.12.2026: Newsletter und Weiteres bei Anfragen/Wartung «in Vorbereitung», nicht «enthalten» (Stand VERSPRECHEN_UND_STAND.md Nr. 3, Zeile 52)
+IN_VORBEREITUNG_KARTE = {
+    "anfragen": ["Newsletter an die eigene Kundenliste (mit Abmeldelink)", "Terminbuchung durch Interessenten"],
+    "wartung": ["Newsletter an die eigene Kundenliste (mit Abmeldelink)", "Reaktivierung früherer Kundschaft (nur mit Bestätigung des Werbehinweises beim Kauf)",
+                "Bewertungsbitte an Kundschaft"],
+}
+
+
 def enthalten_text(bid):
     b = KT.baustein(bid)
     teile = []
+    if IN_VORBEREITUNG_KARTE.get(bid):
+        teile.append("In Vorbereitung: " + "; ".join(IN_VORBEREITUNG_KARTE[bid]) + ".")
     if b.get("enthaelt"):
         teile.append("Enthalten: " + "; ".join(b["enthaelt"]) + ".")
     # Fristenwache bleibt individuelles Angebot (Entscheid Lionel 07.12.2026), nicht als Katalogleistung zeigen
     bald_liste = [x for x in b.get("enthaelt_bald", []) if "Fristenwache" not in x]
     if bald_liste:
-        teile.append("Bald: " + "; ".join(bald_liste) + ".")
+        teile.append("In Vorbereitung: " + "; ".join(bald_liste) + ".")
     return " ".join(teile)
 
 
@@ -2981,7 +2992,7 @@ def baustein_karte_preis(b):
     enthalten = enthalten_text(b["id"])
     return ('    <article class="pz-baustein%s"%s>\n      <p class="pz-kopf"><span class="s-label">%s</span></p>\n      <h3>%s</h3>\n'
             '      <p>%s</p>\n%s%s      %s\n    </article>'
-            % (" pz-bald" if bald else "", ' aria-label="%s, bald verfügbar"' % html.escape(b["name"]) if bald else "",
+            % (" pz-bald" if bald else (" pz-hervor" if b["id"] == "paket_buero" else ""), ' aria-label="%s, bald verfügbar"' % html.escape(b["name"]) if bald else "",
                "Bald verfügbar, noch nicht bestellbar" if bald else ("Empfehlung für Betriebe" if b["id"] == "paket_buero" else "Paket"), name, html.escape(b["kurz"]),
                paket_tabelle(b) if b.get("paket_enthaelt") else staffel_tabelle(b["id"], b["name"]), '      <p class="pz-enthalten">%s</p>\n' % html.escape(enthalten) if enthalten else "",
                start_marke(KT.start(b["id"]))))
@@ -3006,6 +3017,15 @@ def gemeinde_tabelle():
             % (zeilen, KT.tausender(KT.gemeinde_pakete()[-1]["bis_einwohner"])))
 
 
+def preis_reihe():
+    # (Büro-Pakete, einzelne Bausteine, kommt später) in Katalogreihenfolge
+    alle = list(KT.bausteine())
+    pakete = [b for b in alle if b.get("paket_enthaelt") and not KT.bald(b["id"])]
+    spaeter = [b for b in alle if KT.bald(b["id"])]
+    einzeln = [b for b in alle if b not in pakete and b not in spaeter]
+    return pakete, einzeln, spaeter
+
+
 def preise_inhalt():
     # Unternehmen: Katalog-Pakete mit Staffeln; Gemeinden: Jahrespreis nach Einwohnerzahl; alles aus katalog.py (07.12.2026)
     g_einr, _ = KT.einrichtung_preise()
@@ -3013,7 +3033,11 @@ def preise_inhalt():
     return (kopf_mitte("bausteine", "Unternehmen", "Pakete für Unternehmen im Monatsabo",
                        ("Einzelne Pakete haben drei Grössen mit festem Monatspreis; ein Büro-Paket hat einen festen Preis und keine Grössen." if KT.pakete_sichtbar()
                         else "Jedes Paket hat drei Grössen mit festem Monatspreis.") + " Keine Einrichtungsgebühr, monatlich kündbar.", klasse="") +
-            '  <div class="pz-bausteine r">\n%s\n  </div>\n' % "\n".join(baustein_karte_preis(b) for b in KT.bausteine()) +
+            # Lionel 29.12.2026: Büro-Pakete zuoberst (Büro-Paket hervorgehoben), dann die einzelnen Bausteine, zuletzt «Kommt später»
+            '  <div class="pz-bausteine r">\n%s\n  </div>\n' % "\n".join(baustein_karte_preis(b) for b in preis_reihe()[0]) +
+            '  <div class="pz-bausteine pz-einzeln r">\n%s\n  </div>\n' % "\n".join(baustein_karte_preis(b) for b in preis_reihe()[1]) +
+            ('  <h3 class="pz-spaeter-titel r">Kommt später</h3>\n  <div class="pz-bausteine r">\n%s\n  </div>\n'
+             % "\n".join(baustein_karte_preis(b) for b in preis_reihe()[2]) if preis_reihe()[2] else "") +
             '  <div class="pz-bedingungen r">\n    <h3>Zahlweise und Einrichtung</h3>\n    <ul>\n%s\n    </ul>\n'
             '    <p>%s</p>\n  </div>\n' % ("\n".join("      <li>%s</li>" % html.escape(x) for x in bedingungen_unternehmen()), konfig_knopf()) +
             ae_streifen() +
