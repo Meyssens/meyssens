@@ -68,31 +68,12 @@
       var e = kat.einrichtung_durch_uns || {};
       if (zg === "gemeinde") einmalig = e.gemeinde.preis_rappen;
       else e.unternehmen.staffeln.slice().sort(function (a, b) { return a.ab_bausteine - b.ab_bausteine; })
-        .forEach(function (st) { if ((e.unternehmen.paket_zaehlt_als_eins ? ids.length : einzeln.length + nImPaket) >= st.ab_bausteine) einmalig = st.preis_rappen; });   // ab .6: ein Paket zählt als EIN Paket
+        .forEach(function (st) { if (einzeln.length + nImPaket >= st.ab_bausteine) einmalig = st.preis_rappen; });
     }
     return {katalog_version: kat.version, positionen: pos, zwischensumme_rappen: zw, rabatt_prozent: proz,
             rabatt_rappen: zw - total, total_monat_rappen: total, zahlweise: zahlweise, total_jahr_rappen: jahr,
             einmalig_rappen: einmalig, erste_zahlung_rappen: (jahr || total) + einmalig,
-            hinweise: [jahr ? "Jahresabo: 12 Monate zum Preis von 10, kündbar auf Ende des laufenden Abrechnungsjahres." : "Monatlich kündbar auf Ende des laufenden Abrechnungsmonats.", kat.mwst_hinweis],
-            paket_vorschlag: zg === "unternehmen" ? paketVorschlag(kat, konf, total) : null};
-  }
-  // Lionel 28.12.: Wer einzeln so viel wählt, dass ein Paket günstiger ist, bekommt es vorgeschlagen (gleiche Regel wie preis.py)
-  function paketVorschlag(kat, konf, total) {
-    var wahl = {}, nachId = {}, rang = {s: 0, m: 1, l: 2}, beste = null;
-    kat.bausteine.forEach(function (b) { nachId[b.id] = b; });
-    (konf.bausteine || []).forEach(function (w) { wahl[w.id] = w.staffel; });
-    var ids = Object.keys(wahl);
-    if (!ids.length || ids.some(function (i) { return ((nachId[i] || {}).paket_enthaelt || []).length; })) return null;
-    kat.bausteine.forEach(function (p) {
-      var inhalt = {}; (p.paket_enthaelt || []).forEach(function (e) { inhalt[e.id] = e.staffel; });
-      if (!Object.keys(inhalt).length || p.status !== "verfuegbar" || p.zielgruppe !== "unternehmen") return;
-      if (!ids.every(function (i) { return i in inhalt && (rang[inhalt[i]] || 0) >= (rang[wahl[i] || "s"] || 0); })) return;
-      var preis = p.staffeln[0].preis_monat_rappen;
-      if (preis < total && (!beste || preis < beste.preis_monat_rappen))
-        beste = {id: p.id, name: p.name, preis_monat_rappen: preis, ersparnis_rappen: total - preis,
-                 zusaetzlich: Object.keys(inhalt).filter(function (i) { return !(i in wahl); }).map(function (i) { return nachId[i].name; })};
-    });
-    return beste;
+            hinweise: [jahr ? "Jahresabo: 12 Monate zum Preis von 10, kündbar auf Ende des laufenden Abrechnungsjahres." : "Monatlich kündbar auf Ende des laufenden Abrechnungsmonats.", kat.mwst_hinweis]};
   }
   var api = {angebot: angebot, chf: chf, runde5: runde5};
   if (typeof module !== "undefined" && module.exports) module.exports = api; else wurzel.MeyssensPreis = api;
