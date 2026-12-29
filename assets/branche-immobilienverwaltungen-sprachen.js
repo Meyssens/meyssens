@@ -46,7 +46,7 @@ window.BN_SPRACHEN = {
 "b.paket": "Package",
 "b.paket.mehr": "What the package includes",
 "b.preis.aufwand": "Priced by effort, guide price on request",
-"b.preiszeile": "from <strong>CHF 99</strong> per month · no setup fee",
+"b.preiszeile": "from <strong>CHF 199</strong> per month · no setup fee",
 "b.produkte.label": "Package and price",
 "b.q.auf": "“",
 "b.q.zu": "”",
@@ -144,7 +144,7 @@ window.BN_SPRACHEN = {
 "bn.l3.x": "A friendly follow-up on open enquiries after the number of days you set, as a draft.",
 "bn.l4.t": "Booking (in preparation)",
 "bn.l4.x": "Prospects book viewings themselves from the free slots in your calendar (in preparation).",
-"bn.leiste": "from CHF 99 per month",
+"bn.leiste": "from CHF 199 per month",
 "bn.name": "Property management",
 "bn.nutzen": "For every enquiry a draft reply is ready, and prospects pick a free viewing slot themselves. You read every reply beforehand, and you still decide who gets the flat.",
 "bn.paket_link": "See the package in detail (in German)",
@@ -219,7 +219,7 @@ window.BN_SPRACHEN = {
 "b.paket": "Forfait",
 "b.paket.mehr": "Ce que contient le forfait",
 "b.preis.aufwand": "Prix selon l'effort, estimation sur demande",
-"b.preiszeile": "dès <strong>CHF 99</strong> par mois · sans frais de mise en place",
+"b.preiszeile": "dès <strong>CHF 199</strong> par mois · sans frais de mise en place",
 "b.produkte.label": "Forfait et prix",
 "b.q.auf": "« ",
 "b.q.zu": " »",
@@ -317,7 +317,7 @@ window.BN_SPRACHEN = {
 "bn.l3.x": "Relance aimable des demandes en suspens après le nombre de jours que vous fixez, sous forme de brouillon.",
 "bn.l4.t": "Prise de rendez-vous",
 "bn.l4.x": "Les intéressés réservent eux-mêmes les visites parmi les créneaux libres de votre agenda (en préparation).",
-"bn.leiste": "dès CHF 99 par mois",
+"bn.leiste": "dès CHF 199 par mois",
 "bn.name": "Gérances immobilières",
 "bn.nutzen": "Pour chaque demande, un projet de réponse est prêt, et les intéressés choisissent eux-mêmes un créneau de visite. Vous lisez chaque réponse avant l'envoi, et c'est toujours vous qui décidez qui obtient le logement.",
 "bn.paket_link": "Voir le forfait en détail (en allemand)",
@@ -392,7 +392,7 @@ window.BN_SPRACHEN = {
 "b.paket": "Pacchetto",
 "b.paket.mehr": "Cosa contiene il pacchetto",
 "b.preis.aufwand": "Prezzo secondo l'impegno, valore indicativo su richiesta",
-"b.preiszeile": "da <strong>CHF 99</strong> al mese · senza costi di configurazione",
+"b.preiszeile": "da <strong>CHF 199</strong> al mese · senza costi di configurazione",
 "b.produkte.label": "Pacchetto e prezzo",
 "b.q.auf": "«",
 "b.q.zu": "»",
@@ -490,7 +490,7 @@ window.BN_SPRACHEN = {
 "bn.l3.x": "Cortese sollecito delle richieste aperte dopo i giorni che stabilisce Lei, come bozza.",
 "bn.l4.t": "Prenotazione",
 "bn.l4.x": "Gli interessati prenotano da soli le visite (in preparazione), tra gli appuntamenti liberi della sua agenda.",
-"bn.leiste": "da CHF 99 al mese",
+"bn.leiste": "da CHF 199 al mese",
 "bn.name": "Amministrazioni immobiliari",
 "bn.nutzen": "Per ogni richiesta una bozza di risposta è pronta, e gli interessati scelgono da soli un appuntamento libero per la visita. Lei legge ogni risposta prima, e chi ottiene l'appartamento lo decide sempre Lei.",
 "bn.paket_link": "Vedere il pacchetto in dettaglio (in tedesco)",
@@ -521,15 +521,15 @@ window.BN_SPRACHEN = {
 },
 "meta": {
 "en": {
-"desc": "Tenants and prospective tenants get a draft reply, and prospects book the viewing themselves (in preparation). You approve. From CHF 99 per month.",
+"desc": "Tenants and prospective tenants get a draft reply, and prospects book the viewing themselves (in preparation). You approve. From CHF 199 per month.",
 "title": "Property management: quick replies to tenants | Meyssens"
 },
 "fr": {
-"desc": "Projet de réponse pour locataires et intéressés, ces derniers réservent eux-mêmes la visite (en préparation). Vous validez. Dès CHF 99 par mois.",
+"desc": "Projet de réponse pour locataires et intéressés, ces derniers réservent eux-mêmes la visite (en préparation). Vous validez. Dès CHF 199 par mois.",
 "title": "Gérances : répondre vite aux locataires | Meyssens"
 },
 "it": {
-"desc": "Bozza di risposta per inquilini e interessati, questi ultimi prenotano da soli la visita (in preparazione). Lei approva. Da CHF 99 al mese.",
+"desc": "Bozza di risposta per inquilini e interessati, questi ultimi prenotano da soli la visita (in preparazione). Lei approva. Da CHF 199 al mese.",
 "title": "Gestione immobili: risposte rapide agli inquilini | Meyssens"
 }
 }

@@ -41,7 +41,7 @@ window.BN_SPRACHEN = {
 "b.paket": "Package",
 "b.paket.mehr": "What the package includes",
 "b.preis.aufwand": "Priced by effort, guide price on request",
-"b.preiszeile": "from <strong>CHF 89</strong> per month · no setup fee",
+"b.preiszeile": "from <strong>CHF 129</strong> per month · no setup fee",
 "b.produkte.label": "Package and price",
 "b.q.auf": "“",
 "b.q.zu": "”",
@@ -122,7 +122,7 @@ window.BN_SPRACHEN = {
 "bn.l3.x": "Reminder and final notice on your deadlines, late-payment interest if you wish.",
 "bn.l4.t": "Payment matching",
 "bn.l4.x": "Payments from e-banking are matched; paid fees drop out of the reminder run.",
-"bn.leiste": "from CHF 89 per month",
+"bn.leiste": "from CHF 129 per month",
 "bn.name": "Fitness and sport",
 "bn.nutzen": "Open fees get a friendly reminder that you see and approve first; payments are matched. If you wish, the health insurance receipt under tariff 595 is also created after payment.",
 "bn.paket_link": "See the package in detail (in German)",
@@ -190,7 +190,7 @@ window.BN_SPRACHEN = {
 "b.paket": "Forfait",
 "b.paket.mehr": "Ce que contient le forfait",
 "b.preis.aufwand": "Prix selon l'effort, estimation sur demande",
-"b.preiszeile": "dès <strong>CHF 89</strong> par mois · sans frais de mise en place",
+"b.preiszeile": "dès <strong>CHF 129</strong> par mois · sans frais de mise en place",
 "b.produkte.label": "Forfait et prix",
 "b.q.auf": "« ",
 "b.q.zu": " »",
@@ -271,7 +271,7 @@ window.BN_SPRACHEN = {
 "bn.l3.x": "Relance et dernière relance selon vos délais, intérêts moratoires sur demande.",
 "bn.l4.t": "Rapprochement des paiements",
 "bn.l4.x": "Les paiements de l'e-banking sont rapprochés, les cotisations payées sortent des relances.",
-"bn.leiste": "dès CHF 89 par mois",
+"bn.leiste": "dès CHF 129 par mois",
 "bn.name": "Fitness et sport",
 "bn.nutzen": "Les cotisations ouvertes reçoivent un rappel aimable que vous voyez et validez avant l'envoi ; les paiements sont rapprochés. Sur demande, le justificatif pour la caisse-maladie selon le tarif 595 est aussi établi après le paiement.",
 "bn.paket_link": "Voir le forfait en détail (en allemand)",
@@ -339,7 +339,7 @@ window.BN_SPRACHEN = {
 "b.paket": "Pacchetto",
 "b.paket.mehr": "Cosa contiene il pacchetto",
 "b.preis.aufwand": "Prezzo secondo l'impegno, valore indicativo su richiesta",
-"b.preiszeile": "da <strong>CHF 89</strong> al mese · senza costi di configurazione",
+"b.preiszeile": "da <strong>CHF 129</strong> al mese · senza costi di configurazione",
 "b.produkte.label": "Pacchetto e prezzo",
 "b.q.auf": "«",
 "b.q.zu": "»",
@@ -420,7 +420,7 @@ window.BN_SPRACHEN = {
 "bn.l3.x": "Sollecito e ultimo sollecito secondo le sue scadenze, interessi di mora su richiesta.",
 "bn.l4.t": "Abbinamento dei pagamenti",
 "bn.l4.x": "I pagamenti dall'e-banking vengono abbinati, le quote pagate escono dai solleciti.",
-"bn.leiste": "da CHF 89 al mese",
+"bn.leiste": "da CHF 129 al mese",
 "bn.name": "Fitness e sport",
 "bn.nutzen": "Le quote aperte ricevono un promemoria cordiale che Lei vede e approva prima; i pagamenti vengono abbinati. Su richiesta, dopo il pagamento viene creato anche l'attestato per la cassa malati secondo la tariffa 595.",
 "bn.paket_link": "Vedere il pacchetto in dettaglio (in tedesco)",
@@ -449,15 +449,15 @@ window.BN_SPRACHEN = {
 },
 "meta": {
 "en": {
-"desc": "Open membership fees followed up: reminders as drafts, you approve, payments are matched. Tariff 595 receipts as an add-on. From CHF 89 per month.",
+"desc": "Open membership fees followed up: reminders as drafts, you approve, payments are matched. Tariff 595 receipts as an add-on. From CHF 129 per month.",
 "title": "Fitness and sport: membership fees and receipts | Meyssens"
 },
 "fr": {
-"desc": "Cotisations ouvertes : rappels en brouillon, vous validez, paiements rapprochés. Justificatif tarif 595 en complément. Dès CHF 89 par mois.",
+"desc": "Cotisations ouvertes : rappels en brouillon, vous validez, paiements rapprochés. Justificatif tarif 595 en complément. Dès CHF 129 par mois.",
 "title": "Fitness et sport : cotisations et justificatifs | Meyssens"
 },
 "it": {
-"desc": "Quote aperte: promemoria in bozza, Lei approva, i pagamenti vengono abbinati. In più l'attestato secondo la tariffa 595. Da CHF 89 al mese.",
+"desc": "Quote aperte: promemoria in bozza, Lei approva, i pagamenti vengono abbinati. In più l'attestato secondo la tariffa 595. Da CHF 129 al mese.",
 "title": "Fitness e sport: quote dei soci e attestati | Meyssens"
 }
 }

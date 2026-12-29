@@ -41,7 +41,7 @@ window.BN_SPRACHEN = {
 "b.paket": "Package",
 "b.paket.mehr": "What the package includes",
 "b.preis.aufwand": "Priced by effort, guide price on request",
-"b.preiszeile": "from <strong>CHF 99</strong> per month · no setup fee",
+"b.preiszeile": "from <strong>CHF 199</strong> per month · no setup fee",
 "b.produkte.label": "Package and price",
 "b.q.auf": "“",
 "b.q.zu": "”",
@@ -121,8 +121,8 @@ window.BN_SPRACHEN = {
 "bn.l3.t": "Follow-up",
 "bn.l3.x": "A friendly follow-up after the number of days you set, as a draft.",
 "bn.l4.t": "Booking (in preparation)",
-"bn.l4.x": "Prospects book a viewing or planning meeting themselves from your free slots.",
-"bn.leiste": "from CHF 99 per month",
+"bn.l4.x": "Prospects book a viewing (in preparation) or planning meeting themselves from your free slots.",
+"bn.leiste": "from CHF 199 per month",
 "bn.name": "Hotels and restaurants",
 "bn.nutzen": "Each enquiry quickly gets a draft reply with your details on rooms and how things run. Your team adds availability and the offer and sends the reply itself.",
 "bn.paket_link": "See the package in detail (in German)",
@@ -191,7 +191,7 @@ window.BN_SPRACHEN = {
 "b.paket": "Forfait",
 "b.paket.mehr": "Ce que contient le forfait",
 "b.preis.aufwand": "Prix selon l'effort, estimation sur demande",
-"b.preiszeile": "dès <strong>CHF 99</strong> par mois · sans frais de mise en place",
+"b.preiszeile": "dès <strong>CHF 199</strong> par mois · sans frais de mise en place",
 "b.produkte.label": "Forfait et prix",
 "b.q.auf": "« ",
 "b.q.zu": " »",
@@ -272,7 +272,7 @@ window.BN_SPRACHEN = {
 "bn.l3.x": "Relance aimable après le nombre de jours que vous fixez, sous forme de brouillon.",
 "bn.l4.t": "Prise de rendez-vous",
 "bn.l4.x": "Les intéressés réservent eux-mêmes une visite (en préparation) ou un entretien préalable parmi vos créneaux libres.",
-"bn.leiste": "dès CHF 99 par mois",
+"bn.leiste": "dès CHF 199 par mois",
 "bn.name": "Hôtellerie et restauration",
 "bn.nutzen": "Pour chaque demande, un projet de réponse avec vos indications sur les salles et le déroulement est vite prêt. Votre équipe ajoute la disponibilité et l'offre et envoie elle-même la réponse.",
 "bn.paket_link": "Voir le forfait en détail (en allemand)",
@@ -341,7 +341,7 @@ window.BN_SPRACHEN = {
 "b.paket": "Pacchetto",
 "b.paket.mehr": "Cosa contiene il pacchetto",
 "b.preis.aufwand": "Prezzo secondo l'impegno, valore indicativo su richiesta",
-"b.preiszeile": "da <strong>CHF 99</strong> al mese · senza costi di configurazione",
+"b.preiszeile": "da <strong>CHF 199</strong> al mese · senza costi di configurazione",
 "b.produkte.label": "Pacchetto e prezzo",
 "b.q.auf": "«",
 "b.q.zu": "»",
@@ -422,7 +422,7 @@ window.BN_SPRACHEN = {
 "bn.l3.x": "Cortese sollecito dopo i giorni che stabilisce Lei, come bozza.",
 "bn.l4.t": "Prenotazione",
 "bn.l4.x": "Gli interessati prenotano da soli un sopralluogo (in preparazione) o un colloquio preliminare tra i suoi orari liberi.",
-"bn.leiste": "da CHF 99 al mese",
+"bn.leiste": "da CHF 199 al mese",
 "bn.name": "Alberghi e ristorazione",
 "bn.nutzen": "Per ogni richiesta è subito pronta una bozza di risposta con le sue indicazioni su sale e svolgimento. Il suo team aggiunge disponibilità e offerta e invia la risposta personalmente.",
 "bn.paket_link": "Vedere il pacchetto in dettaglio (in tedesco)",
@@ -452,15 +452,15 @@ window.BN_SPRACHEN = {
 },
 "meta": {
 "en": {
-"desc": "Group, event and guest enquiries quickly get a draft reply, with follow-ups and booking prepared (in preparation). You approve. From CHF 99 per month.",
+"desc": "Group, event and guest enquiries quickly get a draft reply, with follow-ups and booking prepared (in preparation). You approve. From CHF 199 per month.",
 "title": "Hotels and restaurants: answer enquiries quickly | Meyssens"
 },
 "fr": {
-"desc": "Groupes, événements, clients : un projet de réponse arrive vite, relance et rendez-vous sont préparés. Vous validez. Dès CHF 99 par mois.",
+"desc": "Groupes, événements, clients : un projet de réponse arrive vite, relance et rendez-vous sont préparés. Vous validez. Dès CHF 199 par mois.",
 "title": "Hôtels et restaurants : réponses rapides | Meyssens"
 },
 "it": {
-"desc": "Richieste di gruppi, eventi e ospiti: subito una bozza di risposta, sollecito e appuntamento preparati. Lei approva. Da CHF 99 al mese.",
+"desc": "Richieste di gruppi, eventi e ospiti: subito una bozza di risposta, sollecito e appuntamento preparati. Lei approva. Da CHF 199 al mese.",
 "title": "Hotel e ristoranti: risposte rapide | Meyssens"
 }
 }

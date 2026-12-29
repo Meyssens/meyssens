@@ -5,7 +5,7 @@
 <script>/* Sprachseiten (sprachseiten.py) */window.MS_SPRACHEN={"de": "/", "fr": "/fr/", "it": "/it/", "en": "/en/"};(function(){var c="it",m=window.MS_SPRACHEN;try{var l=localStorage.getItem("meyssens_lang");if(c==="de"&&l&&l!=="de"&&m[l]){location.replace(m[l]+location.search+location.hash);return}if(c!=="de")localStorage.setItem("meyssens_lang",c)}catch(e){}document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest(".lang-btn");if(!b)return;var z=b.getAttribute("data-lang");if(!m[z])return;e.preventDefault();e.stopImmediatePropagation();try{localStorage.setItem("meyssens_lang",z)}catch(x){}if(z!==c){try{window.umami&&umami.track("sprache-wechseln",{sprache:z})}catch(x){}location.href=m[z]+location.hash}},true)})();</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<script>/* Gespeicherte Sprache FR/IT/EN: Inhalt bis zur Übersetzung verbergen (kein Layoutsprung) und Übersetzungen sofort vorladen */try{var l=localStorage.getItem('meyssens_lang');if(l==='fr'||l==='it'||l==='en'){document.documentElement.classList.add('sprache-laedt');var p=document.createElement('link');p.rel='preload';p.as='script';p.href='/assets/start-sprachen.js?v=d344ef32ee';document.head.appendChild(p)}}catch(e){}</script>
+<script>/* Gespeicherte Sprache FR/IT/EN: Inhalt bis zur Übersetzung verbergen (kein Layoutsprung) und Übersetzungen sofort vorladen */try{var l=localStorage.getItem('meyssens_lang');if(l==='fr'||l==='it'||l==='en'){document.documentElement.classList.add('sprache-laedt');var p=document.createElement('link');p.rel='preload';p.as='script';p.href='/assets/start-sprachen.js?v=f459f0f579';document.head.appendChild(p)}}catch(e){}</script>
 <title>Soluzioni digitali per comuni e aziende in Svizzera</title>
 <meta name="description" content="Piattaforma di partecipazione per i comuni, automazione del lavoro di routine per le aziende. Un unico interlocutore.">
 <meta property="og:title" content="Soluzioni digitali per comuni e aziende in Svizzera">
@@ -45,7 +45,7 @@
 <link rel="preload" href="/assets/schriften/inter-latin.woff2" as="font" type="font/woff2" crossorigin="">
 <link rel="stylesheet" href="/assets/site.css?v=1879708b63">
 <!-- head:ende -->
-<link rel="stylesheet" href="/assets/stil.css?v=31d11ddee9">
+<link rel="stylesheet" href="/assets/stil.css?v=60165b2a4f">
 <link rel="stylesheet" href="/assets/ablaeufe.css?v=d22c8253de">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://meyssens.ch/#org", "name": "Meyssens", "url": "https://meyssens.ch/", "logo": "https://meyssens.ch/logo.png", "email": "info@meyssens.ch", "address": {"@type": "PostalAddress", "addressLocality": "Gelterkinden", "addressRegion": "BL", "addressCountry": "CH"}}, {"@type": "WebSite", "@id": "https://meyssens.ch/#website", "name": "Meyssens", "url": "https://meyssens.ch/", "inLanguage": "de-CH", "publisher": {"@id": "https://meyssens.ch/#org"}}, {"@type": "WebPage", "@id": "https://meyssens.ch/it/", "url": "https://meyssens.ch/it/", "name": "Soluzioni digitali per comuni e aziende in Svizzera", "inLanguage": "it-CH", "isPartOf": {"@id": "https://meyssens.ch/#website"}, "translationOfWork": {"@id": "https://meyssens.ch/"}}]}</script>
 <!-- statistik --><script src="/assets/statistik.js?v=b9ae26f055" defer=""></script><script defer="" src="https://stats.meyssens.ch/script.js" data-website-id="e69aec4e-b2ad-44fa-8d90-60411696ad18" data-domains="meyssens.ch" data-do-not-track="true"></script><!-- /statistik -->
@@ -101,7 +101,7 @@
 <a href="/unternehmen/" class="btn-s"><span data-i18n="s.held.u">Per le aziende</span> <svg width="14" height="14" viewbox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></a>
 </div>
 <!-- auto:kurz-preis:start -->
-<p class="sh-preiszeile"><span data-i18n="ka.zeile.0">Comuni da CHF 1'900 all'anno</span> <span class="sh-preis-trenner" aria-hidden="true">·</span> <span data-i18n="ka.zeile.1">Aziende da CHF 79 al mese</span></p>
+<p class="sh-preiszeile"><span data-i18n="ka.zeile.0">Comuni da CHF 1'900 all'anno</span> <span class="sh-preis-trenner" aria-hidden="true">·</span> <span data-i18n="ka.zeile.1">Aziende da CHF 119 al mese</span></p>
 <!-- auto:kurz-preis:ende -->
 </section>
 <section id="angebot" class="st-angebot" aria-label="Angebot">
@@ -149,6 +149,21 @@
 </article>
 </div>
 </section>
+<!-- auto:buero-paket:start -->
+<section id="buero-paket" class="bp" aria-labelledby="bp-titel">
+<div class="bp-kopf">
+<h2 id="bp-titel" data-i18n="bp.titel">Il Büro-Paket</h2>
+<p data-i18n="bp.lead">Più moduli a un prezzo mensile fisso, meno caro degli stessi moduli presi singolarmente. Meyssens prepara tutto, Lei approva.</p>
+</div>
+<ul class="bp-liste">
+<li class="bp-z"><b class="bp-name">Büro-Paket Basis</b><span class="bp-inhalt" data-i18n="bp.paket_basis">Solleciti di pagamento, seguito delle offerte, manutenzione e assistenza</span><span class="bp-preis"><b>CHF 279</b> <span data-i18n="bp.pm">al mese</span></span></li>
+<li class="bp-z"><b class="bp-name">Büro-Paket</b><span class="bp-inhalt" data-i18n="bp.paket_buero">In più: richieste, richiesta di documenti e fatture</span><span class="bp-preis"><b>CHF 690</b> <span data-i18n="bp.pm">al mese</span></span></li>
+<li class="bp-z"><b class="bp-name">Büro-Paket Gross</b><span class="bp-inhalt" data-i18n="bp.paket_gross">I sei moduli del Büro-Paket in taglia M</span><span class="bp-preis"><b>CHF 1'190</b> <span data-i18n="bp.pm">al mese</span></span></li>
+</ul>
+<p class="bp-einr" data-i18n="bp.einr">Configurazione da parte nostra su richiesta: CHF 490 una tantum per Büro-Paket, data da concordare. Disdicibile ogni mese.</p>
+<p class="bp-knopf"><a class="btn-p" href="/konfigurator/"><span data-i18n="bp.knopf">Scegliere il Büro-Paket</span></a> <a class="st-mehr" href="/preise/"><span data-i18n="bp.preise">Tutti i prezzi</span></a></p>
+</section>
+<!-- auto:buero-paket:ende -->
 <section id="so-sieht-es-aus" class="st-zeigen">
 <div class="kopf-mitte r">
 <span class="s-label" data-i18n="s.bsp.label">Esempi</span>
@@ -219,10 +234,9 @@
 <div class="sx-dok">
 <p class="sx-dok-kopf"><span class="sx-dok-ic"><svg width="15" height="15" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h10M4 12h10M4 18h10"></path><path d="m16 5.5 1.5 1.5 3-3M16 11.5l1.5 1.5 3-3"></path></svg></span><b data-i18n="sx.k_kopf">Configuratore</b></p>
 <ul class="sx-konf">
-<li class="sx-z sx-z1 sx-wahl"><span class="sx-box"><svg width="12" height="12" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"></path></svg></span><span data-i18n="sx.k.mahnwesen">Gestione dei solleciti</span><b>CHF 89</b></li>
-<li class="sx-z sx-z2 sx-wahl"><span class="sx-box"><svg width="12" height="12" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"></path></svg></span><span data-i18n="sx.k.wartung">Manutenzione e assistenza</span><b>CHF 89</b></li>
-<li class="sx-z sx-z3 sx-rabatt"><span data-i18n="sx.k_rabatt">Sconto pacchetto 10 %</span><b>− CHF 17.80</b></li>
-<li class="sx-z sx-z4 sx-summe"><span data-i18n="sx.k_summe">Totale mensile</span><b>CHF 160.20</b></li>
+<li class="sx-z sx-z1 sx-wahl"><span class="sx-box"><svg width="12" height="12" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"></path></svg></span><span data-i18n="sx.k.mahnwesen">Gestione dei solleciti</span><b>CHF 129</b></li>
+<li class="sx-z sx-z2 sx-wahl"><span class="sx-box"><svg width="12" height="12" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"></path></svg></span><span data-i18n="sx.k.wartung">Manutenzione e assistenza</span><b>CHF 119</b></li>
+<li class="sx-z sx-z4 sx-summe"><span data-i18n="sx.k_summe">Totale mensile</span><b>CHF 248</b></li>
 </ul>
 </div>
 <figcaption><span data-i18n="sx.bsp_kurz">Esempio</span></figcaption>
@@ -609,7 +623,7 @@
 <ol class="bx-fluss">
 <li class="bx-s1"><span class="bx-ic"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13h5l1.5 3h5L16 13h5"></path><path d="M5 6h14l2 7v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5z"></path></svg></span><b><span data-i18n="bx.eingang">Entrata</span></b><span data-i18n="bx.fotografie-eventtechnik.s1">Richieste da modulo ed e-mail in un posto</span></li>
 <li class="bx-s2"><span class="bx-ic"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1L7 17M17 7l2.1-2.1"></path></svg></span><b><span data-i18n="bx.verarbeitung">Elaborazione</span></b><span data-i18n="bx.fotografie-eventtechnik.s2">Bozza di risposta con domande e date libere</span></li>
-<li class="bx-s3"><span class="bx-ic"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"></path><path d="M14 3v4h4"></path><path d="M9.5 14l2 2 3.5-3.5"></path></svg></span><b><span data-i18n="bx.ergebnis">Risultato</span></b><span data-i18n="bx.fotografie-eventtechnik.s3">Il cliente prenota da solo il colloquio (in preparazione)</span></li>
+<li class="bx-s3"><span class="bx-ic"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"></path><path d="M14 3v4h4"></path><path d="M9.5 14l2 2 3.5-3.5"></path></svg></span><b><span data-i18n="bx.ergebnis">Risultato</span></b><span data-i18n="bx.fotografie-eventtechnik.s3">Il cliente prenota il colloquio (in preparazione)</span></li>
 </ol>
 <a class="btn-p bx-knopf" href="/it/branchen/fotografie-eventtechnik/#ba-anfragen"><span data-i18n="bx.knopf">Vedere il processo per il vostro settore</span> <svg width="14" height="14" viewbox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></a>
 </div>
@@ -678,7 +692,7 @@
 <ol class="bx-fluss">
 <li class="bx-s1"><span class="bx-ic"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13h5l1.5 3h5L16 13h5"></path><path d="M5 6h14l2 7v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5z"></path></svg></span><b><span data-i18n="bx.eingang">Entrata</span></b><span data-i18n="bx.immobilienverwaltungen.s1">Richieste dal modulo e dalla casella e-mail</span></li>
 <li class="bx-s2"><span class="bx-ic"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1L7 17M17 7l2.1-2.1"></path></svg></span><b><span data-i18n="bx.verarbeitung">Elaborazione</span></b><span data-i18n="bx.immobilienverwaltungen.s2">Bozza di risposta con dati e orari</span></li>
-<li class="bx-s3"><span class="bx-ic"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"></path><path d="M14 3v4h4"></path><path d="M9.5 14l2 2 3.5-3.5"></path></svg></span><b><span data-i18n="bx.ergebnis">Risultato</span></b><span data-i18n="bx.immobilienverwaltungen.s3">Gli interessati prenotano (in preparazione), altrimenti c'è un sollecito</span></li>
+<li class="bx-s3"><span class="bx-ic"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"></path><path d="M14 3v4h4"></path><path d="M9.5 14l2 2 3.5-3.5"></path></svg></span><b><span data-i18n="bx.ergebnis">Risultato</span></b><span data-i18n="bx.immobilienverwaltungen.s3">Gli interessati prenotano (in preparazione), altrimenti sollecito</span></li>
 </ol>
 <a class="btn-p bx-knopf" href="/it/branchen/immobilienverwaltungen/#ba-anfrage-besichtigung"><span data-i18n="bx.knopf">Vedere il processo per il vostro settore</span> <svg width="14" height="14" viewbox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></a>
 </div>
@@ -770,7 +784,7 @@
 <ol class="bx-fluss">
 <li class="bx-s1"><span class="bx-ic"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13h5l1.5 3h5L16 13h5"></path><path d="M5 6h14l2 7v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5z"></path></svg></span><b><span data-i18n="bx.eingang">Entrata</span></b><span data-i18n="bx.pflegeheime-spitex.s1">Richieste da modulo ed e-mail in un posto</span></li>
 <li class="bx-s2"><span class="bx-ic"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1L7 17M17 7l2.1-2.1"></path></svg></span><b><span data-i18n="bx.verarbeitung">Elaborazione</span></b><span data-i18n="bx.pflegeheime-spitex.s2">Bozza con indicazioni generali e orari liberi</span></li>
-<li class="bx-s3"><span class="bx-ic"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"></path><path d="M14 3v4h4"></path><path d="M9.5 14l2 2 3.5-3.5"></path></svg></span><b><span data-i18n="bx.ergebnis">Risultato</span></b><span data-i18n="bx.pflegeheime-spitex.s3">Visita prenotata (in preparazione); sulle persone informa il vostro team</span></li>
+<li class="bx-s3"><span class="bx-ic"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"></path><path d="M14 3v4h4"></path><path d="M9.5 14l2 2 3.5-3.5"></path></svg></span><b><span data-i18n="bx.ergebnis">Risultato</span></b><span data-i18n="bx.pflegeheime-spitex.s3">Visita prenotata (in preparazione); informa il vostro team</span></li>
 </ol>
 <a class="btn-p bx-knopf" href="/it/branchen/pflegeheime-spitex/#ba-anfrage-besichtigung"><span data-i18n="bx.knopf">Vedere il processo per il vostro settore</span> <svg width="14" height="14" viewbox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></a>
 </div>
@@ -793,7 +807,7 @@
 <ol class="bx-fluss">
 <li class="bx-s1"><span class="bx-ic"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13h5l1.5 3h5L16 13h5"></path><path d="M5 6h14l2 7v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5z"></path></svg></span><b><span data-i18n="bx.eingang">Entrata</span></b><span data-i18n="bx.physiotherapie.s1">Richieste da modulo ed e-mail in un posto</span></li>
 <li class="bx-s2"><span class="bx-ic"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1L7 17M17 7l2.1-2.1"></path></svg></span><b><span data-i18n="bx.verarbeitung">Elaborazione</span></b><span data-i18n="bx.physiotherapie.s2">Bozza di risposta con un orario libero</span></li>
-<li class="bx-s3"><span class="bx-ic"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"></path><path d="M14 3v4h4"></path><path d="M9.5 14l2 2 3.5-3.5"></path></svg></span><b><span data-i18n="bx.ergebnis">Risultato</span></b><span data-i18n="bx.physiotherapie.s3">Appuntamento prenotato (in preparazione), altrimenti è pronto un sollecito</span></li>
+<li class="bx-s3"><span class="bx-ic"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"></path><path d="M14 3v4h4"></path><path d="M9.5 14l2 2 3.5-3.5"></path></svg></span><b><span data-i18n="bx.ergebnis">Risultato</span></b><span data-i18n="bx.physiotherapie.s3">Appuntamento prenotato (in preparazione), altrimenti un sollecito</span></li>
 </ol>
 <a class="btn-p bx-knopf" href="/it/branchen/physiotherapie/#ba-terminanfrage"><span data-i18n="bx.knopf">Vedere il processo per il vostro settore</span> <svg width="14" height="14" viewbox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></a>
 </div>
@@ -908,7 +922,7 @@
 <ol class="bx-fluss">
 <li class="bx-s1"><span class="bx-ic"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13h5l1.5 3h5L16 13h5"></path><path d="M5 6h14l2 7v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5z"></path></svg></span><b><span data-i18n="bx.eingang">Entrata</span></b><span data-i18n="bx.umzug-reinigung.s1">Richieste da modulo ed e-mail in un posto</span></li>
 <li class="bx-s2"><span class="bx-ic"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1L7 17M17 7l2.1-2.1"></path></svg></span><b><span data-i18n="bx.verarbeitung">Elaborazione</span></b><span data-i18n="bx.umzug-reinigung.s2">Bozza di risposta con domande e date libere</span></li>
-<li class="bx-s3"><span class="bx-ic"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"></path><path d="M14 3v4h4"></path><path d="M9.5 14l2 2 3.5-3.5"></path></svg></span><b><span data-i18n="bx.ergebnis">Risultato</span></b><span data-i18n="bx.umzug-reinigung.s3">Il cliente prenota da solo il sopralluogo (in preparazione)</span></li>
+<li class="bx-s3"><span class="bx-ic"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"></path><path d="M14 3v4h4"></path><path d="M9.5 14l2 2 3.5-3.5"></path></svg></span><b><span data-i18n="bx.ergebnis">Risultato</span></b><span data-i18n="bx.umzug-reinigung.s3">Il cliente prenota il sopralluogo (in preparazione)</span></li>
 </ol>
 <a class="btn-p bx-knopf" href="/it/branchen/umzug-reinigung/#ba-anfragen"><span data-i18n="bx.knopf">Vedere il processo per il vostro settore</span> <svg width="14" height="14" viewbox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></a>
 </div>
@@ -1016,8 +1030,8 @@
 </section>
 <!-- auto:kurz:start -->
 <div class="kurzantwort kurz-unten" id="kurz-gesagt">
-<p class="ka-text"><span data-i18n="ka.text">Meyssens offre ai comuni una piattaforma di partecipazione digitale in abbonamento annuale secondo il numero di abitanti e alle aziende pacchetti in abbonamento mensile che preparano come bozza il lavoro d'ufficio ricorrente, per esempio solleciti, richieste, manutenzione e assistenza o l'assistente e-mail. Ciò che lascia l'azienda lo approva Lei.</span> <span data-i18n="ka.preis">Comuni da CHF 1'900 all'anno secondo il numero di abitanti, disdicibile alla fine dell'anno di fatturazione in corso; aziende da CHF 79 al mese per pacchetto, disdicibile ogni mese. Senza costi di configurazione.</span></p>
-<p class="ka-stand"><span data-i18n="ka.stand.label">Ultimo aggiornamento il</span> <time datetime="2026-12-09">09.12.2026</time></p>
+<p class="ka-text"><span data-i18n="ka.text">Meyssens offre ai comuni una piattaforma di partecipazione digitale in abbonamento annuale secondo il numero di abitanti e alle aziende pacchetti in abbonamento mensile che preparano come bozza il lavoro d'ufficio ricorrente, per esempio solleciti, richieste, manutenzione e assistenza o l'assistente e-mail (presto disponibile). Ciò che lascia l'azienda lo approva Lei.</span> <span data-i18n="ka.preis">Comuni da CHF 1'900 all'anno secondo il numero di abitanti, disdicibile alla fine dell'anno di fatturazione in corso; aziende da CHF 119 al mese per pacchetto, disdicibile ogni mese. Senza costi di configurazione.</span></p>
+<p class="ka-stand"><span data-i18n="ka.stand.label">Ultimo aggiornamento il</span> <time datetime="2026-12-28">28.12.2026</time></p>
 </div>
 <!-- auto:kurz:ende -->
 </main>
@@ -1114,7 +1128,7 @@ document.addEventListener('keydown', function(e){
     if(!warten){
       warten = [];
       var s = document.createElement('script');
-      s.src = '/assets/start-sprachen.js?v=d344ef32ee';
+      s.src = '/assets/start-sprachen.js?v=f459f0f579';
       s.onload = function(){ warten.forEach(function(f){ f(); }); };
       s.onerror = fertigGeladen;
       document.head.appendChild(s);

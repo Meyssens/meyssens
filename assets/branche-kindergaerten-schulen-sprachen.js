@@ -41,7 +41,7 @@ window.BN_SPRACHEN = {
 "b.paket": "Package",
 "b.paket.mehr": "What the package includes",
 "b.preis.aufwand": "Priced by effort, guide price on request",
-"b.preiszeile": "from <strong>CHF 99</strong> per month · no setup fee",
+"b.preiszeile": "from <strong>CHF 199</strong> per month · no setup fee",
 "b.produkte.label": "Package and price",
 "b.q.auf": "“",
 "b.q.zu": "”",
@@ -122,7 +122,7 @@ window.BN_SPRACHEN = {
 "bn.l3.x": "Parents book a visit or taster day from the free times in your calendar.",
 "bn.l4.t": "Letters to parents",
 "bn.l4.x": "Newsletter to your parent list with sign-up by confirmation link; you approve.",
-"bn.leiste": "from CHF 99 per month",
+"bn.leiste": "from CHF 199 per month",
 "bn.name": "Kindergartens and schools",
 "bn.nutzen": "Parents' questions about enrolment, hours and holidays get a draft reply from your templates, with the name, date and request filled in. You add to it and approve every message.",
 "bn.paket_link": "See the package in detail (in German)",
@@ -190,7 +190,7 @@ window.BN_SPRACHEN = {
 "b.paket": "Forfait",
 "b.paket.mehr": "Ce que contient le forfait",
 "b.preis.aufwand": "Prix selon l'effort, estimation sur demande",
-"b.preiszeile": "dès <strong>CHF 99</strong> par mois · sans frais de mise en place",
+"b.preiszeile": "dès <strong>CHF 199</strong> par mois · sans frais de mise en place",
 "b.produkte.label": "Forfait et prix",
 "b.q.auf": "« ",
 "b.q.zu": " »",
@@ -271,7 +271,7 @@ window.BN_SPRACHEN = {
 "bn.l3.x": "Les parents réservent une visite ou une journée découverte parmi les créneaux libres de votre agenda.",
 "bn.l4.t": "Lettres aux parents",
 "bn.l4.x": "Newsletter à votre liste de parents avec inscription par lien de confirmation ; vous validez.",
-"bn.leiste": "dès CHF 99 par mois",
+"bn.leiste": "dès CHF 199 par mois",
 "bn.name": "Écoles enfantines et écoles",
 "bn.nutzen": "Les questions des parents sur l'inscription, les horaires et les vacances reçoivent un projet de réponse tiré de vos modèles, avec le nom, la date et la demande insérés. Vous complétez et validez chaque message.",
 "bn.paket_link": "Voir le forfait en détail (en allemand)",
@@ -339,7 +339,7 @@ window.BN_SPRACHEN = {
 "b.paket": "Pacchetto",
 "b.paket.mehr": "Cosa contiene il pacchetto",
 "b.preis.aufwand": "Prezzo secondo l'impegno, valore indicativo su richiesta",
-"b.preiszeile": "da <strong>CHF 99</strong> al mese · senza costi di configurazione",
+"b.preiszeile": "da <strong>CHF 199</strong> al mese · senza costi di configurazione",
 "b.produkte.label": "Pacchetto e prezzo",
 "b.q.auf": "«",
 "b.q.zu": "»",
@@ -420,7 +420,7 @@ window.BN_SPRACHEN = {
 "bn.l3.x": "I genitori prenotano visita o giornata di prova tra gli orari liberi della sua agenda.",
 "bn.l4.t": "Lettere ai genitori",
 "bn.l4.x": "Newsletter alla sua lista dei genitori con iscrizione tramite link di conferma; Lei approva.",
-"bn.leiste": "da CHF 99 al mese",
+"bn.leiste": "da CHF 199 al mese",
 "bn.name": "Scuole dell'infanzia e scuole",
 "bn.nutzen": "Le domande dei genitori su iscrizione, orari e vacanze ricevono una bozza di risposta dai suoi modelli, con nome, data e richiesta già inseriti. Lei completa e approva ogni messaggio.",
 "bn.paket_link": "Vedere il pacchetto in dettaglio (in tedesco)",
@@ -449,15 +449,15 @@ window.BN_SPRACHEN = {
 },
 "meta": {
 "en": {
-"desc": "Draft replies from your templates for parents' questions on enrolment, hours and holidays. You approve. From CHF 99 per month. See how.",
+"desc": "Draft replies from your templates for parents' questions on enrolment, hours and holidays. You approve. From CHF 199 per month. See how.",
 "title": "Schools and nurseries: parent enquiries | Meyssens"
 },
 "fr": {
-"desc": "Brouillons de réponse tirés de vos modèles pour les demandes des parents : inscription, horaires, vacances. Vous validez. Dès CHF 99 par mois.",
+"desc": "Brouillons de réponse tirés de vos modèles pour les demandes des parents : inscription, horaires, vacances. Vous validez. Dès CHF 199 par mois.",
 "title": "Écoles et crèches : demandes des parents | Meyssens"
 },
 "it": {
-"desc": "Bozze di risposta dai suoi modelli per le richieste dei genitori su iscrizione, orari e vacanze. Lei approva. Da CHF 99 al mese.",
+"desc": "Bozze di risposta dai suoi modelli per le richieste dei genitori su iscrizione, orari e vacanze. Lei approva. Da CHF 199 al mese.",
 "title": "Scuole e asili nido: richieste dei genitori | Meyssens"
 }
 }

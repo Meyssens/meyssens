@@ -41,7 +41,7 @@ window.BN_SPRACHEN = {
 "b.paket": "Package",
 "b.paket.mehr": "What the package includes",
 "b.preis.aufwand": "Priced by effort, guide price on request",
-"b.preiszeile": "from <strong>CHF 89</strong> per month · no setup fee",
+"b.preiszeile": "from <strong>CHF 129</strong> per month · no setup fee",
 "b.produkte.label": "Package and price",
 "b.q.auf": "“",
 "b.q.zu": "”",
@@ -122,7 +122,7 @@ window.BN_SPRACHEN = {
 "bn.l3.x": "Friendly reminder after the deadline, as a draft to approve.",
 "bn.l4.t": "Dunning stages if you wish",
 "bn.l4.x": "A second reminder by your deadlines; paid fees drop out by themselves.",
-"bn.leiste": "from CHF 89 per month",
+"bn.leiste": "from CHF 129 per month",
 "bn.name": "Clubs and associations",
 "bn.nutzen": "Membership invoices with a QR payment part, payments from the bank file matched, unpaid fees reminded politely. The committee approves every message.",
 "bn.paket_link": "See the package in detail (in German)",
@@ -191,7 +191,7 @@ window.BN_SPRACHEN = {
 "b.paket": "Forfait",
 "b.paket.mehr": "Ce que contient le forfait",
 "b.preis.aufwand": "Prix selon l'effort, estimation sur demande",
-"b.preiszeile": "dès <strong>CHF 89</strong> par mois · sans frais de mise en place",
+"b.preiszeile": "dès <strong>CHF 129</strong> par mois · sans frais de mise en place",
 "b.produkte.label": "Forfait et prix",
 "b.q.auf": "« ",
 "b.q.zu": " »",
@@ -272,7 +272,7 @@ window.BN_SPRACHEN = {
 "bn.l3.x": "Rappel aimable après l'échéance, en brouillon à valider.",
 "bn.l4.t": "Niveaux de relance sur demande",
 "bn.l4.x": "Un deuxième rappel selon vos délais ; les cotisations payées sortent d'elles-mêmes.",
-"bn.leiste": "dès CHF 89 par mois",
+"bn.leiste": "dès CHF 129 par mois",
 "bn.name": "Associations",
 "bn.nutzen": "Factures de cotisation avec section paiement QR, paiements du fichier bancaire rapprochés, cotisations ouvertes rappelées aimablement. Le comité valide chaque message.",
 "bn.paket_link": "Voir le forfait en détail (en allemand)",
@@ -341,7 +341,7 @@ window.BN_SPRACHEN = {
 "b.paket": "Pacchetto",
 "b.paket.mehr": "Cosa contiene il pacchetto",
 "b.preis.aufwand": "Prezzo secondo l'impegno, valore indicativo su richiesta",
-"b.preiszeile": "da <strong>CHF 89</strong> al mese · senza costi di configurazione",
+"b.preiszeile": "da <strong>CHF 129</strong> al mese · senza costi di configurazione",
 "b.produkte.label": "Pacchetto e prezzo",
 "b.q.auf": "«",
 "b.q.zu": "»",
@@ -422,7 +422,7 @@ window.BN_SPRACHEN = {
 "bn.l3.x": "Promemoria cortese dopo la scadenza, come bozza da approvare.",
 "bn.l4.t": "Livelli di sollecito su richiesta",
 "bn.l4.x": "Un secondo promemoria secondo i suoi termini; le quote pagate escono da sole.",
-"bn.leiste": "da CHF 89 al mese",
+"bn.leiste": "da CHF 129 al mese",
 "bn.name": "Associazioni",
 "bn.nutzen": "Fatture delle quote con sezione di pagamento QR, pagamenti dal file bancario abbinati, quote aperte ricordate con cortesia. Il comitato approva ogni messaggio.",
 "bn.paket_link": "Vedere il pacchetto in dettaglio (in tedesco)",
@@ -452,15 +452,15 @@ window.BN_SPRACHEN = {
 },
 "meta": {
 "en": {
-"desc": "Remind members of unpaid fees, match payments from the bank file, every reminder a draft for the committee. From CHF 89 per month.",
+"desc": "Remind members of unpaid fees, match payments from the bank file, every reminder a draft for the committee. From CHF 129 per month.",
 "title": "Clubs: reminders for membership fees | Meyssens"
 },
 "fr": {
-"desc": "Rappeler les cotisations impayées, rapprocher les paiements du fichier bancaire, chaque rappel en brouillon pour le comité. Dès CHF 89 par mois.",
+"desc": "Rappeler les cotisations impayées, rapprocher les paiements du fichier bancaire, chaque rappel en brouillon pour le comité. Dès CHF 129 par mois.",
 "title": "Associations : rappels de cotisations | Meyssens"
 },
 "it": {
-"desc": "Ricordare le quote non pagate, abbinare i pagamenti dal file bancario, ogni promemoria come bozza per il comitato. Da CHF 89 al mese.",
+"desc": "Ricordare le quote non pagate, abbinare i pagamenti dal file bancario, ogni promemoria come bozza per il comitato. Da CHF 129 al mese.",
 "title": "Associazioni: promemoria per le quote | Meyssens"
 }
 }

@@ -1,20 +1,11 @@
 {
  "schema": 1,
- "version": "2026-12-26.5",
+ "version": "2026-12-28.6",
  "gueltig_ab": "2027-01-04",
  "waehrung": "CHF",
  "mwst_hinweis": "Alle Preise in CHF. Endpreise: Meyssens ist nicht MWST-pflichtig, es wird keine MWST verrechnet.",
  "abrechnung": "Unternehmen: monatlich oder jährlich im Voraus; Monatsabo auf Ende des laufenden Abrechnungsmonats, Jahresabo auf Ende des laufenden Abrechnungsjahres kündbar. Gemeinden: nur Jahresrechnung, kündbar auf Ende des laufenden Abrechnungsjahres. Keine Pflicht-Einrichtungsgebühr.",
- "buendel_rabatt": [
-  {
-   "ab_bausteine": 2,
-   "prozent": 10
-  },
-  {
-   "ab_bausteine": 3,
-   "prozent": 15
-  }
- ],
+ "buendel_rabatt": [],
  "bausteine": [
   {
    "id": "mahnwesen",
@@ -27,17 +18,17 @@
     {
      "id": "s",
      "bis": 50,
-     "preis_monat_rappen": 8900
+     "preis_monat_rappen": 12900
     },
     {
      "id": "m",
      "bis": 200,
-     "preis_monat_rappen": 14900
+     "preis_monat_rappen": 22900
     },
     {
      "id": "l",
      "bis": 1000,
-     "preis_monat_rappen": 24900
+     "preis_monat_rappen": 37900
     }
    ],
    "braucht": [],
@@ -60,17 +51,17 @@
     {
      "id": "s",
      "bis": 50,
-     "preis_monat_rappen": 9900
+     "preis_monat_rappen": 19900
     },
     {
      "id": "m",
      "bis": 200,
-     "preis_monat_rappen": 17900
+     "preis_monat_rappen": 32900
     },
     {
      "id": "l",
      "bis": 600,
-     "preis_monat_rappen": 29900
+     "preis_monat_rappen": 52900
     }
    ],
    "braucht": [],
@@ -94,17 +85,17 @@
     {
      "id": "s",
      "bis": 300,
-     "preis_monat_rappen": 8900
+     "preis_monat_rappen": 11900
     },
     {
      "id": "m",
      "bis": 1500,
-     "preis_monat_rappen": 15900
+     "preis_monat_rappen": 22900
     },
     {
      "id": "l",
      "bis": 5000,
-     "preis_monat_rappen": 25900
+     "preis_monat_rappen": 37900
     }
    ],
    "braucht": [],
@@ -164,17 +155,17 @@
     {
      "id": "s",
      "bis": 50,
-     "preis_monat_rappen": 7900
+     "preis_monat_rappen": 14900
     },
     {
      "id": "m",
      "bis": 200,
-     "preis_monat_rappen": 14900
+     "preis_monat_rappen": 24900
     },
     {
      "id": "l",
      "bis": 1000,
-     "preis_monat_rappen": 24900
+     "preis_monat_rappen": 39900
     }
    ],
    "braucht": [],
@@ -195,17 +186,17 @@
     {
      "id": "s",
      "bis": 30,
-     "preis_monat_rappen": 7900
+     "preis_monat_rappen": 11900
     },
     {
      "id": "m",
      "bis": 100,
-     "preis_monat_rappen": 14900
+     "preis_monat_rappen": 21900
     },
     {
      "id": "l",
      "bis": 400,
-     "preis_monat_rappen": 24900
+     "preis_monat_rappen": 36900
     }
    ],
    "braucht": [],
@@ -587,7 +578,8 @@
      "preis_rappen": 150000
     }
    ],
-   "text": "Wir richten die Pakete ein: Postfach, Kundenliste und Vorlagen (einmalig)."
+   "text": "Wir richten die Pakete ein: Postfach, Kundenliste und Vorlagen (einmalig).",
+   "paket_zaehlt_als_eins": true
   }
  },
  "support": {
@@ -613,5 +605,8 @@
    }
   ],
   "hinweis": "Zahlung auf Rechnung mit QR-Zahlteil."
- }
+ },
+ "auch_gueltig": [
+  "2026-12-26.5"
+ ]
 }

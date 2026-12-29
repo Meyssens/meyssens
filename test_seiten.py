@@ -963,7 +963,9 @@ for url, (text, _) in seiten.items():
 import katalog as KT
 PREIS_WAECHTER = {
     "/branchen/garagen/": "wartung", "/branchen/sanitaer-heizung/": "wartung", "/wartung-service/": "wartung",
-    "/branchen/treuhaender/": "unterlagen", "/unterlagen-einfordern/": "unterlagen",
+    "/unterlagen-einfordern/": "unterlagen",
+    # /branchen/treuhaender/ seit 28.12.2026 nicht mehr: die Seite nennt keinen Preis von «Unterlagen einfordern» (bisher passte nur
+    # zufällig «CHF 79» des Mail-Assistenten), sie bietet das Paket «Kanzlei» (bald) an
     "/branchen/architekturbueros/": "offerten", "/anfragen/": "anfragen",
     "/branchen/bauunternehmen/": "mahnwesen", "/mahnwesen/": "mahnwesen",
 }
@@ -1091,7 +1093,8 @@ for url, text in alle:
     # wie assets/preis.js), danach aus der Betragsprüfung nehmen
     for fig in re.findall(r'<figure class="sx-bild sx-bild2">.*?</figure>', teil, flags=re.S):
         rp = [int(re.sub(r"\D", "", a)) * 100 + int(b or 0) for a, b in re.findall(r"CHF ([\d']+)(?:\.(\d\d))?", fig)]
-        pos, rab, tot = rp[:-2], rp[-2], rp[-1]
+        mit_rabatt = "sx-rabatt" in fig   # ab Katalog .6 ohne Bündelrabatt: keine Rabattzeile (Lionel 28.12.2026)
+        pos, rab, tot = (rp[:-2], rp[-2], rp[-1]) if mit_rabatt else (rp[:-1], 0, rp[-1])
         proz = max([r["prozent"] for r in KT.KAT["buendel_rabatt"] if len(pos) >= r["ab_bausteine"]] or [0])
         soll = int((sum(pos) - sum(pos) * proz / 100 + 2.5) // 5 * 5)
         if len(pos) < 2 or any(x not in KT.betraege() for x in pos) or tot != soll or rab != sum(pos) - soll:

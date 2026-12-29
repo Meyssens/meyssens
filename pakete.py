@@ -37,12 +37,12 @@ def preis_faq(bid):
     # Antwort auf «Was kostet …?»: Staffeln, Abrechnung, Bündelrabatt, Einrichtung durch uns, alles aus dem Katalog
     staffeln = "; ".join("%s %s" % (KT.chf(r), t) for _, t, r in KT.staffeln(bid))
     bald = "Das Paket ist bald verfügbar. " if KT.bald(bid) else ""
-    return ("%sMonatspreis nach Grösse: %s. %s Keine Einrichtungsgebühr; auf Wunsch richten wir die Pakete ein, einmalig %s, Termin nach Absprache. %s %s"
-            % (bald, staffeln, abrechnung(), KT.einrichtung_unternehmen_satz(), KT.buendel_text(), MWST))
+    return ("%sMonatspreis nach Grösse: %s. %s Keine Einrichtungsgebühr; auf Wunsch richten wir die Pakete ein, einmalig %s, Termin nach Absprache. %s%s"
+            % (bald, staffeln, abrechnung(), KT.einrichtung_unternehmen_satz(), (KT.buendel_text() + " ") if KT.buendel_text() else "", MWST))
 
 
 START_WEG = [
-    {"symbol": "angebot", "titel": "Zusammenstellen", "text": "Pakete und Grösse wählen; der Monatspreis steht sofort daneben, mit Bündelrabatt ab dem zweiten Paket."},
+    {"symbol": "angebot", "titel": "Zusammenstellen", "text": "Pakete und Grösse wählen; der Monatspreis steht sofort daneben."},
     {"symbol": "gespraech", "titel": "Bestellen", "text": "Auf Rechnung mit QR-Zahlteil, monatlich oder jährlich (12 Monate zum Preis von 10); die erste Rechnung ist in 10 Tagen zahlbar. Auf Wunsch mit Einrichtung durch uns, Termin nach Absprache."},
     {"symbol": "betrieb", "titel": "Starten", "text": "Beim Paket steht, ob Sie es selbst einrichten oder ob wir es einrichten. Was Ihren Betrieb verlässt, geben Sie frei."},
 ]

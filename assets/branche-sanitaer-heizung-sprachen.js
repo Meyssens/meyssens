@@ -45,7 +45,7 @@ window.BN_SPRACHEN = {
 "b.paket": "Package",
 "b.paket.mehr": "What the package includes",
 "b.preis.aufwand": "Priced by effort, guide price on request",
-"b.preiszeile": "from <strong>CHF 89</strong> per month · no setup fee",
+"b.preiszeile": "from <strong>CHF 119</strong> per month · no setup fee",
 "b.produkte.label": "Package and price",
 "b.q.auf": "“",
 "b.q.zu": "”",
@@ -199,7 +199,7 @@ window.BN_SPRACHEN = {
 "bn.l3.x": "After the appointment, the review request goes to all customers, never only to satisfied ones.",
 "bn.l4.t": "Approval and unsubscribe",
 "bn.l4.x": "Every message is a draft that you approve. Each one contains an unsubscribe link.",
-"bn.leiste": "from CHF 89 per month",
+"bn.leiste": "from CHF 119 per month",
 "bn.name": "Plumbing and heating",
 "bn.nutzen": "Customers who are due get a short message with two suggested appointments. You see every message beforehand and approve it.",
 "bn.paket_link": "See the package in detail (in German)",
@@ -275,7 +275,7 @@ window.BN_SPRACHEN = {
 "b.paket": "Forfait",
 "b.paket.mehr": "Ce que contient le forfait",
 "b.preis.aufwand": "Prix selon l'effort, estimation sur demande",
-"b.preiszeile": "dès <strong>CHF 89</strong> par mois · sans frais de mise en place",
+"b.preiszeile": "dès <strong>CHF 119</strong> par mois · sans frais de mise en place",
 "b.produkte.label": "Forfait et prix",
 "b.q.auf": "« ",
 "b.q.zu": " »",
@@ -429,7 +429,7 @@ window.BN_SPRACHEN = {
 "bn.l3.x": "Après le rendez-vous, la demande d'avis part à toutes les clientes et tous les clients, jamais seulement aux personnes satisfaites.",
 "bn.l4.t": "Validation et désinscription",
 "bn.l4.x": "Chaque message est prêt sous forme de brouillon, vous validez. Chacun contient un lien de désinscription.",
-"bn.leiste": "dès CHF 89 par mois",
+"bn.leiste": "dès CHF 119 par mois",
 "bn.name": "Sanitaire et chauffage",
 "bn.nutzen": "Les clients concernés reçoivent un court message avec deux propositions de rendez-vous. Vous voyez chaque message avant l'envoi et le validez.",
 "bn.paket_link": "Voir le forfait en détail (en allemand)",
@@ -505,7 +505,7 @@ window.BN_SPRACHEN = {
 "b.paket": "Pacchetto",
 "b.paket.mehr": "Cosa contiene il pacchetto",
 "b.preis.aufwand": "Prezzo secondo l'impegno, valore indicativo su richiesta",
-"b.preiszeile": "da <strong>CHF 89</strong> al mese · senza costi di configurazione",
+"b.preiszeile": "da <strong>CHF 119</strong> al mese · senza costi di configurazione",
 "b.produkte.label": "Pacchetto e prezzo",
 "b.q.auf": "«",
 "b.q.zu": "»",
@@ -659,7 +659,7 @@ window.BN_SPRACHEN = {
 "bn.l3.x": "Dopo l'appuntamento la richiesta di recensione va a tutte le clienti e tutti i clienti, mai solo a quelli soddisfatti.",
 "bn.l4.t": "Approvazione e disiscrizione",
 "bn.l4.x": "Ogni messaggio è pronto come bozza, Lei approva. Ognuno contiene un link per disiscriversi.",
-"bn.leiste": "da CHF 89 al mese",
+"bn.leiste": "da CHF 119 al mese",
 "bn.name": "Sanitari e riscaldamento",
 "bn.nutzen": "Chi è in scadenza riceve un breve messaggio con due proposte di appuntamento. Lei vede ogni messaggio prima e lo approva.",
 "bn.paket_link": "Vedere il pacchetto in dettaglio (in tedesco)",
@@ -692,15 +692,15 @@ window.BN_SPRACHEN = {
 },
 "meta": {
 "en": {
-"desc": "Customers with a maintenance contract are reminded in good time about heating and boiler servicing. You approve every message. From CHF 89 per month.",
+"desc": "Customers with a maintenance contract are reminded in good time about heating and boiler servicing. You approve every message. From CHF 119 per month.",
 "title": "Plumbing and heating: maintenance reminders | Meyssens"
 },
 "fr": {
-"desc": "Les clients sous contrat d'entretien sont rappelés à temps pour l'entretien du chauffage et du chauffe-eau. Vous validez. Dès CHF 89 par mois.",
+"desc": "Les clients sous contrat d'entretien sont rappelés à temps pour l'entretien du chauffage et du chauffe-eau. Vous validez. Dès CHF 119 par mois.",
 "title": "Sanitaire et chauffage : rappels d'entretien | Meyssens"
 },
 "it": {
-"desc": "I clienti con contratto di manutenzione ricevono per tempo un promemoria per riscaldamento e boiler. Lei approva ogni messaggio. Da CHF 89 al mese.",
+"desc": "I clienti con contratto di manutenzione ricevono per tempo un promemoria per riscaldamento e boiler. Lei approva ogni messaggio. Da CHF 119 al mese.",
 "title": "Sanitari e riscaldamento: manutenzione | Meyssens"
 }
 }

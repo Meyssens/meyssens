@@ -42,7 +42,7 @@ window.BN_SPRACHEN = {
 "b.paket": "Package",
 "b.paket.mehr": "What the package includes",
 "b.preis.aufwand": "Priced by effort, guide price on request",
-"b.preiszeile": "from <strong>CHF 99</strong> per month · no setup fee",
+"b.preiszeile": "from <strong>CHF 199</strong> per month · no setup fee",
 "b.produkte.label": "Package and price",
 "b.q.auf": "“",
 "b.q.zu": "”",
@@ -122,8 +122,8 @@ window.BN_SPRACHEN = {
 "bn.l3.t": "Follow-up",
 "bn.l3.x": "A friendly follow-up after the number of days you set, as a draft.",
 "bn.l4.t": "Booking (in preparation)",
-"bn.l4.x": "Relatives book a viewing or information meeting themselves, with just name and contact.",
-"bn.leiste": "from CHF 99 per month",
+"bn.l4.x": "Relatives book a viewing (in preparation) or information meeting themselves, with just name and contact.",
+"bn.leiste": "from CHF 199 per month",
 "bn.name": "Care homes and home care",
 "bn.nutzen": "Questions about viewings, admission or information meetings get a reply as a draft, which you approve. The workflow never gives information about individual people; that stays with your team.",
 "bn.paket_link": "See the package in detail (in German)",
@@ -193,7 +193,7 @@ window.BN_SPRACHEN = {
 "b.paket": "Forfait",
 "b.paket.mehr": "Ce que contient le forfait",
 "b.preis.aufwand": "Prix selon l'effort, estimation sur demande",
-"b.preiszeile": "dès <strong>CHF 99</strong> par mois · sans frais de mise en place",
+"b.preiszeile": "dès <strong>CHF 199</strong> par mois · sans frais de mise en place",
 "b.produkte.label": "Forfait et prix",
 "b.q.auf": "« ",
 "b.q.zu": " »",
@@ -274,7 +274,7 @@ window.BN_SPRACHEN = {
 "bn.l3.x": "Relance aimable après le nombre de jours que vous fixez, sous forme de brouillon.",
 "bn.l4.t": "Prise de rendez-vous",
 "bn.l4.x": "Les proches réservent eux-mêmes visite (en préparation) ou entretien, avec seulement nom et contact.",
-"bn.leiste": "dès CHF 99 par mois",
+"bn.leiste": "dès CHF 199 par mois",
 "bn.name": "EMS et soins à domicile",
 "bn.nutzen": "Les questions sur les visites, l'admission ou les entretiens d'information reçoivent une réponse sous forme de brouillon, que vous validez. Le déroulement ne donne jamais de renseignements sur une personne : cela reste l'affaire de votre équipe.",
 "bn.paket_link": "Voir le forfait en détail (en allemand)",
@@ -344,7 +344,7 @@ window.BN_SPRACHEN = {
 "b.paket": "Pacchetto",
 "b.paket.mehr": "Cosa contiene il pacchetto",
 "b.preis.aufwand": "Prezzo secondo l'impegno, valore indicativo su richiesta",
-"b.preiszeile": "da <strong>CHF 99</strong> al mese · senza costi di configurazione",
+"b.preiszeile": "da <strong>CHF 199</strong> al mese · senza costi di configurazione",
 "b.produkte.label": "Pacchetto e prezzo",
 "b.q.auf": "«",
 "b.q.zu": "»",
@@ -425,7 +425,7 @@ window.BN_SPRACHEN = {
 "bn.l3.x": "Cortese sollecito dopo i giorni che stabilisce Lei, come bozza.",
 "bn.l4.t": "Prenotazione",
 "bn.l4.x": "I familiari prenotano da soli visita (in preparazione) o colloquio, solo con nome e contatto.",
-"bn.leiste": "da CHF 99 al mese",
+"bn.leiste": "da CHF 199 al mese",
 "bn.name": "Case di cura e Spitex",
 "bn.nutzen": "Le domande su visite, ammissione o colloqui informativi ricevono una risposta come bozza, che Lei approva. Il flusso non dà mai informazioni su singole persone: questo resta compito del suo team.",
 "bn.paket_link": "Vedere il pacchetto in dettaglio (in tedesco)",
@@ -455,15 +455,15 @@ window.BN_SPRACHEN = {
 },
 "meta": {
 "en": {
-"desc": "Relatives get a quick reply and book a viewing (in preparation) or information meeting themselves. You approve every reply. From CHF 99 per month.",
+"desc": "Relatives get a quick reply and book a viewing (in preparation) or information meeting themselves. You approve every reply. From CHF 199 per month.",
 "title": "Care homes and home care: reply and viewing | Meyssens"
 },
 "fr": {
-"desc": "Les proches reçoivent rapidement une réponse et réservent eux-mêmes une visite (en préparation) ou un entretien. Vous validez chaque réponse. Dès CHF 99 par mois.",
+"desc": "Les proches reçoivent une réponse et réservent eux-mêmes une visite (en préparation) ou un entretien. Vous validez chaque réponse. Dès CHF 199 par mois.",
 "title": "EMS et soins à domicile : réponse et visite | Meyssens"
 },
 "it": {
-"desc": "I familiari ricevono rapidamente una risposta e prenotano da soli una visita (in preparazione) o un colloquio. Lei approva ogni risposta. Da CHF 99 al mese.",
+"desc": "I familiari ricevono una risposta e prenotano da soli una visita (in preparazione) o un colloquio. Lei approva ogni risposta. Da CHF 199 al mese.",
 "title": "Case di cura e Spitex: risposta e visita | Meyssens"
 }
 }

@@ -41,7 +41,7 @@ window.BN_SPRACHEN = {
 "b.paket": "Package",
 "b.paket.mehr": "What the package includes",
 "b.preis.aufwand": "Priced by effort, guide price on request",
-"b.preiszeile": "from <strong>CHF 89</strong> per month · no setup fee",
+"b.preiszeile": "from <strong>CHF 119</strong> per month · no setup fee",
 "b.produkte.label": "Package and price",
 "b.q.auf": "“",
 "b.q.zu": "”",
@@ -122,7 +122,7 @@ window.BN_SPRACHEN = {
 "bn.l3.x": "After the appointment, the review request goes to all customers, never only to satisfied ones.",
 "bn.l4.t": "Approval and unsubscribe",
 "bn.l4.x": "Every message is a draft that you approve. Each one contains an unsubscribe link.",
-"bn.leiste": "from CHF 89 per month",
+"bn.leiste": "from CHF 119 per month",
 "bn.name": "Garages",
 "bn.nutzen": "Customers who are due get a short message with a suggested appointment, which you see and approve beforehand. You enter the confirmed appointment as usual.",
 "bn.paket_link": "See the package in detail (in German)",
@@ -192,7 +192,7 @@ window.BN_SPRACHEN = {
 "b.paket": "Forfait",
 "b.paket.mehr": "Ce que contient le forfait",
 "b.preis.aufwand": "Prix selon l'effort, estimation sur demande",
-"b.preiszeile": "dès <strong>CHF 89</strong> par mois · sans frais de mise en place",
+"b.preiszeile": "dès <strong>CHF 119</strong> par mois · sans frais de mise en place",
 "b.produkte.label": "Forfait et prix",
 "b.q.auf": "« ",
 "b.q.zu": " »",
@@ -273,7 +273,7 @@ window.BN_SPRACHEN = {
 "bn.l3.x": "Après le rendez-vous, la demande d'avis part à toutes les clientes et tous les clients, jamais seulement aux personnes satisfaites.",
 "bn.l4.t": "Validation et désinscription",
 "bn.l4.x": "Chaque message est prêt sous forme de brouillon, vous validez. Chacun contient un lien de désinscription.",
-"bn.leiste": "dès CHF 89 par mois",
+"bn.leiste": "dès CHF 119 par mois",
 "bn.name": "Garages",
 "bn.nutzen": "Les clients concernés reçoivent un court message avec une proposition de rendez-vous, que vous voyez et validez avant l'envoi. Vous inscrivez le rendez-vous confirmé comme d'habitude.",
 "bn.paket_link": "Voir le forfait en détail (en allemand)",
@@ -343,7 +343,7 @@ window.BN_SPRACHEN = {
 "b.paket": "Pacchetto",
 "b.paket.mehr": "Cosa contiene il pacchetto",
 "b.preis.aufwand": "Prezzo secondo l'impegno, valore indicativo su richiesta",
-"b.preiszeile": "da <strong>CHF 89</strong> al mese · senza costi di configurazione",
+"b.preiszeile": "da <strong>CHF 119</strong> al mese · senza costi di configurazione",
 "b.produkte.label": "Pacchetto e prezzo",
 "b.q.auf": "«",
 "b.q.zu": "»",
@@ -424,7 +424,7 @@ window.BN_SPRACHEN = {
 "bn.l3.x": "Dopo l'appuntamento la richiesta di recensione va a tutte le clienti e tutti i clienti, mai solo a quelli soddisfatti.",
 "bn.l4.t": "Approvazione e disiscrizione",
 "bn.l4.x": "Ogni messaggio è pronto come bozza, Lei approva. Ognuno contiene un link per disiscriversi.",
-"bn.leiste": "da CHF 89 al mese",
+"bn.leiste": "da CHF 119 al mese",
 "bn.name": "Garage",
 "bn.nutzen": "Chi è in scadenza riceve un breve messaggio con una proposta di appuntamento, che Lei vede prima e approva. L'appuntamento confermato lo registra come di consueto.",
 "bn.paket_link": "Vedere il pacchetto in dettaglio (in tedesco)",
@@ -455,15 +455,15 @@ window.BN_SPRACHEN = {
 },
 "meta": {
 "en": {
-"desc": "Reminders for service, tyre changes and inspection preparation, with a suggested appointment. You approve every message. From CHF 89 per month.",
+"desc": "Reminders for service, tyre changes and inspection preparation, with a suggested appointment. You approve every message. From CHF 119 per month.",
 "title": "Garages: service and tyre change reminders | Meyssens"
 },
 "fr": {
-"desc": "Rappels de service, de pneus et de préparation à l'expertise, avec proposition de rendez-vous. Vous validez chaque message. Dès CHF 89 par mois.",
+"desc": "Rappels de service, de pneus et de préparation à l'expertise, avec proposition de rendez-vous. Vous validez chaque message. Dès CHF 119 par mois.",
 "title": "Garages : rappels de service et de pneus | Meyssens"
 },
 "it": {
-"desc": "Promemoria per tagliando, gomme e preparazione al collaudo, con proposta di appuntamento. Lei approva ogni messaggio. Da CHF 89 al mese.",
+"desc": "Promemoria per tagliando, gomme e preparazione al collaudo, con proposta di appuntamento. Lei approva ogni messaggio. Da CHF 119 al mese.",
 "title": "Garage: promemoria per tagliando e gomme | Meyssens"
 }
 }

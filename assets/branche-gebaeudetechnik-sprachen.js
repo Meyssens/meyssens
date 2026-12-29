@@ -45,7 +45,7 @@ window.BN_SPRACHEN = {
 "b.paket": "Package",
 "b.paket.mehr": "What the package includes",
 "b.preis.aufwand": "Priced by effort, guide price on request",
-"b.preiszeile": "from <strong>CHF 89</strong> per month · no setup fee",
+"b.preiszeile": "from <strong>CHF 119</strong> per month · no setup fee",
 "b.produkte.label": "Package and price",
 "b.q.auf": "“",
 "b.q.zu": "”",
@@ -146,7 +146,7 @@ window.BN_SPRACHEN = {
 "bn.l3.x": "Every reminder waits as a draft for your approval.",
 "bn.l4.t": "Customer information",
 "bn.l4.x": "Short information to your own customer list, with an unsubscribe link.",
-"bn.leiste": "from CHF 89 per month",
+"bn.leiste": "from CHF 119 per month",
 "bn.name": "Building services",
 "bn.nutzen": "Customers with a maintenance contract get a reminder with a suggested appointment as soon as their system is due. You approve every message.",
 "bn.paket_link": "See the package in detail (in German)",
@@ -219,7 +219,7 @@ window.BN_SPRACHEN = {
 "b.paket": "Forfait",
 "b.paket.mehr": "Ce que contient le forfait",
 "b.preis.aufwand": "Prix selon l'effort, estimation sur demande",
-"b.preiszeile": "dès <strong>CHF 89</strong> par mois · sans frais de mise en place",
+"b.preiszeile": "dès <strong>CHF 119</strong> par mois · sans frais de mise en place",
 "b.produkte.label": "Forfait et prix",
 "b.q.auf": "« ",
 "b.q.zu": " »",
@@ -320,7 +320,7 @@ window.BN_SPRACHEN = {
 "bn.l3.x": "Chaque rappel attend votre validation sous forme de brouillon.",
 "bn.l4.t": "Information aux clients",
 "bn.l4.x": "Courte information à votre propre liste de clients, avec lien de désinscription.",
-"bn.leiste": "dès CHF 89 par mois",
+"bn.leiste": "dès CHF 119 par mois",
 "bn.name": "Technique du bâtiment",
 "bn.nutzen": "Les clientes et clients sous contrat d'entretien reçoivent un rappel avec une proposition de rendez-vous dès que leur installation est à échéance. Vous validez chaque message.",
 "bn.paket_link": "Voir le forfait en détail (en allemand)",
@@ -393,7 +393,7 @@ window.BN_SPRACHEN = {
 "b.paket": "Pacchetto",
 "b.paket.mehr": "Cosa contiene il pacchetto",
 "b.preis.aufwand": "Prezzo secondo l'impegno, valore indicativo su richiesta",
-"b.preiszeile": "da <strong>CHF 89</strong> al mese · senza costi di configurazione",
+"b.preiszeile": "da <strong>CHF 119</strong> al mese · senza costi di configurazione",
 "b.produkte.label": "Pacchetto e prezzo",
 "b.q.auf": "«",
 "b.q.zu": "»",
@@ -494,7 +494,7 @@ window.BN_SPRACHEN = {
 "bn.l3.x": "Ogni promemoria attende la sua approvazione come bozza.",
 "bn.l4.t": "Informazione ai clienti",
 "bn.l4.x": "Breve informazione alla sua lista di clienti, con link di disiscrizione.",
-"bn.leiste": "da CHF 89 al mese",
+"bn.leiste": "da CHF 119 al mese",
 "bn.name": "Tecnica della costruzione",
 "bn.nutzen": "Le clienti e i clienti con contratto di manutenzione ricevono un promemoria con una proposta di appuntamento appena il loro impianto è in scadenza. Lei approva ogni messaggio.",
 "bn.paket_link": "Vedere il pacchetto in dettaglio (in tedesco)",
@@ -524,15 +524,15 @@ window.BN_SPRACHEN = {
 },
 "meta": {
 "en": {
-"desc": "Reminders with a suggested appointment for ventilation, air-con and refrigeration under contract, as drafts. From CHF 89 per month.",
+"desc": "Reminders with a suggested appointment for ventilation, air-con and refrigeration under contract, as drafts. From CHF 119 per month.",
 "title": "Building services: maintenance on time | Meyssens"
 },
 "fr": {
-"desc": "Rappels avec proposition de rendez-vous pour ventilation, climatisation et froid sous contrat, en brouillon. Dès CHF 89 par mois.",
+"desc": "Rappels avec proposition de rendez-vous pour ventilation, climatisation et froid sous contrat, en brouillon. Dès CHF 119 par mois.",
 "title": "Technique du bâtiment : entretiens à temps | Meyssens"
 },
 "it": {
-"desc": "Promemoria con proposta di appuntamento per impianti di ventilazione, clima e freddo con contratto, in bozza. Da CHF 89 al mese.",
+"desc": "Promemoria con proposta di appuntamento per impianti di ventilazione, clima e freddo con contratto, in bozza. Da CHF 119 al mese.",
 "title": "Tecnica della costruzione: manutenzioni | Meyssens"
 }
 }

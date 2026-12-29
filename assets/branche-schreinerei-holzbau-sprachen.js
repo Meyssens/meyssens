@@ -45,7 +45,7 @@ window.BN_SPRACHEN = {
 "b.paket": "Package",
 "b.paket.mehr": "What the package includes",
 "b.preis.aufwand": "Priced by effort, guide price on request",
-"b.preiszeile": "from <strong>CHF 89</strong> per month · no setup fee",
+"b.preiszeile": "from <strong>CHF 129</strong> per month · no setup fee",
 "b.produkte.label": "Package and price",
 "b.q.auf": "“",
 "b.q.zu": "”",
@@ -160,7 +160,7 @@ window.BN_SPRACHEN = {
 "bn.l3.x": "Reminder and final reminder by your deadlines, late-payment interest if you wish.",
 "bn.l4.t": "Payment matching",
 "bn.l4.x": "Payments from e-banking are matched; paid invoices leave the reminder run.",
-"bn.leiste": "from CHF 89 per month",
+"bn.leiste": "from CHF 129 per month",
 "bn.name": "Joinery and timber construction",
 "bn.nutzen": "Open invoices are followed up personally. You approve every message.",
 "bn.paket_link": "See the package in detail (in German)",
@@ -233,7 +233,7 @@ window.BN_SPRACHEN = {
 "b.paket": "Forfait",
 "b.paket.mehr": "Ce que contient le forfait",
 "b.preis.aufwand": "Prix selon l'effort, estimation sur demande",
-"b.preiszeile": "dès <strong>CHF 89</strong> par mois · sans frais de mise en place",
+"b.preiszeile": "dès <strong>CHF 129</strong> par mois · sans frais de mise en place",
 "b.produkte.label": "Forfait et prix",
 "b.q.auf": "« ",
 "b.q.zu": " »",
@@ -348,7 +348,7 @@ window.BN_SPRACHEN = {
 "bn.l3.x": "Relance et dernière relance selon vos délais, intérêts moratoires sur demande.",
 "bn.l4.t": "Rapprochement des paiements",
 "bn.l4.x": "Les paiements de l'e-banking sont attribués, ce qui est payé sort des relances.",
-"bn.leiste": "dès CHF 89 par mois",
+"bn.leiste": "dès CHF 129 par mois",
 "bn.name": "Menuiserie et construction bois",
 "bn.nutzen": "Les factures ouvertes font l'objet d'une relance personnelle. Vous validez chaque message.",
 "bn.paket_link": "Voir le forfait en détail (en allemand)",
@@ -421,7 +421,7 @@ window.BN_SPRACHEN = {
 "b.paket": "Pacchetto",
 "b.paket.mehr": "Cosa contiene il pacchetto",
 "b.preis.aufwand": "Prezzo secondo l'impegno, valore indicativo su richiesta",
-"b.preiszeile": "da <strong>CHF 89</strong> al mese · senza costi di configurazione",
+"b.preiszeile": "da <strong>CHF 129</strong> al mese · senza costi di configurazione",
 "b.produkte.label": "Pacchetto e prezzo",
 "b.q.auf": "«",
 "b.q.zu": "»",
@@ -536,7 +536,7 @@ window.BN_SPRACHEN = {
 "bn.l3.x": "Sollecito e ultimo sollecito secondo i suoi termini, interessi di mora su richiesta.",
 "bn.l4.t": "Abbinamento dei pagamenti",
 "bn.l4.x": "I pagamenti dall'e-banking vengono abbinati, ciò che è pagato esce dai solleciti.",
-"bn.leiste": "da CHF 89 al mese",
+"bn.leiste": "da CHF 129 al mese",
 "bn.name": "Falegnameria e costruzioni in legno",
 "bn.nutzen": "Le fatture aperte vengono sollecitate in modo personale. Lei approva ogni messaggio.",
 "bn.paket_link": "Vedere il pacchetto in dettaglio (in tedesco)",
@@ -566,15 +566,15 @@ window.BN_SPRACHEN = {
 },
 "meta": {
 "en": {
-"desc": "QR-bills, reminders and dunning letters as drafts, payments matched automatically. You approve what goes out. From CHF 89 per month.",
+"desc": "QR-bills, reminders and dunning letters as drafts, payments matched automatically. You approve what goes out. From CHF 129 per month.",
 "title": "Joinery: payment reminders and timber declaration | Meyssens"
 },
 "fr": {
-"desc": "Factures QR, rappels et sommations en brouillon, paiements rapprochés automatiquement. Vous validez ce qui part. Dès CHF 89 par mois.",
+"desc": "Factures QR, rappels et sommations en brouillon, paiements rapprochés automatiquement. Vous validez ce qui part. Dès CHF 129 par mois.",
 "title": "Menuiserie : rappels et déclaration du bois | Meyssens"
 },
 "it": {
-"desc": "Fatture QR, promemoria e solleciti come bozza, pagamenti abbinati automaticamente. Lei approva ciò che parte. Da CHF 89 al mese.",
+"desc": "Fatture QR, promemoria e solleciti come bozza, pagamenti abbinati automaticamente. Lei approva ciò che parte. Da CHF 129 al mese.",
 "title": "Falegnamerie: solleciti e dichiarazione del legno | Meyssens"
 }
 }

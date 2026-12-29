@@ -41,7 +41,7 @@ window.BN_SPRACHEN = {
 "b.paket": "Package",
 "b.paket.mehr": "What the package includes",
 "b.preis.aufwand": "Priced by effort, guide price on request",
-"b.preiszeile": "from <strong>CHF 99</strong> per month · no setup fee",
+"b.preiszeile": "from <strong>CHF 199</strong> per month · no setup fee",
 "b.produkte.label": "Package and price",
 "b.q.auf": "“",
 "b.q.zu": "”",
@@ -122,7 +122,7 @@ window.BN_SPRACHEN = {
 "bn.l3.x": "If no reply comes, a follow-up draft is ready after the number of days you set.",
 "bn.l4.t": "Suggested slots",
 "bn.l4.x": "Free slots from your calendar as a suggestion; the practice team decides which one stands.",
-"bn.leiste": "from CHF 99 per month",
+"bn.leiste": "from CHF 199 per month",
 "bn.name": "Medical practices",
 "bn.nutzen": "Patients request an appointment online without describing symptoms. A draft reply is ready for each request; the practice team picks the slot and approves it.",
 "bn.paket_link": "See the package in detail (in German)",
@@ -192,7 +192,7 @@ window.BN_SPRACHEN = {
 "b.paket": "Forfait",
 "b.paket.mehr": "Ce que contient le forfait",
 "b.preis.aufwand": "Prix selon l'effort, estimation sur demande",
-"b.preiszeile": "dès <strong>CHF 99</strong> par mois · sans frais de mise en place",
+"b.preiszeile": "dès <strong>CHF 199</strong> par mois · sans frais de mise en place",
 "b.produkte.label": "Forfait et prix",
 "b.q.auf": "« ",
 "b.q.zu": " »",
@@ -273,7 +273,7 @@ window.BN_SPRACHEN = {
 "bn.l3.x": "Sans retour, une relance est prête sous forme de brouillon après le nombre de jours que vous fixez.",
 "bn.l4.t": "Proposition de rendez-vous",
 "bn.l4.x": "Des créneaux libres de votre agenda en proposition ; l'équipe du cabinet décide lequel vaut.",
-"bn.leiste": "dès CHF 99 par mois",
+"bn.leiste": "dès CHF 199 par mois",
 "bn.name": "Cabinets médicaux",
 "bn.nutzen": "Les patients demandent un rendez-vous en ligne, sans indiquer de symptômes. Pour chaque demande, un projet de réponse est prêt ; l'équipe du cabinet choisit le rendez-vous et valide.",
 "bn.paket_link": "Voir le forfait en détail (en allemand)",
@@ -343,7 +343,7 @@ window.BN_SPRACHEN = {
 "b.paket": "Pacchetto",
 "b.paket.mehr": "Cosa contiene il pacchetto",
 "b.preis.aufwand": "Prezzo secondo l'impegno, valore indicativo su richiesta",
-"b.preiszeile": "da <strong>CHF 99</strong> al mese · senza costi di configurazione",
+"b.preiszeile": "da <strong>CHF 199</strong> al mese · senza costi di configurazione",
 "b.produkte.label": "Pacchetto e prezzo",
 "b.q.auf": "«",
 "b.q.zu": "»",
@@ -424,7 +424,7 @@ window.BN_SPRACHEN = {
 "bn.l3.x": "Se una risposta non arriva, dopo i giorni che stabilisce Lei è pronto un sollecito come bozza.",
 "bn.l4.t": "Proposta di appuntamento",
 "bn.l4.x": "Orari liberi dalla sua agenda come proposta; quale vale lo decide il team dello studio.",
-"bn.leiste": "da CHF 99 al mese",
+"bn.leiste": "da CHF 199 al mese",
 "bn.name": "Studi medici",
 "bn.nutzen": "I pazienti chiedono un appuntamento online, senza indicare disturbi. Per ogni richiesta è pronta una bozza di risposta; il team dello studio sceglie l'appuntamento e approva.",
 "bn.paket_link": "Vedere il pacchetto in dettaglio (in tedesco)",
@@ -455,15 +455,15 @@ window.BN_SPRACHEN = {
 },
 "meta": {
 "en": {
-"desc": "Patients request an appointment online without describing symptoms; a draft reply is ready. The practice approves. From CHF 99 per month.",
+"desc": "Patients request an appointment online without describing symptoms; a draft reply is ready. The practice approves. From CHF 199 per month.",
 "title": "Medical practices: appointment requests in order | Meyssens"
 },
 "fr": {
-"desc": "Rendez-vous demandés en ligne sans indiquer de symptômes, projet de réponse prêt. Le cabinet choisit le créneau et valide. Dès CHF 99 par mois.",
+"desc": "Rendez-vous demandés en ligne sans indiquer de symptômes, projet de réponse prêt. Le cabinet choisit le créneau et valide. Dès CHF 199 par mois.",
 "title": "Cabinets médicaux : demandes de rendez-vous | Meyssens"
 },
 "it": {
-"desc": "Appuntamenti richiesti online senza indicare disturbi, bozza di risposta pronta. Lo studio sceglie l'orario e approva. Da CHF 99 al mese.",
+"desc": "Appuntamenti richiesti online senza indicare disturbi, bozza di risposta pronta. Lo studio sceglie l'orario e approva. Da CHF 199 al mese.",
 "title": "Studi medici: richieste di appuntamento in ordine | Meyssens"
 }
 }

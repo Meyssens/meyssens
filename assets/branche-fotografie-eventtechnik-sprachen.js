@@ -41,7 +41,7 @@ window.BN_SPRACHEN = {
 "b.paket": "Package",
 "b.paket.mehr": "What the package includes",
 "b.preis.aufwand": "Priced by effort, guide price on request",
-"b.preiszeile": "from <strong>CHF 99</strong> per month · no setup fee",
+"b.preiszeile": "from <strong>CHF 199</strong> per month · no setup fee",
 "b.produkte.label": "Package and price",
 "b.q.auf": "“",
 "b.q.zu": "”",
@@ -122,7 +122,7 @@ window.BN_SPRACHEN = {
 "bn.l3.x": "A friendly follow-up on open enquiries after the number of days you set, as a draft.",
 "bn.l4.t": "Booking (in preparation)",
 "bn.l4.x": "Customers book the first call themselves from the free slots in your calendar (in preparation).",
-"bn.leiste": "from CHF 99 per month",
+"bn.leiste": "from CHF 199 per month",
 "bn.name": "Photography and event technology",
 "bn.nutzen": "Enquiries from the form and inbox get a draft reply with your questions on date, venue and scope; the customer books the first call (in preparation), and open enquiries are followed up. You approve every message.",
 "bn.paket_link": "See the package in detail (in German)",
@@ -190,7 +190,7 @@ window.BN_SPRACHEN = {
 "b.paket": "Forfait",
 "b.paket.mehr": "Ce que contient le forfait",
 "b.preis.aufwand": "Prix selon l'effort, estimation sur demande",
-"b.preiszeile": "dès <strong>CHF 99</strong> par mois · sans frais de mise en place",
+"b.preiszeile": "dès <strong>CHF 199</strong> par mois · sans frais de mise en place",
 "b.produkte.label": "Forfait et prix",
 "b.q.auf": "« ",
 "b.q.zu": " »",
@@ -271,7 +271,7 @@ window.BN_SPRACHEN = {
 "bn.l3.x": "Relance aimable des demandes en suspens après le nombre de jours que vous fixez, sous forme de brouillon.",
 "bn.l4.t": "Prise de rendez-vous",
 "bn.l4.x": "Le client réserve lui-même l'entretien préalable parmi les créneaux libres de votre agenda (en préparation).",
-"bn.leiste": "dès CHF 99 par mois",
+"bn.leiste": "dès CHF 199 par mois",
 "bn.name": "Photographie et technique événementielle",
 "bn.nutzen": "Les demandes du formulaire et de la boîte mail reçoivent un projet de réponse avec vos questions sur la date, le lieu et l'ampleur ; le client réserve lui-même l'entretien préalable (en préparation), les demandes en suspens sont relancées. Vous validez chaque message.",
 "bn.paket_link": "Voir le forfait en détail (en allemand)",
@@ -339,7 +339,7 @@ window.BN_SPRACHEN = {
 "b.paket": "Pacchetto",
 "b.paket.mehr": "Cosa contiene il pacchetto",
 "b.preis.aufwand": "Prezzo secondo l'impegno, valore indicativo su richiesta",
-"b.preiszeile": "da <strong>CHF 99</strong> al mese · senza costi di configurazione",
+"b.preiszeile": "da <strong>CHF 199</strong> al mese · senza costi di configurazione",
 "b.produkte.label": "Pacchetto e prezzo",
 "b.q.auf": "«",
 "b.q.zu": "»",
@@ -420,7 +420,7 @@ window.BN_SPRACHEN = {
 "bn.l3.x": "Cortese sollecito delle richieste aperte dopo i giorni che stabilisce Lei, come bozza.",
 "bn.l4.t": "Prenotazione",
 "bn.l4.x": "Il cliente prenota da solo il colloquio preliminare (in preparazione), tra gli appuntamenti liberi della sua agenda.",
-"bn.leiste": "da CHF 99 al mese",
+"bn.leiste": "da CHF 199 al mese",
 "bn.name": "Fotografia e tecnica per eventi",
 "bn.nutzen": "Le richieste dal modulo e dalla casella e-mail ricevono una bozza di risposta con le sue domande su data, luogo ed entità; il colloquio preliminare lo prenota il cliente (in preparazione), le richieste aperte vengono sollecitate. Lei approva ogni messaggio.",
 "bn.paket_link": "Vedere il pacchetto in dettaglio (in tedesco)",
@@ -449,15 +449,15 @@ window.BN_SPRACHEN = {
 },
 "meta": {
 "en": {
-"desc": "Draft replies to enquiries for shoots and events, first calls booked by the customer (in preparation). You approve. From CHF 99 per month.",
+"desc": "Draft replies to enquiries for shoots and events, first calls booked by the customer (in preparation). You approve. From CHF 199 per month.",
 "title": "Photography and event tech: fast replies | Meyssens"
 },
 "fr": {
-"desc": "Brouillon de réponse aux demandes de shootings et d'événements, entretien réservé par le client (en préparation). Dès CHF 99 par mois.",
+"desc": "Brouillon de réponse aux demandes de shootings et d'événements, entretien réservé par le client (en préparation). Dès CHF 199 par mois.",
 "title": "Photo et événementiel : répondre vite | Meyssens"
 },
 "it": {
-"desc": "Bozza di risposta alle richieste per servizi fotografici ed eventi, colloquio prenotato dal cliente (in preparazione). Da CHF 99 al mese.",
+"desc": "Bozza di risposta alle richieste per servizi fotografici ed eventi, colloquio prenotato dal cliente (in preparazione). Da CHF 199 al mese.",
 "title": "Fotografia ed eventi: risposte rapide | Meyssens"
 }
 }

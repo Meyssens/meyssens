@@ -41,7 +41,7 @@ window.BN_SPRACHEN = {
 "b.paket": "Package",
 "b.paket.mehr": "What the package includes",
 "b.preis.aufwand": "Priced by effort, guide price on request",
-"b.preiszeile": "from <strong>CHF 99</strong> per month · no setup fee",
+"b.preiszeile": "from <strong>CHF 199</strong> per month · no setup fee",
 "b.produkte.label": "Package and price",
 "b.q.auf": "“",
 "b.q.zu": "”",
@@ -121,8 +121,8 @@ window.BN_SPRACHEN = {
 "bn.l3.t": "Follow-up",
 "bn.l3.x": "If no reply comes, a draft is ready after the number of days you set.",
 "bn.l4.t": "Booking (in preparation)",
-"bn.l4.x": "Patients book a free slot from your calendar themselves.",
-"bn.leiste": "from CHF 99 per month",
+"bn.l4.x": "Patients book a free slot from your calendar themselves (in preparation).",
+"bn.leiste": "from CHF 199 per month",
 "bn.name": "Physiotherapy",
 "bn.nutzen": "Every appointment request gets a draft reply with a free slot, and open cost approvals are followed up as drafts. You approve whatever leaves the practice.",
 "bn.paket_link": "See the package in detail (in German)",
@@ -191,7 +191,7 @@ window.BN_SPRACHEN = {
 "b.paket": "Forfait",
 "b.paket.mehr": "Ce que contient le forfait",
 "b.preis.aufwand": "Prix selon l'effort, estimation sur demande",
-"b.preiszeile": "dès <strong>CHF 99</strong> par mois · sans frais de mise en place",
+"b.preiszeile": "dès <strong>CHF 199</strong> par mois · sans frais de mise en place",
 "b.produkte.label": "Forfait et prix",
 "b.q.auf": "« ",
 "b.q.zu": " »",
@@ -272,7 +272,7 @@ window.BN_SPRACHEN = {
 "bn.l3.x": "Sans retour, une relance est prête en brouillon après le nombre de jours que vous fixez.",
 "bn.l4.t": "Réservation",
 "bn.l4.x": "Les patients réservent eux-mêmes un créneau libre dans votre agenda (en préparation).",
-"bn.leiste": "dès CHF 99 par mois",
+"bn.leiste": "dès CHF 199 par mois",
 "bn.name": "Physiothérapie",
 "bn.nutzen": "Pour chaque demande de rendez-vous, un projet de réponse avec un créneau libre est prêt, et les garanties de prise en charge en attente sont relancées sous forme de brouillon. Vous validez ce qui quitte le cabinet.",
 "bn.paket_link": "Voir le forfait en détail (en allemand)",
@@ -341,7 +341,7 @@ window.BN_SPRACHEN = {
 "b.paket": "Pacchetto",
 "b.paket.mehr": "Cosa contiene il pacchetto",
 "b.preis.aufwand": "Prezzo secondo l'impegno, valore indicativo su richiesta",
-"b.preiszeile": "da <strong>CHF 99</strong> al mese · senza costi di configurazione",
+"b.preiszeile": "da <strong>CHF 199</strong> al mese · senza costi di configurazione",
 "b.produkte.label": "Pacchetto e prezzo",
 "b.q.auf": "«",
 "b.q.zu": "»",
@@ -422,7 +422,7 @@ window.BN_SPRACHEN = {
 "bn.l3.x": "Se una risposta non arriva, dopo i giorni che stabilisce Lei è pronta una bozza.",
 "bn.l4.t": "Prenotazione",
 "bn.l4.x": "I pazienti prenotano da soli un orario libero dalla sua agenda (in preparazione).",
-"bn.leiste": "da CHF 99 al mese",
+"bn.leiste": "da CHF 199 al mese",
 "bn.name": "Fisioterapia",
 "bn.nutzen": "Per ogni richiesta di appuntamento è pronta una bozza di risposta con un orario libero, e le garanzie dei costi ancora aperte vengono sollecitate come bozza. Ciò che esce dallo studio lo approva Lei.",
 "bn.paket_link": "Vedere il pacchetto in dettaglio (in tedesco)",
@@ -452,15 +452,15 @@ window.BN_SPRACHEN = {
 },
 "meta": {
 "en": {
-"desc": "Appointment requests get a quick draft reply, open cost approvals are followed up. You approve. From CHF 99 per month.",
+"desc": "Appointment requests get a quick draft reply, open cost approvals are followed up. You approve. From CHF 199 per month.",
 "title": "Physiotherapy: requests and cost approvals | Meyssens"
 },
 "fr": {
-"desc": "Projet de réponse rapide aux demandes, garanties de prise en charge en attente relancées. Vous validez. Dès CHF 99 par mois.",
+"desc": "Projet de réponse rapide aux demandes, garanties de prise en charge en attente relancées. Vous validez. Dès CHF 199 par mois.",
 "title": "Physiothérapie : demandes et garanties | Meyssens"
 },
 "it": {
-"desc": "Bozza di risposta rapida alle richieste, garanzie dei costi aperte sollecitate. Lei approva. Da CHF 99 al mese.",
+"desc": "Bozza di risposta rapida alle richieste, garanzie dei costi aperte sollecitate. Lei approva. Da CHF 199 al mese.",
 "title": "Fisioterapia: richieste e garanzie dei costi | Meyssens"
 }
 }

@@ -42,7 +42,7 @@ window.BN_SPRACHEN = {
 "b.paket": "Package",
 "b.paket.mehr": "What the package includes",
 "b.preis.aufwand": "Priced by effort, guide price on request",
-"b.preiszeile": "from <strong>CHF 99</strong> per month · no setup fee",
+"b.preiszeile": "from <strong>CHF 199</strong> per month · no setup fee",
 "b.produkte.label": "Package and price",
 "b.q.auf": "“",
 "b.q.zu": "”",
@@ -123,7 +123,7 @@ window.BN_SPRACHEN = {
 "bn.l3.x": "If there is no reply, a draft is ready after the number of days you set.",
 "bn.l4.t": "Appointment",
 "bn.l4.x": "Free times from your calendar; the assistant confirms and enters the appointment herself.",
-"bn.leiste": "from CHF 99 per month",
+"bn.leiste": "from CHF 199 per month",
 "bn.name": "Dental practices",
 "bn.nutzen": "Patients request an appointment online. The reply is ready as a draft; the practice assistant fills in the slot and approves it.",
 "bn.paket_link": "See the package in detail (in German)",
@@ -192,7 +192,7 @@ window.BN_SPRACHEN = {
 "b.paket": "Forfait",
 "b.paket.mehr": "Ce que contient le forfait",
 "b.preis.aufwand": "Prix selon l'effort, estimation sur demande",
-"b.preiszeile": "dès <strong>CHF 99</strong> par mois · sans frais de mise en place",
+"b.preiszeile": "dès <strong>CHF 199</strong> par mois · sans frais de mise en place",
 "b.produkte.label": "Forfait et prix",
 "b.q.auf": "« ",
 "b.q.zu": " »",
@@ -273,7 +273,7 @@ window.BN_SPRACHEN = {
 "bn.l3.x": "Sans réponse, un brouillon de relance est prêt après le nombre de jours que vous fixez.",
 "bn.l4.t": "Rendez-vous",
 "bn.l4.x": "Des créneaux libres de votre agenda ; l'assistante confirme et inscrit elle-même le rendez-vous.",
-"bn.leiste": "dès CHF 99 par mois",
+"bn.leiste": "dès CHF 199 par mois",
 "bn.name": "Cabinets dentaires",
 "bn.nutzen": "Les patientes et patients demandent un rendez-vous en ligne. La réponse est prête sous forme de brouillon ; l'assistante y inscrit le rendez-vous et la valide.",
 "bn.paket_link": "Voir le forfait en détail (en allemand)",
@@ -342,7 +342,7 @@ window.BN_SPRACHEN = {
 "b.paket": "Pacchetto",
 "b.paket.mehr": "Cosa contiene il pacchetto",
 "b.preis.aufwand": "Prezzo secondo l'impegno, valore indicativo su richiesta",
-"b.preiszeile": "da <strong>CHF 99</strong> al mese · senza costi di configurazione",
+"b.preiszeile": "da <strong>CHF 199</strong> al mese · senza costi di configurazione",
 "b.produkte.label": "Pacchetto e prezzo",
 "b.q.auf": "«",
 "b.q.zu": "»",
@@ -423,7 +423,7 @@ window.BN_SPRACHEN = {
 "bn.l3.x": "Se manca una risposta, dopo i giorni che Lei stabilisce è pronta una bozza.",
 "bn.l4.t": "Appuntamento",
 "bn.l4.x": "Orari liberi dalla sua agenda; l'assistente conferma e inserisce lei stessa l'appuntamento.",
-"bn.leiste": "da CHF 99 al mese",
+"bn.leiste": "da CHF 199 al mese",
 "bn.name": "Studi dentistici",
 "bn.nutzen": "Le pazienti e i pazienti chiedono un appuntamento online. La risposta è pronta come bozza; l'assistente inserisce l'appuntamento e la approva.",
 "bn.paket_link": "Vedere il pacchetto in dettaglio (in tedesco)",
@@ -452,15 +452,15 @@ window.BN_SPRACHEN = {
 },
 "meta": {
 "en": {
-"desc": "Appointment requests arrive through a form and the reply is ready as a draft. Your team picks the slot and approves. From CHF 99 per month.",
+"desc": "Appointment requests arrive through a form and the reply is ready as a draft. Your team picks the slot and approves. From CHF 199 per month.",
 "title": "Dental practices: appointment requests prepared | Meyssens"
 },
 "fr": {
-"desc": "Demandes de rendez-vous par formulaire, réponse prête en brouillon. Votre équipe choisit le créneau et valide. Dès CHF 99 par mois.",
+"desc": "Demandes de rendez-vous par formulaire, réponse prête en brouillon. Votre équipe choisit le créneau et valide. Dès CHF 199 par mois.",
 "title": "Cabinets dentaires : demandes de rendez-vous | Meyssens"
 },
 "it": {
-"desc": "Le richieste di appuntamento arrivano tramite modulo, la risposta è pronta in bozza. Il suo team sceglie l'orario e approva. Da CHF 99 al mese.",
+"desc": "Le richieste di appuntamento arrivano tramite modulo, la risposta è pronta in bozza. Il suo team sceglie l'orario e approva. Da CHF 199 al mese.",
 "title": "Studi dentistici: richieste di appuntamento | Meyssens"
 }
 }

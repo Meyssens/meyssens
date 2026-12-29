@@ -41,7 +41,7 @@ window.BN_SPRACHEN = {
 "b.paket": "Package",
 "b.paket.mehr": "What the package includes",
 "b.preis.aufwand": "Priced by effort, guide price on request",
-"b.preiszeile": "from <strong>CHF 89</strong> per month · no setup fee",
+"b.preiszeile": "from <strong>CHF 129</strong> per month · no setup fee",
 "b.produkte.label": "Package and price",
 "b.q.auf": "“",
 "b.q.zu": "”",
@@ -122,7 +122,7 @@ window.BN_SPRACHEN = {
 "bn.l3.x": "Reminder and final notice on your deadlines, late-payment interest if you wish.",
 "bn.l4.t": "Payment matching",
 "bn.l4.x": "Payments from e-banking are matched; paid invoices drop out of the reminder run.",
-"bn.leiste": "from CHF 89 per month",
+"bn.leiste": "from CHF 129 per month",
 "bn.name": "Retail",
 "bn.nutzen": "If an invoice is still open after the payment term, a friendly reminder is ready as a draft. You approve it; incoming payments are matched.",
 "bn.paket_link": "See the package in detail (in German)",
@@ -191,7 +191,7 @@ window.BN_SPRACHEN = {
 "b.paket": "Forfait",
 "b.paket.mehr": "Ce que contient le forfait",
 "b.preis.aufwand": "Prix selon l'effort, estimation sur demande",
-"b.preiszeile": "dès <strong>CHF 89</strong> par mois · sans frais de mise en place",
+"b.preiszeile": "dès <strong>CHF 129</strong> par mois · sans frais de mise en place",
 "b.produkte.label": "Forfait et prix",
 "b.q.auf": "« ",
 "b.q.zu": " »",
@@ -272,7 +272,7 @@ window.BN_SPRACHEN = {
 "bn.l3.x": "Relance et dernière relance selon vos délais, intérêts moratoires sur demande.",
 "bn.l4.t": "Rapprochement des paiements",
 "bn.l4.x": "Les paiements de l'e-banking sont rapprochés, les factures payées sortent des relances.",
-"bn.leiste": "dès CHF 89 par mois",
+"bn.leiste": "dès CHF 129 par mois",
 "bn.name": "Commerce de détail",
 "bn.nutzen": "Si une facture est encore ouverte à l'échéance, un rappel aimable est prêt sous forme de brouillon. Vous le validez ; les paiements reçus sont rapprochés.",
 "bn.paket_link": "Voir le forfait en détail (en allemand)",
@@ -341,7 +341,7 @@ window.BN_SPRACHEN = {
 "b.paket": "Pacchetto",
 "b.paket.mehr": "Cosa contiene il pacchetto",
 "b.preis.aufwand": "Prezzo secondo l'impegno, valore indicativo su richiesta",
-"b.preiszeile": "da <strong>CHF 89</strong> al mese · senza costi di configurazione",
+"b.preiszeile": "da <strong>CHF 129</strong> al mese · senza costi di configurazione",
 "b.produkte.label": "Pacchetto e prezzo",
 "b.q.auf": "«",
 "b.q.zu": "»",
@@ -422,7 +422,7 @@ window.BN_SPRACHEN = {
 "bn.l3.x": "Sollecito e ultimo sollecito secondo le sue scadenze, interessi di mora su richiesta.",
 "bn.l4.t": "Abbinamento dei pagamenti",
 "bn.l4.x": "I pagamenti dall'e-banking vengono abbinati, le fatture pagate escono dai solleciti.",
-"bn.leiste": "da CHF 89 al mese",
+"bn.leiste": "da CHF 129 al mese",
 "bn.name": "Commercio al dettaglio",
 "bn.nutzen": "Se una fattura è ancora aperta alla scadenza, un promemoria cordiale è pronto come bozza. Lei lo approva; i pagamenti ricevuti vengono abbinati.",
 "bn.paket_link": "Vedere il pacchetto in dettaglio (in tedesco)",
@@ -452,15 +452,15 @@ window.BN_SPRACHEN = {
 },
 "meta": {
 "en": {
-"desc": "Open invoices: reminders and dunning letters as drafts, you approve, payments are matched. Daily closing and returns as add-ons. From CHF 89 per month.",
+"desc": "Open invoices: reminders and dunning letters as drafts, you approve, payments are matched. Daily closing and returns as add-ons. From CHF 129 per month.",
 "title": "Payment reminders for shops and online shops | Meyssens"
 },
 "fr": {
-"desc": "Factures ouvertes : rappels en brouillon, vous validez, paiements rapprochés. Clôture journalière et retours en complément. Dès CHF 89 par mois.",
+"desc": "Factures ouvertes : rappels en brouillon, vous validez, paiements rapprochés. Clôture journalière et retours en complément. Dès CHF 129 par mois.",
 "title": "Magasins et e-shops : rappels de paiement | Meyssens"
 },
 "it": {
-"desc": "Fatture aperte: promemoria e solleciti in bozza, Lei approva, pagamenti abbinati. In più chiusura giornaliera e resi. Da CHF 89 al mese.",
+"desc": "Fatture aperte: promemoria e solleciti in bozza, Lei approva, pagamenti abbinati. In più chiusura giornaliera e resi. Da CHF 129 al mese.",
 "title": "Solleciti di pagamento per negozi e shop online | Meyssens"
 }
 }

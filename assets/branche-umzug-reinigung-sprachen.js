@@ -41,7 +41,7 @@ window.BN_SPRACHEN = {
 "b.paket": "Package",
 "b.paket.mehr": "What the package includes",
 "b.preis.aufwand": "Priced by effort, guide price on request",
-"b.preiszeile": "from <strong>CHF 99</strong> per month · no setup fee",
+"b.preiszeile": "from <strong>CHF 199</strong> per month · no setup fee",
 "b.produkte.label": "Package and price",
 "b.q.auf": "“",
 "b.q.zu": "”",
@@ -122,7 +122,7 @@ window.BN_SPRACHEN = {
 "bn.l3.x": "A friendly follow-up on open enquiries after the number of days you set, as a draft.",
 "bn.l4.t": "Booking (in preparation)",
 "bn.l4.x": "Customers book the survey visit themselves from the free slots in your calendar (in preparation).",
-"bn.leiste": "from CHF 99 per month",
+"bn.leiste": "from CHF 199 per month",
 "bn.name": "Removals and cleaning",
 "bn.nutzen": "Enquiries from the form and inbox get a draft reply with your questions and free survey slots; open enquiries are followed up. You approve every message.",
 "bn.paket_link": "See the package in detail (in German)",
@@ -190,7 +190,7 @@ window.BN_SPRACHEN = {
 "b.paket": "Forfait",
 "b.paket.mehr": "Ce que contient le forfait",
 "b.preis.aufwand": "Prix selon l'effort, estimation sur demande",
-"b.preiszeile": "dès <strong>CHF 99</strong> par mois · sans frais de mise en place",
+"b.preiszeile": "dès <strong>CHF 199</strong> par mois · sans frais de mise en place",
 "b.produkte.label": "Forfait et prix",
 "b.q.auf": "« ",
 "b.q.zu": " »",
@@ -271,7 +271,7 @@ window.BN_SPRACHEN = {
 "bn.l3.x": "Relance aimable des demandes en suspens après le nombre de jours que vous fixez, sous forme de brouillon.",
 "bn.l4.t": "Prise de rendez-vous",
 "bn.l4.x": "Le client réserve lui-même la visite parmi les créneaux libres de votre agenda (en préparation).",
-"bn.leiste": "dès CHF 99 par mois",
+"bn.leiste": "dès CHF 199 par mois",
 "bn.name": "Déménagement et nettoyage",
 "bn.nutzen": "Les demandes du formulaire et de la boîte mail reçoivent un projet de réponse avec vos questions et des créneaux de visite libres ; les demandes en suspens sont relancées. Vous validez chaque message.",
 "bn.paket_link": "Voir le forfait en détail (en allemand)",
@@ -339,7 +339,7 @@ window.BN_SPRACHEN = {
 "b.paket": "Pacchetto",
 "b.paket.mehr": "Cosa contiene il pacchetto",
 "b.preis.aufwand": "Prezzo secondo l'impegno, valore indicativo su richiesta",
-"b.preiszeile": "da <strong>CHF 99</strong> al mese · senza costi di configurazione",
+"b.preiszeile": "da <strong>CHF 199</strong> al mese · senza costi di configurazione",
 "b.produkte.label": "Pacchetto e prezzo",
 "b.q.auf": "«",
 "b.q.zu": "»",
@@ -420,7 +420,7 @@ window.BN_SPRACHEN = {
 "bn.l3.x": "Cortese sollecito delle richieste aperte dopo i giorni che stabilisce Lei, come bozza.",
 "bn.l4.t": "Prenotazione",
 "bn.l4.x": "Il cliente prenota da solo il sopralluogo (in preparazione), tra gli appuntamenti liberi della sua agenda.",
-"bn.leiste": "da CHF 99 al mese",
+"bn.leiste": "da CHF 199 al mese",
 "bn.name": "Traslochi e pulizie",
 "bn.nutzen": "Le richieste dal modulo e dalla casella e-mail ricevono una bozza di risposta con le sue domande e appuntamenti liberi per il sopralluogo; le richieste aperte vengono sollecitate. Lei approva ogni messaggio.",
 "bn.paket_link": "Vedere il pacchetto in dettaglio (in tedesco)",
@@ -449,15 +449,15 @@ window.BN_SPRACHEN = {
 },
 "meta": {
 "en": {
-"desc": "Draft replies to removal and cleaning enquiries, survey visits booked by the customer (in preparation). You approve. From CHF 99 per month.",
+"desc": "Draft replies to removal and cleaning enquiries, survey visits booked by the customer (in preparation). You approve. From CHF 199 per month.",
 "title": "Removal firms: reply to enquiries fast | Meyssens"
 },
 "fr": {
-"desc": "Brouillon de réponse aux demandes de déménagement, visite réservée par le client (en préparation). Vous validez. Dès CHF 99 par mois.",
+"desc": "Brouillon de réponse aux demandes de déménagement, visite réservée par le client (en préparation). Vous validez. Dès CHF 199 par mois.",
 "title": "Déménagement : répondre vite aux demandes | Meyssens"
 },
 "it": {
-"desc": "Bozza di risposta alle richieste di trasloco, sopralluogo prenotato dal cliente (in preparazione). Lei approva. Da CHF 99 al mese.",
+"desc": "Bozza di risposta alle richieste di trasloco, sopralluogo prenotato dal cliente (in preparazione). Lei approva. Da CHF 199 al mese.",
 "title": "Traslochi: rispondere presto alle richieste | Meyssens"
 }
 }
