@@ -1152,7 +1152,7 @@ for url, (text, _) in seiten.items():
     if w and "/produkte/newsletter/" in w.group(0):
         fehler.append("%s: Newsletter als weiterer Baustein" % url)
 nl = seiten.get("/produkte/newsletter/", ("",))[0]
-if "Teil der Pakete Anfragen und Wartung und Service" not in nl or "Preis nach Aufwand" in nl:
+if "Kommt in die Pakete Anfragen und Wartung und Service" not in nl or "Preis nach Aufwand" in nl:  # E-243: Newsletter fehlt noch
     fehler.append("/produkte/newsletter/: nicht als Teil der Pakete Anfragen und Wartung und Service gekennzeichnet")
 # Konfigurator: IDs des Gerüsts (~/ms/saas/katalog/konfigurator_geruest/index.html), noindex, nicht in der Sitemap, Branchenliste
 kf = seiten.get("/konfigurator/", ("",))[0]
@@ -1172,7 +1172,7 @@ if alle_branchen != erwartet:
     fehler.append("/konfigurator/: Branchenliste weicht von den Branchenseiten ab")
 if (ROOT / "assets" / "konfigurator.js").read_bytes() != (Path.home() / "ms/saas/katalog/konfigurator_geruest/konfigurator.js").read_bytes():
     fehler.append("assets/konfigurator.js: nicht unverändert aus dem Gerüst")
-for url in ["/hilfe/", "/hilfe/konto/", "/hilfe/zahlung/", "/hilfe/kuendigung/", "/hilfe/export/", "/hilfe/postfach/", "/agb/", "/datenschutz/", "/avv/"]:
+for url in ["/hilfe/", "/hilfe/konto/", "/hilfe/zahlung/", "/hilfe/kuendigung/", "/hilfe/export/", "/hilfe/postfach/", "/hilfe/pakete/", "/agb/", "/datenschutz/", "/avv/"]:
     t_ = seiten.get(url, ("",))[0]
     if 'name="robots" content="noindex' not in t_ or "<loc>https://meyssens.ch%s</loc>" % url in sitemap:
         fehler.append("%s: fehlt, nicht noindex oder in der Sitemap" % url)

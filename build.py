@@ -81,7 +81,7 @@ PREIS_ANGEBOT = "Preis nach Aufwand, Richtwert auf Anfrage per Mail."
 ANGEBOT_GEPRUEFT = "2026-12-07"
 PRODUKT_KATALOG = {"mail-assistent": "mailassistent", "website-chatbot": "chatbot"}
 # E-243 offen: Newsletter läuft im Kern noch nicht (Block 3); test_seiten.py verlangt diesen Satz (Entscheid zus)
-PRODUKT_TEIL_VON = {"newsletter": "Der Newsletter ist kein eigenes Paket: Er ist Teil der Pakete Anfragen und Wartung und Service."}
+PRODUKT_TEIL_VON = {"newsletter": "Der Newsletter wird kein eigenes Paket: Er kommt als Teil der Pakete Anfragen und Wartung und Service."}  # E-243: fehlt noch (Block 3)
 
 
 def produkt_preis_text(p):
@@ -102,7 +102,7 @@ def produkt_stufe(p):
                      text=("Bald verfügbar, noch nicht bestellbar. Schreiben Sie uns, wenn Sie das Paket vormerken möchten." if KT.bald(bid)
                            else KT.start(bid)["text"]), knopf="Anfrage senden")
     elif p["slug"] in PRODUKT_TEIL_VON:
-        stufe.update(badge="Teil der Pakete Anfragen und Wartung und Service", text=PRODUKT_TEIL_VON[p["slug"]], knopf="Anfrage senden")
+        stufe.update(badge="Kommt in die Pakete Anfragen und Wartung und Service", text=PRODUKT_TEIL_VON[p["slug"]], knopf="Anfrage senden")
     return stufe
 
 
