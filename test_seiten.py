@@ -1063,7 +1063,8 @@ ALT_BEGRIFF = re.compile(r"Mindestlaufzeit|Testlauf|\bkostenlos\w*|\bgratis\b|\b
 STANDORT = re.compile(r"in der Schweiz gehostet|gehostet in der Schweiz|Hosting in der Schweiz|Hosting in Zürich|Rechenzentrum|Datenhaltung in der Schweiz|"
                       r"Server in der Schweiz|Daten in der Schweiz|hébergement en Suisse|hébergé en Suisse|hosting in Svizzera|hosted in Switzerland", re.I)
 # Einzige Ausnahme Standort: Datenschutzerklärung der Website zur Besucherstatistik (eigene VM, Rechtsangabe zur Website selbst)
-STANDORT_ERLAUBT = ("virtuelle Maschine bei Google Cloud im Rechenzentrum Zürich", "Verlust des ganzen Rechenzentrums",  # AVV 5: Grenze der Sicherungen, kein Ort (E-84)
+STANDORT_ERLAUBT = ("gespeichert im Rechenzentrum Amsterdam (Niederlande)",  # DSE 2026-12-29-8 Abschnitt 4: Pflichtangabe Speicherort der Kopie ausser Haus (E-243), keine Werbung
+                    "virtuelle Maschine bei Google Cloud im Rechenzentrum Zürich", "Verlust des ganzen Rechenzentrums",  # AVV 5: Grenze der Sicherungen, kein Ort (E-84)
                     "machine virtuelle", "macchina virtuale", "virtual machine")
 STANDORT_ORDNER_AUS = ("/ratgeber/",)  # Ratgeber: Rat an Leser («Prüfen Sie, wo die Daten gehostet werden»), keine Aussage über uns
 
