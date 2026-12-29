@@ -144,9 +144,10 @@ def geo_preis(art, p=None):
         q, monat = branchen_preis(p)
         return ("Passendes Paket «%s»%s. %sb %s pro Monat, monatlich kündbar."
                 % (q["name"], BRANCHEN_ARGUMENT.get(p, ""), "Bald verfügbar, a" if KT.bald(q["katalog"]) else "A", monat))
-    return ("Pakete im Monatsabo ab %s pro Monat (%s; bald: %s), monatlich kündbar, ohne Einrichtungsgebühr.%s"
+    # E-243: Kommendes nie im Fliesstext (früher «; bald: Mail-Assistent, Chatbot»)
+    return ("Pakete im Monatsabo ab %s pro Monat (%s), monatlich kündbar, ohne Einrichtungsgebühr.%s"
             % (KT.chf(KT.kleinster_monat()), ", ".join(b["name"] for b in KT.bausteine() if not KT.bald(b["id"])),
-               ", ".join(b["name"] for b in KT.bausteine() if KT.bald(b["id"])), (" " + KT.buendel_text()) if KT.buendel_text() else ""))
+               (" " + KT.buendel_text()) if KT.buendel_text() else ""))
 
 
 PAKET_NACH_SLUG = {q["slug"]: q for q in PK.PAKETE}
@@ -293,7 +294,7 @@ def setze_auto(text, name, inhalt):
 
 
 # Kurzantworten oben auf Übersichtsseiten (SEO-Prüfung 06.12.2026, Befund 5), Preise aus pakete.py
-KURZ_STAND = "2026-12-08"
+KURZ_STAND = "2026-12-29"
 
 
 GEMEINDE_STAFFEL_TEXT = {"de": ("%s bis %s Einwohner", "darüber Anfrage per Mail"),
@@ -413,11 +414,10 @@ def kurz_deutsch(name, anzahl_branchen=0):
     liste = ", ".join(namen[:-1]) + " und " + namen[-1]
     verfuegbar = [b["name"] for b in KT.bausteine() if not KT.bald(b["id"])]
     texte = {
-        "preise": "Unternehmen stellen Pakete im Monatsabo zusammen: %s, dazu bald %s; einzelne Pakete haben drei Grössen, Büro-Pakete einen festen "
+        "preise": "Unternehmen stellen Pakete im Monatsabo zusammen: %s; einzelne Pakete haben drei Grössen, Büro-Pakete einen festen "
                   "Monatspreis, alles ohne Einrichtungsgebühr, monatlich kündbar. Gemeinden zahlen einen Jahrespreis nach Einwohnerzahl per Jahresrechnung; "
                   "Jahreszahlung und die Einrichtung durch uns stehen unten." % (
-                      ", ".join(verfuegbar[:-1]) + " und " + verfuegbar[-1],
-                      und_liste(b["name"] for b in KT.bausteine() if KT.bald(b["id"]))),
+                      ", ".join(verfuegbar[:-1]) + " und " + verfuegbar[-1]),
         "unternehmen": "Meyssens automatisiert wiederkehrende Büroarbeit für Schweizer KMU: Erinnerungen, Mahnungen, Antworten auf "
                        "Anfragen und Anfragen nach Unterlagen entstehen als Entwurf, und was den Betrieb verlässt, geben Sie frei. "
                        "Dafür gibt es Pakete im Monatsabo (%s); andere Abläufe richten wir nach Aufwand ein." % liste,
