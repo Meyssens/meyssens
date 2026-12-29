@@ -1091,7 +1091,7 @@ for url, text in alle:
     teil = re.sub(r'<(figure|article) class="(?:bn-ablauf|bn-fluss|pk-ablauf|geraet|abl-|pf-item)[^"]*".*?</\1>', " ", teil, flags=re.S)
     # Startseite «So läuft es ab»: Konfigurator-Beispiel nachrechnen (Positionen aus dem Katalog, Bündelrabatt, Rundung auf 5 Rappen
     # wie assets/preis.js), danach aus der Betragsprüfung nehmen
-    for fig in re.findall(r'<figure class="sx-bild sx-bild2">.*?</figure>', teil, flags=re.S):
+    for fig in re.findall(r'<figure class="sx-bild sx-bild1">.*?</figure>', teil, flags=re.S):
         rp = [int(re.sub(r"\D", "", a)) * 100 + int(b or 0) for a, b in re.findall(r"CHF ([\d']+)(?:\.(\d\d))?", fig)]
         mit_rabatt = "sx-rabatt" in fig   # ab Katalog .6 ohne Bündelrabatt: keine Rabattzeile (Lionel 28.12.2026)
         pos, rab, tot = (rp[:-2], rp[-2], rp[-1]) if mit_rabatt else (rp[:-1], 0, rp[-1])
@@ -1099,7 +1099,7 @@ for url, text in alle:
         soll = int((sum(pos) - sum(pos) * proz / 100 + 2.5) // 5 * 5)
         if len(pos) < 2 or any(x not in KT.betraege() for x in pos) or tot != soll or rab != sum(pos) - soll:
             fehler.append("%s: Konfigurator-Beispiel rechnet nicht mit dem Katalog (%s)" % (url, rp))
-    teil = re.sub(r'<figure class="sx-bild sx-bild2">.*?</figure>', " ", teil, flags=re.S)
+    teil = re.sub(r'<figure class="sx-bild sx-bild1">.*?</figure>', " ", teil, flags=re.S)
     # Langtext «Hintergrund» der Branchenseiten = Ratgeber-Fakten; FAQ ohne Preisfrage = Gesetzes- und Praxisfakten
     teil = re.sub(r'<section id="hintergrund".*?</section>', " ", teil, flags=re.S)
     # Rechner «Was kostet Sie das heute?»: Stunden × Stundensatz der Leserin ist kein Preis von uns (Paketpreis bleibt geprüft)
