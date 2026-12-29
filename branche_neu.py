@@ -626,19 +626,30 @@ def baue(b, n, allg, ctx):
                            % (i, t.setze("bn.l%d.t" % i, l["titel"]), i, t.setze("bn.l%d.x" % i, l["text"]))
                            for i, l in enumerate(n["paket_leistungen"], 1))
     marke_paket = '<span class="bn-marke" data-i18n="b.paket">Paket</span>'
+    # E-243 (Lionel 29.12.2026): Was noch fehlt, steht höchstens einmal pro Seite in einer Zeile «Kommt als Nächstes»,
+    # nach der Leistungsliste des Pakets; nie im Fliesstext. Feld «kommt» je Branche (vier Sprachen), leer = keine Zeile.
+    kommt = ""
+    if n.get("kommt"):
+        vor = {"de": "Kommt als Nächstes (in Vorbereitung): ", "fr": "Prochainement (en préparation) : ",
+               "it": "In arrivo (in preparazione): ", "en": "Coming next (in preparation): "}
+        kommt = ('    <p class="kommt-naechstes" data-i18n="bn.kommt">%s</p>\n'
+                 % t.setze("bn.kommt", {s_: vor[s_] + n["kommt"][s_] for s_ in vor}))
     paket = ('    <article class="bn-paket bn-angebot-paket">\n    <div class="bn-paket-kopf">\n'
              '      <p class="bn-angebot-art">%s</p>\n'
              '      <h3 class="bn-angebot-name"><span data-i18n="b.q.auf">«</span><span data-i18n="bn.paket_name">%s</span><span data-i18n="b.q.zu">»</span></h3>\n'
              '      <p class="bn-preis" data-i18n-html="b.preiszeile">%s</p>\n'
              '%s'
              '      <p class="bn-aktion">%s<a class="bn-textlink" href="%s" data-i18n="bn.paket_link">%s</a></p>\n'
-             '    </div>\n    <ul class="bn-leistungen">\n%s\n    </ul>\n    </article>'
+             '    </div>\n    <ul class="bn-leistungen">\n%s\n    </ul>\n%s    </article>'
              % (marke_paket, paket_name, preiszeile,
                 '      <p class="bn-laufzeit" data-i18n="b.laufzeit">%s</p>\n' % html.escape(allg["b.laufzeit"]["de"]) if q else "",
-                aktion["paket"], q["pfad"] if q else n["paket_pfad"], t.setze("bn.paket_link", n["paket_link"]), leistungen))
+                aktion["paket"], q["pfad"] if q else n["paket_pfad"], t.setze("bn.paket_link", n["paket_link"]), leistungen, kommt))
     angebote = [paket]
     if tief:
         karte, bloecke = tief_teile(t, slug, n, ctx["tief_paket"], allg, aktion, preiszeile, paket_name)
+        if kommt:
+            i_ = karte.rfind("</article>")
+            karte = karte[:i_] + kommt + karte[i_:] if i_ >= 0 else karte + "\n" + kommt
         angebote = [karte]
     als_karte = set()
     for i, a in enumerate(n["ablaeufe"], 1):

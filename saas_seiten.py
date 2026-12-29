@@ -102,15 +102,15 @@ HILFE = [
       ("Nach einer Kündigung", [
          "Der Export bleibt bis 30 Tage nach dem Ende des Abos möglich. Danach werden die Daten gelöscht."])]),
     ("postfach", "Postfach verbinden", "Hilfe: Postfach verbinden | Meyssens",
-     "Postfach über Microsoft 365 oder per IMAP mit App-Passwort verbinden, Verbindung jederzeit trennen. Anleitung lesen.",
+     "Postfach per IMAP und SMTP mit App-Passwort verbinden, Verbindung jederzeit trennen. Anleitung lesen.",
      "Postfach verbinden",
-     "Pakete wie Anfragen oder der Mail-Assistent brauchen Zugriff auf Ihr Postfach. Sie verbinden es im Konto.",
-     [("Microsoft 365", [
-         "Sie melden sich bei Microsoft an und erlauben den Zugriff. Standard sind Entwürfe: Nachrichten werden als Entwurf "
-         "vorbereitet und nicht gesendet. Senden ohne Freigabe gibt es nur, wenn Sie es ausdrücklich einschalten."]),
-      ("Andere Anbieter: IMAP mit App-Passwort", [
-         "Für Infomaniak, Hostpoint, Bluewin und andere verbinden Sie das Postfach per IMAP und SMTP mit einem App-Passwort, "
-         "das Sie bei Ihrem Anbieter erstellen. Gmail verbinden Sie in der ersten Version ebenfalls so, mit einem App-Passwort."]),
+     "Pakete wie Anfragen oder Offerten nachfassen brauchen Zugriff auf Ihr Postfach. Sie verbinden es im Konto.",
+     [("IMAP mit App-Passwort", [
+         "Für Infomaniak, Hostpoint, Bluewin, Gmail und andere verbinden Sie das Postfach per IMAP und SMTP mit einem "
+         "App-Passwort, das Sie bei Ihrem Anbieter erstellen. Nachrichten werden als Entwurf vorbereitet; gesendet wird "
+         "erst, wenn Sie freigeben."]),
+      ("Kommt als Nächstes", [
+         "Kommt als Nächstes (in Vorbereitung): Postfach über Microsoft 365."]),
       ("Verbindung trennen", [
          "Sie können eine Verbindung jederzeit im Konto trennen. Der Zugang wird sofort gelöscht und, wo der Anbieter es "
          "erlaubt, auch dort widerrufen. Zugangsdaten speichern wir nur verschlüsselt."])]),

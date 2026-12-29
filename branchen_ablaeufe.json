@@ -174,7 +174,7 @@
     "schritte": [
      "Inbetriebnahme oder Service an einer Anlage mit mehr als 3 kg Kältemittel",
      "Eintrag ins Wartungsheft, nächste Dichtheitskontrolle berechnen, Meldefrist überwachen",
-     "Wartungsheft als PDF, Erinnerung mit Terminvorschlag, Entwurf der Meldung"
+     "Wartungsheft als PDF, Erinnerung als Entwurf, Entwurf der Meldung"
     ],
     "satz": "Kontrollen und Meldungen pro Anlage stehen auf einer Liste, das Wartungsheft ist nachgeführt.",
     "beispiel": "Wärmepumpe Musterweg 4, R410A 4.2 kg: nächste Dichtheitskontrolle im Mai 2027.",
@@ -690,12 +690,12 @@
     "titel": "Reifenhotel und Saisonwechsel",
     "schritte": [
      "Eingelagerte Räder mit Lagerplatz und Profiltiefe",
-     "Erinnerung vor der Saison, Online-Termin, Rüstliste je Tag",
+     "Erinnerung vor der Saison, Rüstliste je Tag",
      "Wechseltermine, neue Lagerplätze, Offertentwurf bei wenig Profil"
     ],
     "satz": "Kunden mit eingelagerten Rädern werden vor der Saison erinnert, die Rüstliste für jeden Tag ist bereit.",
     "beispiel": "Lagerplatz R-114, Profil 3 mm, Wechsel am 28.10., Offertentwurf für neue Winterreifen.",
-    "daten": "Ihre Lagerliste oder Ihr Garagenprogramm, Online-Terminbuchung, SMS und E-Mail.",
+    "daten": "Ihre Lagerliste oder Ihr Garagenprogramm und Ihr Postfach.",
     "freigabe": "Den Zustand der Reifen beurteilt Ihr Fachpersonal, Offerten geben Sie frei.",
     "datenschutz": "Erinnerungen zum vereinbarten Service, keine Werbung ohne passende Einwilligung.",
     "id": "reifenhotel",

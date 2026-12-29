@@ -1125,7 +1125,7 @@
       },
       {
         "frage": "Sehen wir, wer den Newsletter erhält?",
-        "antwort": "Vorgesehen ist, dass sich Empfängerinnen und Empfänger über einen Bestätigungslink anmelden und Sie jederzeit sehen, wer den Newsletter erhält. Der Newsletter gehört zu den Abläufen Anfragen sowie Wartung und Service."
+        "antwort": "Vorgesehen ist, dass sich Empfängerinnen und Empfänger über einen Bestätigungslink anmelden und Sie jederzeit sehen, wer den Newsletter erhält. Den Newsletter richten wir individuell auf Anfrage ein."
       },
       {
         "frage": "Was kostet die Automatisierung für ein Treuhandbüro?",
@@ -1530,7 +1530,7 @@
       },
       {
         "titel": "Rüstliste für den Wechseltag",
-        "text": "Vor dem Saisonstart erhalten Kunden mit eingelagerten Rädern eine Erinnerung mit Link zur Terminbuchung. Am Vorabend liegt für jeden Tag eine Liste der Lagerplätze bereit. Ist das Profil knapp, entsteht ein Offertentwurf für neue Reifen."
+        "text": "Vor dem Saisonstart erhalten Kunden mit eingelagerten Rädern eine Erinnerung per E-Mail. Am Vorabend liegt für jeden Tag eine Liste der Lagerplätze bereit. Ist das Profil knapp, entsteht ein Offertentwurf für neue Reifen."
       }
     ],
     "besonderheit": {
@@ -1565,7 +1565,7 @@
       "newsletter"
     ],
     "seo_titel": "Garage: Erinnerung an Service und Reifenwechsel | Meyssens",
-    "seo_beschreibung": "Fällige Kunden werden mit Terminvorschlag erinnert, Sie sehen jede Nachricht vorher und geben sie frei. Paket Wartung und Service ab %(monat)s pro Monat.",
+    "seo_beschreibung": "Fällige Kunden werden per E-Mail erinnert, Sie sehen jede Nachricht vorher und geben sie frei. Paket Wartung und Service ab %(monat)s pro Monat.",
     "h1": "Garage digitalisieren: Werkstattauftrag, MFK und Reifenwechsel",
     "schweiz": "Garagen in der Schweiz bearbeiten Kunden- und Fahrzeugdaten nach dem Datenschutzgesetz (DSG). Halterdaten gibt das ASTRA nicht heraus, deshalb arbeiten die Abläufe nur mit Daten, die Ihre Kunden Ihnen geben. Für Personendaten gelten bei uns zwei Bedingungen: Vertrag zur Auftragsbearbeitung und Datenminimierung."
   },
@@ -1574,9 +1574,9 @@
     "aktualisiert": "2026-12-07",
     "name": "Sanitär und Heizung",
     "fuer": "Sanitär- und Heizungsbetriebe",
-    "kurz": "Wartungskunden rechtzeitig an Heizungs-, Wärmepumpen- und Boilerwartung erinnern, mit Terminvorschlag.",
-    "beschreibung": "Digitale Abläufe für Sanitär- und Heizungsbetriebe: fällige Wartungen erkennen, Kundinnen und Kunden mit Terminvorschlag erinnern, jede Nachricht freigeben.",
-    "intro": "Im Sanitär- und Heizungsbetrieb hängt viel Büroarbeit an der Wartung: Wer ist dieses Jahr fällig, wer wurde schon angerufen, wer hat noch nicht geantwortet? Oft steht das in einer Excel-Liste oder im Kopf. Die Abläufe hier erinnern Ihre Kundschaft rechtzeitig, die Intervalle legen Sie fest.",
+    "kurz": "Wartungskunden rechtzeitig per E-Mail an Heizungs-, Wärmepumpen- und Boilerwartung erinnern.",
+    "beschreibung": "Digitale Abläufe für Sanitär- und Heizungsbetriebe: fällige Wartungen erkennen, Kundinnen und Kunden per E-Mail erinnern, jede Nachricht freigeben.",
+    "intro": "Im Sanitär- und Heizungsbetrieb hängt viel Büroarbeit an der Wartung: Wer ist dieses Jahr fällig, wer wurde schon angerufen, wer hat noch nicht geantwortet? Oft steht das in einer Excel-Liste oder im Kopf. Die Abläufe hier erinnern Ihre Kundschaft rechtzeitig, jede Nachricht geben Sie frei.",
     "probleme": [
       {
         "titel": "Fälligkeiten stehen in einer Liste",
@@ -1593,16 +1593,16 @@
     ],
     "szenarien": [
       {
-        "titel": "Erinnerung mit zwei Terminen",
-        "text": "Bei einer Kundin ist die Wartung der Wärmepumpe fällig. Eine kurze Nachricht mit zwei Terminvorschlägen liegt als Entwurf bereit. Sie geben frei, die Kundin wählt den Dienstag."
+        "titel": "Erinnerung als Entwurf",
+        "text": "Bei einer Kundin ist die Wartung der Wärmepumpe fällig. Eine kurze Erinnerung per E-Mail liegt als Entwurf bereit. Sie geben frei, die Kundin antwortet und Sie vereinbaren den Termin."
       },
       {
         "titel": "Antwort beim richtigen Kunden",
-        "text": "Ein Kunde antwortet per SMS, dass er erst im Frühling Zeit hat. Die Antwort wird ihm zugeordnet, und die nächste Erinnerung verschiebt sich."
+        "text": "Ein Kunde antwortet per E-Mail, dass er erst im Frühling Zeit hat. Die Antwort wird ihm zugeordnet, und es geht keine weitere Erinnerung hinaus."
       },
       {
-        "titel": "Bitte um eine Bewertung",
-        "text": "Nach der Wartung geht an alle Kundinnen und Kunden eine kurze Bitte um eine Bewertung, nie nur an zufriedene. Auch diese Nachricht geben Sie frei."
+        "titel": "Abmelden mit einem Klick",
+        "text": "Jede Erinnerung enthält einen Abmeldelink. Wer keine Nachrichten mehr möchte, erhält keine Erinnerungen mehr."
       }
     ],
     "besonderheit": {
@@ -1616,11 +1616,11 @@
       },
       {
         "frage": "Welche Daten brauchen Sie?",
-        "antwort": "Kunde, Kontakt, Anlage und das Datum der letzten Wartung, zum Beispiel als Excel- oder CSV-Liste aus Ihrem Programm. Die Intervalle pro Anlage legen Sie fest."
+        "antwort": "Kunde, Kontakt, Anlage und wann die Wartung fällig ist, zum Beispiel als Excel- oder CSV-Liste aus Ihrem Programm."
       },
       {
         "frage": "Wer bekommt eine Erinnerung?",
-        "antwort": "Kundinnen und Kunden mit Wartungsvertrag oder regelmässiger Wartung bei Ihnen. Frühere Kunden nur, wenn Sie bestätigen, dass sie beim Kauf auf die Möglichkeit hingewiesen wurden, Werbung abzulehnen. Wer keine Nachrichten möchte, wird sofort ausgetragen."
+        "antwort": "Kundinnen und Kunden mit Wartungsvertrag oder regelmässiger Wartung bei Ihnen. Wer keine Nachrichten möchte, meldet sich über den Link ab."
       },
       {
         "frage": "Muss ich ein neues Programm einführen?",
@@ -1636,7 +1636,7 @@
       "website-chatbot"
     ],
     "seo_titel": "Sanitär und Heizung: Wartungskunden erinnern | Meyssens",
-    "seo_beschreibung": "Fällige Wartungskunden erhalten eine Nachricht mit zwei Terminvorschlägen, Sie geben jede frei. Wartung und Service ab %(monat)s pro Monat. Jetzt anfragen.",
+    "seo_beschreibung": "Fällige Wartungskunden erhalten eine Erinnerung per E-Mail, Sie geben jede frei. Wartung und Service ab %(monat)s pro Monat. Jetzt anfragen.",
     "h1": "Sanitär und Heizung: Wartung rechtzeitig erinnern",
     "kurzantwort": "Für Sanitär- und Heizungsbetriebe passt das Paket Wartung und Service: Es erkennt in Ihrer Kunden- oder Anlagenliste, welche Heizung, Wärmepumpe oder welcher Boiler zur Wartung fällig ist, und bereitet eine kurze Erinnerung mit Terminvorschlag vor. Sie prüfen jede Nachricht und geben sie frei. Monatlich kündbar, ohne Einrichtungsgebühr.",
     "schweiz": "Werbung per E-Mail oder SMS ohne Einwilligung ist nach Art. 3 Abs. 1 lit. o UWG nur an eigene Kundinnen und Kunden zulässig, die beim Kauf auf die Möglichkeit hingewiesen wurden, sie abzulehnen; jede Nachricht braucht einen korrekten Absender und eine einfache Abmeldung. Deshalb schreiben wir frühere Kunden nur an, wenn Sie das bestätigen, und jede Nachricht enthält einen Abmeldelink.",
@@ -1932,7 +1932,7 @@
       "website-chatbot"
     ],
     "seo_titel": "Reinigung und Hauswartung: Rechnungen bezahlt | Meyssens",
-    "seo_beschreibung": "Offene Rechnungen erhalten eine freundliche Erinnerung als Entwurf, Sie geben sie frei; bezahlte werden nicht gemahnt. Paket Mahnwesen ab %(monat)s pro Monat.",
+    "seo_beschreibung": "Offene Rechnungen erhalten eine freundliche Erinnerung als Entwurf, Sie geben frei; bezahlte werden nicht gemahnt. Paket Mahnwesen ab %(monat)s pro Monat.",
     "h1": "Reinigung und Hauswartung digitalisieren: Arbeitszeit nach GAV",
     "schweiz": "Arbeitszeiten sind Personendaten von Mitarbeitenden nach dem Datenschutzgesetz (DSG). Für Personendaten gelten bei uns zwei Bedingungen: Vertrag zur Auftragsbearbeitung und Datenminimierung."
   },

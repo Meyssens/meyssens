@@ -80,6 +80,7 @@ STUFEN = {
 PREIS_ANGEBOT = "Preis nach Aufwand, Richtwert auf Anfrage per Mail."
 ANGEBOT_GEPRUEFT = "2026-12-07"
 PRODUKT_KATALOG = {"mail-assistent": "mailassistent", "website-chatbot": "chatbot"}
+# E-243 offen: Newsletter läuft im Kern noch nicht (Block 3); test_seiten.py verlangt diesen Satz (Entscheid zus)
 PRODUKT_TEIL_VON = {"newsletter": "Der Newsletter ist kein eigenes Paket: Er ist Teil der Pakete Anfragen und Wartung und Service."}
 
 
@@ -338,10 +339,10 @@ KURZ_MEHRSPRACHIG = {
                   "fr": ["Communes dès %(g1)s par an", "Entreprises dès %(monat)s par mois"],
                   "it": ["Comuni da %(g1)s all'anno", "Aziende da %(monat)s al mese"],
                   "en": ["Municipalities from %(g1)s per year", "Businesses from %(monat)s per month"]},
-        "text": {"de": "Meyssens bietet Gemeinden eine Plattform für digitale Bürgerbeteiligung im Jahresabo nach Einwohnerzahl und Unternehmen Pakete im Monatsabo, die wiederkehrende Büroarbeit als Entwurf vorbereiten, etwa Mahnwesen, Anfragen, Wartung und Service oder den Mail-Assistenten (bald verfügbar). Was den Betrieb verlässt, geben Sie frei.",
-                 "fr": "Meyssens propose aux communes une plateforme de participation citoyenne numérique en abonnement annuel selon le nombre d'habitants, et aux entreprises des forfaits en abonnement mensuel qui préparent le travail de bureau répétitif sous forme de brouillons, par exemple les rappels de paiement, les demandes, l'entretien et le service ou l'assistant e-mail (bientôt disponible). Ce qui quitte l'entreprise, c'est vous qui le validez.",
-                 "it": "Meyssens offre ai comuni una piattaforma di partecipazione digitale in abbonamento annuale secondo il numero di abitanti e alle aziende pacchetti in abbonamento mensile che preparano come bozza il lavoro d'ufficio ricorrente, per esempio solleciti, richieste, manutenzione e assistenza o l'assistente e-mail (presto disponibile). Ciò che lascia l'azienda lo approva Lei.",
-                 "en": "Meyssens offers municipalities a digital citizen participation platform on an annual subscription by population, and businesses packages on a monthly subscription that prepare recurring office work as drafts, such as payment reminders, enquiries, maintenance and service or the e-mail assistant (coming soon). Whatever leaves your business, you approve."},
+        "text": {"de": "Meyssens bietet Gemeinden eine Plattform für digitale Bürgerbeteiligung im Jahresabo nach Einwohnerzahl und Unternehmen Pakete im Monatsabo, die wiederkehrende Büroarbeit als Entwurf vorbereiten, etwa Mahnwesen, Anfragen sowie Wartung und Service. Was den Betrieb verlässt, geben Sie frei.",
+                 "fr": "Meyssens propose aux communes une plateforme de participation citoyenne numérique en abonnement annuel selon le nombre d'habitants, et aux entreprises des forfaits en abonnement mensuel qui préparent le travail de bureau répétitif sous forme de brouillons, par exemple les rappels de paiement, les demandes ainsi que l'entretien et le service. Ce qui quitte l'entreprise, c'est vous qui le validez.",
+                 "it": "Meyssens offre ai comuni una piattaforma di partecipazione digitale in abbonamento annuale secondo il numero di abitanti e alle aziende pacchetti in abbonamento mensile che preparano come bozza il lavoro d'ufficio ricorrente, per esempio solleciti, richieste e manutenzione e assistenza. Ciò che lascia l'azienda lo approva Lei.",
+                 "en": "Meyssens offers municipalities a digital citizen participation platform on an annual subscription by population, and businesses packages on a monthly subscription that prepare recurring office work as drafts, such as payment reminders, enquiries, and maintenance and service. Whatever leaves your business, you approve."},
         "preis": {"de": "Gemeinden ab %(g1)s pro Jahr nach Einwohnerzahl, kündbar auf Ende des laufenden Abrechnungsjahres; Unternehmen ab %(monat)s pro Monat je Paket, monatlich kündbar. Ohne Einrichtungsgebühr.",
                   "fr": "Communes dès %(g1)s par an selon le nombre d'habitants, résiliable pour la fin de l'année de facturation en cours ; entreprises dès %(monat)s par mois et par forfait, résiliable chaque mois. Sans frais de mise en place.",
                   "it": "Comuni da %(g1)s all'anno secondo il numero di abitanti, disdicibile alla fine dell'anno di fatturazione in corso; aziende da %(monat)s al mese per pacchetto, disdicibile ogni mese. Senza costi di configurazione.",
@@ -1279,7 +1280,7 @@ def produkt_ansicht(ansichten, p):
 BAUSTEIN_FELDER = ("branche", "mensch", "aufwand", "daten", "quellen", "geprueft")
 AUFWAND = ("klein", "klein bis mittel", "mittel", "mittel bis gross", "gross")
 REGEL = ("Sie geben frei.",
-         "Jeder Ablauf bereitet vor: Entwürfe, Listen und Hinweise. Was Ihren Betrieb verlässt, geben Sie frei. Automatischen Versand gibt es nur, wenn Sie ihn ausdrücklich einschalten.")
+         "Jeder Ablauf bereitet vor: Entwürfe, Listen und Hinweise. Was Ihren Betrieb verlässt, geben Sie frei.")
 # Kein Serverstandort (Entscheid nach dem Umzug, SaaS-Branch 07.12.2026)
 BEDINGUNGEN = ("Vertrag zur Auftragsbearbeitung, bevor echte Daten verarbeitet werden",
                "Datenminimierung: nur die Angaben, die der Ablauf wirklich braucht")
@@ -3134,7 +3135,9 @@ def paket_inhalt(p):
             '  <div class="pk-buehne r">\n%s  </div>\n  <div class="feat-grid vier r">\n%s\n  </div>\n</section>\n' % (paket_ablauf(p), schritte) +
             kopf_mitte("leistungen", "Im Paket" if p.get("katalog") else "Umfang", "Was dazugehört") +
             '  <div class="feat-grid vier r">\n%s\n  </div>\n%s</section>\n' % ("\n".join(karte("", t, x) for t, x in p["leistungen"]),
-                '  <p class="u-hinweis r">Passt für: %s.</p>\n' % html.escape(p["fuer"]) if p.get("fuer") else "") +
+                ('  <p class="u-hinweis r">Passt für: %s.</p>\n' % html.escape(p["fuer"]) if p.get("fuer") else "") +
+                # E-243: Was noch fehlt, einmal pro Seite nach der Leistungsliste, nie im Fliesstext
+                ('  <p class="kommt-naechstes r">Kommt als Nächstes (in Vorbereitung): %s</p>\n' % html.escape(p["kommt"]) if p.get("kommt") else "")) +
             (paket_beispielrechnung(p) if p.get("beispiel") else "") +
             kopf_mitte("preis", "Preis", "Monatspreis und Start", klasse="flaeche") +
             '  <div class="pk-preis-raster r">\n%s    <div class="pk-weg">\n%s    </div>\n  </div>\n</section>\n'
@@ -3490,7 +3493,7 @@ def llms_txt(branchen, artikel, loesungen=()):
     gemeinde = gemeinde_staffeln_text("de") + ". Nur Jahresrechnung, kündbar auf Ende des laufenden Abrechnungsjahres."
     teile = ["# Meyssens", "",
              "> Digitale Lösungen aus der Schweiz: eine Plattform für Bürgerbeteiligung für Gemeinden und Büroautomatisierung "
-             "für KMU (Was Ihren Betrieb verlässt, geben Sie frei. Automatischen Versand gibt es nur, wenn Sie ihn ausdrücklich einschalten.) "
+             "für KMU (Was Ihren Betrieb verlässt, geben Sie frei.) "
              "Sprachen der Website: Deutsch (Schweiz); Startseite, Seite für Gemeinden und Branchenseiten auch Französisch, Italienisch und Englisch.", "",
              "Anschrift: Meyssens, Lionel Nickelsen, Turnhallenstrasse 13, 4460 Gelterkinden, Schweiz.",
              "Kontakt: " + KONTAKT_MAIL + " (Anfragen, Support, Rechnungen).", "",
@@ -3879,7 +3882,7 @@ def main():
             "produkte": "\n".join(angebot(nach_slug[s], ansichten) for s in b["produkte"]),
             "sprung_auto": '<a href="#automatisierung">Automatisierungen</a>' if b.get("automatisierungen") else "",
             "bausteine_abschnitt": automatisierungen(b, nach_slug, nach_ratgeber, formular_ziel, einwilligung) if b.get("automatisierungen") else ('<section id="bausteine">\n  <div class="r">\n    <span class="s-label">Automatisierung</span>\n'
-                                    '    <h2>Pakete für %s</h2>\n    <p class="s-lead">%s Was Ihren Betrieb verlässt, geben Sie frei. Automatischen Versand gibt es nur, wenn Sie ihn ausdrücklich einschalten.</p>\n  </div>\n  <div class="angebot-raster">\n%s\n  </div>\n'
+                                    '    <h2>Pakete für %s</h2>\n    <p class="s-lead">%s Was Ihren Betrieb verlässt, geben Sie frei.</p>\n  </div>\n  <div class="angebot-raster">\n%s\n  </div>\n'
                                     '</section>\n' % (html.escape(b["name"]), html.escape(b.get("bausteine_intro", "")),
                                                      "\n".join(angebot(nach_slug[x]) for x in b["bausteine"]))
                                     if b.get("bausteine") else ""),
@@ -4221,7 +4224,7 @@ def main():
          abschnitt_html("alle", "Branchen", "Alle Branchen", branchen_liste(branchen, artikel_branchen, nach_slug)) + "\n" +
          '<section id="bausteine" class="dunkel">\n  <div class="kopf-mitte r">\n    <span class="s-label">Abläufe und Ratgeber</span>\n'
          '    <h2>Abläufe und Ratgeber nach Branche</h2>\n    <p class="s-lead">Alle Ablaufseiten und die passenden Ratgeber auf '
-         'einen Blick. Was Ihren Betrieb verlässt, geben Sie frei. Automatischen Versand gibt es nur, wenn Sie ihn ausdrücklich einschalten.</p>\n  </div>\n'
+         'einen Blick. Was Ihren Betrieb verlässt, geben Sie frei.</p>\n  </div>\n'
          '  <div class="auto-gruppen">\n%s\n  </div>\n</section>\n' % bausteine_gruppen(mit_ratgeber=True)),
         ((START, STUFE_RATGEBER), "Ratgeber für Schweizer KMU: nDSG, Offerten | Meyssens",
          "Ratgeber mit Quellen und Prüfdatum: nDSG, Aufbewahrungsfristen, Mängelrüge 2026, Patientenformulare, "
@@ -4268,7 +4271,7 @@ def main():
             '  <div class="artikel-text r">\n    <ul>\n'
             '      <li><strong>Persönlich:</strong> Sie erreichen uns direkt, ohne Ticketsystem.</li>\n'
             '      <li><strong>Sie geben frei:</strong> Unsere Pakete bereiten vor. Was Ihren Betrieb verlässt, geben Sie '
-            'frei. Automatischen Versand gibt es nur, wenn Sie ihn ausdrücklich einschalten.</li>\n'
+            'frei.</li>\n'
             '      <li><strong>Erst ansehen, dann entscheiden:</strong> Wo es eine Demo oder ein Beispiel gibt, zeigen wir es '
             'auf der Seite. Die Monatspreise der Pakete stehen auf der Preisseite.</li>\n'
             '      <li><strong>Ehrliche Angaben:</strong> Jede Produktseite nennt den Status. Angaben zum Aufwand sind als '
