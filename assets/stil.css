@@ -1618,6 +1618,9 @@ html:not(.js) [data-abstimmen],html:not(.js) [data-markieren]{display:none}
 .pz-enthalten{font-size:.88rem;color:var(--ink3)}
 .pz-bald{background:#f4f6f9;border-style:dashed}
 .pz-bald .s-label{color:var(--ink2)}
+.pz-hervor{border:2px solid var(--blue)}
+.pz-einzeln{margin-top:1.25rem}
+.pz-spaeter-titel{max-width:1200px;margin:2rem auto .75rem;font-size:1.1rem}
 .pz-bedingungen{max-width:1200px;margin:1.5rem auto 0;background:var(--surface);border-radius:20px;padding:clamp(1.1rem,2.5vw,1.6rem)}
 .pz-bedingungen h3{margin:0 0 .6rem;font-size:1.1rem}
 .pz-bedingungen ul{margin:0 0 1rem;padding-left:1.2rem;display:grid;gap:.4rem;color:var(--ink2);line-height:1.55}
@@ -1881,3 +1884,20 @@ html:not(.js) [data-abstimmen],html:not(.js) [data-markieren]{display:none}
 
 /* Knöpfe direkt unter der Überschrift (/preise/, /unternehmen/, /branchen/, Lionel 12.12.2026) */
 .page-hero h1 + .held-knoepfe{margin-top:1.75rem;margin-bottom:1.75rem}
+/* Startseite: Büro-Paket (Lionel 28.12.2026, Katalog .6) */
+.bp{max-width:1180px;margin:clamp(2rem,5vw,3.5rem) auto 0;padding:clamp(1.25rem,3vw,2rem);background:var(--grau);border-radius:24px;scroll-margin-top:96px}
+.bp-kopf{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:.5rem 2rem;align-items:end}
+.bp h2{font-family:'Inter Titel','Inter Titel Ersatz',sans-serif;font-size:clamp(1.75rem,3.4vw,2.6rem);font-weight:800;letter-spacing:-.03em;line-height:1.05;color:var(--ink);margin:0}
+.bp-kopf p{margin:0;color:var(--ink2);line-height:1.6}
+.bp-liste{list-style:none;margin:1.5rem 0 0;padding:0}
+.bp-z{display:grid;grid-template-columns:minmax(0,13rem) minmax(0,1fr) auto;gap:.25rem 1.5rem;align-items:baseline;padding:1rem 0;border-top:1px solid var(--rand)}
+.bp-name{font-size:1.1rem;color:var(--ink)}.bp-inhalt{color:var(--ink2)}
+.bp-preis{white-space:nowrap;color:var(--ink2)}.bp-preis b{font-size:1.35rem;color:var(--ink);letter-spacing:-.01em}
+.bp-einr{margin:.75rem 0 0;padding-top:1rem;border-top:1px solid var(--rand);color:var(--ink)}
+.bp-knopf{display:flex;flex-wrap:wrap;gap:1rem 1.5rem;align-items:center;margin:1.25rem 0 0}
+@media(max-width:760px){.bp-kopf{grid-template-columns:minmax(0,1fr)}.bp-z{grid-template-columns:minmax(0,1fr) auto}.bp-inhalt{grid-column:1/-1;grid-row:2}}
+/* Konfigurator: Paketvorschlag (Katalog .6) */
+.paket-vorschlag{margin:1rem 0;padding:1rem 1.1rem;border:1px solid var(--rand);border-radius:12px;background:#fff}
+.paket-vorschlag p{margin:0 0 .75rem}
+/* E-243: Zeile «Kommt als Nächstes (in Vorbereitung)», gedämpft, ohne Blaufläche */
+.kommt-naechstes{max-width:1180px;margin:1rem auto 0;text-align:center;font-size:.9rem;color:var(--ink2);line-height:1.5}
