@@ -59,10 +59,10 @@
   "en": "Enquiries are answered quickly, and no prescription runs out unnoticed."
  },
  "nutzen": {
-  "de": "Für jede Terminanfrage liegt ein Antwortentwurf mit freiem Termin bereit, und offene Kostengutsprachen werden als Entwurf nachgefasst. Was die Praxis verlässt, geben Sie frei.",
-  "fr": "Pour chaque demande de rendez-vous, un projet de réponse avec un créneau libre est prêt, et les garanties de prise en charge en attente sont relancées sous forme de brouillon. Vous validez ce qui quitte le cabinet.",
-  "it": "Per ogni richiesta di appuntamento è pronta una bozza di risposta con un orario libero, e le garanzie dei costi ancora aperte vengono sollecitate come bozza. Ciò che esce dallo studio lo approva Lei.",
-  "en": "Every appointment request gets a draft reply with a free slot, and open cost approvals are followed up as drafts. You approve whatever leaves the practice."
+  "de": "Für jede Terminanfrage liegt ein Antwortentwurf bereit, in den Sie den freien Termin einsetzen, und offene Kostengutsprachen werden als Entwurf nachgefasst. Was die Praxis verlässt, geben Sie frei.",
+  "fr": "Pour chaque demande de rendez-vous, un projet de réponse est prêt, où vous mettez le créneau libre, et les garanties de prise en charge en suspens sont relancées en brouillon. Vous validez ce qui quitte le cabinet.",
+  "it": "Per ogni richiesta di appuntamento è pronta una bozza di risposta in cui inserisce l'orario libero, e le garanzie di pagamento aperte vengono sollecitate come bozza. Ciò che lascia lo studio lo approva Lei.",
+  "en": "For every appointment request a draft reply is ready for you to add the free slot, and open cost approvals are followed up as drafts. You approve whatever leaves the practice."
  },
  "fluss": {
   "aria": {
@@ -139,10 +139,10 @@
     "en": "Fewer calls at reception"
    },
    "text": {
-    "de": "Terminanfragen aus Formular und E-Mail kommen an einem Ort an. Für jede liegt ein Antwortentwurf mit freiem Termin bereit, Sie geben ihn frei.",
-    "fr": "Les demandes de rendez-vous du formulaire et des e-mails arrivent au même endroit. Pour chacune, un projet de réponse avec un créneau libre est prêt ; vous le validez.",
-    "it": "Le richieste di appuntamento dal modulo e dalle e-mail arrivano in un unico posto. Per ognuna è pronta una bozza di risposta con un orario libero, che Lei approva.",
-    "en": "Appointment requests from the form and e-mail arrive in one place. Each gets a draft reply with a free slot, which you approve."
+    "de": "Terminanfragen aus Ihrem Postfach kommen an einem Ort an. Für jede liegt ein Antwortentwurf bereit, Sie setzen den Termin ein und geben frei.",
+    "fr": "Les demandes de rendez-vous de votre boîte mail arrivent au même endroit. Pour chacune, un projet de réponse est prêt, vous y mettez le rendez-vous et le validez.",
+    "it": "Le richieste di appuntamento dalla sua casella e-mail arrivano in un unico posto. Per ognuna è pronta una bozza di risposta, Lei inserisce l'appuntamento e la approva.",
+    "en": "Appointment requests from your inbox arrive in one place. A draft reply is ready for each one; you add the slot and approve it."
    }
   },
   {
@@ -198,16 +198,16 @@
    },
    "schritte": [
     {
-     "de": "Terminwünsche aus Formular und Postfach an einem Ort",
-     "fr": "Souhaits de rendez-vous du formulaire et de la boîte mail au même endroit",
-     "it": "Richieste di appuntamento dal modulo e dalla casella e-mail in un posto",
-     "en": "Appointment requests from the form and inbox in one place"
+     "de": "Terminwünsche aus Ihrem Postfach an einem Ort",
+     "fr": "Souhaits de rendez-vous de votre boîte mail au même endroit",
+     "it": "Richieste di appuntamento dalla sua casella e-mail in un posto",
+     "en": "Appointment requests from your inbox in one place"
     },
     {
-     "de": "Antwortentwurf mit freiem Termin aus Ihrem Kalender",
-     "fr": "Projet de réponse avec un créneau libre de votre agenda",
-     "it": "Bozza di risposta con un orario libero dalla sua agenda",
-     "en": "Draft reply with a free slot from your calendar"
+     "de": "Antwortentwurf, den freien Termin setzen Sie ein",
+     "fr": "Projet de réponse, vous y mettez le créneau libre",
+     "it": "Bozza di risposta, l'orario libero lo inserisce Lei",
+     "en": "Draft reply, you add the free slot"
     },
     {
      "de": "Das Praxisteam prüft den Termin und gibt die Antwort frei",
@@ -216,17 +216,17 @@
      "en": "The practice team checks the slot and approves the reply"
     },
     {
-     "de": "Termin gebucht (in Vorbereitung); ohne Rückmeldung liegt ein Nachfass-Entwurf bereit",
-     "fr": "Rendez-vous réservé (en préparation) ; sans retour, une relance est prête en brouillon",
-     "it": "Appuntamento prenotato (in preparazione); senza risposta è pronta una bozza di sollecito",
-     "en": "Appointment booked (in preparation); if no reply comes, a follow-up draft is ready"
+     "de": "Termin vereinbart; ohne Rückmeldung liegt ein Nachfass-Entwurf bereit",
+     "fr": "Rendez-vous convenu ; sans retour, une relance est prête en brouillon",
+     "it": "Appuntamento fissato; senza risposta è pronta una bozza di sollecito",
+     "en": "Appointment agreed; if no reply comes, a follow-up draft is ready"
     }
    ],
    "beispiel": {
-    "de": "Herr Beispiel fragt nach einem Termin vor der Arbeit: Vorschlag Dienstag, 07.15 Uhr, vom Praxisteam freigegeben und gebucht (in Vorbereitung).",
-    "fr": "M. Exemple demande un rendez-vous avant le travail : proposition mardi à 7 h 15, validée par l'équipe du cabinet et réservée (en préparation).",
-    "it": "Il signor Esempio chiede un appuntamento prima del lavoro: proposta martedì alle 7.15, approvata dal team dello studio e prenotata (in preparazione).",
-    "en": "Mr Example asks for a slot before work: Tuesday at 7.15 suggested, approved by the practice team and booked (in preparation)."
+    "de": "Herr Beispiel fragt nach einem Termin vor der Arbeit: Vorschlag Dienstag, 07.15 Uhr, vom Praxisteam eingesetzt und freigegeben.",
+    "fr": "M. Exemple demande un rendez-vous avant le travail : proposition mardi à 7 h 15, insérée et validée par l'équipe du cabinet.",
+    "it": "Il signor Esempio chiede un appuntamento prima del lavoro: proposta martedì alle 7.15, inserita e approvata dal team dello studio.",
+    "en": "Mr Example asks for a slot before work: Tuesday at 7.15 suggested, added and approved by the practice team."
    }
   },
   {
@@ -324,10 +324,10 @@
     "en": "Collect enquiries"
    },
    "text": {
-    "de": "Terminanfragen aus Formular und Postfach an einem Ort.",
-    "fr": "Demandes de rendez-vous du formulaire et de la boîte mail au même endroit.",
-    "it": "Richieste di appuntamento dal modulo e dalla casella e-mail in un unico posto.",
-    "en": "Appointment requests from the form and inbox in one place."
+    "de": "Terminanfragen aus Ihrem Postfach an einem Ort.",
+    "fr": "Demandes de rendez-vous de votre boîte mail au même endroit.",
+    "it": "Richieste di appuntamento dalla sua casella e-mail in un unico posto.",
+    "en": "Appointment requests from your inbox in one place."
    }
   },
   {
@@ -361,18 +361,24 @@
   {
    "titel": {
     "de": "Terminbuchung (in Vorbereitung)",
-    "fr": "Réservation",
-    "it": "Prenotazione",
+    "fr": "Prise de rendez-vous (en préparation)",
+    "it": "Prenotazione (in preparazione)",
     "en": "Booking (in preparation)"
    },
    "text": {
-    "de": "Patientinnen und Patienten buchen selbst einen freien Termin aus Ihrem Kalender (in Vorbereitung).",
-    "fr": "Les patients réservent eux-mêmes un créneau libre dans votre agenda (en préparation).",
-    "it": "I pazienti prenotano da soli un orario libero dalla sua agenda (in preparazione).",
-    "en": "Patients book a free slot from your calendar themselves (in preparation)."
+    "de": "Patientinnen und Patienten buchen selbst einen freien Termin aus Ihrem Kalender.",
+    "fr": "Les patients réservent eux-mêmes un créneau libre dans votre agenda.",
+    "it": "I pazienti prenotano da soli un orario libero dalla sua agenda.",
+    "en": "Patients book a free slot from your calendar themselves."
    }
   }
  ],
+ "kommt": {
+  "de": "Anfragen direkt aus dem Kontaktformular Ihrer Website.",
+  "fr": "Demandes reçues directement du formulaire de contact de votre site.",
+  "it": "Richieste direttamente dal modulo di contatto del suo sito.",
+  "en": "Enquiries straight from the contact form on your website."
+ },
  "paket_titel": {
   "de": "Das Paket für Ihre Physiotherapiepraxis",
   "fr": "Le forfait pour votre cabinet de physiothérapie",

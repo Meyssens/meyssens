@@ -2,7 +2,7 @@
  "aufbau": 2,
  "paket": "wartung",
  "argument": {
-  "de": "als Ergänzung, wenn Ihr Programm nicht selbst erinnert: Fällige Kundinnen und Kunden erhalten eine kurze Erinnerung mit Terminvorschlag, jede als Entwurf zur Freigabe"
+  "de": "als Ergänzung, wenn Ihr Programm nicht selbst erinnert: Fällige Kundinnen und Kunden erhalten eine kurze Erinnerung per E-Mail, jede als Entwurf zur Freigabe"
  },
  "rechner": {
   "stunden_monat": 5,
@@ -62,17 +62,17 @@
   "en": "Your maintenance customers are reminded in good time, without you keeping a list."
  },
  "nutzen": {
-  "de": "Wer fällig ist, erhält eine kurze Nachricht mit zwei Terminvorschlägen. Sie sehen jede Nachricht vorher und geben sie frei.",
-  "fr": "Les clients concernés reçoivent un court message avec deux propositions de rendez-vous. Vous voyez chaque message avant l'envoi et le validez.",
-  "it": "Chi è in scadenza riceve un breve messaggio con due proposte di appuntamento. Lei vede ogni messaggio prima e lo approva.",
-  "en": "Customers who are due get a short message with two suggested appointments. You see every message beforehand and approve it."
+  "de": "Wer fällig ist, erhält eine kurze Erinnerung per E-Mail. Sie sehen jede Nachricht vorher und geben sie frei.",
+  "fr": "Les clients concernés reçoivent un court rappel par e-mail. Vous voyez chaque message avant l'envoi et le validez.",
+  "it": "Chi è in scadenza riceve un breve promemoria via e-mail. Lei vede ogni messaggio prima e lo approva.",
+  "en": "Customers who are due get a short e-mail reminder. You see every message beforehand and approve it."
  },
  "fluss": {
   "aria": {
-   "de": "Beispiel mit erfundenen Daten: Bei der Muster AG ist die Wartung der Wärmepumpe fällig, eine Erinnerung mit zwei Terminvorschlägen wird vorbereitet, Sie prüfen den Entwurf, und der Termin am Dienstag, 08.00 Uhr, ist bestätigt.",
-   "fr": "Exemple avec des données fictives : l'entretien de la pompe à chaleur de Muster SA est à faire, un rappel avec deux propositions de rendez-vous est préparé, vous relisez le brouillon, et le rendez-vous de mardi à 8 h 00 est confirmé.",
-   "it": "Esempio con dati inventati: per la Muster SA è in scadenza la manutenzione della pompa di calore, viene preparato un promemoria con due proposte di appuntamento, Lei controlla la bozza e l'appuntamento di martedì alle 8.00 è confermato.",
-   "en": "Example with made-up data: the heat pump at Muster Ltd is due for maintenance, a reminder with two suggested slots is prepared, you check the draft, and the appointment on Tuesday at 8.00 is confirmed."
+   "de": "Beispiel mit erfundenen Daten: Bei der Muster AG ist die Wartung der Wärmepumpe laut Ihrer Liste fällig, eine Erinnerung wird vorbereitet, Sie prüfen den Entwurf, und der Termin am Dienstag, 08.00 Uhr, ist bestätigt.",
+   "fr": "Exemple avec des données fictives : selon votre liste, l'entretien de la pompe à chaleur de Muster SA est à faire, un rappel est préparé, vous relisez le brouillon, et le rendez-vous de mardi à 8 h 00 est confirmé.",
+   "it": "Esempio con dati inventati: secondo la sua lista per la Muster SA è in scadenza la manutenzione della pompa di calore, viene preparato un promemoria, Lei controlla la bozza e l'appuntamento di martedì alle 8.00 è confermato.",
+   "en": "Example with made-up data: according to your list the heat pump at Muster Ltd is due for maintenance, a reminder is prepared, you check the draft, and the appointment on Tuesday at 8.00 is confirmed."
   },
   "schritte": [
    {
@@ -83,10 +83,10 @@
      "en": "Maintenance due"
     },
     "text": {
-     "de": "Muster AG, Wärmepumpe: letzte Wartung Oktober 2025",
-     "fr": "Muster SA, pompe à chaleur : dernier entretien en octobre 2025",
-     "it": "Muster SA, pompa di calore: ultima manutenzione ottobre 2025",
-     "en": "Muster Ltd, heat pump: last serviced October 2025"
+     "de": "Muster AG, Wärmepumpe: Wartung laut Liste fällig",
+     "fr": "Muster SA, pompe à chaleur : entretien dû selon la liste",
+     "it": "Muster SA, pompa di calore: manutenzione in scadenza secondo la lista",
+     "en": "Muster Ltd, heat pump: service due per your list"
     }
    },
    {
@@ -97,10 +97,10 @@
      "en": "Reminder prepared"
     },
     "text": {
-     "de": "«Passt Dienstag, 08.00 Uhr, oder Donnerstag, 13.00 Uhr?»",
-     "fr": "« Mardi à 8 h 00 ou jeudi à 13 h 00, cela vous convient ? »",
-     "it": "«Le va bene martedì alle 8.00 o giovedì alle 13.00?»",
-     "en": "“Does Tuesday at 8.00 or Thursday at 13.00 suit you?”"
+     "de": "«Ihre Wärmepumpe ist fällig. Wann passt es Ihnen?»",
+     "fr": "« Votre pompe à chaleur doit être entretenue. Quand cela vous convient-il ? »",
+     "it": "«La sua pompa di calore è in scadenza. Quando le va bene?»",
+     "en": "“Your heat pump is due. When suits you?”"
     }
    },
    {
@@ -142,10 +142,10 @@
     "en": "No more list to keep"
    },
    "text": {
-    "de": "Wer fällig ist, ergibt sich aus Ihrer Kunden- oder Anlagenliste und den Intervallen, die Sie festlegen. Niemand muss mehr nachsehen.",
-    "fr": "Qui est concerné ressort de votre liste de clients ou d'installations et des intervalles que vous fixez. Personne ne doit plus vérifier.",
-    "it": "Chi è in scadenza risulta dalla sua lista di clienti o impianti e dagli intervalli che Lei stabilisce. Nessuno deve più controllare.",
-    "en": "Who is due comes from your customer or system list and the intervals you set. Nobody has to look it up any more."
+    "de": "Wer fällig ist, ergibt sich aus Ihrer Kunden- oder Anlagenliste. Niemand muss mehr nachsehen.",
+    "fr": "Qui est concerné ressort de votre liste de clients ou d'installations. Personne ne doit plus vérifier.",
+    "it": "Chi è in scadenza risulta dalla sua lista di clienti o impianti. Nessuno deve più controllare.",
+    "en": "Who is due comes from your customer or system list. Nobody has to check any more."
    }
   },
   {
@@ -156,10 +156,10 @@
     "en": "Fewer phone calls"
    },
    "text": {
-    "de": "Statt jeden Kunden anzurufen, erhalten alle Fälligen eine kurze Nachricht per SMS oder E-Mail. Antworten werden dem richtigen Kunden zugeordnet.",
-    "fr": "Au lieu d'appeler chaque client, tous ceux qui sont concernés reçoivent un court message par SMS ou e-mail. Les réponses sont attribuées au bon client.",
-    "it": "Invece di chiamare ogni cliente, tutti quelli in scadenza ricevono un breve messaggio via SMS o e-mail. Le risposte vengono assegnate al cliente giusto.",
-    "en": "Instead of calling each customer, everyone who is due gets a short text or e-mail. Replies are matched to the right customer."
+    "de": "Statt jeden Kunden anzurufen, erhalten alle Fälligen eine kurze Erinnerung per E-Mail. Antworten werden dem richtigen Kunden zugeordnet.",
+    "fr": "Au lieu d'appeler chaque client, tous ceux qui sont concernés reçoivent un court rappel par e-mail. Les réponses sont attribuées au bon client.",
+    "it": "Invece di chiamare ogni cliente, tutti quelli in scadenza ricevono un breve promemoria via e-mail. Le risposte vengono assegnate al cliente giusto.",
+    "en": "Instead of calling each customer, everyone who is due gets a short e-mail reminder. Replies are matched to the right customer."
    }
   },
   {
@@ -182,10 +182,10 @@
    "id": "wartungserinnerung",
    "paket": true,
    "titel": {
-    "de": "Wartung fällig: Erinnerung mit zwei Terminen",
-    "fr": "Entretien à faire : rappel avec deux rendez-vous",
-    "it": "Manutenzione in scadenza: promemoria con due appuntamenti",
-    "en": "Maintenance due: reminder with two slots"
+    "de": "Wartung fällig: Erinnerung als Entwurf",
+    "fr": "Entretien dû : rappel en brouillon",
+    "it": "Manutenzione in scadenza: promemoria come bozza",
+    "en": "Service due: reminder as a draft"
    },
    "schritte": [
     {
@@ -195,10 +195,10 @@
      "en": "Systems that are due, from your customer or system list"
     },
     {
-     "de": "Erinnerung mit zwei Terminvorschlägen, als Entwurf",
-     "fr": "Rappel avec deux propositions de rendez-vous, sous forme de brouillon",
-     "it": "Promemoria con due proposte di appuntamento, come bozza",
-     "en": "Reminder with two suggested slots, as a draft"
+     "de": "Erinnerung per E-Mail, als Entwurf",
+     "fr": "Rappel par e-mail, sous forme de brouillon",
+     "it": "Promemoria via e-mail, come bozza",
+     "en": "E-mail reminder, as a draft"
     },
     {
      "de": "Sie lesen jede Nachricht und geben sie frei",
@@ -207,17 +207,17 @@
      "en": "You read every message and approve it"
     },
     {
-     "de": "Die Kundin wählt, Sie tragen den Termin wie gewohnt ein",
-     "fr": "La cliente choisit, vous inscrivez le rendez-vous comme d'habitude",
-     "it": "La cliente sceglie, Lei registra l'appuntamento come di consueto",
-     "en": "The customer chooses, you enter the appointment as usual"
+     "de": "Die Kundin antwortet, Sie tragen den Termin wie gewohnt ein",
+     "fr": "La cliente répond, vous inscrivez le rendez-vous comme d'habitude",
+     "it": "La cliente risponde, Lei registra l'appuntamento come al solito",
+     "en": "The customer replies, you enter the appointment as usual"
     }
    ],
    "beispiel": {
-    "de": "Wärmepumpe bei Andrea Muster: Sie wählt Dienstag, 08.00 Uhr, und Sie tragen den Termin ein.",
-    "fr": "Pompe à chaleur chez Andrea Muster : elle choisit mardi à 8 h 00, et vous inscrivez le rendez-vous.",
-    "it": "Pompa di calore da Andrea Muster: sceglie martedì alle 8.00 e Lei registra l'appuntamento.",
-    "en": "Heat pump at Andrea Muster's: she picks Tuesday at 8.00 and you enter the appointment."
+    "de": "Wärmepumpe bei Andrea Muster: Sie antwortet «Dienstag, 08.00 Uhr, passt», und Sie tragen den Termin ein.",
+    "fr": "Pompe à chaleur chez Andrea Muster : elle répond « mardi à 8 h 00, c'est bon », et vous inscrivez le rendez-vous.",
+    "it": "Pompa di calore da Andrea Muster: risponde «martedì alle 8.00 va bene» e Lei registra l'appuntamento.",
+    "en": "Heat pump at Andrea Muster's: she replies “Tuesday at 8.00 works”, and you enter the appointment."
    }
   },
   {
@@ -230,10 +230,10 @@
    },
    "schritte": [
     {
-     "de": "Ein Kunde antwortet per SMS oder E-Mail",
-     "fr": "Un client répond par SMS ou e-mail",
-     "it": "Un cliente risponde via SMS o e-mail",
-     "en": "A customer replies by text or e-mail"
+     "de": "Ein Kunde antwortet per E-Mail",
+     "fr": "Un client répond par e-mail",
+     "it": "Un cliente risponde via e-mail",
+     "en": "A customer replies by e-mail"
     },
     {
      "de": "Die Antwort wird dem richtigen Kunden zugeordnet",
@@ -242,64 +242,64 @@
      "en": "The reply is matched to the right customer"
     },
     {
-     "de": "Sie sehen die Antwort und bestätigen den neuen Zeitpunkt",
-     "fr": "Vous voyez la réponse et confirmez le nouveau moment",
-     "it": "Lei vede la risposta e conferma il nuovo momento",
-     "en": "You see the reply and confirm the new timing"
+     "de": "Sie sehen die Antwort und vereinbaren den Termin",
+     "fr": "Vous voyez la réponse et convenez du rendez-vous",
+     "it": "Lei vede la risposta e fissa l'appuntamento",
+     "en": "You see the reply and agree the appointment"
     },
     {
-     "de": "Die nächste Erinnerung verschiebt sich entsprechend",
-     "fr": "Le prochain rappel est décalé en conséquence",
-     "it": "Il prossimo promemoria viene spostato di conseguenza",
-     "en": "The next reminder moves accordingly"
+     "de": "Es geht keine weitere Erinnerung hinaus",
+     "fr": "Aucun autre rappel ne part",
+     "it": "Non parte nessun altro promemoria",
+     "en": "No further reminder goes out"
     }
    ],
    "beispiel": {
-    "de": "Herr Beispiel antwortet «Erst im Frühling», die nächste Erinnerung ist für März vorgesehen.",
-    "fr": "M. Exemple répond « Seulement au printemps », le prochain rappel est prévu pour mars.",
-    "it": "Il signor Esempio risponde «Solo in primavera», il prossimo promemoria è previsto per marzo.",
-    "en": "Mr Example replies “Not until spring”, the next reminder is planned for March."
+    "de": "Herr Beispiel antwortet «Erst im Frühling», es geht keine weitere Erinnerung hinaus, und Sie vereinbaren den Termin für März.",
+    "fr": "M. Exemple répond « seulement au printemps », aucun autre rappel ne part, et vous convenez du rendez-vous pour mars.",
+    "it": "Il signor Esempio risponde «solo in primavera», non parte nessun altro promemoria e Lei fissa l'appuntamento per marzo.",
+    "en": "Mr Example replies “Not until spring”, no further reminder goes out, and you agree the appointment for March."
    }
   },
   {
    "id": "bewertungsbitte",
    "titel": {
-    "de": "Nach dem Termin um eine Bewertung bitten",
-    "fr": "Demander un avis après le rendez-vous",
-    "it": "Chiedere una recensione dopo l'appuntamento",
-    "en": "Ask for a review after the appointment"
+    "de": "Abmelden mit einem Klick",
+    "fr": "Se désinscrire en un clic",
+    "it": "Disiscriversi con un clic",
+    "en": "Unsubscribe in one click"
    },
    "schritte": [
     {
-     "de": "Die Wartung ist erledigt",
-     "fr": "L'entretien est effectué",
-     "it": "La manutenzione è conclusa",
-     "en": "The maintenance is done"
+     "de": "Jede Erinnerung enthält einen Abmeldelink",
+     "fr": "Chaque rappel contient un lien de désinscription",
+     "it": "Ogni promemoria contiene un link di disiscrizione",
+     "en": "Every reminder contains an unsubscribe link"
     },
     {
-     "de": "Kurze Bitte um eine Bewertung an alle Kunden, als Entwurf",
-     "fr": "Courte demande d'avis à tous les clients, sous forme de brouillon",
-     "it": "Breve richiesta di recensione a tutti i clienti, come bozza",
-     "en": "Short review request to all customers, as a draft"
+     "de": "Der Kunde meldet sich mit einem Klick ab",
+     "fr": "Le client se désinscrit en un clic",
+     "it": "Il cliente si disiscrive con un clic",
+     "en": "The customer unsubscribes in one click"
     },
     {
-     "de": "Sie geben die Nachricht frei",
-     "fr": "Vous validez le message",
-     "it": "Lei approva il messaggio",
-     "en": "You approve the message"
+     "de": "Die Abmeldung steht in Ihrer Liste",
+     "fr": "La désinscription figure dans votre liste",
+     "it": "La disiscrizione compare nella sua lista",
+     "en": "The unsubscribe shows in your list"
     },
     {
-     "de": "Mit Abmeldelink; wer sich abmeldet, erhält nichts mehr",
-     "fr": "Avec lien de désinscription ; qui se désinscrit ne reçoit plus rien",
-     "it": "Con link per disiscriversi; chi si disiscrive non riceve più nulla",
-     "en": "With an unsubscribe link; anyone who unsubscribes gets nothing more"
+     "de": "Für ihn entsteht kein Entwurf mehr",
+     "fr": "Plus aucun brouillon n'est créé pour lui",
+     "it": "Per lui non nasce più nessuna bozza",
+     "en": "No more drafts are created for him"
     }
    ],
    "beispiel": {
-    "de": "Nach der Boilerwartung bei der Beispiel GmbH geht am Folgetag die Bitte um eine Bewertung hinaus, nach Ihrer Freigabe.",
-    "fr": "Après l'entretien du chauffe-eau chez Exemple Sàrl, la demande d'avis part le lendemain, après votre validation.",
-    "it": "Dopo la manutenzione del boiler presso la Esempio Sagl, il giorno dopo parte la richiesta di recensione, dopo la sua approvazione.",
-    "en": "After the boiler service at Example Ltd, the review request goes out the next day, once you have approved it."
+    "de": "Herr Beispiel meldet sich nach der Boilerwartung ab; für ihn liegt im nächsten Jahr keine Erinnerung bereit.",
+    "fr": "M. Exemple se désinscrit après l'entretien du chauffe-eau ; l'année suivante, aucun rappel n'est préparé pour lui.",
+    "it": "Il signor Esempio si disiscrive dopo la manutenzione del boiler; l'anno seguente per lui non è pronto nessun promemoria.",
+    "en": "Mr Example unsubscribes after the boiler service; the following year no reminder is prepared for him."
    }
   }
  ],
@@ -312,18 +312,18 @@
     "en": "Reminder"
    },
    "text": {
-    "de": "Für Heizung, Wärmepumpe, Boiler und weitere Anlagen, nach Ihren Intervallen, mit Terminvorschlag per SMS oder E-Mail.",
-    "fr": "Pour le chauffage, la pompe à chaleur, le chauffe-eau et d'autres installations, selon vos intervalles, avec proposition de rendez-vous par SMS ou e-mail.",
-    "it": "Per riscaldamento, pompa di calore, boiler e altri impianti, secondo i suoi intervalli, con proposta di appuntamento via SMS o e-mail.",
-    "en": "For heating, heat pumps, boilers and other systems, at your intervals, with a suggested appointment by text or e-mail."
+    "de": "Für Heizung, Wärmepumpe, Boiler und weitere Anlagen, sobald laut Ihrer Liste fällig, per E-Mail.",
+    "fr": "Pour le chauffage, la pompe à chaleur, le chauffe-eau et d'autres installations, dès qu'ils sont dus selon votre liste, par e-mail.",
+    "it": "Per riscaldamento, pompa di calore, boiler e altri impianti, appena in scadenza secondo la sua lista, via e-mail.",
+    "en": "For heating, heat pumps, boilers and other systems, once due on your list, by e-mail."
    }
   },
   {
    "titel": {
-    "de": "Reaktivierung",
-    "fr": "Réactivation",
-    "it": "Riattivazione",
-    "en": "Reactivation"
+    "de": "Reaktivierung (in Vorbereitung)",
+    "fr": "Réactivation (en préparation)",
+    "it": "Riattivazione (in preparazione)",
+    "en": "Reactivation (in preparation)"
    },
    "text": {
     "de": "Frühere Kunden erhalten eine Nachricht, aber nur, wenn Sie bestätigen, dass sie beim Kauf auf die Möglichkeit hingewiesen wurden, Werbung abzulehnen.",
@@ -334,10 +334,10 @@
   },
   {
    "titel": {
-    "de": "Bewertungsbitte",
-    "fr": "Demande d'avis",
-    "it": "Richiesta di recensione",
-    "en": "Review request"
+    "de": "Bewertungsbitte (in Vorbereitung)",
+    "fr": "Demande d'avis (en préparation)",
+    "it": "Richiesta di recensione (in preparazione)",
+    "en": "Review request (in preparation)"
    },
    "text": {
     "de": "Nach dem Termin geht die Bitte um eine Bewertung an alle Kundinnen und Kunden, nie nur an zufriedene.",
@@ -361,6 +361,12 @@
    }
   }
  ],
+ "kommt": {
+  "de": "Terminvorschläge in der Wartungserinnerung, Erinnerung auch per SMS oder WhatsApp, Fälligkeit aus letzter Wartung und Ihren Intervallen.",
+  "fr": "Propositions de rendez-vous dans le rappel d'entretien, rappel aussi par SMS ou WhatsApp, échéance calculée d'après le dernier entretien et vos intervalles.",
+  "it": "Proposte di appuntamento nel promemoria di manutenzione, promemoria anche via SMS o WhatsApp, scadenza calcolata dall'ultima manutenzione e dai suoi intervalli.",
+  "en": "Suggested dates in the maintenance reminder, reminders by text or WhatsApp too, due dates worked out from the last service and your intervals."
+ },
  "paket_titel": {
   "de": "Das Paket für Ihren Betrieb",
   "fr": "Le forfait pour votre entreprise",
@@ -380,22 +386,22 @@
   "en": "See the package in detail (in German)"
  },
  "kurzantwort": {
-  "de_quelle": "Für Sanitär- und Heizungsbetriebe passt das Paket Wartung und Service: Es erkennt in Ihrer Kunden- oder Anlagenliste, welche Heizung, Wärmepumpe oder welcher Boiler zur Wartung fällig ist, und bereitet eine kurze Erinnerung mit Terminvorschlag vor. Sie prüfen jede Nachricht und geben sie frei. Monatlich kündbar, ohne Einrichtungsgebühr.",
-  "fr": "Pour les entreprises de sanitaire et de chauffage, le forfait Entretien et service convient : il repère dans votre liste de clients ou d'installations quel chauffage, quelle pompe à chaleur ou quel chauffe-eau doit être entretenu, et prépare un court rappel avec une proposition de rendez-vous. Vous vérifiez chaque message et le validez. Résiliable chaque mois, sans frais de mise en place.",
-  "it": "Per le aziende di sanitari e riscaldamento è adatto il pacchetto Manutenzione e assistenza: individua nella sua lista di clienti o impianti quale riscaldamento, pompa di calore o boiler è in scadenza per la manutenzione e prepara un breve promemoria con una proposta di appuntamento. Lei verifica ogni messaggio e lo approva. Disdicibile ogni mese, senza costi di configurazione.",
-  "en": "For plumbing and heating businesses, the Maintenance and service package fits: it spots in your customer or system list which heating, heat pump or boiler is due for maintenance and prepares a short reminder with a suggested appointment. You check every message and approve it. Cancellable monthly, with no setup fee."
+  "de_quelle": "Für Sanitär- und Heizungsbetriebe passt das Paket Wartung und Service: Es erkennt in Ihrer Kunden- oder Anlagenliste, welche Heizung, Wärmepumpe oder welcher Boiler zur Wartung fällig ist, und bereitet eine kurze Erinnerung per E-Mail vor. Sie prüfen jede Nachricht und geben sie frei. Monatlich kündbar, ohne Einrichtungsgebühr.",
+  "fr": "Pour les entreprises de sanitaire et de chauffage, le forfait Entretien et service convient : il repère dans votre liste de clients ou d'installations quel chauffage, quelle pompe à chaleur ou quel chauffe-eau doit être entretenu, et prépare un court rappel par e-mail. Vous vérifiez chaque message et le validez. Résiliable chaque mois, sans frais de mise en place.",
+  "it": "Per le aziende di sanitari e riscaldamento è adatto il pacchetto Manutenzione e assistenza: individua nella sua lista di clienti o impianti quale riscaldamento, pompa di calore o boiler è in scadenza per la manutenzione e prepara un breve promemoria via e-mail. Lei verifica ogni messaggio e lo approva. Disdicibile ogni mese, senza costi di configurazione.",
+  "en": "For plumbing and heating businesses, the Maintenance and service package fits: it spots in your customer or system list which heating, heat pump or boiler is due for maintenance and prepares a short e-mail reminder. You check every message and approve it. Cancellable monthly, with no setup fee."
  },
  "preis_text": {
-  "de_quelle": "Passendes Paket «Wartung und Service», als Ergänzung, wenn Ihr Programm nicht selbst erinnert: Fällige Kundinnen und Kunden erhalten eine kurze Erinnerung mit Terminvorschlag, jede als Entwurf zur Freigabe. Ab %(monat)s pro Monat, monatlich kündbar.",
-  "fr": "Forfait adapté « Entretien et service », en complément si votre logiciel n'envoie pas lui-même de rappels : les clientes et clients concernés reçoivent un court rappel avec une proposition de rendez-vous, chacun sous forme de brouillon à valider. Dès %(monat)s par mois, résiliable chaque mois.",
-  "it": "Pacchetto adatto «Manutenzione e assistenza», come complemento se il suo programma non invia promemoria da sé: le clienti e i clienti in scadenza ricevono un breve promemoria con una proposta di appuntamento, ciascuno come bozza da approvare. Da %(monat)s al mese, disdicibile ogni mese.",
-  "en": "Suitable package “Maintenance and service”, as an add-on if your software does not send reminders itself: customers who are due get a short reminder with a suggested appointment, each as a draft for your approval. From %(monat)s per month, cancellable monthly."
+  "de_quelle": "Passendes Paket «Wartung und Service», als Ergänzung, wenn Ihr Programm nicht selbst erinnert: Fällige Kundinnen und Kunden erhalten eine kurze Erinnerung per E-Mail, jede als Entwurf zur Freigabe. Ab %(monat)s pro Monat, monatlich kündbar.",
+  "fr": "Forfait adapté « Entretien et service », en complément si votre logiciel n'envoie pas lui-même de rappels : les clients concernés reçoivent un court rappel par e-mail, chacun sous forme de brouillon à valider. Dès %(monat)s par mois, résiliable chaque mois.",
+  "it": "Pacchetto adatto «Manutenzione e assistenza», come complemento se il suo programma non invia promemoria: i clienti in scadenza ricevono un breve promemoria via e-mail, ognuno come bozza da approvare. Da %(monat)s al mese, disdicibile ogni mese.",
+  "en": "Suitable package “Maintenance and service”, as an add-on if your software does not send reminders itself: customers who are due get a short e-mail reminder, each as a draft for approval. From %(monat)s per month, cancellable monthly."
  },
  "schweiz": {
-  "de_quelle": "Werbung per E-Mail oder SMS ohne Einwilligung ist nach Art. 3 Abs. 1 lit. o UWG nur an eigene Kundinnen und Kunden zulässig, die beim Kauf auf die Möglichkeit hingewiesen wurden, sie abzulehnen; jede Nachricht braucht einen korrekten Absender und eine einfache Abmeldung. Deshalb schreiben wir frühere Kunden nur an, wenn Sie das bestätigen, und jede Nachricht enthält einen Abmeldelink.",
-  "fr": "Selon l'art. 3, al. 1, let. o LCD, la publicité par e-mail ou SMS sans consentement n'est admise qu'envers ses propres clientes et clients qui ont été informés lors de l'achat de la possibilité de la refuser ; chaque message doit indiquer correctement l'expéditeur et offrir une désinscription simple. C'est pourquoi nous n'écrivons aux anciens clients que si vous le confirmez, et chaque message contient un lien de désinscription.",
-  "it": "Secondo l'art. 3 cpv. 1 lett. o LCSl, la pubblicità via e-mail o SMS senza consenso è ammessa solo verso le proprie clienti e i propri clienti che al momento dell'acquisto sono stati informati della possibilità di rifiutarla; ogni messaggio deve indicare correttamente il mittente e offrire una disiscrizione semplice. Per questo scriviamo ai clienti precedenti solo se Lei lo conferma, e ogni messaggio contiene un link per disiscriversi.",
-  "en": "Under Art. 3 para. 1 let. o UCA, advertising by e-mail or text message without consent is only permitted to your own customers who were told at purchase that they can refuse it; every message needs a correct sender and a simple way to unsubscribe. That is why we only write to former customers if you confirm this, and every message contains an unsubscribe link."
+  "de_quelle": "Werbung per E-Mail oder SMS ohne Einwilligung ist nach Art. 3 Abs. 1 lit. o UWG nur an eigene Kundinnen und Kunden zulässig, die beim Kauf auf die Möglichkeit hingewiesen wurden, sie abzulehnen; jede Nachricht braucht einen korrekten Absender und eine einfache Abmeldung. Deshalb gehen die Erinnerungen nur an Kundinnen und Kunden mit Wartung bei Ihnen, und jede Nachricht enthält einen Abmeldelink.",
+  "fr": "Selon l'art. 3, al. 1, let. o LCD, la publicité par e-mail ou SMS sans consentement n'est admise qu'envers ses propres clientes et clients qui ont été informés lors de l'achat de la possibilité de la refuser ; chaque message doit indiquer correctement l'expéditeur et offrir une désinscription simple. C'est pourquoi les rappels ne vont qu'aux clients dont vous assurez l'entretien, et chaque message contient un lien de désinscription.",
+  "it": "Secondo l'art. 3 cpv. 1 lett. o LCSl, la pubblicità via e-mail o SMS senza consenso è ammessa solo verso le proprie clienti e i propri clienti che al momento dell'acquisto sono stati informati della possibilità di rifiutarla; ogni messaggio deve indicare correttamente il mittente e offrire una disiscrizione semplice. Per questo i promemoria vanno solo ai clienti di cui Lei cura la manutenzione, e ogni messaggio contiene un link per disiscriversi.",
+  "en": "Under Art. 3 para. 1 let. o UCA, advertising by e-mail or text message without consent is only permitted to your own customers who were told at purchase that they can refuse it; every message needs a correct sender and a simple way to unsubscribe. That is why reminders only go to customers whose maintenance you handle, and every message contains an unsubscribe link."
  },
  "faq": [
   {
@@ -419,9 +425,9 @@
     "en": "What data do you need?"
    },
    "antwort": {
-    "fr": "Client, contact, installation et date du dernier entretien, par exemple sous forme de liste Excel ou CSV tirée de votre logiciel. Vous fixez les intervalles pour chaque installation.",
-    "it": "Cliente, contatto, impianto e data dell'ultima manutenzione, ad esempio come lista Excel o CSV dal suo programma. Gli intervalli per ogni impianto li stabilisce Lei.",
-    "en": "Customer, contact, system and the date of the last maintenance, for example as an Excel or CSV list from your software. You set the intervals for each system."
+    "fr": "Client, contact, installation et date d'échéance de l'entretien, par exemple sous forme de liste Excel ou CSV tirée de votre logiciel.",
+    "it": "Cliente, contatto, impianto e quando scade la manutenzione, ad esempio come lista Excel o CSV dal suo programma.",
+    "en": "Customer, contact, system and when the maintenance is due, for example as an Excel or CSV list from your software."
    }
   },
   {
@@ -432,9 +438,9 @@
     "en": "Who gets a reminder?"
    },
    "antwort": {
-    "fr": "Les clientes et clients avec un contrat d'entretien ou un entretien régulier chez vous. Les anciens clients seulement si vous confirmez qu'ils ont été informés lors de l'achat de la possibilité de refuser la publicité. Qui ne souhaite pas de messages est désinscrit immédiatement.",
-    "it": "Le clienti e i clienti con contratto di manutenzione o manutenzione regolare presso di Lei. I clienti precedenti solo se Lei conferma che al momento dell'acquisto sono stati informati della possibilità di rifiutare la pubblicità. Chi non desidera messaggi viene cancellato subito.",
-    "en": "Customers with a maintenance contract or regular maintenance with you. Former customers only if you confirm they were told at purchase that they can refuse advertising. Anyone who does not want messages is removed immediately."
+    "fr": "Les clientes et clients avec un contrat d'entretien ou un entretien régulier chez vous. Qui ne souhaite pas de messages se désinscrit via le lien.",
+    "it": "Le clienti e i clienti con contratto di manutenzione o manutenzione regolare presso di Lei. Chi non desidera messaggi si disiscrive tramite il link.",
+    "en": "Customers with a maintenance contract or regular maintenance with you. Anyone who does not want messages unsubscribes via the link."
    }
   },
   {

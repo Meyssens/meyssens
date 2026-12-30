@@ -2,7 +2,7 @@
  "aufbau": 2,
  "paket": "anfragen",
  "argument": {
-  "de": "Elternanfragen zu Anmeldung, Betreuungszeiten und Ferien schneller beantworten: Aus Ihren Vorlagen entsteht ein Entwurf mit Namen und Anliegen, Sie ergänzen und geben frei. Dazu Elternbriefe als Newsletter an Ihre Elternliste",
+  "de": "Elternanfragen zu Anmeldung, Betreuungszeiten und Ferien schneller beantworten: Aus Ihren Vorlagen entsteht ein Entwurf mit Namen und Anliegen, Sie ergänzen und geben frei",
   "fr": "Répondre plus vite aux demandes des parents sur l'inscription, les horaires et les vacances : à partir de vos modèles, un brouillon avec le nom et la demande est préparé, vous le complétez et le validez. En plus, des lettres aux parents sous forme de newsletter",
   "it": "Rispondere più rapidamente alle richieste dei genitori su iscrizione, orari e vacanze: dai suoi modelli nasce una bozza con nome e richiesta, lei la completa e la approva. Inoltre lettere ai genitori come newsletter",
   "en": "Answer parents' questions about enrolment, opening hours and holidays faster: your templates produce a draft with the name and request, you complete and approve it. Plus letters to parents as a newsletter"
@@ -203,10 +203,10 @@
    },
    "schritte": [
     {
-     "de": "Anfragen aus Formular und Postfach an einem Ort",
-     "fr": "Demandes du formulaire et de la boîte mail au même endroit",
-     "it": "Richieste dal modulo e dalla casella e-mail in un unico posto",
-     "en": "Enquiries from the form and inbox in one place"
+     "de": "Anfragen aus Ihrem Postfach an einem Ort",
+     "fr": "Demandes de votre boîte mail au même endroit",
+     "it": "Richieste dalla sua casella e-mail in un unico posto",
+     "en": "Enquiries from your inbox in one place"
     },
     {
      "de": "Passende Vorlage mit Namen, Datum und Anliegen als Entwurf",
@@ -250,10 +250,10 @@
      "en": "Parents want to get to know the day-care centre or kindergarten"
     },
     {
-     "de": "Der Entwurf nennt freie Besuchstermine aus Ihrem Kalender",
-     "fr": "Le brouillon propose des dates de visite libres de votre agenda",
-     "it": "La bozza indica date di visita libere dalla sua agenda",
-     "en": "The draft lists free visit slots from your calendar"
+     "de": "Der Entwurf nennt Ihre Besuchstermine aus der Vorlage",
+     "fr": "Le brouillon indique vos dates de visite tirées du modèle",
+     "it": "La bozza indica le sue date di visita dal modello",
+     "en": "The draft gives your visiting times from the template"
     },
     {
      "de": "Sie prüfen und geben frei",
@@ -262,58 +262,58 @@
      "en": "You check and approve"
     },
     {
-     "de": "Die Eltern buchen den Termin selbst (in Vorbereitung)",
-     "fr": "Les parents réservent eux-mêmes le rendez-vous (en préparation)",
-     "it": "I genitori prenotano da soli l'appuntamento (in preparazione)",
-     "en": "Parents book the slot themselves (in preparation)"
+     "de": "Die Eltern sagen zu, Sie tragen den Termin ein",
+     "fr": "Les parents acceptent, vous inscrivez le rendez-vous",
+     "it": "I genitori confermano, Lei registra l'appuntamento",
+     "en": "Parents accept, you enter the slot"
     }
    ],
    "beispiel": {
-    "de": "Familie Beispiel wählt den Schnuppermorgen am Mittwoch um 9 Uhr; der Termin steht danach in Ihrem Kalender.",
-    "fr": "La famille Exemple choisit la matinée découverte du mercredi à 9 h ; le rendez-vous figure ensuite dans votre agenda.",
-    "it": "La famiglia Esempio sceglie la mattinata di prova del mercoledì alle 9; l'appuntamento compare poi nella sua agenda.",
-    "en": "The Example family picks the taster morning on Wednesday at 9.00; the slot then appears in your calendar."
+    "de": "Familie Beispiel sagt für den Schnuppermorgen am Mittwoch um 9 Uhr zu; Sie tragen den Termin in Ihren Kalender ein.",
+    "fr": "La famille Exemple accepte la matinée découverte du mercredi à 9 h ; vous inscrivez le rendez-vous dans votre agenda.",
+    "it": "La famiglia Esempio conferma la mattinata conoscitiva di mercoledì alle 9; Lei registra l'appuntamento nella sua agenda.",
+    "en": "The Example family accepts the taster morning on Wednesday at 9; you enter the slot in your calendar."
    }
   },
   {
    "id": "elternbrief",
    "titel": {
-    "de": "Elternbrief als Newsletter",
-    "fr": "Lettre aux parents en newsletter",
-    "it": "Lettera ai genitori come newsletter",
-    "en": "Letter to parents as a newsletter"
+    "de": "Rückfrage bei unvollständiger Anmeldung",
+    "fr": "Question en cas d'inscription incomplète",
+    "it": "Domanda in caso di iscrizione incompleta",
+    "en": "Follow-up question on an incomplete enrolment"
    },
    "schritte": [
     {
-     "de": "Sie schreiben den Elternbrief, etwa zu Ferien oder einem Ausflug",
-     "fr": "Vous rédigez la lettre aux parents, par exemple sur les vacances ou une sortie",
-     "it": "Lei scrive la lettera ai genitori, per esempio su vacanze o una gita",
-     "en": "You write the letter to parents, for example about holidays or an outing"
+     "de": "Eine Anmeldung kommt ohne Starttermin oder Betreuungstage",
+     "fr": "Une inscription arrive sans date de début ni jours de garde",
+     "it": "Arriva un'iscrizione senza data d'inizio né giorni di custodia",
+     "en": "An enrolment arrives without a start date or care days"
     },
     {
-     "de": "Empfänger ist Ihre Elternliste, Anmeldung per Bestätigungslink",
-     "fr": "Destinataires : votre liste de parents, inscription par lien de confirmation",
-     "it": "Destinatari: la sua lista dei genitori, iscrizione con link di conferma",
-     "en": "Recipients are your parent list, with sign-up by confirmation link"
+     "de": "Entwurf mit Rückfrage aus Ihrer Vorlage",
+     "fr": "Brouillon avec question tiré de votre modèle",
+     "it": "Bozza con domanda dal suo modello",
+     "en": "Draft with a question from your template"
     },
     {
-     "de": "Sie prüfen die Vorschau und geben frei",
-     "fr": "Vous vérifiez l'aperçu et validez",
-     "it": "Lei controlla l'anteprima e approva",
-     "en": "You check the preview and approve"
+     "de": "Sie prüfen und geben frei",
+     "fr": "Vous relisez et validez",
+     "it": "Lei controlla e approva",
+     "en": "You check and approve"
     },
     {
-     "de": "Eltern können sich jederzeit abmelden",
-     "fr": "Les parents peuvent se désinscrire à tout moment",
-     "it": "I genitori possono disiscriversi in qualsiasi momento",
-     "en": "Parents can unsubscribe at any time"
+     "de": "Antworten die Eltern, ist die Anmeldung vollständig",
+     "fr": "Si les parents répondent, l'inscription est complète",
+     "it": "Se i genitori rispondono, l'iscrizione è completa",
+     "en": "Once the parents reply, the enrolment is complete"
     }
    ],
    "beispiel": {
-    "de": "Elternbrief zum Herbstausflug am 18. September an 42 Familien; zwei Rückfragen kommen als Anfragen zurück und erhalten einen Entwurf.",
-    "fr": "Lettre sur la sortie d'automne du 18 septembre à 42 familles ; deux questions reviennent comme demandes et reçoivent un brouillon.",
-    "it": "Lettera sulla gita d'autunno del 18 settembre a 42 famiglie; due domande tornano come richieste e ricevono una bozza.",
-    "en": "Letter about the autumn outing on 18 September to 42 families; two questions come back as enquiries and get a draft."
+    "de": "Anmeldung von Familie Beispiel ohne Starttermin: Rückfrage als Entwurf, zwei Tage später kommt die Antwort «ab August».",
+    "fr": "Inscription de la famille Exemple sans date de début : question en brouillon, deux jours plus tard arrive la réponse « dès août ».",
+    "it": "Iscrizione della famiglia Esempio senza data d'inizio: domanda come bozza, due giorni dopo arriva la risposta «da agosto».",
+    "en": "Enrolment from the Example family without a start date: question as a draft, two days later the reply comes: “from August”."
    }
   }
  ],
@@ -326,10 +326,10 @@
     "en": "Collect enquiries"
    },
    "text": {
-    "de": "Elternanfragen aus Formular und Postfach an einem Ort.",
-    "fr": "Les demandes des parents, du formulaire et de la boîte mail, au même endroit.",
-    "it": "Le richieste dei genitori, dal modulo e dalla casella e-mail, in un unico posto.",
-    "en": "Parent enquiries from the form and inbox, in one place."
+    "de": "Elternanfragen aus Ihrem Postfach an einem Ort.",
+    "fr": "Les demandes des parents, de votre boîte mail, au même endroit.",
+    "it": "Le richieste dei genitori, dalla sua casella e-mail, in un unico posto.",
+    "en": "Parent enquiries from your inbox, in one place."
    }
   },
   {
@@ -348,10 +348,10 @@
   },
   {
    "titel": {
-    "de": "Besuchstermine",
-    "fr": "Dates de visite",
-    "it": "Date di visita",
-    "en": "Visit slots"
+    "de": "Terminbuchung (in Vorbereitung)",
+    "fr": "Prise de rendez-vous (en préparation)",
+    "it": "Prenotazione (in preparazione)",
+    "en": "Booking (in preparation)"
    },
    "text": {
     "de": "Eltern buchen Besuch oder Schnuppertag aus den freien Zeiten in Ihrem Kalender.",
@@ -362,10 +362,10 @@
   },
   {
    "titel": {
-    "de": "Elternbriefe",
-    "fr": "Lettres aux parents",
-    "it": "Lettere ai genitori",
-    "en": "Letters to parents"
+    "de": "Elternbriefe (in Vorbereitung)",
+    "fr": "Lettres aux parents (en préparation)",
+    "it": "Lettere ai genitori (in preparazione)",
+    "en": "Letters to parents (in preparation)"
    },
    "text": {
     "de": "Newsletter an Ihre Elternliste mit Anmeldung per Bestätigungslink; Sie geben frei.",
@@ -375,6 +375,12 @@
    }
   }
  ],
+ "kommt": {
+  "de": "Anfragen direkt aus dem Kontaktformular Ihrer Website, automatischer Versand auf Wunsch.",
+  "fr": "Demandes reçues directement du formulaire de contact de votre site, envoi automatique sur demande.",
+  "it": "Richieste direttamente dal modulo di contatto del suo sito, invio automatico su richiesta.",
+  "en": "Enquiries straight from the contact form on your website, automatic sending on request."
+ },
  "paket_titel": {
   "de": "Das Paket für Ihre Kita oder Schule",
   "fr": "Le forfait pour votre crèche ou école",
@@ -394,15 +400,15 @@
   "en": "See the package in detail (in German)"
  },
  "kurzantwort": {
-  "de": "Kindergärten, Kitas und Schulen können mit Meyssens Elternanfragen zu Anmeldung, Betreuungszeiten und Ferien schneller beantworten: Aus Ihren Vorlagen entsteht ein Antwortentwurf, in den Name, Datum und Anliegen eingesetzt sind, und Eltern buchen Besuchstermine selbst (in Vorbereitung). Elternbriefe gehen als Newsletter an Ihre Elternliste, und jede Nachricht geben Sie frei. Für öffentliche Schulen gilt das kantonale Datenschutzrecht, für private Kitas das DSG.",
-  "fr": "Avec Meyssens, les écoles enfantines, crèches et écoles peuvent répondre plus vite aux demandes des parents sur l'inscription, les horaires et les vacances : à partir de vos modèles, un projet de réponse est créé avec le nom, la date et la demande insérés, et les parents réservent eux-mêmes les visites (en préparation). Les lettres aux parents partent en newsletter à votre liste de parents, et vous validez chaque message. Pour les écoles publiques, le droit cantonal de la protection des données s'applique, pour les crèches privées la LPD.",
-  "it": "Con Meyssens scuole dell'infanzia, asili nido e scuole possono rispondere più in fretta alle richieste dei genitori su iscrizione, orari e vacanze: dai suoi modelli nasce una bozza di risposta con nome, data e richiesta già inseriti, e i genitori prenotano da soli le visite (in preparazione). Le lettere ai genitori partono come newsletter alla sua lista dei genitori, e ogni messaggio lo approva Lei. Per le scuole pubbliche vale il diritto cantonale sulla protezione dei dati, per gli asili nido privati la LPD.",
-  "en": "With Meyssens, kindergartens, day-care centres and schools can answer parents' questions about enrolment, hours and holidays faster: your templates produce a draft reply with the name, date and request filled in, and parents book visits themselves (in preparation). Letters to parents go out as a newsletter to your parent list, and you approve every message. Public schools are covered by cantonal data protection law, private day-care centres by the FADP."
+  "de": "Kindergärten, Kitas und Schulen können mit Meyssens Elternanfragen zu Anmeldung, Betreuungszeiten und Ferien schneller beantworten: Aus Ihren Vorlagen entsteht ein Antwortentwurf, in den Name, Datum und Anliegen eingesetzt sind, auch mit Ihren Besuchsterminen. Jede Nachricht geben Sie frei. Für öffentliche Schulen gilt das kantonale Datenschutzrecht, für private Kitas das DSG.",
+  "fr": "Avec Meyssens, les écoles enfantines, crèches et écoles peuvent répondre plus vite aux demandes des parents sur l'inscription, les horaires et les vacances : à partir de vos modèles, un projet de réponse est créé avec le nom, la date et la demande insérés, y compris vos dates de visite. Vous validez chaque message. Pour les écoles publiques, le droit cantonal de la protection des données s'applique, pour les crèches privées la LPD.",
+  "it": "Con Meyssens scuole dell'infanzia, asili nido e scuole possono rispondere più in fretta alle richieste dei genitori su iscrizione, orari e vacanze: dai suoi modelli nasce una bozza di risposta con nome, data e richiesta già inseriti, anche con le sue date di visita. Ogni messaggio lo approva Lei. Per le scuole pubbliche vale il diritto cantonale sulla protezione dei dati, per gli asili nido privati la LPD.",
+  "en": "With Meyssens, kindergartens, day-care centres and schools can answer parents' questions about enrolment, hours and holidays faster: your templates produce a draft reply with the name, date and request filled in, including your visiting times. You approve every message. Public schools are covered by cantonal data protection law, private day-care centres by the FADP."
  },
  "preis_text": {
-  "fr": "Forfait adapté « Demandes », répondre plus vite aux demandes des parents sur l'inscription, les horaires et les vacances : à partir de vos modèles, un brouillon avec le nom et la demande est préparé, vous le complétez et le validez. En plus, des lettres aux parents sous forme de newsletter. Dès %(monat)s par mois, résiliable chaque mois.",
-  "it": "Pacchetto adatto «Richieste», rispondere più rapidamente alle richieste dei genitori su iscrizione, orari e vacanze: dai suoi modelli nasce una bozza con nome e richiesta, lei la completa e la approva. Inoltre lettere ai genitori come newsletter. Da %(monat)s al mese, disdicibile ogni mese.",
-  "en": "Suitable package “Enquiries”, answer parents' questions about enrolment, opening hours and holidays faster: your templates produce a draft with the name and request, you complete and approve it. Plus letters to parents as a newsletter. From %(monat)s per month, cancellable monthly."
+  "fr": "Forfait adapté « Demandes », répondre plus vite aux demandes des parents sur l'inscription, les horaires et les vacances : à partir de vos modèles, un brouillon avec le nom et la demande est préparé, vous le complétez et le validez. Dès %(monat)s par mois, résiliable chaque mois.",
+  "it": "Pacchetto adatto «Richieste», rispondere più rapidamente alle richieste dei genitori su iscrizione, orari e vacanze: dai suoi modelli nasce una bozza con nome e richiesta, Lei la completa e la approva. Da %(monat)s al mese, disdicibile ogni mese.",
+  "en": "Suitable package “Enquiries”, answer parents' questions about enrolment, opening hours and holidays faster: your templates produce a draft with the name and request, you complete and approve it. From %(monat)s per month, cancellable monthly."
  },
  "schweiz": {
   "de": "In der Schweiz regeln die Kantone das Schulwesen. Für öffentliche Schulen gilt das kantonale Datenschutzrecht, zum Beispiel das Informations- und Datenschutzgesetz (IDG) im Kanton Basel-Landschaft; für private Kitas gilt das Datenschutzgesetz des Bundes (DSG). Gesundheitsdaten von Kindern gehören nicht in Anfragen: Ihre Vorlagen bitten Eltern, solche Angaben persönlich zu besprechen. Für Personendaten gelten bei uns zwei Bedingungen: Vertrag zur Auftragsbearbeitung und Datenminimierung.",
@@ -419,10 +425,10 @@
     "en": "Does Meyssens write the replies itself?"
    },
    "antwort": {
-    "de": "Nein. Die Antwort entsteht aus Ihren eigenen Vorlagen; eingesetzt werden Name, Datum und Anliegen. Sie ergänzen und geben jede Nachricht frei, ausser Sie schalten den automatischen Versand ausdrücklich ein.",
-    "fr": "Non. La réponse est tirée de vos propres modèles ; le nom, la date et la demande y sont insérés. Vous complétez et validez chaque message, sauf si vous activez expressément l'envoi automatique.",
-    "it": "No. La risposta nasce dai suoi modelli; vengono inseriti nome, data e richiesta. Lei completa e approva ogni messaggio, a meno che non attivi espressamente l'invio automatico.",
-    "en": "No. The reply comes from your own templates, with the name, date and request filled in. You add to it and approve every message, unless you expressly switch on automatic sending."
+    "de": "Nein. Die Antwort entsteht aus Ihren eigenen Vorlagen; eingesetzt werden Name, Datum und Anliegen. Sie ergänzen und geben jede Nachricht frei.",
+    "fr": "Non. La réponse est tirée de vos propres modèles ; le nom, la date et la demande y sont insérés. Vous complétez et validez chaque message.",
+    "it": "No. La risposta nasce dai suoi modelli; vengono inseriti nome, data e richiesta. Lei completa e approva ogni messaggio.",
+    "en": "No. The reply comes from your own templates, with the name, date and request filled in. You add to it and approve every message."
    }
   },
   {
@@ -475,10 +481,10 @@
     "en": "What does automation cost for kindergartens and schools?"
    },
    "antwort": {
-    "de": "Für diese Branche passt das Paket «Anfragen». Preis und Laufzeit stehen oben unter «Ihre Angebote». Antwortentwürfe aus Ihren Vorlagen, Besuchstermine durch Eltern selbst gebucht (in Vorbereitung) und Elternbriefe als Newsletter, jeweils zur Freigabe. Alle Monatspreise stehen auf der Seite Preise.",
-    "fr": "Pour ce secteur, le forfait « Demandes » convient. Prix et durée : voir « Vos offres » plus haut. Brouillons de réponse tirés de vos modèles, visites réservées par les parents eux-mêmes (en préparation) et lettres aux parents en newsletter, chaque fois à valider. Tous les prix mensuels figurent sur la page Prix.",
-    "it": "Per questo settore è adatto il pacchetto «Richieste». Prezzo e durata: vedi «Le sue offerte» più in alto. Bozze di risposta dai suoi modelli, visite prenotate dai genitori stessi (in preparazione) e lettere ai genitori come newsletter, ogni volta da approvare. Tutti i prezzi mensili si trovano nella pagina Prezzi.",
-    "en": "For this industry the “Enquiries” package fits. Price and term: see “Your options” above. Draft replies from your templates, visits booked by parents themselves (in preparation) and letters to parents as a newsletter, each for your approval. All monthly prices are on the Prices page."
+    "de": "Für diese Branche passt das Paket «Anfragen». Preis und Laufzeit stehen oben unter «Ihre Angebote». Antwortentwürfe aus Ihren Vorlagen, jeweils zur Freigabe. Alle Monatspreise stehen auf der Seite Preise.",
+    "fr": "Pour ce secteur, le forfait « Demandes » convient. Prix et durée : voir « Vos offres » plus haut. Brouillons de réponse tirés de vos modèles, chaque fois à valider. Tous les prix mensuels figurent sur la page Prix.",
+    "it": "Per questo settore è adatto il pacchetto «Richieste». Prezzo e durata: vedi «Le sue offerte» più in alto. Bozze di risposta dai suoi modelli, ogni volta da approvare. Tutti i prezzi mensili si trovano nella pagina Prezzi.",
+    "en": "For this industry the “Enquiries” package fits. Price and term: see “Your options” above. Draft replies from your templates, each for your approval. All monthly prices are on the Prices page."
    }
   }
  ],

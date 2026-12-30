@@ -59,17 +59,17 @@
   "en": "Appointment requests arrive in order and are answered quickly, without the phone ringing non-stop."
  },
  "nutzen": {
-  "de": "Patientinnen und Patienten fragen online einen Termin an, ohne Beschwerden anzugeben. Für jede Anfrage liegt ein Antwortentwurf bereit, das Praxisteam wählt den Termin und gibt frei.",
-  "fr": "Les patients demandent un rendez-vous en ligne, sans indiquer de symptômes. Pour chaque demande, un projet de réponse est prêt ; l'équipe du cabinet choisit le rendez-vous et valide.",
-  "it": "I pazienti chiedono un appuntamento online, senza indicare disturbi. Per ogni richiesta è pronta una bozza di risposta; il team dello studio sceglie l'appuntamento e approva.",
-  "en": "Patients request an appointment online without describing symptoms. A draft reply is ready for each request; the practice team picks the slot and approves it."
+  "de": "Patientinnen und Patienten fragen per E-Mail einen Termin an, ohne Beschwerden anzugeben. Für jede Anfrage liegt ein Antwortentwurf bereit, das Praxisteam wählt den Termin und gibt frei.",
+  "fr": "Les patients demandent un rendez-vous par e-mail, sans indiquer leurs symptômes. Pour chaque demande, un projet de réponse est prêt, l'équipe du cabinet choisit le rendez-vous et valide.",
+  "it": "I pazienti chiedono un appuntamento via e-mail, senza indicare i disturbi. Per ogni richiesta è pronta una bozza di risposta, il team dello studio sceglie l'appuntamento e approva.",
+  "en": "Patients request an appointment by e-mail without giving symptoms. A draft reply is ready for each request; the practice team picks the slot and approves it."
  },
  "fluss": {
   "aria": {
-   "de": "Beispiel mit erfundenen Daten: Andrea Muster fragt online einen Termin an, ein Antwortentwurf mit freiem Termin wird vorbereitet, die MPA prüft und gibt frei, und der Termin am Dienstag, 09.15 Uhr, steht in der Praxissoftware.",
-   "fr": "Exemple avec des données fictives : Andrea Muster demande un rendez-vous en ligne, un projet de réponse avec un créneau libre est préparé, l'assistante médicale vérifie et valide, et le rendez-vous de mardi à 9 h 15 figure dans le logiciel du cabinet.",
-   "it": "Esempio con dati inventati: Andrea Muster chiede un appuntamento online, viene preparata una bozza di risposta con un orario libero, l'assistente di studio medico controlla e approva, e l'appuntamento di martedì alle 9.15 è nel software dello studio.",
-   "en": "Example with made-up data: Andrea Muster requests an appointment online, a draft reply with a free slot is prepared, the medical assistant checks and approves it, and the appointment on Tuesday at 9.15 is in the practice software."
+   "de": "Beispiel mit erfundenen Daten: Andrea Muster fragt per E-Mail einen Termin an, ein Antwortentwurf wird vorbereitet, die MPA setzt den freien Termin ein, prüft und gibt frei, und der Termin am Dienstag, 09.15 Uhr, steht in der Praxissoftware.",
+   "fr": "Exemple avec des données fictives : Andrea Muster demande un rendez-vous par e-mail, un projet de réponse est préparé, l'assistante y met le créneau libre, vérifie et valide, et le rendez-vous de mardi à 9 h 15 figure dans le logiciel du cabinet.",
+   "it": "Esempio con dati inventati: Andrea Muster chiede un appuntamento via e-mail, viene preparata una bozza di risposta, l'assistente inserisce l'orario libero, controlla e approva, e l'appuntamento di martedì alle 9.15 è nel software dello studio.",
+   "en": "Example with made-up data: Andrea Muster requests an appointment by e-mail, a draft reply is prepared, the assistant adds the free slot, checks and approves it, and the appointment on Tuesday at 9.15 is in the practice software."
   },
   "schritte": [
    {
@@ -147,16 +147,16 @@
   },
   {
    "titel": {
-    "de": "Keine Beschwerden im Formular",
-    "fr": "Pas de symptômes dans le formulaire",
-    "it": "Nessun disturbo nel modulo",
-    "en": "No symptoms in the form"
+    "de": "Keine Beschwerden in der Anfrage",
+    "fr": "Pas de symptômes dans la demande",
+    "it": "Nessun disturbo nella richiesta",
+    "en": "No symptoms in the request"
    },
    "text": {
-    "de": "Das Formular fragt nur, was für die Terminplanung nötig ist. Ein Feld für Beschwerden gibt es bewusst nicht, so gelangen möglichst keine Patientendaten unter das Berufsgeheimnis in die Werkzeuge.",
-    "fr": "Le formulaire ne demande que ce qui est nécessaire pour planifier le rendez-vous. Il n'y a volontairement pas de champ pour les symptômes : ainsi, aussi peu de données couvertes par le secret professionnel que possible parviennent aux outils.",
-    "it": "Il modulo chiede solo ciò che serve per pianificare l'appuntamento. Un campo per i disturbi volutamente non c'è: così negli strumenti finisce il minor numero possibile di dati coperti dal segreto professionale.",
-    "en": "The form only asks what is needed to plan the appointment. There is deliberately no field for symptoms, so as little data covered by professional secrecy as possible reaches the tools."
+    "de": "Ihre Vorlagen fragen nur, was für die Terminplanung nötig ist, nicht nach Beschwerden. So gelangen möglichst keine Patientendaten unter das Berufsgeheimnis in die Werkzeuge.",
+    "fr": "Vos modèles ne demandent que ce qui est nécessaire pour planifier le rendez-vous, pas les symptômes. Ainsi, le moins possible de données de patients soumises au secret professionnel n'arrive dans les outils.",
+    "it": "I suoi modelli chiedono solo ciò che serve per pianificare l'appuntamento, non i disturbi. Così nel limite del possibile nessun dato dei pazienti coperto dal segreto professionale finisce negli strumenti.",
+    "en": "Your templates ask only for what is needed to plan the appointment, not for symptoms. That keeps patient data covered by professional secrecy out of the tools as far as possible."
    },
    "fachwort": {
     "de": "Berufsgeheimnis: Nach Art. 321 StGB gilt es für Ärztinnen, Ärzte und ihr Praxisteam.",
@@ -192,16 +192,16 @@
    },
    "schritte": [
     {
-     "de": "Terminwunsch und Dringlichkeit per Formular, ohne Beschwerden",
-     "fr": "Souhait de rendez-vous et urgence par formulaire, sans symptômes",
-     "it": "Desiderio di appuntamento e urgenza tramite modulo, senza disturbi",
-     "en": "Preferred time and urgency via a form, without symptoms"
+     "de": "Terminwunsch und Dringlichkeit per E-Mail, ohne Beschwerden",
+     "fr": "Souhait de rendez-vous et urgence par e-mail, sans symptômes",
+     "it": "Richiesta di appuntamento e urgenza via e-mail, senza disturbi",
+     "en": "Appointment request and urgency by e-mail, without symptoms"
     },
     {
-     "de": "Anfrage in der Liste, Antwortentwurf mit freiem Termin",
-     "fr": "Demande dans la liste, projet de réponse avec un créneau libre",
-     "it": "Richiesta nell'elenco, bozza di risposta con un orario libero",
-     "en": "Request on the list, draft reply with a free slot"
+     "de": "Anfrage in der Liste, Antwortentwurf für den Termin",
+     "fr": "Demande dans la liste, projet de réponse pour le rendez-vous",
+     "it": "Richiesta nell'elenco, bozza di risposta per l'appuntamento",
+     "en": "Request in the list, draft reply for the appointment"
     },
     {
      "de": "Das Praxisteam wählt den Termin und gibt die Antwort frei",
@@ -315,10 +315,10 @@
     "en": "Collect requests"
    },
    "text": {
-    "de": "Terminanfragen aus dem Formular und organisatorische E-Mails an einem Ort.",
-    "fr": "Demandes de rendez-vous du formulaire et e-mails organisationnels au même endroit.",
-    "it": "Richieste di appuntamento dal modulo ed e-mail organizzative in un unico posto.",
-    "en": "Appointment requests from the form and organisational e-mails in one place."
+    "de": "Terminanfragen und organisatorische E-Mails aus Ihrem Praxispostfach an einem Ort.",
+    "fr": "Demandes de rendez-vous et e-mails organisationnels de la boîte mail du cabinet au même endroit.",
+    "it": "Richieste di appuntamento ed e-mail organizzative dalla casella dello studio in un unico posto.",
+    "en": "Appointment requests and organisational e-mails from your practice inbox in one place."
    }
   },
   {
@@ -357,13 +357,19 @@
     "en": "Suggested slots"
    },
    "text": {
-    "de": "Freie Termine aus Ihrem Kalender als Vorschlag; welcher gilt, entscheidet das Praxisteam.",
-    "fr": "Des créneaux libres de votre agenda en proposition ; l'équipe du cabinet décide lequel vaut.",
-    "it": "Orari liberi dalla sua agenda come proposta; quale vale lo decide il team dello studio.",
-    "en": "Free slots from your calendar as a suggestion; the practice team decides which one stands."
+    "de": "Das Praxisteam setzt den freien Termin aus der Praxissoftware in den Entwurf ein.",
+    "fr": "L'équipe du cabinet met le créneau libre tiré du logiciel du cabinet dans le brouillon.",
+    "it": "Il team dello studio inserisce nella bozza l'orario libero dal software dello studio.",
+    "en": "The practice team adds the free slot from the practice software to the draft."
    }
   }
  ],
+ "kommt": {
+  "de": "Terminanfragen über ein Formular auf Ihrer Website, freie Termine direkt aus Ihrem Kalender.",
+  "fr": "Demandes de rendez-vous via un formulaire sur votre site, créneaux libres directement tirés de votre agenda.",
+  "it": "Richieste di appuntamento tramite un modulo sul suo sito, orari liberi direttamente dalla sua agenda.",
+  "en": "Appointment requests through a form on your website, free slots straight from your calendar."
+ },
  "paket_titel": {
   "de": "Das Paket für Ihre Arztpraxis",
   "fr": "Le forfait pour votre cabinet médical",

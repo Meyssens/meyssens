@@ -282,16 +282,16 @@
    },
    "schritte": [
     {
-     "de": "Kundenliste mit Wartungsvereinbarung und letztem Termin",
-     "fr": "Liste des clients avec contrat d'entretien et dernière date",
-     "it": "Elenco clienti con contratto di manutenzione e ultima data",
-     "en": "Customer list with maintenance agreement and last visit"
+     "de": "Kundenliste mit Wartungsvereinbarung und fälligem Monat",
+     "fr": "Liste des clients avec contrat d'entretien et mois d'échéance",
+     "it": "Lista clienti con contratto di manutenzione e mese di scadenza",
+     "en": "Customer list with maintenance agreement and due month"
     },
     {
-     "de": "Vor dem fälligen Termin eine Erinnerung mit Terminvorschlag",
-     "fr": "Avant l'échéance, un rappel avec proposition de date",
-     "it": "Prima della scadenza un promemoria con proposta di appuntamento",
-     "en": "Before it is due, a reminder with a suggested date"
+     "de": "Vor dem fälligen Termin eine Erinnerung per E-Mail",
+     "fr": "Avant l'échéance, un rappel par e-mail",
+     "it": "Prima della scadenza, un promemoria via e-mail",
+     "en": "Before the due date, a reminder by e-mail"
     },
     {
      "de": "Sie prüfen den Entwurf und geben ihn frei",
@@ -307,10 +307,10 @@
     }
    ],
    "beispiel": {
-    "de": "Wartungsvereinbarung Muster AG, Flachdach: Erinnerung mit zwei Terminvorschlägen im April freigegeben, Kontrolle im Mai erledigt.",
-    "fr": "Contrat d'entretien Muster SA, toit plat : rappel avec deux propositions de date validé en avril, contrôle effectué en mai.",
-    "it": "Contratto di manutenzione Muster SA, tetto piano: promemoria con due proposte di data approvato ad aprile, controllo eseguito a maggio.",
-    "en": "Maintenance agreement Muster Ltd, flat roof: reminder with two suggested dates approved in April, inspection done in May."
+    "de": "Wartungsvereinbarung Muster AG, Flachdach: Erinnerung im April freigegeben, Termin per Antwort vereinbart, Kontrolle im Mai erledigt.",
+    "fr": "Contrat d'entretien Muster SA, toit plat : rappel validé en avril, rendez-vous convenu par réponse, contrôle effectué en mai.",
+    "it": "Contratto di manutenzione Muster SA, tetto piano: promemoria approvato ad aprile, appuntamento fissato per risposta, controllo eseguito a maggio.",
+    "en": "Maintenance agreement Muster Ltd, flat roof: reminder approved in April, date agreed by reply, inspection done in May."
    }
   }
  ],
@@ -351,10 +351,10 @@
     "en": "Dunning stages"
    },
    "text": {
-    "de": "Mahnung und letzte Mahnung nach Ihren Fristen, Verzugszins auf Wunsch.",
-    "fr": "Relance et dernière relance selon vos délais, intérêts moratoires sur demande.",
-    "it": "Sollecito e ultimo sollecito secondo i suoi termini, interessi di mora su richiesta.",
-    "en": "Reminder and final reminder by your deadlines, late-payment interest if you wish."
+    "de": "Mahnungen nach Ihren Fristen, auch die letzte Mahnung (in Vorbereitung), Verzugszins auf Wunsch.",
+    "fr": "Rappels selon vos délais, y compris le dernier rappel (en préparation), intérêts moratoires sur demande.",
+    "it": "Solleciti secondo i suoi termini, anche l'ultimo sollecito (in preparazione), interessi di mora su richiesta.",
+    "en": "Reminders on your deadlines, including the final reminder (in preparation), late-payment interest on request."
    }
   },
   {
@@ -372,6 +372,12 @@
    }
   }
  ],
+ "kommt": {
+  "de": "Terminvorschläge in der Wartungserinnerung, Fälligkeit aus letzter Wartung und Ihren Intervallen.",
+  "fr": "Propositions de rendez-vous dans le rappel d'entretien, échéance calculée d'après le dernier entretien et vos intervalles.",
+  "it": "Proposte di appuntamento nel promemoria di manutenzione, scadenza calcolata dall'ultima manutenzione e dai suoi intervalli.",
+  "en": "Suggested dates in the maintenance reminder, due dates worked out from the last service and your intervals."
+ },
  "paket_titel": {
   "de": "Das Paket für Ihren Dachdecker- und Spenglereibetrieb",
   "fr": "Le forfait pour votre entreprise de couverture et de ferblanterie",
@@ -452,10 +458,10 @@
     "en": "Does Meyssens also send reminders for roof inspections?"
    },
    "antwort": {
-    "de": "Ja, mit dem Paket «Wartung und Service», für Kundinnen und Kunden mit Wartungsvereinbarung. Die Erinnerung an die Dachkontrolle mit Terminvorschlag liegt als Entwurf bereit, Sie geben sie frei.",
-    "fr": "Oui, avec le forfait « Entretien et service », pour les clients ayant un contrat d'entretien. Le rappel pour le contrôle de toiture avec proposition de date est prêt en brouillon, vous le validez.",
-    "it": "Sì, con il pacchetto «Manutenzione e assistenza», per i clienti con un contratto di manutenzione. Il promemoria per il controllo del tetto con proposta di data è pronto come bozza, Lei lo approva.",
-    "en": "Yes, with the “Maintenance and service” package, for customers with a maintenance agreement. The reminder for the roof inspection with a suggested date is ready as a draft, and you approve it."
+    "de": "Ja, mit dem Paket «Wartung und Service», für Kundinnen und Kunden mit Wartungsvereinbarung. Die Erinnerung an die Dachkontrolle liegt als Entwurf bereit, Sie geben sie frei.",
+    "fr": "Oui, avec le forfait « Entretien et service », pour les clients ayant un contrat d'entretien. Le rappel du contrôle de toiture est prêt en brouillon, vous le validez.",
+    "it": "Sì, con il pacchetto «Manutenzione e assistenza», per i clienti con contratto di manutenzione. Il promemoria per il controllo del tetto è pronto come bozza, Lei lo approva.",
+    "en": "Yes, with the “Maintenance and service” package, for customers with a maintenance agreement. The roof inspection reminder is ready as a draft and you approve it."
    }
   },
   {
