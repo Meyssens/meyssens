@@ -102,18 +102,39 @@ HILFE = [
       ("Nach einer Kündigung", [
          "Der Export bleibt bis 30 Tage nach dem Ende des Abos möglich. Danach werden die Daten gelöscht."])]),
     ("postfach", "Postfach verbinden", "Hilfe: Postfach verbinden | Meyssens",
-     "Postfach über Microsoft 365 oder per IMAP mit App-Passwort verbinden, Verbindung jederzeit trennen. Anleitung lesen.",
+     "Postfach per IMAP und SMTP mit App-Passwort verbinden, Verbindung jederzeit trennen. Anleitung lesen.",
      "Postfach verbinden",
-     "Pakete wie Anfragen oder der Mail-Assistent brauchen Zugriff auf Ihr Postfach. Sie verbinden es im Konto.",
-     [("Microsoft 365", [
-         "Sie melden sich bei Microsoft an und erlauben den Zugriff. Standard sind Entwürfe: Nachrichten werden als Entwurf "
-         "vorbereitet und nicht gesendet. Senden ohne Freigabe gibt es nur, wenn Sie es ausdrücklich einschalten."]),
-      ("Andere Anbieter: IMAP mit App-Passwort", [
-         "Für Infomaniak, Hostpoint, Bluewin und andere verbinden Sie das Postfach per IMAP und SMTP mit einem App-Passwort, "
-         "das Sie bei Ihrem Anbieter erstellen. Gmail verbinden Sie in der ersten Version ebenfalls so, mit einem App-Passwort."]),
+     "Pakete wie Anfragen oder Offerten nachfassen brauchen Zugriff auf Ihr Postfach. Sie verbinden es im Konto.",
+     [("IMAP mit App-Passwort", [
+         "Für Infomaniak, Hostpoint, Bluewin, Gmail und andere verbinden Sie das Postfach per IMAP und SMTP mit einem "
+         "App-Passwort, das Sie bei Ihrem Anbieter erstellen. Nachrichten werden als Entwurf vorbereitet; gesendet wird "
+         "erst, wenn Sie freigeben."]),
+      ("Kommt als Nächstes", [
+         "Kommt als Nächstes (in Vorbereitung): Postfach über Microsoft 365."]),
       ("Verbindung trennen", [
          "Sie können eine Verbindung jederzeit im Konto trennen. Der Zugang wird sofort gelöscht und, wo der Anbieter es "
          "erlaubt, auch dort widerrufen. Zugangsdaten speichern wir nur verschlüsselt."])]),
+    # Block 1 (web, 28.12.2026, geprüft von zus; Kern-Stand 0320 aktiv seit 29.12., SAAS_ABMELDUNG/SAAS_TEXTVORLAGEN an)
+    ("pakete", "Pakete im Betrieb", "Hilfe: Pakete im Betrieb | Meyssens",
+     "Rechnungen mit PDF, Offerten nachfassen, eigene Textvorlagen und die Abmeldung von Erinnerungen: so arbeiten die Pakete. Anleitung lesen.",
+     "Pakete im Betrieb",
+     "Rechnungen mit PDF, Nachfassen bei Offerten, eigene Textvorlagen und die Abmeldung von Erinnerungen.",
+     [("Rechnungen, Erinnerungen und Mahnungen", [
+         "Rechnungen, Erinnerungen und Mahnungen gehen mit PDF und, bei Rechnungen in CHF, QR-Zahlteil über Ihr Postfach hinaus. "
+         "Bei Rechnungen aus «Rechnungen schreiben» hängt an Erinnerung und Mahnung zusätzlich die Originalrechnung. "
+         "Fehlt ein PDF, geht die Mail nicht hinaus. Sie finden den Entwurf dann unter «Entwürfe» im Abschnitt «Nicht versendet» mit dem Grund."]),
+      ("Offerten nachfassen", [
+         "Nachgefasst wird höchstens zweimal, standardmässig nach 7 und 14 Tagen; die Tage ändern Sie in den Einstellungen. "
+         "Antwortet die Person, hört das Nachfassen auf, auch wenn Sie einen Entwurf schon freigegeben haben."]),
+      ("Textvorlagen für Anfragen", [
+         "Im Konto unter «Textvorlagen» übernehmen Sie fünf Vorlagen Ihrer Branche und passen sie an. "
+         "Platzhalter: {name}, {datum}, {anliegen}, {absender}, {telefon} und {terminlink} (Ihr eigener Link zur Terminbuchung, "
+         "falls Sie einen hinterlegt haben). Stellen in eckigen Klammern, etwa [Preis ergänzen], müssen Sie vor der Freigabe ersetzen. "
+         "Für jede Anfrage wählen wir eine Vorlage nach Stichworten vor; im Entwurf können Sie eine andere wählen."]),
+      ("Abmeldung von Erinnerungen", [
+         "Jede Erinnerung hat unten einen Abmeldelink. Wer sich abmeldet, erhält keine Erinnerungen mehr, auch nicht aus schon "
+         "freigegebenen Entwürfen. Eine telefonische Abmeldung tragen Sie im Konto unter «Abmeldungen» selbst ein. Wieder aufnehmen dürfen Sie eine "
+         "Person nur auf ihren ausdrücklichen Wunsch."])]),
 ]
 
 # --- Recht (E-84, Fassung 2026-12-08) ------------------------------------------------------------------------------
@@ -318,8 +339,8 @@ def erzeuge(gemeinsam, vorlage_seite, h):
         '    <a class="feat tile" href="/hilfe/%s/">\n      <h3>%s</h3>\n      <p>%s</p>\n      <span class="way-go">Zur Hilfe %s</span>\n    </a>'
         % (slug, html.escape(name), html.escape(lead), h["PFEIL"]) for slug, name, _, _, _, lead, _ in HILFE)
     seite((START, hilfe), "Hilfe zum Konto bei Meyssens | Meyssens",
-          "Hilfe zu Konto, Zahlung, Kündigung, Export und Postfach in der App von Meyssens. Kurz und sachlich. Jetzt lesen.",
-          "Hilfe", "Hilfe zur App", "Antworten zu Konto, Zahlung, Kündigung, Export und Postfach. " + APP_HINWEIS,
+          "Hilfe zu Konto, Zahlung, Kündigung, Export, Postfach und Paketen in der App von Meyssens. Kurz und sachlich. Jetzt lesen.",
+          "Hilfe", "Hilfe zur App", "Antworten zu Konto, Zahlung, Kündigung, Export, Postfach und den Paketen im Betrieb. " + APP_HINWEIS,
           '<section id="themen">\n  <div class="r">\n    <h2>Themen</h2>\n  </div>\n  <div class="feat-grid r">\n%s\n  </div>\n</section>\n'
           '<section id="support" class="flaeche">\n  <div class="artikel-text r">\n    <h2>Support</h2>\n'
           '    <p>Fragen beantworten wir per Mail: <a href="mailto:%s">%s</a>.</p>\n%s  </div>\n</section>\n' % (kacheln, KONTAKT, KONTAKT, support_liste()))

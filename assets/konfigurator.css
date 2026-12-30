@@ -258,3 +258,7 @@
     padding:.7rem 1rem;border-radius:14px;background:var(--ink,#040911);color:#fff;box-shadow:var(--shadow-md);font-size:.9rem}
   .konf .ka-leiste b{font-size:1.1rem;font-variant-numeric:tabular-nums}
 }
+/* Paketvorschlag (Katalog .6, Hinweis aus dem Gerüst von web): Knopf «Paket wählen» wie .knopfleiste .btn-s; Rahmen und Grund in stil.css */
+.paket-vorschlag p{margin:0 0 8px}
+.paket-vorschlag .btn-s{border-radius:999px;min-height:44px;font:inherit;font-weight:500;cursor:pointer;background:#fff;color:var(--blue);border:1.5px solid var(--blue);padding:0 16px}
+.paket-vorschlag .btn-s:hover{background:var(--blue-hell,#e8f0fc)}
