@@ -25,13 +25,13 @@
  },
  "b.preis.aufwand": {
   "de": "Preis nach Aufwand, Richtwert auf Anfrage",
-  "fr": "Prix selon le travail effectif, estimation sur demande",
+  "fr": "Prix selon l'effort, estimation sur demande",
   "it": "Prezzo secondo l'impegno, valore indicativo su richiesta",
   "en": "Priced by effort, guide price on request"
  },
  "b.leiste.aufwand": {
   "de": "Preis nach Aufwand",
-  "fr": "Prix selon le travail effectif",
+  "fr": "Prix selon l'effort",
   "it": "Prezzo secondo l'impegno",
   "en": "Priced by effort"
  },
@@ -48,10 +48,10 @@
   "en": "Explained in detail, content checked on %(datum)s. Sources further down. This text is only available in German."
  },
  "b.preiszeile": {
-  "de": "ab <strong>%(monat)s</strong> pro Monat",
-  "fr": "dès <strong>%(monat)s</strong> par mois",
-  "it": "da <strong>%(monat)s</strong> al mese",
-  "en": "from <strong>%(monat)s</strong> per month"
+  "de": "ab <strong>%(monat)s</strong> pro Monat · ohne Einrichtungsgebühr",
+  "fr": "dès <strong>%(monat)s</strong> par mois · sans frais de mise en place",
+  "it": "da <strong>%(monat)s</strong> al mese · senza costi di configurazione",
+  "en": "from <strong>%(monat)s</strong> per month · no setup fee"
  },
  "b.preiszeile.bald": {
   "de": "Bald verfügbar · ab <strong>%(monat)s</strong> pro Monat",
@@ -120,10 +120,10 @@
   "en": "Hourly rate in CHF"
  },
  "b.rechner.heute": {
-  "de": "Ihre Zeit dafür, mit Ihren Angaben:",
-  "fr": "Votre temps pour cela, avec vos données :",
-  "it": "Il suo tempo per questo, con i suoi dati:",
-  "en": "Your time for this, with your figures:"
+  "de": "Ihre Zeit dafür heute, geschätzt:",
+  "fr": "Votre temps pour cela aujourd'hui, estimé :",
+  "it": "Il suo tempo per questo oggi, stimato:",
+  "en": "Your time for this today, estimated:"
  },
  "b.rechner.monat": {
   "de": "pro Monat",
@@ -144,10 +144,10 @@
   "en": "With these figures, the package costs more than your time for this work. It is then worthwhile mainly if an overview and regularity matter to you."
  },
  "b.rechner.hinweis": {
-  "de": "Ihre eigene Rechnung: Setzen Sie Ihre Stunden und Ihren Stundensatz ein. Wie viel Zeit Sie damit sparen, sagen wir nicht voraus; die Entwürfe prüfen und geben Sie weiterhin selbst frei.",
-  "fr": "Votre propre calcul : saisissez vos heures et votre taux horaire. Nous ne prédisons pas le temps que vous gagnerez ; vous continuez à contrôler et à valider les brouillons vous-même.",
-  "it": "Il suo calcolo: inserisca le sue ore e la sua tariffa oraria. Non prevediamo quanto tempo risparmierà; le bozze continua a controllarle e ad approvarle Lei.",
-  "en": "Your own calculation: enter your hours and your hourly rate. We do not predict how much time you will save; you still check and approve the drafts yourself."
+  "de": "Eine Schätzung, kein Versprechen: Die Beispielwerte sind vorsichtig gewählt für einen kleinen Betrieb dieser Branche. Setzen Sie Ihre eigenen Zahlen ein.",
+  "fr": "Une estimation, pas une promesse : les valeurs d'exemple sont choisies prudemment pour une petite entreprise de ce secteur. Saisissez vos propres chiffres.",
+  "it": "Una stima, non una promessa: i valori d'esempio sono scelti con prudenza per una piccola azienda di questo settore. Inserisca le sue cifre.",
+  "en": "An estimate, not a promise: the example values are chosen cautiously for a small business in this sector. Enter your own figures."
  },
  "b.zusammenstellen": {
   "de": "Paket zusammenstellen",

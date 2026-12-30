@@ -69,7 +69,7 @@
  "fluss": {
   "aria": {
    "de": "Beispiel mit erfundenen Daten: Die Lüftungsanlage der Muster GmbH ist laut Wartungsvertrag im März fällig, die Erinnerung ist als Entwurf bereit, Sie prüfen und geben frei, und die Kundin antwortet mit einem passenden Termin.",
-   "fr": "Exemple avec des données fictives : selon le contrat, la ventilation de Muster Sàrl doit être entretenue en mars, le rappel est prêt en brouillon, vous le relisez et le validez, et la cliente répond avec une date qui lui convient.",
+   "fr": "Exemple avec des données fictives : selon le contrat, la ventilation de Muster SA doit être entretenue en mars, le rappel est prêt en brouillon, vous le relisez et le validez, et la cliente répond avec une date qui lui convient.",
    "it": "Esempio con dati inventati: secondo il contratto, l'impianto di ventilazione di Muster SA va mantenuto a marzo, il promemoria è pronto come bozza, Lei lo controlla e lo approva, e la cliente risponde con una data adatta.",
    "en": "Example with made-up data: under the contract, Muster Ltd's ventilation system is due in March, the reminder is ready as a draft, you check and approve it, and the customer replies with a date that suits her."
   },
@@ -83,7 +83,7 @@
     },
     "text": {
      "de": "Muster GmbH, Lüftungsanlage Büro, Vertrag: jährlich im März",
-     "fr": "Muster Sàrl, ventilation des bureaux, contrat : chaque année en mars",
+     "fr": "Muster SA, ventilation des bureaux, contrat : chaque année en mars",
      "it": "Muster SA, ventilazione uffici, contratto: ogni anno a marzo",
      "en": "Muster Ltd, office ventilation, contract: every March"
     }
@@ -271,7 +271,7 @@
    "schritte": [
     {
      "de": "Termin vereinbart, Zugang zur Technikzentrale noch offen",
-     "fr": "Rendez-vous convenu, accès au local technique encore à clarifier",
+     "fr": "Rendez-vous convenu, accès au local technique encore ouvert",
      "it": "Appuntamento fissato, accesso al locale tecnico ancora da chiarire",
      "en": "Appointment agreed, access to the plant room still open"
     },
@@ -296,7 +296,7 @@
    ],
    "beispiel": {
     "de": "Muster GmbH, Lüftung Büro: Rückfrage zum Schlüssel für die Technikzentrale, am Folgetag kommt die Antwort «am Empfang abholen».",
-    "fr": "Muster Sàrl, ventilation des bureaux : question sur la clé du local technique, le lendemain arrive la réponse « à retirer à la réception ».",
+    "fr": "Muster SA, ventilation des bureaux : question sur la clé du local technique, le lendemain arrive la réponse « à retirer à la réception ».",
     "it": "Muster SA, ventilazione uffici: domanda sulla chiave del locale tecnico, il giorno dopo arriva la risposta «da ritirare alla reception».",
     "en": "Muster Ltd, office ventilation: question about the plant room key; the next day the reply comes: “collect it at reception”."
    }
@@ -362,7 +362,7 @@
  ],
  "kommt": {
   "de": "Terminvorschläge in der Wartungserinnerung, Fälligkeit aus letzter Wartung und Ihren Intervallen, automatischer Versand auf Wunsch.",
-  "fr": "propositions de rendez-vous dans le rappel d'entretien, échéance calculée d'après le dernier entretien et vos intervalles, envoi automatique sur demande.",
+  "fr": "Propositions de rendez-vous dans le rappel d'entretien, échéance calculée d'après le dernier entretien et vos intervalles, envoi automatique sur demande.",
   "it": "Proposte di appuntamento nel promemoria di manutenzione, scadenza calcolata dall'ultima manutenzione e dai suoi intervalli, invio automatico su richiesta.",
   "en": "Suggested dates in the maintenance reminder, due dates worked out from the last service and your intervals, automatic sending on request."
  },

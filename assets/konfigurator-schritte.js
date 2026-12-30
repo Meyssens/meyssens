@@ -1,5 +1,4 @@
-/* Konfigurator in 2 Schritten: 1 «Auswahl», 2 «Einrichtung». AVV (Lionel 30.12.2026): bis zu seinem Ok endet Schritt 2 mit
-   «Gespräch anfragen» (/gespraech/), keine Bestellung in der App (früher E-123: Schritte 3 und 4 in der App).
+/* Bestellung in 4 Schritten (E-123): Schritte 1 «Auswahl» und 2 «Einrichtung» auf /konfigurator/, 3 und 4 auf app.meyssens.ch/start.
    Konfigurator adaptiv (Lionel 11.12.2026): Schritt 1 hat die Ansichten «wer» (Gemeinde oder Unternehmen), «branche» (Chips),
    «bausteine» (Kopf der Branche, Bausteine in Branchenreihenfolge, Paket vorgewählt, Vorschau je Baustein) und «gemeinde».
    konfigurator.js bleibt unverändert (Regel web): Dieses Skript setzt nur die Felder des Gerüsts (Radios «zielgruppe», Auswahl
@@ -88,19 +87,7 @@
   function karte(id) { var i = W.querySelector('input[data-id="' + id + '"]'); return i ? i.closest(".karte") : null; }
   function ordne(slug) {
     var box = $("#bausteine");
-    var reihe = (D.reihe || {})[slug] || (D.reihe || {})[""] || [];
-    // Korrektur A20 (Lionel 30.12.2026): Bausteine, die nicht in der Reihe der Branche stehen, ausblenden und abwählen;
-    // leere Reihe (Gesundheitsberufe): kein Paket, nur «Gespräch anfragen»
-    $$(".karte").forEach(function (k) {
-      var i = k.querySelector("input[data-id]");
-      if (!i) return;
-      var weg = !!slug && reihe.indexOf(i.dataset.id) < 0;
-      k.hidden = weg;
-      if (weg) i.checked = false;
-    });
-    var g = $("#ka-gespraech");
-    if (g) g.hidden = !(slug && !reihe.length);
-    reihe.forEach(function (id) { var k = karte(id); if (k) box.appendChild(k); });
+    ((D.reihe || {})[slug] || (D.reihe || {})[""] || []).forEach(function (id) { var k = karte(id); if (k) box.appendChild(k); });
     // Branchenpakete «bald» nur auf der Branchenseite zeigen, nicht im Konfigurator (Lionel 13.12.2026)
     (D.verborgen || []).forEach(function (id) { var k = karte(id); if (k) k.hidden = true; });
     $$(".karte").forEach(function (k) { k.classList.toggle("ka-vorschlag", !!slug && VORWAHL[slug] === k.dataset.ka); });
@@ -112,7 +99,7 @@
     if (vorwaehlen) {   // neue Branche: nur das Paket der Branchenseite vorwählen
       $$("input[data-id]").forEach(function (c) { c.checked = false; });
       var p = VORWAHL[sel.value] && W.querySelector('input[data-id="' + VORWAHL[sel.value] + '"]');
-      if (p && !p.disabled && !p.closest(".karte").hidden) p.checked = true;
+      if (p && !p.disabled) p.checked = true;
     }
     melde(sel, "change");
     zustandKarten(vorwaehlen);
@@ -339,7 +326,7 @@
   function zeige(n, a, fokus) {
     aktuell = n;
     $$(".schritt").forEach(function (s) { s.hidden = Number(s.dataset.schritt) !== n; });
-    $("#schritte-text").textContent = "Schritt " + n + " von 2";
+    $("#schritte-text").textContent = "Schritt " + n + " von 4";
     $$(".schritte li").forEach(function (li) {
       var i = Number(li.dataset.schritt), knopf = li.querySelector("button");
       li.classList.toggle("aktiv", i === n);
@@ -361,7 +348,7 @@
     W.setAttribute("data-schritt", String(n));
     $("#schritt-zurueck").hidden = n === 1 && ansicht === "wer";
     $("#schritt-weiter").hidden = n === 1 && (ansicht === "wer" || ansicht === "branche");
-    $("#schritt-weiter").textContent = n === 1 ? "Weiter" : "Gespräch anfragen";
+    $("#schritt-weiter").textContent = n === 1 ? "Weiter" : "Weiter zu Ihren Angaben";
     $("#ka-paket-titel").textContent = n === 2 ? D.paket.titel_2 : D.paket.titel_1;
     $("#ka-paket").hidden = n !== 2;
     if (n === 2) { einrichtungKarte(); paket(); }
@@ -439,7 +426,7 @@
     if (aktuell === 1) { if (pruefeSchritt1()) gehe(2, ansicht); return; }
     if (!pruefeSchritt1()) { zeige(1, ansicht, false); ersetze(1, ansicht); return; }
     speichern();
-    location.href = "/gespraech/";   // AVV: bis Lionels Ok keine Bestellung, nur Gespräch anfragen (30.12.2026)
+    location.href = $("#weiter").href + "&schritt=3";
   });
   $("#schritt-zurueck").addEventListener("click", function () {
     if (history.state && history.state.ka && history.state.tiefe > 0) { history.back(); return; }

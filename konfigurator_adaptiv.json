@@ -1,8 +1,5 @@
 {
  "_hinweis": "Konfigurator adaptiv (Lionel 11.12.2026): eine Seite /konfigurator/, Ablauf und Texte je nach Wahl (Gemeinde oder Unternehmen, dann Branche). Nur Deutsch wie bisher; FR/IT/EN nur als Hinweis «Konfigurator auf Deutsch». Branchentexte kommen aus branchen_neu/<slug>.json (h1, nutzen, fluss), Gemeinde-Texte wörtlich aus gemeinden/index.html (Prüfung: test_seiten.py), Preise nur aus assets/katalog.json. Vorschaubilder der Bausteine: erfundene Beispieldaten, gekennzeichnet. Keine Zeitangaben, keine neuen Versprechen.",
- "nur_gespraech": ["arztpraxen", "pflegeheime-spitex", "physiotherapie", "zahnarztpraxen"],
- "ohne_wartung": ["hotels-gastronomie", "kindergaerten-schulen", "vereine"],
- "gespraech": {"text": "Für Ihre Branche stellen wir kein Paket direkt zusammen. Was zu Ihrem Betrieb passt, klären wir gern in einem Gespräch.", "knopf": "Gespräch anfragen"},
  "ansichten": {
   "wer": {"titel": "Für wen stellen Sie zusammen?", "lead": "Wählen Sie zuerst, für wen Sie zusammenstellen. Danach sehen Sie den Preis sofort."},
   "branche": {"titel": "Ihre Branche", "lead": "Bausteine anklicken, Grösse wählen, der Monatspreis steht sofort daneben.",
@@ -24,12 +21,12 @@
  "summe": {"monat": "Monatssumme", "jahr": "Jahrespreis", "rabatt": "Bündelrabatt %(p)s %%", "leer": "Noch kein Baustein gewählt."},
  "paket": {"titel_1": "Ihr Preis", "titel_2": "Ihr Paket", "fuer": "Für", "branche": "Branche", "gemeinde": "Gemeinde", "einwohner": "Einwohner",
            "zahlweise": "Zahlweise", "monat": "Monatlich, monatlich kündbar", "jahr": "Jährlich: 12 Monate zum Preis von 10",
-           "jahr_gemeinde": "Jahresrechnung", "einrichtung": "Einrichtung", "selbst": "Selber einrichten", "uns": "Einrichtung durch uns",
+           "jahr_gemeinde": "Jahresrechnung", "einrichtung": "Einrichtung", "selbst": "Selbst einrichten", "uns": "Einrichtung durch uns",
            "aendern": "Auswahl ändern"},
  "gemeinde": {
   "chip": "Für Gemeinden",
-  "titel": "Mitwirken in Ihrer Gemeinde",
-  "text": "Ihre Bevölkerung bringt Vorschläge und Meinungen an einem Ort ein, und die Verwaltung behält den Überblick.",
+  "titel": "Digitale Beteiligung für Ihre Gemeinde.",
+  "text": "Eine Plattform für alle Beteiligungsprozesse — von Vorschlägen bis zum partizipativen Budget.",
   "stufen_titel": "Jahrespreis nach Einwohnerzahl",
   "stufe": "bis %(n)s Einwohner",
   "pro_jahr": "pro Jahr",

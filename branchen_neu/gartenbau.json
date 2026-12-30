@@ -84,7 +84,7 @@
     },
     "text": {
      "de": "Muster GmbH, Gartenpflege, Nr. 2027-041, CHF 1 860.00",
-     "fr": "Muster Sàrl, entretien du jardin, n° 2027-041, CHF 1 860.00",
+     "fr": "Muster SA, entretien du jardin, n° 2027-041, CHF 1 860.00",
      "it": "Muster SA, manutenzione giardino, n. 2027-041, CHF 1 860.00",
      "en": "Muster Ltd, garden maintenance, no. 2027-041, CHF 1,860.00"
     }
@@ -126,7 +126,7 @@
     },
     "text": {
      "de": "Dienstag, 09.15 Uhr: abgeglichen, Mahnlauf gestoppt",
-     "fr": "Mardi, 9 h 15 : rapproché, sommations arrêtées",
+     "fr": "Mardi, 9 h 15 : rapproché, relances arrêtées",
      "it": "Martedì, ore 9.15: abbinato, solleciti fermati",
      "en": "Tuesday, 9.15: matched, reminders stopped"
     }
@@ -157,7 +157,7 @@
    },
    "text": {
     "de": "Jede Erinnerung und Mahnung liegt zuerst als Entwurf vor. Bei einem langjährigen Kunden passen Sie den Text an, erst nach Ihrer Freigabe geht er hinaus.",
-    "fr": "Chaque rappel et chaque sommation sont d'abord prêts sous forme de brouillon. Pour un client de longue date, vous adaptez le texte ; il ne part qu'après votre validation.",
+    "fr": "Chaque rappel et chaque relance sont d'abord prêts sous forme de brouillon. Pour un client de longue date, vous adaptez le texte ; il ne part qu'après votre validation.",
     "it": "Ogni promemoria e sollecito è prima pronto come bozza. Per un cliente di lunga data adatta il testo; parte solo dopo la sua approvazione.",
     "en": "Every reminder and dunning letter is a draft first. For a long-standing customer you adjust the wording; it only goes out once you approve it."
    }
@@ -189,20 +189,20 @@
    "paket": true,
    "titel": {
     "de": "Offene Rechnungen: Erinnerung, Mahnung, Abgleich",
-    "fr": "Factures ouvertes : rappel, sommation, rapprochement",
+    "fr": "Factures ouvertes : rappel, relance, rapprochement",
     "it": "Fatture aperte: promemoria, sollecito, abbinamento",
     "en": "Open invoices: reminder, dunning, matching"
    },
    "schritte": [
     {
      "de": "QR-Rechnung für Ihre Arbeiten, aus Ihrer Software oder neu erstellt",
-     "fr": "Facture QR pour vos travaux, depuis votre logiciel ou nouvellement créée",
+     "fr": "Facture QR pour vos travaux, depuis votre logiciel ou nouvelle",
      "it": "Fattura QR per i suoi lavori, dal suo software o creata da zero",
      "en": "QR-bill for your work, from your software or newly created"
     },
     {
      "de": "Nach Fristablauf Erinnerung, später Mahnung nach Ihren Stufen",
-     "fr": "Après l'échéance, rappel, puis sommation selon vos niveaux",
+     "fr": "Après l'échéance, rappel, puis relance selon vos niveaux",
      "it": "Dopo la scadenza promemoria, poi sollecito secondo i suoi livelli",
      "en": "After the deadline a reminder, later dunning by your stages"
     },
@@ -214,7 +214,7 @@
     },
     {
      "de": "Zahlung aus dem E-Banking zugeordnet, Mahnlauf gestoppt",
-     "fr": "Paiement de l'e-banking attribué, sommations arrêtées",
+     "fr": "Paiement de l'e-banking attribué, relances arrêtées",
      "it": "Pagamento dall'e-banking abbinato, solleciti fermati",
      "en": "Payment from e-banking matched, reminders stopped"
     }
@@ -243,10 +243,10 @@
      "en": "Lost hours per site, from time tracking or reports"
     },
     {
-     "de": "Meldung und Rapport je Arbeitsort vorausgefüllt",
-     "fr": "Annonce et rapport par lieu de travail préremplis",
-     "it": "Notifica e rapporto per luogo di lavoro precompilati",
-     "en": "Notice and report per work site pre-filled"
+     "de": "Meldung bis zum 5. und Rapport je Arbeitsort vorausgefüllt",
+     "fr": "Annonce jusqu'au 5 et rapport par lieu de travail préremplis",
+     "it": "Notifica entro il 5 e rapporto per luogo di lavoro precompilati",
+     "en": "Notice due by the 5th and report per work site pre-filled"
     },
     {
      "de": "Sie entscheiden, welche Tage wetterbedingt sind, und reichen ein",
@@ -262,10 +262,10 @@
     }
    ],
    "beispiel": {
-    "de": "Baustelle Beispielhof, November: 2 Tage Ausfall, Abrechnung bis Ende Februar.",
-    "fr": "Chantier Beispielhof, novembre : 2 jours perdus, décompte d'ici fin février.",
-    "it": "Cantiere Beispielhof, novembre: 2 giorni persi, conteggio entro fine febbraio.",
-    "en": "Beispielhof site, November: 2 days lost, claim by the end of February."
+    "de": "Baustelle Beispielhof, November: 2 Tage Ausfall, Meldung fällig am 5.12., Abrechnung bis Ende Februar.",
+    "fr": "Chantier Beispielhof, novembre : 2 jours perdus, annonce due le 5.12, décompte d'ici fin février.",
+    "it": "Cantiere Beispielhof, novembre: 2 giorni persi, notifica entro il 5.12, conteggio entro fine febbraio.",
+    "en": "Beispielhof site, November: 2 days lost, notice due on 5 Dec, claim by the end of February."
    },
    "nach_mass": true
   },
@@ -280,7 +280,7 @@
    "schritte": [
     {
      "de": "Mitarbeitende geben Ausstellungsdatum ihrer Fachbewilligung an",
-     "fr": "Les collaborateurs indiquent la date de délivrance de leur permis",
+     "fr": "Les collaborateurs indiquent la date de leur permis",
      "it": "I collaboratori indicano la data della loro autorizzazione",
      "en": "Employees give the issue date of their licence"
     },
@@ -343,13 +343,13 @@
   {
    "titel": {
     "de": "Mahnstufen",
-    "fr": "Niveaux de sommation",
+    "fr": "Niveaux de relance",
     "it": "Livelli di sollecito",
     "en": "Dunning stages"
    },
    "text": {
     "de": "Mahnungen nach Ihren Fristen, auch die letzte Mahnung (in Vorbereitung), Verzugszins auf Wunsch.",
-    "fr": "Sommations selon vos délais, y compris la dernière sommation (en préparation), intérêts moratoires sur demande.",
+    "fr": "Rappels selon vos délais, y compris le dernier rappel (en préparation), intérêts moratoires sur demande.",
     "it": "Solleciti secondo i suoi termini, anche l'ultimo sollecito (in preparazione), interessi di mora su richiesta.",
     "en": "Reminders on your deadlines, including the final reminder (in preparation), late-payment interest on request."
    }
@@ -363,7 +363,7 @@
    },
    "text": {
     "de": "Zahlungen aus dem E-Banking werden zugeordnet, Bezahltes fällt aus dem Mahnlauf.",
-    "fr": "Les paiements de l'e-banking sont attribués, ce qui est payé sort de la procédure de sommation.",
+    "fr": "Les paiements de l'e-banking sont attribués, ce qui est payé sort des relances.",
     "it": "I pagamenti dall'e-banking vengono abbinati, ciò che è pagato esce dai solleciti.",
     "en": "Payments from e-banking are matched; paid invoices leave the reminder run."
    }
@@ -388,14 +388,14 @@
   "en": "See the package in detail (in German)"
  },
  "kurzantwort": {
-  "de_quelle": "Ein Gartenbaubetrieb kann mit Meyssens als Ablauf nach Mass (Preis nach Aufwand) die Schlechtwetterentschädigung Monat für Monat vorbereiten: Meldung und Rapport je Arbeitsort werden aus Zeiterfassung oder Rapporten vorausgefüllt. Mail-Assistent und Website-Chatbot folgen später. Welche Tage wetterbedingt sind, entscheiden Sie, unterschreiben und einreichen tun Sie und Ihre Mitarbeitenden selbst.",
-  "fr": "Avec Meyssens, une entreprise de paysagisme peut, par un processus sur mesure (prix selon le travail effectif), préparer mois après mois l'indemnité en cas d'intempéries : l'annonce et le rapport par lieu de travail sont préremplis à partir du relevé d'heures ou des rapports. L'assistant e-mail et le chatbot pour site web suivront plus tard. Vous décidez quels jours sont dus aux intempéries ; signer et déposer, vous et vos collaborateurs le faites vous-mêmes.",
-  "it": "Con Meyssens un'azienda di giardinaggio può, con un processo su misura (prezzo secondo l'impegno), preparare mese per mese l'indennità per intemperie: notifica e rapporto per luogo di lavoro vengono precompilati dalla registrazione del tempo o dai rapporti. L'assistente e-mail e il chatbot per il sito seguiranno più avanti. Quali giorni sono dovuti al maltempo lo decide Lei; firmare e inoltrare lo fanno Lei e i suoi collaboratori.",
-  "en": "With Meyssens, a landscaping business can prepare the bad-weather compensation month by month as a custom process (priced by effort): the notice and the report per work site are pre-filled from time tracking or reports. The e-mail assistant and the website chatbot will follow later. You decide which days were due to weather; you and your employees sign and submit yourselves."
+  "de_quelle": "Ein Gartenbaubetrieb kann mit Meyssens die Schlechtwetterentschädigung Monat für Monat vorbereiten: Meldung und Rapport je Arbeitsort werden aus Zeiterfassung oder Rapporten vorausgefüllt, die Frist bis zum 5. des Folgemonats wird überwacht. Mail-Assistent und Website-Chatbot folgen später. Welche Tage wetterbedingt sind, entscheiden Sie, unterschreiben und einreichen tun Sie und Ihre Mitarbeitenden selbst.",
+  "fr": "Avec Meyssens, une entreprise de paysagisme peut préparer mois après mois l'indemnité en cas d'intempéries : l'annonce et le rapport par lieu de travail sont préremplis à partir du relevé d'heures ou des rapports, et le délai jusqu'au 5 du mois suivant est surveillé. L'assistant e-mail et le chatbot pour site web suivront plus tard. Vous décidez quels jours sont dus aux intempéries ; signer et déposer, vous et vos collaborateurs le faites vous-mêmes.",
+  "it": "Con Meyssens un'azienda di giardinaggio può preparare mese per mese l'indennità per intemperie: notifica e rapporto per luogo di lavoro vengono precompilati dalla registrazione del tempo o dai rapporti, e la scadenza entro il 5 del mese successivo viene sorvegliata. L'assistente e-mail e il chatbot per il sito seguiranno più avanti. Quali giorni sono dovuti al maltempo lo decide Lei; firmare e inoltrare lo fate Lei e i suoi collaboratori.",
+  "en": "With Meyssens, a landscaping business can prepare the bad-weather compensation month by month: the notice and the report per work site are pre-filled from time tracking or reports, and the deadline of the 5th of the following month is monitored. The e-mail assistant and the website chatbot will follow later. You decide which days were due to weather; you and your employees sign and submit yourselves."
  },
  "preis_text": {
   "de_quelle": "Passendes Paket «Mahnwesen», persönliches Nachfassen statt nur Automatik: Jede Erinnerung und Mahnung liegt als Entwurf vor, Sie passen sie bei Bedarf an und geben sie frei; bezahlte Rechnungen fallen von selbst aus dem Mahnlauf. Ab %(monat)s pro Monat, monatlich kündbar.",
-  "fr": "Forfait adapté « Gestion des rappels », un suivi personnel plutôt que la seule automatisation : chaque rappel et chaque sommation sont prêts sous forme de brouillon, vous les adaptez si besoin et les validez ; les factures payées sortent d'elles-mêmes de la procédure de sommation. Dès %(monat)s par mois, résiliable chaque mois.",
+  "fr": "Forfait adapté « Gestion des rappels », un suivi personnel plutôt que la seule automatisation : chaque rappel et chaque relance sont prêts sous forme de brouillon, vous les adaptez si besoin et les validez ; les factures payées sortent d'elles-mêmes du processus de relance. Dès %(monat)s par mois, résiliable chaque mois.",
   "it": "Pacchetto adatto «Gestione dei solleciti», un seguito personale invece della sola automazione: ogni promemoria e sollecito è pronto come bozza, Lei lo adatta se necessario e lo approva; le fatture pagate escono da sole dal ciclo dei solleciti. Da %(monat)s al mese, disdicibile ogni mese.",
   "en": "Suitable package “Payment reminders”, personal follow-up rather than automation alone: every reminder and dunning letter is ready as a draft, you adjust it if needed and approve it; paid invoices drop out of the reminder run by themselves. From %(monat)s per month, cancellable monthly."
  },
@@ -453,7 +453,7 @@
     "en": "What does automation cost for a landscaping business?"
    },
    "antwort": {
-    "fr": "Pour ce secteur, le forfait « Gestion des rappels » convient. Prix et durée : voir « Vos offres » plus haut. Un suivi personnel plutôt que la seule automatisation : chaque rappel et chaque sommation sont prêts sous forme de brouillon, vous les adaptez si besoin et les validez. Tous les prix mensuels figurent sur la page Prix.",
+    "fr": "Pour ce secteur, le forfait « Gestion des rappels » convient. Prix et durée : voir « Vos offres » plus haut. Un suivi personnel plutôt que la seule automatisation : chaque rappel et chaque relance sont prêts sous forme de brouillon, vous les adaptez si besoin et les validez. Tous les prix mensuels figurent sur la page Prix.",
     "it": "Per questo settore è adatto il pacchetto «Gestione dei solleciti». Prezzo e durata: vedi «Le sue offerte» più in alto. Un seguito personale invece della sola automazione: ogni promemoria e sollecito è pronto come bozza, Lei lo adatta se necessario e lo approva. Tutti i prezzi mensili si trovano nella pagina Prezzi.",
     "en": "For this industry the “Payment reminders” package fits. Price and term: see “Your options” above. Personal follow-up rather than automation alone: every reminder and dunning letter is ready as a draft, you adjust it if needed and approve it. All monthly prices are on the Prices page."
    }

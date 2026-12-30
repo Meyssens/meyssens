@@ -25,7 +25,6 @@
 {{head}}
 <link rel="stylesheet" href="/assets/stil.css?v=b3597b2b5a">
 <link rel="stylesheet" href="/assets/branche.css?v=fe96b20e0f">{{stil2}}
-<link rel="stylesheet" href="/assets/seite-branchen.css?v=00c4f40ad0">
 {{ld}}
 </head>
 <body class="stil lang bn" data-sprachen="{{sprachen_js}}">
@@ -33,7 +32,21 @@
 {{kopf}}
 
 <main id="main" class="branche bn-seite" data-branche-neu="{{slug}}">
-{{held}}{{ansicht}}
+<section class="bn-held">
+  <div class="bn-held-innen">
+    <div class="bn-held-text">
+{{krumen}}
+      <p class="bn-chip" data-i18n="bn.chip">{{chip}}</p>
+      <h1 data-i18n="bn.h1">{{h1}}</h1>
+      <p class="bn-nutzen" data-i18n="bn.nutzen">{{nutzen}}</p>
+    </div>
+{{fluss}}
+{{paket_kurz}}
+    <div class="bn-sprung" role="navigation" aria-label="Auf dieser Seite" data-i18n-aria="b.sprung">
+      <a href="#angebote" data-i18n="b.sprung.angebote">Angebote und Preise</a><a href="#ablaeufe" data-i18n="b.sprung.ablaeufe">Abläufe</a><a href="#fragen" data-i18n="b.sprung.fragen">Fragen</a>
+    </div>
+  </div>
+</section>
 
 {{angebote}}{{ablaeufe_abschnitt}}{{bald_abschnitt}}
 {{rechner}}<section id="fragen">
@@ -55,10 +68,10 @@
 {{langtext}}<section id="quellen" class="bn-flaeche bn-quellen">
   <h2 data-i18n="b.quellen.titel">Quellen</h2>
   <p class="bn-klein" data-i18n="b.quellen.hinweis">Allgemeine Information, keine Rechtsberatung. Die Quellen sind meist nur auf Deutsch verfügbar.</p>
-{{quellen_auf}}  <ul>
+  <ul>
 {{quellen}}
   </ul>
-{{quellen_zu}}{{weiterlesen}}
+{{weiterlesen}}
 </section>
 
 </main>
@@ -74,6 +87,6 @@
 
 {{skripte}}
 <script src="/assets/anfrage.js?v=74a2de33db" defer></script>
-<script src="/assets/branche.js?v=80a7e7123a" defer></script>
+<script src="/assets/branche.js?v=87e3735f04" defer></script>
 </body>
 </html>

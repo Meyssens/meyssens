@@ -1,7 +1,6 @@
 # GitHub Pages (Jekyll): Quelldateien für build.py und Tests nicht veröffentlichen
 exclude:
   - build.py
-  - start_unten_ableiten.py
   - sprachseiten.py
   - test_seiten.py
   - __pycache__
@@ -55,5 +54,3 @@ exclude:
   - saas_seiten.py
   - fristen_vorschau.py
   - fristen_2027.json
-  - gesundheit_entfernt.py
-  - archiv

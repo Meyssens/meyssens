@@ -20,8 +20,6 @@ from pathlib import Path
 from bs4 import BeautifulSoup
 from bs4.formatter import HTMLFormatter
 
-import gesundheit_entfernt as GE
-
 
 class _Format(HTMLFormatter):
     # Attribute in der Reihenfolge des Originals, leere Elemente ohne «/>», wie die deutschen Seiten
@@ -36,13 +34,13 @@ SPRACHEN = ("fr", "it", "en")
 HREFLANG = {"de": "de-CH", "fr": "fr-CH", "it": "it-CH", "en": "en"}
 OG_LOCALE = {"fr": "fr_CH", "it": "it_CH", "en": "en_GB"}
 # /gemeinden/ hat keine Meta-Übersetzungen in der Sprachdatei: hier, mit denselben Aussagen wie die deutsche Beschreibung
-GEMEINDEN_META = {  # Endtext 08 (30.12.2026), wie die deutsche Beschreibung
-    "fr": {"title": "Plateforme de participation pour les communes | Meyssens",
-           "desc": "La population fait des propositions, répond à des sondages et débat. Adresse dédiée, quatre langues, prix annuel selon le nombre d’habitants. Voir les prix."},
-    "it": {"title": "Piattaforma di partecipazione per i comuni | Meyssens",
-           "desc": "La popolazione fa proposte, partecipa a sondaggi e discute. Indirizzo dedicato, quattro lingue, prezzo annuale in base al numero di abitanti. Scopra i prezzi."},
-    "en": {"title": "Participation platform for municipalities | Meyssens",
-           "desc": "Residents make proposals, take part in surveys and join the discussion. Your own address, four languages, annual price based on population. See prices."},
+GEMEINDEN_META = {
+    "fr": {"title": "Participation citoyenne numérique pour les communes | Meyssens",
+           "desc": "Participation citoyenne numérique pour les communes en Suisse : plateforme basée sur Decidim, prix annuel selon le nombre d'habitants."},
+    "it": {"title": "Partecipazione digitale per i comuni | Meyssens",
+           "desc": "Partecipazione digitale dei cittadini per i comuni in Svizzera: piattaforma basata su Decidim, prezzo annuale secondo il numero di abitanti."},
+    "en": {"title": "Digital citizen participation for municipalities | Meyssens",
+           "desc": "Digital citizen participation for municipalities in Switzerland: a platform based on Decidim, annual price by population."},
 }
 LESEN = r"""async (quelle) => {
   const s = document.createElement('script'); s.textContent = quelle + `
@@ -57,8 +55,6 @@ def seiten(root):
     # (Pfad, Sprachdatei) aller Seiten mit Sprachwahl
     liste = [("/", "assets/start-sprachen.js"), ("/gemeinden/", "assets/gemeinden-sprachen.js")]
     for d in sorted((root / "branchen").glob("*/index.html")):
-        if GE.entfernt("/branchen/%s/" % d.parent.name):
-            continue  # Gesundheitsberufe entfernt (30.12.2026): nur Weiterleitung, keine Sprachfassung
         if "data-branche-neu=" in d.read_text(encoding="utf-8"):
             liste.append(("/branchen/%s/" % d.parent.name, "assets/branche-%s-sprachen.js" % d.parent.name))
     return liste
@@ -201,5 +197,4 @@ def erzeuge(root):
             ziel.parent.mkdir(parents=True, exist_ok=True)
             ziel.write_text(uebersetzen(datei.read_text(encoding="utf-8"), pfad, lang, d, meta, uebersetzte), encoding="utf-8")
             neu.append(url_von(pfad, lang))
-    GE.schreibe_weiterleitungen(root, SPRACHEN)  # /fr/ /it/ /en/ der entfernten Seiten: Weiterleitung, nicht in der Sitemap
     return neu

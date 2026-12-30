@@ -82,17 +82,11 @@ def pruefe(slug, n, sitemap, llms, konfig):
             tief = BN.tief_paket(n, KT, ROOT) if n.get("tief") else None
         except SystemExit as e:
             return f + ["Tiefenausbau: %s" % e]
-        # Endtext 05b (C2, 30.12.2026): Büro-Paket bzw. Basis aus dem Katalog mit festem Monatspreis statt des Einzelpakets
-        e5 = BN.e05b(slug)
-        p5 = e5["paket"] if e5 and e5.get("paket") and not tief else None
-        bid_preis = p5 or bid
-        ab_rp = tief["stufen"][0]["preis_monat_rappen"] if tief else KT.ab_monat(bid_preis)
+        ab_rp = tief["stufen"][0]["preis_monat_rappen"] if tief else KT.ab_monat(bid)
         preis = BN.chf_rappen(ab_rp) if tief else KT.chf(ab_rp)
-        bald = tief["bald"] if tief else KT.bald(bid_preis)
-        held = block(seite, '<section class="bn-held')
-        # Pferd-Stil (30.12.2026): Preiszeile in «Was kostet es?» (pf-drei); Garagen behält bn-paket-kurz
-        kurz = (block(held, '<div class="bn-paket-kurz">', "</div>") if '<div class="bn-paket-kurz">' in held
-                else block(held, '<p class="pf-antwort" data-i18n-html="b.preiszeile">', "</p>"))
+        bald = tief["bald"] if tief else KT.bald(bid)
+        held = block(seite, '<section class="bn-held">')
+        kurz = block(held, '<div class="bn-paket-kurz">', "</div>")
         if "<strong>%s</strong>" % preis not in kurz:
             f.append("erster Bildschirm: Preis %s (Katalog) fehlt" % preis)
         for b_ in re.findall(r"CHF\s?[\d'’]+(?:\.\d\d)?", sichtbar(kurz)):
@@ -112,10 +106,6 @@ def pruefe(slug, n, sitemap, llms, konfig):
         katalog_monate = {KT.chf(KT.ab_monat(x["katalog"])) for x in PK.PAKETE} | {KT.chf(KT.ab_monat(b)) for b in ("mailassistent", "chatbot")}
         if tief:
             katalog_monate |= {BN.chf_rappen(x["preis_monat_rappen"]) for x in tief["stufen"]}
-        if p5:
-            katalog_monate.add(preis)
-        # Einrichtung durch uns (Satz KT.einrichtung_satz, Lionel 30.12.2026): Betrag aus dem Katalog
-        katalog_monate |= {KT.chf(x["preis_rappen"]) for x in KT.einrichtung_preise()[1][:1]}
         for b_ in re.findall(r"CHF\s?[\d'’]+(?:\.\d\d)?", sichtbar(angebote)):
             if b_ not in katalog_monate:
                 f.append("Angebote: Betrag %s nicht im Katalog" % b_)
@@ -134,7 +124,7 @@ def pruefe(slug, n, sitemap, llms, konfig):
         if tief:
             if angebote:
                 f.append("JSON-LD: Tiefenausbau ohne Katalogeintrag darf kein Angebot #paket enthalten")
-        elif not angebote or not all(o and round(float(o.get("lowPrice", o.get("price", -1))) * 100) == KT.ab_monat(bid_preis)
+        elif not angebote or not all(o and round(float(o.get("lowPrice", o.get("price", -1))) * 100) == KT.ab_monat(bid)
                                    and o.get("priceCurrency") == "CHF" for o in angebote):
             f.append("JSON-LD: Service #paket ohne Angebot zum Katalogpreis %s" % preis)
         # Rechner und Knopf
@@ -144,11 +134,6 @@ def pruefe(slug, n, sitemap, llms, konfig):
             f += ["rechner: " + x for x in BN.pruefe_rechner(slug, r)]
             if not rechner:
                 f.append("Rechner fehlt auf der Seite")
-            elif "data-rechner2" in rechner:
-                # Endtext 05 / E-272 (30.12.2026): Felder leer, kein Vergleich mit dem Paketpreis
-                if re.search(r"<input[^>]*value=", rechner) or "CHF %s" % preis.split()[-1] in rechner.replace("<strong>", "") \
-                        or rechner.count("<label for=") != 3 or 'aria-live="polite"' not in rechner:
-                    f.append("Rechner (Endtext 05): Felder vorbelegt, Paketpreis genannt oder Labels/aria-live fehlen")
             else:
                 if 'data-preis-rappen="%d"' % ab_rp not in rechner:
                     f.append("Rechner: Paketpreis nicht aus dem Katalog")
@@ -170,10 +155,8 @@ def pruefe(slug, n, sitemap, llms, konfig):
                 if link in seite or 'data-i18n="b.vormerken"' not in held:
                     f.append("Status «bald»: Knopf darf nicht bestellen, «Bald verfügbar: vormerken» fehlt")
             else:
-                # Lionel 30.12.2026 (über zus): kein Bestell-/Konfigurator-Knopf mehr, sondern «Gespräch anfragen» -> /gespraech/
-                gespraech = re.compile(r'href="/gespraech/" class="btn-p[^"]*"[^>]*data-i18n="b.gespraech">Gespräch anfragen<')
-                if link in seite or not gespraech.search(held) or not gespraech.search(block(seite, 'id="bn-leiste"', "</div>")):
-                    f.append("Hauptknopf «Gespräch anfragen» (/gespraech/) fehlt im ersten Bildschirm oder in der Leiste, oder Bestellknopf noch da")
+                if link not in held or link not in block(seite, 'id="bn-leiste"', "</div>"):
+                    f.append("Knopf zum Konfigurator (%s) fehlt im ersten Bildschirm oder in der Leiste" % link)
                 if '<option value="%s">' % slug not in konfig:
                     f.append("/konfigurator/: Branche fehlt in der Auswahl")
                 vorwahl = re.search(r'<script type="application/json" id="konfigurator-vorwahl">(.*?)</script>', konfig, flags=re.S)
@@ -185,7 +168,7 @@ def pruefe(slug, n, sitemap, llms, konfig):
         else:
             f.append("rechner fehlt in der Datei")
     else:
-        if "Preis nach Aufwand" not in sichtbar(block(seite, '<section class="bn-held')):
+        if "Preis nach Aufwand" not in sichtbar(block(seite, '<section class="bn-held">')):
             f.append("ohne Paket: «Preis nach Aufwand» fehlt")
     # Sprachseiten, hreflang, interne Links
     for s in SPR:

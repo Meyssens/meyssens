@@ -89,7 +89,7 @@
     },
     "text": {
      "de": "Muster GmbH, Treppengeländer, Nr. 2027-064, CHF 6 150.00",
-     "fr": "Muster Sàrl, garde-corps d'escalier, n° 2027-064, CHF 6 150.00",
+     "fr": "Muster SA, garde-corps d'escalier, n° 2027-064, CHF 6 150.00",
      "it": "Muster SA, ringhiera delle scale, n. 2027-064, CHF 6 150.00",
      "en": "Muster Ltd, stair railing, no. 2027-064, CHF 6,150.00"
     }
@@ -131,7 +131,7 @@
     },
     "text": {
      "de": "Mittwoch, 14.05 Uhr: abgeglichen, Mahnlauf gestoppt",
-     "fr": "Mercredi, 14 h 05 : rapproché, sommations arrêtées",
+     "fr": "Mercredi, 14 h 05 : rapproché, relances arrêtées",
      "it": "Mercoledì, ore 14.05: abbinato, solleciti fermati",
      "en": "Wednesday, 14.05: matched, reminders stopped"
     }
@@ -162,7 +162,7 @@
    },
    "text": {
     "de": "Jede Erinnerung und Mahnung liegt zuerst als Entwurf vor. Bei einem langjährigen Kunden passen Sie den Text an, erst nach Ihrer Freigabe geht er hinaus.",
-    "fr": "Chaque rappel et chaque sommation sont d'abord prêts sous forme de brouillon. Pour un client de longue date, vous adaptez le texte ; il ne part qu'après votre validation.",
+    "fr": "Chaque rappel et chaque relance sont d'abord prêts sous forme de brouillon. Pour un client de longue date, vous adaptez le texte ; il ne part qu'après votre validation.",
     "it": "Ogni promemoria e sollecito è prima pronto come bozza. Per un cliente di lunga data adatta il testo; parte solo dopo la sua approvazione.",
     "en": "Every reminder and dunning letter is a draft first. For a long-standing customer you adjust the wording; it only goes out once you approve it."
    }
@@ -194,20 +194,20 @@
    "paket": true,
    "titel": {
     "de": "Offene Rechnungen: Erinnerung, Mahnung, Abgleich",
-    "fr": "Factures ouvertes : rappel, sommation, rapprochement",
+    "fr": "Factures ouvertes : rappel, relance, rapprochement",
     "it": "Fatture aperte: promemoria, sollecito, abbinamento",
     "en": "Open invoices: reminder, dunning, matching"
    },
    "schritte": [
     {
      "de": "QR-Rechnung für Ihre Arbeiten, aus Ihrer Software oder neu erstellt",
-     "fr": "Facture QR pour vos travaux, depuis votre logiciel ou nouvellement créée",
+     "fr": "Facture QR pour vos travaux, depuis votre logiciel ou nouvelle",
      "it": "Fattura QR per i suoi lavori, dal suo software o creata da zero",
      "en": "QR-bill for your work, from your software or newly created"
     },
     {
      "de": "Nach Fristablauf Erinnerung, später Mahnung nach Ihren Stufen",
-     "fr": "Après l'échéance, rappel, puis sommation selon vos niveaux",
+     "fr": "Après l'échéance, rappel, puis relance selon vos niveaux",
      "it": "Dopo la scadenza promemoria, poi sollecito secondo i suoi livelli",
      "en": "After the deadline a reminder, later dunning by your stages"
     },
@@ -219,14 +219,14 @@
     },
     {
      "de": "Zahlung aus dem E-Banking zugeordnet, Mahnlauf gestoppt",
-     "fr": "Paiement de l'e-banking attribué, sommations arrêtées",
+     "fr": "Paiement de l'e-banking attribué, relances arrêtées",
      "it": "Pagamento dall'e-banking abbinato, solleciti fermati",
      "en": "Payment from e-banking matched, reminders stopped"
     }
    ],
    "beispiel": {
     "de": "Rechnung 2027-064 an die Muster GmbH für das Treppengeländer, CHF 6 150.00: Erinnerung am 12. Tag freigegeben, Zahlung fünf Tage später abgeglichen.",
-    "fr": "Facture 2027-064 à Muster Sàrl pour le garde-corps d'escalier, CHF 6 150.00 : rappel validé le 12e jour, paiement rapproché cinq jours plus tard.",
+    "fr": "Facture 2027-064 à Muster SA pour le garde-corps d'escalier, CHF 6 150.00 : rappel validé le 12e jour, paiement rapproché cinq jours plus tard.",
     "it": "Fattura 2027-064 a Muster SA per la ringhiera delle scale, CHF 6 150.00: promemoria approvato il 12° giorno, pagamento abbinato cinque giorni dopo.",
     "en": "Invoice 2027-064 to Muster Ltd for the stair railing, CHF 6,150.00: reminder approved on day 12, payment matched five days later."
    }
@@ -346,13 +346,13 @@
   {
    "titel": {
     "de": "Mahnstufen",
-    "fr": "Niveaux de sommation",
+    "fr": "Niveaux de relance",
     "it": "Livelli di sollecito",
     "en": "Dunning stages"
    },
    "text": {
     "de": "Mahnungen nach Ihren Fristen, auch die letzte Mahnung (in Vorbereitung), Verzugszins auf Wunsch.",
-    "fr": "Sommations selon vos délais, y compris la dernière sommation (en préparation), intérêts moratoires sur demande.",
+    "fr": "Rappels selon vos délais, y compris le dernier rappel (en préparation), intérêts moratoires sur demande.",
     "it": "Solleciti secondo i suoi termini, anche l'ultimo sollecito (in preparazione), interessi di mora su richiesta.",
     "en": "Reminders on your deadlines, including the final reminder (in preparation), late-payment interest on request."
    }
@@ -366,7 +366,7 @@
    },
    "text": {
     "de": "Zahlungen aus dem E-Banking werden zugeordnet, Bezahltes fällt aus dem Mahnlauf.",
-    "fr": "Les paiements de l'e-banking sont attribués, ce qui est payé sort de la procédure de sommation.",
+    "fr": "Les paiements de l'e-banking sont attribués, ce qui est payé sort des relances.",
     "it": "I pagamenti dall'e-banking vengono abbinati, ciò che è pagato esce dai solleciti.",
     "en": "Payments from e-banking are matched; paid invoices leave the reminder run."
    }
@@ -374,7 +374,7 @@
  ],
  "kommt": {
   "de": "Terminvorschläge in der Wartungserinnerung, Fälligkeit aus letzter Wartung und Ihren Intervallen.",
-  "fr": "propositions de rendez-vous dans le rappel d'entretien, échéance calculée d'après le dernier entretien et vos intervalles.",
+  "fr": "Propositions de rendez-vous dans le rappel d'entretien, échéance calculée d'après le dernier entretien et vos intervalles.",
   "it": "Proposte di appuntamento nel promemoria di manutenzione, scadenza calcolata dall'ultima manutenzione e dai suoi intervalli.",
   "en": "Suggested dates in the maintenance reminder, due dates worked out from the last service and your intervals."
  },
@@ -397,13 +397,13 @@
   "en": "See the package in detail (in German)"
  },
  "kurzantwort": {
-  "de": "Eine Schlosserei oder ein Metallbaubetrieb kann mit Meyssens das Nachfassen offener Rechnungen vereinfachen: Erinnerungen und Mahnungen entstehen als Entwurf, Zahlungen aus dem E-Banking werden den Rechnungen zugeordnet. Erinnerungen an vereinbarte Wartungen von Toren und Türen und das Nachfassen von Offerten kommen als weitere Pakete dazu. Jeden Entwurf prüfen Sie und geben ihn selbst frei.",
-  "fr": "Avec Meyssens, une serrurerie ou une entreprise de construction métallique simplifie le suivi des factures ouvertes : rappels et sommations sont préparés comme brouillons, les paiements de l'e-banking sont attribués aux factures. Les rappels pour l'entretien convenu des portails et des portes et la relance des offres s'y ajoutent comme forfaits. Vous relisez et validez vous-même chaque brouillon.",
-  "it": "Con Meyssens un fabbro o un'azienda di carpenteria metallica semplifica il seguito delle fatture aperte: promemoria e solleciti nascono come bozza, i pagamenti dall'e-banking vengono abbinati alle fatture. I promemoria per la manutenzione concordata di cancelli e porte e il sollecito delle offerte si aggiungono come pacchetti. Ogni bozza la controlla e la approva Lei.",
-  "en": "With Meyssens, a metalwork or steel fabrication business makes following up open invoices easier: reminders and dunning letters are prepared as drafts, and payments from e-banking are matched to the invoices. Reminders for agreed servicing of gates and doors and following up quotes come as further packages. You check and approve every draft yourself."
+  "de": "Eine Schlosserei oder ein Metallbaubetrieb kann mit Meyssens das Nachfassen offener Rechnungen vereinfachen: Erinnerungen und Mahnungen entstehen als Entwurf, Zahlungen aus dem E-Banking werden den Rechnungen zugeordnet. Erinnerungen an vereinbarte Wartungen von Toren und Türen und bald das Nachfassen von Offerten kommen als weitere Pakete dazu. Jeden Entwurf prüfen Sie und geben ihn selbst frei.",
+  "fr": "Avec Meyssens, une serrurerie ou une entreprise de construction métallique simplifie le suivi des factures ouvertes : rappels et relances sont préparés comme brouillons, les paiements de l'e-banking sont attribués aux factures. Les rappels pour l'entretien convenu des portails et des portes et bientôt la relance des offres s'y ajoutent comme forfaits. Vous relisez et validez vous-même chaque brouillon.",
+  "it": "Con Meyssens un fabbro o un'azienda di carpenteria metallica semplifica il seguito delle fatture aperte: promemoria e solleciti nascono come bozza, i pagamenti dall'e-banking vengono abbinati alle fatture. I promemoria per la manutenzione concordata di cancelli e porte e presto il sollecito delle offerte si aggiungono come pacchetti. Ogni bozza la controlla e la approva Lei.",
+  "en": "With Meyssens, a metalwork or steel fabrication business makes following up open invoices easier: reminders and dunning letters are prepared as drafts, and payments from e-banking are matched to the invoices. Reminders for agreed servicing of gates and doors and, soon, following up quotes come as further packages. You check and approve every draft yourself."
  },
  "preis_text": {
-  "fr": "Forfait adapté « Gestion des rappels », un suivi personnel plutôt que la seule automatisation : chaque rappel et chaque sommation sont prêts sous forme de brouillon, vous les adaptez si besoin et les validez ; les factures payées sortent d'elles-mêmes de la procédure de sommation. Dès %(monat)s par mois, résiliable chaque mois.",
+  "fr": "Forfait adapté « Gestion des rappels », un suivi personnel plutôt que la seule automatisation : chaque rappel et chaque relance sont prêts sous forme de brouillon, vous les adaptez si besoin et les validez ; les factures payées sortent d'elles-mêmes du processus de relance. Dès %(monat)s par mois, résiliable chaque mois.",
   "it": "Pacchetto adatto «Gestione dei solleciti», un seguito personale invece della sola automazione: ogni promemoria e sollecito è pronto come bozza, Lei lo adatta se necessario e lo approva; le fatture pagate escono da sole dal ciclo dei solleciti. Da %(monat)s al mese, disdicibile ogni mese.",
   "en": "Suitable package “Payment reminders”, personal follow-up rather than automation alone: every reminder and dunning letter is ready as a draft, you adjust it if needed and approve it; paid invoices drop out of the reminder run by themselves. From %(monat)s per month, cancellable monthly."
  },
@@ -411,13 +411,13 @@
   {
    "frage": {
     "de": "Geht eine Mahnung ohne meine Freigabe hinaus?",
-    "fr": "Une sommation part-elle sans ma validation ?",
+    "fr": "Une relance part-elle sans ma validation ?",
     "it": "Un sollecito parte senza la mia approvazione?",
     "en": "Does a dunning letter go out without my approval?"
    },
    "antwort": {
     "de": "Nein. Jede Erinnerung und Mahnung liegt zuerst als Entwurf vor. Automatisch versendet wird nur, wenn Sie das ausdrücklich einschalten.",
-    "fr": "Non. Chaque rappel et chaque sommation sont d'abord prêts sous forme de brouillon. L'envoi automatique n'a lieu que si vous l'activez expressément.",
+    "fr": "Non. Chaque rappel et chaque relance sont d'abord prêts sous forme de brouillon. L'envoi automatique n'a lieu que si vous l'activez expressément.",
     "it": "No. Ogni promemoria e sollecito è prima pronto come bozza. L'invio automatico avviene solo se Lei lo attiva espressamente.",
     "en": "No. Every reminder and dunning letter is a draft first. Automatic sending only happens if you explicitly switch it on."
    }
@@ -439,7 +439,7 @@
   {
    "frage": {
     "de": "Kann ich Fristen und Mahnstufen selbst festlegen?",
-    "fr": "Puis-je fixer moi-même les délais et les niveaux de sommation ?",
+    "fr": "Puis-je fixer moi-même les délais et les niveaux de relance ?",
     "it": "Posso stabilire io scadenze e livelli di sollecito?",
     "en": "Can I set the deadlines and dunning stages myself?"
    },
@@ -473,7 +473,7 @@
    },
    "antwort": {
     "de": "Für diese Branche passt das Paket «Mahnwesen». Preis und Laufzeit stehen oben unter «Ihre Angebote». Persönliches Nachfassen statt nur Automatik: Jede Erinnerung und Mahnung liegt als Entwurf vor, Sie passen sie bei Bedarf an und geben sie frei. Alle Monatspreise stehen auf der Seite Preise.",
-    "fr": "Pour ce secteur, le forfait « Gestion des rappels » convient. Prix et durée : voir « Vos offres » plus haut. Un suivi personnel plutôt que la seule automatisation : chaque rappel et chaque sommation sont prêts sous forme de brouillon, vous les adaptez si besoin et les validez. Tous les prix mensuels figurent sur la page Prix.",
+    "fr": "Pour ce secteur, le forfait « Gestion des rappels » convient. Prix et durée : voir « Vos offres » plus haut. Un suivi personnel plutôt que la seule automatisation : chaque rappel et chaque relance sont prêts sous forme de brouillon, vous les adaptez si besoin et les validez. Tous les prix mensuels figurent sur la page Prix.",
     "it": "Per questo settore è adatto il pacchetto «Gestione dei solleciti». Prezzo e durata: vedi «Le sue offerte» più in alto. Un seguito personale invece della sola automazione: ogni promemoria e sollecito è pronto come bozza, Lei lo adatta se necessario e lo approva. Tutti i prezzi mensili si trovano nella pagina Prezzi.",
     "en": "For this industry the “Payment reminders” package fits. Price and term: see “Your options” above. Personal follow-up rather than automation alone: every reminder and dunning letter is ready as a draft, you adjust it if needed and approve it. All monthly prices are on the Prices page."
    }

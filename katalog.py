@@ -267,16 +267,3 @@ def start_uebersetzt(e):
     """Kennzeichnung {de, fr, it, en} für einen Eintrag aus startbereitschaft.json (Paket oder Gemeinde-Teil)."""
     werktage = e.get("werktage") or e.get("werktage_auftrag")
     return uebersetze(START["texte"][e["modus"]], werktage)
-
-# Lionel 30.12.2026 (via web): ersetzt überall «ohne Einrichtungsgebühr». Fassung 30.12. 17:05: «Selber einrichten: CHF 0. Durch uns: einmalig CHF 490.» Betrag = kleinste Staffel «Einrichtung durch uns» aus dem Katalog.
-EINRICHTUNG_SATZ = {
-    "de": "Selber einrichten: %s. Durch uns: einmalig %s.",
-    "fr": "Mise en place par vous-même\u00a0: %s. Par nos soins\u00a0: %s une fois.",
-    "it": "Configurazione da sé: %s. Da parte nostra: %s una tantum.",
-    "en": "Set-up by yourself: %s. By us: one-off %s.",
-}
-
-
-def einrichtung_satz(sprache="de"):
-    _, st = einrichtung_preise()
-    return EINRICHTUNG_SATZ[sprache] % (chf(0), chf(st[0]["preis_rappen"]))

@@ -21,8 +21,6 @@ import html
 import json
 import re
 
-import gesundheit_entfernt as GE
-
 DATEI = "branchen_neu.json"
 SPRACHEN = ("fr", "it", "en")
 
@@ -40,9 +38,6 @@ STATIONEN = ("eingang", "automatik", "freigabe", "ergebnis")
 # «Gespräch ab 5. Januar» als Angebot ist verboten; Daten wie «ab 1. Januar 2027» (neue Pflicht) sind erlaubt.
 VERBOTEN = re.compile(r"pilot|gratis|kostenlos|gratuit|gratuito|free of charge|for free|ab 5\. januar|5 janvier|5 gennaio|5 january|january 5", re.I)
 ORDNER = "branchen_neu"  # je Branche eine Datei <slug>.json; _allgemein.json ergänzt den Block «allgemein» für Aufbau 2
-# Endtext 05b (mail, 30.12.2026): je Branche Paket, Nutzen-Satz und Beispiel-Entwurf (erfundene Daten); von lade() gefüllt
-E05B_DATEI = "_endtext05b.json"
-E05B = {}
 
 
 # Zusatzstil für Aufbau 2, im Kopf der Seite eingebettet (assets/branche.css und damit die Garagen-Seite bleiben unverändert)
@@ -83,22 +78,6 @@ MODUL_DATEI = "_module.json"
 TIEF_STATUS = ("ok", "offen", "frist", "entwurf")
 TIEF_KOPF = ('\n<link rel="stylesheet" href="/assets/branche-tief.css">'
              '\n<script src="/assets/branche-tief.js" defer></script>')  # ?v=… setzt build.py (versioniere_assets)
-# Handy kürzer (Lionel 30.12.2026: Seiten am Handy höchstens rund 7000 px, Agent F1): Ablauf-Schritte, Beispiel-Dokumente,
-# Fragen und Quellen stehen am Handy hinter <details class="hz"> (zu), am Computer offen wie bisher. Text bleibt im HTML.
-# Stile/Skript: assets/handy-kurz.css, assets/handy-kurz.js. Garagen und alter Aufbau: unverändert (NUR_STIL).
-HZ_KOPF = ('\n<link rel="stylesheet" href="/assets/handy-kurz.css">'
-           '\n<script src="/assets/handy-kurz.js" defer></script>')
-HZ_TEXT = {"b.hz.ablauf": {"de": "Ablauf ansehen", "fr": "Voir le déroulement", "it": "Vedere lo svolgimento", "en": "View the steps"},
-           "b.hz.beispiel": {"de": "Beispiel ansehen", "fr": "Voir l’exemple", "it": "Vedere l’esempio", "en": "View the example"},
-           "b.hz.inhalt": {"de": "Inhalt ansehen", "fr": "Voir le contenu", "it": "Vedere il contenuto", "en": "View the contents"},
-           "b.hz.rechner": {"de": "Rechner öffnen", "fr": "Ouvrir le calculateur", "it": "Aprire il calcolatore", "en": "Open the calculator"},
-           "b.hz.quellen": {"de": "Quellen ansehen", "fr": "Voir les sources", "it": "Vedere le fonti", "en": "View the sources"}}
-
-
-def hz(t, key, inhalt, einzug="        "):
-    """Inhalt am Handy hinter «… ansehen» (zu), am Computer offen (assets/handy-kurz.css)."""
-    return ('%s<details class="hz"><summary data-i18n="%s">%s</summary>\n%s%s</details>\n'
-            % (einzug, key, t.setze(key, HZ_TEXT[key]), inhalt, einzug))
 
 
 def entwurf_pakete(root):
@@ -168,15 +147,15 @@ def tief_mockup(t, key, m):
     beispiel = {"de": "Beispiel mit erfundenen Daten", "fr": "Exemple avec des données fictives",
                 "it": "Esempio con dati inventati", "en": "Example with made-up data"}
     beschr = {s: "%s. %s: %s. %s." % (beispiel[s], m["titel"][s], "; ".join(aria[s]), m["fuss"][s]) for s in aria}
-    return hz(t, "b.hz.beispiel", '      <figure class="tb-dok" data-tb-dok>\n'
+    return ('      <figure class="tb-dok" data-tb-dok>\n'
             '        <div class="tb-dok-kopf"><span class="tb-dok-titel" data-i18n="%s.mt">%s</span>'
             '<span class="tb-dok-marke" data-i18n="b.beispiel">Beispiel mit erfundenen Daten</span></div>\n'
             '        <div class="tb-dok-flaeche" role="img" aria-label="%s" data-i18n-aria="%s.aria">\n'
             '        <ul class="tb-zeilen" aria-hidden="true">\n%s\n        </ul>\n'
             '        <p class="tb-dok-fuss" aria-hidden="true" data-i18n="%s.mf">%s</p>\n'
-            '        </div>\n      </figure>\n'
+            '        </div>\n      </figure>'
             % (key, t.setze(key + ".mt", m["titel"]), t.setze(key + ".aria", beschr), key, "\n".join(zeilen),
-               key, t.setze(key + ".mf", m["fuss"])), "      ").rstrip("\n")
+               key, t.setze(key + ".mf", m["fuss"])))
 
 
 def tief_teile(t, slug, n, tp, allg, aktion, preiszeile, paket_name):
@@ -185,7 +164,7 @@ def tief_teile(t, slug, n, tp, allg, aktion, preiszeile, paket_name):
     stufen = []
     for i, s in enumerate(tp["stufen"], 1):
         bis = "{:,}".format(s["bis"]).replace(",", "'")
-        bis_l = {"de": bis, "fr": "{:,}".format(s["bis"]).replace(",", " "), "it": "{:,}".format(s["bis"]).replace(",", "'"), "en": "{:,}".format(s["bis"])}
+        bis_l = {"de": bis, "fr": "{:,}".format(s["bis"]).replace(",", " "), "it": "{:,}".format(s["bis"]).replace(",", "."), "en": "{:,}".format(s["bis"])}
         stufen.append('        <li><span data-i18n="bt.st%d">%s</span><span class="tb-stufe-preis" data-i18n-html="bt.st%d.p">%s</span></li>'
                       % (i, t.setze("bt.st%d" % i, {s_: x["stufe"][s_] % {"bis": bis_l[s_], "einheit": tp["einheit"][s_]} for s_ in ("de",) + SPRACHEN}),
                          i, t.setze("bt.st%d.p" % i, allg["b.t.stufe.preis"], roh=True, fmt={"preis": chf_rappen(s["preis_monat_rappen"])})))
@@ -206,11 +185,11 @@ def tief_teile(t, slug, n, tp, allg, aktion, preiszeile, paket_name):
              '      </div>\n'
              '      <div class="tb-paket-inhalt">\n'
              '        <p class="tb-enthalten" data-i18n="bt.enthalten">%s</p>\n'
-             '%s'
+             '        <ul class="tb-liste">\n%s\n        </ul>\n'
              '      </div>\n'
              '    </article>'
              % (paket_name, t.setze("bt.stufen_titel", x["stufen_titel"]), "\n".join(stufen), html.escape(allg["b.laufzeit"]["de"]),
-                aktion["paket"], t.setze("bt.enthalten", x["enthalten"]), hz(t, "b.hz.inhalt", '        <ul class="tb-liste">\n%s\n        </ul>\n' % liste)))
+                aktion["paket"], t.setze("bt.enthalten", x["enthalten"]), liste))
     knopf = aktion["paket"].replace('class="btn-p"', 'class="btn-s"', 1)
     bloecke = []
     for i, a in enumerate(x["ablaeufe"], 1):
@@ -229,12 +208,12 @@ def tief_teile(t, slug, n, tp, allg, aktion, preiszeile, paket_name):
             '        <p class="tb-art">%s</p>\n'
             '        <h3 data-i18n="%s.t">%s</h3>\n'
             '        <p class="tb-nutzen"><strong data-i18n="bt.nutzen_label">%s</strong> <span data-i18n="%s.n">%s</span></p>\n'
+            '        <ol class="tb-schritte">\n%s\n        </ol>\n'
             '%s%s'
             '      </div>\n%s\n'
             '    </article>'
             % (" tb-ablauf-zusatz" if a.get("zusatz") else "", a["id"], art, key, html.escape(a["titel"]["de"]),
-               t.setze("bt.nutzen_label", x["nutzen_label"]), key, html.escape(a["nutzen"]["de"]),
-               hz(t, "b.hz.ablauf", '        <ol class="tb-schritte">\n%s\n        </ol>\n%s' % (schritte, hinweis)),
+               t.setze("bt.nutzen_label", x["nutzen_label"]), key, html.escape(a["nutzen"]["de"]), schritte, hinweis,
                "" if a.get("zusatz") else  # Zusatz: kein eigener Preis und kein eigener Knopf (gehört zum Paket)
                '        <p class="tb-preis"><span data-i18n-html="b.preiszeile">%s</span> · <a href="#angebote" data-i18n="bt.stufen_titel">%s</a></p>\n'
                '        <p class="bn-aktion">%s</p>\n' % (preiszeile, html.escape(x["stufen_titel"]["de"]), knopf),
@@ -268,7 +247,7 @@ def modul_abschnitt(t, n, mods, allg, slug):
             '        <p class="tb-art">%s <span data-i18n="%s.name">%s</span></p>\n'
             '        <h3 class="bn-angebot-name" data-i18n="%s.t">%s</h3>\n'
             '        <p class="tb-nutzen"><strong data-i18n="b.m.nutzen">%s</strong> <span data-i18n="%s.n">%s</span></p>\n'
-            '%s'
+            '        <ol class="tb-schritte">\n%s\n        </ol>\n%s'
             '%s'
             '        <p class="bn-aktion">%s</p>\n'
             '      </div>\n%s\n'
@@ -277,10 +256,10 @@ def modul_abschnitt(t, n, mods, allg, slug):
                          '<span class="bn-marke tb-marke-bald" data-i18n="b.m.label">%s</span>' % t.setze("b.m.label", allg["b.m.label"])),
                key, t.setze(key + ".name", md["name"]),
                key, t.setze(key + ".t", a["titel"]), t.setze("b.m.nutzen", allg["b.m.nutzen"]), key, t.setze(key + ".n", a["nutzen"]),
-               hz(t, "b.hz.ablauf", '        <ol class="tb-schritte">\n%s\n        </ol>\n%s' % (schritte, hinweis)),
+               schritte, hinweis,
                ('        <p class="tb-preis" data-i18n-html="%s.preis">%s</p>\n' % (key, t.setze(key + ".preis", md["preis"], roh=True, fmt=preis))
                 if md.get("preis") else ""),
-               ('<a href="/gespraech/" class="btn-s" data-i18n="b.gespraech">%s</a>' % t.setze("b.gespraech", E05_TEXTE["b.gespraech"])  # Lionel 30.12.: statt Bestellen
+               ('<a href="/konfigurator/?branche=%s" class="btn-s" data-i18n="b.zusammenstellen">%s</a>' % (slug, t.setze("b.zusammenstellen", allg["b.zusammenstellen"]))
                 if md.get("bestellbar") else
                 '<a href="#anfrage" class="btn-s" data-anfrage-thema data-vormerken="%s" data-i18n="b.vormerken">%s</a>' % (m["modul"], t.setze("b.vormerken", allg["b.vormerken"]))),
                tief_mockup(t, key, a["mockup"])))
@@ -337,11 +316,10 @@ class Texte:
             self.dict[s][key] = werte[s] % fmt if fmt else werte[s]
 
 
-def lade(root, mit_entfernten=False):
+def lade(root):
     """Block «allgemein» (branchen_neu.json, branchen_neu/_allgemein.json) und alle Branchendateien branchen_neu/<slug>.json.
 
-    Aktiv ist jede Datei, deren Name nicht mit «_» beginnt, ausser sie setzt "aktiv": false (keine Liste mehr pflegen).
-    Gesundheitsberufe (gesundheit_entfernt.py, 30.12.2026) fehlen, ausser mit_entfernten=True (nur Startseite, gehört web)."""
+    Aktiv ist jede Datei, deren Name nicht mit «_» beginnt, ausser sie setzt "aktiv": false (keine Liste mehr pflegen)."""
     d = json.loads((root / DATEI).read_text(encoding="utf-8"))
     d["allgemein2"] = {}
     for f in sorted((root / ORDNER).glob("*.json")):
@@ -352,15 +330,10 @@ def lade(root, mit_entfernten=False):
             continue  # Hilfsdateien
         elif inhalt.get("aktiv") is False:
             continue
-        elif f.stem in GE.BRANCHEN and not mit_entfernten:
-            continue  # Gesundheitsberufe entfernt (gesundheit_entfernt.py)
         elif not re.fullmatch(r"[a-z0-9-]+", f.stem) or f.stem in d["branchen"]:
             raise SystemExit("%s: %s ungültig oder doppelt" % (ORDNER, f.stem))
         else:
             d["branchen"][f.stem] = inhalt
-    e5 = root / ORDNER / E05B_DATEI
-    E05B.clear()
-    E05B.update(json.loads(e5.read_text(encoding="utf-8"))["branchen"] if e5.exists() else {})
     return d
 
 
@@ -444,9 +417,9 @@ def aktion_knopf(t, slug, q, ctx, n, allg):
     """
     neben = '<a href="#anfrage" class="btn-s" data-i18n="b.anfrage">Anfrage senden</a>'
     if q and n.get("rechner") and not ctx.get("bald"):
-        # Lionel 30.12.2026 (über zus): Bestell- und Einrichtungsknöpfe der Branchenseiten führen zu «Gespräch anfragen» (/gespraech/)
-        text = t.setze("b.gespraech", E05_TEXTE["b.gespraech"])
-        knopf = '<a href="/gespraech/" class="btn-p%%s" data-i18n="b.gespraech">%s</a>' % text
+        text = t.setze("b.zusammenstellen", allg["b.zusammenstellen"])
+        href = "%s?branche=%s" % (KONFIGURATOR, slug)
+        knopf = '<a href="%s" class="btn-p%%s" data-i18n="b.zusammenstellen" data-konfigurator="%s">%s</a>' % (href, slug, text)
         return {"held": (knopf % ' bn-haupt" id="bn-haupt') + neben, "paket": knopf % "", "leiste": knopf % " bn-leiste-knopf"}
     if q and n.get("rechner") and ctx.get("bald"):
         text = t.setze("b.vormerken", allg["b.vormerken"])
@@ -491,31 +464,39 @@ def rechner_html(t, n, q, ctx, allg, preiszeile, paket_name, mwst):
     fehler = pruefe_rechner(n.get("slug", ""), r)
     if fehler:
         raise SystemExit("%s: %s" % (DATEI, "; ".join(fehler)))
-    # Entscheid Lionel 30.12.2026 (E-222, Korrektur A18): Felder leer, Ergebnis nur «mit Ihren Angaben», keine Einsparaussage
+    heute = r["stunden_monat"] * r["stundensatz"]
+    preis = ctx["preis_rappen"] / 100
+    mehr = heute > preis
+
+    def zahl(w):
+        return ("%g" % w)
     return ('<section id="rechner" class="bn-rechner" aria-labelledby="bn-rechner-titel" data-rechner data-preis-rappen="%d">\n'
             '  <span class="bn-label" data-i18n="b.rechner.label">%s</span>\n'
             '  <h2 id="bn-rechner-titel" data-i18n="b.rechner.titel">%s</h2>\n'
             '  <p class="bn-lead"><span data-i18n="b.rechner.taetigkeit">%s</span> <span data-i18n="bn.rechner.taetigkeit">%s</span></p>\n'
             '  <div class="bn-r-form">\n'
             '    <p class="bn-r-feld"><label for="bn-r-stunden" data-i18n="b.rechner.stunden">%s</label>'
-            '<input id="bn-r-stunden" type="number" inputmode="decimal" min="0" max="400" step="0.5" value="" data-r="stunden"></p>\n'
+            '<input id="bn-r-stunden" type="number" inputmode="decimal" min="0" max="400" step="0.5" value="%s" data-r="stunden"></p>\n'
             '    <p class="bn-r-feld"><label for="bn-r-satz" data-i18n="b.rechner.satz">%s</label>'
-            '<input id="bn-r-satz" type="number" inputmode="decimal" min="0" max="1000" step="5" value="" data-r="satz"></p>\n'
+            '<input id="bn-r-satz" type="number" inputmode="decimal" min="0" max="1000" step="5" value="%s" data-r="satz"></p>\n'
             '  </div>\n'
             '  <div class="bn-r-ergebnis" aria-live="polite" aria-atomic="true">\n'
             '    <p class="bn-r-zeile"><span data-i18n="b.rechner.heute">%s</span> <strong data-r="heute">%s</strong> '
             '<span data-i18n="b.rechner.monat">%s</span></p>\n'
             '    <p class="bn-r-zeile"><span data-i18n="b.paket">Paket</span> <span data-i18n="b.q.auf">«</span><span data-i18n="bn.paket_name">%s</span><span data-i18n="b.q.zu">»</span>: '
             '<span class="bn-r-preis" data-i18n-html="b.preiszeile">%s</span></p>\n'
+            '    <p class="bn-r-fazit" data-r="mehr"%s data-i18n="b.rechner.mehr">%s</p>\n'
+            '    <p class="bn-r-fazit" data-r="weniger"%s data-i18n="b.rechner.weniger">%s</p>\n'
             '  </div>\n'
             '  <p class="bn-klein"><span data-i18n="b.rechner.hinweis">%s</span></p>\n'
             '</section>\n\n'
             % (ctx["preis_rappen"], html.escape(allg["b.rechner.label"]["de"]), html.escape(allg["b.rechner.titel"]["de"]),
                html.escape(allg["b.rechner.taetigkeit"]["de"]), t.setze("bn.rechner.taetigkeit", r["taetigkeit"]),
-               html.escape(allg["b.rechner.stunden"]["de"]),
-               html.escape(allg["b.rechner.satz"]["de"]),
-               html.escape(allg["b.rechner.heute"]["de"]), "–", html.escape(allg["b.rechner.monat"]["de"]),
-               paket_name, preiszeile,
+               html.escape(allg["b.rechner.stunden"]["de"]), zahl(r["stunden_monat"]),
+               html.escape(allg["b.rechner.satz"]["de"]), zahl(r["stundensatz"]),
+               html.escape(allg["b.rechner.heute"]["de"]), chf_ganz(heute), html.escape(allg["b.rechner.monat"]["de"]),
+               paket_name, preiszeile, "" if mehr else " hidden", html.escape(allg["b.rechner.mehr"]["de"]),
+               " hidden" if mehr else "", html.escape(allg["b.rechner.weniger"]["de"]),
                html.escape(allg["b.rechner.hinweis"]["de"])))
 
 
@@ -524,375 +505,10 @@ FRISTEN_VORSCHAU = {"bauunternehmen": "bau", "malerei-gipserei": "maler-gipser",
                     "immobilienverwaltungen": "immobilien", "reinigung-hauswartung": "reinigung"}
 FRISTEN_TEXT = {
     "de": 'Fristen 2027 mit Gesetzesstelle und Kalenderdatei: <a href="%s">Fristen-Vorschau 2027 ansehen</a>. Orientierung, keine Rechtsberatung.',
-    "fr": 'Délais 2027 avec disposition légale et fichier de calendrier : <a href="%s">voir l\'aperçu des délais 2027</a> (en allemand). Orientation, pas de conseil juridique.',
+    "fr": 'Délais 2027 avec disposition légale et fichier de calendrier : <a href="%s">voir l’aperçu des délais 2027</a> (en allemand). Orientation, pas de conseil juridique.',
     "it": 'Scadenze 2027 con disposizione di legge e file calendario: <a href="%s">vedere la panoramica delle scadenze 2027</a> (in tedesco). Orientamento, nessuna consulenza legale.',
     "en": 'Deadlines 2027 with legal provision and calendar file: <a href="%s">view the 2027 deadline overview</a> (in German). Orientation, not legal advice.',
 }
-
-
-# Kopf im Pferd-Stil (Auftrag Lionel 30.12.2026, «ein Guss»): Titel, sofort drei Antworten (Was bekomme ich? Was kostet es?
-# Nächster Schritt) nur aus vorhandenen Texten, danach die Produktansicht als echtes HTML (.pf-ansicht aus assets/seiten-pferd.css).
-# Stile der Branchenseiten: assets/seite-branchen.css. Garagen behält Inhalt und Aufbau (nur Stil): HELD_ALT, wie bisher.
-HELD_ALT = '<section class="bn-held">\n  <div class="bn-held-innen">\n    <div class="bn-held-text">\n{{krumen}}\n      <p class="bn-chip" data-i18n="bn.chip">{{chip}}</p>\n      <h1 data-i18n="bn.h1">{{h1}}</h1>\n      <p class="bn-nutzen" data-i18n="bn.nutzen">{{nutzen}}</p>\n    </div>\n{{fluss}}\n{{paket_kurz}}\n    <div class="bn-sprung" role="navigation" aria-label="Auf dieser Seite" data-i18n-aria="b.sprung">\n      <a href="#angebote" data-i18n="b.sprung.angebote">Angebote und Preise</a><a href="#ablaeufe" data-i18n="b.sprung.ablaeufe">Abläufe</a><a href="#fragen" data-i18n="b.sprung.fragen">Fragen</a>\n    </div>\n  </div>\n</section>'
-
-PF_TEXTE = {
-    "b.pf.bekomme": {"de": "Was bekomme ich?", "fr": "Qu’est-ce que je reçois ?", "it": "Che cosa ricevo?", "en": "What do I get?"},
-    "b.pf.kostet": {"de": "Was kostet es?", "fr": "Combien cela coûte-t-il ?", "it": "Quanto costa?", "en": "What does it cost?"},
-    "b.pf.schritt": {"de": "Nächster Schritt", "fr": "Prochaine étape", "it": "Prossimo passo", "en": "Next step"},
-    "b.pf.freigeben": {"de": "Freigeben", "fr": "Valider", "it": "Approvare", "en": "Approve"},
-}
-# Inhalt nicht anfassen, nur Stil: Garagen (Lionel) und die Gesundheitsberufe (E-272: Seiten unverändert wie heute, Endtext 05b)
-GESUNDHEIT = ("arztpraxen", "physiotherapie", "pflegeheime-spitex", "zahnarztpraxen")
-NUR_STIL = ("garagen",) + GESUNDHEIT
-
-# Grössen der Pakete aus dem Katalog (KT.staffeln): Übersetzung der Einheit; unbekannte Einheit = Abbruch, nichts erfinden
-GROESSE_EINHEIT = {
-    "Kundinnen und Kunden in der Liste": {"fr": "clientes et clients dans la liste", "it": "clienti nella lista", "en": "customers in the list"},
-    "Rechnungen pro Monat": {"fr": "factures par mois", "it": "fatture al mese", "en": "invoices per month"},
-    "Anfragen pro Monat": {"fr": "demandes par mois", "it": "richieste al mese", "en": "enquiries per month"},
-    "Offerten pro Monat": {"fr": "offres par mois", "it": "offerte al mese", "en": "quotes per month"},
-    "Empfängerinnen und Empfänger": {"fr": "destinataires", "it": "destinatari", "en": "recipients"},
-}
-GROESSE_BIS = {"de": "bis %s", "fr": "jusqu’à %s", "it": "fino a %s", "en": "up to %s"}
-
-# Wortlaut der Service-Erinnerung wie im Kundenkonto (~/ms/saas/kern/app/bausteine.py wartung, servicetexte_branchen.json),
-# nur für Branchen mit Paket «Wartung und Service»; erfundene Namen, nur Deutsch (Entwürfe im Konto sind deutsch)
-SERVICE_BEISPIEL = {
-    "sanitaer-heizung": {"name": "Muster AG", "objekt": "die Wärmepumpe", "datum": "15.03.2027", "absender": "Muster Haustechnik GmbH",
-                         "satz": "Dabei prüfen wir Funktion und Dichtigkeit der Leitungen, kontrollieren Ventile und Pumpen und regulieren die Anlage neu ein.",
-                         "betreff": "Heizungsservice: Termin vereinbaren"},
-    "gebaeudetechnik": {"name": "Muster GmbH", "objekt": "die Lüftungsanlage Büro", "datum": "15.03.2027", "absender": "Muster Gebäudetechnik AG",
-                        "satz": "Wir prüfen Funktion und Einstellungen Ihrer Anlage und regulieren sie bei Bedarf neu ein.",
-                        "betreff": "Anlagenservice: Termin vereinbaren"},
-}
-SERVICE_TERMIN = "Antworten Sie einfach auf diese Mail mit zwei, drei passenden Terminen."
-
-
-def groessen_html(t, staffeln):
-    if not staffeln:
-        return ""
-    zeilen = []
-    for i, (stufe, text, rappen) in enumerate(staffeln, 1):
-        m = re.fullmatch(r"bis ([0-9']+) (.+)", text)
-        if not m or m.group(2) not in GROESSE_EINHEIT:
-            raise SystemExit("%s: Grösse «%s» ohne Übersetzung (GROESSE_EINHEIT)" % (DATEI, text))
-        werte = {"de": text}
-        for s in SPRACHEN:
-            werte[s] = GROESSE_BIS[s] % m.group(1) + " " + GROESSE_EINHEIT[m.group(2)][s]
-        zeilen.append('          <tr><th scope="row">%s</th><td data-i18n="bn.gr%d">%s</td><td>%s</td></tr>'
-                      % (html.escape(stufe.upper()), i, t.setze("bn.gr%d" % i, werte), chf_rappen(rappen)))
-    return ('        <div class="pf-tabelle-wrap"><table class="pf-tabelle bn-groessen">\n%s\n        </table></div>\n' % "\n".join(zeilen))
-
-
-# Zahlungserinnerung wie im Kundenkonto (~/ms/saas/kern/app/bausteine.py ERINNERUNG_TEXT, Betreff «Zahlungserinnerung zu
-# Rechnung …»): nur Branchen mit Paket «Mahnwesen», Nummer und Betrag aus dem bestehenden Beispiel der Seite, erfundene Daten
-ERINNERUNG_TEXT = ("Unsere Rechnung {nummer} vom {datum} über {betrag} war am {faellig} fällig und ist bei uns noch offen. "
-                   "Bitte überweisen Sie den Betrag bis {frist}. Falls Sie bereits bezahlt haben, ist diese Nachricht gegenstandslos.")
-MAHN_BEISPIEL = {  # slug: (Kunde, Nummer, Betrag CHF), Absender
-    "bauunternehmen": ("Muster Immo AG", "2027-018", "7'850.00", "Muster Bau AG"),
-    "dachdecker-spengler": ("Muster AG", "2027-207", "4'870.00", "Muster Bedachungen GmbH"),
-    "detailhandel": ("Muster GmbH", "2026-214", "640.00", "Muster Fachgeschäft"),
-    "elektro-handwerk": ("Beispiel AG", "2026-118", "324.30", "Muster Elektro GmbH"),
-    "fitness-sport": ("Andrea Muster", "2027-042", "890.00", "Muster Fitness"),
-    "gartenbau": ("Muster GmbH", "2027-041", "1'860.00", "Muster Gartenbau AG"),
-    "malerei-gipserei": ("Muster GmbH", "2027-118", "3'240.00", "Muster Malerei GmbH"),
-    "reinigung-hauswartung": ("Beispiel AG", "2027-052", "1'280.00", "Muster Reinigung GmbH"),
-    "schlosserei-metallbau": ("Muster GmbH", "2027-064", "6'150.00", "Muster Metallbau AG"),
-    "schreinerei-holzbau": ("Muster GmbH", "2026-214", "8'400.00", "Muster Schreinerei AG"),
-    "transport-logistik": ("Beispiel AG", "2027-112", "1'450.00", "Muster Transporte AG"),
-}
-MAHN_DATEN = {"datum": "05.02.2027", "faellig": "07.03.2027", "frist": "27.03.2027"}
-
-
-def entwurf_kern(slug):
-    """(Betreff, Text) im Wortlaut des Kundenkontos oder None (dann bleibt der bestehende Satz der Seite)."""
-    x = SERVICE_BEISPIEL.get(slug)
-    if x:
-        return x["betreff"], ("Guten Tag %s\n\nDer nächste Service für %s wird fällig am %s. %s\n\n%s\n\nFreundliche Grüsse\n%s"
-                              % (x["name"], x["objekt"], x["datum"], x["satz"], SERVICE_TERMIN, x["absender"]))
-    m = MAHN_BEISPIEL.get(slug)
-    if m:
-        kern = ERINNERUNG_TEXT.format(nummer=m[1], betrag="CHF " + m[2], **MAHN_DATEN)
-        return "Zahlungserinnerung zu Rechnung %s" % m[1], "Guten Tag %s\n\n%s\n\nFreundliche Grüsse\n%s" % (m[0], kern, m[3])
-    return None
-
-
-def pf_held(t, n, slug, q, krumen, paket_name, preiszeile, aktion, allg, tief, staffeln, bekomme_5=None):
-    """Erster Bildschirm im Pferd-Stil: eine h1, darunter pf-drei mit genau einem Hauptknopf (Prüfung pruefe_seite)."""
-    for k, w in PF_TEXTE.items():
-        t.setze(k, w)
-    if tief:
-        bekomme = '        <p data-i18n="bt.lead">%s</p>\n' % html.escape(tief["lead"]["de"])
-    else:
-        bekomme = ('        <p class="bn-drei-liste">%s</p>\n'
-                   % " · ".join('<span data-i18n="bn.l%d.t">%s</span>' % (i, html.escape(l["titel"]["de"]))
-                                for i, l in enumerate(n["paket_leistungen"], 1)))
-    if bekomme_5:  # Endtext 05b: Bausteine des Büro-Pakets bzw. der Basis laut Katalog
-        bekomme = '        <p class="bn-drei-liste" data-i18n="bn.e5.bausteine">%s</p>\n' % bekomme_5
-    laufzeit = ""  # keine Laufzeit im Kopf (Lionel 12.12.2026, test_seiten); steht bei «Ihre Angebote»
-    return ('<section class="bn-held bn-pf">\n'
-            '  <div class="pf-kopf bn-pf-kopf">\n'
-            '%s\n'
-            '    <p class="pf-ort" data-i18n="bn.chip">%s</p>\n'
-            '    <h1 data-i18n="bn.h1">%s</h1>\n'
-            '    <p class="pf-lead" data-i18n="bn.nutzen">%s</p>\n'
-            '    <div class="pf-drei bn-drei">\n'
-            '      <div>\n'
-            '        <p class="pf-frage" data-i18n="b.pf.bekomme">Was bekomme ich?</p>\n'
-            '        <p class="pf-antwort">%s<span data-i18n="b.q.auf">«</span><span data-i18n="bn.paket_name">%s</span><span data-i18n="b.q.zu">»</span></p>\n'
-            '%s'
-            '        <p><a class="bn-textlink" href="#angebote" data-i18n="b.paket.mehr">%s</a></p>\n'
-            '      </div>\n'
-            '      <div>\n'
-            '        <p class="pf-frage" data-i18n="b.pf.kostet">Was kostet es?</p>\n'
-            '        <p class="pf-antwort" data-i18n-html="b.preiszeile">%s</p>\n'
-            '%s%s'
-            '      </div>\n'
-            '      <div>\n'
-            '        <p class="pf-frage" data-i18n="b.pf.schritt">Nächster Schritt</p>\n'
-            '        <p class="bn-aktion pf-knoepfe">%s</p>\n'
-            '      </div>\n'
-            '    </div>\n'
-            '    <div class="bn-sprung" role="navigation" aria-label="Auf dieser Seite" data-i18n-aria="b.sprung">\n'
-            '      <a href="#angebote" data-i18n="b.sprung.angebote">Angebote und Preise</a><a href="#ablaeufe" data-i18n="b.sprung.ablaeufe">Abläufe</a><a href="#fragen" data-i18n="b.sprung.fragen">Fragen</a>\n'
-            '    </div>\n'
-            '  </div>\n'
-            '</section>'
-            % (krumen, t.setze("bn.chip", n["chip"]), t.setze("bn.h1", n["h1"]), t.setze("bn.nutzen", n["nutzen"]),
-               "" if bekomme_5 else '<span data-i18n="b.paket">Paket</span> ', paket_name, bekomme, html.escape(allg["b.paket.mehr"]["de"]), preiszeile,
-               groessen_html(t, staffeln), laufzeit, aktion["held"]))
-
-
-def pf_ansicht(t, n, slug):
-    """Produktansicht (Nachtrag zus 30.12.2026): keine Ansicht des neuen Kontos, sondern das Objekt, das heute entsteht: der
-    Entwurf mit «Freigeben», Etikett «Beispiel mit erfundenen Daten». Wortlaut des Kontos (nur Deutsch) bei Wartung und Mahnwesen,
-    sonst der bestehende Satz der Seite (übersetzt). Beschreibung (bisheriger Alternativtext) direkt darunter."""
-    s = n["fluss"]["schritte"]
-    for i, x in enumerate(s, 1):
-        t.setze("bn.fluss.%d.t" % i, x["titel"])
-        t.setze("bn.fluss.%d.x" % i, x["text"])
-    t.nur_uebersetzung("bn.fluss.aria", n["fluss"]["aria"])
-    e = lambda i, f: html.escape(s[i - 1][f]["de"])
-    kern = entwurf_kern(slug)
-    satz = '          <p class="%s" data-i18n="bn.fluss.2.x">%s</p>\n' % ("bn-nicht-de" if kern else "bn-entwurf-text", e(2, "text"))
-    kern_html = ""
-    if kern:
-        kern_html = ('          <div class="bn-nur-de" lang="de-CH"><p class="bn-betreff"><b>%s</b></p><p>%s</p></div>\n'
-                     % (html.escape(kern[0]), html.escape(kern[1]).replace("\n", "<br>")))
-    return ('\n\n<div class="pf-band bn-ansicht-band"><section class="pf-abschnitt bn-ansicht" aria-label="Beispiel mit erfundenen Daten" data-i18n-aria="b.beispiel">\n'
-            '  <figure class="pf-ansicht">\n'
-            '    <div class="pf-ansicht-leiste"><span data-i18n="bn.fluss.2.t">%s</span><span class="pf-beispiel" data-i18n="b.beispiel">Beispiel mit erfundenen Daten</span></div>\n'
-            '    <div class="pf-ansicht-inhalt">\n'
-            '      <p class="bn-anlass"><small data-i18n="bn.fluss.1.t">%s</small> <b data-i18n="bn.fluss.1.x">%s</b></p>\n'
-            '      <div class="pf-entwurf">\n%s%s      </div>\n'
-            '      <p class="bn-freigeben"><span class="pf-k-klein" data-i18n="b.pf.freigeben">Freigeben</span></p>\n'
-            '    </div>\n'
-            '  </figure>\n'
-            '  <p class="pf-bild-text" data-i18n="bn.fluss.aria">%s</p>\n'
-            '</section></div>'
-            % (e(2, "titel"), e(1, "titel"), e(1, "text"), kern_html, satz, html.escape(n["fluss"]["aria"]["de"])))
-
-# Endtext 05 (mail, 30.12.2026, Auftrag Lionel): feste Texte der Branchenvorlage. Übersetzungen FR/IT/EN von a3 (Sprachwahl bleibt).
-ENDTEXT = {
-    "bn.h1": {"de": "%s: Büro erledigt.", "fr": "%s : bureau réglé.", "it": "%s: ufficio fatto.", "en": "%s: office done."},
-    "b.anfrage.lead": {"de": "Sie sehen am Beispiel Ihres Betriebs, was Meyssens vorbereitet.",
-                       "fr": "Vous voyez, sur l’exemple de votre entreprise, ce que Meyssens prépare.",
-                       "it": "Vede, sull’esempio della sua azienda, che cosa prepara Meyssens.",
-                       "en": "You see, using your own business as the example, what Meyssens prepares."},
-    "b.r2.titel": {"de": "Rechnen Sie mit Ihren Angaben", "fr": "Calculez avec vos données", "it": "Calcoli con i suoi dati",
-                   "en": "Calculate with your own figures"},
-    "b.r2.anzahl": {"de": "Wie viele Erinnerungen, Nachfragen oder Rechnungen schreiben Sie im Monat?",
-                    "fr": "Combien de rappels, de relances ou de factures rédigez-vous par mois ?",
-                    "it": "Quanti promemoria, solleciti o fatture scrive al mese?",
-                    "en": "How many reminders, follow-ups or invoices do you write per month?"},
-    "b.r2.dauer": {"de": "Wie lange brauchen Sie für eine?", "fr": "Combien de temps vous faut-il pour chacun ?",
-                   "it": "Quanto tempo le serve per ognuno?", "en": "How long do you need for one?"},
-    "b.r2.minuten": {"de": "Minuten", "fr": "minutes", "it": "minuti", "en": "minutes"},
-    "b.r2.satz": {"de": "Was kostet Sie eine Stunde?", "fr": "Combien vous coûte une heure ?", "it": "Quanto le costa un’ora?",
-                  "en": "What does an hour cost you?"},
-    "b.r2.erg": {"de": "Ihre Rechnung mit Ihren Angaben:", "fr": "Votre calcul avec vos données :", "it": "Il suo calcolo con i suoi dati:",
-                 "en": "Your calculation with your figures:"},
-    "b.r2.stunden": {"de": "Stunden", "fr": "heures", "it": "ore", "en": "hours"},
-    "b.r2.monat": {"de": "im Monat", "fr": "par mois", "it": "al mese", "en": "per month"},
-}
-
-# Rechner nach Endtext 05 / E-272: Felder leer, ohne Vorgabewerte; Ergebnis nur Stunden und Franken der Leserin,
-# kein Vergleich mit dem Paketpreis, keine Aussage zur Einsparung. Rechnet im Browser (kleines Skript, nur Zahlen).
-RECHNER2_SKRIPT = ('<script>(function(){var f=document.querySelector("[data-rechner2]");if(!f)return;'
-                   'function z(n){var v=parseFloat((f.querySelector("[data-r2=\'"+n+"\']").value||"").replace(",","."));return isFinite(v)&&v>0?v:0}'
-                   'function r(){var a=z("anzahl"),d=z("dauer"),s=z("satz"),e=f.querySelector(".bn-r2-ergebnis");'
-                   'if(!(a&&d&&s)){e.hidden=true;return}var h=a*d/60;'
-                   'f.querySelector("[data-r2=\'h\']").textContent=(Math.round(h*10)/10).toString().replace(".",document.documentElement.lang.indexOf("fr")===0?",":".");'
-                   'f.querySelector("[data-r2=\'b\']").textContent=Math.round(h*s).toString().replace(/\\B(?=(\\d{3})+(?!\\d))/g,"\'");e.hidden=false}'
-                   'f.addEventListener("input",r);r()})();</script>')
-
-
-def rechner2_html(t):
-    k = {x: t.setze(x, ENDTEXT[x]) for x in ENDTEXT if x.startswith("b.r2.")}
-    feld = ('    <p class="bn-r-feld"><label for="bn-r2-%s" data-i18n="b.r2.%s">%s</label>'
-            '<span class="bn-r2-eingabe">%s<input id="bn-r2-%s" type="number" inputmode="decimal" min="0" step="any" data-r2="%s">%s</span></p>\n')
-    return ('<section id="rechner" class="bn-rechner bn-rechner2" aria-labelledby="bn-rechner-titel" data-rechner2>\n'
-            '  <h2 id="bn-rechner-titel" data-i18n="b.r2.titel">%s</h2>\n'
-            '  <details class="hz"><summary data-i18n="b.hz.rechner">%s</summary>\n'  # Handy kürzer: am Handy zu
-            '  <div class="bn-r-form">\n%s%s%s  </div>\n'
-            '  <p class="bn-r2-ergebnis" aria-live="polite" hidden><span data-i18n="b.r2.erg">%s</span> <strong data-r2="h"></strong> '
-            '<span data-i18n="b.r2.stunden">%s</span>, CHF <strong data-r2="b"></strong> <span data-i18n="b.r2.monat">%s</span>.</p>\n'
-            '  </details>\n%s\n</section>\n\n'
-            % (k["b.r2.titel"], t.setze("b.hz.rechner", HZ_TEXT["b.hz.rechner"]),
-               feld % ("anzahl", "anzahl", k["b.r2.anzahl"], "", "anzahl", "anzahl", ""),
-               feld % ("dauer", "dauer", k["b.r2.dauer"], "", "dauer", "dauer", ' <span class="bn-r2-einheit" data-i18n="b.r2.minuten">%s</span>' % k["b.r2.minuten"]),
-               feld % ("satz", "satz", k["b.r2.satz"], '<span class="bn-r2-einheit">CHF</span> ', "satz", "satz", ""),
-               k["b.r2.erg"], k["b.r2.stunden"], k["b.r2.monat"], RECHNER2_SKRIPT))
-
-# Endtext 05 {{faq}}: drei feste Fragen für alle Branchen im Pferd-Stil (Garagen behält ihre Fragen). Export-Satz der
-# Kündigungsfrage fehlt bewusst, bis web den Export bestätigt (E-273).
-ENDTEXT_FAQ = [
-    ({"de": "Muss ich meine Software wechseln?", "fr": "Dois-je changer de logiciel ?", "it": "Devo cambiare software?",
-      "en": "Do I have to change my software?"},
-     {"de": "Nein. Ihre Listen lesen wir als CSV-Datei ein, zum Beispiel aus Excel; direkte Anbindungen sind in Vorbereitung.",
-      "fr": "Non. Nous importons vos listes sous forme de fichier CSV, par exemple depuis Excel ; les connexions directes sont en préparation.",
-      "it": "No. Importiamo le sue liste come file CSV, ad esempio da Excel; i collegamenti diretti sono in preparazione.",
-      "en": "No. We import your lists as a CSV file, for example from Excel; direct connections are in preparation."}),
-    ({"de": "Geht etwas ohne mich hinaus?", "fr": "Quelque chose part-il sans moi ?", "it": "Parte qualcosa senza di me?",
-      "en": "Does anything go out without me?"},
-     {"de": "Nein. Jede Mail liegt als Entwurf bereit, und Sie geben frei.",
-      "fr": "Non. Chaque e-mail est prêt sous forme de brouillon, et c’est vous qui le validez.",
-      "it": "No. Ogni e-mail è pronta come bozza e Lei la approva.",
-      "en": "No. Every email is ready as a draft, and you approve it."}),
-    ({"de": "Wie kündige ich?", "fr": "Comment résilier ?", "it": "Come disdico?", "en": "How do I cancel?"},
-     {"de": "Das Monatsabo ist auf Ende des laufenden Monats kündbar.",
-      "fr": "L’abonnement mensuel peut être résilié pour la fin du mois en cours.",
-      "it": "L’abbonamento mensile è disdicibile per la fine del mese in corso.",
-      "en": "The monthly subscription can be cancelled at the end of the current month."}),
-]
-
-
-# AUS bis zus/Lionel entscheiden: Endtext 05 will drei Fragen, die GEO-Regel (05.12.2026, test_seiten) verlangt 4 bis 6
-# Fragen und der Vergleich FAQPage/branchen.json; zudem fielen die Fachfragen je Branche weg. True = Endtext 05.
-FAQ_ENDTEXT = False
-
-
-def faq_endtext(slug):
-    return FAQ_ENDTEXT and slug not in NUR_STIL
-
-
-def b_paket_de(n):
-    return n["paket_name"]["de"]
-
-
-def faq_sichtbar(slug, b, n=None):
-    """Fragen, die auf der Seite stehen (für FAQ und JSON-LD): Endtext 05, ausser Garagen und Seiten im alten Aufbau."""
-    if not faq_endtext(slug):
-        return e05_faq(slug, {"de": b_paket_de(n)}, b["faq"]) if n else b["faq"]
-    return [{"frage": q["de"], "antwort": a["de"]} for q, a in ENDTEXT_FAQ]
-
-
-# ---------- Endtext 05b (mail, 30.12.2026, Auftrag Lionel über zus; Agent C2) ----------
-# Je Branche (ausser Garagen und Gesundheitsberufen, NUR_STIL): Nutzen-Satz, Paket (Büro-Paket oder Basis aus dem Katalog;
-# null = bisherige Paketzeile bleibt, 05b «Basis ohne Wartung»), Beispiel als Entwurf im Wortlaut des Kundenkontos (nur Deutsch,
-# erfundene Daten) mit dem Beispielsatz direkt darunter und den drei Schritten aus Endtext 05 {{fluss}}.
-# FR/IT/EN der neuen Sätze: von C2 übersetzt, gegenlesen (koordination/UEBERSETZUNGEN_branchen_pferd_20261230.md).
-E05_TEXTE = {
-    "b.e5.preis": {"de": "<strong>%(monat)s</strong> im Monat, monatlich kündbar", "fr": "<strong>%(monat)s</strong> par mois, résiliable chaque mois",
-                   "it": "<strong>%(monat)s</strong> al mese, disdicibile ogni mese", "en": "<strong>%(monat)s</strong> per month, cancellable monthly"},
-    "b.e5.leiste": {"de": "%(monat)s im Monat, monatlich kündbar", "fr": "%(monat)s par mois, résiliable chaque mois",
-                    "it": "%(monat)s al mese, disdicibile ogni mese", "en": "%(monat)s per month, cancellable monthly"},
-    "b.gespraech": {"de": "Gespräch anfragen", "fr": "Demander un entretien", "it": "Richieda un colloquio", "en": "Request a call"},
-    "b.e5.preise": {"de": "Alle Preise", "fr": "Tous les prix", "it": "Tutti i prezzi", "en": "All prices"},
-    "b.e5.detail": {"de": "Paket im Detail ansehen", "fr": "Voir le forfait en détail", "it": "Scopra il pacchetto nel dettaglio",
-                    "en": "See the package in detail"},
-    "b.e5.s1": {"de": "Meyssens bereitet vor: %s.", "fr": "Meyssens prépare : %s.", "it": "Meyssens prepara: %s.", "en": "Meyssens prepares: %s."},
-    "b.e5.s2": {"de": "Sie lesen die fertige Mail und geben frei oder ändern.", "fr": "Vous lisez l’e-mail prêt et le validez ou le modifiez.",
-                "it": "Legge l’e-mail pronta e la approva o la modifica.", "en": "You read the finished email and approve or change it."},
-    "b.e5.s3": {"de": "Die Mail geht über Ihr eigenes Postfach (Microsoft 365 folgt) hinaus; antwortet der Kunde, hört das Nachfassen auf.",
-                "fr": "L’e-mail part depuis votre propre messagerie (Microsoft 365 suivra) ; si le client répond, les relances s’arrêtent.",
-                "it": "L’e-mail parte dalla Sua casella di posta (Microsoft 365 seguirà); se il cliente risponde, i promemoria si fermano.",
-                "en": "The email goes out from your own mailbox (Microsoft 365 to follow); if the customer replies, the follow-up stops."},
-    "b.e5.schritte": {"de": "So läuft es", "fr": "Le déroulement", "it": "Come funziona", "en": "How it works"},
-    "b.e5.an": {"de": "An", "fr": "À", "it": "A", "en": "To"},
-    "b.e5.betreff": {"de": "Betreff", "fr": "Objet", "it": "Oggetto", "en": "Subject"},
-    "b.entwurf": {"de": "Entwurf", "fr": "Brouillon", "it": "Bozza", "en": "Draft"},
-    "b.e5.nur_de": {"de": "Entwürfe im Konto sind auf Deutsch.", "fr": "Les brouillons du compte sont rédigés en allemand.",
-                    "it": "Le bozze nel conto sono in tedesco.", "en": "Drafts in the account are written in German."},
-}
-E05_ART = {  # Kopf der Ansicht «Entwurf · …» und Schritt 1 «Meyssens bereitet vor: …»
-    "offerte": ({"de": "Nachfrage zur Offerte", "fr": "Relance de l’offre", "it": "Promemoria per l’offerta", "en": "Quote follow-up"},
-                {"de": "die Nachfrage zur Offerte", "fr": "la relance de l’offre", "it": "il promemoria per l’offerta", "en": "the follow-up on the quote"}),
-    "service": ({"de": "Service-Erinnerung", "fr": "Rappel d’entretien", "it": "Promemoria di servizio", "en": "Service reminder"},
-                {"de": "die Erinnerung an den nächsten Service", "fr": "le rappel du prochain entretien", "it": "il promemoria per il prossimo servizio",
-                 "en": "the reminder for the next service"}),
-    "zahlung": ({"de": "Zahlungserinnerung", "fr": "Rappel de paiement", "it": "Sollecito di pagamento", "en": "Payment reminder"},
-                {"de": "die Zahlungserinnerung", "fr": "le rappel de paiement", "it": "il sollecito di pagamento", "en": "the payment reminder"}),
-    "unterlagen": ({"de": "Erinnerung Unterlagen", "fr": "Rappel de documents", "it": "Promemoria documenti", "en": "Document reminder"},
-                   {"de": "die Erinnerung an fehlende Unterlagen", "fr": "le rappel des documents manquants",
-                    "it": "il promemoria per i documenti mancanti", "en": "the reminder about missing documents"}),
-    "anfrage": ({"de": "Antwort auf Anfrage", "fr": "Réponse à une demande", "it": "Risposta a una richiesta", "en": "Reply to an enquiry"},
-                {"de": "die Antwort auf die Anfrage", "fr": "la réponse à la demande", "it": "la risposta alla richiesta", "en": "the reply to the enquiry"}),
-}
-
-
-def e05b(slug):
-    """Eintrag aus Endtext 05b oder None (Garagen, Gesundheitsberufe und Seiten ohne Eintrag bleiben, wie sie sind)."""
-    return None if slug in NUR_STIL else E05B.get(slug)
-
-
-def e05_faq(slug, alt_namen, faq):
-    """Preisfrage: das genannte Paket durch das Paket aus 05b ersetzen (sonst widerspricht die Antwort dem Kopf). faq: Liste
-    {frage, antwort} je Sprache als str (DE) oder dict. alt_namen: bisheriger Paketname je Sprache. Fachfragen bleiben."""
-    e = e05b(slug)
-    if not e or not e.get("paket") or slug in E05_FAQ_AUS:
-        return faq
-    neu = E05_PAKETNAME[e["paket"]]
-    raus = []
-    for f in faq:
-        frage = f["frage"] if isinstance(f["frage"], str) else f["frage"].get("de", "")
-        if "kostet" in frage or "kostet" in (f.get("de_quelle") or ""):
-            def ers(text, s):
-                alt = alt_namen[s]
-                text = text.replace("das Paket «%s»" % alt, "das «%s»" % neu) if s == "de" and neu == "Büro-Paket" else text
-                return re.sub(r"([«“]\s?)%s(\s?[»”])" % re.escape(alt), lambda m: m.group(1) + neu + m.group(2), text)
-            a = f["antwort"]
-            f = dict(f, antwort=ers(a, "de") if isinstance(a, str) else {s: ers(v, s) for s, v in a.items()})
-        raus.append(f)
-    return raus
-
-
-E05_PAKETNAME = {"paket_buero": "Büro-Paket", "paket_basis": "Basis"}
-E05_FAQ_AUS = ("treuhaender",)  # Preisfrage beschreibt das Kanzlei-Paket (bald) mit Inhalt; Ersatz nur nach Entscheid (Bericht C2)
-
-
-def e05_entwurf_html(t, e):
-    """Ansicht: der Entwurf, wie er im Konto liegt (Wortlaut Kern, nur Deutsch), Beispielsatz und drei Schritte direkt darunter."""
-    for k, w in E05_TEXTE.items():
-        if "%" not in w["de"]:
-            t.setze(k, w)
-    x = e["entwurf"]
-    kopf, s1 = E05_ART[x["art"]]
-    art = t.setze("bn.e5.art", kopf)
-    t.nur_uebersetzung("bn.e5.s1", {s: E05_TEXTE["b.e5.s1"][s] % s1[s] for s in SPRACHEN})
-    s1_de = E05_TEXTE["b.e5.s1"]["de"] % s1["de"]
-    bsp = t.setze("bn.e5.bsp", e["beispiel"])
-    absaetze = "\n".join("          <p>%s</p>" % html.escape(a).replace("\n", "<br>")
-                         .replace("[", '<i class="bn-e5-platz">').replace("]", "</i>") for a in x["absaetze"])
-    return ('\n\n<div class="pf-band bn-ansicht-band"><section class="pf-abschnitt bn-ansicht bn-e5" aria-label="Beispiel mit erfundenen Daten" data-i18n-aria="b.beispiel">\n'
-            '  <figure class="pf-ansicht" aria-describedby="bn-e5-bsp">\n'
-            '    <div class="pf-ansicht-leiste"><span><span data-i18n="b.entwurf">Entwurf</span> · <span data-i18n="bn.e5.art">%s</span></span>'
-            '<span class="pf-beispiel" data-i18n="b.beispiel">Beispiel mit erfundenen Daten</span></div>\n'
-            '    <div class="pf-ansicht-inhalt" lang="de-CH">\n'
-            '      <p class="bn-e5-kopf"><span data-i18n="b.e5.an">An</span> %s<br><span data-i18n="b.e5.betreff">Betreff</span> %s</p>\n'
-            '      <div class="pf-entwurf">\n%s\n      </div>\n'
-            '      <p class="bn-freigeben"><span class="pf-k-klein" data-i18n="b.pf.freigeben">Freigeben</span></p>\n'
-            '    </div>\n'
-            '  </figure>\n'
-            '  <p class="pf-bild-text" id="bn-e5-bsp"><span class="bn-nicht-de" data-i18n="b.e5.nur_de">%s</span> <span data-i18n="bn.e5.bsp">%s</span></p>\n'
-            '  <h2 class="bn-e5-titel" data-i18n="b.e5.schritte">%s</h2>\n'
-            '  <ol class="bn-e5-schritte">\n'
-            '    <li data-i18n="bn.e5.s1">%s</li>\n    <li data-i18n="b.e5.s2">%s</li>\n    <li data-i18n="b.e5.s3">%s</li>\n'
-            '  </ol>\n'
-            '</section></div>'
-            % (art, html.escape(x["an"]), html.escape(x["betreff"]), absaetze,
-               html.escape(E05_TEXTE["b.e5.nur_de"]["de"]), bsp, html.escape(E05_TEXTE["b.e5.schritte"]["de"]),
-               html.escape(s1_de), html.escape(E05_TEXTE["b.e5.s2"]["de"]), html.escape(E05_TEXTE["b.e5.s3"]["de"])))
 
 
 def baue(b, n, allg, ctx):
@@ -901,10 +517,6 @@ def baue(b, n, allg, ctx):
     # Aufbau 2 (Auftrag Lionel 06.12.2026, alle Branchen ausser Garagen): Kurzantwort direkt unter dem ersten Bildschirm,
     # zusätzliche gemeinsame Texte aus branchen_neu/_allgemein.json, eigene Texte je Branche im Block «allgemein»
     v2 = n.get("aufbau") == 2
-    alt_aufbau = slug in NUR_STIL or not v2  # Garagen und alter Aufbau: Inhalt wie bisher, nur Stil (Pferd-Stil 30.12.2026)
-    e5 = None if alt_aufbau else e05b(slug)  # Endtext 05b
-    # Tiefenausbau (Treuhand, Kanzlei-Paket «bald» mit eigener Preisfrage): Paketzeile bleibt bis zum Entscheid (Bericht C2)
-    p5 = ctx["paket05"][e5["paket"]] if e5 and e5.get("paket") and not n.get("tief") else None
     if v2:
         allg = dict(allg, **ctx.get("allgemein2", {}))
     allg = dict(allg, **n.get("allgemein", {}))
@@ -940,14 +552,10 @@ def baue(b, n, allg, ctx):
         tp = ctx["tief_paket"]
         monat = chf_rappen(tp["stufen"][0]["preis_monat_rappen"])
         preis = {"monat": monat}
-        preiszeile = t.setze("b.preiszeile", allg["b.preiszeile.bald" if tp["bald"] else "b.preiszeile"], roh=True, fmt=preis)  # wie die übrigen Pakete (Einrichtung: Satz KT.einrichtung_satz einmal im Preisabschnitt, Lionel 30.12.2026)
+        preiszeile = t.setze("b.preiszeile", allg["b.preiszeile.bald" if tp["bald"] else "b.preiszeile"], roh=True, fmt=preis)  # wie die übrigen Pakete (ohne Einrichtungsgebühr, Lionel 13.12.2026)
         leiste = t.setze("bn.leiste", allg["b.leiste"], fmt=preis)
         if not any("kostet" in f["frage"] and "«%s»" % tp["name"]["de"] in f["antwort"] for f in b["faq"]):
             raise SystemExit("%s %s: Preisfrage nennt das Paket «%s» nicht" % (DATEI, slug, tp["name"]["de"]))
-    if p5:
-        # Endtext 05b: Büro-Paket bzw. Basis, fester Monatspreis aus dem Katalog, ohne «ab», ohne Grössen
-        preiszeile = t.setze("b.preiszeile", E05_TEXTE["b.e5.preis"], roh=True, fmt={"monat": p5["monat"]})
-        leiste = t.setze("bn.leiste", E05_TEXTE["b.e5.leiste"], fmt={"monat": p5["monat"]})
     # Keine Kennzeichnung «Sofort startbereit» und keine Zeitangabe zur Einrichtung auf der Branchenseite (Auftrag Lionel 12.12.2026)
     stand_iso = ctx.get("stand") or b["aktualisiert"]
     stand_ch = datetime.date.fromisoformat(stand_iso).strftime("%d.%m.%Y")
@@ -973,12 +581,6 @@ def baue(b, n, allg, ctx):
                        aria=html.escape(n["fluss"]["aria"]["de"]))
     paket_name = t.setze("bn.paket_name", ctx["tief_paket"]["name"] if tief else n["paket_name"])
     aktion = aktion_knopf(t, slug, q, ctx, n, allg)
-    if p5:
-        paket_name = t.setze("bn.paket_name", {s_: p5["name"] for s_ in ("de",) + SPRACHEN})
-        ges = t.setze("b.gespraech", E05_TEXTE["b.gespraech"])
-        knopf = '<a href="/gespraech/" class="btn-p%%s" data-i18n="b.gespraech">%s</a>' % ges
-        aktion = {"held": (knopf % ' bn-haupt" id="bn-haupt') + '<a href="/preise/" class="btn-s" data-i18n="b.e5.preise">%s</a>'
-                  % t.setze("b.e5.preise", E05_TEXTE["b.e5.preise"]), "paket": knopf % "", "leiste": knopf % " bn-leiste-knopf"}
     paket_kurz = ('    <div class="bn-paket-kurz">\n'
                   '      <p class="bn-paket-titel"><span data-i18n="b.paket">Paket</span> <span data-i18n="b.q.auf">«</span><span data-i18n="bn.paket_name">%s</span><span data-i18n="b.q.zu">»</span></p>\n'
                   '      <p class="bn-preis" data-i18n-html="b.preiszeile">%s</p>\n'
@@ -1004,10 +606,6 @@ def baue(b, n, allg, ctx):
         kopf = ('        <h3 id="ba-%s">%s<span data-i18n="%s.t">%s</span></h3>\n'
                 % (a["id"], marke, key, t.setze(key + ".t", a["titel"])))
         f = fluss_html(t, key + ".s", [(None, s) for s in a["schritte"]], klasse=" bn-fluss-klein", kopf=kopf, marke=False)
-        if not alt_aufbau:  # Handy kürzer: Schritte am Handy hinter «Ablauf ansehen»
-            i_ = f.index("        <ol class=\"bn-schritte\"")
-            j_ = f.index("        </ol>\n", i_) + len("        </ol>\n")
-            f = f[:i_] + hz(t, "b.hz.ablauf", f[i_:j_]) + f[j_:]
         bsp = ('      <p class="bn-bsp"><span class="bn-bsp-marke" data-i18n="b.beispiel">Beispiel mit erfundenen Daten</span> '
                '<span data-i18n="%s.b">%s</span></p>' % (key, t.setze(key + ".b", a["beispiel"])))
         if a.get("nach_mass"):   # E-91 Punkt 5: Fristen sind kein Teil des Abos
@@ -1036,30 +634,16 @@ def baue(b, n, allg, ctx):
                "it": "In arrivo (in preparazione): ", "en": "Coming next (in preparation): "}
         kommt = ('    <p class="kommt-naechstes" data-i18n="bn.kommt">%s</p>\n'
                  % t.setze("bn.kommt", {s_: vor[s_] + n["kommt"][s_] for s_ in vor}))
-    liste_html = '    <ul class="bn-leistungen">\n%s\n    </ul>\n' % leistungen
-    if not alt_aufbau:  # Handy kürzer: Leistungsliste am Handy hinter «Inhalt ansehen»
-        liste_html = hz(t, "b.hz.inhalt", liste_html, "    ")
     paket = ('    <article class="bn-paket bn-angebot-paket">\n    <div class="bn-paket-kopf">\n'
              '      <p class="bn-angebot-art">%s</p>\n'
              '      <h3 class="bn-angebot-name"><span data-i18n="b.q.auf">«</span><span data-i18n="bn.paket_name">%s</span><span data-i18n="b.q.zu">»</span></h3>\n'
              '      <p class="bn-preis" data-i18n-html="b.preiszeile">%s</p>\n'
              '%s'
              '      <p class="bn-aktion">%s<a class="bn-textlink" href="%s" data-i18n="bn.paket_link">%s</a></p>\n'
-             '    </div>\n%s%s    </article>'
+             '    </div>\n    <ul class="bn-leistungen">\n%s\n    </ul>\n%s    </article>'
              % (marke_paket, paket_name, preiszeile,
                 '      <p class="bn-laufzeit" data-i18n="b.laufzeit">%s</p>\n' % html.escape(allg["b.laufzeit"]["de"]) if q else "",
-                aktion["paket"], q["pfad"] if q else n["paket_pfad"], t.setze("bn.paket_link", n["paket_link"]), liste_html, kommt))
-    if p5:
-        # Endtext 05b: Karte Büro-Paket/Basis (Bausteine und Preis aus dem Katalog); die bisherigen Leistungen bleiben als Inhalt
-        paket = ('    <article class="bn-paket bn-angebot-paket">\n    <div class="bn-paket-kopf">\n'
-                 '      <p class="bn-angebot-art">%s</p>\n'
-                 '      <h3 class="bn-angebot-name"><span data-i18n="b.q.auf">«</span><span data-i18n="bn.paket_name">%s</span><span data-i18n="b.q.zu">»</span></h3>\n'
-                 '      <p class="bn-preis" data-i18n-html="b.preiszeile">%s</p>\n'
-                 '      <p class="bn-e5-bausteine" data-i18n="bn.e5.bausteine">%s</p>\n'
-                 '      <p class="bn-aktion">%s<a class="bn-textlink" href="%s" data-i18n="b.e5.detail">%s</a></p>\n'
-                 '    </div>\n%s%s    </article>'
-                 % (marke_paket, paket_name, preiszeile, t.setze("bn.e5.bausteine", p5["bausteine"]), aktion["paket"], p5["pfad"],
-                    t.setze("b.e5.detail", E05_TEXTE["b.e5.detail"]), liste_html, kommt))
+                aktion["paket"], q["pfad"] if q else n["paket_pfad"], t.setze("bn.paket_link", n["paket_link"]), leistungen, kommt))
     angebote = [paket]
     if tief:
         karte, bloecke = tief_teile(t, slug, n, ctx["tief_paket"], allg, aktion, preiszeile, paket_name)
@@ -1083,7 +667,7 @@ def baue(b, n, allg, ctx):
             preis_k = '<p class="bn-angebot-preis" data-i18n="b.preis.aufwand">%s</p>' % html.escape(allg["b.preis.aufwand"]["de"])
         mass = ('\n      <p class="bn-nach-mass" data-i18n="b.nach_mass">%s</p>' % t.setze("b.nach_mass", allg["b.nach_mass"])
                 if a.get("nach_mass") else "")
-        if pp and aktion["paket"].startswith('<a href="/gespraech/"'):
+        if pp and aktion["paket"].startswith('<a href="%s' % KONFIGURATOR):
             # Paket aus dem Katalog: gleiche Kennzeichnung und gleicher Knopf wie das Paket der Branche
             marke = marke_paket
             knopf = aktion["paket"]
@@ -1099,9 +683,7 @@ def baue(b, n, allg, ctx):
                         '    </article>'
                         % (marke, key, t.setze(key + ".t", a["titel"]), key, t.setze(key + ".s.2.x", a["schritte"][1]), preis_k, mass, knopf))
     weitere = []
-    # Endtext 05b: Bausteine, die das Büro-Paket bzw. die Basis schon enthält, entfallen hier (Abläufe nach Mass bleiben)
-    weitere_liste = [w for w in n["weitere"] if not p5 or w not in p5["enthalten_pfade"]]
-    for s in weitere_liste:
+    for s in n["weitere"]:
         if s.startswith("/"):
             if s in als_karte:
                 continue  # steht schon als Karte im Abschnitt
@@ -1121,7 +703,7 @@ def baue(b, n, allg, ctx):
                                                                                 fmt={"monat": ctx["katalog_preise"][s]["monat"]}))
         weitere.append('<a href="/produkte/%s/" data-i18n="bn.w.%s">%s</a>%s' % (s, s, t.setze("bn.w." + s, namen), ab))
     # Hinweis «noch nicht im Konfigurator» nur, wenn ein weiteres Paket nicht im Katalog ist
-    ohne_preis = [s for s in weitere_liste if s not in ctx.get("katalog_preise", {}) and not s.startswith("/")]
+    ohne_preis = [s for s in n["weitere"] if s not in ctx.get("katalog_preise", {}) and not s.startswith("/")]
     weitere_html = ('  <p class="bn-weitere"><strong data-i18n="b.weitere">Weitere Pakete:</strong> %s.%s</p>\n'
                     % (" · ".join(weitere), ' <span data-i18n="b.weitere.preis">%s</span>' % html.escape(allg["b.weitere.preis"]["de"]) if ohne_preis else "")
                     if weitere else "")
@@ -1131,18 +713,13 @@ def baue(b, n, allg, ctx):
                      '  <span class="bn-label" data-i18n="b.angebote.label">%s</span>\n'
                      '  <h2 id="bn-angebote-titel" data-i18n="bn.angebote.titel">%s</h2>\n%s'
                      '  <div class="bn-angebote-raster">\n%s\n  </div>\n%s'
-                     '%s'
                      '  <p class="bn-klein bn-mwst" data-i18n="b.mwst">%s</p>\n'
                      '  <span hidden id="bn-anfrage-zu" data-i18n="b.anfrage.zu">%s</span>\n'
                      '</section>\n\n'
                      % (t.setze("b.angebote.label", allg["b.angebote.label"]),
                         t.setze("bn.angebote.titel", tief["titel"] if tief else {s: allg["b.angebote.titel"][s] % n["name"][s] for s in ("de",) + SPRACHEN}),
                         '  <p class="bn-lead" data-i18n="bt.lead">%s</p>\n' % t.setze("bt.lead", tief["lead"]) if tief else "",
-                        "\n".join(angebote), weitere_html,
-                        # Lionel 30.12.2026 (über zus): statt «ohne Einrichtungsgebühr» einmal im Preisabschnitt, Betrag aus dem Katalog
-                        '  <p class="bn-klein bn-einrichtung" data-i18n="b.einrichtung">%s</p>\n' % t.setze("b.einrichtung", ctx["einrichtung"])
-                        if ctx.get("einrichtung") else "",
-                        mwst, t.setze("b.anfrage.zu", allg["b.anfrage.zu"])))
+                        "\n".join(angebote), weitere_html, mwst, t.setze("b.anfrage.zu", allg["b.anfrage.zu"])))
 
     # Kurzantwort (GEO), Schweiz, FAQ
     t.nur_uebersetzung("bn.ka", n["kurzantwort"])
@@ -1163,19 +740,11 @@ def baue(b, n, allg, ctx):
                     '  <p class="bn-klein" data-i18n="b.langtext.hinweis">%s</p>\n  <!-- langtext -->\n%s\n  <!-- /langtext -->\n</section>\n\n'
                     % (t.setze("b.langtext.hinweis", allg["b.langtext.hinweis"], fmt={"datum": ctx["geprueft"]}), ctx["langtext"]))
     faq = []
-    namen_alt = dict(n["paket_name"], de=b_paket_de(n))
-    paare = (zip(e05_faq(slug, namen_alt, b["faq"]), e05_faq(slug, namen_alt, n["faq"])) if alt_aufbau or not faq_endtext(slug) else
-             (({"frage": q["de"], "antwort": a_["de"]}, {"frage": q, "antwort": a_}) for q, a_ in ENDTEXT_FAQ))
-    for i, (f, u) in enumerate(paare, 1):
+    for i, (f, u) in enumerate(zip(b["faq"], n["faq"]), 1):
         t.nur_uebersetzung("bn.f%d.q" % i, u["frage"])
         t.nur_uebersetzung("bn.f%d.a" % i, u["antwort"], fmt=preis)
-        if alt_aufbau:
-            faq.append('    <div class="bn-frage">\n      <h3 data-i18n="bn.f%d.q">%s</h3>\n      <p data-i18n="bn.f%d.a">%s</p>\n    </div>'
-                       % (i, html.escape(f["frage"]), i, html.escape(f["antwort"])))
-        else:  # Handy kürzer: Frage als <summary>, am Handy zu, am Computer offen (assets/handy-kurz.css)
-            faq.append('    <details class="bn-frage hz-frage">\n      <summary><h3 data-i18n="bn.f%d.q">%s</h3></summary>\n'
-                       '      <p data-i18n="bn.f%d.a">%s</p>\n    </details>'
-                       % (i, html.escape(f["frage"]), i, html.escape(f["antwort"])))
+        faq.append('    <div class="bn-frage">\n      <h3 data-i18n="bn.f%d.q">%s</h3>\n      <p data-i18n="bn.f%d.a">%s</p>\n    </div>'
+                   % (i, html.escape(f["frage"]), i, html.escape(f["antwort"])))
 
     quellen_li = ['    <li><a href="%s" target="_blank" rel="noopener">%s</a></li>' % (html.escape(x["url"]), html.escape(x["titel"]))
                   for x in ctx["quellen"]]
@@ -1205,43 +774,29 @@ def baue(b, n, allg, ctx):
 
     anfrage = ctx["anfrage"]
     sprachen_js = "/assets/branche-%s-sprachen.js" % slug
-    if alt_aufbau:
-        held = HELD_ALT
-        for k_, w_ in (("krumen", krumen), ("chip", t.setze("bn.chip", n["chip"])), ("h1", t.setze("bn.h1", n["h1"])),
-                       ("nutzen", t.setze("bn.nutzen", n["nutzen"])), ("fluss", fluss), ("paket_kurz", paket_kurz)):
-            held = held.replace("{{%s}}" % k_, w_)
-        ansicht = ""
-    else:
-        # Endtext 05: h1 «{Branche}: Büro erledigt.» (Nutzen-Satz bleibt bis 05b), Anfrage-Text, Rechner mit Ihren Angaben
-        n = dict(n, h1={s_: ENDTEXT["bn.h1"][s_] % n["name"][s_] for s_ in ("de",) + SPRACHEN})
-        if e5:
-            n = dict(n, nutzen=e5["nutzen"])  # Endtext 05b: Nutzen-Satz je Branche
-        held = pf_held(t, n, slug, q, krumen, paket_name, preiszeile, aktion, allg, tief, [] if p5 else ctx.get("staffeln") or [],
-                       bekomme_5=p5 and t.setze("bn.e5.bausteine", p5["bausteine"]))
-        ansicht = e05_entwurf_html(t, e5) if e5 else pf_ansicht(t, n, slug)
-        allg = dict(allg, **{"b.anfrage.lead": ENDTEXT["b.anfrage.lead"]})
-        t.setze("b.anfrage.lead", ENDTEXT["b.anfrage.lead"])
     werte = dict(ctx["werte"], **{
         "slug": slug,
-        "held": held,
-        "ansicht": ansicht,
+        "krumen": krumen,
+        "chip": t.setze("bn.chip", n["chip"]),
+        "h1": t.setze("bn.h1", n["h1"]),
+        "nutzen": t.setze("bn.nutzen", n["nutzen"]),
+        "fluss": fluss,
+        "paket_kurz": paket_kurz,
         "ablaeufe_abschnitt": ABLAEUFE_ABSCHNITT % "\n".join(ablaeufe) if not tief else tief_abschnitt(t, tief, bloecke, ablaeufe, allg),
         "angebote": angebote_html,
         "fragen_vorne": fragen_vorne,
-        "stil2": (STIL2 if v2 else "") + (TIEF_KOPF if tief or n.get("module") else "") + ("" if alt_aufbau else HZ_KOPF),
+        "stil2": (STIL2 if v2 else "") + (TIEF_KOPF if tief or n.get("module") else ""),
         "bald_abschnitt": "\n" + modul_abschnitt(t, n, ctx["module"], allg, slug) if n.get("module") else "",
         "langtext": langtext,
         "faq": "\n".join(faq),
         "quellen": quellen,
-        "quellen_auf": "" if alt_aufbau else '  <details class="hz"><summary data-i18n="b.hz.quellen">%s</summary>\n' % t.setze("b.hz.quellen", HZ_TEXT["b.hz.quellen"]),
-        "quellen_zu": "" if alt_aufbau else "  </details>\n",
         "weiterlesen": weiterlesen,
         "anfrage_lead": html.escape(allg["b.anfrage.lead"]["de"]),
         "anfrage": anfrage,
         "paket_name": paket_name,
         "leiste": leiste,
         "leiste_knopf": aktion["leiste"],
-        "rechner": rechner_html(t, n, q, ctx, allg, preiszeile, paket_name, mwst) if alt_aufbau else (rechner2_html(t) if q and n.get("rechner") else ""),
+        "rechner": rechner_html(t, n, q, ctx, allg, preiszeile, paket_name, mwst),
         "sprachen_js": sprachen_js,
     })
     meta = {s: {k: v.replace("%(monat)s", monat or "") for k, v in n["meta"][s].items()} for s in SPRACHEN}
@@ -1258,7 +813,7 @@ def pruefe_seite(seite, t, slug):
         fehlt = sorted(k for k in keys if k not in t.dict[s])
         if fehlt:
             fehler.append("Übersetzung %s fehlt: %s" % (s.upper(), ", ".join(fehlt[:8])))
-    held = seite[seite.index('<section class="bn-held'):seite.index("</section>", seite.index('<section class="bn-held'))]
+    held = seite[seite.index('<section class="bn-held">'):seite.index("</section>", seite.index('<section class="bn-held">'))]
     if held.count('class="btn-p') != 1:
         fehler.append("erster Bildschirm: nicht genau ein Hauptknopf")
     sprung = re.search(r'<div class="bn-sprung".*?</div>', seite, re.S).group(0)

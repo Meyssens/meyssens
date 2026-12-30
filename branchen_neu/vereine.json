@@ -67,13 +67,13 @@
   "de": "Offene Mitgliederbeiträge werden freundlich erinnert, ohne dass der Vorstand nachrechnen muss.",
   "fr": "Les cotisations impayées sont rappelées aimablement, sans que le comité doive faire les comptes.",
   "it": "Le quote non pagate vengono ricordate con cortesia, senza che il comitato debba fare i conti.",
-  "en": "Members with unpaid fees get a polite reminder, without the committee having to check the accounts."
+  "en": "Unpaid membership fees are reminded politely, without the committee having to check the accounts."
  },
  "nutzen": {
-  "de": "Offene Beiträge freundlich erinnert, mit QR-Zahlteil; Zahlungen aus der Bankdatei zugeordnet. Beitragsrechnungen neu erstellen in Vorbereitung. Der Vorstand gibt jede Nachricht frei.",
+  "de": "Beitragsrechnungen mit QR-Zahlteil, Zahlungen aus der Bankdatei zugeordnet, offene Beiträge freundlich erinnert. Der Vorstand gibt jede Nachricht frei.",
   "fr": "Factures de cotisation avec section paiement QR, paiements du fichier bancaire rapprochés, cotisations ouvertes rappelées aimablement. Le comité valide chaque message.",
   "it": "Fatture delle quote con sezione di pagamento QR, pagamenti dal file bancario abbinati, quote aperte ricordate con cortesia. Il comitato approva ogni messaggio.",
-  "en": "Membership invoices with a QR payment part, payments from the bank file matched, members with unpaid fees get a polite reminder. The committee approves every message."
+  "en": "Membership invoices with a QR payment part, payments from the bank file matched, unpaid fees reminded politely. The committee approves every message."
  },
  "fluss": {
   "aria": {
@@ -292,7 +292,7 @@
     },
     {
      "de": "Antwortentwurf aus Ihren Textvorlagen",
-     "fr": "Brouillon de réponse tiré de vos modèles",
+     "fr": "Projet de réponse tiré de vos modèles",
      "it": "Bozza di risposta dai suoi modelli",
      "en": "Draft reply from your templates"
     },
@@ -363,7 +363,7 @@
   {
    "titel": {
     "de": "Mahnstufen auf Wunsch",
-    "fr": "Niveaux de sommation sur demande",
+    "fr": "Niveaux de relance sur demande",
     "it": "Livelli di sollecito su richiesta",
     "en": "Dunning stages if you wish"
    },
@@ -377,7 +377,7 @@
  ],
  "kommt": {
   "de": "Newsletter an Ihre Mitgliederliste, mit Abmeldelink.",
-  "fr": "newsletter à votre liste de membres, avec lien de désinscription.",
+  "fr": "Newsletter à votre liste de membres, avec lien de désinscription.",
   "it": "Newsletter alla sua lista dei soci, con link di disiscrizione.",
   "en": "Newsletter to your member list, with an unsubscribe link."
  },

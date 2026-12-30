@@ -84,7 +84,7 @@
     },
     "text": {
      "de": "Andrea Muster: «Können wir uns Ihr Haus ansehen?»",
-     "fr": "Andrea Muster : « Pouvons-nous visiter votre établissement ? »",
+     "fr": "Andrea Muster : « Pouvons-nous visiter votre maison ? »",
      "it": "Andrea Muster: «Possiamo visitare la vostra casa?»",
      "en": "Andrea Muster: “Could we come and see your home?”"
     }
@@ -202,7 +202,7 @@
     },
     {
      "de": "Antwortentwurf mit allgemeinen Angaben und freien Terminen",
-     "fr": "Brouillon de réponse avec indications générales et créneaux libres",
+     "fr": "Projet de réponse avec indications générales et créneaux libres",
      "it": "Bozza di risposta con indicazioni generali e appuntamenti liberi",
      "en": "Draft reply with general details and free slots"
     },
@@ -284,8 +284,8 @@
     },
     {
      "de": "Prüfung auf fehlende Pflichtfelder und Widersprüche, als Warnliste",
-     "fr": "Contrôle des champs obligatoires manquants et contradictions, sous forme de liste d'alertes",
-     "it": "Verifica di campi obbligatori mancanti e contraddizioni, come elenco di avvisi",
+     "fr": "Contrôle des champs obligatoires manquants et contradictions, en liste",
+     "it": "Verifica di campi obbligatori mancanti e contraddizioni, come elenco",
      "en": "Check for missing required fields and contradictions, as a warning list"
     },
     {
@@ -327,7 +327,7 @@
   {
    "titel": {
     "de": "Antwortentwurf",
-    "fr": "Brouillon de réponse",
+    "fr": "Projet de réponse",
     "it": "Bozza di risposta",
     "en": "Draft reply"
    },
@@ -369,7 +369,7 @@
  ],
  "kommt": {
   "de": "Anfragen direkt aus dem Kontaktformular Ihrer Website.",
-  "fr": "demandes reçues directement du formulaire de contact de votre site.",
+  "fr": "Demandes reçues directement du formulaire de contact de votre site.",
   "it": "Richieste direttamente dal modulo di contatto del suo sito.",
   "en": "Enquiries straight from the contact form on your website."
  },
@@ -399,7 +399,7 @@
  },
  "preis_text": {
   "de_quelle": "Passendes Paket «Anfragen», als Ergänzung zu Ihrer Fachsoftware: Antwortentwurf mit Ihren freien Terminen und Nachfassen bei offenen Anfragen, jeweils als Entwurf zur Freigabe. Ab %(monat)s pro Monat, monatlich kündbar.",
-  "fr": "Forfait adapté « Demandes », en complément de votre logiciel métier : brouillon de réponse avec vos créneaux libres et relance des demandes en suspens, à chaque fois sous forme de brouillon à valider. Dès %(monat)s par mois, résiliable chaque mois.",
+  "fr": "Forfait adapté « Demandes », en complément de votre logiciel métier : projet de réponse avec vos créneaux libres et relance des demandes en suspens, à chaque fois sous forme de brouillon à valider. Dès %(monat)s par mois, résiliable chaque mois.",
   "it": "Pacchetto adatto «Richieste», a complemento del suo software specialistico: bozza di risposta con i suoi appuntamenti liberi e sollecito delle richieste aperte, sempre come bozza da approvare. Da %(monat)s al mese, disdicibile ogni mese.",
   "en": "Suitable package “Enquiries”, as an addition to your specialist software: a draft reply with your free slots and follow-up on open enquiries, each as a draft for approval. From %(monat)s per month, cancellable monthly."
  },

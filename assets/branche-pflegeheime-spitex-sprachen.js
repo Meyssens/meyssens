@@ -22,10 +22,8 @@ window.BN_SPRACHEN = {
 "b.angebote.label": "Options and prices",
 "b.angebote.titel": "Your options: %s",
 "b.beispiel": "Example with made-up data",
-"b.einrichtung": "Set-up by yourself: CHF 0. By us: one-off CHF 490.",
 "b.fragen.label": "Questions",
 "b.fragen.titel": "Questions and answers",
-"b.gespraech": "Request a call",
 "b.gut.label": "In short",
 "b.gut.titel": "Good to know",
 "b.ka.alle": "See all prices",
@@ -44,7 +42,7 @@ window.BN_SPRACHEN = {
 "b.paket": "Package",
 "b.paket.mehr": "What the package includes",
 "b.preis.aufwand": "Priced by effort, guide price on request",
-"b.preiszeile": "from <strong>CHF 199</strong> per month",
+"b.preiszeile": "from <strong>CHF 199</strong> per month · no setup fee",
 "b.produkte.label": "Package and price",
 "b.q.auf": "“",
 "b.q.zu": "”",
@@ -152,10 +150,7 @@ window.BN_SPRACHEN = {
 "q.detail": "From whom or where? (optional)",
 "q.frage": "How did you hear about us? (optional)",
 "q.platz": "e.g. name of the accountant or event",
-"q.waehlen": "Please choose",
-"s.gespraech": "Request a call",
-"s.pferd.nav.branchen": "Industries",
-"s.pferd.nav.preise": "Prices"
+"q.waehlen": "Please choose"
 },
 "fr": {
 "anf.einw": "J'accepte que Meyssens traite mes données pour répondre à cette demande. Plus d'informations dans la <a href=\"/datenschutz/\">déclaration de protection des données</a> (en allemand).",
@@ -179,10 +174,8 @@ window.BN_SPRACHEN = {
 "b.angebote.label": "Offres et prix",
 "b.angebote.titel": "Vos offres : %s",
 "b.beispiel": "Exemple avec des données fictives",
-"b.einrichtung": "Mise en place par vous-même : CHF 0. Par nos soins : CHF 490 une fois.",
 "b.fragen.label": "Questions",
 "b.fragen.titel": "Questions et réponses",
-"b.gespraech": "Demander un entretien",
 "b.gut.label": "En bref",
 "b.gut.titel": "Bon à savoir",
 "b.ka.alle": "Voir tous les prix",
@@ -201,7 +194,7 @@ window.BN_SPRACHEN = {
 "b.paket": "Forfait",
 "b.paket.mehr": "Ce que contient le forfait",
 "b.preis.aufwand": "Prix selon l'effort, estimation sur demande",
-"b.preiszeile": "dès <strong>CHF 199</strong> par mois",
+"b.preiszeile": "dès <strong>CHF 199</strong> par mois · sans frais de mise en place",
 "b.produkte.label": "Forfait et prix",
 "b.q.auf": "« ",
 "b.q.zu": " »",
@@ -309,10 +302,7 @@ window.BN_SPRACHEN = {
 "q.detail": "Par qui ou où ? (facultatif)",
 "q.frage": "Comment nous avez-vous connus ? (facultatif)",
 "q.platz": "p. ex. nom de la fiduciaire ou de l'événement",
-"q.waehlen": "Veuillez choisir",
-"s.gespraech": "Demander un rendez-vous",
-"s.pferd.nav.branchen": "Branches",
-"s.pferd.nav.preise": "Prix"
+"q.waehlen": "Veuillez choisir"
 },
 "it": {
 "anf.einw": "Accetto che Meyssens tratti i miei dati per evadere questa richiesta. Maggiori informazioni nella <a href=\"/datenschutz/\">dichiarazione sulla protezione dei dati</a> (in tedesco).",
@@ -336,10 +326,8 @@ window.BN_SPRACHEN = {
 "b.angebote.label": "Offerte e prezzi",
 "b.angebote.titel": "Le sue offerte: %s",
 "b.beispiel": "Esempio con dati inventati",
-"b.einrichtung": "Configurazione da sé: CHF 0. Da parte nostra: CHF 490 una tantum.",
 "b.fragen.label": "Domande",
 "b.fragen.titel": "Domande e risposte",
-"b.gespraech": "Richiedere un colloquio",
 "b.gut.label": "In breve",
 "b.gut.titel": "Buono a sapersi",
 "b.ka.alle": "Vedere tutti i prezzi",
@@ -358,7 +346,7 @@ window.BN_SPRACHEN = {
 "b.paket": "Pacchetto",
 "b.paket.mehr": "Cosa contiene il pacchetto",
 "b.preis.aufwand": "Prezzo secondo l'impegno, valore indicativo su richiesta",
-"b.preiszeile": "da <strong>CHF 199</strong> al mese",
+"b.preiszeile": "da <strong>CHF 199</strong> al mese · senza costi di configurazione",
 "b.produkte.label": "Pacchetto e prezzo",
 "b.q.auf": "«",
 "b.q.zu": "»",
@@ -466,10 +454,7 @@ window.BN_SPRACHEN = {
 "q.detail": "Da chi o dove? (facoltativo)",
 "q.frage": "Come ci ha conosciuti? (facoltativo)",
 "q.platz": "p. es. nome della fiduciaria o dell'evento",
-"q.waehlen": "Scelga",
-"s.gespraech": "Richiedere un colloquio",
-"s.pferd.nav.branchen": "Settori",
-"s.pferd.nav.preise": "Prezzi"
+"q.waehlen": "Scelga"
 },
 "meta": {
 "en": {

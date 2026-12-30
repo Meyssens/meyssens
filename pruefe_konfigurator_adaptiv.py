@@ -153,8 +153,8 @@ with sync_playwright() as pw:
 
     # --- reduzierte Bewegung ---
     c, s = kontext(viewport={"width": 1280, "height": 900}, reduced_motion="reduce")
-    lade(s, "?branche=umzug-reinigung")
-    pruef("reduzierte Bewegung: Ablauf sofort fertig", s.evaluate("document.querySelector('.ka-branche[data-b=umzug-reinigung] [data-fluss]').classList.contains('fertig')"))
+    lade(s, "?branche=arztpraxen")
+    pruef("reduzierte Bewegung: Ablauf sofort fertig", s.evaluate("document.querySelector('.ka-branche[data-b=arztpraxen] [data-fluss]').classList.contains('fertig')"))
     s.check("input[data-id=mahnwesen]"); s.wait_for_timeout(100)
     pruef("reduzierte Bewegung: Vorschau ohne Animation", s.is_visible('.karte[data-ka="mahnwesen"] .ka-dok')
           and not s.evaluate("document.querySelector('.karte[data-ka=mahnwesen] .ka-dok').classList.contains('los')"))

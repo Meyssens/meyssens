@@ -32,7 +32,7 @@
  "meta": {
   "fr": {
    "title": "Gérances : répondre vite aux locataires | Meyssens",
-   "desc": "Brouillon de réponse pour locataires et intéressés, avec vos créneaux de visite, et relance. Vous validez. Dès %(monat)s par mois."
+   "desc": "Projet de réponse pour locataires et intéressés, avec vos créneaux de visite, et relance. Vous validez. Dès %(monat)s par mois."
   },
   "it": {
    "title": "Gestione immobili: risposte rapide agli inquilini | Meyssens",
@@ -63,14 +63,14 @@
  },
  "nutzen": {
   "de": "Für jede Anfrage liegt ein Antwortentwurf mit Ihren Besichtigungsterminen bereit. Sie lesen jede Antwort vorher, und wer die Wohnung erhält, entscheiden weiterhin Sie.",
-  "fr": "Pour chaque demande, un brouillon de réponse avec vos créneaux de visite est prêt. Vous lisez chaque réponse avant l'envoi, et c'est toujours vous qui décidez qui obtient l'appartement.",
+  "fr": "Pour chaque demande, un projet de réponse avec vos créneaux de visite est prêt. Vous lisez chaque réponse avant l'envoi, et c'est toujours vous qui décidez qui obtient l'appartement.",
   "it": "Per ogni richiesta è pronta una bozza di risposta con i suoi appuntamenti per le visite. Lei legge ogni risposta prima, e chi ottiene l'appartamento lo decide sempre Lei.",
   "en": "For every enquiry a draft reply with your viewing slots is ready. You read every reply first, and you still decide who gets the flat."
  },
  "fluss": {
   "aria": {
    "de": "Beispiel mit erfundenen Daten: Andrea Muster fragt nach einer freien Wohnung, ein Antwortentwurf mit Besichtigungsterminen wird vorbereitet, Sie lesen ihn und senden, und die Besichtigung am Samstag, 10.00 Uhr, ist vereinbart.",
-   "fr": "Exemple avec des données fictives : Andrea Muster demande si un appartement est libre, un brouillon de réponse avec des créneaux de visite est préparé, vous le relisez et l'envoyez, et la visite de samedi à 10 h est convenue.",
+   "fr": "Exemple avec des données fictives : Andrea Muster demande si un appartement est libre, un projet de réponse avec des créneaux de visite est préparé, vous le relisez et l'envoyez, et la visite de samedi à 10 h est convenue.",
    "it": "Esempio con dati inventati: Andrea Muster chiede di un appartamento libero, viene preparata una bozza di risposta con appuntamenti per la visita, Lei la legge e la invia, e la visita di sabato alle 10.00 è fissata.",
    "en": "Example with made-up data: Andrea Muster asks about a vacant flat, a draft reply with viewing slots is prepared, you read and send it, and the viewing on Saturday at 10.00 is agreed."
   },
@@ -98,7 +98,7 @@
     },
     "text": {
      "de": "Entwurf mit Objektangaben und freien Besichtigungsterminen",
-     "fr": "Brouillon avec les détails du bien et des créneaux de visite",
+     "fr": "Projet avec les détails du bien et des créneaux de visite",
      "it": "Bozza con i dati dell'oggetto e appuntamenti per la visita",
      "en": "Draft with the flat's details and free viewing slots"
     }
@@ -157,7 +157,7 @@
    },
    "text": {
     "de": "Der Antwortentwurf nennt Ihre Besichtigungstermine, Interessierte antworten nur mit Name und Kontakt. Bleibt eine Anfrage offen, liegt ein freundliches Nachfassen als Entwurf bereit.",
-    "fr": "Le brouillon de réponse indique vos créneaux de visite, les intéressés répondent avec seulement leur nom et leurs coordonnées. Si une demande reste en suspens, une relance aimable est prête sous forme de brouillon.",
+    "fr": "Le projet de réponse indique vos créneaux de visite, les intéressés répondent avec seulement leur nom et leurs coordonnées. Si une demande reste en suspens, une relance aimable est prête sous forme de brouillon.",
     "it": "La bozza di risposta indica i suoi appuntamenti per le visite, gli interessati rispondono solo con nome e contatto. Se una richiesta resta aperta, un cortese sollecito è pronto come bozza.",
     "en": "The draft reply gives your viewing slots, and prospects reply with just their name and contact details. If an enquiry stays open, a friendly follow-up is ready as a draft."
    }
@@ -202,7 +202,7 @@
     },
     {
      "de": "Antwortentwurf mit Objektangaben und freien Besichtigungsterminen",
-     "fr": "Brouillon de réponse avec les détails du bien et des créneaux de visite",
+     "fr": "Projet de réponse avec les détails du bien et des créneaux de visite",
      "it": "Bozza di risposta con i dati dell'oggetto e appuntamenti per la visita",
      "en": "Draft reply with the flat's details and free viewing slots"
     },
@@ -221,7 +221,7 @@
    ],
    "beispiel": {
     "de": "Andrea Muster fragt nach der Wohnung 2.1, der Entwurf ist um 14.04 Uhr bereit, die Besichtigung am Samstag um 10.00 Uhr vereinbart.",
-    "fr": "Andrea Muster demande l'appartement 2.1, le brouillon est prêt à 14 h 04, la visite est convenue samedi à 10 h.",
+    "fr": "Andrea Muster demande l'appartement 2.1, le projet est prêt à 14 h 04, la visite est convenue samedi à 10 h.",
     "it": "Andrea Muster chiede dell'appartamento 2.1, la bozza è pronta alle 14.04, la visita è fissata sabato alle 10.00.",
     "en": "Andrea Muster asks about flat 2.1, the draft is ready at 14.04, and the viewing is agreed for Saturday at 10.00."
    }
@@ -329,7 +329,7 @@
   {
    "titel": {
     "de": "Antwortentwurf",
-    "fr": "Brouillon de réponse",
+    "fr": "Projet de réponse",
     "it": "Bozza di risposta",
     "en": "Draft reply"
    },
@@ -371,7 +371,7 @@
  ],
  "kommt": {
   "de": "Anfragen direkt aus dem Kontaktformular Ihrer Website.",
-  "fr": "demandes reçues directement du formulaire de contact de votre site.",
+  "fr": "Demandes reçues directement du formulaire de contact de votre site.",
   "it": "Richieste direttamente dal modulo di contatto del suo sito.",
   "en": "Enquiries straight from the contact form on your website."
  },
@@ -395,13 +395,13 @@
  },
  "kurzantwort": {
   "de_quelle": "Eine Immobilienverwaltung kann mit Meyssens Schadenmeldungen mit Triage, Besichtigungstermine und ein digitales Übergabeprotokoll digitalisieren und Mails als Antwortentwürfe vorbereiten lassen; wer eine Wohnung erhält und wer einen Auftrag bekommt, entscheidet die Verwaltung. Kündigungen sind ausdrücklich kein Fall für Automatisierung: Sie brauchen das amtliche Formular und eine eigenhändige Unterschrift, sonst sind sie nichtig (Art. 266l und 266o OR).",
-  "fr": "Avec Meyssens, une gérance immobilière peut numériser les annonces de dégâts avec triage, les rendez-vous de visite et un procès-verbal de remise numérique, et faire préparer les e-mails sous forme de brouillons de réponse ; c'est la gérance qui décide qui obtient un logement et qui reçoit un mandat. Les résiliations ne sont expressément pas un cas d'automatisation : elles exigent la formule officielle et une signature manuscrite, faute de quoi elles sont nulles (art. 266l et 266o CO).",
-  "it": "Con Meyssens un'amministrazione immobiliare può digitalizzare le segnalazioni di danni con triage, gli appuntamenti per le visite e un verbale di consegna digitale, e far preparare le e-mail come bozze di risposta; chi ottiene un appartamento e chi riceve un incarico lo decide l'amministrazione. Le disdette sono espressamente escluse dall'automazione: richiedono il modulo ufficiale e una firma autografa, altrimenti sono nulle (art. 266l e 266o CO).",
+  "fr": "Avec Meyssens, une gérance immobilière peut numériser les annonces de dégâts avec triage, les rendez-vous de visite et un procès-verbal de remise numérique, et faire préparer les e-mails sous forme de projets de réponse ; c'est la gérance qui décide qui obtient un logement et qui reçoit un mandat. Les résiliations ne sont expressément pas un cas d'automatisation : elles exigent la formule officielle et une signature manuscrite, faute de quoi elles sont nulles (art. 266l et 266o CO).",
+  "it": "Con Meyssens un'amministrazione immobiliare può digitalizzare le segnalazioni di danni con triage, gli appuntamenti per le visite e un verbale di consegna digitale, e far preparare le e-mail come bozze di risposta; chi ottiene un appartamento e chi riceve un incarico lo decide l'amministrazione. Le disdette non sono espressamente un caso per l'automazione: richiedono il modulo ufficiale e una firma autografa, altrimenti sono nulle (art. 266l e 266o CO).",
   "en": "With Meyssens, a property management firm can digitise damage reports with triage, viewing appointments and a digital handover report, and have e-mails prepared as draft replies; the management firm decides who gets a flat and who is awarded a job. Terminations are explicitly not a case for automation: they require the official form and a handwritten signature, otherwise they are void (Art. 266l and 266o CO)."
  },
  "preis_text": {
   "de_quelle": "Passendes Paket «Anfragen», als Ergänzung zu Ihrer Fachsoftware: Antwortentwurf mit Ihren Besichtigungsterminen und Nachfassen bei offenen Anfragen, jeweils als Entwurf zur Freigabe. Ab %(monat)s pro Monat, monatlich kündbar.",
-  "fr": "Forfait adapté « Demandes », en complément de votre logiciel métier : brouillon de réponse avec vos créneaux de visite et relance des demandes en suspens, à chaque fois sous forme de brouillon à valider. Dès %(monat)s par mois, résiliable chaque mois.",
+  "fr": "Forfait adapté « Demandes », en complément de votre logiciel métier : projet de réponse avec vos créneaux de visite et relance des demandes en suspens, à chaque fois sous forme de brouillon à valider. Dès %(monat)s par mois, résiliable chaque mois.",
   "it": "Pacchetto adatto «Richieste», a complemento del suo software specialistico: bozza di risposta con i suoi appuntamenti per le visite e sollecito delle richieste aperte, sempre come bozza da approvare. Da %(monat)s al mese, disdicibile ogni mese.",
   "en": "Suitable package “Enquiries”, as an addition to your specialist software: a draft reply with your viewing slots and follow-up on open enquiries, each as a draft for approval. From %(monat)s per month, cancellable monthly."
  },
@@ -545,7 +545,7 @@
     ],
     "hinweis": {
      "de": "Mietkaution: Hat die Vermieterschaft innert einem Jahr nach Ende des Mietverhältnisses keinen Anspruch rechtlich geltend gemacht, kann die Mieterschaft von der Bank die Rückerstattung verlangen (Art. 257e Abs. 3 OR). Hilfsmittel; massgebend sind die Fristen der Behörden. Keine Rechtsberatung.",
-     "fr": "Garantie de loyer : si le bailleur n'a fait valoir aucune prétention en justice dans l'année qui suit la fin du bail, le locataire peut exiger de la banque la restitution (art. 257e, al. 3, CO). Outil d'aide ; les délais des autorités font foi. Pas de conseil juridique.",
+     "fr": "Garantie de loyer : si le bailleur n'a fait valoir aucune prétention juridiquement dans l'année qui suit la fin du bail, le locataire peut exiger de la banque la restitution (art. 257e, al. 3, CO). Outil d'aide ; les délais des autorités font foi. Pas de conseil juridique.",
      "it": "Deposito di garanzia: se entro un anno dalla fine della locazione il locatore non ha fatto valere giudizialmente alcuna pretesa, il conduttore può esigere dalla banca la restituzione (art. 257e cpv. 3 CO). Strumento di supporto; fanno stato le scadenze delle autorità. Nessuna consulenza legale.",
      "en": "Rent deposit: if the landlord has not legally asserted a claim within one year after the end of the lease, the tenant may demand repayment from the bank (Art. 257e para. 3 CO). An aid only; the authorities' deadlines are authoritative. No legal advice."
     },

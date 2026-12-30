@@ -62,14 +62,14 @@
  },
  "nutzen": {
   "de": "Anfragen aus Ihrem Postfach erhalten einen Antwortentwurf mit Ihren Rückfragen und einem Vorschlag für die Besichtigung; offene Anfragen werden nachgefasst. Sie geben jede Nachricht frei.",
-  "fr": "Les demandes de votre boîte mail reçoivent un brouillon de réponse avec vos questions et une proposition de visite ; les demandes en suspens sont relancées. Vous validez chaque message.",
+  "fr": "Les demandes de votre boîte mail reçoivent un projet de réponse avec vos questions et une proposition de visite ; les demandes en suspens sont relancées. Vous validez chaque message.",
   "it": "Le richieste dalla sua casella e-mail ricevono una bozza di risposta con le sue domande e una proposta per il sopralluogo; le richieste aperte vengono sollecitate. Lei approva ogni messaggio.",
   "en": "Enquiries from your inbox get a draft reply with your questions and a suggested survey visit; open enquiries are followed up. You approve every message."
  },
  "fluss": {
   "aria": {
    "de": "Beispiel mit erfundenen Daten: Eine Anfrage für einen Umzug mit Endreinigung kommt am Abend herein, der Antwortentwurf ist bereit, Sie prüfen und geben frei, und die Kundin sagt für die vorgeschlagene Besichtigung zu.",
-   "fr": "Exemple avec des données fictives : une demande de déménagement avec nettoyage de fin de bail arrive le soir, le brouillon de réponse est prêt, vous le relisez et le validez, et la cliente accepte la visite proposée.",
+   "fr": "Exemple avec des données fictives : une demande de déménagement avec nettoyage de fin de bail arrive le soir, le projet de réponse est prêt, vous le relisez et le validez, et la cliente accepte la visite proposée.",
    "it": "Esempio con dati inventati: una richiesta di trasloco con pulizia finale arriva la sera, la bozza di risposta è pronta, Lei la controlla e la approva, e la cliente accetta il sopralluogo proposto.",
    "en": "Example with made-up data: an enquiry for a move with end-of-tenancy cleaning comes in during the evening, the draft reply is ready, you check and approve it, and the customer accepts the suggested survey visit."
   },
@@ -142,7 +142,7 @@
    },
    "text": {
     "de": "Viele Anfragen kommen, während Sie auf einem Umzug sind. Ein Antwortentwurf liegt bereit, Sie geben ihn frei, sobald Sie kurz Zeit haben.",
-    "fr": "Beaucoup de demandes arrivent pendant que vous êtes sur un déménagement. Un brouillon de réponse est prêt ; vous le validez dès que vous avez un moment.",
+    "fr": "Beaucoup de demandes arrivent pendant que vous êtes sur un déménagement. Un projet de réponse est prêt ; vous le validez dès que vous avez un moment.",
     "it": "Molte richieste arrivano mentre Lei è su un trasloco. Una bozza di risposta è pronta; la approva appena ha un momento.",
     "en": "Many enquiries arrive while you are on a move. A draft reply is ready, and you approve it as soon as you have a moment."
    }
@@ -170,7 +170,7 @@
    },
    "text": {
     "de": "Der Antwortentwurf schlägt eine Besichtigung vor, die Zeiten setzen Sie ein. Bleibt eine Anfrage offen, liegt nach Ihren Tagen ein freundliches Nachfassen bereit.",
-    "fr": "Le brouillon de réponse propose une visite, vous y mettez les horaires. Si une demande reste en suspens, une relance aimable est prête après le nombre de jours que vous fixez.",
+    "fr": "Le projet de réponse propose une visite, vous y mettez les horaires. Si une demande reste en suspens, une relance aimable est prête après le nombre de jours que vous fixez.",
     "it": "La bozza di risposta propone un sopralluogo, gli orari li inserisce Lei. Se una richiesta resta aperta, dopo i suoi giorni è pronto un cortese sollecito.",
     "en": "The draft reply suggests a survey visit and you fill in the times. If an enquiry stays open, a friendly follow-up is ready after your set number of days."
    }
@@ -195,7 +195,7 @@
     },
     {
      "de": "Antwortentwurf mit Rückfragen und freien Besichtigungsterminen",
-     "fr": "Brouillon de réponse avec questions et créneaux de visite libres",
+     "fr": "Projet de réponse avec questions et créneaux de visite libres",
      "it": "Bozza di risposta con domande e appuntamenti liberi per il sopralluogo",
      "en": "Draft reply with questions and free survey slots"
     },
@@ -277,7 +277,7 @@
     },
     {
      "de": "Antwortentwurf aus Ihren Textbausteinen und den Angaben zum Auftrag",
-     "fr": "Brouillon de réponse à partir de vos modèles de texte et des données de la commande",
+     "fr": "Projet de réponse à partir de vos modèles de texte et des données de la commande",
      "it": "Bozza di risposta dai suoi testi standard e dai dati dell'incarico",
      "en": "Draft reply from your standard texts and the job details"
     },
@@ -320,7 +320,7 @@
   {
    "titel": {
     "de": "Antwortentwurf",
-    "fr": "Brouillon de réponse",
+    "fr": "Projet de réponse",
     "it": "Bozza di risposta",
     "en": "Draft reply"
    },
@@ -362,7 +362,7 @@
  ],
  "kommt": {
   "de": "Anfragen direkt aus dem Kontaktformular Ihrer Website, Postfach über Microsoft 365, automatischer Versand auf Wunsch.",
-  "fr": "demandes reçues directement du formulaire de contact de votre site, boîte mail via Microsoft 365, envoi automatique sur demande.",
+  "fr": "Demandes reçues directement du formulaire de contact de votre site, boîte mail via Microsoft 365, envoi automatique sur demande.",
   "it": "Richieste direttamente dal modulo di contatto del suo sito, casella e-mail tramite Microsoft 365, invio automatico su richiesta.",
   "en": "Enquiries straight from the contact form on your website, inbox via Microsoft 365, automatic sending on request."
  },
@@ -386,12 +386,12 @@
  },
  "kurzantwort": {
   "de": "Eine Umzugsfirma kann mit Meyssens Anfragen für Umzug und Umzugsreinigung schneller beantworten: Aus Ihrem Postfach entsteht ein Antwortentwurf mit den Rückfragen für die Offerte und einem Vorschlag für die Besichtigung. Offene Anfragen werden nach den Tagen, die Sie festlegen, nachgefasst. Jede Nachricht geben Sie frei; Offerte und Preis bestimmen Sie selbst.",
-  "fr": "Avec Meyssens, une entreprise de déménagement peut répondre plus vite aux demandes de déménagement et de nettoyage de fin de bail : à partir de votre boîte mail, un brouillon de réponse est prêt, avec les questions nécessaires pour l'offre et une proposition de visite. Les demandes en suspens sont relancées après le nombre de jours que vous fixez. Vous validez chaque message ; l'offre et le prix, c'est vous qui les fixez.",
+  "fr": "Avec Meyssens, une entreprise de déménagement peut répondre plus vite aux demandes de déménagement et de nettoyage de fin de bail : à partir de votre boîte mail, un projet de réponse est prêt, avec les questions nécessaires pour l'offre et une proposition de visite. Les demandes en suspens sont relancées après le nombre de jours que vous fixez. Vous validez chaque message ; l'offre et le prix, c'est vous qui les fixez.",
   "it": "Con Meyssens una ditta di traslochi può rispondere più in fretta alle richieste di trasloco e di pulizia finale: dalla sua casella e-mail nasce una bozza di risposta con le domande per l'offerta e una proposta per il sopralluogo. Le richieste aperte vengono sollecitate dopo i giorni che stabilisce Lei. Ogni messaggio lo approva Lei; offerta e prezzo li stabilisce Lei.",
   "en": "With Meyssens, a removal firm can answer enquiries for moves and end-of-tenancy cleaning faster: from your inbox, a draft reply is ready, with the questions needed for the quote and a suggested survey visit. Open enquiries are followed up after the number of days you set. You approve every message; you set the quote and the price yourself."
  },
  "preis_text": {
-  "fr": "Forfait adapté « Demandes », en complément de votre logiciel d'offres : brouillon de réponse avec vos questions pour l'offre et relance des demandes en suspens, chaque fois sous forme de brouillon à valider. Dès %(monat)s par mois, résiliable chaque mois.",
+  "fr": "Forfait adapté « Demandes », en complément de votre logiciel d'offres : projet de réponse avec vos questions pour l'offre et relance des demandes en suspens, chaque fois sous forme de brouillon à valider. Dès %(monat)s par mois, résiliable chaque mois.",
   "it": "Pacchetto adatto «Richieste», come complemento al suo programma per le offerte: bozza di risposta con le sue domande per l'offerta e sollecito delle richieste aperte, sempre come bozza da approvare. Da %(monat)s al mese, disdicibile ogni mese.",
   "en": "Suitable package “Enquiries”, as an add-on to your quoting software: a draft reply with your questions for the quote and follow-up on open enquiries, each as a draft for approval. From %(monat)s per month, cancellable monthly."
  },
@@ -419,7 +419,7 @@
    },
    "antwort": {
     "de": "Aus Ihrer Agenda: Sie setzen die passenden Zeiten in den Antwortentwurf ein, bevor Sie ihn freigeben.",
-    "fr": "De votre agenda : vous mettez les horaires qui conviennent dans le brouillon de réponse avant de le valider.",
+    "fr": "De votre agenda : vous mettez les horaires qui conviennent dans le projet de réponse avant de le valider.",
     "it": "Dalla sua agenda: inserisce gli orari adatti nella bozza di risposta prima di approvarla.",
     "en": "From your calendar: you put suitable times into the draft reply before you approve it."
    }
@@ -447,7 +447,7 @@
    },
    "antwort": {
     "de": "Für diese Branche passt das Paket «Anfragen». Preis und Laufzeit stehen oben unter «Ihre Angebote». Antwortentwurf mit Ihren Rückfragen für die Offerte und Nachfassen bei offenen Anfragen, jeweils als Entwurf zur Freigabe. Alle Monatspreise stehen auf der Seite Preise.",
-    "fr": "Pour ce secteur, le forfait « Demandes » convient. Prix et durée : voir « Vos offres » plus haut. Brouillon de réponse avec vos questions pour l'offre et relance des demandes en suspens, chaque fois en brouillon à valider. Tous les prix mensuels figurent sur la page Prix.",
+    "fr": "Pour ce secteur, le forfait « Demandes » convient. Prix et durée : voir « Vos offres » plus haut. Projet de réponse avec vos questions pour l'offre et relance des demandes en suspens, chaque fois en brouillon à valider. Tous les prix mensuels figurent sur la page Prix.",
     "it": "Per questo settore è adatto il pacchetto «Richieste». Prezzo e durata: vedi «Le sue offerte» più in alto. Bozza di risposta con le sue domande per l'offerta e sollecito delle richieste aperte, ogni volta come bozza da approvare. Tutti i prezzi mensili si trovano nella pagina Prezzi.",
     "en": "For this industry the “Enquiries” package fits. Price and term: see “Your options” above. A draft reply with your questions for the quote and follow-up on open enquiries, each as a draft for your approval. All monthly prices are on the Prices page."
    }

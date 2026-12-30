@@ -50,21 +50,20 @@ def p_branche(slug, bid, seite=False):
 # 15 typische Fragen: (Frage, erwartete Seite, Stichworte, die in der Antwort stehen müssen). Preise nur aus dem Katalog.
 FRAGEN = [
     ("Was kostet ein automatisches Mahnwesen für ein Bauunternehmen?", "/branchen/bauunternehmen/", ["Mahnwesen", p_chf("mahnwesen")]),
-    # Gesundheitsberufe von der Website genommen (Lionel 30.12.2026): Arztpraxis, Zahnarztpraxis, Physiotherapie ersetzt
-    ("Welche Software hilft einem Umzugsunternehmen, Anfragen schneller zu beantworten?", "/branchen/umzug-reinigung/", ["Anfragen", p_chf("anfragen")]),
+    ("Welche Software hilft einer Arztpraxis, Anfragen schneller zu beantworten?", "/branchen/arztpraxen/", ["Anfragen", p_chf("anfragen")]),
     ("Wie fordert ein Treuhandbüro fehlende Unterlagen bei Mandanten ein?", "/branchen/treuhaender/", ["Unterlagen einfordern", p_branche("treuhaender", "unterlagen")]),
     ("Gibt es ein Werkzeug, um Honorarofferten im Architekturbüro nachzufassen?", "/branchen/architekturbueros/", ["Offerten nachfassen"]),
     ("Wie erinnere ich Kundinnen und Kunden an fällige Wartungen (Sanitär, Heizung)?", "/branchen/sanitaer-heizung/", ["Wartung und Service", p_chf("wartung")]),
-    ("Was kostet die Automatisierung für eine Schreinerei?", "/branchen/schreinerei-holzbau/", ["Mahnwesen", p_chf("mahnwesen")]),
+    ("Was kostet die Automatisierung für eine Zahnarztpraxis?", "/branchen/zahnarztpraxen/", ["Anfragen", p_chf("anfragen")]),
     ("Werden Mahnungen ohne meine Freigabe verschickt?", "/mahnwesen/", ["Entwurf", "frei"]),
     ("Ist das Mahnwesen monatlich kündbar?", "/mahnwesen/", ["monatlich kündbar"]),
-    ("Was kostet die Einrichtung der Bausteine?", "/preise/", ["CHF 0", "CHF 490"]),
+    ("Gibt es eine Einrichtungsgebühr für die Bausteine?", "/preise/", ["Einrichtungsgebühr"]),
     ("Muss ich auf die Preise noch MWST zahlen?", "/preise/", ["MWST"]),
     ("Was kostet eine Plattform für Bürgerbeteiligung für eine Gemeinde?", "/gemeinden/", [KT.chf(KT.gemeinde_ab())]),
     ("Welche Automatisierung passt zu einer Immobilienverwaltung?", "/branchen/immobilienverwaltungen/", ["Anfragen", p_chf("anfragen")]),
     ("Wie hilft Meyssens einem Hotel oder Restaurant bei Anfragen?", "/branchen/hotels-gastronomie/", ["Anfragen", p_chf("anfragen")]),
     ("Gibt es ein Mahnwesen für Elektroinstallateure?", "/branchen/elektro-handwerk/", ["Mahnwesen", p_chf("mahnwesen")]),
-    ("Was kostet die Digitalisierung für ein Fitnesscenter?", "/branchen/fitness-sport/", ["Mahnwesen", p_chf("mahnwesen")]),
+    ("Was kostet die Digitalisierung für eine Physiotherapie-Praxis?", "/branchen/physiotherapie/", ["Anfragen", p_chf("anfragen")]),
 ]
 
 
