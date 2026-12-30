@@ -282,16 +282,16 @@
    },
    "schritte": [
     {
-     "de": "Kundenliste mit Wartungsvereinbarung und fälligem Monat",
-     "fr": "Liste des clients avec contrat d'entretien et mois d'échéance",
-     "it": "Lista clienti con contratto di manutenzione e mese di scadenza",
-     "en": "Customer list with maintenance agreement and due month"
+     "de": "Kundenliste mit Wartungsvereinbarung und letztem Termin",
+     "fr": "Liste des clients avec contrat d'entretien et dernière date",
+     "it": "Elenco clienti con contratto di manutenzione e ultima data",
+     "en": "Customer list with maintenance agreement and last visit"
     },
     {
-     "de": "Vor dem fälligen Termin eine Erinnerung per E-Mail",
-     "fr": "Avant l'échéance, un rappel par e-mail",
-     "it": "Prima della scadenza, un promemoria via e-mail",
-     "en": "Before the due date, a reminder by e-mail"
+     "de": "Vor dem fälligen Termin eine Erinnerung mit Terminvorschlag",
+     "fr": "Avant l'échéance, un rappel avec proposition de date",
+     "it": "Prima della scadenza un promemoria con proposta di appuntamento",
+     "en": "Before it is due, a reminder with a suggested date"
     },
     {
      "de": "Sie prüfen den Entwurf und geben ihn frei",
@@ -307,10 +307,10 @@
     }
    ],
    "beispiel": {
-    "de": "Wartungsvereinbarung Muster AG, Schiebetor Werkhof: Erinnerung im September freigegeben, Wartung im Oktober erledigt.",
-    "fr": "Contrat d'entretien Muster SA, portail coulissant du dépôt : rappel validé en septembre, entretien effectué en octobre.",
-    "it": "Contratto di manutenzione Muster SA, cancello scorrevole del magazzino: promemoria approvato a settembre, manutenzione eseguita a ottobre.",
-    "en": "Maintenance agreement Muster Ltd, sliding gate at the depot: reminder approved in September, service done in October."
+    "de": "Wartungsvereinbarung Muster AG, Schiebetor Werkhof: Erinnerung mit Terminvorschlag im September freigegeben, Wartung im Oktober erledigt.",
+    "fr": "Contrat d'entretien Muster SA, portail coulissant du dépôt : rappel avec proposition de date validé en septembre, entretien effectué en octobre.",
+    "it": "Contratto di manutenzione Muster SA, cancello scorrevole del magazzino: promemoria con proposta di data approvato a settembre, manutenzione eseguita a ottobre.",
+    "en": "Maintenance agreement Muster Ltd, sliding gate at the depot: reminder with a suggested date approved in September, servicing done in October."
    }
   }
  ],
@@ -351,10 +351,10 @@
     "en": "Dunning stages"
    },
    "text": {
-    "de": "Mahnungen nach Ihren Fristen, auch die letzte Mahnung (in Vorbereitung), Verzugszins auf Wunsch.",
-    "fr": "Rappels selon vos délais, y compris le dernier rappel (en préparation), intérêts moratoires sur demande.",
-    "it": "Solleciti secondo i suoi termini, anche l'ultimo sollecito (in preparazione), interessi di mora su richiesta.",
-    "en": "Reminders on your deadlines, including the final reminder (in preparation), late-payment interest on request."
+    "de": "Mahnung und letzte Mahnung nach Ihren Fristen, Verzugszins auf Wunsch.",
+    "fr": "Relance et dernière relance selon vos délais, intérêts moratoires sur demande.",
+    "it": "Sollecito e ultimo sollecito secondo i suoi termini, interessi di mora su richiesta.",
+    "en": "Reminder and final reminder by your deadlines, late-payment interest if you wish."
    }
   },
   {
@@ -372,12 +372,6 @@
    }
   }
  ],
- "kommt": {
-  "de": "Terminvorschläge in der Wartungserinnerung, Fälligkeit aus letzter Wartung und Ihren Intervallen.",
-  "fr": "Propositions de rendez-vous dans le rappel d'entretien, échéance calculée d'après le dernier entretien et vos intervalles.",
-  "it": "Proposte di appuntamento nel promemoria di manutenzione, scadenza calcolata dall'ultima manutenzione e dai suoi intervalli.",
-  "en": "Suggested dates in the maintenance reminder, due dates worked out from the last service and your intervals."
- },
  "paket_titel": {
   "de": "Das Paket für Ihre Schlosserei",
   "fr": "Le forfait pour votre serrurerie",
@@ -458,10 +452,10 @@
     "en": "Does Meyssens send reminders for servicing gates and doors?"
    },
    "antwort": {
-    "de": "Ja, mit dem Paket «Wartung und Service», für Kundinnen und Kunden mit Wartungsvereinbarung. Die Erinnerung an die Wartung liegt als Entwurf bereit, Sie geben sie frei.",
-    "fr": "Oui, avec le forfait « Entretien et service », pour les clients ayant un contrat d'entretien. Le rappel d'entretien est prêt en brouillon, vous le validez.",
-    "it": "Sì, con il pacchetto «Manutenzione e assistenza», per i clienti con contratto di manutenzione. Il promemoria di manutenzione è pronto come bozza, Lei lo approva.",
-    "en": "Yes, with the “Maintenance and service” package, for customers with a maintenance agreement. The service reminder is ready as a draft and you approve it."
+    "de": "Ja, mit dem Paket «Wartung und Service», für Kundinnen und Kunden mit Wartungsvereinbarung. Die Erinnerung an die Wartung mit Terminvorschlag liegt als Entwurf bereit, Sie geben sie frei.",
+    "fr": "Oui, avec le forfait « Entretien et service », pour les clients ayant un contrat d'entretien. Le rappel pour l'entretien avec proposition de date est prêt en brouillon, vous le validez.",
+    "it": "Sì, con il pacchetto «Manutenzione e assistenza», per i clienti con un contratto di manutenzione. Il promemoria per la manutenzione con proposta di data è pronto come bozza, Lei lo approva.",
+    "en": "Yes, with the “Maintenance and service” package, for customers with a maintenance agreement. The reminder for the servicing with a suggested date is ready as a draft, and you approve it."
    }
   },
   {

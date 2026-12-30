@@ -174,7 +174,7 @@
     "schritte": [
      "Inbetriebnahme oder Service an einer Anlage mit mehr als 3 kg Kältemittel",
      "Eintrag ins Wartungsheft, nächste Dichtheitskontrolle berechnen, Meldefrist überwachen",
-     "Wartungsheft als PDF, Erinnerung als Entwurf, Entwurf der Meldung"
+     "Wartungsheft als PDF, Erinnerung mit Terminvorschlag, Entwurf der Meldung"
     ],
     "satz": "Kontrollen und Meldungen pro Anlage stehen auf einer Liste, das Wartungsheft ist nachgeführt.",
     "beispiel": "Wärmepumpe Musterweg 4, R410A 4.2 kg: nächste Dichtheitskontrolle im Mai 2027.",
@@ -616,7 +616,7 @@
     ],
     "satz": "Die Bedingungen sind bei der Reservation vereinbart, Absagen kommen früher, freie Tische gehen an die Warteliste.",
     "beispiel": "Samstag 19 Uhr: 4 Personen bestätigt, 1 Absage, Tisch an Familie Beispiel angeboten.",
-    "daten": "Ihr Reservationsprogramm oder E-Mail.",
+    "daten": "Ihr Reservationsprogramm oder E-Mail, SMS.",
     "freigabe": "Ob eine Stornogebühr verlangt wird, entscheiden Sie. Belastet wird nichts automatisch.",
     "datenschutz": "Kontaktdaten nur für die Reservation, nicht für Werbung ohne Einwilligung.",
     "id": "reservationen",
@@ -665,8 +665,8 @@
      "Dokumentierte Zustimmung und Rechnungsentwurf mit QR-Rechnung"
     ],
     "satz": "Zusatzarbeiten über der vereinbarten Grenze starten erst nach der Zustimmung des Kunden, die Rechnung zeigt Arbeit und Teile einzeln.",
-    "beispiel": "Auftrag 2026-311, Grenze CHF 200: Bremsscheiben vorne CHF 480, Freigabe per E-Mail um 10.42 Uhr.",
-    "daten": "Ihr Garagenprogramm, sofern es eine Anbindung zulässt; E-Mail, QR-Rechnung und Zahlungsavis der Bank.",
+    "beispiel": "Auftrag 2026-311, Grenze CHF 200: Bremsscheiben vorne CHF 480, Freigabe per SMS um 10.42 Uhr.",
+    "daten": "Ihr Garagenprogramm, sofern es eine Anbindung zulässt; SMS, E-Mail, QR-Rechnung und Zahlungsavis der Bank.",
     "freigabe": "Ob eine Arbeit nötig ist, beurteilt Ihr Fachpersonal. Preise und Rechnung geben Sie frei.",
     "datenschutz": "Kundendaten und Kontrollschild nur für den Auftrag.",
     "id": "werkstattauftrag",
@@ -690,12 +690,12 @@
     "titel": "Reifenhotel und Saisonwechsel",
     "schritte": [
      "Eingelagerte Räder mit Lagerplatz und Profiltiefe",
-     "Erinnerung vor der Saison, Rüstliste je Tag",
+     "Erinnerung vor der Saison, Online-Termin, Rüstliste je Tag",
      "Wechseltermine, neue Lagerplätze, Offertentwurf bei wenig Profil"
     ],
     "satz": "Kunden mit eingelagerten Rädern werden vor der Saison erinnert, die Rüstliste für jeden Tag ist bereit.",
     "beispiel": "Lagerplatz R-114, Profil 3 mm, Wechsel am 28.10., Offertentwurf für neue Winterreifen.",
-    "daten": "Ihre Lagerliste oder Ihr Garagenprogramm und Ihr Postfach.",
+    "daten": "Ihre Lagerliste oder Ihr Garagenprogramm, Online-Terminbuchung, SMS und E-Mail.",
     "freigabe": "Den Zustand der Reifen beurteilt Ihr Fachpersonal, Offerten geben Sie frei.",
     "datenschutz": "Erinnerungen zum vereinbarten Service, keine Werbung ohne passende Einwilligung.",
     "id": "reifenhotel",

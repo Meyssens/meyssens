@@ -278,42 +278,42 @@
   {
    "id": "mitgliederinfo",
    "titel": {
-    "de": "Fragen von Mitgliedern beantworten",
-    "fr": "Répondre aux questions des membres",
-    "it": "Rispondere alle domande dei soci",
-    "en": "Answer members' questions"
+    "de": "Mitglieder informieren",
+    "fr": "Informer les membres",
+    "it": "Informare i soci",
+    "en": "Keeping members informed"
    },
    "schritte": [
     {
-     "de": "Ein Mitglied fragt per E-Mail nach Beitrag oder Austritt",
-     "fr": "Un membre pose une question par e-mail sur la cotisation ou la démission",
-     "it": "Un socio chiede via e-mail della quota o dell'uscita",
-     "en": "A member asks by e-mail about fees or leaving"
+     "de": "Anlässe und Neuigkeiten aus dem Vorstand sammeln",
+     "fr": "Rassembler les événements et les nouvelles du comité",
+     "it": "Raccogliere eventi e novità dal comitato",
+     "en": "Collect events and news from the committee"
     },
     {
-     "de": "Antwortentwurf aus Ihren Textvorlagen",
-     "fr": "Projet de réponse tiré de vos modèles",
-     "it": "Bozza di risposta dai suoi modelli",
-     "en": "Draft reply from your templates"
+     "de": "Newsletter als Entwurf, mit Abmeldelink",
+     "fr": "Newsletter en brouillon, avec lien de désinscription",
+     "it": "Newsletter come bozza, con link di disiscrizione",
+     "en": "Newsletter as a draft, with an unsubscribe link"
     },
     {
      "de": "Der Vorstand prüft und gibt frei",
-     "fr": "Le comité vérifie et valide",
+     "fr": "Le comité relit et valide",
      "it": "Il comitato controlla e approva",
      "en": "The committee checks and approves"
     },
     {
-     "de": "Die Antwort geht aus Ihrem Postfach hinaus",
-     "fr": "La réponse part de votre boîte mail",
-     "it": "La risposta parte dalla sua casella e-mail",
-     "en": "The reply goes out from your inbox"
+     "de": "Versand an die Mitgliederliste",
+     "fr": "Envoi à la liste des membres",
+     "it": "Invio all'elenco dei soci",
+     "en": "Sent to the member list"
     }
    ],
    "beispiel": {
-    "de": "Ein Mitglied fragt, ob der Beitrag für Jugendliche reduziert ist: Der Entwurf nennt CHF 40 aus Ihrer Vorlage, der Kassier gibt frei.",
-    "fr": "Un membre demande si la cotisation est réduite pour les jeunes : le brouillon indique CHF 40 d'après votre modèle, le caissier valide.",
-    "it": "Un socio chiede se la quota per i giovani è ridotta: la bozza indica CHF 40 dal suo modello, il cassiere approva.",
-    "en": "A member asks whether the fee is reduced for young people: the draft gives CHF 40 from your template and the treasurer approves."
+    "de": "Chor mit 45 Mitgliedern: Einladung zum Konzert und zum Helfereinsatz in einem Newsletter.",
+    "fr": "Chœur de 45 membres : invitation au concert et à l'aide bénévole dans une seule newsletter.",
+    "it": "Coro con 45 soci: invito al concerto e al servizio volontario in un'unica newsletter.",
+    "en": "Choir with 45 members: invitation to the concert and the volunteer shift in one newsletter."
    }
   }
  ],
@@ -375,12 +375,6 @@
    }
   }
  ],
- "kommt": {
-  "de": "Newsletter an Ihre Mitgliederliste, mit Abmeldelink.",
-  "fr": "Newsletter à votre liste de membres, avec lien de désinscription.",
-  "it": "Newsletter alla sua lista dei soci, con link di disiscrizione.",
-  "en": "Newsletter to your member list, with an unsubscribe link."
- },
  "paket_titel": {
   "de": "Das Paket für Ihren Verein",
   "fr": "Le forfait pour votre association",

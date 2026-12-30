@@ -2,17 +2,17 @@
  "_hinweis": "Konfigurator adaptiv (Lionel 11.12.2026): eine Seite /konfigurator/, Ablauf und Texte je nach Wahl (Gemeinde oder Unternehmen, dann Branche). Nur Deutsch wie bisher; FR/IT/EN nur als Hinweis «Konfigurator auf Deutsch». Branchentexte kommen aus branchen_neu/<slug>.json (h1, nutzen, fluss), Gemeinde-Texte wörtlich aus gemeinden/index.html (Prüfung: test_seiten.py), Preise nur aus assets/katalog.json. Vorschaubilder der Bausteine: erfundene Beispieldaten, gekennzeichnet. Keine Zeitangaben, keine neuen Versprechen.",
  "ansichten": {
   "wer": {"titel": "Für wen stellen Sie zusammen?", "lead": "Wählen Sie zuerst, für wen Sie zusammenstellen. Danach sehen Sie den Preis sofort."},
-  "branche": {"titel": "Ihre Branche", "lead": "Bausteine anklicken, Grösse wählen, der Monatspreis steht sofort daneben.",
+  "branche": {"titel": "Ihre Branche", "lead": "Bausteine anklicken, Grösse wählen, der Monatspreis steht sofort daneben, mit Bündelrabatt.",
               "text": "Wählen Sie Ihre Branche. Reihenfolge und Vorschlag der Bausteine richten sich danach.", "ohne": "Andere Branche oder ohne Angabe"},
-  "bausteine": {"titel": "Bausteine wählen", "lead": "Bausteine anklicken, Grösse wählen, der Monatspreis steht sofort daneben."},
+  "bausteine": {"titel": "Bausteine wählen", "lead": "Bausteine anklicken, Grösse wählen, der Monatspreis steht sofort daneben, mit Bündelrabatt."},
   "gemeinde": {"titel": "Ihre Gemeinde", "lead": "Jahrespreis nach Einwohnerzahl, per Jahresrechnung, kündbar auf Ende des laufenden Abrechnungsjahres."}
  },
  "wer": {
   "gemeinde": {"titel": "Gemeinde", "text": "Beteiligungsplattform zum Jahrespreis nach Einwohnerzahl, per Jahresrechnung."},
-  "unternehmen": {"titel": "Unternehmen", "text": "Bausteine im Monatsabo, monatlich kündbar."}
+  "unternehmen": {"titel": "Unternehmen", "text": "Bausteine im Monatsabo mit Bündelrabatt, monatlich kündbar."}
  },
  "pfad": {"unternehmen": "Unternehmen", "gemeinde": "Gemeinde", "aendern": "ändern", "andere": "Andere Branche"},
- "unternehmen_allgemein": {"titel": "Bausteine für Ihr Unternehmen", "text": "Bausteine anklicken, Grösse wählen, der Monatspreis steht sofort daneben."},
+ "unternehmen_allgemein": {"titel": "Bausteine für Ihr Unternehmen", "text": "Bausteine anklicken, Grösse wählen, der Monatspreis steht sofort daneben, mit Bündelrabatt."},
  "branche_link": "Zur Branchenseite",
  "vorschlag": "Paket für Ihre Branche",
  "bausteine_titel": "Bausteine",
