@@ -80,8 +80,7 @@ STUFEN = {
 PREIS_ANGEBOT = "Preis nach Aufwand, Richtwert auf Anfrage per Mail."
 ANGEBOT_GEPRUEFT = "2026-12-07"
 PRODUKT_KATALOG = {"mail-assistent": "mailassistent", "website-chatbot": "chatbot"}
-# E-243 offen: Newsletter läuft im Kern noch nicht (Block 3); test_seiten.py verlangt diesen Satz (Entscheid zus)
-PRODUKT_TEIL_VON = {"newsletter": "Der Newsletter wird kein eigenes Paket: Er kommt als Teil der Pakete Anfragen und Wartung und Service."}  # E-243: fehlt noch (Block 3)
+PRODUKT_TEIL_VON = {"newsletter": "Der Newsletter ist kein eigenes Paket: Er ist Teil der Pakete Anfragen und Wartung und Service."}
 
 
 def produkt_preis_text(p):
@@ -102,7 +101,7 @@ def produkt_stufe(p):
                      text=("Bald verfügbar, noch nicht bestellbar. Schreiben Sie uns, wenn Sie das Paket vormerken möchten." if KT.bald(bid)
                            else KT.start(bid)["text"]), knopf="Anfrage senden")
     elif p["slug"] in PRODUKT_TEIL_VON:
-        stufe.update(badge="Kommt in die Pakete Anfragen und Wartung und Service", text=PRODUKT_TEIL_VON[p["slug"]], knopf="Anfrage senden")
+        stufe.update(badge="Teil der Pakete Anfragen und Wartung und Service", text=PRODUKT_TEIL_VON[p["slug"]], knopf="Anfrage senden")
     return stufe
 
 
@@ -144,10 +143,9 @@ def geo_preis(art, p=None):
         q, monat = branchen_preis(p)
         return ("Passendes Paket «%s»%s. %sb %s pro Monat, monatlich kündbar."
                 % (q["name"], BRANCHEN_ARGUMENT.get(p, ""), "Bald verfügbar, a" if KT.bald(q["katalog"]) else "A", monat))
-    # E-243: Kommendes nie im Fliesstext (früher «; bald: Mail-Assistent, Chatbot»)
-    return ("Pakete im Monatsabo ab %s pro Monat (%s), monatlich kündbar, ohne Einrichtungsgebühr.%s"
+    return ("Pakete im Monatsabo ab %s pro Monat (%s; bald: %s), monatlich kündbar, ohne Einrichtungsgebühr. %s"
             % (KT.chf(KT.kleinster_monat()), ", ".join(b["name"] for b in KT.bausteine() if not KT.bald(b["id"])),
-               (" " + KT.buendel_text()) if KT.buendel_text() else ""))
+               ", ".join(b["name"] for b in KT.bausteine() if KT.bald(b["id"])), KT.buendel_text()))
 
 
 PAKET_NACH_SLUG = {q["slug"]: q for q in PK.PAKETE}
@@ -294,7 +292,7 @@ def setze_auto(text, name, inhalt):
 
 
 # Kurzantworten oben auf Übersichtsseiten (SEO-Prüfung 06.12.2026, Befund 5), Preise aus pakete.py
-KURZ_STAND = "2026-12-29"
+KURZ_STAND = "2026-12-08"
 
 
 GEMEINDE_STAFFEL_TEXT = {"de": ("%s bis %s Einwohner", "darüber Anfrage per Mail"),
@@ -340,10 +338,10 @@ KURZ_MEHRSPRACHIG = {
                   "fr": ["Communes dès %(g1)s par an", "Entreprises dès %(monat)s par mois"],
                   "it": ["Comuni da %(g1)s all'anno", "Aziende da %(monat)s al mese"],
                   "en": ["Municipalities from %(g1)s per year", "Businesses from %(monat)s per month"]},
-        "text": {"de": "Meyssens bietet Gemeinden eine Plattform für digitale Bürgerbeteiligung im Jahresabo nach Einwohnerzahl und Unternehmen Pakete im Monatsabo, die wiederkehrende Büroarbeit als Entwurf vorbereiten, etwa Mahnwesen, Anfragen sowie Wartung und Service. Was den Betrieb verlässt, geben Sie frei.",
-                 "fr": "Meyssens propose aux communes une plateforme de participation citoyenne numérique en abonnement annuel selon le nombre d'habitants, et aux entreprises des forfaits en abonnement mensuel qui préparent le travail de bureau répétitif sous forme de brouillons, par exemple les rappels de paiement, les demandes ainsi que l'entretien et le service. Ce qui quitte l'entreprise, c'est vous qui le validez.",
-                 "it": "Meyssens offre ai comuni una piattaforma di partecipazione digitale in abbonamento annuale secondo il numero di abitanti e alle aziende pacchetti in abbonamento mensile che preparano come bozza il lavoro d'ufficio ricorrente, per esempio solleciti, richieste e manutenzione e assistenza. Ciò che lascia l'azienda lo approva Lei.",
-                 "en": "Meyssens offers municipalities a digital citizen participation platform on an annual subscription by population, and businesses packages on a monthly subscription that prepare recurring office work as drafts, such as payment reminders, enquiries, and maintenance and service. Whatever leaves your business, you approve."},
+        "text": {"de": "Meyssens bietet Gemeinden eine Plattform für digitale Bürgerbeteiligung im Jahresabo nach Einwohnerzahl und Unternehmen Pakete im Monatsabo, die wiederkehrende Büroarbeit als Entwurf vorbereiten, etwa Mahnwesen, Anfragen, Wartung und Service oder den Mail-Assistenten. Was den Betrieb verlässt, geben Sie frei.",
+                 "fr": "Meyssens propose aux communes une plateforme de participation citoyenne numérique en abonnement annuel selon le nombre d'habitants, et aux entreprises des forfaits en abonnement mensuel qui préparent le travail de bureau répétitif sous forme de brouillons, par exemple les rappels de paiement, les demandes, l'entretien et le service ou l'assistant e-mail. Ce qui quitte l'entreprise, c'est vous qui le validez.",
+                 "it": "Meyssens offre ai comuni una piattaforma di partecipazione digitale in abbonamento annuale secondo il numero di abitanti e alle aziende pacchetti in abbonamento mensile che preparano come bozza il lavoro d'ufficio ricorrente, per esempio solleciti, richieste, manutenzione e assistenza o l'assistente e-mail. Ciò che lascia l'azienda lo approva Lei.",
+                 "en": "Meyssens offers municipalities a digital citizen participation platform on an annual subscription by population, and businesses packages on a monthly subscription that prepare recurring office work as drafts, such as payment reminders, enquiries, maintenance and service or the e-mail assistant. Whatever leaves your business, you approve."},
         "preis": {"de": "Gemeinden ab %(g1)s pro Jahr nach Einwohnerzahl, kündbar auf Ende des laufenden Abrechnungsjahres; Unternehmen ab %(monat)s pro Monat je Paket, monatlich kündbar. Ohne Einrichtungsgebühr.",
                   "fr": "Communes dès %(g1)s par an selon le nombre d'habitants, résiliable pour la fin de l'année de facturation en cours ; entreprises dès %(monat)s par mois et par forfait, résiliable chaque mois. Sans frais de mise en place.",
                   "it": "Comuni da %(g1)s all'anno secondo il numero di abitanti, disdicibile alla fine dell'anno di fatturazione in corso; aziende da %(monat)s al mese per pacchetto, disdicibile ogni mese. Senza costi di configurazione.",
@@ -381,8 +379,7 @@ def kurz_mehrsprachig(name, zusatz=None):
     return html_, js
 
 
-START_STAND = "2026-12-28"  # beim Live-Gang von Katalog .6 auf das Datum des Live-Gangs setzen
-START_STAND_ALT = "2026-12-09"  # Startseite: Unterzeile und Preiszeile (Variante A)
+START_STAND = "2026-12-09"  # Startseite: Unterzeile und Preiszeile (Variante A)
 
 
 def kurz_start():
@@ -414,10 +411,11 @@ def kurz_deutsch(name, anzahl_branchen=0):
     liste = ", ".join(namen[:-1]) + " und " + namen[-1]
     verfuegbar = [b["name"] for b in KT.bausteine() if not KT.bald(b["id"])]
     texte = {
-        "preise": "Unternehmen stellen Pakete im Monatsabo zusammen: %s; einzelne Pakete haben drei Grössen, Büro-Pakete einen festen "
-                  "Monatspreis, alles ohne Einrichtungsgebühr, monatlich kündbar. Gemeinden zahlen einen Jahrespreis nach Einwohnerzahl per Jahresrechnung; "
-                  "Jahreszahlung und die Einrichtung durch uns stehen unten." % (
-                      ", ".join(verfuegbar[:-1]) + " und " + verfuegbar[-1]),
+        "preise": "Unternehmen stellen Pakete im Monatsabo zusammen: %s, dazu bald %s; jedes Paket hat drei Grössen mit festem "
+                  "Monatspreis, ohne Einrichtungsgebühr, monatlich kündbar. Gemeinden zahlen einen Jahrespreis nach Einwohnerzahl per Jahresrechnung; "
+                  "Bündelrabatt, Jahreszahlung und die Einrichtung durch uns stehen unten." % (
+                      ", ".join(verfuegbar[:-1]) + " und " + verfuegbar[-1],
+                      und_liste(b["name"] for b in KT.bausteine() if KT.bald(b["id"]))),
         "unternehmen": "Meyssens automatisiert wiederkehrende Büroarbeit für Schweizer KMU: Erinnerungen, Mahnungen, Antworten auf "
                        "Anfragen und Anfragen nach Unterlagen entstehen als Entwurf, und was den Betrieb verlässt, geben Sie frei. "
                        "Dafür gibt es Pakete im Monatsabo (%s); andere Abläufe richten wir nach Aufwand ein." % liste,
@@ -752,8 +750,7 @@ def startseite_branchen(root):
                         ' aria-current="true"' if aktiv else "", bx_svg(bn[s]["icon"], 16), w("bx.%s.name" % s, name)))
         nach_mass = next(a for a in bn[s]["ablaeufe"] if a["id"] == x["ablauf"]).get("nach_mass")
         etikett = ('        <p class="bx-etikett">%s <small>%s</small></p>\n' % (wt("bx.nm", tx["nm_label"], "span", ' class="bx-pille"'),
-                                                                                    w("bx.nm.frist", tx["nm_frist"]))) if nach_mass else (
-            '        <p class="bx-etikett">%s</p>\n' % wt("bx.bp", tx["bp_label"], "span", ' class="bx-pille"') if x.get("buero_paket") else "")
+                                                                                    w("bx.nm.frist", tx["nm_frist"]))) if nach_mass else ""
         schritte = "".join(
             '          <li class="bx-s%d"><span class="bx-ic">%s</span><b>%s</b>%s</li>\n'
             % (j, sym, w("bx.%s" % name_s, {"de": de_s, "fr": fr_s, "it": it_s, "en": en_s}), wt("bx.%s.s%d" % (s, j), je("s%d" % j), "span"))
@@ -800,57 +797,9 @@ def startseite_branchen(root):
     return html_teil, tx["lead"]["de"], js
 
 
-# Startseite: Büro-Paket gut sichtbar (Lionel 28.12.2026, mit Katalog .6). Preise und Inhalt nur aus dem Katalog.
-BP_TEXT = {
-    "titel": {"de": "Das Büro-Paket", "fr": "Le Büro-Paket", "it": "Il Büro-Paket", "en": "The Büro-Paket"},
-    "lead": {"de": "Mehrere Bausteine zu einem festen Monatspreis, günstiger als dieselben Bausteine einzeln. Alles bereitet Meyssens vor, Sie geben frei.",
-             "fr": "Plusieurs modules à un prix mensuel fixe, moins cher que les mêmes modules séparément. Meyssens prépare tout, c'est vous qui validez.",
-             "it": "Più moduli a un prezzo mensile fisso, meno caro degli stessi moduli presi singolarmente. Meyssens prepara tutto, Lei approva.",
-             "en": "Several modules at one fixed monthly price, less than the same modules on their own. Meyssens prepares everything, you approve."},
-    "pm": {"de": "pro Monat", "fr": "par mois", "it": "al mese", "en": "per month"},
-    "einr": {"de": "Einrichtung durch uns auf Wunsch: einmalig %(e)s pro Büro-Paket, Termin nach Absprache. Monatlich kündbar.",
-             "fr": "Mise en place par nos soins sur demande : %(e)s une fois par Büro-Paket, date à convenir. Résiliable chaque mois.",
-             "it": "Configurazione da parte nostra su richiesta: %(e)s una tantum per Büro-Paket, data da concordare. Disdicibile ogni mese.",
-             "en": "Set-up by us on request: %(e)s once per Büro-Paket, date by arrangement. Cancellable monthly."},
-    "knopf": {"de": "Büro-Paket wählen", "fr": "Choisir le Büro-Paket", "it": "Scegliere il Büro-Paket", "en": "Choose the Büro-Paket"},
-    "preise": {"de": "Alle Preise", "fr": "Tous les prix", "it": "Tutti i prezzi", "en": "All prices"},
-    "paket_basis": {"de": "Mahnwesen, Offerten nachfassen, Wartung und Service", "fr": "Rappels de paiement, relance des offres, entretien et service",
-                    "it": "Solleciti di pagamento, seguito delle offerte, manutenzione e assistenza", "en": "Payment reminders, quote follow-up, maintenance and service"},
-    "paket_buero": {"de": "Dazu Anfragen, Unterlagen einfordern und Rechnungen schreiben", "fr": "En plus : demandes, demande de documents et factures",
-                    "it": "In più: richieste, richiesta di documenti e fatture", "en": "Plus enquiries, document requests and invoicing"},
-    "paket_gross": {"de": "Die sechs Bausteine des Büro-Pakets mit den grösseren Mengen", "fr": "Les six modules du Büro-Paket avec les quantités plus élevées",
-                    "it": "I sei moduli del Büro-Paket con le quantità maggiori", "en": "The six modules of the Büro-Paket with the larger volumes"},
-}
-
-def startseite_buero():
-    werte, zeilen = {}, []
-    w = lambda k, v, tag="span", cls="": (werte.__setitem__(k, v), '<%s%s data-i18n="%s">%s</%s>' % (tag, (' class="%s"' % cls) if cls else "", k, html.escape(v["de"]), tag))[1]
-    einr = KT.chf(einrichtung_paket_rappen())
-    for b in KT.KAT["bausteine"]:
-        if not b.get("paket_enthaelt") or b["status"] != "verfuegbar" or b["id"] not in BP_TEXT:
-            continue
-        zeilen.append('      <li class="bp-z"><b class="bp-name">%s</b>%s<span class="bp-preis"><b>%s</b> %s</span></li>'
-                      % (html.escape(b["name"]), w("bp.%s" % b["id"], BP_TEXT[b["id"]], cls="bp-inhalt"), KT.chf(b["staffeln"][0]["preis_monat_rappen"]), w("bp.pm", BP_TEXT["pm"])))
-    if not zeilen:
-        return "", {l: "" for l in ("fr", "it", "en")}
-    einr_t = {l: BP_TEXT["einr"][l] % {"e": einr} for l in BP_TEXT["einr"]}
-    teil = ('<section id="buero-paket" class="bp" aria-labelledby="bp-titel">\n  <div class="bp-kopf">\n    <h2 id="bp-titel" data-i18n="bp.titel">%s</h2>\n'
-            '    %s\n  </div>\n  <ul class="bp-liste">\n%s\n  </ul>\n  %s\n'
-            '  <p class="bp-knopf"><a class="btn-p" href="%s">%s</a> <a class="st-mehr" href="/preise/">%s</a></p>\n</section>'
-            % (html.escape(BP_TEXT["titel"]["de"]), w("bp.lead", BP_TEXT["lead"], "p"), "\n".join(zeilen), w("bp.einr", einr_t, "p", "bp-einr"),
-               PK.KONFIGURATOR, w("bp.knopf", BP_TEXT["knopf"]), w("bp.preise", BP_TEXT["preise"])))
-    werte["bp.titel"] = BP_TEXT["titel"]
-    js = {l: "\n".join("    %s: %s," % (json.dumps(k), json.dumps(v[l], ensure_ascii=False)) for k, v in werte.items()) for l in ("fr", "it", "en")}
-    return teil, js
-
-def einrichtung_paket_rappen():
-    _, st = KT.einrichtung_preise()
-    return st[0]["preis_rappen"]
-
-
-SX_SYMBOL = {  # Kopf der Vorschaubilder je Schritt (1 Konfigurator, 2 Bestellbestätigung, Lionel 29.12.2026)
-    1: '<path d="M4 6h10M4 12h10M4 18h10"/><path d="m16 5.5 1.5 1.5 3-3M16 11.5l1.5 1.5 3-3"/>',
-    2: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
+SX_SYMBOL = {  # Kopf der Vorschaubilder je Schritt
+    1: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
+    2: '<path d="M4 6h10M4 12h10M4 18h10"/><path d="m16 5.5 1.5 1.5 3-3M16 11.5l1.5 1.5 3-3"/>',
     3: '<circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/>',
     4: '<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><path d="M10 12h5M10 16h5"/>',
 }
@@ -900,22 +849,22 @@ def startseite_ablauf(root):
     zeilen_k = "".join(
         '            <li class="sx-z sx-z%d sx-wahl"><span class="sx-box">%s</span>%s<b>%s</b></li>\n'
         % (i, haken, w("sx.k.%s" % bid, name), fest(KT.chf(p))) for i, (bid, name, p) in enumerate(pos, 1))
-    if proz:  # ab Katalog .6 ohne Bündelrabatt: keine Rabattzeile (Lionel 28.12.2026)
-        zeilen_k += ('            <li class="sx-z sx-z3 sx-rabatt">%s<b>− %s</b></li>\n' % (w("sx.k_rabatt", rabatt), fest(KT.chf(zw - total))))
-    zeilen_k += ('            <li class="sx-z sx-z4 sx-summe">%s<b>%s</b></li>\n' % (k("k_summe"), fest(KT.chf(total))))
+    zeilen_k += ('            <li class="sx-z sx-z3 sx-rabatt">%s<b>− %s</b></li>\n'
+                 '            <li class="sx-z sx-z4 sx-summe">%s<b>%s</b></li>\n'
+                 % (w("sx.k_rabatt", rabatt), fest(KT.chf(zw - total)), k("k_summe"), fest(KT.chf(total))))
 
     def bild(nr, inhalt, unten="bsp"):
         return ('        <figure class="sx-bild sx-bild%d">\n          <div class="sx-dok">\n'
                 '            <p class="sx-dok-kopf"><span class="sx-dok-ic">%s</span>%s</p>\n%s          </div>\n'
                 '          <figcaption>%s</figcaption>\n        </figure>\n'
-                % (nr, bx_svg(SX_SYMBOL[nr], 15), k({1: "k_kopf", 2: "m_kopf", 3: "s3", 4: "f_kopf"}[nr], "b"), inhalt, k(unten)))
+                % (nr, bx_svg(SX_SYMBOL[nr], 15), k({1: "m_kopf", 2: "k_kopf", 3: "s3", 4: "f_kopf"}[nr], "b"), inhalt, k(unten)))
 
-    inhalt = {  # Lionel 29.12.2026: 1 Paket wählen (Konfigurator), 2 Bestellen (Bestätigung), 3 Einrichten, 4 Freigeben
-        2: ('            <dl class="sx-kopfzeilen"><div class="sx-z sx-z1"><dt>%s</dt><dd>%s</dd></div>'
+    inhalt = {
+        1: ('            <dl class="sx-kopfzeilen"><div class="sx-z sx-z1"><dt>%s</dt><dd>%s</dd></div>'
             '<div class="sx-z sx-z2"><dt>%s</dt><dd>%s</dd></div></dl>\n'
             '            <p class="sx-z sx-z3 sx-nachricht">%s</p>\n'
             % (k("m_von"), k("m_von_w"), k("m_betreff"), k("m_betreff_w"), k("m_text"))),
-        1: '            <ul class="sx-konf">\n%s            </ul>\n' % zeilen_k,
+        2: '            <ul class="sx-konf">\n%s            </ul>\n' % zeilen_k,
         3: ('            <div class="sx-optionen"><p class="sx-z sx-z1 sx-opt">%s</p><span class="sx-oder">%s</span>'
             '<p class="sx-z sx-z2 sx-opt">%s</p></div>\n' % (k("e_a"), k("e_oder"), k("e_b"))),
         4: ('            <dl class="sx-kopfzeilen"><div class="sx-z sx-z1"><dt>%s</dt><dd>%s</dd></div>'
@@ -930,7 +879,7 @@ def startseite_ablauf(root):
         '        <span class="sx-nr" aria-hidden="true">%d</span>\n'
         '        <h3>%s</h3>\n'
         '        %s\n%s      </li>\n'
-        % (nr, nr, k("s%d" % nr), k("t%d" % nr, "p", ' class="sx-text"'), bild(nr, inhalt[nr], "bsp_kurz" if nr in (1, 3) else "bsp"))
+        % (nr, nr, k("s%d" % nr), k("t%d" % nr, "p", ' class="sx-text"'), bild(nr, inhalt[nr], "bsp_kurz" if nr in (2, 3) else "bsp"))
         for nr in (1, 2, 3, 4))
     punkte = "".join('        <li>%s%s</li>\n' % (haken, k("p%d" % i)) for i in (1, 2, 3))
     html_teil = (
@@ -1281,7 +1230,7 @@ def produkt_ansicht(ansichten, p):
 BAUSTEIN_FELDER = ("branche", "mensch", "aufwand", "daten", "quellen", "geprueft")
 AUFWAND = ("klein", "klein bis mittel", "mittel", "mittel bis gross", "gross")
 REGEL = ("Sie geben frei.",
-         "Jeder Ablauf bereitet vor: Entwürfe, Listen und Hinweise. Was Ihren Betrieb verlässt, geben Sie frei.")
+         "Jeder Ablauf bereitet vor: Entwürfe, Listen und Hinweise. Was Ihren Betrieb verlässt, geben Sie frei. Automatischen Versand gibt es nur, wenn Sie ihn ausdrücklich einschalten.")
 # Kein Serverstandort (Entscheid nach dem Umzug, SaaS-Branch 07.12.2026)
 BEDINGUNGEN = ("Vertrag zur Auftragsbearbeitung, bevor echte Daten verarbeitet werden",
                "Datenminimierung: nur die Angaben, die der Ablauf wirklich braucht")
@@ -1835,8 +1784,8 @@ EINWILLIGUNG = '<div class="fgrp"><label style="display:flex;gap:.6rem;align-ite
 SEITEN_STAND = "2026-11-13"
 # Übersichten, die seither geändert wurden (lastmod in der Sitemap)
 # 07.12.2026: Pakete, Kurzantworten oben, Bereinigung Angebotswörter. Gilt auch als dateModified im JSON-LD dieser Seiten.
-SEITEN_GEAENDERT = {"/": "2026-12-28", "/gemeinden/": "2026-12-07", "/branchen/": "2026-12-07", "/unternehmen/": "2026-12-07",
-                    "/preise/": "2026-12-28"}
+SEITEN_GEAENDERT = {"/": "2026-12-09", "/gemeinden/": "2026-12-07", "/branchen/": "2026-12-07", "/unternehmen/": "2026-12-07",
+                    "/preise/": "2026-12-07"}
 
 
 def stand(eintrag, pruef):
@@ -2758,7 +2707,7 @@ def konfigurator_adaptiv(root):
                   '          <p class="ka-branche-titel">%s</p>\n          <p>%s</p>\n        </div>\n      </article>\n'
                   % (e(d["unternehmen_allgemein"]["titel"]), e(d["unternehmen_allgemein"]["text"])))
     rb = sorted(KT.KAT["buendel_rabatt"], key=lambda r: r["ab_bausteine"])
-    rabatt = (d["rabatt"] % {"a1": rb[0]["ab_bausteine"], "p1": rb[0]["prozent"], "a2": rb[1]["ab_bausteine"], "p2": rb[1]["prozent"]} + (KT.PAKET_HINWEIS if KT.pakete_sichtbar() else "")) if len(rb) >= 2 else ""
+    rabatt = d["rabatt"] % {"a1": rb[0]["ab_bausteine"], "p1": rb[0]["prozent"], "a2": rb[1]["ab_bausteine"], "p2": rb[1]["prozent"]} + (KT.PAKET_HINWEIS if KT.pakete_sichtbar() else "")
     # Vorschauen je Baustein (erfundene Daten); JavaScript setzt sie in die Karten von konfigurator.js
     vorschauen = []
     for bid in frei:
@@ -2930,7 +2879,7 @@ def konfigurator_seite(gemeinsam, vorlage_seite, alle_branchen):
                                     "Jetzt zusammenstellen und ansehen."),
         "url": url, "seo_kopf": '<meta name="robots" content="noindex, follow">\n' + seo_kopf(url), "chip": "Konfigurator",
         "h1": "Zusammenstellen und Preis sehen", "kurzantwort": "",
-        "lead": "Bausteine anklicken, Grösse wählen, der Monatspreis steht sofort daneben. Für Gemeinden nach Einwohnerzahl.",
+        "lead": "Bausteine anklicken, Grösse wählen, der Monatspreis steht sofort daneben, mit Bündelrabatt. Für Gemeinden nach Einwohnerzahl.",
         "inhalt": inhalt, "ld": ld(*seitenld)})
     schreibe(PK.KONFIGURATOR.strip("/") + "/index.html", fuelle(vorlage_seite, werte))
 
@@ -2962,25 +2911,15 @@ def staffel_tabelle(bid, titel):
             % (html.escape(titel), zeilen))
 
 
-# Lionel 29.12.2026: Newsletter und Weiteres bei Anfragen/Wartung «in Vorbereitung», nicht «enthalten» (Stand VERSPRECHEN_UND_STAND.md Nr. 3, Zeile 52)
-IN_VORBEREITUNG_KARTE = {
-    "anfragen": ["Newsletter an die eigene Kundenliste (mit Abmeldelink)", "Terminbuchung durch Interessenten"],
-    "wartung": ["Newsletter an die eigene Kundenliste (mit Abmeldelink)", "Reaktivierung früherer Kundschaft (nur mit Bestätigung des Werbehinweises beim Kauf)",
-                "Bewertungsbitte an Kundschaft"],
-}
-
-
 def enthalten_text(bid):
     b = KT.baustein(bid)
     teile = []
-    if IN_VORBEREITUNG_KARTE.get(bid):
-        teile.append("In Vorbereitung: " + "; ".join(IN_VORBEREITUNG_KARTE[bid]) + ".")
     if b.get("enthaelt"):
         teile.append("Enthalten: " + "; ".join(b["enthaelt"]) + ".")
     # Fristenwache bleibt individuelles Angebot (Entscheid Lionel 07.12.2026), nicht als Katalogleistung zeigen
     bald_liste = [x for x in b.get("enthaelt_bald", []) if "Fristenwache" not in x]
     if bald_liste:
-        teile.append("In Vorbereitung: " + "; ".join(bald_liste) + ".")
+        teile.append("Bald: " + "; ".join(bald_liste) + ".")
     return " ".join(teile)
 
 
@@ -2992,7 +2931,7 @@ def baustein_karte_preis(b):
     enthalten = enthalten_text(b["id"])
     return ('    <article class="pz-baustein%s"%s>\n      <p class="pz-kopf"><span class="s-label">%s</span></p>\n      <h3>%s</h3>\n'
             '      <p>%s</p>\n%s%s      %s\n    </article>'
-            % (" pz-bald" if bald else (" pz-hervor" if b["id"] == "paket_buero" else ""), ' aria-label="%s, bald verfügbar"' % html.escape(b["name"]) if bald else "",
+            % (" pz-bald" if bald else "", ' aria-label="%s, bald verfügbar"' % html.escape(b["name"]) if bald else "",
                "Bald verfügbar, noch nicht bestellbar" if bald else ("Empfehlung für Betriebe" if b["id"] == "paket_buero" else "Paket"), name, html.escape(b["kurz"]),
                paket_tabelle(b) if b.get("paket_enthaelt") else staffel_tabelle(b["id"], b["name"]), '      <p class="pz-enthalten">%s</p>\n' % html.escape(enthalten) if enthalten else "",
                start_marke(KT.start(b["id"]))))
@@ -3003,7 +2942,7 @@ def konfig_knopf(klasse="btn-p"):
 
 
 def bedingungen_unternehmen():
-    return [x for x in [KT.buendel_text()] if x] + ["Monatsabo monatlich kündbar. " + KT.jahres_text(),
+    return [KT.buendel_text(), "Monatsabo monatlich kündbar. " + KT.jahres_text(),
             "Keine Einrichtungsgebühr. Auf Wunsch «Einrichtung durch uns»: %s Einmalig %s, Termin nach Absprache." % (KT.einrichtung_text("unternehmen"), KT.einrichtung_unternehmen_satz()),
             PK.anbindung(), KT.ZAHLUNG + " " + KT.ZAHLUNG_U[0].upper() + KT.ZAHLUNG_U[1:] + ".", KT.MWST + " " + KT.MWST_KLAUSEL]
 
@@ -3017,28 +2956,15 @@ def gemeinde_tabelle():
             % (zeilen, KT.tausender(KT.gemeinde_pakete()[-1]["bis_einwohner"])))
 
 
-def preis_reihe():
-    # (Büro-Pakete, einzelne Bausteine, kommt später) in Katalogreihenfolge
-    alle = list(KT.bausteine())
-    pakete = [b for b in alle if b.get("paket_enthaelt") and not KT.bald(b["id"])]
-    spaeter = [b for b in alle if KT.bald(b["id"])]
-    einzeln = [b for b in alle if b not in pakete and b not in spaeter]
-    return pakete, einzeln, spaeter
-
-
 def preise_inhalt():
     # Unternehmen: Katalog-Pakete mit Staffeln; Gemeinden: Jahrespreis nach Einwohnerzahl; alles aus katalog.py (07.12.2026)
     g_einr, _ = KT.einrichtung_preise()
     gs = KT.gemeinde_start()
     return (kopf_mitte("bausteine", "Unternehmen", "Pakete für Unternehmen im Monatsabo",
-                       ("Einzelne Pakete haben drei Grössen mit festem Monatspreis; ein Büro-Paket hat einen festen Preis und keine Grössen." if KT.pakete_sichtbar()
+                       ("Jedes Paket hat drei Grössen mit festem Monatspreis; Büro-Pakete haben einen festen Preis." if KT.pakete_sichtbar()
                         else "Jedes Paket hat drei Grössen mit festem Monatspreis.") + " Keine Einrichtungsgebühr, monatlich kündbar.", klasse="") +
-            # Lionel 29.12.2026: Büro-Pakete zuoberst (Büro-Paket hervorgehoben), dann die einzelnen Bausteine, zuletzt «Kommt später»
-            '  <div class="pz-bausteine r">\n%s\n  </div>\n' % "\n".join(baustein_karte_preis(b) for b in preis_reihe()[0]) +
-            '  <div class="pz-bausteine pz-einzeln r">\n%s\n  </div>\n' % "\n".join(baustein_karte_preis(b) for b in preis_reihe()[1]) +
-            ('  <h3 class="pz-spaeter-titel r">Kommt später</h3>\n  <div class="pz-bausteine r">\n%s\n  </div>\n'
-             % "\n".join(baustein_karte_preis(b) for b in preis_reihe()[2]) if preis_reihe()[2] else "") +
-            '  <div class="pz-bedingungen r">\n    <h3>Zahlweise und Einrichtung</h3>\n    <ul>\n%s\n    </ul>\n'
+            '  <div class="pz-bausteine r">\n%s\n  </div>\n' % "\n".join(baustein_karte_preis(b) for b in KT.bausteine()) +
+            '  <div class="pz-bedingungen r">\n    <h3>Rabatt, Zahlweise und Einrichtung</h3>\n    <ul>\n%s\n    </ul>\n'
             '    <p>%s</p>\n  </div>\n' % ("\n".join("      <li>%s</li>" % html.escape(x) for x in bedingungen_unternehmen()), konfig_knopf()) +
             ae_streifen() +
             '  <p class="u-hinweis r">Andere Abläufe sowie Apps und Web-Anwendungen nach Mass sind nicht im Konfigurator; Anfrage per Mail. '
@@ -3073,7 +2999,7 @@ def preise_faq():
             + " Die Grösse richtet sich nach der Menge, zum Beispiel Rechnungen oder Anfragen pro Monat. "
             + ("Bald verfügbar: %s. " % und_liste(b["name"] for b in KT.bausteine() if KT.bald(b["id"]))
                if any(KT.bald(b["id"]) for b in KT.bausteine()) else "") + KT.MWST + " " + KT.MWST_KLAUSEL},
-        {"frage": "Wird es mit mehreren Paketen günstiger?", "antwort": "Ein Büro-Paket enthält mehrere Bausteine zu einem festen Monatspreis und kostet weniger als dieselben Bausteine einzeln. Mit Jahreszahlung zahlen Sie 12 Monate zum Preis von 10."},
+        {"frage": "Gibt es Rabatte?", "antwort": KT.buendel_text() + " Dazu die Jahreszahlung: 12 Monate zum Preis von 10. Weitere Rabatte gibt es nicht."},
         {"frage": "Wie lange läuft das Abo?", "antwort": "Das Monatsabo ist monatlich kündbar. " + KT.jahres_text() + " Eine Einrichtungsgebühr gibt es nicht."},
         {"frage": "Was kostet die Einrichtung durch Sie?", "antwort": "Sie ist freiwillig. " + KT.einrichtung_text("unternehmen") + " Einmalig "
                    + KT.einrichtung_unternehmen_satz() + ". Für Gemeinden: " + KT.chf(g_einr) + ". Termin nach Absprache."},
@@ -3159,9 +3085,7 @@ def paket_inhalt(p):
             '  <div class="pk-buehne r">\n%s  </div>\n  <div class="feat-grid vier r">\n%s\n  </div>\n</section>\n' % (paket_ablauf(p), schritte) +
             kopf_mitte("leistungen", "Im Paket" if p.get("katalog") else "Umfang", "Was dazugehört") +
             '  <div class="feat-grid vier r">\n%s\n  </div>\n%s</section>\n' % ("\n".join(karte("", t, x) for t, x in p["leistungen"]),
-                ('  <p class="u-hinweis r">Passt für: %s.</p>\n' % html.escape(p["fuer"]) if p.get("fuer") else "") +
-                # E-243: Was noch fehlt, einmal pro Seite nach der Leistungsliste, nie im Fliesstext
-                ('  <p class="kommt-naechstes r">Kommt als Nächstes (in Vorbereitung): %s</p>\n' % html.escape(p["kommt"]) if p.get("kommt") else "")) +
+                '  <p class="u-hinweis r">Passt für: %s.</p>\n' % html.escape(p["fuer"]) if p.get("fuer") else "") +
             (paket_beispielrechnung(p) if p.get("beispiel") else "") +
             kopf_mitte("preis", "Preis", "Monatspreis und Start", klasse="flaeche") +
             '  <div class="pk-preis-raster r">\n%s    <div class="pk-weg">\n%s    </div>\n  </div>\n</section>\n'
@@ -3184,7 +3108,7 @@ def pakete_karten(titel="Pakete im Monatsabo, nach Ergebnis", lead=""):
            paket_ablauf(q, kompakt=True), html.escape(KT.staffeln(q["katalog"])[0][1]), KT.chf(KT.ab_monat(q["katalog"])),
            start_marke(KT.start(q["katalog"])), q["pfad"])
         for i, q in enumerate(PK.KATALOG_PAKETE))
-    return (kopf_mitte("pakete", "Pakete", titel, lead or ("Monatsabo je Paket, monatlich kündbar, ohne Einrichtungsgebühr. " + KT.buendel_text()).strip(), klasse="") +
+    return (kopf_mitte("pakete", "Pakete", titel, lead or "Monatsabo je Paket, monatlich kündbar, ohne Einrichtungsgebühr. " + KT.buendel_text(), klasse="") +
             '  <div class="pk-karten r">\n%s\n  </div>\n  <p class="u-hinweis r"><a href="/preise/">Alle Preise und Staffeln</a> · %s</p>\n</section>\n'
             % (karten, html.escape(PK.anbindung())))
 
@@ -3517,7 +3441,7 @@ def llms_txt(branchen, artikel, loesungen=()):
     gemeinde = gemeinde_staffeln_text("de") + ". Nur Jahresrechnung, kündbar auf Ende des laufenden Abrechnungsjahres."
     teile = ["# Meyssens", "",
              "> Digitale Lösungen aus der Schweiz: eine Plattform für Bürgerbeteiligung für Gemeinden und Büroautomatisierung "
-             "für KMU (Was Ihren Betrieb verlässt, geben Sie frei.) "
+             "für KMU (Was Ihren Betrieb verlässt, geben Sie frei. Automatischen Versand gibt es nur, wenn Sie ihn ausdrücklich einschalten.) "
              "Sprachen der Website: Deutsch (Schweiz); Startseite, Seite für Gemeinden und Branchenseiten auch Französisch, Italienisch und Englisch.", "",
              "Anschrift: Meyssens, Lionel Nickelsen, Turnhallenstrasse 13, 4460 Gelterkinden, Schweiz.",
              "Kontakt: " + KONTAKT_MAIL + " (Anfragen, Support, Rechnungen).", "",
@@ -3906,7 +3830,7 @@ def main():
             "produkte": "\n".join(angebot(nach_slug[s], ansichten) for s in b["produkte"]),
             "sprung_auto": '<a href="#automatisierung">Automatisierungen</a>' if b.get("automatisierungen") else "",
             "bausteine_abschnitt": automatisierungen(b, nach_slug, nach_ratgeber, formular_ziel, einwilligung) if b.get("automatisierungen") else ('<section id="bausteine">\n  <div class="r">\n    <span class="s-label">Automatisierung</span>\n'
-                                    '    <h2>Pakete für %s</h2>\n    <p class="s-lead">%s Was Ihren Betrieb verlässt, geben Sie frei.</p>\n  </div>\n  <div class="angebot-raster">\n%s\n  </div>\n'
+                                    '    <h2>Pakete für %s</h2>\n    <p class="s-lead">%s Was Ihren Betrieb verlässt, geben Sie frei. Automatischen Versand gibt es nur, wenn Sie ihn ausdrücklich einschalten.</p>\n  </div>\n  <div class="angebot-raster">\n%s\n  </div>\n'
                                     '</section>\n' % (html.escape(b["name"]), html.escape(b.get("bausteine_intro", "")),
                                                      "\n".join(angebot(nach_slug[x]) for x in b["bausteine"]))
                                     if b.get("bausteine") else ""),
@@ -4248,7 +4172,7 @@ def main():
          abschnitt_html("alle", "Branchen", "Alle Branchen", branchen_liste(branchen, artikel_branchen, nach_slug)) + "\n" +
          '<section id="bausteine" class="dunkel">\n  <div class="kopf-mitte r">\n    <span class="s-label">Abläufe und Ratgeber</span>\n'
          '    <h2>Abläufe und Ratgeber nach Branche</h2>\n    <p class="s-lead">Alle Ablaufseiten und die passenden Ratgeber auf '
-         'einen Blick. Was Ihren Betrieb verlässt, geben Sie frei.</p>\n  </div>\n'
+         'einen Blick. Was Ihren Betrieb verlässt, geben Sie frei. Automatischen Versand gibt es nur, wenn Sie ihn ausdrücklich einschalten.</p>\n  </div>\n'
          '  <div class="auto-gruppen">\n%s\n  </div>\n</section>\n' % bausteine_gruppen(mit_ratgeber=True)),
         ((START, STUFE_RATGEBER), "Ratgeber für Schweizer KMU: nDSG, Offerten | Meyssens",
          "Ratgeber mit Quellen und Prüfdatum: nDSG, Aufbewahrungsfristen, Mängelrüge 2026, Patientenformulare, "
@@ -4295,7 +4219,7 @@ def main():
             '  <div class="artikel-text r">\n    <ul>\n'
             '      <li><strong>Persönlich:</strong> Sie erreichen uns direkt, ohne Ticketsystem.</li>\n'
             '      <li><strong>Sie geben frei:</strong> Unsere Pakete bereiten vor. Was Ihren Betrieb verlässt, geben Sie '
-            'frei.</li>\n'
+            'frei. Automatischen Versand gibt es nur, wenn Sie ihn ausdrücklich einschalten.</li>\n'
             '      <li><strong>Erst ansehen, dann entscheiden:</strong> Wo es eine Demo oder ein Beispiel gibt, zeigen wir es '
             'auf der Seite. Die Monatspreise der Pakete stehen auf der Preisseite.</li>\n'
             '      <li><strong>Ehrliche Angaben:</strong> Jede Produktseite nennt den Status. Angaben zum Aufwand sind als '
@@ -4419,9 +4343,7 @@ def main():
     held_s, preis_s, angebot_s, kasten_s, js_s = kurz_start()
     sx_html, sx_js = startseite_ablauf(ROOT)
     neu = setze_auto(neu, "ablauf", sx_html)
-    bp_html, bp_js = startseite_buero()
-    neu = setze_auto(neu, "buero-paket", bp_html)
-    js_s = {l: js_s[l] + "\n" + bx_js[l] + "\n" + sx_js[l] + ("\n" + bp_js[l] if bp_js[l] else "") for l in js_s}
+    js_s = {l: js_s[l] + "\n" + bx_js[l] + "\n" + sx_js[l] for l in js_s}
     neu = setze_auto(neu, "kurz-held", held_s)
     neu = setze_auto(neu, "kurz-preis", preis_s)
     neu = setze_auto(neu, "kurz-angebot", angebot_s)
