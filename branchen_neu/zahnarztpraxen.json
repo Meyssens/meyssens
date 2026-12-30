@@ -59,17 +59,17 @@
   "en": "Appointment requests arrive in order, even when nobody can get to the phone."
  },
  "nutzen": {
-  "de": "Patientinnen und Patienten fragen per E-Mail einen Termin an. Die Antwort liegt als Entwurf bereit, die MPA setzt den Termin ein und gibt sie frei.",
-  "fr": "Les patients demandent un rendez-vous par e-mail. La réponse est prête en brouillon, l'assistante y met le rendez-vous et la valide.",
-  "it": "I pazienti chiedono un appuntamento via e-mail. La risposta è pronta come bozza, l'assistente inserisce l'appuntamento e la approva.",
-  "en": "Patients request an appointment by e-mail. The reply is ready as a draft; the assistant adds the slot and approves it."
+  "de": "Patientinnen und Patienten fragen online einen Termin an. Die Antwort liegt als Entwurf bereit, die MPA setzt den Termin ein und gibt sie frei.",
+  "fr": "Les patientes et patients demandent un rendez-vous en ligne. La réponse est prête sous forme de brouillon ; l'assistante y inscrit le rendez-vous et la valide.",
+  "it": "Le pazienti e i pazienti chiedono un appuntamento online. La risposta è pronta come bozza; l'assistente inserisce l'appuntamento e la approva.",
+  "en": "Patients request an appointment online. The reply is ready as a draft; the practice assistant fills in the slot and approves it."
  },
  "fluss": {
   "aria": {
-   "de": "Beispiel mit erfundenen Daten: Eine Patientin fragt per E-Mail eine Kontrolle an, die Bestätigung wird als Entwurf vorbereitet, die MPA setzt Dienstag, 09.30 Uhr, ein und gibt frei, und der Termin ist bestätigt.",
-   "fr": "Exemple avec des données fictives : une patiente demande un contrôle par e-mail, la confirmation est préparée en brouillon, l'assistante met mardi à 9 h 30 et valide, et le rendez-vous est confirmé.",
-   "it": "Esempio con dati inventati: una paziente chiede un controllo via e-mail, la conferma viene preparata come bozza, l'assistente inserisce martedì alle 9.30 e approva, e l'appuntamento è confermato.",
-   "en": "Example with made-up data: a patient requests a check-up by e-mail, the confirmation is prepared as a draft, the assistant enters Tuesday at 9.30 and approves it, and the appointment is confirmed."
+   "de": "Beispiel mit erfundenen Daten: Eine Patientin fragt online eine Kontrolle an, die Bestätigung wird als Entwurf vorbereitet, die MPA setzt Dienstag, 09.30 Uhr, ein und gibt frei, und der Termin ist bestätigt.",
+   "fr": "Exemple avec des données fictives : une patiente demande un contrôle en ligne, la confirmation est préparée sous forme de brouillon, l'assistante inscrit mardi à 9 h 30 et valide, et le rendez-vous est confirmé.",
+   "it": "Esempio con dati inventati: una paziente chiede online un controllo, la conferma viene preparata come bozza, l'assistente inserisce martedì alle 9.30 e approva, e l'appuntamento è confermato.",
+   "en": "Example with made-up data: a patient requests a check-up online, the confirmation is prepared as a draft, the assistant fills in Tuesday at 9.30 and approves, and the appointment is confirmed."
   },
   "schritte": [
    {
@@ -139,10 +139,10 @@
     "en": "Fewer calls during treatment"
    },
    "text": {
-    "de": "Terminwünsche kommen per E-Mail und liegen geordnet bereit, etwa für Kontrolle oder Dentalhygiene. Bei Schmerzen oder nach einem Unfall verweist die Antwort auf Ihre Telefonnummer.",
-    "fr": "Les demandes de rendez-vous arrivent par e-mail et sont classées, par exemple pour un contrôle ou une hygiène dentaire. En cas de douleur ou après un accident, la réponse renvoie à votre numéro de téléphone.",
-    "it": "Le richieste di appuntamento arrivano via e-mail e sono ordinate, ad esempio per controllo o igiene dentale. In caso di dolore o dopo un incidente la risposta rimanda al suo numero di telefono.",
-    "en": "Appointment requests come in by e-mail and are sorted, for example for a check-up or dental hygiene. For pain or after an accident, the reply points to your phone number."
+    "de": "Terminwünsche kommen über ein kurzes Formular mit festen Feldern wie Kontrolle oder Dentalhygiene. Bei Schmerzen oder nach einem Unfall verweist es auf Ihre Telefonnummer.",
+    "fr": "Les souhaits de rendez-vous arrivent par un court formulaire avec des champs fixes comme contrôle ou hygiène dentaire. En cas de douleurs ou après un accident, il renvoie à votre numéro de téléphone.",
+    "it": "Le richieste di appuntamento arrivano tramite un breve modulo con campi fissi come controllo o igiene dentale. In caso di dolori o dopo un infortunio rimanda al suo numero di telefono.",
+    "en": "Appointment wishes come in through a short form with fixed fields such as check-up or dental hygiene. For pain or after an accident, it points to your phone number."
    }
   },
   {
@@ -167,10 +167,10 @@
     "en": "Only the data that is needed"
    },
    "text": {
-    "de": "Die Antworten fragen bewusst nicht nach Beschwerden. Externe Dienstleister arbeiten nur mit einem Vertrag zur Auftragsbearbeitung mit.",
-    "fr": "Les réponses ne demandent volontairement pas les symptômes. Les prestataires externes n'interviennent qu'avec un contrat de sous-traitance.",
-    "it": "Le risposte di proposito non chiedono dei disturbi. I fornitori esterni collaborano solo con un contratto di elaborazione su incarico.",
-    "en": "The replies deliberately do not ask about symptoms. External providers only work with a data processing agreement."
+    "de": "Das Formular hat bewusst kein Feld für Beschwerden. Externe Dienstleister arbeiten nur mit einem Vertrag zur Auftragsbearbeitung mit.",
+    "fr": "Le formulaire n'a volontairement pas de champ pour les symptômes. Les prestataires externes n'interviennent qu'avec un contrat de sous-traitance.",
+    "it": "Il modulo non ha volutamente un campo per i disturbi. I fornitori esterni collaborano solo con un contratto di elaborazione su mandato.",
+    "en": "The form deliberately has no field for symptoms. External service providers only take part under a data processing agreement."
    },
    "fachwort": {
     "de": "Auftragsbearbeitung: Ein Dienstleister bearbeitet Daten in Ihrem Auftrag; nach Art. 9 DSG nur, wenn keine Geheimhaltungspflicht entgegensteht.",
@@ -192,10 +192,10 @@
    },
    "schritte": [
     {
-     "de": "Anfragen aus Ihrem Praxispostfach an einem Ort",
-     "fr": "Demandes de la boîte mail du cabinet au même endroit",
-     "it": "Richieste dalla casella dello studio in un unico posto",
-     "en": "Requests from your practice inbox in one place"
+     "de": "Anfragen aus Formular und Praxispostfach an einem Ort",
+     "fr": "Demandes du formulaire et de la boîte e-mail du cabinet au même endroit",
+     "it": "Richieste dal modulo e dalla casella e-mail dello studio in un unico posto",
+     "en": "Requests from the form and the practice inbox in one place"
     },
     {
      "de": "Entwurf für die Bestätigung mit Ihren Praxisangaben",
@@ -217,10 +217,10 @@
     }
    ],
    "beispiel": {
-    "de": "Frau Beispiel wünscht per E-Mail eine Dentalhygiene am Donnerstagnachmittag, die MPA setzt 14.00 Uhr ein und schickt die Bestätigung ab.",
-    "fr": "Mme Exemple souhaite par e-mail une hygiène dentaire jeudi après-midi, l'assistante met 14 h 00 et envoie la confirmation.",
-    "it": "La signora Esempio chiede via e-mail un'igiene dentale giovedì pomeriggio, l'assistente inserisce le 14.00 e invia la conferma.",
-    "en": "Ms Example asks by e-mail for dental hygiene on Thursday afternoon; the assistant enters 14.00 and sends the confirmation."
+    "de": "Frau Beispiel wählt «Dentalhygiene» und «Donnerstag nachmittags», die MPA setzt 14.00 Uhr ein und schickt die Bestätigung ab.",
+    "fr": "Mme Exemple choisit « hygiène dentaire » et « jeudi après-midi », l'assistante inscrit 14 h 00 et envoie la confirmation.",
+    "it": "La signora Esempio sceglie «igiene dentale» e «giovedì pomeriggio», l'assistente inserisce le 14.00 e invia la conferma.",
+    "en": "Ms Example chooses “dental hygiene” and “Thursday afternoon”; the assistant fills in 14.00 and sends the confirmation."
    }
   },
   {
@@ -315,10 +315,10 @@
     "en": "Collecting requests"
    },
    "text": {
-    "de": "Terminanfragen aus Ihrem Praxispostfach an einem Ort.",
-    "fr": "Demandes de rendez-vous de la boîte mail du cabinet au même endroit.",
-    "it": "Richieste di appuntamento dalla casella dello studio in un unico posto.",
-    "en": "Appointment requests from your practice inbox in one place."
+    "de": "Terminanfragen aus Formular und Praxispostfach an einem Ort.",
+    "fr": "Demandes de rendez-vous du formulaire et de la boîte e-mail au même endroit.",
+    "it": "Richieste di appuntamento dal modulo e dalla casella e-mail in un unico posto.",
+    "en": "Appointment requests from the form and the practice inbox in one place."
    }
   },
   {
@@ -357,19 +357,13 @@
     "en": "Appointment"
    },
    "text": {
-    "de": "Die MPA wählt eine freie Zeit, bestätigt und trägt den Termin selbst ein.",
-    "fr": "L'assistante choisit un créneau libre, confirme et inscrit elle-même le rendez-vous.",
-    "it": "L'assistente sceglie un orario libero, conferma e registra lei stessa l'appuntamento.",
-    "en": "The assistant picks a free slot, confirms it and enters the appointment herself."
+    "de": "Freie Zeiten aus Ihrem Kalender; die MPA bestätigt und trägt den Termin selbst ein.",
+    "fr": "Des créneaux libres de votre agenda ; l'assistante confirme et inscrit elle-même le rendez-vous.",
+    "it": "Orari liberi dalla sua agenda; l'assistente conferma e inserisce lei stessa l'appuntamento.",
+    "en": "Free times from your calendar; the assistant confirms and enters the appointment herself."
    }
   }
  ],
- "kommt": {
-  "de": "Terminanfragen über ein kurzes Formular auf Ihrer Website mit festen Feldern, freie Zeiten direkt aus Ihrem Kalender.",
-  "fr": "Demandes de rendez-vous via un court formulaire à champs fixes sur votre site, créneaux libres directement tirés de votre agenda.",
-  "it": "Richieste di appuntamento tramite un breve modulo a campi fissi sul suo sito, orari liberi direttamente dalla sua agenda.",
-  "en": "Appointment requests through a short fixed-field form on your website, free slots straight from your calendar."
- },
  "paket_titel": {
   "de": "Das Paket für Ihre Zahnarztpraxis",
   "fr": "Le forfait pour votre cabinet dentaire",
@@ -389,10 +383,10 @@
   "en": "See the package in detail (in German)"
  },
  "kurzantwort": {
-  "de_quelle": "Ja: Eine Zahnarztpraxis kann Terminanfragen, Labor- und Materialbestellungen und Antworten auf Telefon und E-Mail digital vorbereiten lassen, wenn die Praxis jede Nachricht selbst freigibt und externe Dienstleister nur mit einem Vertrag nach Art. 9 DSG eingebunden sind, dem keine Geheimhaltungspflicht entgegensteht. Meyssens richtet dafür die Bearbeitung der Terminanfragen aus Ihrem Praxispostfach, die Bestellungen und Textbausteine ein, später auch Terminerinnerung und Recall mit Einwilligung; ohne Freigabe der Praxis geht nichts hinaus. Das Berufsgeheimnis nach Art. 321 StGB gilt dabei auch für die Praxisassistenz.",
-  "fr": "Oui : un cabinet dentaire peut faire préparer numériquement les demandes de rendez-vous, les commandes au laboratoire et de matériel ainsi que les réponses au téléphone et par e-mail, à condition que le cabinet valide lui-même chaque message et que les prestataires externes ne soient impliqués qu'avec un contrat selon l'art. 9 LPD auquel aucune obligation de secret ne s'oppose. Meyssens met en place à cet effet le traitement des demandes de rendez-vous de la boîte mail du cabinet, les commandes et les modèles de texte, plus tard aussi le rappel de rendez-vous et le recall avec consentement ; rien ne part sans la validation du cabinet. Le secret professionnel selon l'art. 321 CP s'applique aussi à l'assistance du cabinet.",
-  "it": "Sì: uno studio dentistico può far preparare in digitale le richieste di appuntamento, le ordinazioni al laboratorio e di materiale e le risposte al telefono e per e-mail, se lo studio approva personalmente ogni messaggio e i fornitori esterni sono coinvolti solo con un contratto secondo l'art. 9 LPD a cui non si oppone alcun obbligo di segretezza. Meyssens configura a tal fine la gestione delle richieste di appuntamento dalla casella dello studio, le ordinazioni e i testi standard, in seguito anche il promemoria degli appuntamenti e il richiamo (recall) con consenso; nulla parte senza l'approvazione dello studio. Il segreto professionale secondo l'art. 321 CP vale anche per l'assistenza di studio.",
-  "en": "Yes: a dental practice can have appointment requests, lab and material orders and replies by phone and e-mail prepared digitally, provided the practice approves every message itself and external service providers are only involved under a contract as per Art. 9 FADP that no duty of confidentiality stands against. For this, Meyssens sets up handling of appointment requests from your practice inbox, the orders and text templates, later also appointment reminders and recall with consent; nothing goes out without the practice's approval. Professional secrecy under Art. 321 of the Swiss Criminal Code also applies to the practice assistants."
+  "de_quelle": "Ja: Eine Zahnarztpraxis kann Terminanfragen, Labor- und Materialbestellungen und Antworten auf Telefon und E-Mail digital vorbereiten lassen, wenn die Praxis jede Nachricht selbst freigibt und externe Dienstleister nur mit einem Vertrag nach Art. 9 DSG eingebunden sind, dem keine Geheimhaltungspflicht entgegensteht. Meyssens richtet dafür die Online-Terminanfrage, die Bestellungen und Textbausteine ein, später auch Terminerinnerung und Recall mit Einwilligung; automatisch versendet wird nichts. Das Berufsgeheimnis nach Art. 321 StGB gilt dabei auch für die Praxisassistenz.",
+  "fr": "Oui : un cabinet dentaire peut faire préparer numériquement les demandes de rendez-vous, les commandes au laboratoire et de matériel ainsi que les réponses au téléphone et par e-mail, à condition que le cabinet valide lui-même chaque message et que les prestataires externes ne soient impliqués qu'avec un contrat selon l'art. 9 LPD auquel aucune obligation de secret ne s'oppose. Meyssens met en place à cet effet la demande de rendez-vous en ligne, les commandes et les modèles de texte, plus tard aussi le rappel de rendez-vous et le recall avec consentement ; rien n'est envoyé automatiquement. Le secret professionnel selon l'art. 321 CP s'applique aussi à l'assistance du cabinet.",
+  "it": "Sì: uno studio dentistico può far preparare in digitale le richieste di appuntamento, le ordinazioni al laboratorio e di materiale e le risposte al telefono e per e-mail, se lo studio approva personalmente ogni messaggio e i fornitori esterni sono coinvolti solo con un contratto secondo l'art. 9 LPD a cui non si oppone alcun obbligo di segretezza. Meyssens configura a tal fine la richiesta di appuntamento online, le ordinazioni e i testi standard, in seguito anche il promemoria degli appuntamenti e il richiamo (recall) con consenso; nulla viene inviato automaticamente. Il segreto professionale secondo l'art. 321 CP vale anche per l'assistenza di studio.",
+  "en": "Yes: a dental practice can have appointment requests, lab and material orders and replies by phone and e-mail prepared digitally, provided the practice approves every message itself and external service providers are only involved under a contract as per Art. 9 FADP that no duty of confidentiality stands against. For this, Meyssens sets up the online appointment request, the orders and text templates, later also appointment reminders and recall with consent; nothing is sent automatically. Professional secrecy under Art. 321 of the Swiss Criminal Code also applies to the practice assistants."
  },
  "preis_text": {
   "de_quelle": "Passendes Paket «Anfragen». Ab %(monat)s pro Monat, monatlich kündbar.",

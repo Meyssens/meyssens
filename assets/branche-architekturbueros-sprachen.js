@@ -42,7 +42,7 @@ window.BN_SPRACHEN = {
 "b.paket": "Package",
 "b.paket.mehr": "What the package includes",
 "b.preis.aufwand": "Priced by effort, guide price on request",
-"b.preiszeile": "from <strong>CHF 119</strong> per month · no setup fee",
+"b.preiszeile": "from <strong>CHF 79</strong> per month · no setup fee",
 "b.produkte.label": "Package and price",
 "b.q.auf": "“",
 "b.q.zu": "”",
@@ -123,7 +123,7 @@ window.BN_SPRACHEN = {
 "bn.l3.x": "At most two short follow-ups, you approve each one.",
 "bn.l4.t": "Stops on reply",
 "bn.l4.x": "When there is a reply, a contract or a refusal, the follow-up stops.",
-"bn.leiste": "from CHF 119 per month",
+"bn.leiste": "from CHF 79 per month",
 "bn.name": "Architecture practices",
 "bn.nutzen": "Open fee proposals stay in view, short follow-ups are ready as drafts on your schedule, at most twice. You approve every message.",
 "bn.paket_link": "See the package in detail (in German)",
@@ -192,7 +192,7 @@ window.BN_SPRACHEN = {
 "b.paket": "Forfait",
 "b.paket.mehr": "Ce que contient le forfait",
 "b.preis.aufwand": "Prix selon l'effort, estimation sur demande",
-"b.preiszeile": "dès <strong>CHF 119</strong> par mois · sans frais de mise en place",
+"b.preiszeile": "dès <strong>CHF 79</strong> par mois · sans frais de mise en place",
 "b.produkte.label": "Forfait et prix",
 "b.q.auf": "« ",
 "b.q.zu": " »",
@@ -273,7 +273,7 @@ window.BN_SPRACHEN = {
 "bn.l3.x": "Deux courtes relances au plus, vous validez chacune.",
 "bn.l4.t": "Arrêt en cas de réponse",
 "bn.l4.x": "En cas de réponse, de mandat ou de refus, la relance s'arrête.",
-"bn.leiste": "dès CHF 119 par mois",
+"bn.leiste": "dès CHF 79 par mois",
 "bn.name": "Bureaux d'architecture",
 "bn.nutzen": "Les offres d'honoraires ouvertes restent sous contrôle, de courtes relances sont prêtes en brouillon selon vos délais, deux fois au plus. Vous validez chaque message.",
 "bn.paket_link": "Voir le forfait en détail (en allemand)",
@@ -342,7 +342,7 @@ window.BN_SPRACHEN = {
 "b.paket": "Pacchetto",
 "b.paket.mehr": "Cosa contiene il pacchetto",
 "b.preis.aufwand": "Prezzo secondo l'impegno, valore indicativo su richiesta",
-"b.preiszeile": "da <strong>CHF 119</strong> al mese · senza costi di configurazione",
+"b.preiszeile": "da <strong>CHF 79</strong> al mese · senza costi di configurazione",
 "b.produkte.label": "Pacchetto e prezzo",
 "b.q.auf": "«",
 "b.q.zu": "»",
@@ -423,7 +423,7 @@ window.BN_SPRACHEN = {
 "bn.l3.x": "Al massimo due brevi solleciti, ognuno lo approva Lei.",
 "bn.l4.t": "Stop alla risposta",
 "bn.l4.x": "In caso di risposta, mandato o rifiuto il sollecito si ferma.",
-"bn.leiste": "da CHF 119 al mese",
+"bn.leiste": "da CHF 79 al mese",
 "bn.name": "Studi di architettura",
 "bn.nutzen": "Le offerte d'onorario aperte restano sott'occhio, brevi solleciti sono pronti come bozza secondo le sue scadenze, al massimo due volte. Lei approva ogni messaggio.",
 "bn.paket_link": "Vedere il pacchetto in dettaglio (in tedesco)",
@@ -452,15 +452,15 @@ window.BN_SPRACHEN = {
 },
 "meta": {
 "en": {
-"desc": "Open fee proposals in view, at most two short follow-ups as drafts. You approve. From CHF 119 per month.",
+"desc": "Open fee proposals in view, at most two short follow-ups as drafts. You approve. From CHF 79 per month.",
 "title": "Architecture practices: quote follow-up | Meyssens"
 },
 "fr": {
-"desc": "Les offres d'honoraires ouvertes sous contrôle, deux courtes relances au plus, en brouillon. Vous validez. Dès CHF 119 par mois.",
+"desc": "Les offres d'honoraires ouvertes sous contrôle, deux courtes relances au plus, en brouillon. Vous validez. Dès CHF 79 par mois.",
 "title": "Bureaux d'architecture : relance des offres | Meyssens"
 },
 "it": {
-"desc": "Offerte d'onorario aperte sott'occhio, al massimo due brevi solleciti in bozza. Lei approva. Da CHF 119 al mese.",
+"desc": "Offerte d'onorario aperte sott'occhio, al massimo due brevi solleciti in bozza. Lei approva. Da CHF 79 al mese.",
 "title": "Studi di architettura: sollecito delle offerte | Meyssens"
 }
 }
