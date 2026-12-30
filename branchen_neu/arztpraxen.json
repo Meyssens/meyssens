@@ -29,7 +29,7 @@
  "meta": {
   "fr": {
    "title": "Cabinets médicaux : demandes de rendez-vous | Meyssens",
-   "desc": "Rendez-vous demandés en ligne sans indiquer de symptômes, projet de réponse prêt. Le cabinet choisit le créneau et valide. Dès %(monat)s par mois."
+   "desc": "Rendez-vous demandés en ligne sans indiquer de symptômes, brouillon de réponse prêt. Le cabinet choisit le créneau et valide. Dès %(monat)s par mois."
   },
   "it": {
    "title": "Studi medici: richieste di appuntamento in ordine | Meyssens",
@@ -37,7 +37,7 @@
   },
   "en": {
    "title": "Medical practices: appointment requests in order | Meyssens",
-   "desc": "Patients request an appointment online without describing symptoms; a draft reply is ready. The practice approves. From %(monat)s per month."
+   "desc": "Patients request an appointment online without describing symptoms; a draft reply is ready, and the practice team picks the slot and approves it. From %(monat)s per month."
   }
  },
  "name": {
@@ -60,14 +60,14 @@
  },
  "nutzen": {
   "de": "Patientinnen und Patienten fragen per E-Mail einen Termin an, ohne Beschwerden anzugeben. Für jede Anfrage liegt ein Antwortentwurf bereit, das Praxisteam wählt den Termin und gibt frei.",
-  "fr": "Les patients demandent un rendez-vous par e-mail, sans indiquer leurs symptômes. Pour chaque demande, un projet de réponse est prêt, l'équipe du cabinet choisit le rendez-vous et valide.",
+  "fr": "Les patients demandent un rendez-vous par e-mail, sans indiquer leurs symptômes. Pour chaque demande, un brouillon de réponse est prêt, l'équipe du cabinet choisit le rendez-vous et valide.",
   "it": "I pazienti chiedono un appuntamento via e-mail, senza indicare i disturbi. Per ogni richiesta è pronta una bozza di risposta, il team dello studio sceglie l'appuntamento e approva.",
   "en": "Patients request an appointment by e-mail without giving symptoms. A draft reply is ready for each request; the practice team picks the slot and approves it."
  },
  "fluss": {
   "aria": {
    "de": "Beispiel mit erfundenen Daten: Andrea Muster fragt per E-Mail einen Termin an, ein Antwortentwurf wird vorbereitet, die MPA setzt den freien Termin ein, prüft und gibt frei, und der Termin am Dienstag, 09.15 Uhr, steht in der Praxissoftware.",
-   "fr": "Exemple avec des données fictives : Andrea Muster demande un rendez-vous par e-mail, un projet de réponse est préparé, l'assistante y met le créneau libre, vérifie et valide, et le rendez-vous de mardi à 9 h 15 figure dans le logiciel du cabinet.",
+   "fr": "Exemple avec des données fictives : Andrea Muster demande un rendez-vous par e-mail, un brouillon de réponse est préparé, l'assistante y met le créneau libre, vérifie et valide, et le rendez-vous de mardi à 9 h 15 figure dans le logiciel du cabinet.",
    "it": "Esempio con dati inventati: Andrea Muster chiede un appuntamento via e-mail, viene preparata una bozza di risposta, l'assistente inserisce l'orario libero, controlla e approva, e l'appuntamento di martedì alle 9.15 è nel software dello studio.",
    "en": "Example with made-up data: Andrea Muster requests an appointment by e-mail, a draft reply is prepared, the assistant adds the free slot, checks and approves it, and the appointment on Tuesday at 9.15 is in the practice software."
   },
@@ -199,7 +199,7 @@
     },
     {
      "de": "Anfrage in der Liste, Antwortentwurf für den Termin",
-     "fr": "Demande dans la liste, projet de réponse pour le rendez-vous",
+     "fr": "Demande dans la liste, brouillon de réponse pour le rendez-vous",
      "it": "Richiesta nell'elenco, bozza di risposta per l'appuntamento",
      "en": "Request in the list, draft reply for the appointment"
     },
@@ -235,12 +235,12 @@
     {
      "de": "Pensen, Ferien, Mindestbesetzung und Mindestbestand erfasst",
      "fr": "Taux d'occupation, vacances, effectif et stock minimaux saisis",
-     "it": "Percentuali, vacanze, organico e scorta minimi registrati",
+     "it": "Gradi di occupazione, vacanze, organico minimo e scorta minima registrati",
      "en": "Workloads, holidays, minimum staffing and stock levels entered"
     },
     {
      "de": "Planvorschlag und Bestellentwurf pro Lieferant",
-     "fr": "Proposition de planning et projet de commande par fournisseur",
+     "fr": "Proposition de planning et brouillon de commande par fournisseur",
      "it": "Proposta di turni e bozza d'ordine per fornitore",
      "en": "Proposed rota and draft order per supplier"
     },
@@ -259,7 +259,7 @@
    ],
    "beispiel": {
     "de": "Donnerstagnachmittag fehlt eine MPA zur Mindestbesetzung, Handschuhe Grösse M sind knapp: Bestellentwurf an die Muster Medizinbedarf AG.",
-    "fr": "Jeudi après-midi, il manque une assistante pour l'effectif minimal, les gants taille M sont au plus bas : projet de commande à Muster Medizinbedarf AG.",
+    "fr": "Jeudi après-midi, il manque une assistante pour l'effectif minimal, les gants taille M sont au plus bas : brouillon de commande à Muster Medizinbedarf AG.",
     "it": "Giovedì pomeriggio manca un'assistente per l'organico minimo, i guanti taglia M scarseggiano: bozza d'ordine alla Muster Medizinbedarf AG.",
     "en": "Thursday afternoon is one assistant short of minimum staffing, size M gloves are running low: draft order to Muster Medizinbedarf AG."
    }
@@ -268,7 +268,7 @@
    "id": "mahnentwurf",
    "titel": {
     "de": "Überfällige Rechnungen: Mahnung als Entwurf",
-    "fr": "Factures en retard : rappel en brouillon",
+    "fr": "Factures en retard : sommation en brouillon",
     "it": "Fatture scadute: sollecito come bozza",
     "en": "Overdue invoices: reminder as a draft"
    },
@@ -281,7 +281,7 @@
     },
     {
      "de": "Sachlicher Mahnentwurf, ohne Diagnose und ohne Leistungen",
-     "fr": "Projet de rappel factuel, sans diagnostic ni prestations",
+     "fr": "Brouillon de rappel factuel, sans diagnostic ni prestations",
      "it": "Bozza di sollecito sobria, senza diagnosi né prestazioni",
      "en": "Factual draft reminder, with no diagnosis and no treatments"
     },
@@ -289,18 +289,18 @@
      "de": "Die Praxis entscheidet, ob gemahnt wird, auch bei Härtefällen",
      "fr": "Le cabinet décide s'il faut relancer, y compris en cas de rigueur",
      "it": "Lo studio decide se sollecitare, anche nei casi di rigore",
-     "en": "The practice decides whether to send it, hardship cases too"
+     "en": "The practice decides whether to send a reminder, hardship cases too"
     },
     {
      "de": "Freigegebene Mahnungen druckt oder versendet die Praxis selbst",
-     "fr": "Le cabinet imprime ou envoie lui-même les rappels validés",
+     "fr": "Le cabinet imprime ou envoie lui-même les sommations validées",
      "it": "Lo studio stampa o invia da sé i solleciti approvati",
      "en": "The practice prints or sends approved reminders itself"
     }
    ],
    "beispiel": {
     "de": "Rechnung 2026-0457 über CHF 186.40 ist überfällig: Entwurf mit neuer Zahlungsfrist, eine Rechnung mit Ratenvereinbarung bleibt zurückgestellt.",
-    "fr": "Facture 2026-0457 de CHF 186.40 en retard : projet avec un nouveau délai de paiement, une facture avec plan de paiement reste en attente.",
+    "fr": "Facture 2026-0457 de CHF 186.40 en retard : brouillon avec un nouveau délai de paiement, une facture avec plan de paiement reste en attente.",
     "it": "Fattura 2026-0457 di CHF 186.40 scaduta: bozza con un nuovo termine di pagamento, una fattura con accordo di rateizzazione resta sospesa.",
     "en": "Invoice 2026-0457 for CHF 186.40 is overdue: draft with a new payment deadline, an invoice with an instalment plan stays on hold."
    }
@@ -312,7 +312,7 @@
     "de": "Anfragen sammeln",
     "fr": "Regrouper les demandes",
     "it": "Raccogliere le richieste",
-    "en": "Collect requests"
+    "en": "Collect enquiries"
    },
    "text": {
     "de": "Terminanfragen und organisatorische E-Mails aus Ihrem Praxispostfach an einem Ort.",
@@ -324,13 +324,13 @@
   {
    "titel": {
     "de": "Antwortentwurf",
-    "fr": "Projet de réponse",
+    "fr": "Brouillon de réponse",
     "it": "Bozza di risposta",
     "en": "Draft reply"
    },
    "text": {
     "de": "Antwortentwurf mit Ihren Praxisangaben, etwa Absageregel und Öffnungszeiten, bereit zur Freigabe.",
-    "fr": "Projet de réponse avec les informations de votre cabinet, par exemple la règle d'annulation et les horaires, prêt à valider.",
+    "fr": "Brouillon de réponse avec les informations de votre cabinet, par exemple la règle d'annulation et les horaires, prêt à valider.",
     "it": "Bozza di risposta con le indicazioni del suo studio, per esempio regola di disdetta e orari, pronta da approvare.",
     "en": "Draft reply with your practice details, such as cancellation rule and opening hours, ready to approve."
    }
@@ -366,7 +366,7 @@
  ],
  "kommt": {
   "de": "Terminanfragen über ein Formular auf Ihrer Website, freie Termine direkt aus Ihrem Kalender.",
-  "fr": "Demandes de rendez-vous via un formulaire sur votre site, créneaux libres directement tirés de votre agenda.",
+  "fr": "demandes de rendez-vous via un formulaire sur votre site, créneaux libres directement tirés de votre agenda.",
   "it": "Richieste di appuntamento tramite un modulo sul suo sito, orari liberi direttamente dalla sua agenda.",
   "en": "Appointment requests through a form on your website, free slots straight from your calendar."
  },
@@ -390,7 +390,7 @@
  },
  "kurzantwort": {
   "de_quelle": "Eine Arztpraxis kann mit Meyssens organisatorische Anfragen als Entwurf aus eigenen Vorlagen beantworten und Abläufe ohne Krankengeschichte automatisieren: Online-Terminanfragen ohne medizinische Details, Dienstplan und Materialbestellung sowie Mahnentwürfe. Termine, Mahnungen und Bestellungen gibt immer das Praxisteam frei. Weil das Berufsgeheimnis nach Art. 321 StGB gilt, gelangen möglichst keine Patientendaten in die Werkzeuge.",
-  "fr": "Avec Meyssens, un cabinet médical peut répondre aux demandes organisationnelles par des brouillons issus de ses propres modèles et automatiser des déroulements sans dossier médical : demandes de rendez-vous en ligne sans détails médicaux, planning du personnel et commande de matériel ainsi que projets de rappel. Les rendez-vous, les rappels et les commandes sont toujours validés par l'équipe du cabinet. Comme le secret professionnel selon l'art. 321 CP s'applique, aussi peu de données de patients que possible parviennent aux outils.",
+  "fr": "Avec Meyssens, un cabinet médical peut répondre aux demandes organisationnelles par des brouillons issus de ses propres modèles et automatiser des déroulements sans dossier médical : demandes de rendez-vous en ligne sans détails médicaux, planning du personnel et commande de matériel ainsi que brouillons de rappel. Les rendez-vous, les rappels et les commandes sont toujours validés par l'équipe du cabinet. Comme le secret professionnel selon l'art. 321 CP s'applique, aussi peu de données de patients que possible parviennent aux outils.",
   "it": "Con Meyssens uno studio medico può rispondere alle richieste organizzative con bozze dai propri modelli e automatizzare flussi senza cartella clinica: richieste di appuntamento online senza dettagli medici, turni del personale e ordinazione del materiale, nonché bozze di sollecito. Appuntamenti, solleciti e ordinazioni li approva sempre il team dello studio. Poiché vale il segreto professionale secondo l'art. 321 CP, negli strumenti finisce il minor numero possibile di dati dei pazienti.",
   "en": "With Meyssens, a medical practice can answer organisational enquiries with drafts from its own templates and automate workflows that do not touch medical records: online appointment requests without medical details, staff rota and supply ordering, and draft payment reminders. Appointments, reminders and orders are always approved by the practice team. Because professional secrecy under Art. 321 of the Swiss Criminal Code applies, as little patient data as possible reaches the tools."
  },
@@ -467,7 +467,7 @@
     "en": "Do the workflows need access to medical records?"
    },
    "antwort": {
-    "fr": "Pas les déroulements de départ recommandés : la demande de rendez-vous en ligne saisit le souhait de rendez-vous et l'urgence sans détails médicaux, le planning et le matériel ne concernent guère de données de patients. Le projet de rappel travaille avec des données de facturation sans indications sur le traitement et n'est à recommander qu'une fois la situation juridique concernant le secret professionnel clarifiée.",
+    "fr": "Pas les déroulements de départ recommandés : la demande de rendez-vous en ligne saisit le souhait de rendez-vous et l'urgence sans détails médicaux, le planning et le matériel ne concernent guère de données de patients. Le brouillon de rappel travaille avec des données de facturation sans indications sur le traitement et n'est à recommander qu'une fois la situation juridique concernant le secret professionnel clarifiée.",
     "it": "I flussi di partenza consigliati no: la richiesta di appuntamento online registra il desiderio di appuntamento e l'urgenza senza dettagli medici, turni e materiale riguardano a malapena dati dei pazienti. La bozza di sollecito lavora con dati di fatturazione senza indicazioni sul trattamento ed è da consigliare solo quando la situazione giuridica sul segreto professionale è chiarita.",
     "en": "The recommended starter workflows do not: the online appointment request records the preferred time and urgency without medical details, and the rota and supplies hardly involve patient data. The draft reminder works with invoice data without details of the treatment and is only advisable once the legal position on professional secrecy has been clarified."
    }
@@ -491,7 +491,7 @@
    "en": "Staff rota and supply ordering for medical practices"
   },
   "mahnentwurf-arztpraxis": {
-   "fr": "Projet de rappel pour cabinets médicaux",
+   "fr": "Brouillon de rappel pour cabinets médicaux",
    "it": "Bozza di sollecito per studi medici",
    "en": "Draft payment reminder for medical practices"
   },

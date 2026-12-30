@@ -214,6 +214,7 @@
   },
   {
    "id": "werkstattauftrag",
+   "nach_mass": true,
    "de_quelle": "Werkstattauftrag mit Freigabegrenzen",
    "titel": {
     "de": "Zusatzarbeit vom Kunden freigeben lassen",
@@ -357,7 +358,7 @@
  ],
  "kommt": {
   "de": "Terminvorschläge in der Wartungserinnerung, Erinnerung auch per SMS oder WhatsApp, Fälligkeit aus letzter Wartung und Ihren Intervallen.",
-  "fr": "Propositions de rendez-vous dans le rappel d'entretien, rappel aussi par SMS ou WhatsApp, échéance calculée d'après le dernier entretien et vos intervalles.",
+  "fr": "propositions de rendez-vous dans le rappel d'entretien, rappel aussi par SMS ou WhatsApp, échéance calculée d'après le dernier entretien et vos intervalles.",
   "it": "Proposte di appuntamento nel promemoria di manutenzione, promemoria anche via SMS o WhatsApp, scadenza calcolata dall'ultima manutenzione e dai suoi intervalli.",
   "en": "Suggested dates in the maintenance reminder, reminders by text or WhatsApp too, due dates worked out from the last service and your intervals."
  },
@@ -380,10 +381,10 @@
   "en": "See the package in detail (in German)"
  },
  "kurzantwort": {
-  "de_quelle": "Eine Garage kann mit Meyssens Zusatzarbeiten per Freigabe-Link vom Kunden bestätigen lassen, MFK-Aufgebote auslesen und Werkstatttermine vorschlagen sowie das Reifenhotel mit Erinnerungen und Rüstlisten organisieren. Ob eine Arbeit nötig ist, beurteilt Ihr Fachpersonal, Preise, Rechnungen und Offerten geben Sie frei. Halterdaten gibt das ASTRA nicht heraus, deshalb arbeiten die Abläufe nur mit Daten Ihrer Kunden.",
-  "fr": "Avec Meyssens, un garage peut faire confirmer des travaux supplémentaires par le client via un lien de validation, lire les convocations à l'expertise et proposer des rendez-vous d'atelier, et organiser l'hôtel de pneus avec des rappels et des listes de préparation. Votre personnel juge si un travail est nécessaire ; vous validez les prix, les factures et les offres. L'OFROU ne transmet pas les données des détenteurs, c'est pourquoi les déroulements utilisent uniquement les données de vos clients.",
-  "it": "Con Meyssens un garage può far confermare dal cliente i lavori aggiuntivi tramite un link di approvazione, leggere le convocazioni al collaudo e proporre appuntamenti d'officina, e organizzare l'hotel delle gomme con promemoria e liste di preparazione. Se un lavoro è necessario lo valuta il suo personale; prezzi, fatture e offerte li approva Lei. L'USTRA non rilascia i dati dei detentori, per questo i flussi lavorano solo con i dati dei suoi clienti.",
-  "en": "With Meyssens, a garage can have customers confirm extra work via an approval link, read inspection notices and suggest workshop appointments, and run the tyre storage with reminders and picking lists. Your mechanics judge whether work is needed; you approve prices, invoices and quotes. FEDRO does not release vehicle keeper data, so the workflows only use data from your own customers."
+  "de_quelle": "Eine Garage kann mit Meyssens als Abläufe nach Mass (Preis nach Aufwand) Zusatzarbeiten per Freigabe-Link vom Kunden bestätigen lassen, MFK-Aufgebote auslesen und Werkstatttermine vorschlagen sowie das Reifenhotel mit Erinnerungen und Rüstlisten organisieren. Ob eine Arbeit nötig ist, beurteilt Ihr Fachpersonal, Preise, Rechnungen und Offerten geben Sie frei. Halterdaten gibt das ASTRA nicht heraus, deshalb arbeiten die Abläufe nur mit Daten Ihrer Kunden.",
+  "fr": "Avec Meyssens, un garage peut, avec des processus sur mesure (prix selon le travail effectif), faire confirmer des travaux supplémentaires par le client via un lien de validation, lire les convocations à l'expertise et proposer des rendez-vous d'atelier, et organiser l'hôtel de pneus avec des rappels et des listes de préparation. Votre personnel juge si un travail est nécessaire ; vous validez les prix, les factures et les offres. L'OFROU ne transmet pas les données des détenteurs, c'est pourquoi les déroulements utilisent uniquement les données de vos clients.",
+  "it": "Con Meyssens un garage può, con processi su misura (prezzo secondo l'impegno), far confermare dal cliente i lavori aggiuntivi tramite un link di approvazione, leggere le convocazioni al collaudo e proporre appuntamenti d'officina, e organizzare l'hotel delle gomme con promemoria e liste di preparazione. Se un lavoro è necessario lo valuta il suo personale; prezzi, fatture e offerte li approva Lei. L'USTRA non rilascia i dati dei detentori, per questo i flussi lavorano solo con i dati dei suoi clienti.",
+  "en": "With Meyssens, a garage can, as custom processes (priced by effort), have customers confirm extra work via an approval link, read inspection notices and suggest workshop appointments, and run the tyre storage with reminders and picking lists. Your mechanics judge whether work is needed; you approve prices, invoices and quotes. FEDRO does not release vehicle keeper data, so the workflows only use data from your own customers."
  },
  "preis_text": {
   "de_quelle": "Passendes Paket «Wartung und Service», als Ergänzung, wenn Ihr Programm nicht selbst erinnert: Fällige Kundinnen und Kunden erhalten eine kurze Erinnerung per E-Mail, jede als Entwurf zur Freigabe. Ab %(monat)s pro Monat, monatlich kündbar.",

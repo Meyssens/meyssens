@@ -162,6 +162,9 @@ def pruefe(slug):
 if __name__ == "__main__":
     alle_ok = True
     for slug in sys.argv[1:]:
+        if slug in B.GE.BRANCHEN:
+            print("%s: von der Website genommen (Gesundheitsberufe, gesundheit_entfernt.py), nicht geprüft" % slug)
+            continue
         fehler = pruefe(slug)
         alle_ok &= not fehler
         print("%s: %s" % (slug, "in Ordnung" if not fehler else "\n  " + "\n  ".join(fehler)))

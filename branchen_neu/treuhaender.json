@@ -32,15 +32,15 @@
  "meta": {
   "fr": {
    "title": "Fiduciaire : documents et délais par mandat | Meyssens",
-   "desc": "Pour chaque mandat, vous voyez ce qui manque et quel délai approche. Demandes et rappels en brouillon. Forfait Cabinet dès %(monat)s par mois."
+   "desc": "Pour chaque mandat, vous voyez ce qui manque et quel délai approche. Demandes et rappels en brouillon. Forfait Cabinet (bientôt disponible) dès %(monat)s par mois."
   },
   "it": {
    "title": "Fiduciaria: documenti e scadenze per mandato | Meyssens",
-   "desc": "Per ogni mandato vede cosa manca e quale scadenza si avvicina. Richieste e promemoria in bozza, Lei approva. Pacchetto Studio da %(monat)s al mese."
+   "desc": "Per ogni mandato vede cosa manca e quale scadenza si avvicina. Richieste e promemoria in bozza, Lei approva. Pacchetto Studio (presto disponibile) da %(monat)s al mese."
   },
   "en": {
    "title": "Fiduciary firms: documents and deadlines | Meyssens",
-   "desc": "For every mandate you see what is missing and which deadline is near. Requests and reminders as drafts. Practice package from %(monat)s per month."
+   "desc": "For every mandate you see what is missing and which deadline is near. Requests and reminders as drafts. Practice package (available soon) from %(monat)s per month."
   }
  },
  "name": {
@@ -299,7 +299,7 @@
     },
     {
      "de": "Danach liegt der Zahlungsentwurf bereit",
-     "fr": "Ensuite, le projet de paiement est prêt",
+     "fr": "Ensuite, le brouillon de paiement est prêt",
      "it": "Poi la bozza di pagamento è pronta",
      "en": "Then the draft payment is ready"
     }
@@ -308,7 +308,7 @@
     "de": "Rechnung Beispiel AG über CHF 1 180.00, Konto 4000 vorgeschlagen, wartet seit 2 Tagen auf Freigabe.",
     "fr": "Facture Beispiel AG de CHF 1 180.00, compte 4000 proposé, en attente de validation depuis 2 jours.",
     "it": "Fattura Beispiel AG di CHF 1 180.00, conto 4000 proposto, in attesa di approvazione da 2 giorni.",
-    "en": "Invoice from Beispiel AG for CHF 1,180.00, account 4000 suggested, waiting 2 days for approval."
+    "en": "Invoice from Beispiel AG for CHF 1,180.00, account 4000 suggested, waiting for approval for 2 days."
    }
   }
  ],
@@ -389,10 +389,10 @@
   "en": "See the package in detail (in German)"
  },
  "kurzantwort": {
-  "de_quelle": "Ein Treuhandbüro kann mit dem Paket «Kanzlei» von Meyssens Unterlagen einfordern und Fristen pro Mandat im Kalender führen, mit Erinnerungen per Mail. Der Kalender ist ein Hilfsmittel; massgebend sind die Fristen der Behörden. Alle Mails an Mandanten entstehen als Entwurf, und nichts geht ohne Freigabe hinaus.",
-  "fr": "Avec le forfait « Cabinet » de Meyssens, une fiduciaire peut réclamer des documents et tenir un calendrier des délais par mandat, avec des rappels par e-mail. Le calendrier est un outil d'aide ; les délais des autorités font foi. Tous les e-mails aux clients sont créés comme brouillons, et rien ne part sans validation.",
-  "it": "Con il pacchetto «Studio» di Meyssens una fiduciaria può richiedere documenti e tenere un calendario delle scadenze per mandato, con promemoria per e-mail. Il calendario è uno strumento di supporto; fanno stato le scadenze delle autorità. Tutte le e-mail ai clienti nascono come bozza, e nulla parte senza approvazione.",
-  "en": "With the Meyssens “Practice” package, a fiduciary firm can request documents and keep a deadline calendar per mandate, with e-mail reminders. The calendar is an aid only; the authorities' deadlines are authoritative. All e-mails to clients are created as drafts, and nothing goes out without approval."
+  "de_quelle": "Ein Treuhandbüro kann mit dem Paket «Unterlagen einfordern» von Meyssens Unterlagen einfordern, mit Erinnerungen per Mail; das Paket «Kanzlei» mit Fristen pro Mandat im Kalender ist bald verfügbar. Der Kalender ist ein Hilfsmittel; massgebend sind die Fristen der Behörden. Alle Mails an Mandanten entstehen als Entwurf, und nichts geht ohne Freigabe hinaus.",
+  "fr": "Avec le forfait « Demande de documents » de Meyssens, une fiduciaire peut réclamer des documents, avec des rappels par e-mail ; le forfait « Cabinet » avec un calendrier des délais par mandat sera bientôt disponible. Le calendrier est un outil d'aide ; les délais des autorités font foi. Tous les e-mails aux clients sont créés comme brouillons, et rien ne part sans validation.",
+  "it": "Con il pacchetto «Richiesta di documenti» di Meyssens una fiduciaria può richiedere documenti, con promemoria per e-mail; il pacchetto «Studio» con un calendario delle scadenze per mandato sarà presto disponibile. Il calendario è uno strumento di supporto; fanno stato le scadenze delle autorità. Tutte le e-mail ai clienti nascono come bozza, e nulla parte senza approvazione.",
+  "en": "With the Meyssens “Document requests” package, a fiduciary firm can request documents, with e-mail reminders; the “Practice” package with a deadline calendar per mandate will be available soon. The calendar is an aid only; the authorities' deadlines are authoritative. All e-mails to clients are created as drafts, and nothing goes out without approval."
  },
  "preis_text": {
   "de_quelle": "Passendes Paket «Unterlagen einfordern», damit Dossiers vor dem Termin vollständig sind: Fehlendes pro Mandant erkennen, freundlich anfordern und nachfassen, jede Nachricht als Entwurf zur Freigabe. Ab %(monat)s pro Monat, monatlich kündbar.",
@@ -468,7 +468,7 @@
    },
    "antwort": {
     "fr": "Les délais sont pré-remplis par mandat : TVA 60 jours après la fin de la période, y compris les acomptes en cas de décompte annuel (art. 71 et 86a LTVA) ; décompte AVS annuel au 30 janvier (art. 36, al. 2 et 3, RAVS) ; AG dans les 6 mois après la clôture de l'exercice, avec convocation (art. 699, al. 2, CO pour la SA, art. 805, al. 2, CO pour la Sàrl) ; délai ordinaire cantonal de la déclaration d'impôt lorsqu'il est attesté officiellement, sinon « à saisir par vos soins » ; jours fériés de tous les cantons. Vous pouvez modifier chaque délai, et chacun indique sa source. Outil d'aide ; les délais des autorités font foi.",
-    "it": "Le scadenze sono precompilate per mandato: IVA 60 giorni dopo la fine del periodo, anche gli acconti in caso di rendiconto annuale (art. 71 e 86a LIVA); conteggio AVS annuale entro il 30 gennaio (art. 36 cpv. 2 e 3 OAVS); AG entro 6 mesi dalla chiusura dell'esercizio, con convocazione (art. 699 cpv. 2 CO per la SA, art. 805 cpv. 2 CO per la Sagl); termine ordinario cantonale della dichiarazione d'imposta se documentato ufficialmente, altrimenti «da inserire»; giorni festivi di tutti i cantoni. Ogni scadenza è modificabile e indica la sua fonte. Strumento di supporto; fanno stato le scadenze delle autorità.",
+    "it": "Le scadenze sono precompilate per mandato: IVA 60 giorni dopo la fine del periodo, anche gli acconti in caso di rendiconto annuale (art. 71 e 86a LIVA); conteggio AVS annuale entro il 30 gennaio (art. 36 cpv. 2 e 3 OAVS); assemblea generale entro 6 mesi dalla chiusura dell'esercizio, con convocazione (art. 699 cpv. 2 CO per la SA, art. 805 cpv. 2 CO per la Sagl); termine ordinario cantonale della dichiarazione d'imposta se documentato ufficialmente, altrimenti «da inserire»; giorni festivi di tutti i cantoni. Ogni scadenza è modificabile e indica la sua fonte. Strumento di supporto; fanno stato le scadenze delle autorità.",
     "en": "Deadlines are pre-filled per mandate: VAT 60 days after the end of the period, including instalments for annual returns (Art. 71 and 86a VAT Act); the annual AHV return by 30 January (Art. 36 para. 2 and 3 AHVV); the AGM within 6 months of the financial year end, with notice (Art. 699 para. 2 CO for the AG, Art. 805 para. 2 CO for the GmbH); the cantonal standard deadline for the tax return where officially documented, otherwise “please enter”; and public holidays of all cantons. You can override any deadline, and each shows its source. An aid only; the authorities' deadlines are authoritative."
    }
   },
@@ -482,7 +482,7 @@
    "antwort": {
     "fr": "Toutes les fiduciaires ne sont pas soumises à la LBA. Le complément vérifie simplement si une affaire relève de l'art. 2, al. 3bis ou 3ter, LBA, et affiche une liste des documents ; pour les formulaires, il renvoie à votre OAR. Sont concernés, à titre professionnel : opérations immobilières, constitution ou gestion de sociétés non opérationnelles comme des sociétés de domicile, constitutions avec siège à l'étranger et domicile fourni à des sociétés pendant plus de six mois. La comptabilité courante, les impôts et les salaires des PME ne le sont pas. Vous décidez avec votre OAR ; nous ne fournissons pas de conseil juridique.",
     "it": "Non tutti gli studi fiduciari sono assoggettati alla LRD. Il complemento verifica semplicemente se un'operazione rientra nell'art. 2 cpv. 3bis o 3ter LRD e mostra un elenco dei documenti; per i moduli rinvia al suo OAD. Sono interessati, a titolo professionale: operazioni immobiliari, costituzione o gestione di società non operative come le società di sede, costituzioni con sede all'estero e domicilio offerto a società per più di sei mesi. Contabilità ordinaria, imposte e salari delle PMI no. Decide Lei con il suo OAD; non forniamo consulenza legale.",
-    "en": "Not all fiduciary firms are subject to AMLA. The add-on simply checks whether a transaction falls under Art. 2 para. 3bis or 3ter AMLA and shows a document list; for forms it refers you to your SRO. Covered, on a professional basis: real estate transactions, setting up or managing non-operational companies such as holding companies, formations with a registered office abroad, and providing a domicile for companies for more than six months. Ordinary bookkeeping, tax and payroll for SMEs are not. You decide with your SRO; we do not provide legal advice."
+    "en": "Not all fiduciary firms are subject to AMLA. The add-on simply checks whether a transaction falls under Art. 2 para. 3bis or 3ter AMLA and shows a document list; for forms it refers you to your SRO. Covered, on a professional basis: real estate transactions, setting up or managing non-operational companies such as domiciliary companies, formations with a registered office abroad, and providing a domicile for companies for more than six months. Ordinary bookkeeping, tax and payroll for SMEs are not. You decide with your SRO; we do not provide legal advice."
    }
   }
  ],
@@ -595,7 +595,7 @@
      {
       "de": "Die Liste pro Mandat entsteht aus Ihren Leistungen: Buchhaltung, Abschluss, Steuern, MWST, Lohn, GV",
       "fr": "La liste par mandat découle de vos prestations : comptabilité, bouclement, impôts, TVA, salaires, AG",
-      "it": "L'elenco per mandato nasce dalle sue prestazioni: contabilità, chiusura, imposte, IVA, salari, AG",
+      "it": "L'elenco per mandato nasce dalle sue prestazioni: contabilità, chiusura, imposte, IVA, salari, assemblea generale",
       "en": "The list per mandate follows from your services: bookkeeping, year-end, tax, VAT, payroll, AGM"
      },
      {
@@ -820,7 +820,7 @@
         "de": "Bitte selbst eintragen",
         "fr": "À saisir par vos soins",
         "it": "Da inserire",
-        "en": "Please enter"
+        "en": "Please enter it yourself"
        }
       }
      ],
@@ -842,8 +842,8 @@
     },
     "nutzen": {
      "de": "Was ansteht, kommt rechtzeitig per Mail und in Ihren Kalender.",
-     "fr": "Ce qui approche arrive par e-mail et dans votre agenda.",
-     "it": "Ciò che si avvicina arriva per e-mail e nel suo calendario.",
+     "fr": "Ce qui approche arrive à temps par e-mail et dans votre agenda.",
+     "it": "Ciò che si avvicina arriva per tempo per e-mail e nel suo calendario.",
      "en": "Whatever is coming up reaches you by e-mail and in your calendar."
     },
     "hinweis": {
@@ -874,7 +874,7 @@
      {
       "de": "Jederzeit abbestellbar",
       "fr": "Désabonnement possible à tout moment",
-      "it": "Disdicibile in qualsiasi momento",
+      "it": "Disattivabile in qualsiasi momento",
       "en": "Unsubscribe at any time"
      }
     ],
@@ -958,7 +958,7 @@
      "de": "Nicht alle Treuhandbüros sind dem GwG unterstellt. Seit 1. Oktober 2026 gelten neue GwG-Pflichten für Büros, die berufsmässig bei Grundstückgeschäften mitwirken, nicht operative Gesellschaften wie Sitzgesellschaften gründen oder verwalten, Gesellschaften mit Sitz im Ausland gründen oder länger als sechs Monate ein Domizil für Gesellschaften anbieten (Art. 2 Abs. 3bis und 3ter GwG). Normale Buchhaltung, Steuern und Löhne für KMU sind nicht erfasst. Ob ein Geschäft erfasst ist, entscheiden Sie mit Ihrer SRO. Keine Rechtsberatung.",
      "fr": "Toutes les fiduciaires ne sont pas soumises à la LBA. Depuis le 1er octobre 2026, de nouvelles obligations LBA s'appliquent aux fiduciaires qui, à titre professionnel, participent à des opérations immobilières, constituent ou gèrent des sociétés non opérationnelles comme des sociétés de domicile, constituent des sociétés avec siège à l'étranger ou fournissent un domicile à des sociétés pendant plus de six mois (art. 2, al. 3bis et 3ter, LBA). La comptabilité courante, les impôts et les salaires des PME ne sont pas concernés. C'est vous qui décidez avec votre OAR si une affaire est concernée. Pas de conseil juridique.",
      "it": "Non tutti gli studi fiduciari sono assoggettati alla LRD. Dal 1° ottobre 2026 valgono nuovi obblighi LRD per gli studi che, a titolo professionale, partecipano a operazioni immobiliari, costituiscono o gestiscono società non operative come le società di sede, costituiscono società con sede all'estero o offrono un domicilio a società per più di sei mesi (art. 2 cpv. 3bis e 3ter LRD). La contabilità ordinaria, le imposte e i salari delle PMI non sono interessati. Se un'operazione è interessata lo decide Lei con il suo OAD. Nessuna consulenza legale.",
-     "en": "Not all fiduciary firms are subject to AMLA. Since 1 October 2026, new AMLA obligations apply to firms that, on a professional basis, take part in real estate transactions, set up or manage non-operational companies such as holding companies, set up companies with a registered office abroad or provide a domicile for companies for more than six months (Art. 2 para. 3bis and 3ter AMLA). Ordinary bookkeeping, tax and payroll for SMEs are not covered. You decide with your SRO whether a transaction is covered. No legal advice."
+     "en": "Not all fiduciary firms are subject to AMLA. Since 1 October 2026, new AMLA obligations apply to firms that, on a professional basis, take part in real estate transactions, set up or manage non-operational companies such as domiciliary companies, set up companies with a registered office abroad or provide a domicile for companies for more than six months (Art. 2 para. 3bis and 3ter AMLA). Ordinary bookkeeping, tax and payroll for SMEs are not covered. You decide with your SRO whether a transaction is covered. No legal advice."
     },
     "schritte": [
      {
@@ -1085,19 +1085,19 @@
     "titel": {
      "de": "Kanzlei Plus",
      "fr": "Kanzlei Plus",
-     "it": "Kanzlei Plus",
-     "en": "Kanzlei Plus"
+     "it": "Studio Plus",
+     "en": "Practice Plus"
     },
     "nutzen": {
      "de": "Zusatz zur Kanzlei: Meldungen neuer Mitarbeitender, Einsprachefristen und die Revisionsstelle Ihrer Mandanten mit Frist im Blick.",
-     "fr": "Complément à Kanzlei : annonces de nouveaux collaborateurs, délais de réclamation et organe de révision de vos mandants, avec leurs délais.",
+     "fr": "Complément à Kanzlei : annonces de nouveaux collaborateurs, délais de réclamation et organe de révision de vos clients, avec leurs délais.",
      "it": "Complemento a Kanzlei: notifiche di nuovi collaboratori, termini di reclamo e ufficio di revisione dei Suoi mandanti, con le scadenze.",
      "en": "Add-on to Kanzlei: reports of new employees, objection deadlines and your clients' auditors, with their deadlines in view."
     },
     "schritte": [
      {
       "de": "Meldung neuer Mitarbeitender mit Frist: Ihr Mandant meldet per Link, ohne KI",
-      "fr": "Annonce de nouveaux collaborateurs avec délai : votre mandant annonce par lien, sans IA",
+      "fr": "Annonce de nouveaux collaborateurs avec délai : votre client annonce par lien, sans IA",
       "it": "Notifica di nuovi collaboratori con scadenza: il Suo mandante notifica tramite link, senza IA",
       "en": "Reporting new employees with a deadline: your client reports by link, without AI"
      },
@@ -1130,8 +1130,8 @@
      "titel": {
       "de": "Kanzlei Plus · Beispiel Treuhand AG",
       "fr": "Kanzlei Plus · Beispiel Treuhand AG",
-      "it": "Kanzlei Plus · Beispiel Treuhand AG",
-      "en": "Kanzlei Plus · Beispiel Treuhand AG"
+      "it": "Studio Plus · Beispiel Treuhand AG",
+      "en": "Practice Plus · Beispiel Treuhand AG"
      },
      "zeilen": [
       {

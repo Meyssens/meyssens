@@ -1,0 +1,154 @@
+/* Seitenbezogene Stile Gruppe a1: /unternehmen/ und /preise/ im Pferd-Stil (Auftrag Lionel 30.12.2026).
+   Ergänzt assets/seiten-pferd.css (gehört zus) und ändert dort nichts. Alle Regeln unter body.a1-seite.
+   Ruhig: links ausgerichtet, weiss, schwarze Linien, Blau nur Hauptaktion; keine Schatten, kein Schweben, keine Verläufe. */
+
+/* ---------- Kurzblock pf-drei direkt unter dem Seitenkopf ---------- */
+body.a1-seite .a1-drei{padding-top:0}
+body.a1-seite .a1-knoepfe{margin-top:6px;margin-bottom:16px}
+body.a1-seite .pf-drei .pf-k{min-height:48px;padding:11px 20px;font-size:15px}
+
+/* ---------- Produktansicht: ein Entwurf mit «Freigeben» (Nachtrag zus 30.12.: keine Ansichten des neuen Kontos) ---------- */
+body.a1-seite .a1-ansicht-abschnitt > h2{max-width:22ch}
+body.a1-seite .a1-mail-kopf{margin:0 0 12px;font-size:14px;line-height:1.6;color:var(--pf-text);overflow-wrap:anywhere}
+body.a1-seite .a1-mail-kopf span{display:inline-block;min-width:4.6em;color:var(--pf-leise)}
+body.a1-seite .pf-entwurf p{margin:0 0 .8em}
+body.a1-seite .pf-entwurf p:last-child{margin-bottom:0}
+body.a1-seite .a1-aktionen{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 0}
+body.a1-seite .a1-aktionen .pf-k-klein{cursor:default}
+
+/* ---------- Bestehende Abschnitte ruhig machen ---------- */
+body.a1-seite .page-hero .chip{display:none}
+body.a1-seite .kopf-mitte{text-align:left;max-width:var(--pf-breite);margin-left:auto;margin-right:auto}
+body.a1-seite .kopf-mitte .s-label{justify-content:flex-start}
+body.a1-seite .kopf-mitte .s-lead{margin:0;max-width:60ch}
+body.a1-seite .kopf-mitte h2{max-width:22ch}
+body.a1-seite :is(.feat,.apps-kacheln li,.pz-gemeinde,.bx-karte,.bx-chip){box-shadow:none!important;transform:none!important}
+body.a1-seite :is(.feat,.feat:hover){background:#fff;border:1px solid var(--pf-linie)}
+body.a1-seite .feat:hover{border-color:var(--pf-ink)}
+body.a1-seite .status-chip{background:var(--pf-flaeche);border-color:var(--pf-linie);color:var(--pf-text)}
+body.a1-seite .u-streifen{border-left:1.5px solid var(--pf-ink);border-color:var(--pf-linie);border-left-color:var(--pf-ink)}
+body.a1-seite .u-streifen a,body.a1-seite .u-mehr .auto-gruppe li a{color:var(--pf-ink);text-decoration:underline;text-underline-offset:3px}
+body.a1-seite .branch-list a:hover{background:#f2f4f7}
+body.a1-seite .bx-chip svg,body.a1-seite .bx-branche{color:var(--pf-ink)}
+body.a1-seite .bx-chip.ist-aktiv{background:var(--pf-ink);border-color:var(--pf-ink);color:#fff}
+body.a1-seite .bx-chip.ist-aktiv svg{color:#fff}
+body.a1-seite :is(.bx-pille,.bx-ic){background:var(--pf-flaeche);color:var(--pf-ink)}
+body.a1-seite .bx-mehr{border-color:#9aa1ab;color:var(--pf-ink)}
+body.a1-seite .bx-fluss li:not(:last-child)::after{background:var(--pf-linie)}
+
+/* Apps (nur /unternehmen/): Blau aus Nummern, Linie und Symbolen nehmen */
+body.a1-seite .apps-marke{background:#fff;color:var(--pf-ink);border:1.5px solid var(--pf-ink);box-shadow:0 0 0 6px #fff}
+body.a1-seite .apps-zeit li:not(:last-child)::before{background:var(--pf-linie)}
+body.a1-seite .apps-ic{color:var(--pf-ink)}
+body.a1-seite .apps-kacheln li{background:#fff;border-color:var(--pf-linie)}
+body.a1-seite .apps-kacheln li:hover{border-color:var(--pf-ink)}
+
+/* ---------- /preise/: Paketkarten wie pf-preis, Empfehlung nur schwarzer Rahmen ---------- */
+body.a1-preise .pz-baustein.pf-preis{border-radius:20px;border:1px solid var(--pf-linie)}
+body.a1-preise .pz-baustein.pf-preis.pf-empfohlen{border:2px solid var(--pf-ink)}
+body.a1-preise .pz-baustein h3 a:hover{color:var(--pf-ink);text-decoration:underline}
+body.a1-preise .pz-bald{background:var(--pf-flaeche);border-style:dashed}
+body.a1-preise .pz-stufen td{font-variant-numeric:tabular-nums}
+body.a1-preise .pz-bedingungen{background:var(--pf-flaeche)}
+body.a1-preise .pz-ab{background:var(--pf-flaeche);color:var(--pf-ink)}
+body.a1-preise .pz-ab b{color:var(--pf-ink)}
+body.a1-preise .pz-gemeinde{border-color:var(--pf-linie)}
+body.a1-preise .lz-spur{background:var(--pf-linie)}
+body.a1-preise .lz-spur i{background:var(--pf-ink)}
+body.a1-preise .lz-nr{color:var(--pf-leise)}
+body.a1-preise .lz-schritt .lz-ic,body.a1-preise .lz-schritt:not(.an) .lz-ic{background:#fff;color:var(--pf-ink);border:1.5px solid var(--pf-ink);box-shadow:none}
+
+@media (prefers-reduced-motion:reduce){body.a1-seite *{transition:none!important;animation:none!important}}
+
+/* ---------- Endtexte 30.12.2026: Textlink, Kennzeichnung «nach Mass», Pakete, Tabelle, Bedingungen ---------- */
+body.a1-seite .a1-textlink{display:inline-flex;align-items:center;min-height:48px;color:var(--pf-ink);font:600 16px/1.2 var(--pf-schrift);text-decoration:underline;text-underline-offset:4px}
+body.a1-seite p.a1-textlink{display:block;margin:12px 0 0}
+body.a1-seite .held-knoepfe{align-items:center;gap:10px 22px}
+body.a1-seite .a1-mass{margin:0 0 6px;font:600 12px/1.3 var(--pf-schrift);letter-spacing:.06em;text-transform:uppercase;color:var(--pf-leise)}
+body.a1-seite .a1-text{padding-top:clamp(2rem,4vw,3.5rem);padding-bottom:0}
+body.a1-seite .a1-text + .a1-text{padding-bottom:clamp(2.5rem,5vw,4rem)}
+body.a1-preise #bausteine > *{max-width:var(--pf-breite);margin-left:auto;margin-right:auto}
+body.a1-preise .a1-pakete{margin-bottom:clamp(2rem,4vw,3rem)}
+body.a1-preise .a1-pakete .pf-preis p:last-child{margin:0}
+body.a1-preise .a1-unter{font:700 1.35rem/1.2 var(--pf-display);color:var(--pf-ink);margin-top:0;margin-bottom:8px}
+body.a1-preise .a1-tabelle td:nth-child(2){color:var(--pf-leise);padding-right:16px}
+body.a1-preise .a1-tabelle td:last-child{white-space:nowrap}
+body.a1-preise .a1-bedingungen{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:1.5px solid var(--pf-ink);margin-top:clamp(2rem,4vw,3rem)}
+body.a1-preise .a1-bedingungen > div{padding:20px 24px 4px 0;min-width:0}
+body.a1-preise .a1-bedingungen > div + div{padding-left:24px;border-left:1px solid var(--pf-linie)}
+body.a1-preise .a1-bedingungen h3{font:700 1.15rem/1.2 var(--pf-display);margin:0 0 8px}
+body.a1-preise .a1-bedingungen p{margin:0}
+body.a1-preise .a1-details summary{min-height:48px;display:flex;align-items:center;font-weight:600;color:var(--pf-ink);cursor:pointer}
+body.a1-preise .a1-details .pz-bausteine{margin-bottom:1.25rem}
+@media (max-width:760px){
+  body.a1-preise .a1-bedingungen{grid-template-columns:1fr}
+  body.a1-preise .a1-bedingungen > div + div{padding-left:0;border-left:0;border-top:1px solid var(--pf-linie)}
+  body.a1-preise .a1-tabelle thead{display:none}
+  body.a1-preise .a1-tabelle tr{display:grid;grid-template-columns:minmax(0,1fr) auto;padding:10px 0;border-bottom:1px solid var(--pf-linie)}
+  body.a1-preise .a1-tabelle :is(th,td){border:0;padding:2px 0}
+  body.a1-preise .a1-tabelle td:nth-child(2){grid-column:1/-1;grid-row:2;font-size:14px}
+}
+
+/* ---------- /unternehmen/ neu (B3, Vorgabe Lionel 30.12.2026) und /ablaeufe-nach-mass/ ----------
+   Reihenfolge: Kopf, «Im Konto», sechs Bausteine, So läuft es ab, Software, Abläufe nach Mass (Link), Gespräch.
+   Keine Silbentrennung, keine Schatten, Blau nur Hauptaktion. */
+body:is(.u-seite,.u-mass) :is(h1,h2,h3,p,li,a,small,b,span){-webkit-hyphens:manual;hyphens:manual}
+body:is(.u-seite,.u-mass) .u-kopf nav.brotkrumen{margin:0 0 1rem}
+body:is(.u-seite,.u-mass) .u-kopf .brotkrumen ol{justify-content:flex-start}
+body:is(.u-seite,.u-mass) .u-kopf .brotkrumen a{color:var(--pf-leise)}
+body:is(.u-seite,.u-mass) .u-kopf .pf-lead{max-width:30ch}
+
+/* Ansicht «Im Konto»: links die Liste, rechts der geöffnete Entwurf; am Handy untereinander */
+body.u-seite .u-konto-abschnitt > h2{margin-bottom:.6em}
+body.u-seite .u-konto{max-width:1040px}
+body.u-seite .u-konto-raster{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(16px,2.4vw,28px);align-items:start}
+body.u-seite .u-konto-liste .pf-zeile{padding:12px 10px;border-radius:10px;border-bottom:1px solid var(--pf-linie)}
+body.u-seite .u-konto-liste .pf-zeile.u-aktiv{background:var(--pf-flaeche);border-bottom-color:transparent}
+body.u-seite .u-konto-liste .pf-zeile b{font-size:15px;line-height:1.3}
+body.u-seite .u-konto-entwurf .a1-mail-kopf span:first-child{min-width:0;color:var(--pf-ink);font-weight:600}
+body.u-seite .u-konto + .pf-bild-text{max-width:60ch}
+@media (max-width:760px){
+  body.u-seite .u-konto-raster{grid-template-columns:1fr}
+  body.u-seite .u-konto-liste .pf-zeile{padding:10px 8px}
+}
+
+/* Sechs Bausteine: je ein Satz und Preis, Linie oben statt Karte */
+body.u-seite .u-bausteine{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(20px,3vw,40px)}
+body.u-seite .u-baustein{border-top:1.5px solid var(--pf-ink);padding:18px 0 22px;min-width:0}
+body.u-seite .u-baustein h3{font:700 1.3rem/1.15 var(--pf-display);letter-spacing:-.02em;margin:0 0 8px}
+body.u-seite .u-baustein h3 a{color:var(--pf-ink);text-decoration:none;display:inline-flex;align-items:center;min-height:48px;margin:-10px 0 -6px}
+body.u-seite .u-baustein h3 a:hover{text-decoration:underline;text-underline-offset:4px}
+body.u-seite .u-baustein p{margin:0 0 10px}
+body.u-seite .u-preis{font-variant-numeric:tabular-nums;color:var(--pf-ink)}
+body.u-seite .u-preis b{font-weight:600}
+body.u-seite .u-preis small{color:var(--pf-leise);font-size:14px}
+body.u-seite .u-paketpreis{margin:clamp(1rem,2vw,1.5rem) 0 0;max-width:70ch;padding-top:18px;border-top:1px solid var(--pf-linie)}
+body.u-seite .u-paketpreis b{color:var(--pf-ink);font-weight:600}
+@media (max-width:1000px){body.u-seite .u-bausteine{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){
+  body.u-seite .u-bausteine{grid-template-columns:1fr}
+  body.u-seite .u-baustein{padding:14px 0 16px}
+}
+
+/* So läuft es ab: vier kurze Schritte */
+body.u-seite .u-schritte{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,2.4vw,32px)}
+body.u-seite .u-schritte li{display:flex;flex-direction:column;gap:12px;min-width:0}
+body.u-seite .u-nr{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:99px;border:1.5px solid var(--pf-ink);font:700 15px/1 var(--pf-display);color:var(--pf-ink);background:#fff}
+body.u-seite .u-schritte h3{font:700 1.2rem/1.2 var(--pf-display);margin:0 0 6px}
+body.u-seite .u-schritte p{margin:0}
+@media (max-width:900px){body.u-seite .u-schritte{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){
+  body.u-seite .u-schritte{grid-template-columns:1fr;gap:18px}
+  body.u-seite .u-schritte li{flex-direction:row;align-items:flex-start;gap:14px}
+  body.u-seite .u-nr{flex:none}
+}
+
+/* Textabschnitte, Link «Abläufe nach Mass», Gespräch */
+body.u-seite .u-text{padding-top:clamp(2.5rem,5vw,4.5rem);padding-bottom:0}
+body.u-seite .u-text > .pf-sub{margin-bottom:0}
+body.u-seite .u-mass-link > span{display:block;width:0;height:0;overflow:hidden}
+body.u-seite .u-gespraech{padding-top:clamp(2.5rem,5vw,4.5rem)}
+body.u-seite .u-gespraech .pf-sub{margin-bottom:0}
+
+/* /ablaeufe-nach-mass/: ruhige Überschriften ohne kleine Zeilen darüber */
+body.u-mass .s-label{display:none}
