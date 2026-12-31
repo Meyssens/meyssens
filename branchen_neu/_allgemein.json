@@ -43,9 +43,9 @@
  },
  "b.langtext.hinweis": {
   "de": "Ausführlich erklärt, inhaltlich geprüft am %(datum)s. Die Quellen stehen weiter unten.",
-  "fr": "Explications détaillées, contenu vérifié le %(datum)s. Sources plus bas.",
-  "it": "Spiegazione dettagliata, contenuto verificato il %(datum)s. Fonti più in basso.",
-  "en": "Explained in detail, content checked on %(datum)s. Sources further down."
+  "fr": "Explications détaillées, contenu vérifié le %(datum)s. Sources plus bas. Ce texte n'existe qu'en allemand.",
+  "it": "Spiegazione dettagliata, contenuto verificato il %(datum)s. Fonti più in basso. Questo testo esiste solo in tedesco.",
+  "en": "Explained in detail, content checked on %(datum)s. Sources further down. This text is only available in German."
  },
  "b.preiszeile": {
   "de": "ab <strong>%(monat)s</strong> pro Monat",
