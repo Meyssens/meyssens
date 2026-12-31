@@ -20,7 +20,7 @@ FRISTEN_HINWEIS = "Fristen werden überwacht, die rechtliche Prüfung bleibt bei
 
 def anbindung():
     # Anbindung an andere Software: Kennzeichnung aus startbereitschaft.json (Eintrag «programmanbindung»), kein Preis im Katalog
-    return "Ihre Software behalten Sie: Kunden, offene Offerten und Rechnungen übernehmen Sie als CSV-Datei. Direkte Anbindungen an andere Programme sind in Vorbereitung; fragen Sie per Mail nach Ihrem Programm."  # D6 (30.12.2026): keine fertige Anbindung behaupten
+    return "Anbindung an andere Software: %s; noch nicht im Konfigurator, Anfrage per Mail." % KT.start("programmanbindung")["marke"]
 
 
 def abrechnung():
@@ -37,8 +37,8 @@ def preis_faq(bid):
     # Antwort auf «Was kostet …?»: Staffeln, Abrechnung, Bündelrabatt, Einrichtung durch uns, alles aus dem Katalog
     staffeln = "; ".join("%s %s" % (KT.chf(r), t) for _, t, r in KT.staffeln(bid))
     bald = "Das Paket ist bald verfügbar. " if KT.bald(bid) else ""
-    return ("%sMonatspreis nach Grösse: %s. %s %s Mit mehreren Paketen: %s, Termin nach Absprache. %s%s"
-            % (bald, staffeln, abrechnung(), KT.einrichtung_satz(), KT.einrichtung_unternehmen_satz(), (KT.buendel_text() + " ") if KT.buendel_text() else "", MWST))
+    return ("%sMonatspreis nach Grösse: %s. %s Keine Einrichtungsgebühr; auf Wunsch richten wir die Pakete ein, einmalig %s, Termin nach Absprache. %s%s"
+            % (bald, staffeln, abrechnung(), KT.einrichtung_unternehmen_satz(), (KT.buendel_text() + " ") if KT.buendel_text() else "", MWST))
 
 
 START_WEG = [
@@ -58,7 +58,7 @@ PAKETE = [
         "lead": "Erinnerung, Mahnung und Zahlungsabgleich in einem Ablauf. Was Ihren Betrieb verlässt, geben Sie frei.",
         "kurzantwort": "Das Paket Mahnwesen bereitet Erinnerungen und Mahnungen mit PDF und QR-Zahlteil als Entwurf vor und ordnet Zahlungen "
                        "aus dem E-Banking zu, sodass bezahlte Rechnungen aus dem Mahnlauf fallen; Sie geben jede Nachricht frei. Er kostet %s, "
-                       "monatlich kündbar." % preis_satz("mahnwesen"),
+                       "monatlich kündbar und ohne Einrichtungsgebühr." % preis_satz("mahnwesen"),
         "schritte": [
             {"symbol": "qr", "titel": "Rechnung", "zeile": "2027-018 · CHF 2 400.00", "text": "Offene Rechnungen aus Ihrer Software, als Liste übernommen."},
             {"symbol": "eingang", "titel": "Erinnerung", "zeile": "Fällig seit 10 Tagen", "text": "Freundliche Erinnerung als Entwurf, sobald die Frist abläuft."},
@@ -82,7 +82,7 @@ PAKETE = [
             # Frage zur Fristenwache gestrichen (E-84: kein Katalogangebot, kein «kommt bald»)
             {"frage": "Werden Mahnungen ohne mich verschickt?", "antwort": "Nein. Erinnerungen und Mahnungen entstehen als Entwurf, und Sie geben jede frei. In den Büro-Paketen geben immer Sie frei."},
             {"frage": "Funktioniert das mit meiner Buchhaltungssoftware?", "antwort": "Das Paket arbeitet mit einer Kundenliste als CSV-Datei und mit Zahlungsdateien aus dem E-Banking (camt). " + anbindung()},
-            {"frage": "Was ist anders als der Mahnlauf meiner Buchhaltung?", "antwort": "Viele Buchhaltungsprogramme mahnen nach festen Regeln und Vorlagen. Bei uns gilt persönliches Nachfassen statt nur Automatik: Jede Erinnerung und Mahnung liegt als Entwurf vor, Sie passen sie bei Bedarf an den Kunden und den Auftrag an und geben sie frei. Bezahlte Rechnungen fallen von selbst aus dem Mahnlauf. Besonders passt das für Bau, Elektro, Schreinerei und Gartenbau."},
+            {"frage": "Was ist anders als der Mahnlauf meiner Buchhaltung?", "antwort": "Viele Buchhaltungsprogramme mahnen nach festen Regeln und Vorlagen. Bei uns gilt persönliches Nachfassen statt nur Automatik: Jede Erinnerung und Mahnung liegt als Entwurf vor, Sie passen sie bei Bedarf an den Kunden und den Auftrag an und geben sie frei. Bezahlte Rechnungen fallen von selbst aus dem Mahnlauf. Besonders gefragt ist das in Bau, Elektro, Schreinerei und Gartenbau."},
             {"frage": "Wie hoch ist der Verzugszins?", "antwort": "Fünf Prozent pro Jahr nach Art. 104 OR, ausser vertraglich ist mehr vereinbart. Ob und ab welcher Stufe er erscheint, legen Sie fest."},
         ],
         "kommt": "QR-Rechnungen neu erstellen mit Referenz für den Abgleich, Stufen «Mahnung» und «letzte Mahnung», automatischer Versand auf Wunsch (nicht in den Büro-Paketen).",
@@ -98,13 +98,13 @@ PAKETE = [
         "lead": "Aus Ihren Textvorlagen entsteht zu jeder Anfrage ein Antwortentwurf mit Name, Datum und Anliegen; Sie ergänzen und geben frei. Offene Anfragen werden nachgefasst.",
         "kurzantwort": "Das Paket Anfragen sammelt Anfragen aus Ihrem Postfach, bereitet aus Ihren Vorlagen einen Antwortentwurf "
                        "mit Platzhaltern wie Name, Datum und Anliegen vor und fasst offene Anfragen nach. Antworten "
-                       "und Nachfassen entstehen als Entwurf, Sie geben frei. Das Paket kostet %s, monatlich kündbar."
+                       "und Nachfassen entstehen als Entwurf, Sie geben frei. Das Paket kostet %s, monatlich kündbar und ohne Einrichtungsgebühr."
                        % preis_satz("anfragen"),
         "schritte": [
             {"symbol": "eingang", "titel": "Anfrage", "zeile": "Postfach, 14:02", "text": "Anfragen aus Ihrem Postfach landen an einem Ort."},
             {"symbol": "vorschlag", "titel": "Antwort", "zeile": "Entwurf bereit, 14:04", "text": "Antwortentwurf aus Ihrer Vorlage, Name und Anliegen eingesetzt, bereit zur Freigabe."},
             {"symbol": "gespraech", "titel": "Nachfassen", "zeile": "Nach 7 Tagen", "text": "Bleibt die Antwort aus, liegt ein Nachfass-Entwurf bereit."},
-            {"symbol": "freigabe", "titel": "Freigegeben", "zeile": "Di, 10:30", "text": "Sie geben die Antwort frei, sie geht über Ihr eigenes Postfach (Microsoft 365 folgt) hinaus."},
+            {"symbol": "freigabe", "titel": "Freigegeben", "zeile": "Di, 10:30", "text": "Sie geben die Antwort frei, sie geht über Ihr Postfach hinaus."},
         ],
         "leistungen": [
             ("Anfragen sammeln", "Anfragen aus Ihrem Postfach an einem Ort."),
@@ -121,7 +121,7 @@ PAKETE = [
             {"frage": "Was kostet das Paket Anfragen?", "antwort": preis_faq("anfragen")},
             {"frage": "Antwortet ein Programm an meiner Stelle?", "antwort": "Nein. Es bereitet die Antwort vor, Sie oder Ihr Team geben jede frei."},
             {"frage": "Welche Postfächer lassen sich anbinden?", "antwort": "Das Postfach verbinden Sie per IMAP mit App-Passwort, etwa bei Infomaniak, Hostpoint, Bluewin oder Gmail. " + anbindung()},
-            {"frage": "Für welche Branchen eignet sich das Paket besonders?", "antwort": "Für Immobilienverwaltungen, Umzugsfirmen sowie Fotografie und Eventtechnik. Die Fachsoftware führt dort Objekte, Aufträge oder Termine; das Paket ergänzt sie um Antwortentwürfe aus Vorlagen und das Nachfassen bei offenen Anfragen."},
+            {"frage": "Für welche Branchen eignet sich das Paket besonders?", "antwort": "Für Immobilienverwaltungen, Arztpraxen sowie Pflegeheime und Spitex. Die Fachsoftware führt dort Objekte, Patientendaten oder Pflegeleistungen; das Paket ergänzt sie um Antwortentwürfe aus Vorlagen und das Nachfassen bei offenen Anfragen."},
             {"frage": "Was passiert mit den Daten der Interessenten?", "antwort": "Wir bearbeiten sie in Ihrem Auftrag. Vor dem Start schliessen wir einen Vertrag zur Auftragsbearbeitung ab."},
         ],
         "kommt": "Terminbuchung durch Interessenten, Anfragen aus dem Kontaktformular Ihrer Website, Postfach über Microsoft 365, einfache Eingangsbestätigungen direkt auf Wunsch.",
@@ -138,8 +138,8 @@ PAKETE = [
         "lead": "Wer fällig ist, erhält eine kurze Erinnerung per E-Mail. Sie geben jede Nachricht frei.",
         "kurzantwort": "Das Paket Wartung und Service erkennt in Ihrer Kunden- oder Anlagenliste, wer fällig ist, zum Beispiel für Service, "
                        "Reifenwechsel, MFK-Vorbereitung, Heizungs- oder Boilerwartung, und bereitet eine kurze Erinnerung per E-Mail "
-                       "vor; jede Nachricht geben Sie frei, jede enthält einen Abmeldelink. Er kostet %s, monatlich kündbar."
-                       % preis_satz("wartung"),
+                       "vor; jede Nachricht geben Sie frei, jede enthält einen Abmeldelink. Er kostet %s, monatlich kündbar und ohne "
+                       "Einrichtungsgebühr." % preis_satz("wartung"),
         "schritte": [
             {"symbol": "daten", "titel": "Fällig", "zeile": "Boiler, fällig im März", "text": "Fällige Wartungen und Services aus Ihrer Kunden- oder Anlagenliste."},
             {"symbol": "eingang", "titel": "Erinnerung", "zeile": "Per E-Mail", "text": "Kurze Erinnerung per E-Mail, als Entwurf zur Freigabe."},
@@ -152,7 +152,7 @@ PAKETE = [
         ],
         "faq": [
             {"frage": "Was kostet das Paket Wartung und Service?", "antwort": preis_faq("wartung")},
-            {"frage": "Welche Daten brauchen Sie?", "antwort": "Eine Liste mit Kunde, Kontakt, Fahrzeug oder Anlage und wann Wartung oder Service fällig sind, zum Beispiel als CSV-Datei aus Ihrem Programm."},
+            {"frage": "Welche Daten brauchen Sie?", "antwort": "Eine Liste mit Kunde, Kontakt, Fahrzeug oder Anlage und wann Wartung oder Service fällig sind, zum Beispiel als Excel- oder CSV-Export aus Ihrem Programm."},
             {"frage": "Wird etwas ohne mich verschickt?", "antwort": "Nein. Jede Erinnerung liegt als Entwurf vor, Sie geben frei. Jede Nachricht enthält einen Abmeldelink."},
             {"frage": "Wen schreiben Sie an?", "antwort": "Kundinnen und Kunden, die bei Ihnen Service oder Wartung beziehen. Wer keine Nachrichten möchte, meldet sich über den Link ab und erhält keine Erinnerungen mehr."},
             {"frage": "Mein Programm erinnert schon. Brauche ich das?", "antwort": "Wenn Ihr Programm Erinnerungen bereits gut versendet, eher nicht. Das Paket lohnt sich, wenn Sie heute mit Excel, einem Rechnungsprogramm oder von Hand erinnern."},
@@ -170,8 +170,8 @@ PAKETE = [
         "h1": "Unterlagen einfordern: vollständig vor dem Termin",
         "lead": "Sie fordern Unterlagen freundlich an und sehen, was eingetroffen ist. Erinnerungen entstehen als Entwurf, Sie geben frei.",
         "kurzantwort": "Das Paket Unterlagen einfordern bereitet für jeden Mandanten die Anfrage nach den Unterlagen für Steuererklärung oder "
-                       "Abschluss aus Ihrer Checkliste als Entwurf vor, mit persönlichem Hochlade-Link und Erinnerungen; Sie prüfen und "
-                       "geben frei. Es kostet %s, monatlich kündbar." % preis_satz("unterlagen"),
+                       "Abschluss aus Ihrer Checkliste vor, dazu Anfragen mit persönlichem Hochlade-Link und Erinnerungen als Entwurf vor; Sie prüfen und "
+                       "geben frei. Er kostet %s, monatlich kündbar." % preis_satz("unterlagen"),
         "schritte": [
             {"symbol": "daten", "titel": "Fehlt", "zeile": "Lohnausweise, Kontoauszug", "text": "Ihre Checkliste zeigt, welche Unterlagen Sie beim Mandanten anfordern."},
             {"symbol": "eingang", "titel": "Anfrage", "zeile": "Nachricht mit Liste", "text": "Freundliche Anfrage mit der Liste, als Entwurf zur Freigabe."},
@@ -332,7 +332,7 @@ AUFTRAGSERFASSUNG = {
          "antwort": "Über die Abacus-Schnittstelle (REST): Nach der Freigabe wird der Verkaufsauftrag in Ihrer Abacus-Auftragsbearbeitung angelegt. " + AE_LIZENZ +
                    " Für andere ERP erstellen wir eine CSV-Datei."},
         {"frage": "Was kostet die automatische Auftragserfassung?",
-         "antwort": "Preis auf Anfrage, nach Aufwand für Einrichtung und Betrieb. Monatlich kündbar. "
+         "antwort": "Einrichtung ab CHF 7'500 und Betrieb ab CHF 490 pro Monat bis 20 Aufträge pro Tag, ab CHF 890 bis 40 und ab CHF 1'290 bis 60 Aufträge pro Tag; darüber Preis auf Anfrage. Monatlich kündbar. "
                    "Nicht enthalten sind die Lizenz «Abacus API» mit ihren laufenden Kosten und der Aufwand Ihres Abacus-Vertriebspartners; die Lizenzkosten nennt Abacus, nicht wir."},
         {"frage": "Gibt es weitere Module, etwa für Reklamationen?",
          "antwort": "Geplant sind Reklamationen und Retouren (Zuordnung zum Lieferschein, Prüfung von Artikel, Menge und Frist, Gutschrift als Entwurf zur Freigabe) "
@@ -390,7 +390,7 @@ AE_ARTIKEL = [
             {"frage": "Müssen unsere Kunden anders bestellen als heute?", "antwort": "Nein. Ihre Kunden bestellen weiter wie bisher per E-Mail oder PDF; einen EDI-Anschluss brauchen sie dafür nicht."},
             {"frage": "Kann ein Auftrag ohne unsere Kontrolle ins ERP gelangen?", "antwort": "Nein. Ohne Freigabe durch Ihr Team wird nichts übergeben, und jede Bestellung erhält eine eindeutige Referenz, damit sie nicht zweimal im ERP landet."},
             {"frage": "Funktioniert das auch, wenn wir nicht mit Abacus arbeiten?", "antwort": "Ja. Für andere ERP, die CSV einlesen, erstellen wir nach der Freigabe eine CSV-Datei."},
-            {"frage": "Wie zuverlässig werden unsere Bestellungen gelesen?", "antwort": "Eine Erkennungsquote versprechen wir vorab nicht. Bei der Einrichtung messen wir es gemeinsam an 50 bis 100 Ihrer echten Bestellungen."},
+            {"frage": "Wie zuverlässig werden unsere Bestellungen gelesen?", "antwort": "Eine Erkennungsquote versprechen wir vorab nicht. Bei der Einrichtung (ab CHF 7'500) messen wir es gemeinsam an 50 bis 100 Ihrer echten Bestellungen."},
             {"frage": "Wie weit ist die Lösung heute?", "antwort": "Sie ist ein Prototyp, erprobt mit erfundenen Bestellungen. Für die Einrichtung passen wir ihn an Ihre Formate und einen Auszug Ihrer Stammdaten ein."},
         ],
         "kurztitel": "Bestellungen automatisch erfassen",
@@ -449,7 +449,7 @@ AE_ARTIKEL = [
         "slug": "abacus-auftraege-importieren", "pfad": "/auftragserfassung/abacus-auftraege-importieren/", "geprueft": "2026-12-02",
         "aktualisiert": "2026-12-05", "kurzantwort": "Aufträge importieren Sie in Abacus über dessen REST-Schnittstelle, die «Abacus API»: Jeder Verkaufsauftrag wird mit Kopf und Positionen einzeln angelegt, erst nach Freigabe durch Ihr Team. Voraussetzung ist die Lizenz «Abacus API» mit laufenden Kosten, die Sie über Ihren Abacus-Vertriebspartner kaufen; die Lizenzkosten nennt Abacus, nicht wir.",
         "faq": [
-            {"frage": "Was kostet die Anbindung an Abacus insgesamt?", "antwort": "Bei uns: Preis auf Anfrage, nach Aufwand für Einrichtung und Betrieb, monatlich kündbar. Dazu kommen die Lizenz «Abacus API» mit ihren laufenden Kosten und der Aufwand Ihres Abacus-Vertriebspartners; die Lizenzkosten nennt Abacus, nicht wir."},
+            {"frage": "Was kostet die Anbindung an Abacus insgesamt?", "antwort": "Bei uns: Einrichtung ab CHF 7'500 und Betrieb ab CHF 490 pro Monat bis 20 Aufträge pro Tag, ab CHF 890 bis 40 und ab CHF 1'290 bis 60 Aufträge pro Tag, darüber Preis auf Anfrage, monatlich kündbar. Dazu kommen die Lizenz «Abacus API» mit ihren laufenden Kosten und der Aufwand Ihres Abacus-Vertriebspartners; die Lizenzkosten nennt Abacus, nicht wir."},
             {"frage": "Läuft die Anbindung bereits bei einer Abacus-Installation?", "antwort": "Nein. Die Lösung ist heute ein Prototyp, erprobt mit erfundenen Bestellungen; die Zuordnung der Felder prüfen wir vor dem Anschluss zusammen mit Ihrem Abacus-Vertriebspartner an Ihrer Installation."},
             {"frage": "Wer richtet den Zugang zu unserem Abacus ein?", "antwort": "Ihr Abacus-Vertriebspartner aktiviert die Schnittstelle und richtet einen Service-User mit Client-ID und Client-Secret ein, mit Rechten nur für das, was die Anbindung braucht."},
             {"frage": "Kann etwas ohne unser Zutun in Abacus landen?", "antwort": "Nein. Ihr Team prüft jede Bestellung und gibt sie frei, erst dann wird sie übergeben; bei der Messung schreiben wir nichts in Ihr Abacus."},
@@ -526,7 +526,7 @@ AE_ARTIKEL = [
         "faq": [
             {"frage": "Welchen Stundensatz sollen wir einsetzen?", "antwort": "Rechnen Sie mit den Arbeitskosten pro Stunde, also Lohn mit Lohnnebenkosten und einem Anteil für Arbeitsplatz und Software."},
             {"frage": "Ab wie vielen Bestellungen lohnt sich eine Automatisierung?", "antwort": "Bei wenigen Bestellungen pro Tag reicht die Ersparnis oft nicht. Gedacht ist unsere Auftragserfassung für Grosshandel und Industrie mit rund 30 oder mehr Bestellungen pro Tag."},
-            {"frage": "Was kostet die automatische Auftragserfassung im Vergleich?", "antwort": "Preis auf Anfrage, nach Aufwand für Einrichtung und Betrieb, monatlich kündbar. Bei Abacus kommt die Lizenz «Abacus API» mit laufenden Kosten hinzu, die Sie über Ihren Vertriebspartner kaufen; die Lizenzkosten nennt Abacus, nicht wir."},
+            {"frage": "Was kostet die automatische Auftragserfassung im Vergleich?", "antwort": "Einrichtung ab CHF 7'500 und Betrieb ab CHF 490 pro Monat bis 20 Aufträge pro Tag, ab CHF 890 bis 40 und ab CHF 1'290 bis 60 Aufträge pro Tag, darüber Preis auf Anfrage, monatlich kündbar. Bei Abacus kommt die Lizenz «Abacus API» mit laufenden Kosten hinzu, die Sie über Ihren Vertriebspartner kaufen; die Lizenzkosten nennt Abacus, nicht wir."},
             {"frage": "Wie erfahren wir, wie viel Zeit mit Automatisierung noch bleibt?", "antwort": "Bei der Einrichtung messen wir mit 50 bis 100 Ihrer echten Bestellungen gemeinsam, wie viele Positionen stimmen, wie viele markiert sind und wie lange die Prüfung dauert."},
         ],
         "kurztitel": "Kosten der manuellen Erfassung",

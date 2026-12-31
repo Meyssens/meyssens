@@ -100,7 +100,7 @@
      "de": "«Ihre Wärmepumpe ist fällig. Wann passt es Ihnen?»",
      "fr": "« Votre pompe à chaleur doit être entretenue. Quand cela vous convient-il ? »",
      "it": "«La sua pompa di calore è in scadenza. Quando le va bene?»",
-     "en": "“Your heat pump is due. When would suit you?”"
+     "en": "“Your heat pump is due. When suits you?”"
     }
    },
    {
@@ -224,7 +224,7 @@
    "id": "antwort-zuordnen",
    "titel": {
     "de": "Antwort beim richtigen Kunden",
-    "fr": "La réponse attribuée au bon client",
+    "fr": "La réponse chez le bon client",
     "it": "La risposta al cliente giusto",
     "en": "Replies matched to the right customer"
    },
@@ -363,7 +363,7 @@
  ],
  "kommt": {
   "de": "Terminvorschläge in der Wartungserinnerung, Erinnerung auch per SMS oder WhatsApp, Fälligkeit aus letzter Wartung und Ihren Intervallen.",
-  "fr": "propositions de rendez-vous dans le rappel d'entretien, rappel aussi par SMS ou WhatsApp, échéance calculée d'après le dernier entretien et vos intervalles.",
+  "fr": "Propositions de rendez-vous dans le rappel d'entretien, rappel aussi par SMS ou WhatsApp, échéance calculée d'après le dernier entretien et vos intervalles.",
   "it": "Proposte di appuntamento nel promemoria di manutenzione, promemoria anche via SMS o WhatsApp, scadenza calcolata dall'ultima manutenzione e dai suoi intervalli.",
   "en": "Suggested dates in the maintenance reminder, reminders by text or WhatsApp too, due dates worked out from the last service and your intervals."
  },
@@ -386,10 +386,10 @@
   "en": "See the package in detail (in German)"
  },
  "kurzantwort": {
-  "de_quelle": "Für Sanitär- und Heizungsbetriebe passt das Paket Wartung und Service: Es erkennt in Ihrer Kundenliste, welche Wartung fällig ist, und bereitet eine kurze Erinnerung per E-Mail vor. Sie prüfen jede Nachricht und geben sie frei. Monatlich kündbar; selber einrichten: CHF 0, durch uns: einmalig CHF 490.",
-  "fr": "Pour les entreprises de sanitaire et de chauffage, le forfait Entretien et service convient : il repère dans votre liste de clients quel entretien est dû, et prépare un court rappel par e-mail. Vous vérifiez chaque message et le validez. Résiliable chaque mois ; mise en place par vous-même : CHF 0, par nos soins : CHF 490 une fois.",
-  "it": "Per le aziende di sanitari e riscaldamento è adatto il pacchetto Manutenzione e assistenza: individua nella Sua lista di clienti quale manutenzione è in scadenza e prepara un breve promemoria via e-mail. Lei verifica ogni messaggio e lo approva. Disdicibile ogni mese; configurazione da sé: CHF 0, da parte nostra: CHF 490 una tantum.",
-  "en": "For plumbing and heating businesses, the Maintenance and service package fits: it spots in your customer list which maintenance is due and prepares a short e-mail reminder. You check every message and approve it. Cancellable monthly; set-up by yourself: CHF 0, by us: one-off CHF 490."
+  "de_quelle": "Für Sanitär- und Heizungsbetriebe passt das Paket Wartung und Service: Es erkennt in Ihrer Kunden- oder Anlagenliste, welche Heizung, Wärmepumpe oder welcher Boiler zur Wartung fällig ist, und bereitet eine kurze Erinnerung per E-Mail vor. Sie prüfen jede Nachricht und geben sie frei. Monatlich kündbar, ohne Einrichtungsgebühr.",
+  "fr": "Pour les entreprises de sanitaire et de chauffage, le forfait Entretien et service convient : il repère dans votre liste de clients ou d'installations quel chauffage, quelle pompe à chaleur ou quel chauffe-eau doit être entretenu, et prépare un court rappel par e-mail. Vous vérifiez chaque message et le validez. Résiliable chaque mois, sans frais de mise en place.",
+  "it": "Per le aziende di sanitari e riscaldamento è adatto il pacchetto Manutenzione e assistenza: individua nella sua lista di clienti o impianti quale riscaldamento, pompa di calore o boiler è in scadenza per la manutenzione e prepara un breve promemoria via e-mail. Lei verifica ogni messaggio e lo approva. Disdicibile ogni mese, senza costi di configurazione.",
+  "en": "For plumbing and heating businesses, the Maintenance and service package fits: it spots in your customer or system list which heating, heat pump or boiler is due for maintenance and prepares a short e-mail reminder. You check every message and approve it. Cancellable monthly, with no setup fee."
  },
  "preis_text": {
   "de_quelle": "Passendes Paket «Wartung und Service», als Ergänzung, wenn Ihr Programm nicht selbst erinnert: Fällige Kundinnen und Kunden erhalten eine kurze Erinnerung per E-Mail, jede als Entwurf zur Freigabe. Ab %(monat)s pro Monat, monatlich kündbar.",
@@ -425,9 +425,9 @@
     "en": "What data do you need?"
    },
    "antwort": {
-    "fr": "Client, contact, installation et date d'échéance de l'entretien, par exemple sous forme de liste CSV tirée de votre logiciel.",
-    "it": "Cliente, contatto, impianto e quando scade la manutenzione, ad esempio come lista CSV dal suo programma.",
-    "en": "Customer, contact, system and when the maintenance is due, for example as a CSV list from your software."
+    "fr": "Client, contact, installation et date d'échéance de l'entretien, par exemple sous forme de liste Excel ou CSV tirée de votre logiciel.",
+    "it": "Cliente, contatto, impianto e quando scade la manutenzione, ad esempio come lista Excel o CSV dal suo programma.",
+    "en": "Customer, contact, system and when the maintenance is due, for example as an Excel or CSV list from your software."
    }
   },
   {

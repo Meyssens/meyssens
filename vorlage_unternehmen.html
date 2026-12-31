@@ -19,30 +19,190 @@
 <meta property="og:locale" content="de_CH">
 <meta property="og:site_name" content="Meyssens">
 <link rel="canonical" href="{{url}}">
-{{weiterleitung}}
+<script>if(location.hash==='#produkte')location.replace('/produkte/');else if(location.hash==='#wege')history.replaceState(null,'','#ueberblick')</script>
 {{seo_kopf}}
 <link rel="sitemap" type="application/xml" href="https://meyssens.ch/sitemap.xml">
 {{head}}
-<link rel="stylesheet" href="/assets/stil.css?v=b3597b2b5a">
-{{a1_css}}{{ld}}
+<link rel="stylesheet" href="/assets/stil.css?v=b3597b2b5a">{{ablauf_kopf}}
+{{ld}}
 </head>
-<body class="stil a1-seite a1-unternehmen u-seite">
+<body class="stil">
 <a class="skip-link" href="#main">Zum Inhalt springen</a>
 {{kopf}}
 
 <main id="main">
-<header class="pf-kopf u-kopf">
+<section class="page-hero">
 {{krumen}}
-  <h1>Büroarbeit, die bereitliegt</h1>
-  <p class="pf-lead">Meyssens schreibt die Mails, die im Betrieb liegen bleiben, und Sie geben jede frei.</p>
-  <div class="pf-knoepfe"><a class="pf-k pf-k-haupt" href="/gespraech/">Gespräch anfragen</a><a class="pf-k" href="/preise/">Alle Preise ansehen</a></div>
-</header>
-{{konto}}
+  <div class="chip"><span class="chip-dot"></span><span>Mit Demos und Beispielen</span></div>
+  <h1>Büroarbeit automatisieren: <span class="hl">Sie geben frei.</span></h1>
+{{kurzantwort}}
+  <p class="lead u-hero-lead">Belege, Posteingang, Rechnungen, Fristen: Wir bauen die Abläufe, die Ihnen Zeit zurückgeben. Sie geben frei, der Rest läuft.</p>
+  <div class="held-knoepfe">
+    <a href="#kontakt" class="btn-p">Gespräch vereinbaren <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <a href="#ueberblick" class="btn-s">Die acht Abläufe ansehen</a>
+  </div>
+</section>
+
+<section id="ueberblick" class="flaeche">
+  <div class="kopf-mitte r">
+    <span class="s-label">Automatisierung</span>
+    <h2>Acht Abläufe, die Büroarbeit vorbereiten</h2>
+    <p class="s-lead">Jede Karte zeigt Eingang, Verarbeitung und Ergebnis. Ein Klick führt zum ausführlichen Beispiel.</p>
+  </div>
+{{auto_karten}}
+  <p class="u-hinweis r">Pakete: <a href="/mahnwesen/">Mahnwesen</a> · <a href="/anfragen/">Anfragen</a> · <a href="/wartung-service/">Wartung und Service</a> · <a href="/unterlagen-einfordern/">Unterlagen einfordern</a> · <a href="/offerten-nachfassen/">Offerten nachfassen</a> · <a href="/automatisierung/">Automatisierung für KMU</a> · <a href="/preise/">Preise</a></p>
+{{auftrag_streifen}}</section>
+
+{{ablaeufe}}<section id="so-arbeiten-wir">
+  <div class="kopf-mitte r">
+    <span class="s-label">Zusammenarbeit</span>
+    <h2>So arbeiten wir</h2>
+  </div>
+{{arbeitsweise}}
+</section>
+
+<section id="apps" class="apps">
+  <div class="apps-raster">
+    <div class="apps-text">
+      <div class="r">
+        <span class="s-label">Apps</span>
+        <h2>Apps für Ihr Unternehmen</h2>
+        <p class="s-lead">Wir bauen Apps und Web-Anwendungen nach Mass für Unternehmen, für Handy und Browser.</p>
+        <ul class="apps-plattformen" aria-label="Plattformen">
+          <li>iPhone</li>
+          <li>Android</li>
+          <li>Web</li>
+        </ul>
+      </div>
+      <h3 class="apps-zeit-titel r">So läuft es ab</h3>
+      <ol class="apps-zeit r">
+        <li>
+          <span class="apps-marke" aria-hidden="true">1</span>
+          <div><h4>Kurzes Gespräch</h4><p>Sie schildern, welchen Ablauf die Anwendung vereinfachen soll.</p></div>
+        </li>
+        <li>
+          <span class="apps-marke" aria-hidden="true">2</span>
+          <div><h4>Verbindliches Angebot</h4><p>Sie erhalten vorab ein verbindliches Angebot mit festem Preis für den vereinbarten Umfang.</p></div>
+        </li>
+        <li>
+          <span class="apps-marke" aria-hidden="true">3</span>
+          <div><h4>Test mit echten Fällen</h4><p>Vor dem Start prüfen wir die Anwendung mit Ihnen an echten Fällen; der Test ist Teil des Angebots.</p></div>
+        </li>
+      </ol>
+      <p class="apps-cta r"><a class="btn-p" href="#kontakt">Gespräch vereinbaren <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
+    </div>
+    <div class="apps-handy r" role="img" aria-label="Beispiel einer App-Oberfläche auf dem Handy: ein Arbeitsrapport mit Checkliste">
+      <div class="handy" aria-hidden="true">
+        <div class="handy-schirm">
+          <div class="handy-kopf"><span class="handy-titel">Rapport</span><span class="handy-beispiel">Beispiel</span></div>
+          <div class="handy-karte">
+            <span class="handy-klein">Auftrag</span>
+            <i class="handy-balken" style="--w:78%"></i>
+            <i class="handy-balken" style="--w:52%"></i>
+          </div>
+          <ul class="handy-liste">
+            <li class="ok"><span class="haken" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" focusable="false"><path d="M7.5 12.4l3 3 6-6.3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Arbeit beschrieben</span></li>
+            <li class="ok"><span class="haken" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" focusable="false"><path d="M7.5 12.4l3 3 6-6.3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Fotos angehängt</span></li>
+            <li><span class="haken haken-offen" aria-hidden="true"></span><span>Unterschrift Kunde</span></li>
+          </ul>
+          <div class="handy-fotos"><i></i><i></i><i></i></div>
+          <span class="handy-knopf">Rapport senden</span>
+        </div>
+      </div>
+      <p class="apps-hinweis" aria-hidden="true">Beispiel-Oberfläche</p>
+    </div>
+  </div>
+  <div class="apps-ideen">
+    <h3 class="r">Zum Beispiel</h3>
+    <ul class="apps-kacheln">
+      <li class="r"><svg class="apps-ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><path d="M10 12h5M10 16h5"/></svg><h4>Offerte</h4><p>Offerten vor Ort zusammenstellen, statt Notizen später abzutippen.</p></li>
+      <li class="r d1"><svg class="apps-ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4V3h6v1"/><path d="m9.5 12 2 2 3.5-4"/></svg><h4>Rapport</h4><p>Arbeitsrapporte auf dem Handy erfassen, mit Fotos und Unterschrift.</p></li>
+      <li class="r d2"><svg class="apps-ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg><h4>Termine</h4><p>Termine anfragen, bestätigen und verschieben, im Browser oder in der App.</p></li>
+      <li class="r d3"><svg class="apps-ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/></svg><h4>Kundenportal</h4><p>Ein Bereich, in dem Ihre Kunden Unterlagen und den Stand ihrer Aufträge sehen.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section id="branchen" class="flaeche">
+  <div class="kopf-mitte r">
+    <span class="s-label">Branchen</span>
+    <h2>Abläufe für Ihre Branche</h2>
+    <p class="s-lead">Typische Abläufe, Beispielszenarien und passende Abläufe für einzelne Branchen.</p>
+  </div>
+  <h3 class="u-unter r">Die besten Abläufe je Branche</h3>
+{{branchen_karten}}
+  <h3 class="u-unter r">Alle Branchen</h3>
+  <div class="branch-list r">
+{{branchen}}
+  </div>
+  <details class="u-mehr r" id="automatisierungen">
+    <summary>Alle Abläufe nach Branche</summary>
+    <div class="auto-gruppen">
 {{bausteine}}
-{{ablauf}}
-{{software}}
-{{mass}}
-{{gespraech}}
+    </div>
+  </details>
+  <details class="u-mehr r" id="ratgeber">
+    <summary>Ratgeber mit Quellen</summary>
+    <p class="u-mehr-text">Hintergründe zu Recht und Praxis. Allgemeine Information, keine Rechtsberatung.</p>
+    <div class="branch-list">
+{{ratgeber}}
+    </div>
+  </details>
+  <p class="u-hinweis r"><a href="/produkte/">Alle Produkte und Abläufe</a></p>
+</section>
+
+<section id="vorlagen" class="u-vorlagen">
+  <div class="r">
+    <span class="s-label">Werkzeuge</span>
+    <h2>Werkzeug und Vorlagen</h2>
+    <p class="s-lead">Zum Herunterladen und sofort Verwenden, ohne Anmeldung und ohne E-Mail-Adresse.</p>
+  </div>
+  <div class="feat-grid r">
+    <a href="/werkzeuge/qr-rechnung/" class="feat tile">
+      <h3>QR-Rechnung erstellen</h3>
+      <p>Online-Werkzeug: Zahlteil nach SIX-Standard 2.4 als PDF. Läuft im Browser, Ihre Angaben bleiben auf Ihrem Gerät.</p>
+      <span class="way-go">Werkzeug öffnen <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+    </a>
+    <a href="/ratgeber/regierapport-vorlage/" class="feat tile">
+      <h3>Regierapport-Vorlage</h3>
+      <p>Für Handwerk und Elektro: Vorlage als PDF und Excel, mit ausgefülltem Beispiel und den Regeln zur Unterschrift.</p>
+      <span class="way-go">Zur Vorlage <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+    </a>
+    <a href="/ratgeber/steuerunterlagen-einsammeln/" class="feat tile">
+      <h3>Checkliste Steuerunterlagen</h3>
+      <p>Für Treuhandbüros: Checkliste für Mandanten als PDF und Word, Ablauf in fünf Schritten und Textvorlagen.</p>
+      <span class="way-go">Zur Checkliste <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+    </a>
+  </div>
+</section>
+<section id="vereine" class="vereine-kurz">
+  <div class="kopf-mitte r">
+    <span class="s-label">Auch für Vereine</span>
+    <h2>Werkzeuge für Vereine.</h2>
+    <p class="s-lead">Abstimmen zwischen zwei Versammlungen, Mitglieder informieren, eine einfache Website: Diese allgemeinen Produkte eignen sich auch für Vereine.</p>
+  </div>
+{{vereine}}
+</section>
+<section id="kontakt" class="flaeche">
+  <div class="contact-grid">
+    <div class="r">
+      <span class="s-label">Kontakt</span>
+      <h2>Interesse an einem Ablauf?</h2>
+      <p class="kontakt-lead">Beschreiben Sie kurz Ihr Vorhaben. Sie erhalten eine Antwort per E-Mail. Gespräche per Video oder Telefon nach Vereinbarung.</p>
+      <div class="cinfo-item">
+        <div class="cicon"><svg width="17" height="17" viewBox="0 0 17 17" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1.5" y="3.5" width="14" height="10" rx="2"/><path d="M1.5 5.5l7 4.5 7-4.5"/></svg></div>
+        <div><div class="clabel">Lieber per E-Mail</div><div class="cval"><a href="mailto:info@meyssens.ch">info@meyssens.ch</a></div></div>
+      </div>
+      <div class="cinfo-item">
+        <div class="cicon"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg></div>
+        <div><div class="clabel">Gespräche</div><div class="cval">Per Video oder Telefon nach Vereinbarung</div></div>
+      </div>
+    </div>
+    <div class="ccard r d1">
+{{anfrage}}
+    </div>
+  </div>
+</section>
 </main>
 
 {{fuss}}
@@ -50,5 +210,7 @@
 {{rechtliches}}
 
 {{skripte}}
+<script src="/assets/demos.js?v=764105c076" defer></script>
+<script src="/assets/anfrage.js?v=74a2de33db" defer></script>
 </body>
 </html>

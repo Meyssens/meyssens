@@ -4,20 +4,24 @@
     "name": "Automatisierung",
     "eltern": null,
     "titel": "Automatisierung für KMU in der Schweiz | Meyssens",
-    "beschreibung": "Pakete im Monatsabo bereiten Erinnerungen, Mahnungen und Antworten als Entwurf vor. Sie geben frei. Jetzt Pakete ansehen.",
+    "beschreibung": "Pakete im Monatsabo bereiten Erinnerungen, Mahnungen und Antworten als Entwurf vor. Sie geben frei. KI ist geplant. Jetzt Pakete ansehen.",
     "chip": "Für Unternehmen",
     "h1": "Automatisierung für KMU: Routinearbeit als Entwurf",
-    "lead": "Unsere Pakete bereiten wiederkehrende Büroarbeit als Entwurf vor: Erinnerungen, Mahnungen, Antworten aus Ihren Vorlagen und das Nachfassen. Was Ihren Betrieb verlässt, geben Sie frei.",
+    "lead": "Unsere Pakete bereiten wiederkehrende Büroarbeit als Entwurf vor: Erinnerungen, Mahnungen, Antworten aus Ihren Vorlagen und das Nachfassen. Was Ihren Betrieb verlässt, geben Sie frei. KI-Funktionen wie Belege auslesen oder Nachrichten ordnen sind geplant und heute nicht eingeschaltet.",
     "thema": "Automatisierung: unverbindliches Gespräch per Mail",
     "nutzen_titel": "Was Automatisierung in einem KMU leistet",
     "nutzen": [
+      {
+        "titel": "Weniger abtippen (geplant)",
+        "text": "Geplant, heute nicht eingeschaltet: Lieferant, Datum, Betrag und Mehrwertsteuer aus Belegen auslesen, Zahlungsdaten direkt aus dem QR-Code übernehmen."
+      },
       {
         "titel": "Nichts geht unter",
         "text": "Offene Rechnungen, Offerten und fehlende Unterlagen werden freundlich nachgefasst, jede Nachricht als Entwurf zur Freigabe."
       },
       {
         "titel": "Entwürfe statt Leerlauf",
-        "text": "Antworten, Erinnerungen, Mahnungen und Rechnungen liegen als Entwurf bereit. Der letzte Schritt bleibt bei Ihnen."
+        "text": "Antworten, Buchungen, Rechnungen und Zahlungen liegen als Entwurf bereit. Der letzte Schritt bleibt bei Ihnen."
       },
       {
         "titel": "Schritt für Schritt",
@@ -38,12 +42,12 @@
       },
       {
         "titel": "Start",
-        "text": "Wir richten den Ablauf ein und prüfen ihn mit Ihnen an echten Fällen.",
+        "text": "Wir richten den Ablauf ein und prüfen ihn mit Ihnen an echten Fällen. Einrichtung und Monatsbetrag nach Angebot.",
         "symbol": "vorschlag"
       },
       {
         "titel": "Entscheid",
-        "text": "Sie geben frei, was Ihren Betrieb verlässt. Preise: Pakete im Monatsabo mit festem Monatspreis.",
+        "text": "Sie geben frei, was Ihren Betrieb verlässt. Preise: Pakete im Monatsabo mit festem Monatspreis, andere Abläufe nach Aufwand.",
         "symbol": "freigabe"
       }
     ],
@@ -54,7 +58,39 @@
       "lead": "Geplant, noch nicht verfügbar: Eine KI erkennt, worum es in einer E-Mail geht, und schreibt einen Antwortentwurf. Heute entstehen Antwortentwürfe aus Ihren Vorlagen (Paket Anfragen). Gesendet wird immer erst nach Ihrer Freigabe.",
       "beschreibung": "Geplanter Ablauf mit erfundenen Daten: drei E-Mails treffen ein und werden als Offerte, Termin und Reklamation markiert. Für die Offertanfrage erscheint ein Antwortentwurf, der erst nach Ihrer Freigabe gesendet wird."
     },
+    "karten_titel": "Die wichtigsten Abläufe",
+    "karten": [
+      {
+        "url": "/produkte/mail-assistent/",
+        "titel": "Mail-Assistent (bald)",
+        "text": "Geplant, heute nicht eingeschaltet: eingehende Nachrichten markieren und Antworten in Ihrem Ton vorbereiten."
+      },
+      {
+        "url": "/automatisierung/buchhaltung/",
+        "titel": "Ratgeber: Buchhaltung automatisieren",
+        "text": "Was Buchhaltungsprogramme beim Auslesen von Belegen heute können. Meyssens bietet das nicht selbst an."
+      },
+      {
+        "url": "/automatisierung/belege-digitalisieren/",
+        "titel": "Belege digitalisieren (geplant)",
+        "text": "Geplant, heute nicht eingeschaltet: Quittungen und Rechnungen unveränderbar ablegen, mit Zeitpunkt und Suche."
+      },
+      {
+        "url": "/automatisierung/qr-rechnungen-einlesen/",
+        "titel": "QR-Rechnungen einlesen (geplant)",
+        "text": "Geplant, heute nicht eingeschaltet: Zahlungsdaten aus dem QR-Code lesen, prüfen und als Zahlung für das E-Banking vorbereiten."
+      }
+    ],
     "abschnitte": [
+      {
+        "id": "grenzen",
+        "label": "Ehrlich gesagt",
+        "h2": "Was KI kann und was nicht",
+        "absaetze": [
+          "KI-Funktionen sind bei Meyssens geplant und heute nicht eingeschaltet. Wenn wir sie einschalten, gilt: KI ist gut darin, Texte zu lesen, Angaben herauszuziehen, zu sortieren und Entwürfe zu schreiben. Sie macht dabei Fehler, vor allem bei schlecht lesbaren Belegen oder ungewöhnlichen Anfragen. Deshalb gilt bei uns: Was Ihren Betrieb verlässt, geben Sie frei. Automatischen Versand gibt es nur, wenn Sie ihn ausdrücklich einschalten.",
+          "Was sich nicht sicher lesen lässt, wird markiert statt geraten. Sie sehen auf einen Blick, wo Sie genauer hinschauen müssen, und die Kontrolle bleibt bei Ihnen."
+        ]
+      },
       {
         "id": "datenschutz",
         "label": "Datenschutz",
@@ -69,7 +105,7 @@
       "treuhaender",
       "elektro-handwerk",
       "bauunternehmen",
-      "sanitaer-heizung",
+      "arztpraxen",
       "immobilienverwaltungen",
       "architekturbueros"
     ],
@@ -81,7 +117,7 @@
     "faq": [
       {
         "frage": "Was ist Automatisierung für ein KMU?",
-        "antwort": "Wiederkehrende Büroarbeit wird von Software vorbereitet: Erinnerungen, Mahnungen und Antworten aus Ihren Vorlagen. Ein Mensch prüft und gibt frei."
+        "antwort": "Wiederkehrende Büroarbeit wird von Software vorbereitet: Erinnerungen, Mahnungen und Antworten aus Ihren Vorlagen. Ein Mensch prüft und gibt frei. KI-Funktionen wie Belege auslesen oder E-Mails sortieren sind geplant und heute nicht eingeschaltet."
       },
       {
         "frage": "Brauche ich dafür neue Software?",
@@ -89,7 +125,7 @@
       },
       {
         "frage": "Was kostet Automatisierung?",
-        "antwort": "Für Mahnwesen, Anfragen, Wartung und Service, Unterlagen einfordern und Offerten nachfassen gibt es Pakete im Monatsabo mit festem Monatspreis je Grösse, monatlich kündbar. Selber einrichten: CHF 0. Durch uns: einmalig CHF 490. Alle Monatspreise stehen auf der Preisseite."
+        "antwort": "Für Mahnwesen, Anfragen, Wartung und Service, Unterlagen einfordern und Offerten nachfassen gibt es Pakete im Monatsabo mit festem Monatspreis je Grösse, ohne Einrichtungsgebühr und monatlich kündbar; Mail-Assistent und Chatbot folgen bald. Andere Abläufe richten wir nach Aufwand ein. Alle Monatspreise stehen auf der Preisseite."
       },
       {
         "frage": "Sendet die Software selbst E-Mails oder bucht sie selbst?",
@@ -104,12 +140,14 @@
       "vorher": [
         "Antworten jedes Mal neu formulieren",
         "Erinnerungen und Mahnungen von Hand schreiben",
-        "Bei Offerten und Unterlagen das Nachfragen vergessen"
+        "Bei Offerten und Unterlagen das Nachfragen vergessen",
+        "Belege und E-Mails von Hand sortieren"
       ],
       "nachher": [
         "Antwortentwürfe aus Ihren Vorlagen liegen bereit, Sie geben frei",
         "Erinnerungen und Mahnungen liegen als Entwurf bereit",
-        "Offene Offerten und fehlende Unterlagen werden nachgefasst"
+        "Offene Offerten und fehlende Unterlagen werden nachgefasst",
+        "Geplant, heute nicht eingeschaltet: Belege und Nachrichten automatisch ordnen"
       ]
     }
   },

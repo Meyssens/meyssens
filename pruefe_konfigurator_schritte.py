@@ -21,8 +21,8 @@ with sync_playwright() as pw:
             # Konfigurator adaptiv (11.12.2026): ?zielgruppe=gemeinde führt zur Ansicht «gemeinde», ?branche=andere zu den Bausteinen ohne Vorwahl
             s = c.new_page(); s.goto(B + ("?zielgruppe=gemeinde" if ziel == "gemeinde" else "?branche=andere")); s.wait_for_selector("input[data-id=mahnwesen]", state="attached")
             s.wait_for_function("document.getElementById('konfigurator').dataset.ansicht === '%s' && history.state && history.state.ka" % ("gemeinde" if ziel == "gemeinde" else "bausteine"))
-            pruef(f"{breite} {ziel}: Schritt 1 von 2, Adresse ?fuer=gemeinde bzw. ?branche=andere",
-                  "Schritt 1 von 2" in s.inner_text("#schritte-text") and ("fuer=gemeinde" if ziel == "gemeinde" else "branche=andere") in s.url)
+            pruef(f"{breite} {ziel}: Schritt 1 von 4, Adresse ?fuer=gemeinde bzw. ?branche=andere",
+                  "Schritt 1 von 4" in s.inner_text("#schritte-text") and ("fuer=gemeinde" if ziel == "gemeinde" else "branche=andere") in s.url)
             pruef(f"{breite} {ziel}: kein seitliches Scrollen", s.evaluate("document.documentElement.scrollWidth") <= breite)
             s.click("#schritt-weiter")
             if ziel == "unternehmen":
@@ -36,7 +36,7 @@ with sync_playwright() as pw:
             s.wait_for_timeout(300)
             bild(s, str(Z / f"web_s1_{ziel}_{breite}.png"))
             s.click("#schritt-weiter"); s.wait_for_timeout(300)
-            pruef(f"{breite} {ziel}: Schritt 2, ?schritt=2", "schritt=2" in s.url and "Schritt 2 von 2" in s.inner_text("#schritte-text") and s.locator(".wahlkarte", has_text="Selbst einrichten").is_visible())   # nicht die verborgenen Marken der Bausteinkarten (Hinweis web 27.12.)
+            pruef(f"{breite} {ziel}: Schritt 2, ?schritt=2", "schritt=2" in s.url and "Schritt 2 von 4" in s.inner_text("#schritte-text") and s.locator(".wahlkarte", has_text="Selbst einrichten").is_visible())   # nicht die verborgenen Marken der Bausteinkarten (Hinweis web 27.12.)
             pruef(f"{breite} {ziel}: Preis Einrichtung durch uns aus Katalog", "Einmalig CHF" in s.inner_text("#einrichtung-karte-preis"))
             s.click("text=Einrichtung durch uns"); s.wait_for_timeout(200)
             k = k_aus(s.get_attribute("#weiter", "href"))
@@ -45,24 +45,23 @@ with sync_playwright() as pw:
             bild(s, str(Z / f"web_s2_{ziel}_{breite}.png"))
             if breite == 1280 and ziel == "unternehmen":
                 s.go_back(); s.wait_for_timeout(300)
-                pruef("Browser-Zurück: Schritt 1, Auswahl erhalten", "Schritt 1 von 2" in s.inner_text("#schritte-text") and s.is_checked("input[data-id=wartung]"))
+                pruef("Browser-Zurück: Schritt 1, Auswahl erhalten", "Schritt 1 von 4" in s.inner_text("#schritte-text") and s.is_checked("input[data-id=wartung]"))
                 s.go_forward(); s.wait_for_timeout(300)
-                pruef("Browser-Vor: Schritt 2", "Schritt 2 von 2" in s.inner_text("#schritte-text"))
+                pruef("Browser-Vor: Schritt 2", "Schritt 2 von 4" in s.inner_text("#schritte-text"))
                 s.click(".schritte-knopf"); s.wait_for_timeout(200)
-                pruef("Fortschritt: Schritt 1 anklickbar", "Schritt 1 von 2" in s.inner_text("#schritte-text"))
+                pruef("Fortschritt: Schritt 1 anklickbar", "Schritt 1 von 4" in s.inner_text("#schritte-text"))
                 s.reload(); s.wait_for_selector("input[data-id=mahnwesen]", state="attached"); s.wait_for_timeout(500)
                 pruef("Neu laden: Auswahl aus sessionStorage", s.is_checked("input[data-id=wartung]") and s.input_value("[data-staffel=wartung]") == "m" and s.is_checked("input[name=einrichtung-art][value=uns]"))
                 s.click("#schritt-weiter"); s.wait_for_timeout(200)
-                # AVV (Lionel 30.12.2026): Schritt 2 endet mit «Gespräch anfragen» -> /gespraech/, keine Bestellung in der App
-                u = s.get_attribute("#weiter", "href") or ""; kk = k_aus(u) if "k=" in u else {}
-                pruef("Schritt 2: Knopf «Gespräch anfragen», #weiter verborgen", s.inner_text("#schritt-weiter").strip() == "Gespräch anfragen" and not s.locator("#weiter").is_visible())
-                app_url = []; s.route("https://app.meyssens.ch/start**", lambda r: (app_url.append(r.request.url), r.abort()))
-                s.click("#schritt-weiter"); s.wait_for_url("**/gespraech/", timeout=5000)
-                pruef("Schritt 2 Gespräch anfragen: /gespraech/, nichts an app/start", s.url.rstrip("/").endswith("/gespraech") and not app_url)
-                # Adresse mit ?k= (früher Zurück aus der App) stellt Schritt 2 weiter her
+                ziel_url = []; s.route("https://app.meyssens.ch/**", lambda r: (ziel_url.append(r.request.url), r.abort()))
+                s.click("#schritt-weiter"); s.wait_for_timeout(800)
+                u = ziel_url[0] if ziel_url else ""
+                pruef("Schritt 2 Weiter: <app>/start?k=…&schritt=3", u.startswith("https://app.meyssens.ch/start?k=") and u.endswith("&schritt=3"))
+                kk = k_aus(u) if u else {}
+                # Zurück aus der App mit ?k=
                 c2 = b.new_context(viewport=vp); s2 = c2.new_page()
                 s2.goto(B + "?k=" + u.split("k=")[1].split("&")[0]); s2.wait_for_selector("input[data-id=mahnwesen]", state="attached"); s2.wait_for_timeout(500)
-                pruef("?k=: Schritt 2 und Auswahl wiederhergestellt", "Schritt 2 von 2" in s2.inner_text("#schritte-text") and s2.is_checked("input[data-id=wartung]")
+                pruef("?k= aus der App: Schritt 2 und Auswahl wiederhergestellt", "Schritt 2 von 4" in s2.inner_text("#schritte-text") and s2.is_checked("input[data-id=wartung]")
                       and s2.is_checked("input[name=einrichtung-art][value=uns]") and k_aus(s2.get_attribute("#weiter", "href")) == kk)
                 c2.close()
             c.close()

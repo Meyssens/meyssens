@@ -343,7 +343,7 @@
   "beschreibung": "Offene Honorarofferten im Blick, höchstens zwei Nachfragen als Entwurf zur Freigabe. Ab %(monat)s pro Monat. Jetzt ansehen.",
   "h1": "Architekturbüro automatisieren: SIA-Stunden, Akonto und Ausschreibungen",
   "lead": "Eine Ausschreibung für ein Schulhaus erscheint auf simap, die Eingabefrist läuft, und gleichzeitig will die Bauherrschaft eines laufenden Projekts wissen, ob sich die Küche noch verschieben lässt. Im Architekturbüro konkurrieren Akquisition und Projektarbeit um dieselbe Zeit. Dieser Text zeigt den rechtlichen Rahmen bei öffentlichen Aufträgen und wo digitale Abläufe helfen könnten.",
-  "kurzantwort": "Ein Architekturbüro kann vor allem drei Arbeiten als Abläufe nach Mass (Preis nach Aufwand) automatisieren: die Stundenerfassung nach SIA-Phasen mit daraus entworfenen Akontorechnungen, Entwürfe für Honorarofferten und Sitzungsprotokolle sowie ein Ausschreibungs-Radar für passende öffentliche Aufträge. Die Projektleitung prüft jeden Entwurf und versendet selbst. Bei öffentlichen Aufträgen gilt immer die Frist in der Ausschreibung, und einen Zuschlag des Bundes kann man nur innert 20 Tagen ohne Fristenstillstand anfechten (Art. 56 BöB).",
+  "kurzantwort": "Ein Architekturbüro kann vor allem drei Arbeiten automatisieren: die Stundenerfassung nach SIA-Phasen mit daraus entworfenen Akontorechnungen, Entwürfe für Honorarofferten und Sitzungsprotokolle sowie ein Ausschreibungs-Radar für passende öffentliche Aufträge. Die Projektleitung prüft jeden Entwurf und versendet selbst. Bei öffentlichen Aufträgen gilt immer die Frist in der Ausschreibung, und einen Zuschlag des Bundes kann man nur innert 20 Tagen ohne Fristenstillstand anfechten (Art. 56 BöB).",
   "geprueft": "2026-10-25",
   "veroeffentlicht": "2026-10-25",
   "produkte": [
@@ -675,14 +675,14 @@
     "grund": "Kennzeichnung, Nutzer-Eingaben und KI-Anbieter als Auftragsbearbeiter: das nDSG angewendet auf einen Chatbot."
    },
    {
-    "url": "/ratgeber/newsletter-verein-datenschutz/",
-    "titel": "Newsletter im Verein versenden",
-    "grund": "Wie die Pflichten aus dem Datenschutzgesetz beim Versand eines Newsletters aussehen."
+    "url": "/ratgeber/terminerinnerung-sms-datenschutz/",
+    "titel": "Terminerinnerung per SMS und Datenschutz",
+    "grund": "Wie die Pflichten aus dem nDSG beim Versand von Terminerinnerungen aussehen."
    },
    {
-    "url": "/ratgeber/elternkommunikation-datenschutz/",
-    "titel": "Elternkommunikation und Datenschutz",
-    "grund": "Das Datenschutzgesetz angewendet auf die Kommunikation einer Schule mit den Eltern."
+    "url": "/branchen/zahnarztpraxen/",
+    "titel": "Zahnarztpraxen",
+    "grund": "Auftragsbearbeitung und Auslandtransfer, wenn besonders schützenswerte Gesundheitsdaten und das Berufsgeheimnis dazukommen."
    },
    {
     "url": "/branchen/immobilienverwaltungen/",
@@ -888,9 +888,9 @@
     "grund": "Ein Werkzeug für Umfragen und Abstimmungen, das ein Verfahren nach Ihren Statuten unterstützen kann."
    },
    {
-    "url": "/branchen/fitness-sport/",
-    "titel": "Fitness und Sport",
-    "grund": "Für Sportvereine und Fitnessbetriebe, die ihre Mitglieder befragen oder abstimmen lassen."
+    "url": "/ratgeber/offertanfragen-beantworten/",
+    "titel": "Offertanfragen schneller beantworten",
+    "grund": "Ein weiterer Ratgeber dieser Reihe, mit Textbausteinen für den Alltag im Betrieb."
    },
    {
     "url": "/ratgeber/ndsg-kmu-checkliste/",
@@ -982,14 +982,14 @@
     "grund": "Unser Chatbot mit Demo: was er können soll und wie Sie ihn ausprobieren."
    },
    {
-    "url": "/ratgeber/allergene-restaurant/",
-    "titel": "Allergene im Restaurant",
-    "grund": "Ein Chatbot beantwortet allgemeine Fragen und verweist bei Allergenen an das Team."
+    "url": "/branchen/zahnarztpraxen/",
+    "titel": "Zahnarztpraxen",
+    "grund": "Ein Chatbot für Allgemeinfragen in einem Umfeld mit Berufsgeheimnis und Gesundheitsdaten."
    },
    {
-    "url": "/branchen/immobilienverwaltungen/",
-    "titel": "Immobilienverwaltungen",
-    "grund": "Ein Chatbot auf der Verwaltungswebsite für wiederkehrende Fragen von Mieterinnen und Mietern."
+    "url": "/branchen/pflegeheime-spitex/",
+    "titel": "Pflegeheime und Spitex",
+    "grund": "Mit einem Vorschlag für einen Chatbot-Hinweistext, der vor der Eingabe von Namen und Gesundheitsdaten warnt."
    }
   ],
   "quellen": [
@@ -1269,8 +1269,7 @@
     "titel": "WEKA, Aufbewahrungsfristen: Compliance-Anforderungen an die Geschäftsunterlagen",
     "url": "https://www.weka.ch/themen/finanzen-controlling/rechnungswesen/buchfuehrung/article/aufbewahrungsfristen-compliance-anforderungen-an-die-geschaeftsunterlagen/"
    }
-  ],
-  "paket": "unterlagen"
+  ]
  },
  {
   "slug": "patientenformular-datenschutz",
@@ -3827,8 +3826,7 @@
     "titel": "ESTV, Saldosteuersätze und Pauschalsteuersätze",
     "url": "https://www.estv.admin.ch/de/mwst-saldosteuersaetze-pauschalsteuersaetze"
    }
-  ],
-  "paket": "unterlagen"
+  ]
  },
  {
   "slug": "fristerstreckung-steuererklaerung",
@@ -3915,8 +3913,7 @@
     "titel": "Steuerverwaltung des Kantons Bern, Frist als Privatperson verlängern",
     "url": "https://www.sv.fin.be.ch/de/start/themen/frist-verlaengern/fristverlaengerung-privatpersonen.html"
    }
-  ],
-  "paket": "unterlagen"
+  ]
  },
  {
   "slug": "jahresabschluss-unterlagen-checkliste",
@@ -4000,8 +3997,7 @@
     "titel": "Bundesgesetz über die Mehrwertsteuer (MWSTG, SR 641.20), Stand 31. März 2025, Fedlex",
     "url": "https://fedlex.data.admin.ch/filestore/fedlex.data.admin.ch/eli/cc/2009/615/20250331/de/pdf-a/fedlex-data-admin-ch-eli-cc-2009-615-20250331-de-pdf-a-1.pdf"
    }
-  ],
-  "paket": "unterlagen"
+  ]
  },
  {
   "slug": "allergene-restaurant",
@@ -4393,7 +4389,7 @@
    {
     "url": "/produkte/umfragen-abstimmungen/",
     "titel": "Umfragen & Abstimmungen",
-    "grund": "Terminabfragen und Befragungen per Link, wahlweise ohne Namen (mit Demo)."
+    "grund": "Terminabfragen und Befragungen per Link, wahlweise anonym (mit Demo)."
    },
    {
     "url": "/ratgeber/elternkommunikation-datenschutz/",
@@ -4403,7 +4399,7 @@
    {
     "url": "/ratgeber/elternumfrage-durchfuehren/",
     "titel": "Elternumfrage durchführen",
-    "grund": "Einwilligungen und Rückmeldungen einholen, ohne Namen ausgewertet."
+    "grund": "Einwilligungen und Rückmeldungen einholen, anonym ausgewertet."
    }
   ],
   "quellen": [
@@ -4471,7 +4467,7 @@
    {
     "url": "/produkte/umfragen-abstimmungen/",
     "titel": "Umfragen & Abstimmungen",
-    "grund": "Terminabfragen und Befragungen per Link, wahlweise ohne Namen (mit Demo)."
+    "grund": "Terminabfragen und Befragungen per Link, wahlweise anonym (mit Demo)."
    },
    {
     "url": "/ratgeber/fotos-kinder-schule-einwilligung/",
@@ -4667,8 +4663,7 @@
     "titel": "Bundesgesetz über den Datenschutz (DSG), Art. 8 und 9, Fedlex",
     "url": "https://www.fedlex.admin.ch/eli/cc/2022/491/de"
    }
-  ],
-  "paket": "unterlagen"
+  ]
  },
  {
   "slug": "zahlungserinnerung-schreiben",

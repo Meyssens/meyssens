@@ -2,7 +2,6 @@
  "unternehmen": [
   {
    "id": "posteingang",
-   "etikett": "Nach Absprache, nicht im Monatsabo (geplant, heute nicht eingeschaltet)",
    "titel": "Posteingang sortieren und Antworten vorbereiten",
    "text": "Eingehende E-Mails werden gelesen und markiert, zum Beispiel als Offerte, Termin oder Reklamation. Zu jeder Nachricht entsteht ein Antwortentwurf in Ihrem Ton.",
    "automatisch": "Markieren, nach Dringlichkeit ordnen, Antwort entwerfen.",
@@ -18,7 +17,6 @@
   },
   {
    "id": "auftrag-rechnung",
-   "ausgeblendet": true,
    "titel": "Von Auftrag zu Rechnung",
    "text": "Der Rapport wird vor Ort auf dem Handy erfasst: Arbeit, Material, Fotos und Unterschrift. Daraus entstehen der Arbeitsbericht und ein Rechnungsentwurf, ohne dass im Büro jemand abtippt.",
    "automatisch": "Arbeitsbericht erstellen, Arbeitszeit und Material in den Rechnungsentwurf übernehmen.",
@@ -64,8 +62,7 @@
   },
   {
    "id": "auswertung",
-   "etikett": "Nach Absprache, nicht im Monatsabo",
-   "titel": "Rückblick und Wochenbericht",
+   "titel": "Dashboards und Berichte",
    "text": "Die wichtigsten Kennzahlen Ihres Betriebs auf einer Seite, zum Beispiel offene Offerten, offene Rechnungen und Termine der Woche. Jeden Montag kommt ein kurzer Wochenbericht per E-Mail.",
    "automatisch": "Zahlen aus Ihren Abläufen zusammenführen, den Bericht erstellen und Ihnen senden.",
    "mensch": "Welche Kennzahlen zählen, legen Sie fest.",
@@ -80,7 +77,6 @@
   },
   {
    "id": "schnittstellen",
-   "etikett": "Nach Absprache, nicht im Monatsabo",
    "titel": "Daten zwischen Programmen übertragen (Schnittstellen)",
    "text": "Kalender, Buchhaltung und E-Mail arbeiten oft nebeneinander her. Wir verbinden sie, damit eine Angabe einmal erfasst wird und dort ankommt, wo sie gebraucht wird.",
    "automatisch": "Termine, Kontakte und Rechnungsdaten abgleichen, damit nichts doppelt getippt wird.",
@@ -96,7 +92,6 @@
   },
   {
    "id": "offerten",
-   "etikett": "Nach Absprache, nicht im Monatsabo",
    "titel": "Angebote und Offerten vorbereiten",
    "text": "Aus einer Anfrage per E-Mail oder Formular entsteht ein Offertentwurf mit Positionen aus Ihren eigenen Vorlagen und Ansätzen.",
    "automatisch": "Anfrage auslesen, passende Positionen vorschlagen, Offerte als Entwurf anlegen.",
@@ -112,7 +107,6 @@
   },
   {
    "id": "belege",
-   "etikett": "Nach Absprache, nicht im Monatsabo (geplant, heute nicht eingeschaltet)",
    "titel": "Belege erfassen und Buchung vorbereiten",
    "text": "Sie fotografieren eine Rechnung oder leiten sie per E-Mail weiter. Lieferant, Datum, Betrag und Mehrwertsteuer werden ausgelesen und als Buchungsvorschlag vorbereitet.",
    "automatisch": "Felder auslesen, Konto vorschlagen, Beleg ablegen.",
@@ -341,7 +335,7 @@
   },
   "gartenbau": {
    "titel": "Schlechtwetter-Meldung vorbereiten",
-   "text": "Nach wetterbedingten Ausfalltagen ist die Meldung je Baustelle vorausgefüllt.",
+   "text": "Nach wetterbedingten Ausfalltagen ist die Meldung je Baustelle vorausgefüllt, eine Erinnerung kommt vor dem 5. des Folgemonats.",
    "mensch": "Sie prüfen die Ausfalltage und reichen die Meldung ein",
    "baustein": "",
    "schritte": [

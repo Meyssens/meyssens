@@ -139,18 +139,16 @@
     }
   }
 
-  // --- Klebende Leiste (Handy): sichtbar, ausser der Hauptknopf oben, der Abschnitt Gespräch (Formular) oder der Fuss ist
-  //     im Bild (Lionel 31.12.2026, Punkt 6: die Leiste verdeckt am Seitenende keinen Knopf) ---
+  // --- Klebende Leiste (Handy): sichtbar, ausser der Hauptknopf oben oder das Formular ist im Bild ---
   var leiste = document.getElementById("bn-leiste");
-  var ziele = [document.getElementById("bn-haupt"), document.getElementById("anfrage"), document.getElementById("anfrage-abschnitt"),
-               document.querySelector("body > footer, footer")].filter(Boolean);
+  var ziele = [document.getElementById("bn-haupt"), document.getElementById("anfrage")].filter(Boolean);
   if (leiste) {
     if (!IO) { leiste.classList.add("zeigen"); }
     else {
-      var sichtbar = ziele.map(function () { return false; });
+      var sichtbar = {};
       var lio = new IntersectionObserver(function (e) {
-        e.forEach(function (x) { sichtbar[ziele.indexOf(x.target)] = x.isIntersecting; });
-        leiste.classList.toggle("zeigen", !sichtbar.some(Boolean));
+        e.forEach(function (x) { sichtbar[x.target.id] = x.isIntersecting; });
+        leiste.classList.toggle("zeigen", !ziele.some(function (z) { return sichtbar[z.id]; }));
       });
       ziele.forEach(function (z) { lio.observe(z); });
     }
@@ -172,16 +170,19 @@
   });
 
   // --- Rechner «Was kostet Sie das heute?»: Stunden × Stundensatz pro Monat neben dem Paketpreis (aus dem Katalog,
-  //     data-preis-rappen). Felder leer, Ergebnis nur mit den Angaben des Besuchers, kein Vergleichssatz (E-222).
+  //     data-preis-rappen). Ohne JavaScript steht das Beispiel fertig gerechnet da; hier werden nur Zahlen ersetzt.
   var rechner = document.querySelector("[data-rechner]");
   if (rechner) {
     var feld = function (n) { return rechner.querySelector('[data-r="' + n + '"]'); };
+    var preis = parseInt(rechner.getAttribute("data-preis-rappen"), 10) / 100;
     var chf = function (x) { return "CHF " + String(Math.round(x)).replace(/\B(?=(\d{3})+(?!\d))/g, "'"); };
     var zahl = function (el) { var v = parseFloat(String(el.value).replace(",", ".")); return isFinite(v) && v > 0 ? v : 0; };
     var neu = function () {
       var heute = zahl(feld("stunden")) * zahl(feld("satz"));
       var text = chf(heute);
       if (feld("heute").textContent !== text) feld("heute").textContent = text;
+      feld("mehr").hidden = !(heute > preis);
+      feld("weniger").hidden = heute > preis;
     };
     rechner.addEventListener("input", neu);
     rechner.addEventListener("change", neu);

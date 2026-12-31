@@ -14,8 +14,6 @@ import json
 import os
 import re
 
-import katalog as KT
-
 KONTAKT = "info@meyssens.ch"
 
 
@@ -31,69 +29,112 @@ STATUS_SAAS = json.loads((Path(__file__).resolve().parent / "saas_status.json").
 RECHT_ORDNER = Path(os.environ["MEYSSENS_RECHT_ORDNER"]) if os.environ.get("MEYSSENS_RECHT_ORDNER") else Path.home() / "ms" / "saas" / "recht"
 RECHT_DATEI = {"/agb/": "AGB", "/datenschutz/": "DATENSCHUTZ", "/avv/": "AVV"}
 NOINDEX = '<meta name="robots" content="noindex, follow">\n'
-APP_HINWEIS = ("Ihren Zugang zu app.meyssens.ch richten wir nach dem Gespräch ein. Angemeldet wird mit einem Link per Mail, ohne Passwort.")  # web 31.12.2026 (Lionel Punkt 4): App läuft, Bestellung nur im Gespräch
+APP_HINWEIS = ("Die App app.meyssens.ch ist noch nicht in Betrieb. Diese Seite beschreibt den geplanten Ablauf.")
 # Vor dem Livegang (E-84): Fassung geprüft und gegengelesen, aber noch nicht in Kraft. Nie «anwaltlich geprüft».
 ENTWURF_HINWEIS = "Noch nicht in Kraft. Diese Fassung gilt ab dem Start der Bestellungen auf app.meyssens.ch."
 
 # --- Hilfe ---------------------------------------------------------------------------------------------------------
-# Endtext mail 30.12.2026 (ENDTEXTE_hauptseiten_20261230/06_hilfe.md, AGB 6.2-6.6, Katalog .6), 1:1 eingesetzt (a4).
-# Bauanweisungen von zus umgesetzt: «noch nicht in Betrieb» bleibt (APP_HINWEIS, statt Abschnitt «Zugang»); Konto
-# «Einrichten» bis zum Einschalten des Assistenten mit dem Ersatzsatz; Pfad «Einstellungen» erst ab 08.01.2027 (heute
-# «im Konto» bzw. «im Konto unter «Textvorlagen»»); Verrechnung beim Dazunehmen weggelassen (Website sagte bisher
-# «anteilig sofort», bis web bestätigt); Sicherungsfrist nicht genannt. Meta-Beschreibung mit «Jetzt lesen.» (SEO-Prüfung).
-# Jede Unterseite: (slug, Name, Titel, Beschreibung, H1, Lead, Abschnitte [(H2 oder None, [Absätze] | {"liste": [...]})])
-HILFE_UEBERSICHT = {
-    "titel": "Hilfe zum Konto | Meyssens",
-    "beschreibung": "Antworten zu Konto, Zahlung, Kündigung, Export, Postfach und den Paketen von Meyssens. Jetzt lesen.",
-    "h1": "Hilfe",
-    "lead": "Hier finden Sie die Antworten zu Ihrem Konto; sonst schreiben Sie uns an info@meyssens.ch.",
-}
+# Jede Unterseite: (slug, Name, Titel, Beschreibung, H1, Lead, Abschnitte [(H2, [Absätze] | {"liste": [...]})])
 HILFE = [
-    ("konto", "Ihr Konto", "Hilfe: Ihr Konto | Meyssens",
-     "Anmelden, einrichten und die Entwürfe freigeben. Jetzt lesen.",
-     "Ihr Konto",
-     "Im Konto sehen Sie jeden Morgen, was Meyssens vorbereitet hat.",
-     [("Anmelden", ["Sie melden sich mit Ihrer Mailadresse an und erhalten einen Anmeldelink."]),
-      ("Einrichten", ["Sie richten das Konto selbst ein, oder wir übernehmen es. " + KT.einrichtung_satz()]),
-      ("Freigeben", ["Jede Mail liegt als Entwurf bereit; Sie geben frei, ändern sie oder lassen sie liegen."])]),
-    ("zahlung", "Zahlung", "Hilfe: Zahlung | Meyssens",
-     "Rechnung mit QR-Zahlteil, monatlich oder jährlich, keine MWST. Jetzt lesen.",
+    ("konto", "Konto und Anmeldung", "Hilfe: Konto und Anmeldung | Meyssens",
+     "Anmeldung ohne Passwort per Link aus dem Mail, Sitzungsdauer und Rollen im Konto. Hilfe zum Meyssens-Konto lesen.",
+     "Konto und Anmeldung",
+     "Sie melden sich ohne Passwort an: Die App schickt Ihnen einen Link per Mail.",
+     [("Anmelden per Mail-Link", [
+         "Für ein neues Konto geben Sie Ihre Mailadresse und den Namen Ihres Betriebs oder Ihrer Gemeinde an. "
+         "Sie erhalten einen Bestätigungslink per Mail; er gilt 30 Minuten.",
+         "Auch später melden Sie sich mit Ihrer Mailadresse an und erhalten jedes Mal einen Link. Passwörter gibt es keine."]),
+      ("Wie lange Sie angemeldet bleiben", [
+         "Die Sitzung endet nach 14 Tagen, bei 7 Tagen ohne Nutzung schon früher. Danach melden Sie sich wieder per Link an. "
+         "Abmelden können Sie sich jederzeit im Konto."]),
+      ("Rollen im Konto", {"liste": [
+         "Inhaberin oder Inhaber: darf bezahlen, kündigen und Daten exportieren.",
+         "Mitarbeit: arbeitet mit den Paketen, darf aber nicht bezahlen, kündigen oder exportieren.",
+         "Weitere Personen laden Sie per Einladung in Ihr Konto ein."]})]),
+    ("zahlung", "Zahlung", "Hilfe: Zahlung auf Rechnung mit QR-Zahlteil | Meyssens",
+     "Zahlung auf Rechnung mit QR-Zahlteil: erste Rechnung in 10 Tagen, weitere in 30 Tagen; Einrichtung, Erinnerung und Pause. Hilfe lesen.",
      "Zahlung",
-     "Sie zahlen auf Rechnung mit QR-Zahlteil, ohne Karte.",
-     [(None, {"liste": [
-         "Die erste Rechnung ist in 10 Tagen zahlbar; die Einrichtung beginnt mit dem Zahlungseingang. Weitere Rechnungen kommen zu Beginn jeder Periode, zahlbar in 30 Tagen.",
-         "Jährlich zahlen Sie zwölf Monate zum Preis von zehn.",
-         "Meyssens ist nicht MWST-pflichtig; es wird keine MWST verrechnet."]})]),
-    ("kuendigung", "Kündigen", "Hilfe: Kündigung | Meyssens",
-     "Monatsabo auf Ende des Monats kündbar, im Konto oder per Mail. Jetzt lesen.",
-     "Kündigen",
-     "Sie können jeden Monat aufhören.",
-     [(None, {"liste": [
-         "Das Monatsabo ist auf Ende des laufenden Abrechnungsmonats kündbar, das Jahresabo auf Ende des laufenden Abrechnungsjahres.",
-         "Sie kündigen im Konto oder per Mail an info@meyssens.ch; bis zum Ende der Periode lässt sich die Kündigung zurücknehmen."]})]),
-    ("export", "Ihre Daten exportieren", "Hilfe: Daten exportieren | Meyssens",
-     "Ihre Daten jederzeit als Datei, auch 30 Tage nach Vertragsende. Jetzt lesen.",
-     "Ihre Daten exportieren",
-     "Ihre Daten gehören Ihnen und lassen sich jederzeit herunterladen.",
-     [(None, {"liste": [
-         "Im Konto fordern Sie den Export an; die Datei erscheint dort, sobald sie bereit ist.",
-         "Nach Vertragsende können Sie Ihre Daten noch 30 Tage exportieren. Danach werden die Daten gelöscht."]})]),
-    ("postfach", "Ihr Postfach", "Hilfe: Postfach verbinden | Meyssens",
-     "Meyssens sendet über Ihr eigenes Postfach (Microsoft 365 folgt), erst nach Ihrer Freigabe. Jetzt lesen.",
-     "Ihr Postfach",
-     "Ihre Kundschaft bekommt die Mails von Ihrer eigenen Adresse.",
-     [(None, {"liste": [
-         "Meyssens erkennt den Anbieter an Ihrer Mailadresse, etwa Gmail, Bluewin, GMX oder Hostpoint; bei Gmail braucht es ein App-Passwort.",
-         "Postfächer über Microsoft 365 sind in Vorbereitung.",
-         "Gesendet wird nur, was Sie freigegeben haben; die Verbindung trennen Sie im Konto."]})]),
-    ("pakete", "Pakete und Vorlagen", "Hilfe: Pakete und Vorlagen | Meyssens",
-     "Bausteine dazunehmen, Textvorlagen anpassen, Abmeldungen. Jetzt lesen.",
-     "Pakete und Vorlagen",
-     "Sie passen Pakete und Texte selbst an.",
-     [(None, {"liste": [
-         "Bausteine nehmen Sie jederzeit dazu oder wechseln das Paket.",
-         "Textvorlagen und Fristen ändern Sie im Konto unter «Textvorlagen».",
-         "Wer sich abmeldet, erhält keine Erinnerungen mehr; Abmeldungen tragen Sie auch selbst ein."]})]),
+     "Sie bezahlen auf Rechnung mit QR-Zahlteil im Voraus: Unternehmen monatlich oder jährlich, Gemeinden jährlich.",
+     [("Rechnung mit QR-Zahlteil", {"liste": [
+         "Unternehmen: Die erste Rechnung ist in 10 Tagen zahlbar. Die Einrichtung beginnt mit dem Zahlungseingang.",
+         "Danach erhalten Unternehmen zu Beginn jeder Periode eine Rechnung per Mail, monatlich oder als Jahresrechnung, zahlbar in 30 Tagen.",
+         "Gemeinden zahlen nur per Jahresrechnung, zahlbar in 30 Tagen; ein Monatsabo gibt es für Gemeinden nicht. Die Einrichtung beginnt mit der Bestellung.",
+         "Bezahlen Sie mit dem QR-Zahlteil im E-Banking. Die Rechnungsnummer in der Mitteilung ordnet Ihre Zahlung automatisch zu."]}),
+      ("Wenn die erste Rechnung offen bleibt (Unternehmen)", {"liste": [
+         "5 Tage nach Fälligkeit: freundliche Erinnerung per Mail.",
+         "Ohne Zahlung verfällt die Bestellung danach ohne Kosten. Sie erhalten eine Mitteilung per Mail."]}),
+      ("Wenn eine spätere Rechnung offen bleibt", {"liste": [
+         "7 Tage nach Fälligkeit: freundliche Erinnerung per Mail.",
+         "Nach 14 Tagen: Mahnung mit dem Datum, ab dem Ihr Konto pausiert wird.",
+         "Nach 23 Tagen: Vorankündigung der Pause.",
+         "Nach 30 Tagen: Pause. Ihre Daten sind dann nur lesbar, der Datenexport bleibt möglich. Mit dem Zahlungseingang läuft alles sofort weiter."]}),
+      ("Monat oder Jahr", [
+         "Unternehmen wählen monatliche oder jährliche Zahlung. Bei jährlicher Zahlung bezahlen Sie 12 Monate zum Preis von 10. "
+         "Ein Wechsel der Zahlweise gilt ab der nächsten Periode. Gemeinden zahlen immer jährlich. Die Preise stehen unter <a href=\"/preise/\">Preise</a>."]),
+      ("Wann die Pakete starten", [
+         "Unternehmen: Die Pakete starten, sobald die Zahlung der ersten Rechnung eingegangen ist. Gemeinden: Die Einrichtung beginnt mit der Bestellung. "
+         "Danach führt Sie das Konto durch die Einrichtung."]),
+      ("Mehr oder weniger bestellen", {"liste": [
+         "Mehr: gilt sofort und wird für den Rest der laufenden Periode anteilig verrechnet.",
+         "Weniger: gilt ab der nächsten Periode."]})]),
+    ("kuendigung", "Kündigung", "Hilfe: Abo kündigen | Meyssens",
+     "Kündigung im Konto auf Ende der laufenden Abrechnungsperiode, Rückgängig machen und was danach mit den Daten geschieht. Hilfe lesen.",
+     "Kündigung",
+     "Sie kündigen im Konto. Das Abo läuft bis zum Ende der laufenden Abrechnungsperiode (Monat oder Jahr).",
+     [("So kündigen Sie", [
+         "Die Inhaberin oder der Inhaber kündigt direkt im Konto; ein Grund ist freiwillig. Das Abo endet auf Ende der laufenden "
+         "Abrechnungsperiode (Monat oder Jahr). Gemeinden haben immer ein Jahresabo; es ist auf Ende des laufenden Abrechnungsjahres kündbar."]),
+      ("Kündigung rückgängig machen", [
+         "Bis zum Ende der laufenden Abrechnungsperiode können Sie die Kündigung im Konto zurücknehmen; das Abo läuft dann weiter."]),
+      ("Nach dem Ende", [
+         "Nach dem Ende können Sie Ihre Daten noch 30 Tage exportieren (siehe <a href=\"/hilfe/export/\">Export</a>). "
+         "Danach werden sie gelöscht. Belege der Buchhaltung bewahren wir nach Gesetz 10 Jahre auf."])]),
+    ("export", "Export", "Hilfe: Daten exportieren | Meyssens",
+     "Daten als ZIP mit JSON und CSV exportieren, Link 7 Tage gültig, bis 30 Tage nach Abo-Ende. Hilfe zum Export lesen.",
+     "Daten exportieren",
+     "Ihre Daten gehören Ihnen. Sie können sie jederzeit selbst exportieren.",
+     [("Was der Export enthält", [
+         "Sie erhalten eine ZIP-Datei mit je einer JSON- und einer CSV-Datei pro Tabelle und einer Datei LIESMICH.txt mit "
+         "Erklärungen. Bei Gemeinden ist der Export der Beteiligungsplattform enthalten."]),
+      ("So geht es", {"liste": [
+         "Die Inhaberin oder der Inhaber fordert den Export im Konto an.",
+         "Sobald er bereit ist, erscheint ein Download-Link. Er gilt 7 Tage und nur für angemeldete Inhaberinnen und Inhaber."]}),
+      ("Nach einer Kündigung", [
+         "Der Export bleibt bis 30 Tage nach dem Ende des Abos möglich. Danach werden die Daten gelöscht."])]),
+    ("postfach", "Postfach verbinden", "Hilfe: Postfach verbinden | Meyssens",
+     "Postfach per IMAP und SMTP mit App-Passwort verbinden, Verbindung jederzeit trennen. Anleitung lesen.",
+     "Postfach verbinden",
+     "Pakete wie Anfragen oder Offerten nachfassen brauchen Zugriff auf Ihr Postfach. Sie verbinden es im Konto.",
+     [("IMAP mit App-Passwort", [
+         "Für Infomaniak, Hostpoint, Bluewin, Gmail und andere verbinden Sie das Postfach per IMAP und SMTP mit einem "
+         "App-Passwort, das Sie bei Ihrem Anbieter erstellen. Nachrichten werden als Entwurf vorbereitet; gesendet wird "
+         "erst, wenn Sie freigeben."]),
+      ("Kommt als Nächstes", [
+         "Kommt als Nächstes (in Vorbereitung): Postfach über Microsoft 365."]),
+      ("Verbindung trennen", [
+         "Sie können eine Verbindung jederzeit im Konto trennen. Der Zugang wird sofort gelöscht und, wo der Anbieter es "
+         "erlaubt, auch dort widerrufen. Zugangsdaten speichern wir nur verschlüsselt."])]),
+    # Block 1 (web, 28.12.2026, geprüft von zus; Kern-Stand 0320 aktiv seit 29.12., SAAS_ABMELDUNG/SAAS_TEXTVORLAGEN an)
+    ("pakete", "Pakete im Betrieb", "Hilfe: Pakete im Betrieb | Meyssens",
+     "Rechnungen mit PDF, Offerten nachfassen, eigene Textvorlagen und die Abmeldung von Erinnerungen: so arbeiten die Pakete. Anleitung lesen.",
+     "Pakete im Betrieb",
+     "Rechnungen mit PDF, Nachfassen bei Offerten, eigene Textvorlagen und die Abmeldung von Erinnerungen.",
+     [("Rechnungen, Erinnerungen und Mahnungen", [
+         "Rechnungen, Erinnerungen und Mahnungen gehen mit PDF und, bei Rechnungen in CHF, QR-Zahlteil über Ihr Postfach hinaus. "
+         "Bei Rechnungen aus «Rechnungen schreiben» hängt an Erinnerung und Mahnung zusätzlich die Originalrechnung. "
+         "Fehlt ein PDF, geht die Mail nicht hinaus. Sie finden den Entwurf dann unter «Entwürfe» im Abschnitt «Nicht versendet» mit dem Grund."]),
+      ("Offerten nachfassen", [
+         "Nachgefasst wird höchstens zweimal, standardmässig nach 7 und 14 Tagen; die Tage ändern Sie in den Einstellungen. "
+         "Antwortet die Person, hört das Nachfassen auf, auch wenn Sie einen Entwurf schon freigegeben haben."]),
+      ("Textvorlagen für Anfragen", [
+         "Im Konto unter «Textvorlagen» übernehmen Sie fünf Vorlagen Ihrer Branche und passen sie an. "
+         "Platzhalter: {name}, {datum}, {anliegen}, {absender}, {telefon} und {terminlink} (Ihr eigener Link zur Terminbuchung, "
+         "falls Sie einen hinterlegt haben). Stellen in eckigen Klammern, etwa [Preis ergänzen], müssen Sie vor der Freigabe ersetzen. "
+         "Für jede Anfrage wählen wir eine Vorlage nach Stichworten vor; im Entwurf können Sie eine andere wählen."]),
+      ("Abmeldung von Erinnerungen", [
+         "Jede Erinnerung hat unten einen Abmeldelink. Wer sich abmeldet, erhält keine Erinnerungen mehr, auch nicht aus schon "
+         "freigegebenen Entwürfen. Eine telefonische Abmeldung tragen Sie im Konto unter «Abmeldungen» selbst ein. Wieder aufnehmen dürfen Sie eine "
+         "Person nur auf ihren ausdrücklichen Wunsch."])]),
 ]
 
 # --- Recht (E-84, Fassung 2026-12-08) ------------------------------------------------------------------------------
@@ -264,27 +305,25 @@ def _hinweis(text):
 
 
 def _hilfe_inhalt(abschnitte):
-    # Gemeinsame Artikel-Vorlage (C4, 30.12.2026): eine Lesespalte wie die Ratgeber-Artikel (section#inhalt > .lese-raster
-    # > .artikel-text), Support als letzter Zwischentitel; der Kasten «Gespräch anfragen» folgt aus seite_info.hilfe
     teile = []
     for i, (h2, rumpf) in enumerate(abschnitte):
         if isinstance(rumpf, dict):
-            innen = "      <ul>\n%s\n      </ul>\n" % "\n".join("        <li>%s</li>" % x for x in rumpf["liste"])
+            innen = "    <ul>\n%s\n    </ul>\n" % "\n".join("      <li>%s</li>" % x for x in rumpf["liste"])
         else:
-            innen = "".join("      <p>%s</p>\n" % x for x in rumpf)
-        teile.append("%s%s" % ('      <h2 id="h%d">%s</h2>\n' % (i + 1, html.escape(h2)) if h2 else "", innen))
-    teile.append('      <h2 id="support">Support</h2>\n'
-                 '      <p>Fragen beantworten wir per Mail: <a href="mailto:%s">%s</a>. '
-                 'Zurück zur <a href="/hilfe/">Hilfe-Übersicht</a>.</p>\n%s' % (KONTAKT, KONTAKT, support_liste()))
-    return ('<section id="inhalt">\n  <div class="lese-raster">\n    <div class="artikel-text">\n%s    </div>\n  </div>\n</section>\n'
-            % "".join(teile))
+            innen = "".join("    <p>%s</p>\n" % x for x in rumpf)
+        teile.append('<section id="h%d"%s>\n  <div class="artikel-text r">\n    <h2>%s</h2>\n%s  </div>\n</section>\n'
+                     % (i + 1, ' class="flaeche"' if i % 2 else "", html.escape(h2), innen))
+    teile.append('<section id="support">\n  <div class="artikel-text r">\n    <h2>Support</h2>\n'
+                 '    <p>Fragen beantworten wir per Mail: <a href="mailto:%s">%s</a>. '
+                 'Zurück zur <a href="/hilfe/">Hilfe-Übersicht</a>.</p>\n%s  </div>\n</section>\n' % (KONTAKT, KONTAKT, support_liste()))
+    return "".join(teile)
 
 
 def erzeuge(gemeinsam, vorlage_seite, h):
     START, DOMAIN = h["START"], h["DOMAIN"]
     pfade = []
 
-    def seite(stufen, titel, beschreibung, chip, h1, lead, inhalt, hinweis=""):
+    def seite(stufen, titel, beschreibung, chip, h1, lead, inhalt):
         pfad = stufen[-1][1]
         url = DOMAIN + pfad
         kopf, seitenld = h["seitenkopf"](stufen, titel, datum=STAND)
@@ -292,26 +331,22 @@ def erzeuge(gemeinsam, vorlage_seite, h):
             "titel": html.escape(titel), "beschreibung": html.escape(beschreibung), "url": url,
             "seo_kopf": NOINDEX + h["seo_kopf"](url), "chip": html.escape(chip), "h1": h["h1_html"](h1),
             "lead": html.escape(lead), "inhalt": inhalt, "kurzantwort": "", "ld": h["ld"](*seitenld)})
-        fertig = h["fuelle"](vorlage_seite, werte)
-        if pfad.startswith("/hilfe/"):  # Hilfe im Pferd-Stil (a4, 30.12.2026); Rechtsseiten unverändert
-            import seite_info
-            fertig = seite_info.hilfe(fertig, uebersicht=pfad == "/hilfe/", hinweis=html.escape(hinweis))
-        h["schreibe"](pfad.strip("/") + "/index.html", fertig)
+        h["schreibe"](pfad.strip("/") + "/index.html", h["fuelle"](vorlage_seite, werte))
         pfade.append(pfad)
 
     hilfe = ("Hilfe", "/hilfe/")
     kacheln = "\n".join(
         '    <a class="feat tile" href="/hilfe/%s/">\n      <h3>%s</h3>\n      <p>%s</p>\n      <span class="way-go">Zur Hilfe %s</span>\n    </a>'
         % (slug, html.escape(name), html.escape(lead), h["PFEIL"]) for slug, name, _, _, _, lead, _ in HILFE)
-    hu = HILFE_UEBERSICHT
-    seite((START, hilfe), hu["titel"], hu["beschreibung"], "Hilfe", hu["h1"], hu["lead"],
+    seite((START, hilfe), "Hilfe zum Konto bei Meyssens | Meyssens",
+          "Hilfe zu Konto, Zahlung, Kündigung, Export, Postfach und Paketen in der App von Meyssens. Kurz und sachlich. Jetzt lesen.",
+          "Hilfe", "Hilfe zur App", "Antworten zu Konto, Zahlung, Kündigung, Export, Postfach und den Paketen im Betrieb. " + APP_HINWEIS,
           '<section id="themen">\n  <div class="r">\n    <h2>Themen</h2>\n  </div>\n  <div class="feat-grid r">\n%s\n  </div>\n</section>\n'
-          '<section id="support">\n  <div class="artikel-text r">\n    <h2>Support</h2>\n'
-          '    <p>Fragen beantworten wir per Mail: <a href="mailto:%s">%s</a>.</p>\n%s  </div>\n</section>\n' % (kacheln, KONTAKT, KONTAKT, support_liste()),
-          hinweis=APP_HINWEIS)
+          '<section id="support" class="flaeche">\n  <div class="artikel-text r">\n    <h2>Support</h2>\n'
+          '    <p>Fragen beantworten wir per Mail: <a href="mailto:%s">%s</a>.</p>\n%s  </div>\n</section>\n' % (kacheln, KONTAKT, KONTAKT, support_liste()))
     for slug, name, titel, beschreibung, h1, lead, abschnitte in HILFE:
-        seite((START, hilfe, (name, "/hilfe/%s/" % slug)), titel, beschreibung, "Hilfe", h1, lead,
-              _hilfe_inhalt(abschnitte), hinweis=APP_HINWEIS)
+        seite((START, hilfe, (name, "/hilfe/%s/" % slug)), titel, beschreibung, "Hilfe", h1, lead + " " + APP_HINWEIS,
+              _hilfe_inhalt(abschnitte))
     freigegeben = STATUS_SAAS["recht_freigegeben"]
 
     def rechtsseite(stufen, titel, beschreibung, h1, md, f, fest):

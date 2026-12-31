@@ -291,11 +291,11 @@
     "titel": "Schlechtwetterentschädigung Monat für Monat",
     "schritte": [
      "Ausfallstunden je Baustelle aus Zeiterfassung oder Rapport",
-     "Meldung vorbereiten, Rapport je Arbeitsort vorausfüllen",
+     "Meldung bis zum 5. vorbereiten, Rapport je Arbeitsort vorausfüllen",
      "Formulare zum Unterschreiben"
     ],
     "satz": "Meldung und Abrechnung liegen vorbereitet bereit.",
-    "beispiel": "Baustelle Beispielhof, November: 2 Tage Ausfall, Abrechnung bis Ende Februar.",
+    "beispiel": "Baustelle Beispielhof, November: 2 Tage Ausfall, Meldung fällig am 5.12., Abrechnung bis Ende Februar.",
     "daten": "Ihre Zeiterfassung oder Lohnbuchhaltung; Ausgabe im Formular des SECO.",
     "freigabe": "Welche Tage wetterbedingt sind, entscheiden Sie. Die Mitarbeitenden unterschreiben, Sie reichen ein.",
     "datenschutz": "Arbeitszeiten und Löhne nur für die Lohnverantwortlichen sichtbar.",
@@ -550,7 +550,6 @@
   "ablaeufe": [
    {
     "id": "trinkgeld",
-    "nach_mass": true,
     "verkauf": "hoch",
     "titel": "Trinkgeld verteilen und nachweisen",
     "schritte": [
@@ -671,7 +670,6 @@
     "freigabe": "Ob eine Arbeit nötig ist, beurteilt Ihr Fachpersonal. Preise und Rechnung geben Sie frei.",
     "datenschutz": "Kundendaten und Kontrollschild nur für den Auftrag.",
     "id": "werkstattauftrag",
-    "nach_mass": true,
     "verkauf": "hoch"
    },
    {
@@ -826,7 +824,6 @@
     "daten": "Datei-Exporte Ihrer Kasse, des TWINT-Händlerportals und Ihres Kartenanbieters; Kontoauszug camt.053.",
     "freigabe": "Kassensturz und Bargeld bleiben bei Ihnen, die Buchungen geben Sie oder Ihre Treuhänderin frei.",
     "id": "tagesabschluss",
-    "nach_mass": true,
     "verkauf": "hoch"
    },
    {
@@ -941,11 +938,11 @@
     "titel": "Schlechtwetterentschädigung Monat für Monat",
     "schritte": [
      "Ausfallstunden je Baustelle aus Zeiterfassung oder Rapport",
-     "Meldung vorbereiten, Rapport je Arbeitsort vorausfüllen",
+     "Meldung bis zum 5. vorbereiten, Rapport je Arbeitsort vorausfüllen",
      "Formulare zum Unterschreiben"
     ],
     "satz": "Meldung und Abrechnung liegen vorbereitet bereit.",
-    "beispiel": "Baustelle Beispielhof, November: 2 Tage Ausfall, Abrechnung bis Ende Februar.",
+    "beispiel": "Baustelle Beispielhof, November: 2 Tage Ausfall, Meldung fällig am 5.12., Abrechnung bis Ende Februar.",
     "daten": "Ihre Zeiterfassung oder Lohnbuchhaltung; Ausgabe im Formular des SECO.",
     "freigabe": "Welche Tage wetterbedingt sind, entscheiden Sie. Die Mitarbeitenden unterschreiben, Sie reichen ein.",
     "datenschutz": "Arbeitszeiten und Löhne nur für die Lohnverantwortlichen sichtbar.",
@@ -1014,11 +1011,11 @@
     "titel": "Schlechtwetterentschädigung Monat für Monat",
     "schritte": [
      "Ausfallstunden je Baustelle aus Zeiterfassung oder Rapport",
-     "Meldung vorbereiten, Rapport je Arbeitsort vorausfüllen",
+     "Meldung bis zum 5. vorbereiten, Rapport je Arbeitsort vorausfüllen",
      "Formulare zum Unterschreiben"
     ],
     "satz": "Meldung und Abrechnung liegen vorbereitet bereit.",
-    "beispiel": "Baustelle Beispielhof, November: 2 Tage Ausfall, Abrechnung bis Ende Februar.",
+    "beispiel": "Baustelle Beispielhof, November: 2 Tage Ausfall, Meldung fällig am 5.12., Abrechnung bis Ende Februar.",
     "daten": "Ihre Zeiterfassung oder Lohnbuchhaltung; Ausgabe im Formular des SECO.",
     "freigabe": "Welche Tage wetterbedingt sind, entscheiden Sie. Die Mitarbeitenden unterschreiben, Sie reichen ein.",
     "datenschutz": "Arbeitszeiten und Löhne nur für die Lohnverantwortlichen sichtbar.",
@@ -1117,17 +1114,16 @@
   "ablaeufe": [
    {
     "id": "tarif595",
-    "nach_mass": true,
     "verkauf": "hoch",
     "titel": "Krankenkassenbelege nach Tarif 595",
     "schritte": [
-     "Abos und Zahlungen als Liste aus Ihrer Verwaltung (CSV)",
+     "Abos und Zahlungen aus Ihrer Verwaltung oder bexio",
      "Tarifcode zuordnen, fehlende Angaben per Link einholen, Beleg im Format XML 5.0 erstellen",
      "Beleg als PDF und XML an Ihre Mitglieder"
     ],
     "satz": "Ab 1. Januar 2027 ersetzt der Beleg nach Tarif 595 die bisherige Abonnementsbestätigung; die Angaben dafür werden gesammelt und geprüft.",
     "beispiel": "Abo Jahreskarte, CHF 890, Mitglied 1042: Versichertennummer fehlt, Anfrage per Link verschickt.",
-    "daten": "Export Ihrer bisherigen Software als Liste (CSV); Versand an die Krankenkasse nur mit den dafür nötigen Verträgen.",
+    "daten": "Export Ihrer bisherigen Software oder bexio; Versand an die Krankenkasse nur mit den dafür nötigen Verträgen.",
     "freigabe": "Die Zuordnung der Tarifcodes geben Sie einmal frei, den Versand der Belege ebenso.",
     "datenschutz": "Versichertennummer und Geburtsdatum nur für den Beleg; für den elektronischen Versand braucht es die Einwilligung der Kundin oder des Kunden."
    }

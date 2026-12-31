@@ -59,7 +59,7 @@
   "de": "Keine Honorarofferte bleibt liegen.",
   "fr": "Aucune offre d'honoraires ne reste en suspens.",
   "it": "Nessuna offerta d'onorario resta in sospeso.",
-  "en": "No fee proposal gets forgotten."
+  "en": "No fee proposal is left lying."
  },
  "nutzen": {
   "de": "Offene Honorarofferten bleiben im Blick, kurze Nachfragen liegen nach Ihren Fristen als Entwurf bereit, höchstens zweimal. Sie geben jede Nachricht frei.",
@@ -80,13 +80,13 @@
      "de": "Offerte offen",
      "fr": "Offre ouverte",
      "it": "Offerta aperta",
-     "en": "Fee proposal open"
+     "en": "Quote open"
     },
     "text": {
      "de": "Honorarofferte Anbau Beispiel AG, seit 7 Tagen",
      "fr": "Offre d'honoraires agrandissement Beispiel SA, depuis 7 jours",
      "it": "Offerta d'onorario ampliamento Beispiel SA, da 7 giorni",
-     "en": "Fee proposal for the Beispiel Ltd extension, open for 7 days"
+     "en": "Fee proposal Beispiel Ltd extension, 7 days"
     }
    },
    {
@@ -215,7 +215,7 @@
    ],
    "beispiel": {
     "de": "Honorarofferte Anbau Beispiel AG: nach 7 Tagen erste Nachfrage gesendet, am 10. Tag kommt der Auftrag, die zweite Nachfrage entfällt.",
-    "fr": "Offre d'honoraires agrandissement Beispiel AG : première relance envoyée après 7 jours, le mandat arrive le 10e jour, la deuxième relance est supprimée.",
+    "fr": "Offre d'honoraires agrandissement Beispiel AG : première relance envoyée après 7 jours, le mandat arrive le 10e jour, la deuxième relance tombe.",
     "it": "Offerta d'onorario ampliamento Beispiel AG: primo sollecito inviato dopo 7 giorni, il 10° giorno arriva l'incarico, il secondo sollecito non parte.",
     "en": "Fee proposal for the Beispiel AG extension: first follow-up sent after 7 days, the order arrives on day 10, so the second follow-up is dropped."
    }
@@ -279,7 +279,7 @@
     },
     {
      "de": "Monatsrapport und Rechnungsentwurf mit Ihren Ansätzen",
-     "fr": "Rapport mensuel et brouillon de facture avec vos tarifs",
+     "fr": "Rapport mensuel et projet de facture avec vos tarifs",
      "it": "Rapporto mensile e bozza di fattura con le sue tariffe",
      "en": "Monthly report and draft invoice at your rates"
     },
@@ -381,10 +381,10 @@
   "en": "See the package in detail (in German)"
  },
  "kurzantwort": {
-  "de_quelle": "Ein Architekturbüro kann vor allem drei Arbeiten als Abläufe nach Mass (Preis nach Aufwand) automatisieren: die Stundenerfassung nach SIA-Phasen mit daraus entworfenen Akontorechnungen, Entwürfe für Honorarofferten und Sitzungsprotokolle sowie ein Ausschreibungs-Radar für passende öffentliche Aufträge. Die Projektleitung prüft jeden Entwurf und versendet selbst. Bei öffentlichen Aufträgen gilt immer die Frist in der Ausschreibung, und einen Zuschlag des Bundes kann man nur innert 20 Tagen ohne Fristenstillstand anfechten (Art. 56 BöB).",
-  "fr": "Un bureau d'architecture peut surtout automatiser trois tâches par des processus sur mesure (prix selon le travail effectif) : la saisie du temps par phases SIA, avec des factures d'acompte préparées à partir de celle-ci, des brouillons d'offres d'honoraires et de procès-verbaux de séance, ainsi qu'un radar des appels d'offres pour les marchés publics adaptés. La direction de projet vérifie chaque projet et l'envoie elle-même. Pour les marchés publics, c'est toujours le délai indiqué dans l'appel d'offres qui fait foi, et une adjudication de la Confédération ne peut être contestée que dans les 20 jours, sans suspension des délais (art. 56 LMP).",
-  "it": "Uno studio di architettura può automatizzare soprattutto tre lavori con processi su misura (prezzo secondo l'impegno): la registrazione delle ore per fasi SIA, con fatture d'acconto preparate in bozza a partire da essa, bozze di offerte d'onorario e di verbali di riunione, e un radar dei bandi per gli appalti pubblici adatti. La direzione del progetto verifica ogni bozza e la invia di persona. Per gli appalti pubblici vale sempre il termine indicato nel bando, e un'aggiudicazione della Confederazione si può impugnare solo entro 20 giorni, senza sospensione dei termini (art. 56 LAPub).",
-  "en": "An architecture practice can automate three tasks above all as custom processes (priced by effort): recording time by SIA phase, with interim invoices drafted from it, drafts of fee proposals and meeting minutes, and a tender radar for suitable public contracts. The project lead checks every draft and sends it personally. For public contracts the deadline in the tender always applies, and a federal contract award can only be challenged within 20 days, with no suspension of time limits (Art. 56 PPA)."
+  "de_quelle": "Ein Architekturbüro kann vor allem drei Arbeiten automatisieren: die Stundenerfassung nach SIA-Phasen mit daraus entworfenen Akontorechnungen, Entwürfe für Honorarofferten und Sitzungsprotokolle sowie ein Ausschreibungs-Radar für passende öffentliche Aufträge. Die Projektleitung prüft jeden Entwurf und versendet selbst. Bei öffentlichen Aufträgen gilt immer die Frist in der Ausschreibung, und einen Zuschlag des Bundes kann man nur innert 20 Tagen ohne Fristenstillstand anfechten (Art. 56 BöB).",
+  "fr": "Un bureau d'architecture peut surtout automatiser trois tâches : la saisie du temps par phases SIA, avec des factures d'acompte préparées à partir de celle-ci, des projets d'offres d'honoraires et de procès-verbaux de séance, ainsi qu'un radar des appels d'offres pour les marchés publics adaptés. La direction de projet vérifie chaque projet et l'envoie elle-même. Pour les marchés publics, c'est toujours le délai indiqué dans l'appel d'offres qui fait foi, et une adjudication de la Confédération ne peut être contestée que dans les 20 jours, sans suspension des délais (art. 56 LMP).",
+  "it": "Uno studio di architettura può automatizzare soprattutto tre lavori: la registrazione delle ore per fasi SIA, con fatture d'acconto preparate in bozza a partire da essa, bozze di offerte d'onorario e di verbali di riunione, e un radar dei bandi per gli appalti pubblici adatti. La direzione del progetto verifica ogni bozza e la invia di persona. Per gli appalti pubblici vale sempre il termine indicato nel bando, e un'aggiudicazione della Confederazione si può impugnare solo entro 20 giorni, senza sospensione dei termini (art. 56 LAPub).",
+  "en": "An architecture practice can automate three tasks above all: recording time by SIA phase, with interim invoices drafted from it, drafts of fee proposals and meeting minutes, and a tender radar for suitable public contracts. The project lead checks every draft and sends it personally. For public contracts the deadline in the tender always applies, and a federal contract award can only be challenged within 20 days, with no suspension of time limits (Art. 56 PPA)."
  },
  "preis_text": {
   "de_quelle": "Passendes Paket «Offerten nachfassen», damit keine Offerte liegen bleibt: Offene Offerten im Blick, kurze Nachfrage nach Ihren Fristen, höchstens zweimal, jede als Entwurf zur Freigabe. Ab %(monat)s pro Monat, monatlich kündbar.",
