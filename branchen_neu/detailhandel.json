@@ -29,15 +29,15 @@
  "meta": {
   "fr": {
    "title": "Magasins et e-shops : rappels de paiement | Meyssens",
-   "desc": "Factures ouvertes : rappels en brouillon, vous validez, paiements rapprochés. Clôture journalière et retours en complément. Dès %(monat)s par mois."
+   "desc": "Factures ouvertes : rappels en brouillon, vous validez, paiements rapprochés. Dès %(monat)s par mois."
   },
   "it": {
    "title": "Solleciti di pagamento per negozi e shop online | Meyssens",
-   "desc": "Fatture aperte: promemoria e solleciti in bozza, Lei approva, pagamenti abbinati. In più chiusura giornaliera e resi. Da %(monat)s al mese."
+   "desc": "Fatture aperte: promemoria e solleciti in bozza, Lei approva, pagamenti abbinati. Da %(monat)s al mese."
   },
   "en": {
    "title": "Payment reminders for shops and online shops | Meyssens",
-   "desc": "Open invoices: reminders and dunning letters as drafts, you approve, payments are matched. Daily closing and returns as add-ons. From %(monat)s per month."
+   "desc": "Open invoices: reminders and dunning letters as drafts, you approve, payments are matched. From %(monat)s per month."
   }
  },
  "name": {
@@ -81,7 +81,7 @@
     },
     "text": {
      "de": "Rechnung 2026-214, Muster GmbH, CHF 640.00: 10 Tage offen",
-     "fr": "Facture 2026-214, Muster Sàrl, CHF 640.00 : 10 jours ouverte",
+     "fr": "Facture 2026-214, Muster Sàrl, CHF 640.00 : ouverte depuis 10 jours",
      "it": "Fattura 2026-214, Muster Sagl, CHF 640.00: aperta da 10 giorni",
      "en": "Invoice 2026-214, Muster GmbH, CHF 640.00: 10 days open"
     }
@@ -123,7 +123,7 @@
     },
     "text": {
      "de": "Freitag: abgeglichen, Mahnlauf gestoppt",
-     "fr": "Vendredi : rapproché, relances arrêtées",
+     "fr": "Vendredi : rapproché, sommations arrêtées",
      "it": "Venerdì: abbinato, solleciti fermati",
      "en": "Friday: matched, reminders stopped"
     }
@@ -186,7 +186,7 @@
    "paket": true,
    "titel": {
     "de": "Kauf auf Rechnung: Erinnerung, Mahnung, Abgleich",
-    "fr": "Achat sur facture : rappel, relance, rapprochement",
+    "fr": "Achat sur facture : rappel, sommation, rapprochement",
     "it": "Acquisto su fattura: promemoria, sollecito, abbinamento",
     "en": "Buying on invoice: reminder, dunning, matching"
    },
@@ -211,20 +211,21 @@
     },
     {
      "de": "Zahlung aus dem E-Banking zugeordnet, Mahnlauf gestoppt",
-     "fr": "Paiement de l'e-banking rapproché, relances arrêtées",
+     "fr": "Paiement de l'e-banking rapproché, sommations arrêtées",
      "it": "Pagamento dall'e-banking abbinato, solleciti fermati",
      "en": "Payment from e-banking matched, reminders stopped"
     }
    ],
    "beispiel": {
     "de": "Rechnung 2026-219 an die Beispiel AG, CHF 1 180.00: nach 30 Tagen offen, Erinnerung freigegeben, Zahlung am Dienstag abgeglichen.",
-    "fr": "Facture 2026-219 à Exemple SA, CHF 1 180.00 : ouverte après 30 jours, rappel validé, paiement rapproché mardi.",
+    "fr": "Facture 2026-219 à Exemple SA, CHF 1 180.00 : encore ouverte après 30 jours, rappel validé, paiement rapproché mardi.",
     "it": "Fattura 2026-219 alla Esempio SA, CHF 1 180.00: aperta dopo 30 giorni, promemoria approvato, pagamento abbinato martedì.",
     "en": "Invoice 2026-219 to Example Ltd, CHF 1,180.00: open after 30 days, reminder approved, payment matched on Tuesday."
    }
   },
   {
    "id": "tagesabschluss",
+   "nach_mass": true,
    "de_quelle": "Tagesabschluss mit Kasse, TWINT, Karten und Bank",
    "titel": {
     "de": "Tagesabschluss: Kasse, TWINT und Karten mit der Bank abgleichen",
@@ -248,7 +249,7 @@
     {
      "de": "Sie oder Ihre Treuhänderin prüfen Differenzen und geben Buchungen frei",
      "fr": "Vous ou votre fiduciaire vérifiez les écarts et validez les écritures",
-     "it": "Lei o la sua fiduciaria verificate le differenze e approvate le registrazioni",
+     "it": "Lei o la sua fiduciaria verificano le differenze e approvano le registrazioni",
      "en": "You or your accountant check differences and approve the bookings"
     },
     {
@@ -340,13 +341,13 @@
   {
    "titel": {
     "de": "Mahnstufen",
-    "fr": "Niveaux de relance",
+    "fr": "Niveaux de sommation",
     "it": "Livelli di sollecito",
-    "en": "Dunning levels"
+    "en": "Dunning stages"
    },
    "text": {
     "de": "Mahnungen nach Ihren Fristen, auch die letzte Mahnung (in Vorbereitung), Verzugszins auf Wunsch.",
-    "fr": "Rappels selon vos délais, y compris le dernier rappel (en préparation), intérêts moratoires sur demande.",
+    "fr": "Sommations selon vos délais, y compris la dernière sommation (en préparation), intérêts moratoires sur demande.",
     "it": "Solleciti secondo i suoi termini, anche l'ultimo sollecito (in preparazione), interessi di mora su richiesta.",
     "en": "Reminders on your deadlines, including the final reminder (in preparation), late-payment interest on request."
    }
@@ -360,7 +361,7 @@
    },
    "text": {
     "de": "Zahlungen aus dem E-Banking werden zugeordnet, bezahlte Rechnungen fallen aus dem Mahnlauf.",
-    "fr": "Les paiements de l'e-banking sont rapprochés, les factures payées sortent des relances.",
+    "fr": "Les paiements de l'e-banking sont rapprochés, les factures payées sortent de la procédure de sommation.",
     "it": "I pagamenti dall'e-banking vengono abbinati, le fatture pagate escono dai solleciti.",
     "en": "Payments from e-banking are matched; paid invoices drop out of the reminder run."
    }
@@ -385,10 +386,10 @@
   "en": "See the package in detail (in German)"
  },
  "kurzantwort": {
-  "de_quelle": "Ein Laden oder Onlineshop kann mit Meyssens den Tagesabschluss automatisieren: Kasse, TWINT, Kartenzahlungen und Bankgutschriften werden abgeglichen, Buchungsvorschläge und eine Differenzliste entstehen. Dazu kommen Retouren mit vorbereiteter Gutschrift und der Newsletter; Chatbot und Mail-Assistent folgen später. Buchungen und Rückzahlungen geben Sie oder Ihre Treuhänderin frei, Bargeld und Kassensturz bleiben bei Ihnen.",
-  "fr": "Avec Meyssens, un magasin ou une boutique en ligne peut automatiser la clôture journalière : la caisse, TWINT, les paiements par carte et les crédits bancaires sont rapprochés, des propositions d'écritures et une liste des écarts sont établies. S'y ajoutent les retours avec note de crédit préparée et la newsletter ; le chatbot et l'assistant e-mail suivront plus tard. Vous ou votre fiduciaire validez les écritures et les remboursements ; les espèces et le contrôle de caisse restent chez vous.",
-  "it": "Con Meyssens un negozio o uno shop online può automatizzare la chiusura giornaliera: cassa, TWINT, pagamenti con carta e accrediti bancari vengono confrontati, nascono proposte di registrazione e una lista delle differenze. In più ci sono i resi con nota di credito preparata e la newsletter; chatbot e assistente e-mail seguiranno più avanti. Registrazioni e rimborsi li approva Lei o la sua fiduciaria; contanti e controllo di cassa restano a Lei.",
-  "en": "With Meyssens, a shop or online shop can automate its daily closing: till, TWINT, card payments and bank credits are reconciled, and booking proposals and a list of differences are produced. On top of that come returns with a prepared credit note and the newsletter; chatbot and e-mail assistant will follow later. You or your accountant approve bookings and refunds; cash and the till count stay with you."
+  "de_quelle": "Ein Laden oder Onlineshop kann mit Meyssens den Tagesabschluss als Ablauf nach Mass (Preis nach Aufwand) automatisieren: Kasse, TWINT, Kartenzahlungen und Bankgutschriften werden abgeglichen, Buchungsvorschläge und eine Differenzliste entstehen. Dazu kommen Retouren mit vorbereiteter Gutschrift (ebenfalls nach Mass) und der Newsletter (in Vorbereitung); Chatbot und Mail-Assistent folgen später. Buchungen und Rückzahlungen geben Sie oder Ihre Treuhänderin frei, Bargeld und Kassensturz bleiben bei Ihnen.",
+  "fr": "Avec Meyssens, un magasin ou une boutique en ligne peut automatiser la clôture journalière par un processus sur mesure (prix selon le travail effectif) : la caisse, TWINT, les paiements par carte et les crédits bancaires sont rapprochés, des propositions d'écritures et une liste des écarts sont établies. S'y ajoutent les retours avec note de crédit préparée (également sur mesure) et la newsletter (en préparation) ; le chatbot et l'assistant e-mail suivront plus tard. Vous ou votre fiduciaire validez les écritures et les remboursements ; les espèces et le contrôle de caisse restent chez vous.",
+  "it": "Con Meyssens un negozio o uno shop online può automatizzare la chiusura giornaliera con un processo su misura (prezzo secondo l'impegno): cassa, TWINT, pagamenti con carta e accrediti bancari vengono confrontati, nascono proposte di registrazione e una lista delle differenze. In più ci sono i resi con nota di credito preparata (anch'essi su misura) e la newsletter (in preparazione); chatbot e assistente e-mail seguiranno più avanti. Registrazioni e rimborsi li approva Lei o la sua fiduciaria; contanti e controllo di cassa restano a Lei.",
+  "en": "With Meyssens, a shop or online shop can automate its daily closing as a custom process (priced by effort): till, TWINT, card payments and bank credits are reconciled, and booking proposals and a list of differences are produced. On top of that come returns with a prepared credit note (also custom) and the newsletter (in preparation); chatbot and e-mail assistant will follow later. You or your accountant approve bookings and refunds; cash and the till count stay with you."
  },
  "preis_text": {
   "de_quelle": "Passendes Paket «Mahnwesen». Ab %(monat)s pro Monat, monatlich kündbar.",
@@ -412,7 +413,7 @@
    },
    "antwort": {
     "fr": "Il prépare des propositions d'écritures. Vous ou votre fiduciaire les vérifiez et les reprenez. L'appréciation fiscale reste du ressort de la comptabilité.",
-    "it": "Prepara proposte di registrazione. Lei o la sua fiduciaria le verificate e le riprendete. La valutazione fiscale resta alla contabilità.",
+    "it": "Prepara proposte di registrazione. Lei o la sua fiduciaria le verificano e le riprendono. La valutazione fiscale resta alla contabilità.",
     "en": "It prepares booking proposals. You or your accountant check and adopt them. The tax assessment stays with the bookkeeping."
    }
   },

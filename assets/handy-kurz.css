@@ -1,0 +1,88 @@
+/* Handy kürzer (Auftrag Lionel 30.12.2026: Seiten am Handy höchstens rund 7000 px; Agent F1 für zus).
+   <details class="hz">: nur am Handy (bis 760 px) zu, mit Zeile «… ansehen»; am Computer immer offen und ohne diese Zeile,
+   also wie bisher. <details class="hz-frage">: Frage als <summary>, am Computer offen und nicht klickbar (wie eine Überschrift).
+   Text bleibt im HTML. Browser ohne ::details-content: kleines Skript am Seitenende öffnet am Computer (html.hz-alt).
+   Pferd-Stil: schwarz-weiss, Linie --pf-linie, keine Schatten, kein Blau. */
+.hz>summary,.hz-frage>summary{list-style:none;cursor:pointer}
+.hz>summary::-webkit-details-marker,.hz-frage>summary::-webkit-details-marker{display:none}
+.hz>summary:focus-visible,.hz-frage>summary:focus-visible{outline:3px solid var(--pf-ink,#0b0b0c);outline-offset:3px;border-radius:8px}
+@media (min-width:761px){
+  .hz::details-content,.hz-frage::details-content{content-visibility:visible}
+  html.hz-alt .hz>summary{display:none}
+  .hz-frage>summary{cursor:auto;pointer-events:none}
+}
+@supports selector(::details-content){@media (min-width:761px){.hz>summary{display:none}}}
+/* Letztes Element in der Klappe: kein Abstand nach unten, wie vorher als letztes Kind des Abschnitts */
+:is(section,.artikel-text,.abl-text,.r)>.hz:last-child>:last-child{margin-bottom:0}
+@media (max-width:760px){
+  .hz>summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;padding:10px 0;
+    border-top:1px solid var(--pf-linie,#e3e6ea);font:600 15.5px/1.3 var(--pf-schrift,inherit);color:var(--pf-ink,#0b0b0c)}
+  .hz>summary::after,.hz-frage>summary::after{content:"+";flex:none;font:500 22px/1 var(--pf-schrift,inherit);color:var(--pf-ink,#0b0b0c)}
+  .hz[open]>summary::after,.hz-frage[open]>summary::after{content:"\2212"}
+  .hz[open]>summary{margin-bottom:10px}
+  .hz-frage>summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;padding:10px 0}
+  .hz-frage>summary>:is(h3,h4){margin:0!important}
+  .hz-frage{border-top:1px solid var(--pf-linie,#e3e6ea)}
+  .hz-frage[open]>summary{padding-bottom:6px}
+  .hz-frage>:not(summary){margin-bottom:12px}
+}
+
+/* ---------- /ablaeufe-nach-mass/ (body.u-mass) am Handy: Überblick-Karten knapp, Abläufe im Detail mit «… ansehen» ---------- */
+@media (max-width:760px){
+  .u-mass main section{padding-top:2.25rem;padding-bottom:2.25rem}
+  .u-mass .kopf-mitte{margin-bottom:1.25rem}
+  .u-mass .auto-karten{gap:.6rem}
+  .u-mass .auto-karte{gap:.35rem;padding:.9rem 1rem}
+  .u-mass .auto-fluss{display:block;padding:.45rem .65rem;border-radius:10px}
+  .u-mass .auto-fluss li{display:inline;font-size:.8rem}
+  .u-mass .auto-fluss li+li::before{content:"\2192\00a0";position:static;display:inline;width:auto;height:auto;background:none;margin-left:.3em;color:var(--pf-leise,#5b616b)}
+  .u-mass .auto-fluss .af-ic{display:none}
+  .u-mass .auto-fluss li i{display:inline;margin-right:.3em}
+  .u-mass .auto-fluss li>span{display:inline}
+  .u-mass .abl-liste{gap:.75rem}
+  .u-mass .abl-block{gap:0;border:1px solid var(--pf-linie,#e3e6ea);border-radius:18px;padding:1rem 1rem .25rem;background:#fff}
+  .u-mass .abl-block h3{margin-bottom:.5rem}
+  .u-mass .abl-text>.hz[open]{padding-bottom:.5rem}
+  .u-mass .abl-hz[open]{padding-bottom:1rem}
+  .u-mass .abl-start{margin-top:1.25rem}
+  .u-mass .apps-raster{gap:1.25rem}
+  .u-mass .apps-ideen{margin-top:1.75rem}
+  .u-mass .apps-kacheln{gap:.6rem}
+  .u-mass .apps-kacheln li{padding:1rem 1.1rem}
+  .u-mass .stil .feat,.u-mass .feat{padding:1.1rem 1.15rem}
+  .u-mass .feat-grid{gap:.6rem}
+}
+
+/* ---------- /automatisierung/ (body.au-seite) am Handy ---------- */
+@media (max-width:760px){
+  .au-seite main section{padding-top:2.25rem;padding-bottom:2.25rem}
+  .au-seite .kopf-mitte{margin-bottom:1.25rem}
+  .au-seite .au-baustein{padding:14px 0 12px}
+  .au-seite .lz-ablauf,.au-seite .lz-ablauf.drei{gap:1rem;margin-top:1.25rem}
+  .au-seite .feat-grid{gap:.6rem}
+  .au-seite .feat{padding:1.1rem 1.15rem}
+  .au-seite .vn{margin-top:.75rem}
+  .au-seite .qa{padding:0}
+  .au-seite .qa-list{margin-top:1rem}
+  .au-seite .artikel-text>.hz{margin-top:.75rem}
+}
+
+/* ---------- /gemeinden/ (body.gemeinden) ---------- */
+body.gemeinden .pf-item>.hz{margin-top:auto}  /* Ansicht unten in der Karte wie bisher (.pf-geraet{margin-top:auto}) */
+@media (max-width:760px){
+  body.stil.gemeinden main>section:not(.hero){padding-top:2.25rem;padding-bottom:2.25rem}
+  body.gemeinden .kopf-mitte{margin-bottom:1.25rem}
+  body.gemeinden .pf-raster{gap:.75rem}
+  body.gemeinden .pf-item{gap:.6rem;padding:1.1rem 1.1rem .35rem}
+  body.gemeinden .pf-item>.hz[open]{padding-bottom:1rem}
+  body.gemeinden .pilot-karte .hz{margin:.5rem 0}
+  body.gemeinden .g-hz{margin-top:1rem}
+  body.gemeinden .g-hz .g-waerme{margin-top:0}
+}
+@media (max-width:760px){
+  .u-mass .auto-karten+*,.u-mass .hz>.auto-karten{margin-top:0}
+  .u-mass .u-unter{margin-bottom:.5rem}
+  .u-mass #branchen .hz,.u-mass #vereine .hz,.u-mass .apps-ideen .hz{margin-top:.5rem}
+  .u-mass .abl-start{padding:1.1rem}
+  .u-mass .abl-datenschutz{padding:1rem}
+}

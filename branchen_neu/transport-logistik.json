@@ -60,7 +60,7 @@
  },
  "nutzen": {
   "de": "Bleibt eine Rechnung offen, liegt rechtzeitig eine freundliche Erinnerung als Entwurf bereit. Sie geben sie frei, und bezahlte Rechnungen fallen von selbst aus dem Mahnlauf.",
-  "fr": "Si une facture reste ouverte, un rappel aimable est prêt à temps sous forme de brouillon. Vous le validez, et les factures payées sortent d'elles-mêmes du processus de relance.",
+  "fr": "Si une facture reste ouverte, un rappel aimable est prêt à temps sous forme de brouillon. Vous le validez, et les factures payées sortent d'elles-mêmes de la procédure de sommation.",
   "it": "Se una fattura resta aperta, un promemoria cortese è pronto per tempo come bozza. Lei lo approva, e le fatture pagate escono da sole dal ciclo dei solleciti.",
   "en": "If an invoice stays open, a friendly reminder is ready as a draft in good time. You approve it, and paid invoices drop out of the reminder run by themselves."
  },
@@ -123,7 +123,7 @@
     },
     "text": {
      "de": "Mittwoch, 08.40 Uhr: abgeglichen, Mahnlauf gestoppt",
-     "fr": "Mercredi, 8 h 40 : rapproché, relances arrêtées",
+     "fr": "Mercredi, 8 h 40 : rapproché, sommations arrêtées",
      "it": "Mercoledì, ore 8.40: abbinato, solleciti fermati",
      "en": "Wednesday, 8.40: matched, reminders stopped"
     }
@@ -154,7 +154,7 @@
    },
    "text": {
     "de": "Jede Erinnerung und Mahnung liegt zuerst als Entwurf vor. Bei einem Stammkunden passen Sie den Text an, erst nach Ihrer Freigabe geht er hinaus.",
-    "fr": "Chaque rappel et chaque relance sont d'abord prêts sous forme de brouillon. Pour un client régulier, vous adaptez le texte ; il ne part qu'après votre validation.",
+    "fr": "Chaque rappel et chaque sommation sont d'abord prêts sous forme de brouillon. Pour un client régulier, vous adaptez le texte ; il ne part qu'après votre validation.",
     "it": "Ogni promemoria e sollecito è prima pronto come bozza. Per un cliente abituale adatta il testo; parte solo dopo la sua approvazione.",
     "en": "Every reminder and dunning letter is a draft first. For a regular customer you adjust the wording; it only goes out once you approve it."
    }
@@ -186,20 +186,20 @@
    "paket": true,
    "titel": {
     "de": "Offene Rechnungen: Erinnerung, Mahnung, Abgleich",
-    "fr": "Factures ouvertes : rappel, relance, rapprochement",
+    "fr": "Factures ouvertes : rappel, sommation, rapprochement",
     "it": "Fatture aperte: promemoria, sollecito, abbinamento",
     "en": "Open invoices: reminder, dunning, matching"
    },
    "schritte": [
     {
      "de": "QR-Rechnung für Ihre Fuhren, aus Ihrer Software oder neu erstellt",
-     "fr": "Facture QR pour vos transports, depuis votre logiciel ou nouvelle",
+     "fr": "Facture QR pour vos transports, depuis votre logiciel ou nouvellement créée",
      "it": "Fattura QR per i suoi trasporti, dal suo software o creata da zero",
      "en": "QR-bill for your transport jobs, from your software or newly created"
     },
     {
      "de": "Nach Fristablauf Erinnerung, später Mahnung nach Ihren Stufen",
-     "fr": "Après l'échéance, rappel, puis relance selon vos niveaux",
+     "fr": "Après l'échéance, rappel, puis sommation selon vos niveaux",
      "it": "Dopo la scadenza promemoria, poi sollecito secondo i suoi livelli",
      "en": "After the deadline a reminder, later dunning by your stages"
     },
@@ -211,7 +211,7 @@
     },
     {
      "de": "Zahlung aus dem E-Banking zugeordnet, Mahnlauf gestoppt",
-     "fr": "Paiement de l'e-banking attribué, relances arrêtées",
+     "fr": "Paiement de l'e-banking attribué, sommations arrêtées",
      "it": "Pagamento dall'e-banking abbinato, solleciti fermati",
      "en": "Payment from e-banking matched, reminders stopped"
     }
@@ -341,13 +341,13 @@
   {
    "titel": {
     "de": "Mahnstufen",
-    "fr": "Niveaux de relance",
+    "fr": "Niveaux de sommation",
     "it": "Livelli di sollecito",
     "en": "Dunning stages"
    },
    "text": {
     "de": "Mahnungen nach Ihren Fristen, auch die letzte Mahnung (in Vorbereitung), Verzugszins auf Wunsch.",
-    "fr": "Rappels selon vos délais, y compris le dernier rappel (en préparation), intérêts moratoires sur demande.",
+    "fr": "Sommations selon vos délais, y compris la dernière sommation (en préparation), intérêts moratoires sur demande.",
     "it": "Solleciti secondo i suoi termini, anche l'ultimo sollecito (in preparazione), interessi di mora su richiesta.",
     "en": "Reminders on your deadlines, including the final reminder (in preparation), late-payment interest on request."
    }
@@ -361,7 +361,7 @@
    },
    "text": {
     "de": "Zahlungen aus dem E-Banking werden zugeordnet, Bezahltes fällt aus dem Mahnlauf.",
-    "fr": "Les paiements de l'e-banking sont attribués, ce qui est payé sort des relances.",
+    "fr": "Les paiements de l'e-banking sont attribués, ce qui est payé sort de la procédure de sommation.",
     "it": "I pagamenti dall'e-banking vengono abbinati, ciò che è pagato esce dai solleciti.",
     "en": "Payments from e-banking are matched; paid invoices leave the reminder run."
    }

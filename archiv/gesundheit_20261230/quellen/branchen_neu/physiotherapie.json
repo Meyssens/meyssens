@@ -1,0 +1,501 @@
+{
+ "aufbau": 2,
+ "paket": "anfragen",
+ "rechner": {
+  "stunden_monat": 8,
+  "stundensatz": 55,
+  "taetigkeit": {
+   "de": "Anfragen beantworten, Termine abstimmen und offene Anfragen nachfassen",
+   "fr": "Répondre aux demandes, convenir des rendez-vous et relancer les demandes en suspens",
+   "it": "Rispondere alle richieste, concordare gli appuntamenti e sollecitare le richieste aperte",
+   "en": "Answering enquiries, arranging appointments and following up open enquiries"
+  }
+ },
+ "icon": "<circle cx=\"12\" cy=\"4.5\" r=\"2\"/><path d=\"M12 7v7l-4 7M12 14l4 7\"/><path d=\"M6 10.5h12\"/>",
+ "allgemein": {
+  "b.anfrage.lead": {
+   "de": "Schreiben Sie uns, welches Praxisprogramm Sie nutzen und was Sie heute von Hand machen. Wir antworten per E-Mail mit einem Vorschlag. Die Anfrage ist unverbindlich.",
+   "fr": "Indiquez-nous le logiciel de cabinet que vous utilisez et ce que vous faites aujourd'hui à la main. Nous répondons par e-mail avec une proposition. La demande est sans engagement.",
+   "it": "Ci scriva quale programma per lo studio usa e cosa fa oggi a mano. Rispondiamo per e-mail con una proposta. La richiesta è senza impegno.",
+   "en": "Tell us which practice software you use and what you do by hand today. We reply by e-mail with a proposal. The enquiry is non-binding."
+  },
+  "anf.org": {
+   "de": "Praxis",
+   "fr": "Cabinet",
+   "it": "Studio",
+   "en": "Practice"
+  }
+ },
+ "meta": {
+  "fr": {
+   "title": "Physiothérapie : demandes et garanties | Meyssens",
+   "desc": "Projet de réponse rapide aux demandes, garanties de prise en charge en attente relancées. Vous validez. Dès %(monat)s par mois."
+  },
+  "it": {
+   "title": "Fisioterapia: richieste e garanzie dei costi | Meyssens",
+   "desc": "Bozza di risposta rapida alle richieste, garanzie dei costi aperte sollecitate. Lei approva. Da %(monat)s al mese."
+  },
+  "en": {
+   "title": "Physiotherapy: requests and cost approvals | Meyssens",
+   "desc": "Appointment requests get a quick draft reply, open cost approvals are followed up. You approve. From %(monat)s per month."
+  }
+ },
+ "name": {
+  "de": "Physiotherapie",
+  "fr": "Physiothérapie",
+  "it": "Fisioterapia",
+  "en": "Physiotherapy"
+ },
+ "chip": {
+  "de": "Für Physiotherapiepraxen",
+  "fr": "Pour cabinets de physiothérapie",
+  "it": "Per studi di fisioterapia",
+  "en": "For physiotherapy practices"
+ },
+ "h1": {
+  "de": "Anfragen sind rasch beantwortet, und keine Verordnung läuft unbemerkt aus.",
+  "fr": "Les demandes reçoivent vite une réponse, et aucune ordonnance n'expire sans que vous le voyiez.",
+  "it": "Le richieste ricevono presto risposta e nessuna prescrizione scade senza che Lei se ne accorga.",
+  "en": "Enquiries are answered quickly, and no prescription runs out unnoticed."
+ },
+ "nutzen": {
+  "de": "Für jede Terminanfrage liegt ein Antwortentwurf bereit, in den Sie den freien Termin einsetzen, und offene Kostengutsprachen werden als Entwurf nachgefasst. Was die Praxis verlässt, geben Sie frei.",
+  "fr": "Pour chaque demande de rendez-vous, un projet de réponse est prêt, où vous mettez le créneau libre, et les garanties de prise en charge en suspens sont relancées en brouillon. Vous validez ce qui quitte le cabinet.",
+  "it": "Per ogni richiesta di appuntamento è pronta una bozza di risposta in cui inserisce l'orario libero, e le garanzie di pagamento aperte vengono sollecitate come bozza. Ciò che lascia lo studio lo approva Lei.",
+  "en": "For every appointment request a draft reply is ready for you to add the free slot, and open cost approvals are followed up as drafts. You approve whatever leaves the practice."
+ },
+ "fluss": {
+  "aria": {
+   "de": "Beispiel mit erfundenen Daten: Andrea Muster fragt mit ihrer Verordnung einen Abendtermin an, ein Antwortentwurf mit freiem Termin wird vorbereitet, das Praxisteam prüft und gibt frei, und der Termin am Mittwoch, 18.00 Uhr, steht im Kalender.",
+   "fr": "Exemple avec des données fictives : Andrea Muster demande un rendez-vous en soirée avec son ordonnance, un projet de réponse avec un créneau libre est préparé, l'équipe du cabinet vérifie et valide, et le rendez-vous de mercredi à 18 h figure dans l'agenda.",
+   "it": "Esempio con dati inventati: Andrea Muster chiede un appuntamento serale con la sua prescrizione, viene preparata una bozza di risposta con un orario libero, il team dello studio controlla e approva, e l'appuntamento di mercoledì alle 18.00 è in agenda.",
+   "en": "Example with made-up data: Andrea Muster asks for an evening appointment with her prescription, a draft reply with a free slot is prepared, the practice team checks and approves it, and the appointment on Wednesday at 18.00 is in the calendar."
+  },
+  "schritte": [
+   {
+    "titel": {
+     "de": "Terminanfrage",
+     "fr": "Demande de rendez-vous",
+     "it": "Richiesta di appuntamento",
+     "en": "Appointment request"
+    },
+    "text": {
+     "de": "Andrea Muster, mit Verordnung, wünscht einen Abendtermin",
+     "fr": "Andrea Muster, avec ordonnance, souhaite un rendez-vous le soir",
+     "it": "Andrea Muster, con prescrizione, desidera un appuntamento serale",
+     "en": "Andrea Muster, with a prescription, would like an evening slot"
+    }
+   },
+   {
+    "titel": {
+     "de": "Antwort vorbereitet",
+     "fr": "Réponse préparée",
+     "it": "Risposta preparata",
+     "en": "Reply prepared"
+    },
+    "text": {
+     "de": "«Passt Ihnen Mittwoch, 18.00 Uhr?»",
+     "fr": "« Mercredi à 18 h, cela vous convient ? »",
+     "it": "«Le va bene mercoledì alle 18.00?»",
+     "en": "“Does Wednesday at 18.00 suit you?”"
+    }
+   },
+   {
+    "titel": {
+     "de": "Praxisteam prüft",
+     "fr": "L'équipe vérifie",
+     "it": "Il team controlla",
+     "en": "Team checks"
+    },
+    "text": {
+     "de": "Ein kurzer Blick auf den Termin, dann die Freigabe",
+     "fr": "Un coup d'œil au créneau, puis la validation",
+     "it": "Uno sguardo all'orario, poi l'approvazione",
+     "en": "A quick look at the slot, then approval"
+    }
+   },
+   {
+    "titel": {
+     "de": "Termin steht",
+     "fr": "Rendez-vous fixé",
+     "it": "Appuntamento fissato",
+     "en": "Appointment set"
+    },
+    "text": {
+     "de": "Mittwoch, 18.00 Uhr, im Praxiskalender",
+     "fr": "Mercredi, 18 h, dans l'agenda du cabinet",
+     "it": "Mercoledì, ore 18.00, nell'agenda dello studio",
+     "en": "Wednesday, 18.00, in the practice calendar"
+    }
+   }
+  ]
+ },
+ "karten": [
+  {
+   "titel": {
+    "de": "Weniger Telefon am Empfang",
+    "fr": "Moins de téléphone à l'accueil",
+    "it": "Meno telefonate alla reception",
+    "en": "Fewer calls at reception"
+   },
+   "text": {
+    "de": "Terminanfragen aus Ihrem Postfach kommen an einem Ort an. Für jede liegt ein Antwortentwurf bereit, Sie setzen den Termin ein und geben frei.",
+    "fr": "Les demandes de rendez-vous de votre boîte mail arrivent au même endroit. Pour chacune, un projet de réponse est prêt, vous y mettez le rendez-vous et le validez.",
+    "it": "Le richieste di appuntamento dalla sua casella e-mail arrivano in un unico posto. Per ognuna è pronta una bozza di risposta, Lei inserisce l'appuntamento e la approva.",
+    "en": "Appointment requests from your inbox arrive in one place. A draft reply is ready for each one; you add the slot and approve it."
+   }
+  },
+  {
+   "titel": {
+    "de": "Offene Kostengutsprachen nachfassen",
+    "fr": "Relancer les garanties de prise en charge en attente",
+    "it": "Sollecitare le garanzie dei costi aperte",
+    "en": "Follow up on open cost approvals"
+   },
+   "text": {
+    "de": "Erinnerung als Entwurf zur Freigabe. Fristen überwachen Sie selbst.",
+    "fr": "Rappel sous forme de brouillon à valider. Vous surveillez vous-même les délais.",
+    "it": "Promemoria come bozza da approvare. Le scadenze le sorveglia Lei.",
+    "en": "Reminder as a draft for your approval. You monitor the deadlines yourself."
+   },
+   "fachwort": {
+    "de": "Kostengutsprache: die Zusage der Krankenkasse, die Kosten der weiteren Behandlung zu übernehmen.",
+    "fr": "Garantie de prise en charge : l'accord de la caisse-maladie de payer la suite du traitement.",
+    "it": "Garanzia di assunzione dei costi: l'impegno della cassa malati a pagare il seguito del trattamento.",
+    "en": "Cost approval: the health insurer's agreement to pay for further treatment."
+   }
+  },
+  {
+   "titel": {
+    "de": "Bereit für Tarif 595",
+    "fr": "Prêt pour le tarif 595",
+    "it": "Pronti per la tariffa 595",
+    "en": "Ready for tariff 595"
+   },
+   "text": {
+    "de": "Ab 1. Januar 2027 ersetzt der Beleg nach Tarif 595 die bisherige Abonnementsbestätigung. Die Angaben werden gesammelt, der Beleg vorbereitet, Sie geben den Versand frei.",
+    "fr": "Dès le 1er janvier 2027, le justificatif selon le tarif 595 remplace l'actuelle confirmation d'abonnement. Les données sont rassemblées, le justificatif préparé ; vous validez l'envoi.",
+    "it": "Dal 1° gennaio 2027 la ricevuta secondo la tariffa 595 sostituisce l'attuale conferma d'abbonamento. I dati vengono raccolti, la ricevuta preparata; l'invio lo approva Lei.",
+    "en": "From 1 January 2027, a receipt under tariff 595 replaces the current subscription confirmation. The details are gathered, the receipt is prepared, and you approve sending it."
+   },
+   "fachwort": {
+    "de": "Tarif 595: der Tarif für Präventions- und Trainingsangebote, etwa ein Trainingsabo nach der Therapie.",
+    "fr": "Tarif 595 : le tarif pour les offres de prévention et d'entraînement, par exemple un abonnement d'entraînement après la thérapie.",
+    "it": "Tariffa 595: la tariffa per le offerte di prevenzione e allenamento, per esempio un abbonamento di allenamento dopo la terapia.",
+    "en": "Tariff 595: the tariff for prevention and training services, such as a training subscription after therapy."
+   }
+  }
+ ],
+ "ablaeufe": [
+  {
+   "id": "terminanfrage",
+   "paket": true,
+   "titel": {
+    "de": "Terminanfrage: Antwort mit Terminvorschlag",
+    "fr": "Demande de rendez-vous : réponse avec proposition",
+    "it": "Richiesta di appuntamento: risposta con proposta",
+    "en": "Appointment request: reply with a suggested slot"
+   },
+   "schritte": [
+    {
+     "de": "Terminwünsche aus Ihrem Postfach an einem Ort",
+     "fr": "Souhaits de rendez-vous de votre boîte mail au même endroit",
+     "it": "Richieste di appuntamento dalla sua casella e-mail in un posto",
+     "en": "Appointment requests from your inbox in one place"
+    },
+    {
+     "de": "Antwortentwurf, den freien Termin setzen Sie ein",
+     "fr": "Projet de réponse, vous y mettez le créneau libre",
+     "it": "Bozza di risposta, l'orario libero lo inserisce Lei",
+     "en": "Draft reply, you add the free slot"
+    },
+    {
+     "de": "Das Praxisteam prüft den Termin und gibt die Antwort frei",
+     "fr": "L'équipe du cabinet vérifie le créneau et valide la réponse",
+     "it": "Il team dello studio controlla l'orario e approva la risposta",
+     "en": "The practice team checks the slot and approves the reply"
+    },
+    {
+     "de": "Termin vereinbart; ohne Rückmeldung liegt ein Nachfass-Entwurf bereit",
+     "fr": "Rendez-vous convenu ; sans retour, une relance est prête en brouillon",
+     "it": "Appuntamento fissato; senza risposta è pronta una bozza di sollecito",
+     "en": "Appointment agreed; if no reply comes, a follow-up draft is ready"
+    }
+   ],
+   "beispiel": {
+    "de": "Herr Beispiel fragt nach einem Termin vor der Arbeit: Vorschlag Dienstag, 07.15 Uhr, vom Praxisteam eingesetzt und freigegeben.",
+    "fr": "M. Exemple demande un rendez-vous avant le travail : proposition mardi à 7 h 15, insérée et validée par l'équipe du cabinet.",
+    "it": "Il signor Esempio chiede un appuntamento prima del lavoro: proposta martedì alle 7.15, inserita e approvata dal team dello studio.",
+    "en": "Mr Example asks for a slot before work: Tuesday at 7.15 suggested, added and approved by the practice team."
+   }
+  },
+  {
+   "id": "verordnungen",
+   "de_quelle": "Verordnungen und Kostengutsprachen anfragen",
+   "titel": {
+    "de": "Verordnungen und Kostengutsprachen anfragen",
+    "fr": "Demander ordonnances et garanties de prise en charge",
+    "it": "Chiedere prescrizioni e garanzie dei costi",
+    "en": "Request prescriptions and cost approvals"
+   },
+   "schritte": [
+    {
+     "de": "Verordnung als Scan oder PDF, dazu der Sitzungszähler",
+     "fr": "Ordonnance en scan ou PDF, avec le compteur de séances",
+     "it": "Prescrizione come scansione o PDF, con il contatore delle sedute",
+     "en": "Prescription as a scan or PDF, plus the session count"
+    },
+    {
+     "de": "Pflichtangaben geprüft, Sitzungen gezählt",
+     "fr": "Mentions obligatoires vérifiées, séances comptées",
+     "it": "Dati obbligatori controllati, sedute contate",
+     "en": "Required details checked, sessions counted"
+    },
+    {
+     "de": "Sie geben jede Anfrage frei; das Gesuch stellt die Ärztin oder der Arzt",
+     "fr": "Vous validez chaque demande ; la requête est déposée par le médecin",
+     "it": "Lei approva ogni richiesta; la domanda la presenta il medico",
+     "en": "You approve every request; the doctor submits the application"
+    },
+    {
+     "de": "Pendenzenliste mit offenen Gesuchen",
+     "fr": "Liste des tâches avec les requêtes ouvertes",
+     "it": "Elenco delle pendenze con le domande aperte",
+     "en": "To-do list with open applications"
+    }
+   ],
+   "beispiel": {
+    "de": "Patient 0412: Sitzung 33 von 36, Langzeitverordnung angefragt am 04.11., Kostengutsprache noch offen.",
+    "fr": "Patient 0412 : séance 33 sur 36, ordonnance de longue durée demandée le 04.11, garantie de prise en charge encore en attente.",
+    "it": "Paziente 0412: seduta 33 di 36, prescrizione a lungo termine richiesta il 04.11, garanzia dei costi ancora aperta.",
+    "en": "Patient 0412: session 33 of 36, long-term prescription requested on 4 Nov, cost approval still pending."
+   },
+   "nach_mass": true
+  },
+  {
+   "id": "tarif595",
+   "de_quelle": "Krankenkassenbelege nach Tarif 595",
+   "titel": {
+    "de": "Trainingsabo: Beleg für die Krankenkasse",
+    "fr": "Abonnement d'entraînement : justificatif pour la caisse",
+    "it": "Abbonamento di allenamento: ricevuta per la cassa malati",
+    "en": "Training subscription: receipt for the health insurer"
+   },
+   "schritte": [
+    {
+     "de": "Abos und Zahlungen aus Ihrer Verwaltung oder bexio",
+     "fr": "Abonnements et paiements tirés de votre gestion ou de bexio",
+     "it": "Abbonamenti e pagamenti dalla sua gestione o da bexio",
+     "en": "Subscriptions and payments from your admin system or bexio"
+    },
+    {
+     "de": "Tarifcode zugeordnet, fehlende Angaben per Link angefragt",
+     "fr": "Code tarifaire attribué, données manquantes demandées par lien",
+     "it": "Codice tariffale assegnato, dati mancanti chiesti tramite link",
+     "en": "Tariff code assigned, missing details requested via a link"
+    },
+    {
+     "de": "Sie geben die Tarifcodes einmal frei, ebenso den Versand der Belege",
+     "fr": "Vous validez une fois les codes tarifaires, et l'envoi des justificatifs",
+     "it": "Lei approva una volta i codici tariffali, e anche l'invio delle ricevute",
+     "en": "You approve the tariff codes once, and the sending of receipts too"
+    },
+    {
+     "de": "Beleg im Format XML 5.0 und als PDF an die Kundschaft",
+     "fr": "Justificatif au format XML 5.0 et en PDF pour la clientèle",
+     "it": "Ricevuta in formato XML 5.0 e in PDF alla clientela",
+     "en": "Receipt in XML 5.0 format and as a PDF for the customer"
+    }
+   ],
+   "beispiel": {
+    "de": "Jahreskarte CHF 890, Mitglied 1042: Die Versichertennummer fehlt, die Anfrage per Link liegt bereit.",
+    "fr": "Carte annuelle CHF 890, membre 1042 : le numéro d'assuré manque, la demande par lien est prête.",
+    "it": "Tessera annuale CHF 890, membro 1042: manca il numero d'assicurato, la richiesta tramite link è pronta.",
+    "en": "Annual pass CHF 890, member 1042: the insurance number is missing, the request via link is ready."
+   }
+  }
+ ],
+ "paket_leistungen": [
+  {
+   "titel": {
+    "de": "Anfragen sammeln",
+    "fr": "Regrouper les demandes",
+    "it": "Raccogliere le richieste",
+    "en": "Collect enquiries"
+   },
+   "text": {
+    "de": "Terminanfragen aus Ihrem Postfach an einem Ort.",
+    "fr": "Demandes de rendez-vous de votre boîte mail au même endroit.",
+    "it": "Richieste di appuntamento dalla sua casella e-mail in un unico posto.",
+    "en": "Appointment requests from your inbox in one place."
+   }
+  },
+  {
+   "titel": {
+    "de": "Antwortentwurf",
+    "fr": "Projet de réponse",
+    "it": "Bozza di risposta",
+    "en": "Draft reply"
+   },
+   "text": {
+    "de": "Antwortentwurf mit Ihren Praxisangaben und Preisen, etwa für Trainingsabos, bereit zur Freigabe.",
+    "fr": "Projet de réponse avec les informations et les prix de votre cabinet, par exemple pour les abonnements d'entraînement, prêt à valider.",
+    "it": "Bozza di risposta con le indicazioni e i prezzi del suo studio, per esempio per gli abbonamenti di allenamento, pronta da approvare.",
+    "en": "Draft reply with your practice details and prices, for example for training subscriptions, ready to approve."
+   }
+  },
+  {
+   "titel": {
+    "de": "Nachfassen",
+    "fr": "Relance",
+    "it": "Sollecito",
+    "en": "Follow-up"
+   },
+   "text": {
+    "de": "Bleibt eine Rückmeldung aus, liegt nach Tagen, die Sie festlegen, ein Entwurf bereit.",
+    "fr": "Sans retour, une relance est prête en brouillon après le nombre de jours que vous fixez.",
+    "it": "Se una risposta non arriva, dopo i giorni che stabilisce Lei è pronta una bozza.",
+    "en": "If no reply comes, a draft is ready after the number of days you set."
+   }
+  },
+  {
+   "titel": {
+    "de": "Terminbuchung (in Vorbereitung)",
+    "fr": "Prise de rendez-vous (en préparation)",
+    "it": "Prenotazione (in preparazione)",
+    "en": "Booking (in preparation)"
+   },
+   "text": {
+    "de": "Patientinnen und Patienten buchen selbst einen freien Termin aus Ihrem Kalender.",
+    "fr": "Les patients réservent eux-mêmes un créneau libre dans votre agenda.",
+    "it": "I pazienti prenotano da soli un orario libero dalla sua agenda.",
+    "en": "Patients book a free slot from your calendar themselves."
+   }
+  }
+ ],
+ "kommt": {
+  "de": "Anfragen direkt aus dem Kontaktformular Ihrer Website.",
+  "fr": "Demandes reçues directement du formulaire de contact de votre site.",
+  "it": "Richieste direttamente dal modulo di contatto del suo sito.",
+  "en": "Enquiries straight from the contact form on your website."
+ },
+ "paket_titel": {
+  "de": "Das Paket für Ihre Physiotherapiepraxis",
+  "fr": "Le forfait pour votre cabinet de physiothérapie",
+  "it": "Il pacchetto per il suo studio di fisioterapia",
+  "en": "The package for your physiotherapy practice"
+ },
+ "paket_name": {
+  "de": "Anfragen",
+  "fr": "Demandes",
+  "it": "Richieste",
+  "en": "Enquiries"
+ },
+ "paket_link": {
+  "de": "Paket im Detail ansehen",
+  "fr": "Voir le forfait en détail (en allemand)",
+  "it": "Vedere il pacchetto in dettaglio (in tedesco)",
+  "en": "See the package in detail (in German)"
+ },
+ "kurzantwort": {
+  "de_quelle": "Eine Physiotherapiepraxis kann mit Meyssens Terminanfragen mit Antwortentwürfen beantworten und offene Kostengutsprachen als Entwurf nachfassen; Fristen überwachen Sie selbst. Jede Anfrage gibt die Praxis frei. Gesundheitsdaten sind besonders schützenswert und unterstehen dem Berufsgeheimnis.",
+  "fr": "Avec Meyssens, un cabinet de physiothérapie peut répondre aux demandes de rendez-vous avec des projets de réponse et relancer sous forme de brouillon les garanties de prise en charge en attente ; vous surveillez vous-même les délais. Le cabinet valide chaque demande. Les données de santé sont particulièrement sensibles et soumises au secret professionnel.",
+  "it": "Con Meyssens uno studio di fisioterapia può rispondere alle richieste di appuntamento con bozze di risposta e sollecitare come bozza le garanzie dei costi ancora aperte; le scadenze le sorveglia Lei. Ogni richiesta la approva lo studio. I dati sanitari sono particolarmente degni di protezione e sottostanno al segreto professionale.",
+  "en": "With Meyssens, a physiotherapy practice can answer appointment requests with draft replies and follow up on open cost approvals as drafts; you monitor the deadlines yourself. The practice approves every request. Health data is particularly sensitive and subject to professional secrecy."
+ },
+ "preis_text": {
+  "de_quelle": "Passendes Paket «Anfragen». Ab %(monat)s pro Monat, monatlich kündbar.",
+  "fr": "Forfait adapté « Demandes ». Dès %(monat)s par mois, résiliable chaque mois.",
+  "it": "Pacchetto adatto «Richieste». Da %(monat)s al mese, disdicibile ogni mese.",
+  "en": "Suitable package “Enquiries”. From %(monat)s per month, cancellable monthly."
+ },
+ "schweiz": {
+  "de_quelle": "Gesundheitsdaten sind nach dem Datenschutzgesetz (DSG) besonders schützenswert und unterstehen dem Berufsgeheimnis. Für Personendaten gelten bei uns zwei Bedingungen: Vertrag zur Auftragsbearbeitung und Datenminimierung.",
+  "fr": "Selon la loi sur la protection des données (LPD), les données de santé sont particulièrement sensibles et soumises au secret professionnel. Pour les données personnelles, deux conditions s'appliquent chez nous : contrat de sous-traitance et minimisation des données.",
+  "it": "Secondo la legge sulla protezione dei dati (LPD), i dati sanitari sono particolarmente degni di protezione e sottostanno al segreto professionale. Per i dati personali da noi valgono due condizioni: contratto di elaborazione su mandato e minimizzazione dei dati.",
+  "en": "Under the Data Protection Act (FADP), health data is particularly sensitive and subject to professional secrecy. For personal data we apply two conditions: a data processing agreement and data minimisation."
+ },
+ "faq": [
+  {
+   "de_quelle": "Wählt der Ablauf Tarifpositionen aus?",
+   "frage": {
+    "fr": "Le déroulement choisit-il les positions tarifaires ?",
+    "it": "Il flusso sceglie le posizioni tariffali?",
+    "en": "Does the workflow choose the tariff items?"
+   },
+   "antwort": {
+    "fr": "Non. Vous définissez une fois l'attribution des codes tarifaires pour vos offres et la validez. Le cabinet est responsable du contenu du traitement et de sa facturation.",
+    "it": "No. L'assegnazione dei codici tariffali per le sue offerte la stabilisce Lei una volta e la approva. Del contenuto del trattamento e della sua fatturazione risponde lo studio.",
+    "en": "No. You set the assignment of tariff codes for your services once and approve it. The practice is responsible for the content of the treatment and its billing."
+   }
+  },
+  {
+   "de_quelle": "Funktioniert das mit meinem Praxisprogramm?",
+   "frage": {
+    "fr": "Est-ce que cela fonctionne avec mon logiciel de cabinet ?",
+    "it": "Funziona con il mio programma per lo studio?",
+    "en": "Does this work with my practice software?"
+   },
+   "antwort": {
+    "fr": "Cela dépend des exportations de votre logiciel. Nous le vérifions avant de promettre quoi que ce soit.",
+    "it": "Dipende dalle esportazioni del suo programma. Lo verifichiamo prima di promettere qualcosa.",
+    "en": "That depends on what your software can export. We check this before promising anything."
+   }
+  },
+  {
+   "de_quelle": "Wer stellt das Gesuch um Kostengutsprache?",
+   "frage": {
+    "fr": "Qui dépose la demande de garantie de prise en charge ?",
+    "it": "Chi presenta la domanda di garanzia di assunzione dei costi?",
+    "en": "Who submits the application for cost approval?"
+   },
+   "antwort": {
+    "fr": "Le médecin prescripteur. Le forfait Demandes relance les garanties de prise en charge en attente sous forme de brouillon à valider ; vous surveillez vous-même les délais.",
+    "it": "Il medico prescrivente. Il pacchetto Richieste sollecita come bozza da approvare le garanzie dei costi aperte; le scadenze le sorveglia Lei.",
+    "en": "The prescribing doctor. The Enquiries package follows up on open cost approvals as drafts for your approval; you monitor the deadlines yourself."
+   }
+  },
+  {
+   "de_quelle": "Was kostet die Automatisierung für eine Physiotherapiepraxis?",
+   "frage": {
+    "fr": "Combien coûte l'automatisation pour un cabinet de physiothérapie ?",
+    "it": "Quanto costa l'automazione per uno studio di fisioterapia?",
+    "en": "What does automation cost for a physiotherapy practice?"
+   },
+   "antwort": {
+    "fr": "Pour ce secteur, le forfait « Demandes » convient. Prix et durée : voir « Vos offres » plus haut. Tous les prix mensuels figurent sur la page Prix.",
+    "it": "Per questo settore è adatto il pacchetto «Richieste». Prezzo e durata: vedi «Le sue offerte» più in alto. Tutti i prezzi mensili si trovano nella pagina Prezzi.",
+    "en": "For this industry the “Enquiries” package fits. Price and term: see “Your options” above. All monthly prices are on the Prices page."
+   }
+  },
+  {
+   "de_quelle": "Wo werden die Patientendaten gespeichert?",
+   "frage": {
+    "fr": "Où les données des patients sont-elles stockées ?",
+    "it": "Dove vengono salvati i dati dei pazienti?",
+    "en": "Where is patient data stored?"
+   },
+   "antwort": {
+    "fr": "Les déroulements fonctionnent uniquement avec un contrat de sous-traitance ; nous vous indiquons le lieu de stockage avant le démarrage. Pour les données personnelles, la minimisation des données s'applique en outre chez nous.",
+    "it": "I flussi lavorano solo con un contratto di elaborazione su mandato; il luogo di archiviazione glielo indichiamo prima dell'avvio. Per i dati personali da noi vale inoltre la minimizzazione dei dati.",
+    "en": "The workflows only run with a data processing agreement, and we tell you the storage location before the start. For personal data we also apply data minimisation."
+   }
+  }
+ ],
+ "weitere": [
+  "website-chatbot",
+  "mail-assistent"
+ ],
+ "weitere_namen": {
+  "website-chatbot": {
+   "fr": "Chatbot pour site web",
+   "it": "Chatbot per il sito",
+   "en": "Website chatbot"
+  },
+  "mail-assistent": {
+   "fr": "Assistant e-mail",
+   "it": "Assistente e-mail",
+   "en": "E-mail assistant"
+  }
+ }
+}

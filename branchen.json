@@ -358,7 +358,7 @@
     "kurz": "Aufträge finden, Kundenanfragen ordnen und Offerten vorbereiten.",
     "beschreibung": "Digitale Werkzeuge für Elektro-Handwerksbetriebe: Anfragen ordnen, Ausschreibungen finden, Fragen auf der Website beantworten. Mit Beispielszenarien.",
     "intro": "Aufträge für Elektroinstallationen kommen auf zwei Wegen in den Betrieb: als Anfragen von Privaten, Hausverwaltungen und Firmen per Telefon, E-Mail oder Website und als öffentliche Ausschreibungen von Gemeinden und Kantonen auf simap.ch. Elektroinstallateure sind dabei meist bei der Kundschaft vor Ort unterwegs. Wer Anfragen schnell einordnet, passende Ausschreibungen rechtzeitig sieht und Offerten nicht jedes Mal neu zusammensucht, kann besser planen und verliert weniger Aufträge. Es geht nicht darum, den persönlichen Kontakt zu ersetzen, sondern Routinearbeit im Büro zu verringern, ob die Offerte heute in Excel oder in einer Branchensoftware entsteht.",
-    "kurzantwort": "Ein Elektrobetrieb kann mit Meyssens öffentliche Ausschreibungen auf simap.ch im Blick behalten, Anfragen mit Antwortentwürfen aus eigenen Vorlagen schneller beantworten und Büroarbeit automatisieren: eine Fälligkeitsliste für Kontrollen und Wartungen, Materiallisten aus Offerte oder Auftrag und den Zeitabgleich zwischen Rapporten und Arbeitszeit. Alles entsteht als Entwurf, Preise, Bestellungen und Versand gibt der Betrieb selbst frei.",
+    "kurzantwort": "Ein Elektrobetrieb kann mit Meyssens öffentliche Ausschreibungen auf simap.ch im Blick behalten, Anfragen mit Antwortentwürfen aus eigenen Vorlagen schneller beantworten und Büroarbeit als Abläufe nach Mass (Preis nach Aufwand) automatisieren: eine Fälligkeitsliste für Kontrollen und Wartungen, Materiallisten aus Offerte oder Auftrag und den Zeitabgleich zwischen Rapporten und Arbeitszeit. Alles entsteht als Entwurf, Preise, Bestellungen und Versand gibt der Betrieb selbst frei.",
     "probleme": [
       {
         "titel": "Alles im selben Postfach",
@@ -1078,10 +1078,10 @@
     "aktualisiert": "2026-12-07",
     "name": "Treuhandbüros",
     "fuer": "Treuhandbüros",
-    "kurz": "Mandantenanfragen schneller beantworten und Mandanten regelmässig informieren.",
+    "kurz": "Mandantenanfragen als Entwurf beantworten; Mandanten regelmässig informieren (in Vorbereitung).",
     "beschreibung": "Digitale Werkzeuge für Treuhandbüros: Mandantenanfragen ordnen, wiederkehrende Fragen beantworten und Mandanten informieren, mit Blick auf Vertraulichkeit.",
     "intro": "Treuhandbüros arbeiten mit Fristen, Unterlagen und vielen Rückfragen. Besonders in intensiven Phasen, etwa rund um Steuererklärungen und Jahresabschlüsse, wächst das Postfach schneller, als es abgearbeitet werden kann. Gleichzeitig ist Vertraulichkeit selbstverständlich. Digitale Helfer können Routinearbeit verringern, solange die fachliche Verantwortung beim Büro bleibt.",
-    "kurzantwort": "Ein Treuhandbüro kann mit dem Paket «Kanzlei» von Meyssens Unterlagen einfordern und Fristen pro Mandat im Kalender führen, mit Erinnerungen per Mail. Der Kalender ist ein Hilfsmittel; massgebend sind die Fristen der Behörden. Alle Mails an Mandanten entstehen als Entwurf, und nichts geht ohne Freigabe hinaus.",
+    "kurzantwort": "Ein Treuhandbüro kann mit dem Paket «Unterlagen einfordern» von Meyssens Unterlagen einfordern, mit Erinnerungen per Mail; das Paket «Kanzlei» mit Fristen pro Mandat im Kalender ist bald verfügbar. Der Kalender ist ein Hilfsmittel; massgebend sind die Fristen der Behörden. Alle Mails an Mandanten entstehen als Entwurf, und nichts geht ohne Freigabe hinaus.",
     "probleme": [
       {
         "titel": "Wiederkehrende Rückfragen",
@@ -1146,7 +1146,7 @@
       "newsletter"
     ],
     "seo_titel": "Treuhand: Unterlagen und Fristen pro Mandat | Meyssens",
-    "seo_beschreibung": "Für jedes Mandat sehen Sie, was fehlt und welche Frist naht, jede Frist mit Quelle. Paket Kanzlei ab %(monat)s pro Monat. Jetzt ansehen.",
+    "seo_beschreibung": "Für jedes Mandat sehen Sie, was fehlt und welche Frist naht, jede Frist mit Quelle. Paket Kanzlei (bald verfügbar) ab %(monat)s pro Monat. Jetzt ansehen.",
     "h1": "Treuhandbüro automatisieren: Belege, Fristen und Mandantenanfragen",
     "schweiz": "Treuhandbüros in der Schweiz bearbeiten Mandantendaten nach dem nDSG, oft zusätzlich unter vertraglicher Verschwiegenheit. Für Personendaten gelten bei uns zwei Bedingungen: Vertrag zur Auftragsbearbeitung und Datenminimierung. Meyssens ist ein Schweizer Unternehmen mit Sitz in Gelterkinden.",
     "bausteine": [
@@ -1431,7 +1431,7 @@
     "kurz": "Gästefragen auf der Website beantworten, Anfragen ordnen und Stammgäste informieren.",
     "beschreibung": "Digitale Werkzeuge für Hotels und Gastronomie: Gästefragen beantworten, Anfragen per E-Mail ordnen und Stammgäste per Newsletter informieren.",
     "intro": "In Hotels und Restaurants kommen Fragen zu jeder Tageszeit: zu Öffnungszeiten, Parkplätzen, Allergien, Gruppenreservationen oder Anlässen. Das Team ist dann meist mit den Gästen vor Ort beschäftigt. Digitale Werkzeuge können einen Teil dieser Kommunikation abfangen, ohne den persönlichen Kontakt zu ersetzen. Gerade kleinere Betriebe ohne eigene Reservationsabteilung spüren diesen Aufwand im Alltag deutlich.",
-    "kurzantwort": "Hotels und Restaurants können mit Meyssens Gästeanfragen mit Antwortentwürfen aus eigenen Vorlagen beantworten und Büroarbeit automatisieren: Meldescheine und Kurtaxe aus den Buchungen, Trinkgeldverteilung, Arbeitsplan und Monatsabschluss, Allergenlisten aus den Rezepten sowie Reservationen mit Warteliste. Alles entsteht als Entwurf, Ihr Team prüft und gibt frei. Verbindliche Reservationen bleiben in Ihrem bestehenden System.",
+    "kurzantwort": "Hotels und Restaurants können mit Meyssens Gästeanfragen mit Antwortentwürfen aus eigenen Vorlagen beantworten und Büroarbeit als Abläufe nach Mass (Preis nach Aufwand) automatisieren: Meldescheine und Kurtaxe aus den Buchungen, Trinkgeldverteilung, Arbeitsplan und Monatsabschluss, Allergenlisten aus den Rezepten sowie Reservationen mit Warteliste. Alles entsteht als Entwurf, Ihr Team prüft und gibt frei. Verbindliche Reservationen bleiben in Ihrem bestehenden System.",
     "probleme": [
       {
         "titel": "Fragen zur Unzeit",
@@ -1504,7 +1504,7 @@
     "kurz": "Werkstattaufträge mit Freigabegrenzen, MFK-Termine und Reifenwechsel vorbereiten.",
     "beschreibung": "Digitale Abläufe für Garagen: Zusatzarbeiten freigeben lassen, MFK-Termine koordinieren und den Reifenwechsel planen.",
     "intro": "In der Garage hängt viel Büroarbeit am Werkstattauftrag: Zusatzarbeiten müssen je nach Betrag vom Kunden freigegeben werden, Kostenvoranschläge sind verbindlich, und bei Verzögerungen soll der Kunde rasch Bescheid erhalten. Dazu kommen MFK-Termine, die per Brief beim Halter eintreffen, und der Saisonwechsel im Reifenhotel. Eine Studie im Auftrag des AGVS beschreibt viele dieser Abläufe als manuell und papierbasiert.",
-    "kurzantwort": "Eine Garage kann mit Meyssens Zusatzarbeiten per Freigabe-Link vom Kunden bestätigen lassen, MFK-Aufgebote auslesen und Werkstatttermine vorschlagen sowie das Reifenhotel mit Erinnerungen und Rüstlisten organisieren. Ob eine Arbeit nötig ist, beurteilt Ihr Fachpersonal, Preise, Rechnungen und Offerten geben Sie frei. Halterdaten gibt das ASTRA nicht heraus, deshalb arbeiten die Abläufe nur mit Daten Ihrer Kunden.",
+    "kurzantwort": "Eine Garage kann mit Meyssens als Abläufe nach Mass (Preis nach Aufwand) Zusatzarbeiten per Freigabe-Link vom Kunden bestätigen lassen, MFK-Aufgebote auslesen und Werkstatttermine vorschlagen sowie das Reifenhotel mit Erinnerungen und Rüstlisten organisieren. Ob eine Arbeit nötig ist, beurteilt Ihr Fachpersonal, Preise, Rechnungen und Offerten geben Sie frei. Halterdaten gibt das ASTRA nicht heraus, deshalb arbeiten die Abläufe nur mit Daten Ihrer Kunden.",
     "probleme": [
       {
         "titel": "Zusatzarbeiten brauchen eine Freigabe",
@@ -1616,7 +1616,7 @@
       },
       {
         "frage": "Welche Daten brauchen Sie?",
-        "antwort": "Kunde, Kontakt, Anlage und wann die Wartung fällig ist, zum Beispiel als Excel- oder CSV-Liste aus Ihrem Programm."
+        "antwort": "Kunde, Kontakt, Anlage und wann die Wartung fällig ist, zum Beispiel als CSV-Liste aus Ihrem Programm."
       },
       {
         "frage": "Wer bekommt eine Erinnerung?",
@@ -1638,7 +1638,7 @@
     "seo_titel": "Sanitär und Heizung: Wartungskunden erinnern | Meyssens",
     "seo_beschreibung": "Fällige Wartungskunden erhalten eine Erinnerung per E-Mail, Sie geben jede frei. Wartung und Service ab %(monat)s pro Monat. Jetzt anfragen.",
     "h1": "Sanitär und Heizung: Wartung rechtzeitig erinnern",
-    "kurzantwort": "Für Sanitär- und Heizungsbetriebe passt das Paket Wartung und Service: Es erkennt in Ihrer Kunden- oder Anlagenliste, welche Heizung, Wärmepumpe oder welcher Boiler zur Wartung fällig ist, und bereitet eine kurze Erinnerung per E-Mail vor. Sie prüfen jede Nachricht und geben sie frei. Monatlich kündbar, ohne Einrichtungsgebühr.",
+    "kurzantwort": "Für Sanitär- und Heizungsbetriebe passt das Paket Wartung und Service: Es erkennt in Ihrer Kundenliste, welche Wartung fällig ist, und bereitet eine kurze Erinnerung per E-Mail vor. Sie prüfen jede Nachricht und geben sie frei. Monatlich kündbar; selber einrichten: CHF 0, durch uns: einmalig CHF 490.",
     "schweiz": "Werbung per E-Mail oder SMS ohne Einwilligung ist nach Art. 3 Abs. 1 lit. o UWG nur an eigene Kundinnen und Kunden zulässig, die beim Kauf auf die Möglichkeit hingewiesen wurden, sie abzulehnen; jede Nachricht braucht einen korrekten Absender und eine einfache Abmeldung. Deshalb gehen die Erinnerungen nur an Kundinnen und Kunden mit Wartung bei Ihnen, und jede Nachricht enthält einen Abmeldelink.",
     "quellen": [
       {
@@ -1727,7 +1727,7 @@
     "kurz": "Tagesabschluss mit Kasse, TWINT und Karten abgleichen und Retouren im Onlineshop abwickeln.",
     "beschreibung": "Digitale Abläufe für Läden und Onlineshops: Tagesabschluss über alle Zahlungsarten abgleichen und Retouren vorbereiten.",
     "intro": "Im Laden kommt das Geld auf vielen Wegen: bar, mit Karte, mit TWINT oder über den Onlineshop. Jeder Weg hat eigene Abrechnungen, Perioden und Gebühren, und die Bank schreibt oft Sammelbeträge gut. Wer daneben einen Onlineshop betreibt, kennt zudem die Arbeit mit Retouren, die laut einer Befragung der Hochschule Luzern für viele Shops ein Kostenfaktor sind.",
-    "kurzantwort": "Ein Laden oder Onlineshop kann mit Meyssens den Tagesabschluss automatisieren: Kasse, TWINT, Kartenzahlungen und Bankgutschriften werden abgeglichen, Buchungsvorschläge und eine Differenzliste entstehen. Dazu kommen Retouren mit vorbereiteter Gutschrift und der Newsletter; Chatbot und Mail-Assistent folgen später. Buchungen und Rückzahlungen geben Sie oder Ihre Treuhänderin frei, Bargeld und Kassensturz bleiben bei Ihnen.",
+    "kurzantwort": "Ein Laden oder Onlineshop kann mit Meyssens den Tagesabschluss als Ablauf nach Mass (Preis nach Aufwand) automatisieren: Kasse, TWINT, Kartenzahlungen und Bankgutschriften werden abgeglichen, Buchungsvorschläge und eine Differenzliste entstehen. Dazu kommen Retouren mit vorbereiteter Gutschrift (ebenfalls nach Mass) und der Newsletter (in Vorbereitung); Chatbot und Mail-Assistent folgen später. Buchungen und Rückzahlungen geben Sie oder Ihre Treuhänderin frei, Bargeld und Kassensturz bleiben bei Ihnen.",
     "probleme": [
       {
         "titel": "Zahlungen auf vielen Wegen",
@@ -1799,12 +1799,12 @@
     "fuer": "Gartenbau- und Landschaftsbaubetriebe",
     "kurz": "Schlechtwetterentschädigung mit Fristen vorbereiten und Nachweise im Team im Blick behalten.",
     "beschreibung": "Digitale Abläufe für Gartenbau und Landschaftsbau: Schlechtwetterentschädigung vorbereiten, Fristen und Nachweise im Blick.",
-    "intro": "Im Garten- und Landschaftsbau hängt viel am Wetter, und damit auch die Büroarbeit. Fällt Arbeit wetterbedingt aus, kann der Betrieb Schlechtwetterentschädigung beantragen, mit Meldung bis zum 5. des Folgemonats und einem unterschriebenen Rapport je Arbeitsort. Dazu kommen Nachweise wie die Fachbewilligung für Pflanzenschutzmittel, die ab 2027 für Kauf und Anwendung nötig ist.",
-    "kurzantwort": "Ein Gartenbaubetrieb kann mit Meyssens die Schlechtwetterentschädigung Monat für Monat vorbereiten: Meldung und Rapport je Arbeitsort werden aus Zeiterfassung oder Rapporten vorausgefüllt, die Frist bis zum 5. des Folgemonats wird überwacht. Mail-Assistent und Website-Chatbot folgen später. Welche Tage wetterbedingt sind, entscheiden Sie, unterschreiben und einreichen tun Sie und Ihre Mitarbeitenden selbst.",
+    "intro": "Im Garten- und Landschaftsbau hängt viel am Wetter, und damit auch die Büroarbeit. Fällt Arbeit wetterbedingt aus, kann der Betrieb Schlechtwetterentschädigung beantragen, mit einem unterschriebenen Rapport je Arbeitsort. Dazu kommen Nachweise wie die Fachbewilligung für Pflanzenschutzmittel, die ab 2027 für Kauf und Anwendung nötig ist.",
+    "kurzantwort": "Ein Gartenbaubetrieb kann mit Meyssens als Ablauf nach Mass (Preis nach Aufwand) die Schlechtwetterentschädigung Monat für Monat vorbereiten: Meldung und Rapport je Arbeitsort werden aus Zeiterfassung oder Rapporten vorausgefüllt. Mail-Assistent und Website-Chatbot folgen später. Welche Tage wetterbedingt sind, entscheiden Sie, unterschreiben und einreichen tun Sie und Ihre Mitarbeitenden selbst.",
     "probleme": [
       {
         "titel": "Schlechtwetter ist Papierarbeit",
-        "text": "Die Meldung erfolgt spätestens am 5. Tag des Folgemonats, der Rapport braucht Originalunterschriften der Mitarbeitenden je Arbeitsort und Periode. Wer die Abrechnung nicht innert drei Monaten einreicht, verliert den Anspruch."
+        "text": "Der Rapport braucht Originalunterschriften der Mitarbeitenden je Arbeitsort und Periode. Wer die Abrechnung nicht innert drei Monaten einreicht, verliert den Anspruch."
       },
       {
         "titel": "Fachbewilligung Pflanzenschutz",
@@ -1818,7 +1818,7 @@
     "szenarien": [
       {
         "titel": "Meldung am Monatsende",
-        "text": "Ende November zeigt die Übersicht zwei wetterbedingte Ausfalltage auf einer Baustelle. Die Meldung ist vorausgefüllt, eine Erinnerung kommt rechtzeitig vor dem 5. Dezember."
+        "text": "Ende November zeigt die Übersicht zwei wetterbedingte Ausfalltage auf einer Baustelle. Die Meldung ist vorausgefüllt."
       },
       {
         "titel": "Rapport zum Unterschreiben",
@@ -1872,7 +1872,7 @@
     "kurz": "Arbeitszeiten je Objekt nach GAV prüfen, Zeitkonten monatlich ausweisen und Lohnstunden vorbereiten.",
     "beschreibung": "Digitale Abläufe für Reinigung und Hauswartung: Arbeitszeit je Objekt nach GAV prüfen und den Monatsabschluss vorbereiten.",
     "intro": "In der Reinigung arbeiten viele Mitarbeitende im Stundenlohn an wechselnden Objekten. Der Gesamtarbeitsvertrag 2026 bis 2029 verlangt eine genaue Erfassung der Arbeitszeit je Tag und Person, mit Einsatzort, Beginn, Ende und Pausen, und eine monatliche Bekanntgabe des Zeitkontos. Bei Verstössen drohen Konventionalstrafen.",
-    "kurzantwort": "Eine Reinigungsfirma oder Hauswartung kann mit Meyssens den Monatsabschluss der Arbeitszeit automatisieren: Zeiten je Objekt werden nach den Regeln des GAV geprüft, jede Person erhält ihren Zeitkonto-Auszug, und die Lohnstunden liegen für die Lohnbuchhaltung bereit. Mail-Assistent und Website-Chatbot folgen später. Korrekturen und den Monatsabschluss geben Sie vor der Lohnzahlung frei.",
+    "kurzantwort": "Eine Reinigungsfirma oder Hauswartung kann mit Meyssens den Monatsabschluss der Arbeitszeit als Ablauf nach Mass (Preis nach Aufwand) automatisieren: Zeiten je Objekt werden nach den Regeln des GAV geprüft, jede Person erhält ihren Zeitkonto-Auszug, und die Lohnstunden liegen für die Lohnbuchhaltung bereit. Mail-Assistent und Website-Chatbot folgen später. Korrekturen und den Monatsabschluss geben Sie vor der Lohnzahlung frei.",
     "probleme": [
       {
         "titel": "Erfassung nach GAV",
@@ -1944,7 +1944,7 @@
     "kurz": "Holzdeklaration in jeder Offerte sicherstellen und Schlechtwetterentschädigung im Holzbau vorbereiten.",
     "beschreibung": "Digitale Abläufe für Schreinerei und Holzbau: Holzdeklaration in Offerten und Schlechtwetterentschädigung vorbereiten.",
     "intro": "Wer Holzprodukte an Privatkunden verkauft, muss Holzart und Herkunft spätestens beim Kaufentscheid schriftlich angeben. Bei den Kontrollen 2024 hatte nur rund ein Viertel der kontrollierten Firmen alles korrekt deklariert, und Schreinereien und Zimmereien schnitten schlechter ab als im Vorjahr. Zimmereien haben zudem Anspruch auf Schlechtwetterentschädigung, mit Fristen und Formularen.",
-    "kurzantwort": "Eine Schreinerei oder ein Holzbaubetrieb kann mit Meyssens die Holzdeklaration automatisieren: Aus den Einkäufen entsteht ein Beiblatt mit Holzart und Herkunft, und Offerten werden vor dem Versand geprüft. Herkunftsangaben bestätigen und Offerten versenden Sie selbst, Zimmereien können zudem die Schlechtwetterentschädigung vorbereiten lassen. Wer Holzprodukte an Privatkunden verkauft, muss Holzart und Herkunft schriftlich angeben.",
+    "kurzantwort": "Eine Schreinerei oder ein Holzbaubetrieb kann mit Meyssens die Holzdeklaration als Ablauf nach Mass (Preis nach Aufwand) automatisieren: Aus den Einkäufen entsteht ein Beiblatt mit Holzart und Herkunft, und Offerten werden vor dem Versand geprüft. Herkunftsangaben bestätigen und Offerten versenden Sie selbst, Zimmereien können zudem die Schlechtwetterentschädigung vorbereiten lassen. Wer Holzprodukte an Privatkunden verkauft, muss Holzart und Herkunft schriftlich angeben.",
     "probleme": [
       {
         "titel": "Holzdeklaration in der Offerte",
@@ -1970,7 +1970,7 @@
       },
       {
         "titel": "Ausfall auf der Baustelle",
-        "text": "Nach zwei wetterbedingten Ausfalltagen auf einer Holzbau-Baustelle liegt die Meldung vorausgefüllt bereit, mit Erinnerung vor dem 5. des Folgemonats."
+        "text": "Nach zwei wetterbedingten Ausfalltagen auf einer Holzbau-Baustelle liegt die Meldung vorausgefüllt bereit."
       }
     ],
     "besonderheit": {
@@ -2086,10 +2086,10 @@
     "aktualisiert": "2026-12-07",
     "name": "Fitness und Sport",
     "fuer": "Fitnesscenter, Kurs- und Sportschulen",
-    "kurz": "Krankenkassenbelege nach Tarif 595 aus der bestehenden Mitgliederverwaltung erstellen.",
+    "kurz": "Krankenkassenbelege nach Tarif 595 aus der bestehenden Mitgliederverwaltung erstellen (Ablauf nach Mass, auf Anfrage).",
     "beschreibung": "Digitale Abläufe für Fitnesscenter und Sportschulen: Krankenkassenbelege nach Tarif 595 aus Ihrer Verwaltung vorbereiten.",
     "intro": "Viele Mitglieder lassen sich einen Teil ihres Abos von der Zusatzversicherung vergüten. Bisher genügte dafür eine Abonnementsbestätigung auf Papier. Ab 1. Januar 2027 ist sie nicht mehr zulässig, verlangt wird ein Beleg nach Tarif 595 im Format XML 5.0. Wer dafür nicht gleich die ganze Software wechseln will, braucht eine Brücke von der bestehenden Verwaltung zum neuen Beleg.",
-    "kurzantwort": "Fitnesscenter, Kurs- und Sportschulen können mit Meyssens Krankenkassenbelege nach Tarif 595 im Format XML 5.0 direkt aus der bestehenden Mitgliederverwaltung oder bexio erstellen, fehlende Angaben per Link einholen und Mitglieder per Newsletter und Umfragen erreichen. Die Zuordnung der Tarifcodes und den Versand der Belege geben Sie frei. Ab 1. Januar 2027 ist die Abonnementsbestätigung auf Papier nicht mehr zulässig.",
+    "kurzantwort": "Fitnesscenter, Kurs- und Sportschulen können mit Meyssens Krankenkassenbelege nach Tarif 595 im Format XML 5.0 aus einer Liste der bestehenden Mitgliederverwaltung (CSV) erstellen, fehlende Angaben per Link einholen und Mitglieder per Newsletter (in Vorbereitung) und Umfragen (als Demo) erreichen. Die Zuordnung der Tarifcodes und den Versand der Belege geben Sie frei. Ab 1. Januar 2027 ist die Abonnementsbestätigung auf Papier nicht mehr zulässig.",
     "probleme": [
       {
         "titel": "Neuer Beleg ab 2027",

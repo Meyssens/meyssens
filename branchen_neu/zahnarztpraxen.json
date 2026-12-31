@@ -29,15 +29,15 @@
  "meta": {
   "fr": {
    "title": "Cabinets dentaires : demandes de rendez-vous | Meyssens",
-   "desc": "Demandes de rendez-vous par formulaire, réponse prête en brouillon. Votre équipe choisit le créneau et valide. Dès %(monat)s par mois."
+   "desc": "Les patients demandent un rendez-vous en ligne, l'assistante vérifie le brouillon de réponse et le valide. Dès %(monat)s par mois."
   },
   "it": {
    "title": "Studi dentistici: richieste di appuntamento | Meyssens",
-   "desc": "Le richieste di appuntamento arrivano tramite modulo, la risposta è pronta in bozza. Il suo team sceglie l'orario e approva. Da %(monat)s al mese."
+   "desc": "I pazienti chiedono un appuntamento online, l'assistente controlla la bozza di risposta e la approva. Da %(monat)s al mese."
   },
   "en": {
    "title": "Dental practices: appointment requests prepared | Meyssens",
-   "desc": "Appointment requests arrive through a form and the reply is ready as a draft. Your team picks the slot and approves. From %(monat)s per month."
+   "desc": "Patients request an appointment online; the assistant checks the draft reply and approves it. From %(monat)s per month."
   }
  },
  "name": {
@@ -195,7 +195,7 @@
      "de": "Anfragen aus Ihrem Praxispostfach an einem Ort",
      "fr": "Demandes de la boîte mail du cabinet au même endroit",
      "it": "Richieste dalla casella dello studio in un unico posto",
-     "en": "Requests from your practice inbox in one place"
+     "en": "Enquiries from your practice inbox in one place"
     },
     {
      "de": "Entwurf für die Bestätigung mit Ihren Praxisangaben",
@@ -324,7 +324,7 @@
   {
    "titel": {
     "de": "Antwortentwurf",
-    "fr": "Projet de réponse",
+    "fr": "Brouillon de réponse",
     "it": "Bozza di risposta",
     "en": "Draft reply"
    },
@@ -360,13 +360,13 @@
     "de": "Die MPA wählt eine freie Zeit, bestätigt und trägt den Termin selbst ein.",
     "fr": "L'assistante choisit un créneau libre, confirme et inscrit elle-même le rendez-vous.",
     "it": "L'assistente sceglie un orario libero, conferma e registra lei stessa l'appuntamento.",
-    "en": "The assistant picks a free slot, confirms it and enters the appointment herself."
+    "en": "The assistant picks a free slot, confirms it and enters the appointment themselves."
    }
   }
  ],
  "kommt": {
   "de": "Terminanfragen über ein kurzes Formular auf Ihrer Website mit festen Feldern, freie Zeiten direkt aus Ihrem Kalender.",
-  "fr": "Demandes de rendez-vous via un court formulaire à champs fixes sur votre site, créneaux libres directement tirés de votre agenda.",
+  "fr": "demandes de rendez-vous via un court formulaire à champs fixes sur votre site, créneaux libres directement tirés de votre agenda.",
   "it": "Richieste di appuntamento tramite un breve modulo a campi fissi sul suo sito, orari liberi direttamente dalla sua agenda.",
   "en": "Appointment requests through a short fixed-field form on your website, free slots straight from your calendar."
  },
@@ -410,7 +410,7 @@
    },
    "antwort": {
     "fr": "Oui. L'art. 321 CP vise, outre les dentistes, aussi leurs auxiliaires. En font partie l'assistance dentaire, le secrétariat et la comptabilité, dans la mesure où ils prennent connaissance de secrets de patients dans leur travail.",
-    "it": "Sì. L'art. 321 CP comprende, oltre alle e ai dentisti, anche i loro ausiliari. Ne fanno parte l'assistenza dentale, la segreteria e la contabilità, nella misura in cui nel loro lavoro vengono a conoscenza di segreti dei pazienti.",
+    "it": "Sì. L'art. 321 CP comprende, oltre alle dentiste e ai dentisti, anche i loro ausiliari. Ne fanno parte l'assistenza dentale, la segreteria e la contabilità, nella misura in cui nel loro lavoro vengono a conoscenza di segreti dei pazienti.",
     "en": "Yes. Besides dentists, Art. 321 of the Swiss Criminal Code also covers their auxiliary staff. This includes dental assistants, the secretariat and accounting, insofar as they learn of patient secrets in their work."
    }
   },

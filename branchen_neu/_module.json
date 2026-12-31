@@ -61,10 +61,10 @@
    }
   ],
   "preis": {
-   "de": "Bald verfügbar · im Bau-Paket <strong>%(p1)s</strong> pro Monat, mit Mahnwesen <strong>%(p2)s</strong> pro Monat",
-   "fr": "Bientôt disponible · dans le forfait construction <strong>%(p1)s</strong> par mois, avec relances <strong>%(p2)s</strong> par mois",
-   "it": "Presto disponibile · nel pacchetto edilizia <strong>%(p1)s</strong> al mese, con solleciti <strong>%(p2)s</strong> al mese",
-   "en": "Available soon · in the construction package <strong>%(p1)s</strong> per month, with dunning <strong>%(p2)s</strong> per month"
+   "de": "Bald verfügbar · im Bau-Paket, Preis auf Anfrage · heute im Monatsabo: <a href=\"/preise/\">Büro-Paket</a>",
+   "fr": "Bientôt disponible · dans le forfait construction, prix sur demande · dès aujourd'hui en abonnement mensuel : <a href=\"/preise/\">Büro-Paket</a>",
+   "it": "Presto disponibile · nel pacchetto edilizia, prezzo su richiesta · già oggi in abbonamento mensile: <a href=\"/preise/\">Büro-Paket</a>",
+   "en": "Available soon · in the construction package, price on request · available today as a monthly subscription: <a href=\"/preise/\">Büro-Paket</a>"
   }
  },
  "freigabe": {
@@ -97,9 +97,9 @@
  "kanzlei_plus": {
   "name": {
    "de": "Kanzlei Plus, Zusatz zur Kanzlei",
-   "fr": "Kanzlei Plus, complément à Kanzlei",
-   "it": "Kanzlei Plus, complemento a Kanzlei",
-   "en": "Kanzlei Plus, add-on to Kanzlei"
+   "fr": "Kanzlei Plus, complément au forfait Cabinet",
+   "it": "Studio Plus, complemento a Studio",
+   "en": "Practice Plus, add-on to Practice"
   },
   "ohne_preis": true
  }

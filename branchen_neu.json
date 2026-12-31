@@ -25,6 +25,24 @@
       "it": "Chi siamo",
       "en": "About us"
     },
+    "s.pferd.nav.preise": {
+      "de": "Preise",
+      "fr": "Prix",
+      "it": "Prezzi",
+      "en": "Prices"
+    },
+    "s.pferd.nav.branchen": {
+      "de": "Branchen",
+      "fr": "Branches",
+      "it": "Settori",
+      "en": "Industries"
+    },
+    "s.gespraech": {
+      "de": "Gespräch anfragen",
+      "fr": "Demander un rendez-vous",
+      "it": "Richiedere un colloquio",
+      "en": "Request a call"
+    },
     "b.skip": {
       "de": "Zum Inhalt springen",
       "fr": "Aller au contenu",
@@ -39,7 +57,7 @@
     },
     "b.krumen.branchen": {
       "de": "Branchen",
-      "fr": "Secteurs",
+      "fr": "Branches",
       "it": "Settori",
       "en": "Industries"
     },
@@ -80,10 +98,10 @@
       "en": "Package"
     },
     "b.preiszeile": {
-      "de": "ab <strong>%(monat)s</strong> pro Monat · ohne Einrichtungsgebühr",
-      "fr": "dès <strong>%(monat)s</strong> par mois · sans frais de mise en place",
-      "it": "da <strong>%(monat)s</strong> al mese · senza costi di configurazione",
-      "en": "from <strong>%(monat)s</strong> per month · no setup fee"
+      "de": "ab <strong>%(monat)s</strong> pro Monat",
+      "fr": "dès <strong>%(monat)s</strong> par mois",
+      "it": "da <strong>%(monat)s</strong> al mese",
+      "en": "from <strong>%(monat)s</strong> per month"
     },
     "b.laufzeit": {
       "de": "Monatsabo, monatlich kündbar.",

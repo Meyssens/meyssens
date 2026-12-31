@@ -1,0 +1,218 @@
+/* Startseite: Einstieg «Büro erledigt.» mit Pferd aus Büro-Unterlagen (Vorlage zus/Lionel 30.12.2026, Handy-Fassung A).
+   Eine h1 für Computer und Handy; Bild/Video nur für das passende Gerät (picture + start-pferd.js). */
+@font-face{font-family:"Pferd Display";src:url(/assets/start-pferd/InterDisplay-ExtraBold.woff2) format("woff2");font-weight:800;font-display:swap}
+@font-face{font-family:"Pferd Display";src:url(/assets/start-pferd/InterDisplay-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Pferd Text";src:url(/assets/start-pferd/Inter-Medium.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Pferd Text";src:url(/assets/start-pferd/Inter-SemiBold.woff2) format("woff2");font-weight:600;font-display:swap}
+
+.held-pferd{--hp-ink:#0b0b0c;--hp-blau:#0054d1;container-type:size;isolation:isolate;position:relative;overflow:hidden;background:#fff;color:var(--hp-ink);
+  height:100svh;min-height:600px;font:500 16px/1.4 "Pferd Text",system-ui,sans-serif}
+.held-pferd a{color:inherit}
+.held-pferd a:focus-visible{outline:3px solid var(--hp-blau);outline-offset:3px}
+
+/* Bild und Bewegung (Computer) */
+.hp-bild{position:absolute;right:0;bottom:0;height:min(92cqh,62.5cqw);aspect-ratio:1440/900}
+.hp-bild picture{display:contents}
+.hp-bild video,.hp-bild img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:100% 100%;display:block}
+.hp-canvas{display:none}
+.hp-still{transition:opacity .35s}
+.hp-bild.laeuft .hp-still{opacity:0;transition:none}
+
+/* Text (Computer) */
+.hp-txt{position:absolute;z-index:2;left:max(28px,calc((100cqw - 1440px) / 2 + 28px));top:clamp(100px,14cqh,150px)}
+.held-pferd h1{font:800 min(14cqw,27cqh)/.84 "Pferd Display",sans-serif;letter-spacing:-.052em;margin:0 0 0 -.045em;color:var(--hp-ink);overflow:visible}
+.held-pferd h1 span{display:block}
+.hp-ort{font-size:15px;margin:14px 0 0 4px}
+.hp-unten{margin-top:clamp(22px,4.6cqh,52px);max-width:430px}
+.hp-lead{font:700 clamp(21px,1.75cqw,27px)/1.14 "Pferd Display",sans-serif;letter-spacing:-.022em;margin:0}
+.hp-sub{margin:12px 0 22px;font-size:16.5px;color:#26292e}
+.hp-knoepfe{display:flex;gap:10px;flex-wrap:wrap}
+.hp-knoepfe a{border-radius:99px;padding:14px 24px;font-weight:600;font-size:16px;text-decoration:none;border:1.5px solid var(--hp-ink);background:#fff;min-height:48px;display:inline-flex;align-items:center}
+.held-pferd .hp-knoepfe a.hp-a{background:var(--hp-blau);color:#fff;border-color:var(--hp-blau)}
+.held-pferd .hp-knoepfe a.hp-a:hover{background:#0047b3;border-color:#0047b3}
+.held-pferd .hp-knoepfe a.hp-b:hover{background:#f2f4f7}
+
+/* Handy, Fassung A: Pferd zwischen den Worten, Knopf beim Daumen */
+@media (max-width:760px){
+  .held-pferd{min-height:540px}
+  .hp-txt{display:contents}
+  .held-pferd h1{position:absolute;inset:0;margin:0;font-size:26cqw;line-height:.82;pointer-events:none}
+  .held-pferd h1 span{position:absolute}
+  .held-pferd h1 .o{z-index:1;left:12px;top:72px;font-size:min(44.5cqw,24cqh);line-height:.8}
+  .held-pferd h1 .u{z-index:4;left:13px;bottom:132px;font-size:25.6cqw;line-height:.8}
+  .hp-bild{z-index:2;right:auto;bottom:auto;aspect-ratio:900/870;height:calc(100cqh - 206px);left:calc(50cqw - (100cqh - 206px) * .5);top:calc(72px + min(16cqw,8.6cqh))}
+  .hp-bild video{display:none}
+  .hp-bild img{object-fit:contain;object-position:50% 50%}
+  .hp-canvas{display:block;position:absolute;inset:0;width:100%;height:100%}
+  .hp-bild:not(.laeuft) .hp-canvas{opacity:0}
+  .hp-ort,.hp-sub,.hp-knoepfe a.hp-b{display:none}
+  .hp-unten{position:absolute;z-index:3;inset:auto 0 0;margin:0;max-width:none;background:#fff;padding:calc(25.6cqw + 23px) 18px 20px}
+  .hp-lead{font-size:clamp(15px,4.35cqw,19px);line-height:1.2;letter-spacing:-.018em;margin-bottom:14px}
+  .hp-knoepfe a.hp-a{display:flex;justify-content:center;width:100%;padding:14px;font-size:17px}
+}
+
+/* Abschnitt #sprung: Text links (wie .hp-txt ab 28 px, höchstens 400 px). Ohne Sprung ein ruhiger Textabschnitt; den Platz für das Pferd
+   (Höhe, rechts frei) setzt zus mit der neuen Sprung-Technik in sprung-pferd.css, nur wenn der Sprung aktiv ist. */
+.stil.start .sprung{max-width:none}
+.stil.start .sprung .sp-txt{max-width:400px}
+.stil.start .sprung h2{font:800 clamp(2.2rem,5vw,3.6rem)/.95 "Pferd Display",sans-serif;letter-spacing:-.04em;margin:0 0 1rem}
+.stil.start .sprung h2 span{display:block}
+.stil.start .sprung p{color:#26292e;margin:0 0 .9rem}
+
+/* Übrige Startseite im Stil angleichen: Titel in Inter Display, Knöpfe rund */
+.stil.start main h2{font-family:"Pferd Display","Inter Titel",sans-serif;letter-spacing:-.025em}
+.stil.start main :is(.btn-p,.btn-s){border-radius:99px}
+
+/* Kopf der Startseite wie in der Vorlage (Lionel): Pakete, Preise, Branchen, Gespräch anfragen. Nur hier (nur-start-Marker), übrige Seiten unverändert.
+   Computer: echte Links als Pillen; Handy: bestehender Menü-Knopf (Tastatur, Escape) mit denselben vier Einträgen. */
+.nav-start{display:none;list-style:none;margin:0;padding:0}
+/* Handy: alles bleibt im Menü (Lionel), Reihenfolge wie am Computer, danach die übrigen Seiten */
+.stil.start .mobile-nav .mobile-lang-switch,.stil.start .mobile-nav .mobile-gespraech{order:0}
+.stil.start .mobile-nav a[href="/automatisierung/"]{order:1}
+.stil.start .mobile-nav a.m-start[href="/preise/"]{order:2}
+.stil.start .mobile-nav a.m-start[href="/branchen/"]{order:3}
+.stil.start .mobile-nav a[href="/gemeinden/"]{order:4}
+.stil.start .mobile-nav a[href="/unternehmen/"]{order:5}
+.stil.start .mobile-nav a[href="/ueber-uns/"]{order:6}
+@media (min-width:1000px){
+  .stil.start #nav .nav-start{display:flex;gap:8px;margin-left:auto;margin-right:8px}
+  .stil.start #nav .hamburger{display:none}
+  .stil.start #nav .nav-start a{display:inline-block;border:1.5px solid #0b0b0c;border-radius:99px;padding:7px 15px;font:600 15px/1.2 "Pferd Text",system-ui,sans-serif;color:#0b0b0c;text-decoration:none;background:#fff}
+  .stil.start #nav .nav-start a:hover{background:#f2f4f7}
+  .stil.start #nav .nav-kontakt{display:inline-flex;border-radius:99px;background:#0054d1;color:#fff;border:1.5px solid #0054d1;font:600 15px/1.2 "Pferd Text",system-ui,sans-serif;padding:8px 16px}
+  .stil.start #nav a:focus-visible{outline:3px solid #0054d1;outline-offset:3px}
+}
+
+/* Titel FR/IT/EN («Bureau ? Réglé.», «Ufficio? Fatto.», «Office? Done.»): erste Zeile ist länger als «Büro», am Handy kleiner, damit sie bei 360 px passt */
+@media (max-width:760px){
+  html:not([lang^="de"]) .held-pferd h1 .o{font-size:min(21cqw,24cqh)}
+}
+
+/* Startseite auf Betriebe ausgerichtet (Lionel 30.12.2026): je nur noch eine Karte im Angebot und bei den Beispielen */
+.stil.start #karten,.stil.start .zs-karten{grid-template-columns:minmax(0,1fr);max-width:760px}
+
+/* Preiszeile (Lionel 30.12.2026, E-273): Computer klein unter den Knöpfen, Handy direkt unter dem Hero (erster Bildschirm bleibt ruhig) */
+.hp-preis{font:500 14.5px/1.4 "Pferd Text",system-ui,sans-serif;color:#26292e;margin:14px 0 0 2px}
+.hp-preis-tel{display:none}
+@media (max-width:760px){
+  .hp-preis-pc{display:none}
+  .hp-preis-tel{display:block;text-align:center;margin:0;padding:14px 18px 6px;background:#fff}
+}
+
+/* ---- Korrektur Claude im Chat, 30.12.2026 (geprüft bei 360, 390, 430, 768, 1024, 1440, 1920) ---- */
+/* 1. Abschnitt erbt Innenabstand aus site.css: dadurch rechnen cqw/cqh zu klein */
+.stil.start .held-pferd{padding:0;max-width:none}
+/* 2. h1 erbt max-width/Umbruch aus site.css: Punkt rutschte auf eine eigene Zeile */
+.stil.start .held-pferd h1{max-width:none;overflow-wrap:normal;hyphens:manual}
+.stil.start .held-pferd h1 span{white-space:nowrap}
+.hp-lead,.hp-sub{text-wrap:balance}
+/* 3. Kopf: nur eine Navigation, flach, volle Breite, kein Schatten */
+@media (min-width:761px){
+  .stil.start #nav{left:0;right:0;top:0;width:100%;max-width:none;margin:0;transform:none;border:0;border-radius:0;box-shadow:none;background:#fff;padding:0 28px;height:76px}
+  .stil.start #nav .logo{flex:none}
+  .stil.start #nav .logo img{height:19px;width:auto;max-width:none}
+}
+@media (min-width:1000px){
+  .stil.start #nav .nav-items{display:none}
+  .stil.start #nav{display:flex;align-items:center;gap:8px}
+  .stil.start #nav .nav-start{order:1;margin:0 0 0 auto}
+  .stil.start #nav .nav-start a{white-space:nowrap}
+  .stil.start #nav .nav-kontakt{order:2;margin:0;white-space:nowrap}
+  .stil.start #nav #lang-switch-desktop{order:3;display:flex;background:none;padding:0;margin:0 0 0 8px}
+  .stil.start #nav #lang-switch-desktop .lang-btn{background:none;color:#55595f;padding:6px;box-shadow:none}
+  .stil.start #nav #lang-switch-desktop .lang-btn.active{color:#0b0b0c;font-weight:700}
+}
+/* 4. Pferd so gross wie in der Vorlage */
+@media (min-width:1000px){.hp-bild{height:min(97cqh,62.5cqw)}.hp-txt{left:28px;top:clamp(92px,12cqh,130px)}}
+/* 5. Tablet: grösserer Titel, Pferd rückt näher */
+@media (min-width:761px) and (max-width:999px){.held-pferd h1{font-size:19cqw}.hp-bild{height:min(52cqh,62.5cqw)}.hp-txt{top:96px}.hp-unten{max-width:430px;margin-top:20px}}
+/* 6. Rest der Seite ruhiger: keine Schatten, keine Verläufe */
+.stil.start main :is(article,.geraet,[class*="karte"],[class*="card"]){box-shadow:none}
+
+/* Ansicht «Heute» statt Häkchenliste (Lionel 30.12.2026): ruhig, weiss, feine Linien, Beträge mit gleich breiten Ziffern */
+.st-heute{padding:clamp(3rem,6vw,5rem) 1.25rem}
+.st-heute .kopf-mitte{max-width:760px;margin:0 auto 1.75rem;text-align:center}
+.hz{max-width:760px;margin:0 auto}
+.hz-flaeche{border:1px solid #d5d8dc;border-radius:14px;background:#fff;overflow:hidden;font:500 15px/1.4 "Pferd Text",system-ui,sans-serif;color:#0b0b0c}
+.hz-kopf{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-bottom:1px solid #e3e6ea}
+.hz-kopf b{font:700 20px/1.2 "Pferd Display",sans-serif;letter-spacing:-.02em}
+.hz-zahlen{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0;border-bottom:1px solid #e3e6ea}
+.hz-zahlen>div{padding:14px 18px;display:flex;flex-direction:column-reverse;gap:2px}
+.hz-zahlen>div+div{border-left:1px solid #e3e6ea}
+.hz-zahlen dt{font-size:13px;color:#55595f}
+.hz-zahlen dd{margin:0;font:700 22px/1.15 "Pferd Display",sans-serif;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.hz-liste{list-style:none;margin:0;padding:0}
+.hz-liste li{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"art knopf" "wer knopf";gap:2px 12px;align-items:center;padding:12px 18px}
+.hz-liste li+li{border-top:1px solid #e3e6ea}
+.hz-art{grid-area:art;font-weight:600}
+.hz-wer{grid-area:wer;font-size:13px;color:#55595f}
+.hz-knopf{grid-area:knopf;border:1.5px solid #0b0b0c;border-radius:99px;padding:7px 14px;font-weight:600;font-size:14px;white-space:nowrap}
+.hz-liste li:first-child .hz-knopf{background:#0054d1;border-color:#0054d1;color:#fff}
+.hz figcaption{font-size:13px;color:#55595f;text-align:center;margin-top:10px}
+@media (max-width:560px){
+  .hz-zahlen{grid-template-columns:minmax(0,1fr)}
+  .hz-zahlen>div+div{border-left:0;border-top:1px solid #e3e6ea}
+}
+/* Unterer Teil ruhiger: Preis-Streifen im Ablauf doppelt (Preise stehen im Hero und beim Büro-Paket) */
+.stil.start .sx-streifen{display:none}
+
+/* Unterer Teil wie die neuen Seiten von zus (Lionel 30.12.2026): Stile kommen aus start-unten.css (abgeleitet von seiten-pferd.css).
+   Hier nur, was es auf /unternehmen/ nicht gibt: Zahlenzeile in der Konto-Ansicht, Branchenliste, Büro-Paket ohne Kasten. */
+.st-unten .st-zahlen{display:flex;flex-wrap:wrap;gap:6px 28px;margin:0;padding:12px 18px;border-bottom:1px solid var(--pf-linie,#e3e6ea);font-size:14px;color:var(--pf-leise,#5b616b)}
+.st-unten .st-zahlen b{color:var(--pf-ink,#0b0b0c);font-weight:700;font-variant-numeric:tabular-nums}
+.st-unten .st-branchen{list-style:none;margin:0;padding:0;columns:3 220px;column-gap:clamp(1.5rem,4vw,3rem)}
+.st-unten .st-branchen li{break-inside:avoid;border-top:1px solid var(--pf-linie,#e3e6ea)}
+.st-unten .st-branchen a{display:block;padding:11px 0;color:var(--pf-ink,#0b0b0c);text-decoration:none;font-weight:500}
+.st-unten .st-branchen a:hover{text-decoration:underline;text-underline-offset:3px}
+.st-unten .bp{max-width:none;margin:0;padding:clamp(2.5rem,6vw,4.5rem) var(--pf-links,28px);background:none;border-radius:0}
+.st-unten .bp-kopf{display:block;max-width:760px}
+.st-unten .bp-kopf h2{margin:0 0 .5rem}
+.st-unten .bp-liste,.st-unten .bp-einr,.st-unten .bp-knopf{max-width:1080px}
+.st-unten .bp .btn-p{border-radius:99px}
+.st-unten .kurz-unten{padding:0 var(--pf-links,28px) 2rem;color:var(--pf-leise,#5b616b);font-size:14px;max-width:760px}
+
+/* Handy kürzer (Lionel 30.12.2026: höchstens 6'000 px bei 390 px, vorher 7'839): weniger Luft, Branchen zweispaltig, Nebentexte knapper */
+@media (max-width:760px){
+  html body.stil.start .st-unten .pf-abschnitt,html body.stil.start .sprung{padding-top:28px;padding-bottom:28px}
+  html body.stil.start .st-unten .pf-abschnitt > h2,html body.stil.start .sprung h2{margin-bottom:.6rem}
+  .stil.start .sprung h2{font-size:2rem}
+  html body.stil.start .st-unten .st-branchen{columns:2;column-gap:14px}
+  html body.stil.start .st-unten .st-branchen a{padding:5px 0;font-size:15px;line-height:1.3}
+  html body.stil.start .st-unten .pf-drei > div{padding:10px 0 2px}
+  html body.stil.start .st-unten .pf-drei .pf-antwort,html body.stil.start .st-unten .pf-drei p{margin:.2rem 0 .4rem;font-size:15px;line-height:1.45}
+  html body.stil.start .st-unten #heute-text{display:none}
+  html body.stil.start .st-unten .u-konto-entwurf .pf-entwurf p:first-child,html body.stil.start .st-unten .u-konto-entwurf .pf-entwurf p:last-child{display:none}
+  html body.stil.start .st-unten .u-schritte{gap:14px}
+  html body.stil.start .st-unten .u-schritte p{margin:.2rem 0 0;font-size:15px;line-height:1.45}
+  html body.stil.start .st-unten .bp{padding-top:28px;padding-bottom:28px}
+  html body.stil.start .st-unten .bp-z{padding:.6rem 0;gap:.15rem 1rem}
+  html body.stil.start .st-unten .bp-kopf p,html body.stil.start .st-unten .bp-einr{font-size:15px;line-height:1.45}
+  html body.stil.start .st-unten .kurz-unten{display:none}
+  html body.stil.start .st-unten #ablauf .pf-knoepfe{display:none}   /* dieselben Knöpfe stehen beim Büro-Paket und im Gespräch-Abschnitt */
+  html body.stil.start .st-unten .st-vertrauen > div:nth-child(4){display:none}   /* «Offene Preise»: Preise und Einrichtung stehen beim Büro-Paket */
+}
+
+/* Korrekturen nach Sichtprüfung 1440 (30.12.2026 17:30) */
+html body.stil.start .sprung{padding-left:var(--pf-links,28px);padding-right:var(--pf-links,28px);margin:0}
+html body.stil.start .sprung .sp-txt{margin:0}
+html body.stil.start .st-unten .st-gemeinden{display:block;text-align:left}
+html body.stil.start .st-unten .st-gemeinden p{max-width:36em}
+html body.stil.start .st-unten .st-vertrauen > div:nth-child(3n+1){padding-left:0;border-left:0}
+html body.stil.start .st-unten .st-vertrauen .pf-antwort{font:500 16px/1.5 "Pferd Text",system-ui,sans-serif;letter-spacing:0;color:#26292e}
+html body.stil.start .st-unten .st-vertrauen .pf-frage{color:#0b0b0c}
+/* stil.css kennt «.sprung» schon als zentrierte Sprunglink-Leiste (Pillen): für den Abschnitt #sprung aufheben */
+html body.stil.start section.sprung{display:block;justify-content:normal;gap:0;max-width:none;margin:0}
+html body.stil.start section.sprung a{display:inline;min-height:0;padding:0;border:0;border-radius:0;background:none;font-size:inherit;color:#0054d1;text-decoration:underline;text-underline-offset:3px}
+@media (max-width:760px){
+  html body.stil.start .st-unten .st-branchen a{padding:4px 0}
+  html body.stil.start .st-unten .bp-z{padding:.45rem 0}
+}
+/* web 31.12.2026 (Lionel Punkt 2): niedrige Laptop-Fenster (z. B. 1280 x 612, 1366 x 650) – Knöpfe und Preiszeile ganz sichtbar, mindestens 20 px Luft unten */
+@media (min-width:1000px) and (max-height:800px){
+  .held-pferd h1{font-size:min(14cqw,22.5cqh)}
+  .hp-txt{top:clamp(88px,13cqh,104px)}
+  .hp-ort{display:none}
+  .hp-unten{margin-top:clamp(14px,2.6cqh,22px)}
+  .hp-sub{margin:8px 0 14px}
+  .hp-preis{margin-top:10px}
+}

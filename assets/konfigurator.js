@@ -1,5 +1,5 @@
 /* Konfigurator (Gerüst von web). Daten: katalog.json, startbereitschaft.json; Rechnen: MeyssensPreis (preis.js, gleich wie der Server).
-   Übergabe: <app>/start?k=<base64url(JSON)> nach SCHNITTSTELLEN.md 3.1. Keine Preise im Code. */
+   Übergabe an die App ausgeschaltet bis AVV-Ok (Lionel 30.12.2026); früher <app>/start?k=… nach SCHNITTSTELLEN.md 3.1. Keine Preise im Code. */
 (function () {
   const W = document.getElementById("konfigurator"), A = W.dataset.assets, APP = W.dataset.app;
   const $ = s => W.querySelector(s); let KAT, START, wahl = {};
@@ -13,12 +13,12 @@
       const alle = pk.map(x => (START.bausteine || {})[x.id] || {modus: "wir_richten_ein", werktage: 10});
       const m = alle.every(x => x.modus === "sofort") ? "sofort" : "wir_richten_ein";
       const w = Math.max(...alle.map(x => x.werktage || x.werktage_auftrag || 0));
-      return `<span class="marke ${m}">${m === "sofort" ? "Selbst einrichten" : "Wir richten ein"}</span>
+      return `<span class="marke ${m}">${m === "sofort" ? "Selber einrichten" : "Wir richten ein"}</span>
             <span class="klein">${esc(START.texte[m].replace("{werktage}", w))}</span>`;
     }
     const e = (START.bausteine || {})[id] || {modus: "wir_richten_ein", werktage: 10};
     const w = e.werktage || e.werktage_auftrag;
-    return `<span class="marke ${e.modus}">${e.modus === "sofort" ? "Selbst einrichten" : "Wir richten ein"}</span>
+    return `<span class="marke ${e.modus}">${e.modus === "sofort" ? "Selber einrichten" : "Wir richten ein"}</span>
             <span class="klein">${esc(START.texte[e.modus].replace("{werktage}", w))}</span>`;
   }
   function karten() {
@@ -87,9 +87,9 @@
       }
       if (a.einmalig_rappen) z += `<tr><td>Einrichtung durch uns, einmalig, Termin nach Absprache</td><td class="zahl">${MeyssensPreis.chf(a.einmalig_rappen)}</td></tr>`;
       const pv = a.paket_vorschlag;   // Katalog .6 (Lionel 28.12.2026): Paket günstiger als die gewählten Bausteine, ohne Prozentangabe
-      const vorschlag = pv ? `<div class="paket-vorschlag" role="status"><p><strong>Günstiger im Paket:</strong> ${esc(pv.name)} für ${MeyssensPreis.chf(pv.preis_monat_rappen)} pro Monat enthält alles, was Sie gewählt haben${pv.zusaetzlich.length ? ", dazu " + pv.zusaetzlich.map(esc).join(", ") : ""}. Sie zahlen ${MeyssensPreis.chf(pv.ersparnis_rappen)} pro Monat weniger.</p><button type="button" class="btn-s" data-paket-waehlen="${esc(pv.id)}">Paket wählen</button></div>` : "";
+      const vorschlag = pv ? `<div class="paket-vorschlag" role="status"><p><strong>Günstiger im Paket:</strong> ${esc(pv.name)} für ${MeyssensPreis.chf(pv.preis_monat_rappen)} pro Monat enthält alles, was Sie gewählt haben${pv.zusaetzlich.length ? ", dazu " + pv.zusaetzlich.map(esc).join(", ") : ""}. Sie zahlen ${MeyssensPreis.chf(pv.ersparnis_rappen)} pro Monat weniger.</p><button type="button" class="btn-s" data-paket-waehlen="${esc(pv.id)}">Paket übernehmen</button></div>` : "";
       $("#positionen").innerHTML = `<table>${z}</table>${vorschlag}<p class="klein">${a.hinweise.map(esc).join(" ")}</p>`;
-      weiter.href = `${APP}/start?k=${b64url(JSON.stringify(k))}`; weiter.setAttribute("aria-disabled", "false");
+      weiter.href = "/gespraech/"; weiter.setAttribute("aria-disabled", "false");  // AVV (Lionel 30.12.2026): kein Bestellweg, keine Übergabe an die App
       if (zg() === "gemeinde") { const gi = START.gemeinde.instanz; $("#g-label").textContent = START.texte[gi.modus].replace("{werktage}", gi.werktage) + " " + gi.text; }
     } catch (err) {
       $("#positionen").innerHTML = ""; m.textContent = err.code === "leer" ? "" : (err.text || err.message);

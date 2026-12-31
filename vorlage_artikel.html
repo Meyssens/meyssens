@@ -24,20 +24,21 @@
 {{head}}
 <link rel="stylesheet" href="/assets/stil.css?v=b3597b2b5a">{{ablauf_kopf}}
 {{ld}}
+<link rel="stylesheet" href="/assets/seite-info.css?v=787a6c1cb7">
 </head>
-<body class="stil lang">
+<body class="stil lang seite-info">
 <a class="skip-link" href="#main">Zum Inhalt springen</a>
 {{kopf}}
 
 <main id="main" class="branche artikel">
-<section class="page-hero">
+<header class="pf-kopf">
 {{krumen}}
-  <div class="chip"><span class="chip-dot"></span><span>{{chip}}</span></div>
+  <p class="pf-ort">{{chip}}</p>
   <h1>{{h1}}</h1>
 {{kurzantwort}}
-  <p class="lead">{{lead}}</p>
+  <p class="pf-sub pf-sub-gross">{{lead}}</p>
   <p class="artikel-meta">Von {{autor}}, Meyssens · Inhalte geprüft am {{geprueft}} · Allgemeine Information, keine Rechtsberatung</p>
-</section>
+</header>
 
 <section id="inhalt">
   <div class="lese-raster">
@@ -69,7 +70,7 @@
   </div>
 </section>
 
-<section id="angebot" class="dunkel">
+<section id="angebot" class="flaeche">
   <div class="r">
     <span class="s-label">Unser Angebot</span>
     <h2>Was Meyssens dazu anbietet</h2>
@@ -111,7 +112,7 @@
         <div class="fgrp"><label class="flabel" for="{{feld}}">{{feld_label}}</label><input class="finput" type="text" id="{{feld}}" name="{{feld}}" value="{{name}}" readonly></div>
         <div class="fgrp"><label class="flabel" for="nachricht">Nachricht (optional)</label><textarea class="ftextarea" id="nachricht" name="nachricht" placeholder="Ihre Fragen oder Wünsche..."></textarea></div>
         {{einwilligung}}
-        <button type="submit" class="btn-p" id="sbtn" style="width:100%;justify-content:center;border-radius:var(--r-sm)">
+        <button type="submit" class="btn-p" id="sbtn" style="width:100%;justify-content:center">
           <span>Unverbindlich anfragen</span>
           <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </button>
