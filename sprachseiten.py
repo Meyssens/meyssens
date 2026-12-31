@@ -116,6 +116,94 @@ def deutsch_ergaenzen(text, pfad):
     return text.replace("<head>\n", "<head>\n" + kopf_skript(pfad, "de", None) + "\n", 1)
 
 
+# Lionel 31.12.2026: Fusszeile und Mail-Betreff auf FR/IT/EN-Seiten übersetzen; führt ein Link auf eine deutsche Seite, steht das kurz dabei.
+FUSS = {
+    "fr": {"Meyssens – Digitale Infrastruktur für Organisationen": "Meyssens – infrastructure numérique pour les organisations",
+           "Digitale Werkzeuge für Gemeinden und Unternehmen.": "Outils numériques pour les communes et les entreprises.",
+           "Für Gemeinden": "Communes", "Übersicht Gemeinden": "Aperçu communes", "Live-Demo ansehen →": "Voir la démo (en allemand) →",
+           "Für Unternehmen": "Entreprises", "Übersicht Unternehmen": "Aperçu entreprises", "Branchen": "Secteurs", "Ratgeber": "Guides",
+           "Automatisierung": "Automatisation", "QR-Rechnung erstellen": "Créer une QR-facture", "Alle Werkzeuge": "Tous les outils",
+           "Preise": "Prix", "© 2026 Meyssens · Schweiz": "© 2026 Meyssens · Suisse", "Über uns": "À propos", "Kontakt": "Contact",
+           "Impressum": "Mentions légales", "Datenschutz": "Protection des données",
+           "_hinweis": "Les pages liées ici sont en allemand, sauf « Aperçu communes ».", "_betreff": "Demande d%27entretien"},
+    "it": {"Meyssens – Digitale Infrastruktur für Organisationen": "Meyssens – infrastruttura digitale per le organizzazioni",
+           "Digitale Werkzeuge für Gemeinden und Unternehmen.": "Strumenti digitali per comuni e aziende.",
+           "Für Gemeinden": "Comuni", "Übersicht Gemeinden": "Panoramica comuni", "Live-Demo ansehen →": "Vedere la demo (in tedesco) →",
+           "Für Unternehmen": "Aziende", "Übersicht Unternehmen": "Panoramica aziende", "Branchen": "Settori", "Ratgeber": "Guide",
+           "Automatisierung": "Automazione", "QR-Rechnung erstellen": "Creare una QR-fattura", "Alle Werkzeuge": "Tutti gli strumenti",
+           "Preise": "Prezzi", "© 2026 Meyssens · Schweiz": "© 2026 Meyssens · Svizzera", "Über uns": "Chi siamo", "Kontakt": "Contatto",
+           "Impressum": "Note legali", "Datenschutz": "Protezione dei dati",
+           "_hinweis": "Le pagine collegate qui sono in tedesco, tranne «Panoramica comuni».", "_betreff": "Richiesta di colloquio"},
+    "en": {"Meyssens – Digitale Infrastruktur für Organisationen": "Meyssens – digital infrastructure for organisations",
+           "Digitale Werkzeuge für Gemeinden und Unternehmen.": "Digital tools for municipalities and businesses.",
+           "Für Gemeinden": "Municipalities", "Übersicht Gemeinden": "Municipalities overview", "Live-Demo ansehen →": "See the demo (in German) →",
+           "Für Unternehmen": "Businesses", "Übersicht Unternehmen": "Businesses overview", "Branchen": "Industries", "Ratgeber": "Guides",
+           "Automatisierung": "Automation", "QR-Rechnung erstellen": "Create a QR-bill", "Alle Werkzeuge": "All tools",
+           "Preise": "Prices", "© 2026 Meyssens · Schweiz": "© 2026 Meyssens · Switzerland", "Über uns": "About us", "Kontakt": "Contact",
+           "Impressum": "Legal notice", "Datenschutz": "Privacy",
+           "_hinweis": "Linked pages here are in German, except \u201cMunicipalities overview\u201d.", "_betreff": "Request a call"},
+}
+
+
+# Lionel 31.12.2026: Bildbeschreibungen (alt, aria-label, og:image:alt) von Hand gepflegter Seiten ohne Übersetzungsschlüssel;
+# die deutsche Seite bleibt unverändert, ersetzt wird der ganze Attributwert
+ATTRIBUTE = {
+    "Ein aufgebäumtes Pferd, zusammengesetzt aus Rechnungen, Offerten, Mahnungen und Kassenbons, mit blauem Zügel": {
+        "fr": "Un cheval cabré, composé de factures, d’offres, de rappels et de tickets de caisse, avec une rêne bleue",
+        "it": "Un cavallo impennato, composto da fatture, offerte, solleciti e scontrini, con una redine blu",
+        "en": "A rearing horse made of invoices, quotes, payment reminders and till receipts, with a blue rein"},
+    "Beispielansicht: Karte mit farbigen Pins für Ideen, Probleme und Orte, die gefallen": {
+        "fr": "Exemple d’affichage : carte avec des repères de couleur pour les idées, les problèmes et les lieux appréciés",
+        "it": "Esempio di visualizzazione: mappa con puntine colorate per idee, problemi e luoghi apprezzati",
+        "en": "Example view: map with coloured pins for ideas, problems and places people like"},
+    "Beispielansicht: Abstimmung über zwei Varianten mit Ergebnis in Prozent": {
+        "fr": "Exemple d’affichage : vote sur deux variantes avec résultat en pour cent",
+        "it": "Esempio di visualizzazione: votazione su due varianti con risultato in percentuale",
+        "en": "Example view: vote on two options with the result in per cent"},
+    "Beispielansicht: Meldung einer defekten Strassenlampe mit Status eingegangen, in Bearbeitung, erledigt": {
+        "fr": "Exemple d’affichage : signalement d’un lampadaire défectueux avec les statuts reçu, en cours, réglé",
+        "it": "Esempio di visualizzazione: segnalazione di un lampione guasto con stato ricevuta, in elaborazione, evasa",
+        "en": "Example view: report of a broken street lamp with the status received, in progress, done"},
+    "Beispielansicht: Bürgerbudget mit vier Projekten, drei davon ausgewählt, 39 000 von 50 000 Franken verteilt": {
+        "fr": "Exemple d’affichage : budget participatif avec quatre projets, dont trois sélectionnés, 39 000 francs sur 50 000 répartis",
+        "it": "Esempio di visualizzazione: bilancio partecipativo con quattro progetti, tre dei quali selezionati, 39 000 franchi su 50 000 ripartiti",
+        "en": "Example view: participatory budget with four projects, three of them selected, 39,000 of 50,000 francs allocated"},
+    "Bürgerbeteiligung für Städte und Gemeinden – Meyssens": {
+        "fr": "Participation citoyenne pour les villes et les communes – Meyssens",
+        "it": "Partecipazione dei cittadini per città e comuni – Meyssens",
+        "en": "Public participation for towns and municipalities – Meyssens"},
+}
+
+
+def attribute_uebersetzen(suppe, lang):
+    for attr in ("alt", "aria-label"):
+        for el in suppe.select("[%s]" % attr):
+            w = ATTRIBUTE.get(el[attr])
+            if w:
+                el[attr] = w[lang]
+    for m in suppe.select('meta[property="og:image:alt"], meta[name="twitter:image:alt"]'):
+        w = ATTRIBUTE.get(m.get("content"))
+        if w:
+            m["content"] = w[lang]
+
+
+def fuss_uebersetzen(text, lang):
+    f = FUSS.get(lang)
+    if not f:
+        return text
+    text = text.replace("subject=Gespr%C3%A4ch%20anfragen", "subject=" + f["_betreff"].replace(" ", "%20"))
+    i, j = text.find("<footer>"), text.find("</footer>")
+    if i < 0 or j < 0:
+        return text
+    fuss = text[i:j]
+    for de, w in f.items():
+        if de.startswith("_"):
+            continue
+        fuss = fuss.replace('alt="%s"' % de, 'alt="%s"' % w).replace(">%s<" % de, ">%s<" % w)
+    fuss = fuss.replace('<p class="fcopy">', '<p class="fcopy">%s</p>\n<p class="fcopy">' % f["_hinweis"], 1)
+    return text[:i] + fuss + text[j:]
+
+
 def uebersetzen(text, pfad, lang, dict_, meta, uebersetzte):
     suppe = BeautifulSoup(text, "html.parser")
     for el in suppe.select("[data-i18n]"):
@@ -134,6 +222,7 @@ def uebersetzen(text, pfad, lang, dict_, meta, uebersetzte):
             w = dict_.get(el[attr])
             if w:
                 el[ziel] = w
+    attribute_uebersetzen(suppe, lang)
     suppe.html["lang"] = HREFLANG[lang]
     for b in suppe.select(".lang-btn"):
         an = b.get("data-lang") == lang
@@ -199,7 +288,7 @@ def erzeuge(root):
                 raise SystemExit("sprachseiten: Titel/Beschreibung %s fehlt für %s" % (lang, pfad))
             ziel = root / lang / pfad.lstrip("/") / "index.html"
             ziel.parent.mkdir(parents=True, exist_ok=True)
-            ziel.write_text(uebersetzen(datei.read_text(encoding="utf-8"), pfad, lang, d, meta, uebersetzte), encoding="utf-8")
+            ziel.write_text(fuss_uebersetzen(uebersetzen(datei.read_text(encoding="utf-8"), pfad, lang, d, meta, uebersetzte), lang), encoding="utf-8")
             neu.append(url_von(pfad, lang))
     GE.schreibe_weiterleitungen(root, SPRACHEN)  # /fr/ /it/ /en/ der entfernten Seiten: Weiterleitung, nicht in der Sitemap
     return neu
