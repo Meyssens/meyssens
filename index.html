@@ -3,7 +3,6 @@
 <head>
 <script>/* Sprachseiten (sprachseiten.py) */window.MS_SPRACHEN={"de": "/", "fr": "/fr/", "it": "/it/", "en": "/en/"};(function(){var c="de",m=window.MS_SPRACHEN;try{var l=localStorage.getItem("meyssens_lang");if(c==="de"&&l&&l!=="de"&&m[l]){location.replace(m[l]+location.search+location.hash);return}if(c!=="de")localStorage.setItem("meyssens_lang",c)}catch(e){}document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest(".lang-btn");if(!b)return;var z=b.getAttribute("data-lang");if(!m[z])return;e.preventDefault();e.stopImmediatePropagation();try{localStorage.setItem("meyssens_lang",z)}catch(x){}if(z!==c){try{window.umami&&umami.track("sprache-wechseln",{sprache:z})}catch(x){}location.href=m[z]+location.hash}},true)})();</script>
 <meta charset="UTF-8">
-<script>/* Pferd (Lionel 31.12.2026): vor dem ersten Zeichnen entscheiden, ob die Animation kommt; Schlussbild dann versteckt. Zweiter Aufruf in der Sitzung: fertiges Pferd. */(function(){try{if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;if(navigator.connection&&navigator.connection.saveData)return;if(sessionStorage.getItem("pferd_gesehen"))return;document.documentElement.classList.add("hp-anim")}catch(e){}})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <script>/* Gespeicherte Sprache FR/IT/EN: Inhalt bis zur Übersetzung verbergen (kein Layoutsprung) und Übersetzungen sofort vorladen */try{var l=localStorage.getItem('meyssens_lang');if(l==='fr'||l==='it'||l==='en'){document.documentElement.classList.add('sprache-laedt');var p=document.createElement('link');p.rel='preload';p.as='script';p.href='/assets/start-sprachen.js?v=197d452cb8';document.head.appendChild(p)}}catch(e){}</script>
 <title>Büro erledigt. Meyssens nimmt Betrieben Büroarbeit ab</title>
@@ -49,8 +48,8 @@
 <link rel="stylesheet" href="/assets/ablaeufe.css?v=d22c8253de">
 <link rel="preload" href="/assets/start-pferd/InterDisplay-ExtraBold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/start-unten.css?v=pferd3">
-<link rel="stylesheet" href="/assets/start-pferd.css?v=pferd6">
-<script src="/assets/start-pferd.js?v=pferd6" defer></script>
+<link rel="stylesheet" href="/assets/start-pferd.css?v=pferd4">
+<script src="/assets/start-pferd.js?v=pferd3" defer></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://meyssens.ch/#org", "name": "Meyssens", "url": "https://meyssens.ch/", "logo": "https://meyssens.ch/logo.png", "email": "info@meyssens.ch", "address": {"@type": "PostalAddress", "addressLocality": "Gelterkinden", "addressRegion": "BL", "addressCountry": "CH"}}, {"@type": "WebSite", "@id": "https://meyssens.ch/#website", "name": "Meyssens", "url": "https://meyssens.ch/", "inLanguage": "de-CH", "publisher": {"@id": "https://meyssens.ch/#org"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Startseite", "item": "https://meyssens.ch/"}], "@id": "https://meyssens.ch/#brotkrumen"}, {"@type": "WebPage", "@id": "https://meyssens.ch/", "url": "https://meyssens.ch/", "name": "Büro erledigt. Meyssens nimmt Betrieben die Büroarbeit ab", "inLanguage": "de-CH", "isPartOf": {"@id": "https://meyssens.ch/#website"}, "breadcrumb": {"@id": "https://meyssens.ch/#brotkrumen"}, "primaryImageOfPage": {"@type": "ImageObject", "url": "https://meyssens.ch/og-pferd.png", "width": 1200, "height": 630, "caption": "Ein aufgebäumtes Pferd, zusammengesetzt aus Rechnungen, Offerten, Mahnungen und Kassenbons, mit blauem Zügel"}}]}</script>
 <!-- statistik --><script src="/assets/statistik.js?v=b9ae26f055" defer></script><script defer src="https://stats.meyssens.ch/script.js" data-website-id="e69aec4e-b2ad-44fa-8d90-60411696ad18" data-domains="meyssens.ch" data-do-not-track="true"></script><!-- /statistik -->
 </head>
@@ -106,8 +105,7 @@
 <!-- held-pferd:start (neuer Einstieg 30.12.2026, Vorlage Artifact ThJ8SeSU55dJ2uMnqm3svS, Handy-Fassung A) -->
 <section class="held-pferd" aria-labelledby="held-titel">
   <div class="hp-bild">
-    <video class="hp-video" muted playsinline preload="none" aria-hidden="true" tabindex="-1" disablepictureinpicture></video>
-    <script>/* Video so früh wie möglich laden, nur das passende (Lionel 31.12.2026) */(function(){var d=document.documentElement;if(!d.classList.contains("hp-anim"))return;var v=document.currentScript.previousElementSibling;v.preload="auto";v.src=matchMedia("(max-width: 760px)").matches?"/assets/start-pferd/pferd-handy.mp4?v=4":"/assets/start-pferd/pferd.mp4?v=4"})();</script>
+    <video class="hp-video" muted playsinline preload="none" data-src="/assets/start-pferd/pferd.mp4?v=3s" aria-hidden="true" tabindex="-1"></video>
     <canvas class="hp-canvas" width="900" height="870" aria-hidden="true"></canvas>
     <picture>
       <source media="(max-width: 760px)" srcset="/assets/start-pferd/pferd-frei.webp" width="1800" height="1740">

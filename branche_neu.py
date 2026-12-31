@@ -898,57 +898,6 @@ def e05_entwurf_html(t, e):
                html.escape(s1_de), html.escape(E05_TEXTE["b.e5.s2"]["de"]), html.escape(E05_TEXTE["b.e5.s3"]["de"])))
 
 
-# FR/IT/EN (Lionel 31.12.2026): Führt ein Link auf eine deutsche Seite, steht das kurz dabei; der Titel bleibt im Original.
-SPRACH_MARKE = {"de": {"fr": " (en allemand)", "it": " (in tedesco)", "en": " (in German)"},
-                "en": {"fr": " (en anglais)", "it": " (in inglese)", "en": ""},
-                "en-de": {"fr": " (en anglais et en allemand)", "it": " (in inglese e in tedesco)", "en": " (in English and German)"}}
-# Quellen, deren Ziel nicht deutsch ist (Anfang der Adresse): Sprache des Ziels und übersetzter Titel; alle übrigen Quellen sind deutsch
-QUELLEN_FREMD = {
-    "https://www.twint.ch/en/": ("en", {"fr": "TWINT : clôture journalière et export dans le portail commerçant",
-                                        "it": "TWINT: chiusura giornaliera ed esportazione nel portale commercianti",
-                                        "en": "TWINT: daily closing and export in the merchant portal"}),
-    "https://www.arbeit.swiss/secoalv/en/": ("en", {"fr": "SECO : indemnité en cas d’intempéries pour les employeurs",
-                                                    "it": "SECO: indennità per intemperie per i datori di lavoro",
-                                                    "en": "SECO: bad-weather compensation for employers"}),
-    "https://hslu.ch/en/": ("en", {"fr": "HSLU : enquête auprès des commerçants en ligne 2022 (retours)",
-                                   "it": "HSLU: sondaggio presso i commercianti online 2022 (resi)",
-                                   "en": "HSLU: online retailer survey 2022 (returns)"}),
-    "https://support.sportsnow.ch/en/": ("en", {"fr": "SportsNow : tarif 595 et bexio", "it": "SportsNow: tariffa 595 e bexio",
-                                                "en": "SportsNow: tariff 595 and bexio"}),
-    "https://www.edoeb.admin.ch/en/ai-and-data-protection": ("en", {"fr": "PFPDT : IA et protection des données",
-                                                                    "it": "IFPDT: IA e protezione dei dati",
-                                                                    "en": "FDPIC: AI and data protection"}),
-    "https://www.droit-bilingue.ch/en-de/": ("en-de", {"fr": "droit-bilingue.ch, art. 56 ss LMP (sans valeur juridique)",
-                                                       "it": "droit-bilingue.ch, art. 56 segg. LAPub (non giuridicamente vincolante)",
-                                                       "en": "droit-bilingue.ch, Art. 56 et seq. BöB (not legally binding)"}),
-}
-
-
-def quelle_fremd(url):
-    return next((w for anfang, w in QUELLEN_FREMD.items() if url.startswith(anfang)), None)
-
-
-def langtext_uebersetzt(slug, deutsch):
-    """Hintergrund FR/IT/EN aus branchen_neu/langtext/<slug>.<sprache>.html. Erste Zeile «<!-- de-sha256: … -->» = Prüfsumme
-    des deutschen Textes (artikel/<slug>.html); ändert sich der deutsche Text, bricht der Bau ab, bis FR/IT/EN nachgezogen sind."""
-    import hashlib
-    from pathlib import Path
-    soll = hashlib.sha256(deutsch.encode("utf-8")).hexdigest()[:16]
-    aus = {}
-    for s in SPRACHEN:
-        f = Path(__file__).resolve().parent / ORDNER / "langtext" / ("%s.%s.html" % (slug, s))
-        if not f.is_file():
-            raise SystemExit("%s/langtext/%s.%s.html fehlt (Hintergrund %s)" % (ORDNER, slug, s, s.upper()))
-        kopf, _, rest = f.read_text(encoding="utf-8").partition("\n")
-        if kopf.strip() != "<!-- de-sha256: %s -->" % soll:
-            raise SystemExit("%s: Hintergrund (artikel/%s.html) geändert, bitte %s/langtext/%s.%s.html nachziehen (de-sha256: %s)"
-                             % (DATEI, slug, ORDNER, slug, s, soll))
-        if VERBOTEN.search(rest):
-            raise SystemExit("%s/langtext/%s.%s.html: verbotenes Wort %s" % (ORDNER, slug, s, VERBOTEN.search(rest).group(0)))
-        aus[s] = rest.rstrip("\n")
-    return aus
-
-
 def baue(b, n, allg, ctx):
     """b: Eintrag aus branchen.json, n: Block aus branchen_neu.json, allg: Block «allgemein», ctx: Werte aus build.py."""
     slug = b["slug"]
@@ -1219,11 +1168,9 @@ def baue(b, n, allg, ctx):
         # Hintergrund gehört zu «Fragen» (Lionel 31.12.2026, Punkt 6): direkt darunter, auf allen Breiten zu (Text bleibt im HTML)
         langtext = ('<section id="hintergrund" class="bn-langtext bn-zusatz">\n'
                     '  <details class="bn-zu"><summary data-i18n="b.hz.hintergrund">%s</summary>\n'
-                    '  <p class="bn-klein" data-i18n="b.langtext.hinweis">%s</p>\n  <!-- langtext -->\n<div data-i18n-html="bn.langtext">\n%s\n</div>\n  <!-- /langtext -->\n  </details>\n</section>\n\n'
+                    '  <p class="bn-klein" data-i18n="b.langtext.hinweis">%s</p>\n  <!-- langtext -->\n%s\n  <!-- /langtext -->\n  </details>\n</section>\n\n'
                     % (t.setze("b.hz.hintergrund", HZ_TEXT["b.hz.hintergrund"]),
                        t.setze("b.langtext.hinweis", allg["b.langtext.hinweis"], fmt={"datum": ctx["geprueft"]}), ctx["langtext"]))
-        # FR/IT/EN des Hintergrunds (Lionel 31.12.2026: keine deutschen Blöcke mehr auf den Sprachseiten)
-        t.nur_uebersetzung("bn.langtext", {s: "\n" + w + "\n" for s, w in langtext_uebersetzt(slug, ctx["langtext"]).items()})
     faq = []
     namen_alt = dict(n["paket_name"], de=b_paket_de(n))
     paare = (zip(e05_faq(slug, namen_alt, b["faq"]), e05_faq(slug, namen_alt, n["faq"])) if alt_aufbau or not faq_endtext(slug) else
@@ -1239,15 +1186,8 @@ def baue(b, n, allg, ctx):
                        '      <p data-i18n="bn.f%d.a">%s</p>\n    </details>'
                        % (i, html.escape(f["frage"]), i, html.escape(f["antwort"])))
 
-    # Quellen ohne Sprachfassung: auf FR/IT/EN Originaltitel mit Hinweis auf die Sprache des Ziels (Lionel 31.12.2026)
-    quellen_li = []
-    for i, x in enumerate(ctx["quellen"], 1):
-        def ql(titel, x=x):
-            return '<a href="%s" target="_blank" rel="noopener">%s</a>' % (html.escape(x["url"]), html.escape(titel))
-        fremd = quelle_fremd(x["url"])
-        sprache, titel = fremd if fremd else ("de", {})
-        t.nur_uebersetzung("bn.dq%d" % i, {s: ql(titel.get(s, x["titel"])) + SPRACH_MARKE[sprache][s] for s in SPRACHEN})
-        quellen_li.append('    <li data-i18n-html="bn.dq%d">%s</li>' % (i, ql(x["titel"])))
+    quellen_li = ['    <li><a href="%s" target="_blank" rel="noopener">%s</a></li>' % (html.escape(x["url"]), html.escape(x["titel"]))
+                  for x in ctx["quellen"]]
     # Quellen aus branchen_neu/<slug>.json: Titel und Adresse je Sprache {de, fr, it, en} (fedlex u. a. haben Sprachfassungen)
     for i, x in enumerate(n.get("quellen", []), 1):
         def a(s, x=x):
@@ -1263,23 +1203,9 @@ def baue(b, n, allg, ctx):
         ziel = "/fristen/%s/" % FRISTEN_VORSCHAU[slug]
         t.nur_uebersetzung("bn.fristen", {s: x % ziel for s, x in FRISTEN_TEXT.items()})
         fristen_link = '  <p class="bn-weiterlesen bn-fristen" data-i18n-html="bn.fristen">%s</p>\n' % (FRISTEN_TEXT["de"] % ziel)
-    # Weiterlesen: Branchenseiten mit Sprachfassung unter ihrem übersetzten Namen, alle übrigen Ziele sind deutsch (Hinweis dahinter)
-    def wl(s):
-        teile = []
-        for u, name in ctx["weiterlesen"]:
-            m = re.fullmatch(r"/branchen/([a-z0-9-]+)/", u)
-            uebersetzt = m and ctx.get("branchen_namen", {}).get(m.group(1))
-            if s == "de":
-                teile.append('<a href="%s">%s</a>' % (u, html.escape(name)))
-            elif uebersetzt:
-                teile.append('<a href="%s">%s</a>' % (u, html.escape(uebersetzt[s])))
-            else:
-                teile.append('<a href="%s">%s</a>%s' % (u, html.escape(name), SPRACH_MARKE["de"][s]))
-        return " · ".join(teile)
-    if ctx["weiterlesen"]:
-        t.nur_uebersetzung("bn.weiter", {s: wl(s) for s in SPRACHEN})
-    weiterlesen = fristen_link + ('  <p class="bn-weiterlesen"><strong data-i18n="b.weiterlesen">Weiterlesen:</strong> <span data-i18n-html="bn.weiter">%s</span></p>'
-                   % wl("de") if ctx["weiterlesen"] else "")
+    weiterlesen = fristen_link + ('  <p class="bn-weiterlesen"><strong data-i18n="b.weiterlesen">Weiterlesen:</strong> %s</p>'
+                   % " · ".join('<a href="%s">%s</a>' % (u, html.escape(name)) for u, name in ctx["weiterlesen"])
+                   if ctx["weiterlesen"] else "")
 
     # Kopf mit Sprachwahl, Brotkrumen mit Übersetzung
     krumen = ('      <nav class="brotkrumen bn-krumen" aria-label="Brotkrumen"><ol><li><a href="/" data-i18n="b.krumen.start">Startseite</a></li>'
