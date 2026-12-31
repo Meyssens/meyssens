@@ -5,16 +5,16 @@
 <script>/* Sprachseiten (sprachseiten.py) */window.MS_SPRACHEN={"de": "/gemeinden/", "fr": "/fr/gemeinden/", "it": "/it/gemeinden/", "en": "/en/gemeinden/"};(function(){var c="fr",m=window.MS_SPRACHEN;try{var l=localStorage.getItem("meyssens_lang");if(c==="de"&&l&&l!=="de"&&m[l]){location.replace(m[l]+location.search+location.hash);return}if(c!=="de")localStorage.setItem("meyssens_lang",c)}catch(e){}document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest(".lang-btn");if(!b)return;var z=b.getAttribute("data-lang");if(!m[z])return;e.preventDefault();e.stopImmediatePropagation();try{localStorage.setItem("meyssens_lang",z)}catch(x){}if(z!==c){try{window.umami&&umami.track("sprache-wechseln",{sprache:z})}catch(x){}location.href=m[z]+location.hash}},true)})();</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<script>/* Gespeicherte Sprache FR/IT/EN: Inhalt bis zur Übersetzung verbergen (kein Layoutsprung) und Übersetzungen sofort vorladen */try{var l=localStorage.getItem('meyssens_lang');if(l==='fr'||l==='it'||l==='en'){document.documentElement.classList.add('sprache-laedt');var p=document.createElement('link');p.rel='preload';p.as='script';p.href='/assets/gemeinden-sprachen.js?v=f29482ed70';document.head.appendChild(p)}}catch(e){}</script>
-<title>Participation citoyenne numérique pour les communes | Meyssens</title>
+<script>/* Gespeicherte Sprache FR/IT/EN: Inhalt bis zur Übersetzung verbergen (kein Layoutsprung) und Übersetzungen sofort vorladen */try{var l=localStorage.getItem('meyssens_lang');if(l==='fr'||l==='it'||l==='en'){document.documentElement.classList.add('sprache-laedt');var p=document.createElement('link');p.rel='preload';p.as='script';p.href='/assets/gemeinden-sprachen.js?v=edea6813fb';document.head.appendChild(p)}}catch(e){}</script>
+<title>Plateforme de participation pour les communes | Meyssens</title>
 <meta name="keywords" content="digitale Bürgerbeteiligung Schweiz, Bürgerbeteiligungsplattform Gemeinde, Decidim, Online Bürgerbeteiligung, partizipatives Budget Gemeinde, digitale Partizipation Städte und Gemeinden">
-<meta name="description" content="Participation citoyenne numérique pour les communes en Suisse : plateforme basée sur Decidim, prix annuel selon le nombre d'habitants.">
+<meta name="description" content="La population fait des propositions, répond à des sondages et débat. Adresse dédiée, quatre langues, prix annuel selon le nombre d’habitants. Voir les prix.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://meyssens.ch/og-image.png">
-<meta name="twitter:title" content="Participation citoyenne numérique pour les communes | Meyssens">
-<meta name="twitter:description" content="Participation citoyenne numérique pour les communes en Suisse : plateforme basée sur Decidim, prix annuel selon le nombre d'habitants.">
-<meta property="og:title" content="Participation citoyenne numérique pour les communes | Meyssens">
-<meta property="og:description" content="Participation citoyenne numérique pour les communes en Suisse : plateforme basée sur Decidim, prix annuel selon le nombre d'habitants.">
+<meta name="twitter:title" content="Plateforme de participation pour les communes | Meyssens">
+<meta name="twitter:description" content="La population fait des propositions, répond à des sondages et débat. Adresse dédiée, quatre langues, prix annuel selon le nombre d’habitants. Voir les prix.">
+<meta property="og:title" content="Plateforme de participation pour les communes | Meyssens">
+<meta property="og:description" content="La population fait des propositions, répond à des sondages et débat. Adresse dédiée, quatre langues, prix annuel selon le nombre d’habitants. Voir les prix.">
 <meta property="og:url" content="https://meyssens.ch/fr/gemeinden/">
 <meta property="og:type" content="website">
 <link rel="icon" type="image/x-icon" href="/favicon.ico?v=2" sizes="16x16 32x32 48x48">
@@ -37,27 +37,32 @@
 <meta property="og:image" content="https://meyssens.ch/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Bürgerbeteiligung für Städte und Gemeinden – Meyssens">
+<meta property="og:image:alt" content="Beteiligungsplattform für Gemeinden | Meyssens">
 <meta property="og:locale" content="fr_CH">
 <meta property="og:site_name" content="Meyssens">
 <!-- auto:ld:start -->
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://meyssens.ch/#org", "name": "Meyssens", "url": "https://meyssens.ch/", "logo": "https://meyssens.ch/logo.png", "email": "info@meyssens.ch", "founder": {"@id": "https://meyssens.ch/ueber-uns/#person"}, "address": {"@type": "PostalAddress", "streetAddress": "Turnhallenstrasse 13", "postalCode": "4460", "addressLocality": "Gelterkinden", "addressRegion": "BL", "addressCountry": "CH"}, "areaServed": {"@type": "Country", "name": "Schweiz"}, "knowsLanguage": "de-CH", "contactPoint": {"@type": "ContactPoint", "contactType": "customer support", "email": "info@meyssens.ch", "availableLanguage": "de"}}, {"@type": "WebSite", "@id": "https://meyssens.ch/#website", "name": "Meyssens", "url": "https://meyssens.ch/", "inLanguage": "de-CH", "publisher": {"@id": "https://meyssens.ch/#org"}}, {"@type": "Person", "@id": "https://meyssens.ch/ueber-uns/#person", "name": "Lionel Nickelsen", "url": "https://meyssens.ch/ueber-uns/", "worksFor": {"@id": "https://meyssens.ch/#org"}}, {"@type": "WebPage", "@id": "https://meyssens.ch/fr/gemeinden/", "url": "https://meyssens.ch/fr/gemeinden/", "name": "Participation citoyenne numérique pour les communes | Meyssens", "inLanguage": "fr-CH", "isPartOf": {"@id": "https://meyssens.ch/#website"}, "translationOfWork": {"@id": "https://meyssens.ch/gemeinden/"}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://meyssens.ch/#org", "name": "Meyssens", "url": "https://meyssens.ch/", "logo": "https://meyssens.ch/logo.png", "email": "info@meyssens.ch", "founder": {"@id": "https://meyssens.ch/ueber-uns/#person"}, "address": {"@type": "PostalAddress", "streetAddress": "Turnhallenstrasse 13", "postalCode": "4460", "addressLocality": "Gelterkinden", "addressRegion": "BL", "addressCountry": "CH"}, "areaServed": {"@type": "Country", "name": "Schweiz"}, "knowsLanguage": "de-CH", "contactPoint": {"@type": "ContactPoint", "contactType": "customer support", "email": "info@meyssens.ch", "availableLanguage": "de"}}, {"@type": "WebSite", "@id": "https://meyssens.ch/#website", "name": "Meyssens", "url": "https://meyssens.ch/", "inLanguage": "de-CH", "publisher": {"@id": "https://meyssens.ch/#org"}}, {"@type": "Person", "@id": "https://meyssens.ch/ueber-uns/#person", "name": "Lionel Nickelsen", "url": "https://meyssens.ch/ueber-uns/", "worksFor": {"@id": "https://meyssens.ch/#org"}}, {"@type": "WebPage", "@id": "https://meyssens.ch/fr/gemeinden/", "url": "https://meyssens.ch/fr/gemeinden/", "name": "Plateforme de participation pour les communes | Meyssens", "inLanguage": "fr-CH", "isPartOf": {"@id": "https://meyssens.ch/#website"}, "translationOfWork": {"@id": "https://meyssens.ch/gemeinden/"}}]}</script>
 <!-- auto:ld:ende -->
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=2">
 <link rel="preload" href="/assets/schriften/inter-800-latin.woff2" as="font" type="font/woff2" crossorigin="">
 <link rel="preload" href="/assets/schriften/inter-latin.woff2" as="font" type="font/woff2" crossorigin="">
 <link rel="stylesheet" href="/assets/site.css?v=1879708b63">
+<link rel="stylesheet" href="/assets/seiten-pferd.css?v=bcab495722">
 <link rel="stylesheet" href="/assets/stil.css?v=b3597b2b5a">
+<link rel="stylesheet" href="/assets/seite-info.css?v=787a6c1cb7">
+<link rel="stylesheet" href="/assets/handy-kurz.css?v=4297a7cbd5">
+<script src="/assets/handy-kurz.js?v=3898f7ebec" defer=""></script>
 
 <!-- statistik --><script src="/assets/statistik.js?v=b9ae26f055" defer=""></script><script defer="" src="https://stats.meyssens.ch/script.js" data-website-id="e69aec4e-b2ad-44fa-8d90-60411696ad18" data-domains="meyssens.ch" data-do-not-track="true"></script><!-- /statistik -->
 </head>
 <body class="stil gemeinden">
 <a class="skip-link" href="#main">Zum Inhalt springen</a>
 <nav id="nav" aria-label="Hauptnavigation">
-<a href="/fr/" class="logo"><img src="/logo-web.png" width="701" height="96" alt="Meyssens – zur Startseite"></a>
+<a href="/fr/" class="logo"><img src="/logo-nav.png" width="350" height="48" alt="Meyssens – zur Startseite"></a>
 <ul class="nav-items">
-<li><a href="/fr/gemeinden/" class="active" aria-current="page" data-i18n="nav.gemeinden">Pour les communes</a></li>
+<li><a href="/fr/gemeinden/" data-i18n="nav.gemeinden">Pour les communes</a></li>
 <li><a href="/unternehmen/" data-i18n="nav.unternehmen">Pour les entreprises</a></li>
+<li><a href="/automatisierung/" data-i18n="nav.pakete">Pakete</a></li>
 <li><a href="/ueber-uns/" data-i18n="nav.ueberuns">À propos</a></li>
 </ul>
 <div class="lang-switch" id="lang-switch-desktop">
@@ -66,7 +71,13 @@
 <button class="lang-btn" data-lang="it" data-umami-event="sprache-wechseln" data-umami-event-sprache="it" aria-pressed="false">IT</button>
 <button class="lang-btn" data-lang="en" data-umami-event="sprache-wechseln" data-umami-event-sprache="en" aria-pressed="false">EN</button>
 </div>
-<a href="#kontakt" class="nav-btn nav-kontakt" data-i18n="nav.kontakt">Contact</a>
+<ul class="nav-start">
+<li><a href="/automatisierung/" data-i18n="nav.pakete">Pakete</a></li>
+<li><a href="/preise/" data-i18n="s.pferd.nav.preise">Preise</a></li>
+<li><a href="/branchen/" data-i18n="s.pferd.nav.branchen">Branchen</a></li>
+<li><a href="/fr/gemeinden/" data-i18n="nav.gemeinden">Pour les communes</a></li>
+</ul>
+<a href="#anfrage" class="nav-btn nav-kontakt" data-i18n="s.gespraech">Gespräch anfragen</a>
 <button class="hamburger" id="hamburger" type="button" aria-label="Menü" aria-expanded="false" aria-controls="mobile-nav"><span></span><span></span><span></span></button>
 </nav>
 <div class="mobile-nav" id="mobile-nav">
@@ -76,19 +87,22 @@
 <button class="lang-btn" data-lang="it" data-umami-event="sprache-wechseln" data-umami-event-sprache="it" aria-pressed="false">IT</button>
 <button class="lang-btn" data-lang="en" data-umami-event="sprache-wechseln" data-umami-event-sprache="en" aria-pressed="false">EN</button>
 </div>
-<a href="/fr/gemeinden/" class="active" aria-current="page" data-i18n="nav.gemeinden">Pour les communes</a>
-<a href="/unternehmen/" data-i18n="nav.unternehmen.lang">Pour les entreprises</a>
+<a href="/preise/" class="m-start" data-i18n="s.pferd.nav.preise">Preise</a>
+<a href="/branchen/" class="m-start" data-i18n="s.pferd.nav.branchen">Branchen</a>
+<a href="#anfrage" class="btn-p mobile-gespraech" data-i18n="s.gespraech">Gespräch anfragen</a>
+<a href="/fr/gemeinden/" data-i18n="nav.gemeinden">Pour les communes</a>
+<a href="/unternehmen/" data-i18n="nav.unternehmen">Pour les entreprises</a>
+<a href="/automatisierung/" data-i18n="nav.pakete">Pakete</a>
 <a href="/ueber-uns/" data-i18n="nav.ueberuns">À propos</a>
 </div>
 <main id="main">
 <section class="hero">
 <div class="hero-l">
-<div class="chip"><span class="chip-dot"></span><span data-i18n="hero.chip2">Prix annuel selon le nombre d'habitants, résiliable pour la fin de l'année de facturation en cours</span></div>
-<h1 data-i18n-html="hero.title">Participation numérique<br>pour <span class="hl">votre commune.</span></h1>
-<p class="lead" data-i18n="hero.lead">Meyssens offre aux villes et communes une plateforme de participation citoyenne clé en main — accompagnement personnalisé, prix annuel selon le nombre d'habitants, résiliable pour la fin de l'année de facturation en cours.</p>
-<div class="btns">
-<a href="#anfrage" class="btn-p"><span data-i18n="pilot.cta">Demander une offre</span> <svg width="14" height="14" viewbox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></a>
-<a href="https://demo.meyssens.ch" target="_blank" rel="noopener" class="btn-s"><span data-i18n="hero.btn1">Voir la démo live</span><span class="sr-only"> (öffnet in neuem Fenster)</span></a>
+<h1 data-i18n="hero.title2">Participer à la vie de votre commune</h1>
+<p class="lead" data-i18n="hero.lead2">La population réunit ses propositions et ses avis en un seul endroit, et l’administration garde une vue d’ensemble.</p>
+<div class="pf-knoepfe">
+<a href="#anfrage" class="pf-k pf-k-haupt" data-i18n="g.vorstellung">Demander une présentation de la plateforme</a>
+<a href="https://demo.meyssens.ch" target="_blank" rel="noopener" class="pf-k"><span data-i18n="hero.btn1">Voir la démo live</span><span class="sr-only"> (öffnet in neuem Fenster)</span></a>
 </div>
 </div>
 <div class="buehne-wrap">
@@ -126,31 +140,6 @@
 </div>
 <!-- auto:buehne:ende -->
 </div>
-<div class="hero-r">
-<div class="hero-cards">
-<div class="hcard-row">
-<div class="hcard blue">
-<div class="hcard-label" data-i18n="hero.card1.label">Open source</div>
-<div class="hcard-val" data-i18n="hero.card1.val">Ouvert</div>
-<div class="hcard-sub" data-i18n="hero.card1.sub">Sans dépendance, export des données à tout moment</div>
-<div class="hcard-bar"><div class="hcard-bar-fill"></div></div>
-</div>
-<div class="hcard">
-<div class="hcard-label" data-i18n="hero.card2.label">Mise en place</div>
-<div class="hcard-val hcard-val-text" style="color:var(--blue)" data-i18n="hero.card2.val">Vous-même ou par nos soins</div>
-<div class="hcard-sub" data-i18n="hero.card2.sub">selon vos indications</div>
-</div>
-</div>
-<div class="hcard">
-<div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem">
-<div><div class="hcard-label" data-i18n="hero.export.label">Export des données</div><div style="font-family:'Inter Titel','Inter Titel Ersatz',sans-serif;font-size:1.1rem;font-weight:800;color:var(--blue);line-height:1.1;font-size:clamp(.95rem,4vw,1.1rem)" data-i18n="hero.export.val">À tout moment</div><div class="hcard-sub" data-i18n="hero.export.sub">vos données</div></div>
-<div><div class="hcard-label" data-i18n="hero.cancel.label">Résiliable</div><div style="font-family:'Inter Titel','Inter Titel Ersatz',sans-serif;font-size:1.1rem;font-weight:800;color:var(--blue);line-height:1.1;font-size:clamp(.95rem,4vw,1.1rem)" data-i18n="hero.cancel.val">Chaque année</div><div class="hcard-sub" data-i18n="hero.cancel.sub">pour la fin de l'année de facturation en cours</div></div>
-<div><div class="hcard-label" data-i18n="hero.support.label">Support</div><div style="font-family:'Inter Titel','Inter Titel Ersatz',sans-serif;font-size:1.1rem;font-weight:800;color:var(--blue);line-height:1" data-i18n="hero.support.val">Personnel</div><div class="hcard-sub" data-i18n="hero.support.sub">contact direct</div></div>
-<div><div class="hcard-label" data-i18n="hero.langs.label">Langues</div><div style="font-family:'Inter Titel','Inter Titel Ersatz',sans-serif;font-size:1.1rem;font-weight:800;color:var(--blue);line-height:1">DE/FR/IT</div><div class="hcard-sub" data-i18n="hero.langs.sub">multilingue</div></div>
-</div>
-</div>
-</div>
-</div>
 </section>
 <!-- auto:kurz:start -->
 <section class="kurz-oben" aria-labelledby="ka-titel-gemeinden">
@@ -162,15 +151,21 @@
 </div>
 </section>
 <!-- auto:kurz:ende -->
+<section id="heute">
+<div class="kopf-mitte r">
+<h2 data-i18n="heute.title">Ce que la plateforme fait aujourd’hui</h2>
+<p class="s-lead" data-i18n="heute.text">Propositions avec commentaires et soutiens, sondages, débats et événements, structurés en processus avec phases et catégories. Les propositions peuvent être situées sur la carte. La plateforme repose sur le logiciel open source Decidim, proposé comme service géré avec mises à jour et sauvegardes.</p>
+</div>
+</section>
 <section id="plattform">
 <div class="kopf-mitte r">
-<span class="s-label" data-i18n="pf.label">La plateforme</span>
 <h2 data-i18n="pf.title">À quoi ressemble la participation.</h2>
 <p class="s-lead" data-i18n="pf.lead">Quatre fonctions souvent utilisées par les communes. Les vues sont des exemples simplifiés au contenu fictif.</p>
 </div>
 <div class="pf-raster">
 <article class="pf-item r">
-<div class="pf-text"><span class="pf-nr" aria-hidden="true">01</span><h3 data-i18n="pf.k.h">Des idées sur la carte</h3><p data-i18n="pf.k.p">Les habitantes et habitants placent des repères là où quelque chose leur plaît, les dérange ou manque. L'administration voit d'un coup d'œil où agir.</p></div>
+<div class="pf-text"><span class="pf-nr" aria-hidden="true">01</span><h3 data-i18n="pf.k.h">Des idées sur la carte (en cours d'introduction, dès le 26.01.2027)</h3><p data-i18n="pf.k.p">Les habitantes et habitants placent des repères là où quelque chose leur plaît, les dérange ou manque. L'administration voit d'un coup d'œil où agir.</p><p class="g-einf" data-i18n="g.einf">En cours de déploiement. Nous vous présentons l’état d’avancement pour votre commune lors d’un entretien.</p></div>
+<details class="hz"><summary data-i18n="g.hz.beispiel">Voir l’exemple</summary>
 <div class="geraet pf-geraet" role="img" aria-label="Beispielansicht: Karte mit farbigen Pins für Ideen, Probleme und Orte, die gefallen">
 <div class="geraet-leiste"><i></i><i></i><i></i><span class="geraet-titel" data-i18n="pf.k.titel">Enquête cartographique</span><span class="beispiel" data-i18n="g.beispiel">Exemple</span></div>
 <div class="geraet-inhalt">
@@ -181,9 +176,11 @@
 <ul class="pf-legende"><li class="idee" data-i18n="pf.k.l1">Idée</li><li class="problem" data-i18n="pf.k.l2">Problème</li><li class="gut" data-i18n="pf.k.l3">J'aime</li></ul>
 </div>
 </div>
+</details>
 </article>
 <article class="pf-item r">
 <div class="pf-text"><span class="pf-nr" aria-hidden="true">02</span><h3 data-i18n="pf.a.h">Votes et sondages</h3><p data-i18n="pf.a.p">Poser des questions, proposer des variantes et afficher le résultat en toute transparence.</p></div>
+<details class="hz"><summary data-i18n="g.hz.beispiel">Voir l’exemple</summary>
 <div class="geraet pf-geraet" role="img" aria-label="Beispielansicht: Abstimmung über zwei Varianten mit Ergebnis in Prozent">
 <div class="geraet-leiste"><i></i><i></i><i></i><span class="geraet-titel" data-i18n="pf.a.titel">Vote</span><span class="beispiel" data-i18n="g.beispiel">Exemple</span></div>
 <div class="geraet-inhalt">
@@ -194,9 +191,11 @@
 <p class="pf-fuss" data-i18n="pf.a.fuss">Résultat visible par tous</p>
 </div>
 </div>
+</details>
 </article>
 <article class="pf-item r">
-<div class="pf-text"><span class="pf-nr" aria-hidden="true">03</span><h3 data-i18n="pf.m.h">Signalement de défauts</h3><p data-i18n="pf.m.p">Signaler des dégâts dans l'espace public avec photo et emplacement. L'état du traitement est visible par tous.</p></div>
+<div class="pf-text"><span class="pf-nr" aria-hidden="true">03</span><h3 data-i18n="pf.m.h">Signalement de défauts (en cours d'introduction, dès le 09.02.2027)</h3><p data-i18n="pf.m.p">Signaler des dégâts dans l'espace public avec photo et emplacement. L'état du traitement est visible par tous.</p><p class="g-einf" data-i18n="g.einf">En cours de déploiement. Nous vous présentons l’état d’avancement pour votre commune lors d’un entretien.</p></div>
+<details class="hz"><summary data-i18n="g.hz.beispiel">Voir l’exemple</summary>
 <div class="geraet pf-geraet" role="img" aria-label="Beispielansicht: Meldung einer defekten Strassenlampe mit Status eingegangen, in Bearbeitung, erledigt">
 <div class="geraet-leiste"><i></i><i></i><i></i><span class="geraet-titel" data-i18n="pf.m.titel0">Signaler un dégât</span><span class="beispiel" data-i18n="g.beispiel">Exemple</span></div>
 <div class="geraet-inhalt">
@@ -211,9 +210,11 @@
 </ol>
 </div>
 </div>
+</details>
 </article>
 <article class="pf-item r">
-<div class="pf-text"><span class="pf-nr" aria-hidden="true">04</span><h3 data-i18n="pf.b.h">Budget participatif</h3><p data-i18n="pf.b.p">La population répartit un montant fixe entre des projets. Le budget ne doit pas être dépassé.</p></div>
+<div class="pf-text"><span class="pf-nr" aria-hidden="true">04</span><h3 data-i18n="pf.b.h">Budget participatif (en cours d'introduction, dès le 16.02.2027)</h3><p data-i18n="pf.b.p">La population répartit un montant fixe entre des projets. Le budget ne doit pas être dépassé.</p><p class="g-einf" data-i18n="g.einf">En cours de déploiement. Nous vous présentons l’état d’avancement pour votre commune lors d’un entretien.</p></div>
+<details class="hz"><summary data-i18n="g.hz.beispiel">Voir l’exemple</summary>
 <div class="geraet pf-geraet" role="img" aria-label="Beispielansicht: Bürgerbudget mit vier Projekten, drei davon ausgewählt, 39 000 von 50 000 Franken verteilt">
 <div class="geraet-leiste"><i></i><i></i><i></i><span class="geraet-titel" data-i18n="pf.b.titel">Budget participatif</span><span class="beispiel" data-i18n="g.beispiel">Exemple</span></div>
 <div class="geraet-inhalt">
@@ -228,178 +229,35 @@
 <p class="pf-fuss"><span data-i18n="pf.b.fuss">Sélectionné : CHF 39 000 sur 50 000</span></p>
 </div>
 </div>
+</details>
 </article>
 </div>
 <div class="mitte-knopf r"><a href="https://demo.meyssens.ch" target="_blank" rel="noopener" class="btn-s"><span data-i18n="pf.demo">Voir toute la plateforme de démonstration</span> <svg width="14" height="14" viewbox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg><span class="sr-only"> (öffnet in neuem Fenster)</span></a></div>
 </section>
-<section id="funktionen" class="flaeche" style="overflow:hidden">
-<div class="r">
-<span class="s-label" data-i18n="funk.label">Fonctions</span>
-<h2 data-i18n="funk.title">Tout ce dont votre commune a besoin</h2>
-<p class="s-lead" data-i18n="funk.lead">Une plateforme pour tous les processus de participation — des propositions au budget participatif.</p>
+<section id="einfuehrung" class="flaeche">
+<div class="kopf-mitte r">
+<h2 data-i18n="einf.title">En cours de déploiement</h2>
+<p class="s-lead" data-i18n="einf.lead">Sondage cartographique, signalement de problèmes, budget participatif et initiatives citoyennes.</p>
 </div>
-<div class="feat-grid r">
-<div class="feat">
-<div class="feat-tag-row" data-i18n="funk.f1.tag">Cœur</div>
-<div class="feat-icon-box"><svg width="18" height="18" viewbox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="14" height="14" rx="2"></rect><path d="M6 6h6M6 9h6M6 12h4"></path></svg></div>
-<h3 data-i18n="funk.f1.h">Processus de participation</h3>
-<p data-i18n="funk.f1.p">Processus structurés sur le développement urbain, la mobilité ou le logement — avec des phases et des échéances claires.</p>
-<div class="tag-row"><span class="tag" data-i18n="funk.f1.t1">Informel</span><span class="tag" data-i18n="funk.f1.t2">Formel</span><span class="tag" data-i18n="funk.f1.t3">Multi-étapes</span></div>
-</div>
-<div class="feat">
-<div class="feat-tag-row" data-i18n="funk.f2.tag">Vote</div>
-<div class="feat-icon-box"><svg width="18" height="18" viewbox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="9" r="7"></circle><path d="M6.5 9l2 2 3.5-3.5"></path></svg></div>
-<h3 data-i18n="funk.f2.h">Propositions &amp; votes</h3>
-<p data-i18n="funk.f2.p">Les citoyennes et citoyens soumettent des idées, commentent et votent directement sur la plateforme.</p>
-</div>
-<div class="feat">
-<div class="feat-tag-row" data-i18n="funk.f3.tag">Budget</div>
-<div class="feat-icon-box"><svg width="18" height="18" viewbox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="5" width="16" height="10" rx="2"></rect><path d="M1 8h16"></path><circle cx="9" cy="12" r="1.5"></circle></svg></div>
-<h3 data-i18n="funk.f3.h">Budget participatif</h3>
-<p data-i18n="funk.f3.p">La population décide de l'utilisation du budget communal — de manière transparente et traçable.</p>
-</div>
-<div class="feat">
-<div class="feat-tag-row" data-i18n="funk.f4.tag">Événements</div>
-<div class="feat-icon-box"><svg width="18" height="18" viewbox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="14" height="13" rx="2"></rect><path d="M2 8h14M6 1v4M12 1v4"></path></svg></div>
-<h3 data-i18n="funk.f4.h">Événements</h3>
-<p data-i18n="funk.f4.p">Publiez et gérez assemblées citoyennes, forums et événements directement sur la plateforme.</p>
-</div>
-<div class="feat">
-<div class="feat-tag-row" data-i18n="funk.f5.tag">Signaler un dommage</div>
-<div class="feat-icon-box"><svg width="18" height="18" viewbox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2L2 15h14L9 2z"></path><path d="M9 8v3M9 13h.01"></path></svg></div>
-<h3 data-i18n="funk.f5.h">Signaler un dommage</h3>
-<p data-i18n="funk.f5.p">Les citoyennes et citoyens signalent les dommages dans l'espace public par photo et localisation GPS — la commune réagit de manière transparente.</p>
-<div class="tag-row"><span class="tag" data-i18n="funk.f5.t1">Photo</span><span class="tag">GPS</span><span class="tag" data-i18n="funk.f5.t3">Catégories</span></div>
-</div>
-<div class="feat">
-<div class="feat-tag-row" data-i18n="funk.f6.tag">Initiatives</div>
-<div class="feat-icon-box"><svg width="18" height="18" viewbox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 1l2.5 5 5.5.8-4 3.9.9 5.5L9 13.5 4.1 16.2l.9-5.5L1 6.8l5.5-.8z"></path></svg></div>
+<div class="g-einf-liste r">
+<article class="g-einf-item">
 <h3 data-i18n="funk.f6.h">Initiatives citoyennes</h3>
-<p data-i18n="funk.f6.p">Les citoyennes et citoyens lancent leurs propres initiatives, récoltent des signatures et déposent officiellement leurs demandes.</p>
-<div class="tag-row"><span class="tag" data-i18n="funk.f6.t1">Signatures</span><span class="tag" data-i18n="funk.f6.t2">Délais</span><span class="tag" data-i18n="funk.f6.t3">Officiel</span></div>
-</div>
-<div class="feat wide w2">
-<div class="feat-tag-row" data-i18n="funk.f9.tag">Carte</div>
-<div class="feat-icon-box"><svg width="18" height="18" viewbox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 16s5-4.5 5-8.5a5 5 0 10-10 0C4 11.5 9 16 9 16z"></path><circle cx="9" cy="7.5" r="1.8"></circle></svg></div>
-<h3 data-i18n="funk.f9.h">Sondage cartographique : situer les idées là où elles naissent</h3>
-<p data-i18n="funk.f9.p">Les habitants placent des repères directement sur la carte de votre ville ou commune : « Ici, j'aime », « Ici, il y a un problème », « Idée pour ce lieu ». L'administration voit d'un coup d'œil où agir et peut analyser les contributions par catégorie et lieu. Fonctionne sur mobile avec localisation GPS, sur la base d'OpenStreetMap.</p>
-<div class="tag-row"><span class="tag" data-i18n="funk.f9.t1">Repères &amp; catégories</span><span class="tag" data-i18n="funk.f9.t2">Localisation GPS</span><span class="tag" data-i18n="funk.f9.t3">OpenStreetMap</span></div>
-</div>
-<div class="feat">
-<div class="feat-tag-row" data-i18n="funk.f10.tag">Analyse IA</div>
-<div class="feat-icon-box"><svg width="18" height="18" viewbox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2l1.4 3.6L14 7l-3.6 1.4L9 12 7.6 8.4 4 7l3.6-1.4z"></path><path d="M14 12l.6 1.4L16 14l-1.4.6L14 16l-.6-1.4L12 14l1.4-.6z"></path></svg></div>
-<h3 data-i18n="funk.f10.h">Analyse assistée par IA (prévue)</h3>
-<p data-i18n="funk.f10.p">Prévu, pas encore disponible : une IA doit résumer les retours, les regrouper par thèmes et montrer le climat général. Les données personnelles seraient supprimées au préalable et l'administration garde la décision.</p>
-<div class="tag-row"><span class="tag" data-i18n="funk.f10.t1">Thèmes &amp; climat</span><span class="tag" data-i18n="funk.f10.t2">Prévu</span></div>
-</div>
-<div class="feat wide w2">
-<div class="feat-tag-row" data-i18n="funk.f7.tag">Protection des données &amp; sécurité</div>
-<div class="feat-icon-box"><svg width="18" height="18" viewbox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 1.5L15.5 4v5c0 4-3 6.5-6.5 7.5C5.5 15.5 2.5 13 2.5 9V4L9 1.5z"></path><path d="M6.5 9l2 2 3.5-3.5"></path></svg></div>
-<h3 data-i18n="funk.f7.h">Open Source · Protection des données selon le droit suisse, contrat de sous-traitance (AVV) dans chaque commande · Minimisation des données</h3>
-<p data-i18n-html="funk.f7.p">Meyssens repose sur <a href="https://decidim.org" target="_blank" style="color:var(--blue);text-decoration:none;font-weight:500">Decidim</a>, un logiciel libre de participation. La <a href="https://digital.swiss/fr/" target="_blank" style="color:var(--blue);text-decoration:none;font-weight:500">stratégie Suisse numérique</a> du Conseil fédéral encourage les logiciels libres dans l'administration.</p>
-<div class="tag-row"><span class="tag">Open-Source</span><span class="tag">AVV</span></div>
-</div>
-<div class="feat">
-<div class="feat-tag-row" data-i18n="funk.f8.tag">Support</div>
-<div class="feat-icon-box"><svg width="18" height="18" viewbox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="9" r="7"></circle><path d="M9 6v4M9 13h.01"></path></svg></div>
-<h3 data-i18n="funk.f8.h">Questions par e-mail</h3>
-<p data-i18n="funk.f8.p">Nous répondons à vos questions par e-mail à info@meyssens.ch, en allemand, français, italien ou anglais.</p>
-<div class="tag-row"><span class="tag" data-i18n="funk.f8.t1">Par e-mail</span><span class="tag" data-i18n="funk.f8.t2">Multilingue</span></div>
-</div>
+<p data-i18n="funk.f6.p">Les citoyennes et citoyens lancent leurs propres demandes et recueillent des soutiens sans engagement (en cours d'introduction, dès le 02.03.2027).</p>
+<p class="g-einf" data-i18n="g.einf">En cours de déploiement. Nous vous présentons l’état d’avancement pour votre commune lors d’un entretien.</p>
+</article>
 </div>
 </section>
-<section id="ablauf" class="dunkel">
+<section id="dabei">
 <div class="kopf-mitte r">
-<span class="s-label" data-i18n="ablauf.label">Déroulement</span>
-<h2 data-i18n="ablauf.title3">En ligne en 3 étapes</h2>
-<p class="s-lead" data-i18n="ablauf.lead">Du premier contact jusqu'au lancement — rapide, simple, accompagné personnellement.</p>
-</div>
-<div class="scrolly" data-scrolly="" style="--n:3">
-<div class="schritt aktiv">
-<div class="schritt-text">
-<span class="schritt-nr">01 / 03</span>
-<h3 data-i18n="ablauf3.s1.h">Entretien et démo</h3>
-<p data-i18n="ablauf3.s1.p">Nous clarifions les besoins de votre commune et vous montrons la plateforme en direct.</p>
-<span class="step-tag" data-i18n="ablauf.s1.tag">Sans engagement</span>
-</div>
-<div class="schritt-bild" style="--z:1">
-<!-- auto:ablauf-1:start -->
-<figure class="geraet">
-<div class="geraet-leiste"><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><span class="geraet-titel"><span data-i18n="g.ablauf1.titel">Notes d'entretien</span></span><span class="beispiel"><span data-i18n="g.beispielansicht">Aperçu d'exemple</span></span></div>
-<div class="geraet-inhalt">
-<div class="mock">
-<p class="mock-titel" data-i18n="g.a1.kopf">Premier entretien</p>
-<ul class="mock-liste mock-check">
-<li><span class="haken" aria-hidden="true"><svg width="24" height="24" viewbox="0 0 24 24" focusable="false"><path d="M7.5 12.4l3 3 6-6.3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></span><b data-i18n="g.a1.p1">Besoins de la commune</b></li>
-<li><span class="haken" aria-hidden="true"><svg width="24" height="24" viewbox="0 0 24 24" focusable="false"><path d="M7.5 12.4l3 3 6-6.3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></span><b data-i18n="g.a1.p2">Voir la démo en direct</b></li>
-<li><span class="haken haken-offen" aria-hidden="true"></span><b data-i18n="g.a1.p3">Définir les prochaines étapes</b></li>
-</ul>
-<p class="mock-klein" data-i18n="g.a1.fuss">Sans engagement</p>
-</div>
-</div>
-</figure>
-<!-- auto:ablauf-1:ende -->
-</div>
-</div>
-<div class="schritt">
-<div class="schritt-text">
-<span class="schritt-nr">02 / 03</span>
-<h3 data-i18n="ablauf3.s2.h">Mise en place</h3>
-<p data-i18n="ablauf3.s2.p">La mise en place commence dès la commande. Avec « Mise en place par nos soins » (CHF 490, une fois), nous la configurons avec votre logo, vos thèmes et un premier projet.</p>
-<span class="step-tag" data-i18n="ablauf.s2.tag">Selon vos indications</span>
-</div>
-<div class="schritt-bild" style="--z:2">
-<!-- auto:ablauf-2:start -->
-<figure class="geraet">
-<div class="geraet-leiste"><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><span class="geraet-titel"><span data-i18n="g.ablauf2.titel">Configuration</span></span><span class="beispiel"><span data-i18n="g.beispielansicht">Aperçu d'exemple</span></span></div>
-<div class="geraet-inhalt">
-<div class="mock">
-<div class="mock-gemeinde"><span class="mock-wappen" aria-hidden="true"></span><b data-i18n="g.a2.name">Commune exemple</b></div>
-<p class="mock-titel" data-i18n="g.a2.themen">Thèmes</p>
-<div class="mock-chips"><span data-i18n="g.a2.t1">Mobilité</span><span data-i18n="g.a2.t2">Logement</span><span data-i18n="g.a2.t3">Espaces publics</span></div>
-<p class="mock-titel" data-i18n="g.a2.inhalte">Contenus</p>
-<i class="mock-zeile"></i><i class="mock-zeile"></i><i class="mock-zeile kurz"></i>
-<p class="mock-klein" data-i18n="g.a2.fuss">Logo, thèmes et contenus de votre commune</p>
-</div>
-</div>
-</figure>
-<!-- auto:ablauf-2:ende -->
-</div>
-</div>
-<div class="schritt">
-<div class="schritt-text">
-<span class="schritt-nr">03 / 03</span>
-<h3 data-i18n="ablauf3.s3.h">Lancement</h3>
-<p data-i18n="ablauf3.s3.p">La plateforme est mise en ligne. Nous accompagnons personnellement la première procédure et prenons en charge l'hébergement, les mises à jour et le support.</p>
-<span class="step-tag" data-i18n="ablauf3.s3.tag">Résiliable chaque année</span>
-</div>
-<div class="schritt-bild" style="--z:3">
-<!-- auto:ablauf-3:start -->
-<figure class="geraet">
-<div class="geraet-leiste"><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><span class="geraet-titel"><span data-i18n="g.ablauf3.titel">Page d'accueil de la plateforme</span></span><span class="beispiel"><span data-i18n="g.beispielansicht">Aperçu d'exemple</span></span></div>
-<div class="geraet-inhalt">
-<div class="mock">
-<div class="mock-banner"><p class="mock-h" data-i18n="g.demo.titel">Participer à la commune exemple</p><i class="mock-zeile hell"></i></div>
-<ul class="mock-liste">
-<li><b data-i18n="g.a3.p1">Réaménagement de la place du village</b><span class="mock-tag" data-i18n="g.a3.offen">Ouvert</span></li>
-<li><b data-i18n="g.a3.p2">Budget participatif</b><span class="mock-tag" data-i18n="g.a3.bald">Bientôt</span></li>
-</ul>
-<p class="mock-klein" data-i18n="g.a3.fuss">Plateforme mise en ligne</p>
-</div>
-</div>
-</figure>
-<!-- auto:ablauf-3:ende -->
-</div>
-</div>
+<h2 data-i18n="dabei.title">Ce qui est inclus</h2>
+<p class="s-lead" data-i18n="dabei.text">Votre propre adresse (nom.mitwirken.meyssens.ch ou votre domaine), votre nom, vos couleurs, votre logo et vos textes. Allemand, français, italien et anglais, participants et processus illimités. Export de vos données à tout moment, support par e-mail.</p>
 </div>
 </section>
 <section id="pilot">
 <div class="pilot-raster">
 <div class="r">
-<span class="s-label" data-i18n="pilot.label">Prix</span>
 <h2 data-i18n="pilot.title">Prix annuel selon le nombre d'habitants de votre commune</h2>
 <p class="s-lead" data-i18n="pilot.lead">Le prix annuel dépend du nombre d'habitants ; les paliers figurent dans le tableau. Paiement sur facture annuelle, résiliable pour la fin de l'année de facturation en cours.</p>
-<p class="pilot-danach" data-i18n="pilot.after">Vous choisissez vous-même le nom, les couleurs, le logo, les textes, les phases et les catégories dans l'assistant ; à partir de vos indications, nous créons la plateforme. Sur demande, nous la mettons en place pour vous (une fois). Non assujetti à la TVA. Possible plus tard en extension : des processus pour l'administration, par exemple les demandes de permis de construire ou les réservations de salles.</p>
 </div>
 <div class="pilot-karte r">
 <!-- auto:g-preise:start -->
@@ -417,110 +275,48 @@
 </table>
 <p class="gp-text"><strong data-i18n="gp.enthalten">Compris :</strong> <span data-i18n="gp.enth">adresse propre (nom.mitwirken.meyssens.ch ou votre propre domaine) ; nom, couleurs, logo, textes ; phases, catégories, carte ; allemand, français, italien, anglais ; participants et procédures en nombre illimité ; export de vos données à tout moment ; support par e-mail.</span></p>
 <p class="gp-text"><span data-i18n="gp.abo">Abonnement annuel sur facture annuelle, résiliable pour la fin de l'année de facturation en cours.</span></p>
-<p class="gp-text" data-i18n="gp.einr">Sur demande, « mise en place par nos soins » pour CHF 490 : Nous mettons en place la plateforme selon vos indications (une seule fois).</p>
+<p class="gp-text" data-i18n="gp.einr">Mise en place par vous-même : CHF 0. Par nos soins : CHF 490 une fois. Nous mettons en place la plateforme selon vos indications (une seule fois).</p>
+<details class="hz"><summary data-i18n="g.hz.mehr">En savoir plus</summary>
 <p class="start-marke start-sofort" data-i18n="gp.start1">Configuration par vos soins : l'assistant vous guide pas à pas, le démarrage a lieu après votre validation. Nom, couleurs, logo, textes, phases et catégories : vous les choisissez vous-même dans l'assistant.</p>
 <p class="start-marke start-wir-richten-ein" data-i18n="gp.start2">Nous mettons en place : la mise en place commence à réception du paiement, pour les communes dès la commande, et se fait selon vos indications. À partir de vos indications, nous créons la plateforme.</p>
+</details>
 <p class="gp-text gp-klein" data-i18n="gp.mwst">Tous les prix en CHF. Prix finaux : Meyssens n'est pas assujetti à la TVA, aucune TVA n'est facturée. Si Meyssens devient assujetti à la TVA, les prix seront facturés TVA légale en sus.</p>
 <!-- auto:g-preise:ende -->
-<a href="#anfrage" class="btn-p pk-knopf"><span data-i18n="pilot.cta">Demander une offre</span> <svg width="14" height="14" viewbox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></a>
+<a href="#anfrage" class="btn-p pk-knopf"><span data-i18n="g.vorstellung">Demander une présentation de la plateforme</span> <svg width="14" height="14" viewbox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></a>
 <a href="/konfigurator/?fuer=gemeinde" class="btn-s pk-knopf"><span data-i18n="pilot.konf">Calculer le prix annuel (en allemand)</span></a>
 </div>
 </div>
 </section>
 <section id="waermeplanung">
 <div class="r">
-<span class="s-label" data-i18n="waerme.label">Planification thermique</span>
 <h2 data-i18n="waerme.title">Planification thermique avec participation citoyenne</h2>
 <p class="s-lead" data-i18n="waerme.lead">La participation du public à la planification thermique, simple pour la population et pour l'administration.</p>
 </div>
-<div class="feat-grid r">
-<div class="feat">
-<div class="feat-icon-box"><svg width="18" height="18" viewbox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 16s5-4.5 5-8.5a5 5 0 0 0-10 0C4 11.5 9 16 9 16z"></path><circle cx="9" cy="7.5" r="1.75"></circle></svg></div>
-<h3 data-i18n="waerme.f1.h">Prises de position sur une carte</h3>
-<p data-i18n="waerme.f1.p">Au lieu de les envoyer par e-mail ou sur papier, les habitants déposent leurs prises de position directement sur une carte.</p>
-</div>
-<div class="feat">
-<div class="feat-icon-box"><svg width="18" height="18" viewbox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 5h9M6 9h9M6 13h9M3 5h.01M3 9h.01M3 13h.01"></path></svg></div>
-<h3 data-i18n="waerme.f2.h">Évaluation structurée</h3>
-<p data-i18n="waerme.f2.p">L'administration reçoit toutes les contributions de manière ordonnée, en un seul endroit.</p>
-</div>
-<div class="feat">
-<div class="feat-icon-box"><svg width="18" height="18" viewbox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9a6 6 0 0 1 10.2-4.2L15 6.5M15 2.5v4h-4M15 9a6 6 0 0 1-10.2 4.2L3 11.5M3 15.5v-4h4"></path></svg></div>
-<h3 data-i18n="waerme.f3.h">Pour toutes les procédures suivantes</h3>
-<p data-i18n="waerme.f3.p">Une fois en place, la plateforme peut être utilisée pour toutes les autres procédures de participation.</p>
-</div>
-</div>
+<details class="hz g-hz"><summary data-i18n="g.hz.mehr">En savoir plus</summary>
+<ul class="g-waerme r">
+<li><h3 data-i18n="waerme.f1.h">Prises de position sur une carte</h3><p data-i18n="waerme.f1.p">Au lieu de les envoyer par e-mail ou sur papier, les habitants déposent leurs prises de position directement sur une carte.</p></li>
+<li><h3 data-i18n="waerme.f2.h">Évaluation structurée</h3><p data-i18n="waerme.f2.p">L'administration reçoit toutes les contributions de manière ordonnée, en un seul endroit.</p></li>
+<li><h3 data-i18n="waerme.f3.h">Pour toutes les procédures suivantes</h3><p data-i18n="waerme.f3.p">Une fois en place, la plateforme peut être utilisée pour toutes les autres procédures de participation.</p></li>
+</ul>
+</details>
 <div class="r" style="text-align:center;margin-top:2rem">
-<a href="https://demo.meyssens.ch" target="_blank" class="btn-p"><span data-i18n="waerme.cta">Voir la démo</span><svg width="14" height="14" viewbox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></a>
-</div>
-</section>
-<section id="referenzen" class="flaeche" style="padding-top:3.5rem;padding-bottom:3.5rem">
-<div class="r" style="text-align:center">
-<span class="s-label" style="justify-content:center" data-i18n="ref.label">Technologie</span>
-<p style="font-size:1.05rem;color:var(--ink2);margin:.75rem auto 0;max-width:40rem" data-i18n="ref.lead">Meyssens repose sur Decidim, une plateforme open source utilisée par des villes du monde entier.</p>
+<a href="https://demo.meyssens.ch" target="_blank" class="btn-s"><span data-i18n="waerme.cta">Voir la démo</span><svg width="14" height="14" viewbox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></a>
 </div>
 </section>
 <section id="faq">
-<div class="s-label r" data-i18n="faq.label">FAQ</div>
 <h2 class="r d1" data-i18n="faq.title">Questions fréquentes</h2>
-<p class="s-lead r d2" style="margin:0 auto 3rem;text-align:center" data-i18n="faq.lead">Réponses aux questions les plus importantes sur Meyssens et la participation citoyenne numérique.</p>
 <div class="faq-list">
 <div class="faq-item r"><button class="faq-q" aria-expanded="false"><span data-i18n="faq.q0">Combien coûte la plateforme, et pouvons-nous y mettre fin ?</span><span class="faq-icon"><svg width="12" height="12" viewbox="0 0 12 12" fill="none" stroke="var(--blue)" stroke-width="2" stroke-linecap="round"><path d="M6 2v8M2 6h8"></path></svg></span></button><div class="faq-a" role="region"><p class="faq-a-inner" data-i18n="faq.a0">Le prix annuel dépend du nombre d'habitants ; les paliers figurent plus haut dans la section Prix et sur la page Prix. Non assujetti à la TVA. Paiement sur facture annuelle ; l'abonnement est résiliable pour la fin de l'année de facturation en cours. Après la fin, vous pouvez encore exporter vos données pendant 30 jours. Possible plus tard en extension : des processus pour l'administration, par exemple les demandes de permis de construire ou les réservations de salles.</p></div></div>
 <div class="faq-item r d1"><button class="faq-q" aria-expanded="false"><span data-i18n="faq.q1">Avons-nous besoin de notre propre infrastructure informatique ?</span><span class="faq-icon"><svg width="12" height="12" viewbox="0 0 12 12" fill="none" stroke="var(--blue)" stroke-width="2" stroke-linecap="round"><path d="M6 2v8M2 6h8"></path></svg></span></button><div class="faq-a" role="region"><p class="faq-a-inner" data-i18n="faq.a1">Non. Meyssens est un service entièrement géré. Nous nous occupons de l'hébergement, des mises à jour, des sauvegardes et de la sécurité. Votre commune n'a besoin ni de sa propre infrastructure serveur ni de compétences informatiques internes.</p></div></div>
 <div class="faq-item r d2"><button class="faq-q" aria-expanded="false"><span data-i18n="faq.q2">Un appel d'offres public est-il nécessaire ?</span><span class="faq-icon"><svg width="12" height="12" viewbox="0 0 12 12" fill="none" stroke="var(--blue)" stroke-width="2" stroke-linecap="round"><path d="M6 2v8M2 6h8"></path></svg></span></button><div class="faq-a" role="region"><p class="faq-a-inner" data-i18n="faq.a2">Pour les petits mandats, une attribution directe est souvent possible ; les seuils dépendent de votre commune et de votre pays, nous le clarifions volontiers avec vous lors d'un entretien.</p></div></div>
-<div class="faq-item r d3"><button class="faq-q" aria-expanded="false"><span data-i18n="faq.q3">Qu'est-ce que Decidim et pourquoi Meyssens l'utilise-t-il ?</span><span class="faq-icon"><svg width="12" height="12" viewbox="0 0 12 12" fill="none" stroke="var(--blue)" stroke-width="2" stroke-linecap="round"><path d="M6 2v8M2 6h8"></path></svg></span></button><div class="faq-a" role="region"><p class="faq-a-inner" data-i18n="faq.a3">Meyssens repose sur Decidim, une plateforme open source utilisée par des villes du monde entier. Le code source est ouvert, il n'y a aucune dépendance envers un fournisseur et vos données peuvent être exportées à tout moment.</p></div></div>
-<div class="faq-item r"><button class="faq-q" aria-expanded="false"><span data-i18n="faq.q4">Combien de temps dure la mise en place ?</span><span class="faq-icon"><svg width="12" height="12" viewbox="0 0 12 12" fill="none" stroke="var(--blue)" stroke-width="2" stroke-linecap="round"><path d="M6 2v8M2 6h8"></path></svg></span></button><div class="faq-a" role="region"><p class="faq-a-inner" data-i18n="faq.a4">La mise en place commence dès la commande. Vous configurez vous-même le logo, les couleurs et les contenus, ou commandez « Mise en place par nos soins » (CHF 490, une fois).</p></div></div>
-<div class="faq-item r"><button class="faq-q" aria-expanded="false"><span data-i18n="faq.q5">Quelles langues sont prises en charge ?</span><span class="faq-icon"><svg width="12" height="12" viewbox="0 0 12 12" fill="none" stroke="var(--blue)" stroke-width="2" stroke-linecap="round"><path d="M6 2v8M2 6h8"></path></svg></span></button><div class="faq-a" role="region"><p class="faq-a-inner" data-i18n="faq.a5">La plateforme prend en charge l'allemand, le français et l'italien. Les communes plurilingues peuvent exploiter la plateforme entièrement dans plusieurs langues.</p></div></div>
+<div class="faq-item r"><button class="faq-q" aria-expanded="false"><span data-i18n="faq.q4">Combien de temps dure la mise en place ?</span><span class="faq-icon"><svg width="12" height="12" viewbox="0 0 12 12" fill="none" stroke="var(--blue)" stroke-width="2" stroke-linecap="round"><path d="M6 2v8M2 6h8"></path></svg></span></button><div class="faq-a" role="region"><p class="faq-a-inner" data-i18n="faq.a4">La mise en place commence dès la commande. Vous configurez vous-même le logo, les couleurs et les contenus, ou nous nous en chargeons. Mise en place par vous-même : CHF 0. Par nos soins : CHF 490 une fois.</p></div></div>
 <div class="faq-item r"><button class="faq-q" aria-expanded="false"><span data-i18n="faq.q6">Quelle est la sécurité des données de nos habitantes et habitants ?</span><span class="faq-icon"><svg width="12" height="12" viewbox="0 0 12 12" fill="none" stroke="var(--blue)" stroke-width="2" stroke-linecap="round"><path d="M6 2v8M2 6h8"></path></svg></span></button><div class="faq-a" role="region"><p class="faq-a-inner" data-i18n="faq.a6">Protection des données selon le droit suisse, contrat de sous-traitance (AVV) dans chaque commande. Nous ne traitons que les données dont la plateforme a besoin (minimisation des données).</p></div></div>
 <div class="faq-item r"><button class="faq-q" aria-expanded="false"><span data-i18n="faq.q7">Qu'advient-il de nos données en cas de résiliation ?</span><span class="faq-icon"><svg width="12" height="12" viewbox="0 0 12 12" fill="none" stroke="var(--blue)" stroke-width="2" stroke-linecap="round"><path d="M6 2v8M2 6h8"></path></svg></span></button><div class="faq-a" role="region"><p class="faq-a-inner" data-i18n="faq.a7">Vous recevez toutes vos données dans un format standardisé (export). Decidim étant open source, vous pouvez continuer à exploiter la plateforme vous-même ou changer de prestataire à tout moment. Aucun verrouillage propriétaire.</p></div></div>
-<div class="faq-item r"><button class="faq-q" aria-expanded="false"><span data-i18n="faq.q8">Pour combien d'habitants la plateforme convient-elle ?</span><span class="faq-icon"><svg width="12" height="12" viewbox="0 0 12 12" fill="none" stroke="var(--blue)" stroke-width="2" stroke-linecap="round"><path d="M6 2v8M2 6h8"></path></svg></span></button><div class="faq-a" role="region"><p class="faq-a-inner" data-i18n="faq.a8">Meyssens convient aux communes de toutes tailles — des petites communes de moins de 5'000 habitants jusqu'aux villes et cantons.</p></div></div>
-</div>
-</section>
-<section id="ueber-uns">
-<div class="about-grid">
-<div class="r">
-<span class="s-label" data-i18n="about.label">À propos</span>
-<h2 data-i18n="about.title">Votre partenaire suisse pour la participation numérique</h2>
-<div style="background:var(--white);border:1px solid var(--line);border-radius:var(--r-lg);padding:1.5rem;margin-bottom:1.5rem;">
-<div style="display:flex;align-items:center;gap:14px;margin-bottom:1rem;">
-<div style="width:52px;height:52px;border-radius:50%;background:var(--blue);display:flex;align-items:center;justify-content:center;font-family:'Inter Titel','Inter Titel Ersatz',sans-serif;font-size:.75rem;font-weight:800;color:white;flex-shrink:0;">LN</div>
-<div>
-<p style="font-size:.95rem;font-weight:500;color:var(--ink);margin:0;">Lionel Nickelsen</p>
-<p style="font-size:.8rem;color:var(--ink3);margin:0;" data-i18n="about.role">Fondateur, Meyssens</p>
-</div>
-</div>
-<div style="border-top:1px solid var(--line);padding-top:1rem;">
-<p style="font-size:.875rem;color:var(--ink3);line-height:1.8;margin:0;" data-i18n="about.card">Meyssens a été fondée avec une mission claire : donner aux villes et communes accès à une participation citoyenne numérique moderne — sans gros effort technique et à un prix annuel selon le nombre d'habitants.</p>
-</div>
-</div>
-<p style="color:var(--ink3);line-height:1.8;margin-bottom:1.25rem;font-size:.975rem" data-i18n-html="about.body">Nous misons sur <a href="https://decidim.org" target="_blank" style="color:var(--blue);text-decoration:none;font-weight:500">Decidim</a>, une plateforme open source utilisée par des villes du monde entier. En tant que prestataire suisse, nous connaissons les particularités des administrations communales dans l'espace germanophone.</p>
-<div style="display:flex;flex-direction:column;gap:10px;margin-top:1.5rem;">
-<div style="display:flex;align-items:center;gap:10px;">
-<svg width="16" height="16" viewbox="0 0 16 16" fill="none" stroke="var(--blue)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="14" height="10" rx="2"></rect><path d="M1 5.5l7 4.5 7-4.5"></path></svg>
-<span style="font-size:.85rem;color:var(--blue);">info@meyssens.ch</span>
-</div>
-</div>
-</div>
-<div class="r d1">
-<div class="acard">
-<div class="acard-top">
-<div><div class="astat-label" data-i18n="about.stat1.label">Mise en place</div><div class="astat-val" data-i18n="about.stat1.val">Vous-même ou par nos soins</div><div class="astat-sub" data-i18n="about.stat1.sub">selon vos indications</div></div>
-<div><div class="astat-label" data-i18n="about.stat2.label">Export des données</div><div class="astat-val" data-i18n="about.stat2.val">À tout moment</div><div class="astat-sub" data-i18n="about.stat2.sub">vos données</div></div>
-</div>
-<div class="acard-body">
-<div class="tech-row"><span class="tech-name"><a href="https://decidim.org" target="_blank" style="color:var(--ink);text-decoration:none">Decidim (Open-Source)</a></span><span class="tech-pill" data-i18n="about.tech.decidim.pill">Base</span></div>
-<div class="tech-row"><span class="tech-name" data-i18n="about.tech.dsgvo">Protection des données selon le droit suisse, contrat de sous-traitance (AVV) dans chaque commande</span><span class="tech-pill" data-i18n="about.tech.dsgvo.pill">Protection des données</span></div>
-<div class="tech-row"><span class="tech-name" data-i18n="about.tech.hosting">Exploitation gérée avec mises à jour, sauvegardes et sécurité</span><span class="tech-pill" data-i18n="about.tech.hosting.pill">Infrastructure</span></div>
-<div class="tech-row"><span class="tech-name" data-i18n="about.tech.langs">Multilingue DE / FR / IT</span><span class="tech-pill" data-i18n="about.tech.langs.pill">Langues</span></div>
-</div>
-</div>
-</div>
 </div>
 </section>
 <section id="kontakt" class="flaeche">
 <div class="contact-grid">
 <div class="r">
-<span class="s-label" data-i18n="contact.label">Contact</span>
 <h2 data-i18n="contact.title">Prêt pour la prochaine étape ?</h2>
 <p style="color:var(--ink3);margin-bottom:3rem;line-height:1.8;font-size:.975rem" data-i18n="contact.lead">Écrivez-nous ou consultez la démo en ligne. Présentation de démo par vidéo ou téléphone, sur rendez-vous.</p>
 <div class="cinfo-item">
@@ -540,7 +336,7 @@
 <!-- auto:anfrage:start -->
 <div class="anfrage" id="anfrage">
 <form class="anfrage-form" data-anfrage="" action="https://app.meyssens.ch/api/v1/kontakt" method="post" novalidate="" aria-labelledby="anfrage-titel">
-<h3 class="anfrage-titel" id="anfrage-titel" data-i18n="anf.titel">Demander une offre</h3>
+<h3 class="anfrage-titel" id="anfrage-titel" data-i18n="anf.titel">Envoyer une demande</h3>
 <p class="anfrage-hinweis" data-i18n="anf.pflicht">Les champs marqués d'un * sont obligatoires.</p>
 <input type="hidden" name="_subject" value="Anfrage über meyssens.ch (Gemeinden)">
 <input type="hidden" name="seite" value="Gemeinden">
@@ -549,7 +345,7 @@
 <div class="fgrp"><label class="flabel" for="anf-email"><span data-i18n="anf.email">E-mail</span> <span class="anfrage-stern" aria-hidden="true">*</span></label><input class="finput" id="anf-email" name="email" type="email" autocomplete="email" required="" aria-describedby="anf-email-fehler"><p class="ffehler" id="anf-email-fehler" hidden=""></p></div>
 <div class="fgrp"><label class="flabel" for="anf-thema"><span data-i18n="anf.thema">Sujet ou demande (facultatif)</span></label><textarea class="ftextarea" id="anf-thema" name="thema"></textarea></div>
 <div class="anfrage-hp" aria-hidden="true"><label for="anf-hp">Dieses Feld bitte leer lassen</label><input id="anf-hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off"></div>
-<div class="fgrp anfrage-einw"><input type="checkbox" id="anf-einwilligung" name="einwilligung" value="ja" required="" aria-describedby="anf-einwilligung-fehler"><label for="anf-einwilligung" data-i18n-html="anf.einw">J'accepte que Meyssens traite mes données pour répondre à cette demande. Plus d'informations dans la <a href="/datenschutz/">déclaration de confidentialité</a>.</label><p class="ffehler" id="anf-einwilligung-fehler" hidden=""></p></div>
+<div class="fgrp anfrage-einw"><input type="checkbox" id="anf-einwilligung" name="einwilligung" value="ja" required="" aria-describedby="anf-einwilligung-fehler"><label for="anf-einwilligung" data-i18n-html="anf.einw">J'accepte que Meyssens traite mes données pour répondre à cette demande. Plus d'informations dans la <a href="/datenschutz/">déclaration de protection des données</a>.</label><p class="ffehler" id="anf-einwilligung-fehler" hidden=""></p></div>
 <button type="submit" class="btn-p anfrage-senden"><span data-i18n="anf.senden">Envoyer la demande</span> <svg width="14" height="14" viewbox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
 <p class="anfrage-status" role="status" aria-live="polite"></p>
 </form>
@@ -569,10 +365,9 @@
 </div>
 <div class="footer-col">
 <h3 data-i18n="footer.platform">Plateforme</h3>
-<a href="#funktionen" data-i18n="nav.funktionen">Fonctions</a>
-<a href="#ablauf" data-i18n="nav.ablauf">Déroulement</a>
+<a href="#heute" data-i18n="nav.funktionen">Fonctions</a>
 <a href="#pilot" data-i18n="nav.pilot">Prix</a>
-<a href="#ueber-uns" data-i18n="nav.ueberuns">À propos</a>
+<a href="/ueber-uns/" data-i18n="nav.ueberuns">À propos</a>
 <a href="#kontakt" data-i18n="footer.kontakt">Contact</a>
 </div>
 <div class="footer-col">
@@ -693,7 +488,7 @@ document.querySelectorAll('form[action*="app.meyssens.ch/api/v1/kontakt"]:not([d
     if(!warten){
       warten = [];
       var s = document.createElement('script');
-      s.src = '/assets/gemeinden-sprachen.js?v=f29482ed70';
+      s.src = '/assets/gemeinden-sprachen.js?v=edea6813fb';
       s.onload = function(){ warten.forEach(function(f){ f(); }); };
       s.onerror = fertigGeladen;
       document.head.appendChild(s);

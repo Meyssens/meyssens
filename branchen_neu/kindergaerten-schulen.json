@@ -71,14 +71,14 @@
  },
  "nutzen": {
   "de": "Fragen von Eltern zu Anmeldung, Betreuungszeiten und Ferien erhalten einen Antwortentwurf aus Ihren Vorlagen, mit Namen, Datum und Anliegen eingesetzt. Sie ergänzen und geben jede Nachricht frei.",
-  "fr": "Les questions des parents sur l'inscription, les horaires et les vacances reçoivent un projet de réponse tiré de vos modèles, avec le nom, la date et la demande insérés. Vous complétez et validez chaque message.",
+  "fr": "Les questions des parents sur l'inscription, les horaires et les vacances reçoivent un brouillon de réponse tiré de vos modèles, avec le nom, la date et la demande insérés. Vous complétez et validez chaque message.",
   "it": "Le domande dei genitori su iscrizione, orari e vacanze ricevono una bozza di risposta dai suoi modelli, con nome, data e richiesta già inseriti. Lei completa e approva ogni messaggio.",
   "en": "Parents' questions about enrolment, hours and holidays get a draft reply from your templates, with the name, date and request filled in. You add to it and approve every message."
  },
  "fluss": {
   "aria": {
    "de": "Beispiel mit erfundenen Daten: Familie Beispiel fragt am Abend nach einem freien Platz ab August, aus der Vorlage «Anmeldung» entsteht ein Antwortentwurf mit Namen und Anliegen, die Kita-Leiterin Andrea Muster ergänzt einen Besuchstermin und gibt frei, und die Antwort mit dem Anmeldeformular geht hinaus.",
-   "fr": "Exemple avec des données fictives : la famille Exemple demande le soir une place libre dès août, un projet de réponse avec le nom et la demande est créé à partir du modèle « Inscription », la directrice de la crèche Andrea Muster ajoute une date de visite et valide, et la réponse avec le formulaire d'inscription part.",
+   "fr": "Exemple avec des données fictives : la famille Exemple demande le soir une place libre dès août, un brouillon de réponse avec le nom et la demande est créé à partir du modèle « Inscription », la directrice de la crèche Andrea Muster ajoute une date de visite et valide, et la réponse avec le formulaire d'inscription part.",
    "it": "Esempio con dati inventati: la famiglia Esempio chiede la sera un posto libero da agosto, dal modello «Iscrizione» nasce una bozza di risposta con nome e richiesta, la responsabile dell'asilo nido Andrea Muster aggiunge una data di visita e approva, e la risposta con il modulo d'iscrizione parte.",
    "en": "Example with made-up data: the Example family asks in the evening about a free place from August, the template “Enrolment” produces a draft reply with the name and request, the day-care manager Andrea Muster adds a visit date and approves it, and the reply with the enrolment form goes out."
   },
@@ -151,7 +151,7 @@
    },
    "text": {
     "de": "Viele Elternfragen kommen, während Sie bei den Kindern sind. Der Antwortentwurf aus Ihrer Vorlage liegt bereit, Sie geben ihn frei, sobald Sie kurz Zeit haben.",
-    "fr": "Beaucoup de questions des parents arrivent pendant que vous êtes avec les enfants. Le projet de réponse tiré de votre modèle est prêt ; vous le validez dès que vous avez un moment.",
+    "fr": "Beaucoup de questions des parents arrivent pendant que vous êtes avec les enfants. Le brouillon de réponse tiré de votre modèle est prêt ; vous le validez dès que vous avez un moment.",
     "it": "Molte domande dei genitori arrivano mentre Lei è con i bambini. La bozza di risposta dal suo modello è pronta; la approva appena ha un momento.",
     "en": "Many parents' questions arrive while you are with the children. The draft reply from your template is ready, and you approve it as soon as you have a moment."
    }
@@ -377,7 +377,7 @@
  ],
  "kommt": {
   "de": "Anfragen direkt aus dem Kontaktformular Ihrer Website, automatischer Versand auf Wunsch.",
-  "fr": "Demandes reçues directement du formulaire de contact de votre site, envoi automatique sur demande.",
+  "fr": "demandes reçues directement du formulaire de contact de votre site, envoi automatique sur demande.",
   "it": "Richieste direttamente dal modulo di contatto del suo sito, invio automatico su richiesta.",
   "en": "Enquiries straight from the contact form on your website, automatic sending on request."
  },
@@ -401,7 +401,7 @@
  },
  "kurzantwort": {
   "de": "Kindergärten, Kitas und Schulen können mit Meyssens Elternanfragen zu Anmeldung, Betreuungszeiten und Ferien schneller beantworten: Aus Ihren Vorlagen entsteht ein Antwortentwurf, in den Name, Datum und Anliegen eingesetzt sind, auch mit Ihren Besuchsterminen. Jede Nachricht geben Sie frei. Für öffentliche Schulen gilt das kantonale Datenschutzrecht, für private Kitas das DSG.",
-  "fr": "Avec Meyssens, les écoles enfantines, crèches et écoles peuvent répondre plus vite aux demandes des parents sur l'inscription, les horaires et les vacances : à partir de vos modèles, un projet de réponse est créé avec le nom, la date et la demande insérés, y compris vos dates de visite. Vous validez chaque message. Pour les écoles publiques, le droit cantonal de la protection des données s'applique, pour les crèches privées la LPD.",
+  "fr": "Avec Meyssens, les écoles enfantines, crèches et écoles peuvent répondre plus vite aux demandes des parents sur l'inscription, les horaires et les vacances : à partir de vos modèles, un brouillon de réponse est créé avec le nom, la date et la demande insérés, y compris vos dates de visite. Vous validez chaque message. Pour les écoles publiques, le droit cantonal de la protection des données s'applique, pour les crèches privées la LPD.",
   "it": "Con Meyssens scuole dell'infanzia, asili nido e scuole possono rispondere più in fretta alle richieste dei genitori su iscrizione, orari e vacanze: dai suoi modelli nasce una bozza di risposta con nome, data e richiesta già inseriti, anche con le sue date di visita. Ogni messaggio lo approva Lei. Per le scuole pubbliche vale il diritto cantonale sulla protezione dei dati, per gli asili nido privati la LPD.",
   "en": "With Meyssens, kindergartens, day-care centres and schools can answer parents' questions about enrolment, hours and holidays faster: your templates produce a draft reply with the name, date and request filled in, including your visiting times. You approve every message. Public schools are covered by cantonal data protection law, private day-care centres by the FADP."
  },

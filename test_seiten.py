@@ -25,7 +25,8 @@
   FAQPage genau dann wenn sichtbare Fragen, Service mit areaServed Schweiz auf Produkt- und Bausteinseiten,
   keine Bewertungen; im Inhalt der Unternehmensseiten kein Bezug auf Deutschland
 - 404.html: vorhanden, noindex, ohne Canonical, nicht in der Sitemap; robots.txt verweist auf die Sitemap
-- Ratgeber und Bausteine: jede Seite endet mit dem Anfrage-Formular (Abschnitt #anfrage mit Formular und Knopf),
+- Ratgeber und Bausteine: jede Seite endet mit dem Anfrage-Formular (Abschnitt #anfrage mit Formular und Knopf;
+  Ratgeber seit 30.12.2026 mit Kasten «Gespräch anfragen» und einem Hauptknopf auf /gespraech/),
   Ratgeber sind von einer Branchenseite und der Übersicht verlinkt, Bausteine mit FAQ haben mindestens 3 Fragen,
   Branchen ohne Langtext zeigen ihre Bausteine im Abschnitt #bausteine
 - Technik (alle Seiten ausser /gemeinden/): sichtbare Brotkrumen gleich BreadcrumbList, WebPage mit ImageObject,
@@ -48,6 +49,7 @@ from pathlib import Path
 
 from build import (VEREINS_SEITEN, ARTEN, STUFEN, AUTO_WORTE, AUTOMATISIERUNGEN_WORTE, MEIN, KETTE_ART, BAUSTEIN_WORTE, BEDINGUNGEN, REGEL, WORTE, ist_baustein, ohne_automatisierung,
                    worte, zwischen)
+import gesundheit_entfernt as GE  # Gesundheitsberufe entfernt (Lionel 30.12.2026): 37 Adressen nur noch Weiterleitungen
 
 ROOT = Path(__file__).resolve().parent
 
@@ -84,12 +86,16 @@ def ziel_existiert(pfad):
 seiten = {}
 weiterleitungen = {}
 sprachseiten = {}
+gesundheit_wl = {}  # Weiterleitungen der entfernten Gesundheitsseiten (eigene Prüfung unten)
 for datei in sorted(ROOT.rglob("index.html")):
     if ".git" in datei.parts:
         continue
     rel = datei.parent.relative_to(ROOT)
     url = "/" if rel == Path(".") else "/%s/" % rel.as_posix()
     text = datei.read_text(encoding="utf-8")
+    if GE.entfernt(url):
+        gesundheit_wl[url] = text
+        continue
     if re.match(r"^/(fr|it|en)/", url):
         sprachseiten[url] = text  # statische Sprachfassungen (sprachseiten.py), eigene Prüfung unten
         continue
@@ -115,13 +121,15 @@ for url, (text, parser) in seiten.items():
             continue
         pfad, _, anker = link.partition("#")
         pfad = pfad.split("?")[0]
+        if url == "/" and GE.entfernt(pfad):
+            continue  # Startseite gehört web: Gesundheits-Chips dort noch bis zur Änderung durch web (eigene Prüfung unten)
         if pfad and not ziel_existiert(pfad):
             fehler.append("%s: Link ins Leere %s" % (url, link))
         if anker and anker not in (seiten.get(pfad or url, (None, Seite()))[1].ids | {"datenschutz", "impressum"}):
             fehler.append("%s: Anker fehlt %s" % (url, link))
         geprueft += 1
 
-artikel = json.loads((ROOT / "artikel.json").read_text(encoding="utf-8"))
+artikel = [a for a in json.loads((ROOT / "artikel.json").read_text(encoding="utf-8")) if a["slug"] not in GE.BRANCHEN + GE.RATGEBER]
 sitemap = (ROOT / "sitemap.xml").read_text(encoding="utf-8")
 lastmod_alle = dict(re.findall(r"<loc>https://meyssens\.ch([^<]+)</loc><lastmod>([^<]+)</lastmod>", sitemap))
 print("%-42s %s" % ("Seite", "Wörter"))
@@ -171,7 +179,7 @@ for url, (text, parser) in seiten.items():
         if muster in text:
             fehler.append("%s: Platzhalter %s" % (url, muster))
 
-produkte = json.loads((ROOT / "produkte.json").read_text(encoding="utf-8"))
+produkte = [p for p in json.loads((ROOT / "produkte.json").read_text(encoding="utf-8")) if p["slug"] not in GE.PRODUKTE]
 nach_slug = {p["slug"]: p for p in produkte}
 regel = " ".join(REGEL)
 BETRIEBE = ("Praxis", "Verwaltung", "Büro", "Einrichtung", "Betrieb")
@@ -257,8 +265,11 @@ def pruefe_ablauf(a, teil):
     return f
 
 
-uebersicht = seiten.get("/unternehmen/", ("", None))[0]
-# Abschnitt "Auch für Vereine" auf /unternehmen/; der Rest der Seite ist die Unternehmen-Übersicht ohne Vereinsseiten
+# Übersicht mit Branchen, Ratgebern, Abläufen und «Auch für Vereine»: seit 30.12.2026 auf /ablaeufe-nach-mass/ (vorher /unternehmen/,
+# Vorgabe Lionel: /unternehmen/ nur Büro-Paket; Prüfungen unverändert, nur die Seite gewechselt)
+MASS = "/ablaeufe-nach-mass/"
+uebersicht = seiten.get(MASS, ("", None))[0]
+# Abschnitt "Auch für Vereine" auf MASS; der Rest der Seite ist die Unternehmen-Übersicht ohne Vereinsseiten
 vereine_start = zwischen(uebersicht, '<section id="vereine"', "</section>") if '<section id="vereine"' in uebersicht else ""
 uebersicht_ohne_vereine = uebersicht.replace(vereine_start, "")
 for a in artikel:
@@ -388,7 +399,8 @@ for url, (text, parser) in sorted(seiten.items()):
     for typ in ("Organization", "WebSite", "BreadcrumbList"):
         if typ not in typen:
             fehler.append("%s: JSON-LD ohne %s" % (url, typ))
-    hat_faq = '<section id="fragen"' in text and ('<div class="qa">' in text or '<div class="bn-frage">' in text)
+    hat_faq = '<section id="fragen"' in text and ('<div class="qa">' in text or '<div class="bn-frage">' in text
+                                                     or 'hz-frage">' in text)
     if hat_faq != ("FAQPage" in typen):
         fehler.append("%s: FAQPage passt nicht zu den sichtbaren Fragen" % url)
     if url.startswith("/produkte/") and url != "/produkte/" and "Service" not in typen:
@@ -411,7 +423,7 @@ if "Sitemap: https://meyssens.ch/sitemap.xml" not in (ROOT / "robots.txt").read_
     fehler.append("robots.txt ohne Sitemap")
 
 # --- Ratgeber, Bausteine, Branchen mit Bausteinen ---
-branchen_daten = json.loads((ROOT / "branchen.json").read_text(encoding="utf-8"))
+branchen_daten = [b for b in json.loads((ROOT / "branchen.json").read_text(encoding="utf-8")) if b["slug"] not in GE.BRANCHEN]
 branchen_seiten = " ".join(t for u, (t, _) in seiten.items() if u.startswith("/branchen/"))
 ziele = ["/%s/%s/" % (ARTEN[a["art"]]["ordner"], a["slug"]) for a in artikel if a["art"] == "ratgeber"]
 ziele += ["/produkte/%s/" % p["slug"] for p in produkte if ist_baustein(p)]
@@ -420,7 +432,12 @@ for url in ziele:
     hauptteil = text[text.find("<main"):text.find("</main>")]
     letzter = re.findall(r'<section id="([^"]+)"', hauptteil)[-1:] or [None]
     anfrage = zwischen(text, '<section id="anfrage"', "</section>") if '<section id="anfrage"' in text else ""
-    if letzter != ["anfrage"] or "<form " not in anfrage or '<button type="submit"' not in anfrage:
+    if url.startswith("/ratgeber/"):
+        # Gemeinsame Artikel-Vorlage Hilfe/Ratgeber (Lionel 30.12.2026): Schluss ist der Kasten «Gespräch anfragen»
+        # mit genau einem blauen Hauptknopf auf /gespraech/ (statt Formular)
+        if letzter != ["anfrage"] or anfrage.count("pf-k-haupt") != 1 or '<a class="pf-k pf-k-haupt" href="/gespraech/">Gespräch anfragen</a>' not in anfrage:
+            fehler.append("%s: endet nicht mit Kasten «Gespräch anfragen» und Hauptknopf" % url)
+    elif letzter != ["anfrage"] or "<form " not in anfrage or '<button type="submit"' not in anfrage:
         fehler.append("%s: endet nicht mit Anfrage-Formular und Knopf" % url)
 for a in (a for a in artikel if a["art"] == "ratgeber"):
     url = "/ratgeber/%s/" % a["slug"]
@@ -569,7 +586,8 @@ for url, (text, parser) in sorted(seiten.items()):
     for i, b in enumerate(bilder):
         if not re.search(r'\bwidth="\d+"', b) or not re.search(r'\bheight="\d+"', b):
             fehler.append("%s: Bild ohne width/height" % url)
-        if i > 0 and 'loading="lazy"' not in b:
+        # web 30.12.2026: Hero-Bild der Startseite (hp-still, fetchpriority=high) lädt sofort wie das erste Bild
+        if i > 0 and 'loading="lazy"' not in b and not ('fetchpriority="high"' in b or 'hp-still' in b):
             fehler.append("%s: Bild %d ohne loading=lazy" % (url, i + 1))
         if i == 0 and 'loading="lazy"' in b:
             fehler.append("%s: erstes Bild darf nicht lazy sein" % url)
@@ -621,7 +639,7 @@ for url, (text, parser) in seiten.items():
 text = seiten["/branchen/"][0]
 nach_p = {p["slug"]: p for p in produkte}
 alle_b = []
-for b in json.loads((ROOT / "branchen.json").read_text(encoding="utf-8")):
+for b in branchen_daten:
     au = b.get("automatisierungen")
     alle_b.append((b["slug"], b["name"], b["kurz"], b["bausteine"][:3] if au else b["produkte"][:3], au and au["ketten"][0]))
 for a in artikel:
@@ -652,10 +670,11 @@ for slug, name, kurz, liste, kette in alle_b:
     if 'href="/branchen/%s/#angebote"' % slug in v:
         # Branchenseite mit «Ihre Angebote» (12.12.2026): Vorschau zeigt Paket und Abläufe mit Katalogpreis bzw. «Preis nach Aufwand»
         n_ = BN_hub.lade(ROOT)["branchen"].get(slug, {})
-        if v.count('href="/branchen/%s/#angebote"' % slug) != len(n_.get("ablaeufe", [])) or "Paket «" not in v:
+        # Endtext 05b (C2): erste Zeile «Büro-Paket» bzw. «Basis» mit festem Monatspreis aus dem Katalog
+        if v.count('href="/branchen/%s/#angebote"' % slug) != len(n_.get("ablaeufe", [])) or "«" not in v:
             fehler.append("/branchen/: Vorschau %s: Angebote passen nicht zur Branchenseite" % slug)
         for b_ in re.findall(r"CHF [\d']+", v):
-            if b_ not in {KT_hub.chf(KT_hub.ab_monat(x["katalog"])) for x in PK_hub.PAKETE}:
+            if b_ not in {KT_hub.chf(KT_hub.ab_monat(x["katalog"])) for x in PK_hub.PAKETE} | {KT_hub.chf(KT_hub.ab_monat(x)) for x in ("paket_buero", "paket_basis")}:
                 fehler.append("/branchen/: Vorschau %s: Betrag %s nicht im Katalog" % (slug, b_))
         continue
     punkte = re.findall(r'<li><a href="/produkte/([^/]+)/"><span class="bvor-titel">([^<]+)</span>.*?<span class="status-chip">([^<]+)</span></li>', v)
@@ -682,7 +701,6 @@ w2_ratgeber = ["/ratgeber/%s/" % a["slug"] for a in artikel if a["art"] == "ratg
 # Hauptsuchbegriff aus der Recherche (Ratgeber-Ideen und Suchbegriffe), Kern muss in Title, H1 und erstem Absatz stehen
 SUCHBEGRIFF = {"/ratgeber/aufbewahrungsfristen-buchhaltung/": ["Aufbewahr", "Buchhaltung", "Schweiz"],
                "/ratgeber/maengelruege-abnahme-2026/": ["Mängelrüge", "60 Tage"],
-               "/ratgeber/patientenformular-datenschutz/": ["Patientenformular", "Datenschutz"],
                "/ratgeber/sicherheitsnachweis-periodische-kontrolle/": ["Sicherheitsnachweis", "Elektroinstallation"]}
 ohne_vorlagen = re.sub(r"<template\b.*?</template>", "", seiten["/branchen/"][0], flags=re.S)
 for url in ["/branchen/"] + ["/branchen/%s/" % b["slug"] for b in welle2] + w2_bausteine + w2_ratgeber:
@@ -731,61 +749,59 @@ def pruefe_beispiele(url, abschnitt, anzahl):
         fehler.append("%s: ß im Abschnitt Automatisierungen" % url)
     if "ablaeufe.css" not in seiten[url][0] or "ablaeufe.js" not in seiten[url][0]:
         fehler.append("%s: ablaeufe.css oder ablaeufe.js nicht eingebunden" % url)
-u_text = seiten["/unternehmen/"][0]
+# Rapport-Ablauf «auftrag-rechnung» ist bis zum Bau ausgeblendet (Korrektur mail, 30.12.2026): sieben statt acht Abläufe
+AB_AUS = {"auftrag-rechnung"}
+AB_U = [x for x in ablaeufe["unternehmen"] if x["id"] not in AB_AUS]
+u_text = seiten[MASS][0]
 if '<section id="ablaeufe"' not in u_text:
-    fehler.append("/unternehmen/: Abschnitt #ablaeufe fehlt")
+    fehler.append(MASS + ": Abschnitt #ablaeufe fehlt")
 else:
     u_ab = zwischen(u_text, '<section id="ablaeufe"', '</section>')
-    pruefe_beispiele("/unternehmen/", u_ab, len(ablaeufe["unternehmen"]))
-    if len(ablaeufe["unternehmen"]) != 8 or u_ab.count('<article class="abl-block"') != 8:
-        fehler.append("/unternehmen/: nicht genau acht Abläufe")
-    for x in ablaeufe["unternehmen"]:
-        if '<a class="auto-karte r" href="#ablauf-%s">' % x["id"] not in seiten["/unternehmen/"][0]:
-            fehler.append("/unternehmen/: Karte für Ablauf %s fehlt" % x["id"])
+    pruefe_beispiele(MASS, u_ab, len(AB_U))
+    if len(AB_U) != 7 or u_ab.count('<article class="abl-block"') != 7:
+        fehler.append(MASS + ": nicht genau sieben Abläufe")
+    for x in AB_U:
+        if '<a class="auto-karte r" href="#ablauf-%s">' % x["id"] not in u_text:
+            fehler.append(MASS + ": Karte für Ablauf %s fehlt" % x["id"])
     for muss in ("Sie erhalten einen Richtwert nach Aufwand", "Vertrag zur Auftragsbearbeitung",
                  "Wo die Daten gespeichert werden, nennen wir Ihnen vor dem Start.", "nach Absprache an, wenn eine Schnittstelle besteht",
                  "keine Rechtsberatung", "Sie entscheiden:"):
         if muss not in u_ab:
-            fehler.append("/unternehmen/: im Abschnitt #ablaeufe fehlt «%s»" % muss)
-    for x in ablaeufe["unternehmen"]:
+            fehler.append(MASS + ": im Abschnitt #ablaeufe fehlt «%s»" % muss)
+    for x in AB_U:
         if 'id="ablauf-%s"' % x["id"] not in u_ab:
-            fehler.append("/unternehmen/: Baustein #ablauf-%s fehlt" % x["id"])
+            fehler.append(MASS + ": Baustein #ablauf-%s fehlt" % x["id"])
     ld_u = [json.loads(m) for m in re.findall(r'<script type="application/ld\+json">(.*?)</script>', u_text, re.S)]
     liste = [g for d in ld_u for g in d.get("@graph", []) if g.get("@type") == "ItemList" and g.get("@id", "").endswith("#ablaeufe")]
-    if not liste or len(liste[0]["itemListElement"]) != 8 or any(e["item"].get("@type") != "Service" or "offers" in e["item"]
+    if not liste or len(liste[0]["itemListElement"]) != 7 or any(e["item"].get("@type") != "Service" or "offers" in e["item"]
                                                                  for e in liste[0]["itemListElement"]):
-        fehler.append("/unternehmen/: JSON-LD ItemList mit acht Service-Einträgen (ohne Preise) fehlt")
-# Startseite (Lionel 10.12.2026): je Branche ein Chip (Link auf die Branchenseite) und eine Karte im HTML, deren Knopf auf einen
-# Ablauf der Branchenseite zeigt (#ba-..., Anker vorhanden); darunter «Alle Branchen ansehen», «Gespräch vereinbaren» und die drei Links
-# der früheren Linkzeile. Auf /unternehmen/ weiterhin acht Karten mit den besten Abläufen je Branche.
-KARTE_BA = r'<a class="auto-karte r" href="(/branchen/[a-z-]+/#ba-[a-z0-9-]+)">'
+        fehler.append(MASS + ": JSON-LD ItemList mit sieben Service-Einträgen (ohne Preise) fehlt")
+# Startseite Pferd (web, 30.12.2026): alte Prüfungen Branchen-Karussell (bx-*), «So läuft es ab» mit Konfigurator (sx-*),
+# Beispiel-Abschnitt und «Gespräch vereinbaren» entfallen. Neu wie mails Erwartungen (pruefung_live_paket.py):
 s_text = seiten["/"][0]
-alle_branchen = sorted(d.parent.name for d in (ROOT / "branchen").glob("*/index.html"))
-bx_karten = re.findall(r'<article class="bx-karte[^"]*" id="bx-([a-z0-9-]+)"', s_text)
-bx_knoepfe = re.findall(r'<a class="btn-p bx-knopf" href="/branchen/([a-z0-9-]+)/#(ba-[a-z0-9-]+)">', s_text)
-bx_chips = re.findall(r'<a class="bx-chip[^"]*" href="/branchen/([a-z0-9-]+)/" data-b="', s_text)
-if sorted(bx_karten) != alle_branchen or sorted(bx_chips) != alle_branchen or sorted(k for k, _ in bx_knoepfe) != alle_branchen:
-    fehler.append("/: Branchen-Abschnitt hat nicht genau eine Karte, einen Chip und einen Knopf je Branche (%d Branchen)" % len(alle_branchen))
-for slug, anker in bx_knoepfe:
-    if 'id="%s"' % anker not in seiten.get("/branchen/%s/" % slug, ("",))[0]:
-        fehler.append("/: Knopf der Branche %s zeigt auf fehlenden Anker #%s" % (slug, anker))
-for muss in ('<a class="bx-alle" href="/branchen/">', '<a class="bx-fehlt" href="#gespraech">', 'href="/unternehmen/#branchen"',
-             'href="/automatisierung/"', 'href="/preise/"'):
-    if muss not in s_text:
-        fehler.append("/: im Branchen-Abschnitt fehlt %s" % muss)
-# Startseite «So läuft es ab» (10.12.2026): vier Schritte mit Vorschaubild, Streifen mit Preisseite, zwei Knöpfe; Inhalt als Text im HTML
-sx = s_text[s_text.find('<div class="sx" data-sx>'):s_text.find('<script src="/assets/ablauf-start.js')]
-if len(re.findall(r'<li class="sx-schritt" data-sx-nr="\d">', sx)) != 4 or sx.count('<figure class="sx-bild') != 4:
-    fehler.append("/: «So läuft es ab» hat nicht vier Schritte mit je einem Vorschaubild")
-for muss in ('<a href="/konfigurator/" class="btn-p">', '<a href="#gespraech" class="btn-s">', '<a href="/preise/">',
-             "per Mail, Video oder Telefon", "Monatlich kündbar", "12 Monate zum Preis von 10", "Abrechnungsjahres", "Freigeben"):
-    if muss not in sx:
-        fehler.append("/: in «So läuft es ab» fehlt %s" % muss)
+alle_branchen = sorted(d.parent.name for d in (ROOT / "branchen").glob("*/index.html") if not GE.entfernt("/branchen/%s/" % d.parent.name))
+_h1 = re.findall(r"<h1[^>]*>(.*?)</h1>", s_text, re.S)
+if len(_h1) != 1 or "Büro erledigt." not in re.sub(r"<[^>]+>", "", _h1[0]).replace("\u00a0", " "):
+    fehler.append("/: nicht genau eine h1 mit «Büro erledigt.»")
+if 'href="/konfigurator/' in s_text:
+    fehler.append("/: Link auf /konfigurator/ (Lionel 30.12.2026: bis AVV-Ok kein Bestellweg)")
+if not re.search(r'<a [^>]*href="#gespraech"[^>]*>\s*Gespräch anfragen', s_text):
+    fehler.append("/: Knopf «Gespräch anfragen» → #gespraech fehlt")
+for _g in GE.BRANCHEN:
+    if 'href="/branchen/%s/"' % _g in s_text:
+        fehler.append("/: Branchenliste verlinkt Gesundheitsberuf %s" % _g)
+if "Selber einrichten: CHF 0" not in s_text:
+    fehler.append("/: «Selber einrichten: CHF 0» fehlt")
+if "verfügbar ab Januar 2027" not in s_text:
+    fehler.append("/: Hinweis «verfügbar ab Januar 2027» fehlt")
+for _ev in ("gespraech-vereinbaren", "preise-klick"):  # web 30.12.2026: beschriebene Ereignisse statt held-*
+    if 'data-umami-event="%s"' % _ev not in s_text:
+        fehler.append("/: Hero-Knopf ohne data-umami-event=\"%s\"" % _ev)
 # Konfigurator adaptiv (11.12.2026): Wahl Gemeinde/Unternehmen, Chips und Kopf je Branche, Vorschau je bestellbarem Baustein,
 # Gemeinde-Texte der Gemeinden-Seite; Gemeinden-Seite verlinkt ?fuer=gemeinde. Ablauf im Browser: pruefe_konfigurator_adaptiv.py
 k_text = seiten["/konfigurator/"][0]
 for muss in ('data-fuer="gemeinde"', 'data-fuer="unternehmen"', 'id="konfigurator-daten"', 'id="konfigurator-vorwahl"', 'id="ka-summe"', 'id="ka-paket"',
-             "Digitale Beteiligung für Ihre Gemeinde.", "So sieht Mitwirkung aus.", '<script src="/assets/konfigurator.js'):
+             "Mitwirken in Ihrer Gemeinde", "So sieht Mitwirkung aus.", '<script src="/assets/konfigurator.js'):  # Titel: Endtext 08
     if muss not in k_text:
         fehler.append("/konfigurator/: es fehlt %s" % muss)
 k_chips = re.findall(r'<a class="ka-chip" href="/konfigurator/\?branche=([a-z0-9-]+)" data-b="', k_text)
@@ -800,17 +816,52 @@ if k_text.count("Beispiel mit erfundenen Daten") < len(k_frei) + len(alle_branch
     fehler.append("/konfigurator/: Vorschauen nicht als Beispiel mit erfundenen Daten gekennzeichnet")
 if 'href="/konfigurator/?fuer=gemeinde"' not in seiten["/gemeinden/"][0]:
     fehler.append("/gemeinden/: Knopf zum Konfigurator (?fuer=gemeinde) fehlt")
-u_karten = re.findall(KARTE_BA, seiten["/unternehmen/"][0])
+KARTE_BA = r'<a class="auto-karte r" href="(/branchen/[a-z-]+/#ba-[a-z0-9-]+)">'
+u_karten = re.findall(KARTE_BA, seiten[MASS][0])
 if len(u_karten) != 8 or len(set(u_karten)) != 8:
-    fehler.append("/unternehmen/: nicht genau acht verschiedene Karten mit den besten Abläufen je Branche")
+    fehler.append(MASS + ": nicht genau acht verschiedene Karten mit den besten Abläufen je Branche")
+# /unternehmen/ (Vorgabe Lionel 30.12.2026): Kopf, «Im Konto», sechs Bausteine mit Preis und Link, So läuft es ab, Software,
+# Link auf Abläufe nach Mass, Gespräch; ohne «Kurz gesagt», ohne kleine Zeilen über Titeln, genau eine Ansicht mit Etikett
+u_seite = seiten["/unternehmen/"][0]
+u_main = zwischen(u_seite, "<main", "</main>")
+_reihe = [u_main.find(x) for x in ("<h1>", 'id="konto"', 'id="bausteine"', 'id="ablauf"', 'id="software"', 'href="%s"' % MASS, 'id="gespraech"')]
+if -1 in _reihe or _reihe != sorted(_reihe):
+    fehler.append("/unternehmen/: Reihenfolge Kopf, Im Konto, Bausteine, So läuft es ab, Software, Abläufe nach Mass, Gespräch stimmt nicht")
+if 'class="kurzantwort' in u_main or 'class="s-label' in u_main or "u-hinweis" in u_main or "<form " in u_main:
+    fehler.append("/unternehmen/: «Kurz gesagt», kleine Zeile über Titel oder Extras gefunden")
+_ansicht = zwischen(u_main, 'id="konto"', "</section>")
+if _ansicht.count('<figure class="pf-ansicht') != 1 or "Beispiel mit erfundenen Daten" not in _ansicht or "Freigeben" not in _ansicht \
+        or 'class="pf-bild-text"' not in _ansicht or "<img" in _ansicht:
+    fehler.append("/unternehmen/: Ansicht «Im Konto» nicht als HTML mit Etikett, «Freigeben» und Beschreibung darunter")
+_bs = zwischen(u_main, 'id="bausteine"', "</section>")
+_namen = [html.unescape(x) for x in re.findall(r'<article class="u-baustein" id="baustein-[a-z_]+">\s*<h3><a href="[^"]+">([^<]+)</a>', _bs)]
+if _namen != ["Mahnwesen", "Offerten nachfassen", "Wartung und Service", "Anfragen", "Unterlagen einfordern", "Rechnungen schreiben"]:
+    fehler.append("/unternehmen/: nicht genau die sechs Bausteine (%s)" % _namen)
+for _pfad in ("/mahnwesen/", "/offerten-nachfassen/", "/wartung-service/", "/anfragen/", "/unterlagen-einfordern/"):
+    if 'href="%s"' % _pfad not in _bs:
+        fehler.append("/unternehmen/: Baustein ohne Link auf %s" % _pfad)
+for _muss in ("CHF 119 / 219 / 369 im Monat", "bis 30 / 100 / 400 Offerten pro Monat", "CHF 119 / 229 / 379 im Monat",
+              "bis 300 / 1'500 / 5'000 Kundinnen und Kunden in der Liste", "nur im Büro-Paket", "Büro-Paket CHF 690 im Monat", "Basis CHF 279 im Monat"):
+    if _muss not in html.unescape(re.sub(r"<[^>]+>", "", _bs)):
+        fehler.append("/unternehmen/: im Abschnitt Bausteine fehlt «%s»" % _muss)
+if not 3 <= zwischen(u_main, 'id="ablauf"', "</section>").count("<li>") <= 4:
+    fehler.append("/unternehmen/: «So läuft es ab» nicht mit 3 bis 4 Schritten")
+_g = zwischen(u_main, 'id="gespraech"', "</section>")
+if _g.count('class="pf-k pf-k-haupt" href="/gespraech/"') != 1:
+    fehler.append("/unternehmen/: Gespräch anfragen ohne blauen Hauptknopf auf /gespraech/")
+ld_u6 = [json.loads(m) for m in re.findall(r'<script type="application/ld\+json">(.*?)</script>', u_seite, re.S)]
+liste6 = [g for d in ld_u6 for g in d.get("@graph", []) if g.get("@type") == "ItemList" and g.get("@id", "").endswith("#bausteine")]
+if not liste6 or len(liste6[0]["itemListElement"]) != 6 or any(e["item"].get("@type") != "Service" or "offers" in e["item"]
+                                                              for e in liste6[0]["itemListElement"]):
+    fehler.append("/unternehmen/: JSON-LD ItemList mit sechs Service-Einträgen (ohne Preise) fehlt")
+if "<loc>https://meyssens.ch%s</loc>" % MASS not in sitemap:
+    fehler.append("%s: fehlt in sitemap.xml" % MASS)
 # Startseite: Knopf «Gespräch vereinbaren» im Kopf, im Hero und am Seitenende; Übersetzungen FR/IT/EN vollständig
-if seiten["/"][0].count("Gespräch vereinbaren</") < 3:
-    fehler.append("/: Knopf «Gespräch vereinbaren» nicht in Kopf, Hero und Seitenende")
 sprachen = (ROOT / "assets" / "start-sprachen.js").read_text(encoding="utf-8")
 for key in set(re.findall(r'data-i18n(?:-html|-alt|-aria)?="([^"]+)"', seiten["/"][0])):
     if sprachen.count('"%s":' % key) != 3:
         fehler.append("/: Übersetzung für %s nicht in allen drei Sprachen (FR/IT/EN)" % key)
-for slug in ablaeufe["branchen"]:
+for slug in (s for s in ablaeufe["branchen"] if s not in GE.BRANCHEN):
     url = "/branchen/%s/" % slug
     text = seiten.get(url, ("",))[0]
     if "data-branche-neu=" in text:
@@ -852,17 +903,16 @@ geo_seiten = ([u for u in seiten if re.fullmatch(r"/(branchen|ratgeber)/[^/]+/",
 for url in geo_seiten:
     text = seiten[url][0]
     kasten = re.search(r'<div class="kurzantwort[^"]*".*?</div>', text, flags=re.S)
-    if not kasten:
-        fehler.append("%s: Kasten «Kurz gesagt» fehlt" % url)
-        continue
-    k = kasten.group(0)
+    # Pferd-Stil (Lionel 30.12.2026): Kasten «Kurz gesagt» entfällt auf allen Seiten im Pferd-Stil (im Build entfernt oder per
+    # seiten-pferd.css ausgeblendet). Kasten nicht mehr verlangt; FAQ und JSON-LD weiter prüfen.
+    k = kasten.group(0) if kasten else ""
     # neuer Aufbau der Branchenseiten (Auftrag Lionel 06.12.2026): Kurzantwort bewusst weiter unten
-    if ("data-branche-neu=" not in text and text.find(k) > text.find("</h1>") + 40) or text.find("</h1>") < 0:
+    if k and (("data-branche-neu=" not in text and text.find(k) > text.find("</h1>") + 40) or text.find("</h1>") < 0):
         fehler.append("%s: Kurzantwort nicht direkt unter dem H1" % url)
     # Branchenseiten (Auftrag Lionel 12.12.2026): Preis nur in «Ihre Angebote», nicht im Kasten wiederholen
-    if "data-branche-neu=" not in text and not re.search(r"(CHF \d|Preis nach Aufwand|Anfrage per Mail)", k):
+    if k and "data-branche-neu=" not in text and not re.search(r"(CHF \d|Preis nach Aufwand|Preis auf Anfrage|Anfrage per Mail)", k):
         fehler.append("%s: Preis als Text fehlt im Kasten" % url)
-    if not re.search(r'Zuletzt aktualisiert am <time datetime="\d{4}-\d\d-\d\d">\d\d\.\d\d\.\d{4}</time>', k):
+    if k and not re.search(r'Zuletzt aktualisiert am <time datetime="\d{4}-\d\d-\d\d">\d\d\.\d\d\.\d{4}</time>', k):
         fehler.append("%s: sichtbares Datum «zuletzt aktualisiert» fehlt" % url)
     graph = [x for m in re.findall(r'<script type="application/ld\+json">(.*?)</script>', text, flags=re.S)
              for x in json.loads(m).get("@graph", [])]
@@ -899,28 +949,46 @@ for url in neue:
             fehler.append("%s: Übersetzung %s fehlt für %s" % (url, s.upper(), ", ".join(sorted(fehlt)[:5])))
         if not d.get("meta", {}).get(s, {}).get("title"):
             fehler.append("%s: Titel %s fehlt" % (url, s.upper()))
-    held = zwischen(text, '<section class="bn-held">', "</section>")
+    held = zwischen(text, '<section class="bn-held', "</section>")
     if held.count('class="btn-p') != 1:
         fehler.append("%s: erster Bildschirm nicht mit genau einem Hauptknopf" % url)
-    if held.count('class="bn-s ') != 4 or "Beispiel mit erfundenen Daten" not in held:
+    # Pferd-Stil (Lionel 30.12.2026): Kopf mit h1 und pf-drei, das Beispiel steht direkt danach als Produktansicht (.pf-ansicht)
+    pf = 'class="bn-held bn-pf"' in text
+    if pf:
+        ansicht = zwischen(text, '<div class="pf-band bn-ansicht-band">', "</section>")
+        if 'class="pf-entwurf"' not in ansicht or ">Freigeben<" not in ansicht or "Beispiel mit erfundenen Daten" not in ansicht \
+                or 'class="pf-bild-text"' not in ansicht or "Heute" in ansicht:
+            fehler.append("%s: Produktansicht nach dem Kopf nicht als Entwurf mit «Freigeben», Beispiel-Hinweis und Beschreibung" % url)
+        if held.count("<h1") != 1 or held.count('class="pf-frage"') != 3:
+            fehler.append("%s: Kopf nicht mit einer h1 und drei Antworten (pf-drei)" % url)
+    elif held.count('class="bn-s ') != 4 or "Beispiel mit erfundenen Daten" not in held:
         fehler.append("%s: Ablauf im ersten Bildschirm nicht mit 4 Stationen und Beispiel-Hinweis" % url)
     # Auftrag Lionel 12.12.2026: Kopf mit Paket und «ab CHF X pro Monat», Hauptknopf «Paket zusammenstellen», Nebenknopf
     # «Anfrage senden»; keine Zeitangabe zur Einrichtung, kein MWST-Hinweis, keine Laufzeit im Kopf
-    if not re.search(r"ab <strong>CHF \d+</strong> pro Monat", held):
+    # Endtext 05b (C2, 30.12.2026): Büro-Paket bzw. Basis mit festem Preis ohne «ab» und Hauptknopf «Gespräch anfragen»
+    e05 = 'data-i18n="bn.e5.bausteine"' in held
+    if e05 and (not re.search(r"<strong>CHF \d+</strong> im Monat, monatlich kündbar", held)
+                or not re.search(r'class="btn-p[^"]*"[^>]*data-i18n="b.gespraech">Gespräch anfragen<', held)):
+        fehler.append("%s: Endtext 05b: Paket mit festem Monatspreis oder Hauptknopf «Gespräch anfragen» fehlt im ersten Bildschirm" % url)
+    if not e05 and not re.search(r"ab <strong>CHF \d+</strong> pro Monat", held):
         fehler.append("%s: Paket mit Monatspreis fehlt im ersten Bildschirm" % url)
     if 'href="/konfigurator/?branche=%s"' % slug in held and ">Paket zusammenstellen<" not in held:
         fehler.append("%s: Hauptknopf heisst nicht «Paket zusammenstellen»" % url)
-    if not re.search(r'class="btn-s" data-i18n="b.anfrage"[^>]*>Anfrage senden<', held) and "Bald verfügbar" not in held:
+    if not e05 and not re.search(r'class="btn-s" data-i18n="b.anfrage"[^>]*>Anfrage senden<', held) and "Bald verfügbar" not in held:
         fehler.append("%s: Nebenknopf «Anfrage senden» fehlt im ersten Bildschirm" % url)
     if re.search(r"Einrichtung ab|Mindestlaufzeit|Testlauf|Minuten|startbereit|MWST", sichtbar_text(held), re.I):
         fehler.append("%s: erster Bildschirm mit Einrichtungsgebühr, Zeitangabe, MWST oder Testlauf" % url)
-    # Reihenfolge: Kopf → Ihre Angebote → Abläufe → (Rechner) → Fragen → Anfrage
-    nach_held = text[text.index("</section>", text.index('<section class="bn-held">')) + len("</section>"):].lstrip()
+    # Reihenfolge (Lionel 31.12.2026, Punkt 6): Kopf → Ihre Angebote → Beispiel → Abläufe → Preis (Rechner) → Fragen (mit Quellen) → Gespräch
+    nach_held = text[text.index("</section>", text.index('<section class="bn-held')) + len("</section>"):].lstrip()
+    if pf and nach_held.startswith('<div class="pf-band bn-ansicht-band">'):
+        nach_held = nach_held[nach_held.index("</section></div>") + len("</section></div>"):].lstrip()
     if not nach_held.startswith('<section id="angebote"'):
         fehler.append("%s: «Ihre Angebote» steht nicht direkt nach dem Kopf" % url)
-    reihe = [text.find(x) for x in ('<section id="angebote"', '<section id="ablaeufe"', '<section id="fragen"', '<section id="anfrage-abschnitt"')]
-    if -1 in reihe or reihe != sorted(reihe):
-        fehler.append("%s: Reihenfolge Angebote, Abläufe, Fragen, Anfrage stimmt nicht" % url)
+    teile_ = ['<section id="angebote"'] + (['<div class="pf-band bn-ansicht-band">'] if pf else []) + ['<section id="ablaeufe"'] \
+        + (['<section id="rechner"'] if '<section id="rechner"' in text else []) + ['<section id="fragen"', '<section id="quellen"', '<section id="anfrage-abschnitt"']
+    reihe = [text.find(x) for x in teile_]
+    if -1 in reihe or reihe != sorted(reihe) or '<section id="bald"' in text:
+        fehler.append("%s: Reihenfolge Angebote, Beispiel, Abläufe, Preis, Fragen, Gespräch stimmt nicht (oder alter Abschnitt «bald»)" % url)
     ang = zwischen(text, '<section id="angebote"', "</section>")
     n_ablaeufe = len(BN_DATEN[slug]["ablaeufe"]) if slug in BN_DATEN else 0
     if ang.count("<article class=") != n_ablaeufe or ang.count('<article class="bn-paket ') != 1:
@@ -934,7 +1002,8 @@ for url in neue:
         fehler.append("%s: nicht genau drei Anker" % url)
     # Funnel (07.12.2026): Leiste mit Anfrage, Vormerken (Paket «bald») oder Konfigurator mit Vorwahl der Branche
     leiste_ = zwischen(text, 'id="bn-leiste"', "</div>") if 'id="bn-leiste"' in text else ""
-    if 'href="#anfrage"' not in leiste_ and 'href="/konfigurator/?branche=%s"' % slug not in leiste_:
+    # Lionel 30.12.2026 (über zus): Bestellknöpfe der Branchenseiten führen zu «Gespräch anfragen» (/gespraech/)
+    if 'href="#anfrage"' not in leiste_ and 'href="/gespraech/"' not in leiste_ and 'href="/konfigurator/?branche=%s"' % slug not in leiste_:
         fehler.append("%s: klebende Leiste mit Anfrage oder Konfigurator fehlt" % url)
     if text.count('class="angebot') or "Passende Produkte" in text:
         fehler.append("%s: altes Produktraster noch vorhanden" % url)
@@ -993,13 +1062,17 @@ for _bid, _url in (("unterlagen", "/unterlagen-einfordern/"), ("offerten", "/off
         fehler.append("%s: Status «bald» oder Katalogpreis passt nicht zum Katalog" % _url)
 pr = seiten["/preise/"][0]
 for b in KT.bausteine():
+    if KT.bald(b["id"]):   # Lionel 30.12.2026: /preise/ zeigt nur Bestellbares (drei Pakete + Bausteine-Tabelle)
+        if b["name"] in sichtbar_text(pr) and b["name"] + ", bald verfügbar" not in html.unescape(pr):
+            fehler.append("/preise/: %s ohne «bald verfügbar» genannt" % b["name"])
+        continue
     for _, _, rp in KT.staffeln(b["id"]):
         if KT.chf(rp) not in pr:
             fehler.append("/preise/: %s %s fehlt" % (b["name"], KT.chf(rp)))
     if KT.bald(b["id"]) and b["name"] + ", bald verfügbar" not in html.unescape(pr):
         fehler.append("/preise/: %s nicht als bald verfügbar gekennzeichnet" % b["name"])
 for g in KT.gemeinde_pakete():
-    for url in ("/preise/", "/gemeinden/"):
+    for url in ("/gemeinden/",):   # /preise/: Gemeinden nur als Link (Lionel 30.12.2026)
         if KT.chf(KT.gemeinde_jahr(g)) not in seiten[url][0]:
             fehler.append("%s: Gemeinde-Jahrespreis %s fehlt" % (url, KT.chf(KT.gemeinde_jahr(g))))
 for muss in (KT.buendel_text(), KT.jahres_text(), KT.einrichtung_text("unternehmen"), PK.KONFIG_KNOPF):
@@ -1047,8 +1120,8 @@ for url, (text, _) in seiten.items():
         if not m or html.unescape(m.group(1)) not in [KT.START["texte"][e["modus"]].replace("{werktage}", str(e.get("werktage") or e.get("werktage_auftrag")))
                                                       for e in KT.START["bausteine"].values()]:
             fehler.append("%s: Kennzeichnung nicht aus startbereitschaft.json" % url)
-if sichtbar_text(pr).count("selbst einrichten:") + sichtbar_text(pr).count("wir richten ein:") < len(KT.bausteine()) + 2:
-    fehler.append("/preise/: Kennzeichnung nicht bei jedem Baustein und der Gemeinde")
+if 'href="/gemeinden/"' not in pr:   # Kennzeichnung je Baustein steht auf den Paketseiten; /preise/ nach Lionels Aufbau 30.12.2026
+    fehler.append("/preise/: Link auf /gemeinden/ fehlt")
 
 # Neues Preismodell (Auftrag web/Lionel 07.12.2026): jeder CHF-Betrag in Preis-Zusammenhang kommt im Katalog vor; keine alten Begriffe;
 # kein Serverstandort. Ausnahmen der Betragsprüfung, mit Grund:
@@ -1059,6 +1132,8 @@ AUSNAHMEN_BETRAG = ("/auftragserfassung/", "/ratgeber/", "/werkzeuge/", "/vorsch
 BETRAG = re.compile(r"CHF\s?(\d{1,3}(?:['’\u2009 ]\d{3})*|\d+)(?:\.(\d{2}))?")
 PREIS_SATZ = re.compile(r"pro Monat|im Monat|par mois|al mese|per month|monatlich|Monatspreis|Monatsabo|einmalig|Einrichtung|ab CHF|kostet|Preis|Bündelrabatt|Jahreszahlung", re.I)
 KATALOG_BETRAEGE = KT.betraege() | BN_hub.entwurf_betraege(ROOT, KT)  # dazu Entwurfspakete (nur lokal, branchen_neu/_pakete_entwurf.json, falls vorhanden)
+# Einrichtung (Lionel 30.12.2026): «Selber einrichten: CHF 0» ist der einzige erlaubte Betrag ausserhalb des Katalogs, nur in diesem Satz
+EINRICHTEN_NULL = re.compile(r"(?:selber|selbst) einrichten:? CHF 0\b|par vous-même\s?: CHF 0\b|da sé: CHF 0\b|by yourself: CHF 0\b", re.I)
 GANZE_SEITE = ("/preise/", "/konfigurator/", "/gemeinden/", "/hilfe/", "/agb/", "/datenschutz/", "/avv/")
 ALT_BEGRIFF = re.compile(r"Mindestlaufzeit|Testlauf|\bkostenlos\w*|\bgratis\b|\bPilot\w*|Einrichtung ab CHF 1['’]500|Einrichtung ab CHF 3['’]500|"
                          r"Einrichtung ab CHF 4['’]500|\binkl\.? ?MWST|inklusive MWST|inkl\.? Mehrwertsteuer|verbindliche[nr]? Preis nach|Preis nach Gespräch|30 Tage Rückerstattung|Laufzeit 12 Monate", re.I)
@@ -1088,7 +1163,7 @@ for url, text in alle:
     body = text[text.find("<body"):]
     teil = body[body.find("<main"):body.find("</main>")] if "<main" in body else body
     # Beispiele mit erfundenen Daten (Abläufe, Geräte, Beispielrechnungen) zählen nicht als Preisangabe
-    teil = re.sub(r'<(figure|article) class="(?:bn-ablauf|bn-fluss|pk-ablauf|geraet|abl-|pf-item)[^"]*".*?</\1>', " ", teil, flags=re.S)
+    teil = re.sub(r'<(figure|article) class="(?:bn-ablauf|bn-fluss|pk-ablauf|geraet|abl-|pf-item|pf-ansicht)[^"]*".*?</\1>', " ", teil, flags=re.S)
     # Startseite «So läuft es ab»: Konfigurator-Beispiel nachrechnen (Positionen aus dem Katalog, Bündelrabatt, Rundung auf 5 Rappen
     # wie assets/preis.js), danach aus der Betragsprüfung nehmen
     for fig in re.findall(r'<figure class="sx-bild sx-bild1">.*?</figure>', teil, flags=re.S):
@@ -1100,16 +1175,21 @@ for url, text in alle:
         if len(pos) < 2 or any(x not in KT.betraege() for x in pos) or tot != soll or rab != sum(pos) - soll:
             fehler.append("%s: Konfigurator-Beispiel rechnet nicht mit dem Katalog (%s)" % (url, rp))
     teil = re.sub(r'<figure class="sx-bild sx-bild1">.*?</figure>', " ", teil, flags=re.S)
+    # Produktansicht der Branchenseiten (Entwurf und Beispielsatz «Beispiel mit erfundenen Daten», Endtext 05b): Beispielbeträge, keine Preise
+    teil = re.sub(r'<div class="pf-band bn-ansicht-band">.*?</section></div>', " ", teil, flags=re.S)
     # Langtext «Hintergrund» der Branchenseiten = Ratgeber-Fakten; FAQ ohne Preisfrage = Gesetzes- und Praxisfakten
     teil = re.sub(r'<section id="hintergrund".*?</section>', " ", teil, flags=re.S)
     # Rechner «Was kostet Sie das heute?»: Stunden × Stundensatz der Leserin ist kein Preis von uns (Paketpreis bleibt geprüft)
     teil = re.sub(r'<strong data-r="heute">[^<]*</strong>', " ", teil)
-    teil = re.sub(r'<div class="(?:bn-frage|qa)">\s*<h3[^>]*>(?:(?!</h3>).)*</h3>.*?</div>',
+    # Handy kürzer (30.12.2026): Fragen der Branchenseiten auch als <details class="bn-frage hz-frage"><summary><h3>…
+    teil = re.sub(r'<(div|details) class="(?:bn-frage|qa)(?: hz-frage)?">\s*(?:<summary>)?<h3[^>]*>(?:(?!</h3>).)*</h3>.*?</\1>',
                   lambda m: m.group(0) if re.search(r"kost|Preis|Abo|co[uû]t|prix|cost|price", m.group(0).split("</h3>")[0], re.I) else " ", teil, flags=re.S)
     roh = sichtbar_und_ld(re.sub(r'<script type="application/ld\+json">.*?</script>', " ", teil, flags=re.S))
     roh += " " + " ".join(html.unescape(x) for x in re.findall(r'<meta name="description" content="([^"]*)"', text))
     for satz in re.split(r"(?<=[.!?;])\s+", roh):
         for m in BETRAG.finditer(satz):
+            if betrag_rappen(m) == 0 and EINRICHTEN_NULL.search(satz):
+                continue
             if (de in GANZE_SEITE or de.startswith("/hilfe/") or PREIS_SATZ.search(satz)) and betrag_rappen(m) not in KATALOG_BETRAEGE:
                 fehler.append("%s: Betrag %s nicht im Katalog («%s»)" % (url, m.group(0), satz.strip()[:120]))
     for ld_ in re.findall(r'<script type="application/ld\+json">(.*?)</script>', text, flags=re.S):
@@ -1142,6 +1222,8 @@ for datei in ["llms.txt"] + ["assets/%s" % d.name for d in sorted((ROOT / "asset
 llms = (ROOT / "llms.txt").read_text(encoding="utf-8")
 for m in BETRAG.finditer(llms[:llms.find("## Hauptseiten")]):
     zeile = llms[llms.rfind("\n", 0, m.start()):m.end()]
+    if betrag_rappen(m) == 0 and EINRICHTEN_NULL.search(llms[max(0, m.start() - 40):m.end()]):
+        continue  # «Selber einrichten: CHF 0» (Lionel 30.12.2026)
     if "Auftragserfassung" not in llms[max(0, m.start() - 400):m.start()] and betrag_rappen(m) not in KATALOG_BETRAEGE:
         fehler.append("llms.txt: Betrag %s nicht im Katalog" % m.group(0))
 if "/konfigurator/" in llms or "/hilfe/" in llms or "/agb/" in llms:
@@ -1170,12 +1252,27 @@ alle_branchen = sorted(re.findall(r'<option value="([a-z0-9-]+)">', kf))
 erwartet = sorted({u.split("/")[2] for u in seiten if re.fullmatch(r"/branchen/[^/]+/", u)})
 if alle_branchen != erwartet:
     fehler.append("/konfigurator/: Branchenliste weicht von den Branchenseiten ab")
-if (ROOT / "assets" / "konfigurator.js").read_bytes() != (Path.home() / "ms/saas/katalog/konfigurator_geruest/konfigurator.js").read_bytes():
-    fehler.append("assets/konfigurator.js: nicht unverändert aus dem Gerüst")
+# konfigurator.js gehört seit 30.12.2026 zus (web): eigener Stand, aber nie eine Übergabe an die App
+_kj = (ROOT / "assets" / "konfigurator.js").read_text(encoding="utf-8")
+if "/start?k=" in _kj.replace("früher <app>/start?k=", ""):
+    fehler.append("assets/konfigurator.js: Übergabe an app/start (Bestellweg) vorhanden")
+# AVV (Lionel 30.12.2026): bis zu seinem Ok kein Bestellweg; Konfigurator endet mit «Gespräch anfragen» (/gespraech/), #weiter verborgen
+ks = (ROOT / "assets" / "konfigurator-schritte.js").read_text(encoding="utf-8")
+if ('<p hidden><a id="weiter"' not in kf or "Schritt 1 von 2" not in kf or 'data-schritt="3"' in kf or '"Gespräch anfragen"' not in ks
+        or 'location.href = "/gespraech/"' not in ks or "&schritt=3" in ks):
+    fehler.append("/konfigurator/: Schritt 2 endet nicht mit «Gespräch anfragen» oder Bestellweg in die App noch offen")
+for url, (text, _) in seiten.items():
+    if url.startswith(("/branchen/", "/agb/")) or url == "/":
+        continue
+    if re.search(r"api/v1/bestell|app\.meyssens\.ch/start", text) or re.search(r">\s*(?:Jetzt bestellen|Bestellen|Prüfen und bestellen|Büro-Paket wählen|Paket aktivieren|Jetzt einrichten)\s*</(?:a|button)>", text):
+        fehler.append("%s: Bestellknopf oder Bestellweg (AVV: nur «Gespräch anfragen»)" % url)
 for url in ["/hilfe/", "/hilfe/konto/", "/hilfe/zahlung/", "/hilfe/kuendigung/", "/hilfe/export/", "/hilfe/postfach/", "/hilfe/pakete/", "/agb/", "/datenschutz/", "/avv/"]:
     t_ = seiten.get(url, ("",))[0]
     if 'name="robots" content="noindex' not in t_ or "<loc>https://meyssens.ch%s</loc>" % url in sitemap:
         fehler.append("%s: fehlt, nicht noindex oder in der Sitemap" % url)
+    if url.startswith("/hilfe/") and ('<a class="pf-k pf-k-haupt" href="/gespraech/">Gespräch anfragen</a>' not in zwischen(t_, '<section id="anfrage"', "</section>")
+                                      if '<section id="anfrage"' in t_ else True):
+        fehler.append("%s: ohne Kasten «Gespräch anfragen» am Schluss (Artikel-Vorlage)" % url)
     # Vor dem Livegang (saas_status.json recht_freigegeben=false): Hinweis «noch nicht in Kraft» (E-84, vorher «Entwurf, nicht in Kraft»)
     if url in ("/agb/", "/datenschutz/", "/avv/") and not json.loads((ROOT / "saas_status.json").read_text(encoding="utf-8"))["recht_freigegeben"] \
             and "noch nicht in Kraft" not in t_:
@@ -1443,15 +1540,75 @@ for _u, _t in _e91:
     if _u.startswith(("/ratgeber/", "/artikel/")):
         continue  # Ratgeber zitieren Gesetz und Gerichte (z. B. «zwei bis drei Werktage»), keine Leistungsaussagen
     # E-156 (Lionel 13.12.2026): Modul «Fristwächter» ist entschieden und steht als «Bald verfügbar» nur im Abschnitt «bald»
-    # der Branchenseiten; dort ist der Name erlaubt, überall sonst gilt E-91 Punkt 5 weiter
-    _ohne_bald = re.sub(r'<section id="bald".*?</section>', " ", _t, flags=re.S)
+    # der Branchenseiten; dort ist der Name erlaubt, überall sonst gilt E-91 Punkt 5 weiter. Seit 31.12.2026 (Lionel, Punkt 6)
+    # ist «Bald verfügbar» kein Abschnitt mit Karten mehr, sondern eine Zeile <p class="bn-bald" id="bald"> in «Ihre Angebote»
+    _ohne_bald = re.sub(r'<section id="bald".*?</section>|<p class="bn-bald" id="bald">.*?</p>', " ", _t, flags=re.S)
     for _m, _was in E91_VERBOTEN:
         _h = re.search(_m, _ohne_bald if _m.startswith("Fristwächter") else _t)
         if _h:
             fehler.append("%s: «%s» (E-91, %s)" % (_u, _h.group(0), _was))
+
+# Gesundheitsberufe entfernt (Lionel 30.12.2026, gesundheit_entfernt.py): alle 37 Adressen sind nur noch Weiterleitungen aufs
+# richtige Ziel in derselben Sprache (meta refresh 0, canonical, noindex, ohne sonstigen Inhalt), fehlen in Sitemap und llms.txt,
+# und kein interner Link zeigt darauf (ausser die Startseiten /, /fr/, /it/, /en/: gehören web, Änderung dort folgt)
+_karte = (ROOT / "sitemap.xml").read_text(encoding="utf-8") + (ROOT / "llms.txt").read_text(encoding="utf-8")
+if len(GE.ENTFERNT) != 37:
+    fehler.append("gesundheit_entfernt.py: %d statt 37 Adressen" % len(GE.ENTFERNT))
+for _u, _z in sorted(GE.ENTFERNT.items()):
+    _t = gesundheit_wl.get(_u)
+    _l = GE.sprache(_u)
+    if _t is None:
+        fehler.append("%s: Weiterleitung fehlt (Gesundheitsberufe entfernt)" % _u)
+        continue
+    if _t != GE.weiterleitung(_u):
+        fehler.append("%s: Weiterleitung nicht wie gesundheit_entfernt.weiterleitung (sonstiger Inhalt?)" % _u)
+    if ('<meta http-equiv="refresh" content="0; url=%s">' % _z not in _t or '<meta name="robots" content="noindex, follow">' not in _t
+            or '<link rel="canonical" href="https://meyssens.ch%s">' % _z.split("#")[0] not in _t):
+        fehler.append("%s: Weiterleitung nicht auf %s (refresh 0, canonical, noindex)" % (_u, _z))
+    if GE.sprache(_z) != _l or '<html lang="%s">' % GE.LANG[_l] not in _t:
+        fehler.append("%s: Ziel %s nicht in derselben Sprache" % (_u, _z))
+    _zp, _, _za = _z.partition("#")
+    _zt = seiten.get(_zp, (None,))[0] if _l == "de" else sprachseiten.get(_zp)
+    if not _zt or (_za and 'id="%s"' % _za not in _zt):
+        fehler.append("%s: Ziel %s gibt es nicht" % (_u, _z))
+    if _u.startswith("/branchen/") and _z != "/branchen/" or _u.startswith("/produkte/") and _z != "/automatisierung/" \
+            or _u.startswith("/ratgeber/") and _z != "/ratgeber/" or _l != "de" and _z != "/%s/#branchen" % _l:
+        fehler.append("%s: falsches Ziel %s" % (_u, _z))
+    if "https://meyssens.ch%s<" % _u in _karte or "https://meyssens.ch%s)" % _u in _karte:
+        fehler.append("%s: entfernt, steht aber in sitemap.xml oder llms.txt" % _u)
+for _url, _text in sorted(list((u, t) for u, (t, _) in seiten.items()) + list(sprachseiten.items()) + [("/404.html", (ROOT / "404.html").read_text(encoding="utf-8"))]):
+    if _url in ("/", "/fr/", "/it/", "/en/"):
+        continue
+    for _h in sorted(set(re.findall(r'(?:href|action|src)="(?:https://meyssens\.ch)?(/[^"#?]*)', _text))):
+        if GE.entfernt(_h):
+            fehler.append("%s: interner Link auf entfernte Gesundheitsseite %s" % (_url, _h))
+for _datei in ["llms.txt"] + ["assets/%s" % d.name for d in sorted((ROOT / "assets").glob("*.js")) if d.name != "start-sprachen.js"]:
+    _t = (ROOT / _datei).read_text(encoding="utf-8")
+    for _u in GE.ENTFERNT:
+        if re.search(r"(?<![a-z0-9/-])%s" % re.escape(_u), _t):
+            fehler.append("%s: Verweis auf entfernte Gesundheitsseite %s" % (_datei, _u))
+for _s in GE.BRANCHEN:
+    if (ROOT / "assets" / ("branche-%s-sprachen.js" % _s)).exists():
+        fehler.append("assets/branche-%s-sprachen.js: Sprachdatei einer entfernten Branche liegt noch auf der Website" % _s)
+print("Gesundheitsberufe entfernt: %d Weiterleitungen geprüft" % len(gesundheit_wl))
 
 print("\n%d Seiten, %d interne Links geprüft" % (len(seiten), geprueft))
 if fehler:
     print("\nFEHLER:\n" + "\n".join(fehler))
     sys.exit(1)
 print("Alles in Ordnung.")
+
+# zus 30.12.2026: Seiten im Pferd-Stil (Klassen pf-*) müssen assets/seiten-pferd.css laden (gemeinsamer Kopf kommt von der Startseite)
+_ohne_pf = []
+for _d in sorted(ROOT.rglob("index.html")):
+    _r = _d.relative_to(ROOT).as_posix()
+    if _r.startswith(("archiv/", ".git/", "vorschau-")) or _r in ("index.html", "fr/index.html", "it/index.html", "en/index.html"):
+        continue
+    _t = _d.read_text(encoding="utf-8")
+    if 'http-equiv="refresh"' in _t:
+        continue
+    if re.search(r'class="[^"]*\bpf-', _t) and "/assets/seiten-pferd.css" not in _t:
+        _ohne_pf.append("/" + _r[:-len("index.html")])
+if _ohne_pf:
+    print("FEHLER: %d Seiten mit pf-Klassen ohne seiten-pferd.css, z. B. %s" % (len(_ohne_pf), ", ".join(_ohne_pf[:5])))
+    raise SystemExit(1)

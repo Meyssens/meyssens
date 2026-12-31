@@ -1,0 +1,138 @@
+/* Seitenstile a2 (Gespräch, Pakete/Bausteine, Konfigurator) im Pferd-Stil (zus/Lionel 30.12.2026).
+   Ergänzt assets/seiten-pferd.css (gemeinsam, nur zus ändert). Weiss, Inter, #0054d1 nur Hauptaktion,
+   keine Verläufe, kein Glow, kein Glas, keine Schatten. */
+
+/* ---------- /gespraech/ ---------- */
+.gs-kopf{padding-bottom:clamp(1rem,2vw,1.5rem)}
+.gs-kopf .brotkrumen ol{justify-content:flex-start}
+.gs-kopf nav.brotkrumen{margin:0 0 1rem}
+.gs-drei{padding-top:0}
+.gs-raster{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(2rem,5vw,4.5rem);align-items:start}
+.gs-text h2{font:800 clamp(2rem,4.4vw,3.4rem)/1.02 var(--pf-display);letter-spacing:-.04em;color:var(--pf-ink);margin:0 0 .6em}
+.gs-adresse{font:500 1.1rem/1.55 var(--pf-schrift);color:var(--pf-ink);margin:0;padding-top:14px;border-top:1.5px solid var(--pf-ink);max-width:32ch;overflow-wrap:anywhere}
+.gs-adresse a{color:var(--pf-ink);font-weight:600}
+.gs-drei .pf-drei p:not(.pf-frage){font-size:1.05rem;line-height:1.55;color:var(--pf-text)}
+.gs-formular{max-width:none}
+.gs-formular .anfrage{background:#fff;border:1px solid var(--pf-linie);border-radius:20px;padding:clamp(20px,3vw,36px)}
+.gs-formular h3.anfrage-titel{font:800 clamp(1.5rem,2.4vw,2rem)/1.1 var(--pf-display);letter-spacing:-.03em;color:var(--pf-ink)}
+.gs-formular .anfrage-hinweis{color:var(--pf-leise)}
+.gs-formular .fgrp{margin-bottom:14px}
+.gs-formular :is(.finput,.ftextarea){width:100%;min-height:48px}
+.gs-formular .ftextarea{min-height:120px}
+.gs-formular .anfrage-einw label{font-size:14.5px;line-height:1.5;color:var(--pf-text)}
+.gs-formular .anfrage-einw a{color:var(--pf-ink)}
+.gs-formular .anfrage-einw input{width:22px;height:22px}
+.gs-formular .anfrage-senden{width:100%;justify-content:center}
+.gs-unter-knopf{margin:10px 0 0;font-size:14px;line-height:1.5;color:var(--pf-leise)}
+.gs-unter-knopf a{color:var(--pf-ink)}
+@media (max-width:860px){.gs-raster{grid-template-columns:minmax(0,1fr)}}
+
+/* ---------- Paketseiten (/mahnwesen/, /offerten-nachfassen/, /wartung-service/, /anfragen/, /unterlagen-einfordern/) ----------
+   C1 30.12.2026, Aufbau wie /unternehmen/ und /preise/: Kopf, Entwurf (.pf-ansicht), So läuft es ab, Preis (Tabelle), Fragen, Gespräch.
+   Alle Regeln unter body.pk-seite (Ausnahme .pk-kopf/.pk-textlink: auch /automatisierung/ und /konfigurator/). */
+.pk-kopf{padding-bottom:clamp(1.5rem,3vw,2.5rem)}
+.pk-kopf .brotkrumen ol{justify-content:flex-start}
+.pk-kopf nav.brotkrumen{margin:0 0 18px}
+.pk-kopf .pf-lead{max-width:62ch}
+.pk-textlink{margin:16px 0 0}
+.pk-textlink a{color:var(--pf-ink);font-weight:600;text-decoration:underline;text-underline-offset:3px;display:inline-block;padding:12px 0}
+:is(body.pk-seite,body.au-seite) :is(h1,h2,h3){-webkit-hyphens:manual;hyphens:manual;overflow-wrap:normal;word-break:normal}
+body.pk-seite .pf-abschnitt{padding-top:clamp(2.5rem,5vw,4.5rem);padding-bottom:clamp(2.5rem,5vw,4.5rem)}
+body.pk-seite .pf-abschnitt > h2{max-width:none}
+body.pk-seite .pk-notiz{margin:16px 0 0;max-width:70ch;color:var(--pf-text)}
+
+/* Entwurf */
+body.pk-seite .pk-ansicht .pf-ansicht{max-width:760px}
+body.pk-seite .pk-ansicht .pf-bild-text{max-width:760px}
+body.pk-seite .pk-mail-kopf{margin:0 0 12px;font-size:14px;line-height:1.6;color:var(--pf-text);overflow-wrap:anywhere}
+body.pk-seite .pk-mail-kopf span{display:inline-block;min-width:4.6em;color:var(--pf-leise)}
+body.pk-seite .pk-ansicht .pf-entwurf p{margin:0 0 .8em;overflow-wrap:anywhere}
+body.pk-seite .pk-ansicht .pf-entwurf p:last-child{margin-bottom:0}
+body.pk-seite .pk-entwurf-knoepfe{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 0}
+body.pk-seite .pk-entwurf-knoepfe .pf-k-klein{cursor:default}
+
+/* So läuft es ab: nummerierte Schritte mit Linie */
+body.pk-seite .pk-schritte{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,2.4vw,32px);border-top:1.5px solid var(--pf-ink);padding-top:22px}
+body.pk-seite .pk-schritte li{display:flex;flex-direction:column;gap:12px;min-width:0}
+body.pk-seite .pk-nr{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:99px;border:1.5px solid var(--pf-ink);font:700 15px/1 var(--pf-display);color:var(--pf-ink);background:#fff;flex:none}
+body.pk-seite .pk-schritte h3{font:700 1.2rem/1.2 var(--pf-display);margin:0 0 6px}
+body.pk-seite .pk-schritte p{margin:0}
+@media (max-width:900px){body.pk-seite .pk-schritte{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Preis: Grösse | Menge | Preis im Monat */
+body.pk-seite .pk-tabelle-wrap{max-width:760px}
+body.pk-seite .pk-tabelle{border-top:1.5px solid var(--pf-ink)}
+body.pk-seite .pk-tabelle thead th{font:600 13px/1.3 var(--pf-schrift);letter-spacing:.06em;text-transform:uppercase;color:var(--pf-leise);padding:12px 16px 10px 0}
+body.pk-seite .pk-tabelle thead th:last-child{text-align:right;padding-right:0}
+body.pk-seite .pk-tabelle tbody :is(th,td){padding:14px 16px 14px 0}
+body.pk-seite .pk-tabelle tbody th{font:700 1.1rem/1.25 var(--pf-display);color:var(--pf-ink);width:4.5em}
+body.pk-seite .pk-tabelle tbody td:last-child{padding-right:0;white-space:nowrap}
+body.pk-seite .pk-tabelle b{font:700 1.1rem/1.25 var(--pf-display);color:var(--pf-ink)}
+body.pk-seite .start-marke{margin:12px 0 0;font-size:15px;line-height:1.5;color:var(--pf-text);max-width:70ch}
+body.pk-seite .start-marke strong{display:inline;padding:0;margin:0;background:none;border-radius:0;color:var(--pf-ink);font-weight:600}
+body.pk-seite .pk-preis-abschnitt .pf-knoepfe{margin-top:clamp(1.5rem,3vw,2rem)}
+
+/* Fragen: schlichte Liste mit Linien (wie /preise/) */
+body.pk-seite .pk-fragen{border-top:1.5px solid var(--pf-ink);max-width:860px}
+body.pk-seite .pk-fragen .qa{padding:16px 0;border-bottom:1px solid var(--pf-linie);background:none;border-radius:0;box-shadow:none}
+body.pk-seite .pk-fragen h3{font:700 1.15rem/1.25 var(--pf-display);margin:0 0 6px}
+body.pk-seite .pk-fragen p{margin:0;max-width:70ch;font-size:1rem;line-height:1.55;color:var(--pf-text)}
+
+/* Gespräch anfragen (Paketseiten und /automatisierung/) */
+:is(body.pk-seite,body.au-seite) .pk-gespraech{padding-top:clamp(2.5rem,5vw,4.5rem);padding-bottom:clamp(2.5rem,5vw,4.5rem)}
+:is(body.pk-seite,body.au-seite) .pk-gespraech .pf-sub{margin-bottom:0}
+:is(body.pk-seite,body.au-seite) .pk-gespraech .pf-knoepfe{margin-top:clamp(1.25rem,2.5vw,1.75rem)}
+
+@media (max-width:760px){
+  body.pk-seite .pf-abschnitt{padding-top:2.25rem;padding-bottom:2.25rem}
+  body.pk-seite .pk-schritte{grid-template-columns:1fr;gap:16px}
+  body.pk-seite .pk-schritte li{flex-direction:row;align-items:flex-start;gap:14px}
+  body.pk-seite .pk-tabelle thead th:nth-child(2),body.pk-seite .pk-tabelle tbody td:nth-child(2){font-size:14.5px}
+  body.pk-seite .pk-tabelle tbody :is(th,td){padding:12px 10px 12px 0}
+  body.pk-seite .pk-tabelle tbody th{width:2.5em}
+  body.pk-seite .pk-mail-kopf span{min-width:4em}
+}
+
+/* ---------- /automatisierung/ (Pakete und Bausteine) ---------- */
+.au-bausteine{padding-top:0}
+.au-raster{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:0 clamp(20px,3vw,40px);border-top:1.5px solid var(--pf-ink)}
+.au-baustein{padding:22px 0 18px;border-bottom:1px solid var(--pf-linie);min-width:0}
+.au-baustein h3{font:700 clamp(1.25rem,1.8vw,1.5rem)/1.2 var(--pf-display);letter-spacing:-.02em;margin:0 0 8px}
+.au-baustein h3 a{color:var(--pf-ink);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1.5px;display:inline-block;padding:4px 0}
+.au-baustein p{margin:0;line-height:1.55;color:var(--pf-text)}
+.au-gleich{margin:clamp(1.5rem,3vw,2.5rem) 0 0;max-width:70ch;font-size:1.05rem;line-height:1.55}
+.au-gleich strong{color:var(--pf-ink)}
+
+/* ---------- /konfigurator/ (nur Gestaltung; Markup und Skripte unverändert) ---------- */
+.kf-kopf{padding-bottom:clamp(.5rem,1.5vw,1rem)}
+body.stil #konfigurieren{background:#fff}
+body.stil .konf{--blue-hell:#f2f4f7;--blue-dunkel:var(--pf-ink)}
+body.stil .konf .konf-hinweis{background:var(--pf-flaeche);color:var(--pf-text);border:1px solid var(--pf-linie)}
+body.stil .konf :is(.bestell-inhalt>.schritt,.total,.ka-wer-karte,.ka-dok-innen,.ka-branche .bn-fluss,.wahlkarte){box-shadow:none}
+body.stil .konf .bestell-inhalt>.schritt,body.stil .konf .total{border:1px solid var(--pf-linie);border-radius:20px}
+body.stil .konf :is(.schritt-titel,.total h2,h3){font-family:var(--pf-display);color:var(--pf-ink);letter-spacing:-.02em}
+body.stil .konf .schritt-titel{font-weight:800;font-size:clamp(1.5rem,2.6vw,2.1rem)}
+body.stil .konf input[type=radio],body.stil .konf input[type=checkbox]{accent-color:var(--pf-ink)}
+body.stil .konf .ka-wer-karte{border:1.5px solid var(--pf-linie);transform:none}
+body.stil .konf .ka-wer-karte:hover,body.stil .konf .ka-chip:hover{border-color:var(--pf-ink);box-shadow:none}
+body.stil .konf .ka-wer-ic,body.stil .konf .ka-dok-ic{background:var(--pf-flaeche);color:var(--pf-ink)}
+body.stil .konf .ka-wer-pfeil,body.stil .konf .ka-chip svg{color:var(--pf-ink)}
+body.stil .konf .ka-chip{border-radius:99px;min-height:48px}
+body.stil .konf .ka-chip.ist-aktiv{background:var(--pf-ink);border-color:var(--pf-ink);color:#fff}
+body.stil .konf .ka-chip.ist-aktiv svg{color:#fff}
+body.stil .konf .karte{border-radius:16px}
+body.stil .konf .karte.gewaehlt{border-color:var(--pf-ink);box-shadow:0 0 0 1px var(--pf-ink)}
+body.stil .konf .wahlkarte:has(input:checked){border-color:var(--pf-ink);background:#fff;box-shadow:0 0 0 1px var(--pf-ink)}
+body.stil .konf .ka-stufen-liste li.aktiv{background:#fff;border-color:var(--pf-ink)}
+body.stil .konf :is(.ka-pfad-knopf,.ka-aendern,.ka-textlink,.schritte-knopf){color:var(--pf-ink)}
+body.stil .konf .ka-pf .pf-nr{color:var(--pf-ink)}
+body.stil .konf :is(.ka-pf-knopf,.paket-vorschlag .btn-s){border-color:var(--pf-ink);color:var(--pf-ink)}
+body.stil .konf .ka-balken i{background:var(--pf-ink)}
+body.stil .konf .ka-summe{background:var(--pf-flaeche)}
+body.stil .konf .ka-summe-zahl{font-family:var(--pf-display);font-weight:800;color:var(--pf-ink);font-variant-numeric:tabular-nums}
+body.stil .konf .schritte li.fertig::before,body.stil .konf .schritte li.aktiv::before{background:var(--pf-ink)}
+body.stil .konf .schritte li.aktiv .schritte-nr,body.stil .konf .schritte li.fertig .schritte-nr{background:var(--pf-ink);color:#fff}
+body.stil .konf .knopfleiste .btn-s{color:var(--pf-ink);border-color:var(--pf-ink)}
+body.stil .konf .knopfleiste .btn-s:hover{background:#f2f4f7}
+body.stil .konf :focus-visible{outline-color:var(--pf-blau)}
+@media (prefers-reduced-motion:reduce){body.stil .konf *{transition:none!important}}

@@ -126,7 +126,7 @@
     },
     "text": {
      "de": "Dienstag eingegangen, Mahnlauf gestoppt",
-     "fr": "Reçu mardi, procédure de rappel arrêtée",
+     "fr": "Reçu mardi, procédure de sommation arrêtée",
      "it": "Ricevuto martedì, solleciti fermati",
      "en": "Received Tuesday, reminders stopped"
     }
@@ -196,7 +196,7 @@
    "schritte": [
     {
      "de": "QR-Rechnung zum Auftrag, aus Ihrer Software oder neu erstellt",
-     "fr": "Facture QR pour la commande, tirée de votre logiciel ou créée",
+     "fr": "Facture QR pour la commande, tirée de votre logiciel ou nouvellement créée",
      "it": "Fattura QR per l'ordine, dal suo software o creata da zero",
      "en": "QR-bill for the job, from your software or newly created"
     },
@@ -214,9 +214,9 @@
     },
     {
      "de": "Zahlung aus dem E-Banking zugeordnet, Mahnlauf gestoppt",
-     "fr": "Paiement de l'e-banking rattaché, rappels arrêtés",
+     "fr": "Paiement de l'e-banking rattaché, sommations arrêtées",
      "it": "Pagamento dall'e-banking abbinato, solleciti fermati",
-     "en": "Payment from e-banking matched, dunning stopped"
+     "en": "Payment from e-banking matched, reminders stopped"
     }
    ],
    "beispiel": {
@@ -285,15 +285,15 @@
      "en": "Lost hours per site, from time records or reports"
     },
     {
-     "de": "Meldung bis zum 5. vorbereitet, Rapport je Arbeitsort vorausgefüllt",
-     "fr": "Annonce préparée pour le 5, rapport prérempli par lieu de travail",
-     "it": "Notifica preparata entro il 5, rapporto precompilato per luogo di lavoro",
-     "en": "Notice prepared by the 5th, report pre-filled per work site"
+     "de": "Meldung vorbereitet, Rapport je Arbeitsort vorausgefüllt",
+     "fr": "Annonce préparée, rapport prérempli par lieu de travail",
+     "it": "Notifica preparata, rapporto precompilato per luogo di lavoro",
+     "en": "Notice prepared, report pre-filled per work site"
     },
     {
      "de": "Sie entscheiden, welche Tage wetterbedingt sind; das Team unterschreibt",
      "fr": "Vous décidez quels jours sont dus à la météo ; l'équipe signe",
-     "it": "Lei decide quali giorni sono dovuti al tempo; il team firma",
+     "it": "Lei decide quali giorni sono dovuti al maltempo; il team firma",
      "en": "You decide which days were weather-related; the team signs"
     },
     {
@@ -304,10 +304,10 @@
     }
    ],
    "beispiel": {
-    "de": "Baustelle Beispielhof, November: 2 Tage Ausfall, Meldung fällig am 5.12., Abrechnung bis Ende Februar.",
-    "fr": "Chantier Beispielhof, novembre : 2 jours perdus, annonce due le 5.12, décompte d'ici fin février.",
-    "it": "Cantiere Beispielhof, novembre: 2 giorni persi, notifica entro il 5.12, conteggio entro fine febbraio.",
-    "en": "Beispielhof site, November: 2 days lost, notice due on 5 Dec, claim by the end of February."
+    "de": "Baustelle Beispielhof, November: 2 Tage Ausfall, Abrechnung bis Ende Februar.",
+    "fr": "Chantier Beispielhof, novembre : 2 jours perdus, décompte d'ici fin février.",
+    "it": "Cantiere Beispielhof, novembre: 2 giorni persi, conteggio entro fine febbraio.",
+    "en": "Beispielhof site, November: 2 days lost, claim by the end of February."
    },
    "nach_mass": true
   }
@@ -344,13 +344,13 @@
   {
    "titel": {
     "de": "Mahnstufen",
-    "fr": "Niveaux de relance",
+    "fr": "Niveaux de sommation",
     "it": "Livelli di sollecito",
     "en": "Dunning stages"
    },
    "text": {
     "de": "Mahnungen nach Ihren Fristen, auch die letzte Mahnung (in Vorbereitung), Verzugszins auf Wunsch.",
-    "fr": "Rappels selon vos délais, y compris le dernier rappel (en préparation), intérêts moratoires sur demande.",
+    "fr": "Sommations selon vos délais, y compris la dernière sommation (en préparation), intérêts moratoires sur demande.",
     "it": "Solleciti secondo i suoi termini, anche l'ultimo sollecito (in preparazione), interessi di mora su richiesta.",
     "en": "Reminders on your deadlines, including the final reminder (in preparation), late-payment interest on request."
    }
@@ -364,7 +364,7 @@
    },
    "text": {
     "de": "Zahlungen aus dem E-Banking werden zugeordnet, Bezahltes fällt aus dem Mahnlauf.",
-    "fr": "Les paiements de l'e-banking sont attribués, ce qui est payé sort des relances.",
+    "fr": "Les paiements de l'e-banking sont attribués, ce qui est payé sort de la procédure de sommation.",
     "it": "I pagamenti dall'e-banking vengono abbinati, ciò che è pagato esce dai solleciti.",
     "en": "Payments from e-banking are matched; paid invoices leave the reminder run."
    }
@@ -389,10 +389,10 @@
   "en": "See the package in detail (in German)"
  },
  "kurzantwort": {
-  "de_quelle": "Eine Schreinerei oder ein Holzbaubetrieb kann mit Meyssens die Holzdeklaration automatisieren: Aus den Einkäufen entsteht ein Beiblatt mit Holzart und Herkunft, und Offerten werden vor dem Versand geprüft. Herkunftsangaben bestätigen und Offerten versenden Sie selbst, Zimmereien können zudem die Schlechtwetterentschädigung vorbereiten lassen. Wer Holzprodukte an Privatkunden verkauft, muss Holzart und Herkunft schriftlich angeben.",
-  "fr": "Avec Meyssens, une menuiserie ou une entreprise de construction bois peut automatiser la déclaration du bois : à partir des achats est établie une annexe indiquant l'essence et la provenance, et les offres sont vérifiées avant l'envoi. Vous confirmez vous-même les indications de provenance et envoyez vous-même les offres ; les charpenteries peuvent en outre faire préparer l'indemnité en cas d'intempéries. Quiconque vend des produits en bois à des particuliers doit indiquer par écrit l'essence et la provenance.",
-  "it": "Con Meyssens una falegnameria o un'impresa di costruzioni in legno può automatizzare la dichiarazione del legno: dagli acquisti nasce un allegato con specie legnosa e provenienza, e le offerte vengono verificate prima dell'invio. Le indicazioni di provenienza le conferma Lei e le offerte le invia Lei; le carpenterie possono inoltre far preparare l'indennità per intemperie. Chi vende prodotti in legno a privati deve indicare per iscritto specie legnosa e provenienza.",
-  "en": "With Meyssens, a joinery or timber construction firm can automate the timber declaration: a supplement listing wood species and origin is produced from your purchases, and quotes are checked before they are sent. You confirm the origin details and send the quotes yourself; carpentry firms can also have the bad-weather compensation prepared. Anyone selling wood products to private customers must state the wood species and origin in writing."
+  "de_quelle": "Eine Schreinerei oder ein Holzbaubetrieb kann mit Meyssens die Holzdeklaration als Ablauf nach Mass (Preis nach Aufwand) automatisieren: Aus den Einkäufen entsteht ein Beiblatt mit Holzart und Herkunft, und Offerten werden vor dem Versand geprüft. Herkunftsangaben bestätigen und Offerten versenden Sie selbst, Zimmereien können zudem die Schlechtwetterentschädigung vorbereiten lassen. Wer Holzprodukte an Privatkunden verkauft, muss Holzart und Herkunft schriftlich angeben.",
+  "fr": "Avec Meyssens, une menuiserie ou une entreprise de construction bois peut automatiser la déclaration du bois par un processus sur mesure (prix selon le travail effectif) : à partir des achats est établie une annexe indiquant l'essence et la provenance, et les offres sont vérifiées avant l'envoi. Vous confirmez vous-même les indications de provenance et envoyez vous-même les offres ; les charpenteries peuvent en outre faire préparer l'indemnité en cas d'intempéries. Quiconque vend des produits en bois à des particuliers doit indiquer par écrit l'essence et la provenance.",
+  "it": "Con Meyssens una falegnameria o un'impresa di costruzioni in legno può automatizzare la dichiarazione del legno con un processo su misura (prezzo secondo l'impegno): dagli acquisti nasce un allegato con specie legnosa e provenienza, e le offerte vengono verificate prima dell'invio. Le indicazioni di provenienza le conferma Lei e le offerte le invia Lei; le carpenterie possono inoltre far preparare l'indennità per intemperie. Chi vende prodotti in legno a privati deve indicare per iscritto specie legnosa e provenienza.",
+  "en": "With Meyssens, a joinery or timber construction firm can automate the timber declaration as a custom process (priced by effort): a supplement listing wood species and origin is produced from your purchases, and quotes are checked before they are sent. You confirm the origin details and send the quotes yourself; carpentry firms can also have the bad-weather compensation prepared. Anyone selling wood products to private customers must state the wood species and origin in writing."
  },
  "preis_text": {
   "de_quelle": "Passendes Paket «Mahnwesen», persönliches Nachfassen statt nur Automatik: Jede Erinnerung und Mahnung liegt als Entwurf vor, Sie passen sie bei Bedarf an und geben sie frei; bezahlte Rechnungen fallen von selbst aus dem Mahnlauf. Ab %(monat)s pro Monat, monatlich kündbar.",
@@ -412,7 +412,7 @@
    "frage": {
     "fr": "Dois-je faire la déclaration dans chaque offre ?",
     "it": "Devo fare la dichiarazione in ogni offerta?",
-    "en": "Do I have to declare in every quote?"
+    "en": "Do I have to include the declaration in every quote?"
    },
    "antwort": {
     "fr": "L'obligation s'applique à la vente aux consommatrices et consommateurs. Vous définissez avec nous quelles offres sont concernées ; les prescriptions du Bureau fédéral de la consommation font foi.",

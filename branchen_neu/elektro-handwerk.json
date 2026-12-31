@@ -84,7 +84,7 @@
     },
     "text": {
      "de": "Rechnung 2026-118, Beispiel AG, CHF 324.30: 10 Tage offen",
-     "fr": "Facture 2026-118, Exemple SA, CHF 324.30 : 10 jours ouverte",
+     "fr": "Facture 2026-118, Exemple SA, CHF 324.30 : ouverte depuis 10 jours",
      "it": "Fattura 2026-118, Esempio SA, CHF 324.30: aperta da 10 giorni",
      "en": "Invoice 2026-118, Example Ltd, CHF 324.30: 10 days open"
     }
@@ -126,7 +126,7 @@
     },
     "text": {
      "de": "Montag: abgeglichen, Mahnlauf gestoppt",
-     "fr": "Lundi : rapproché, relances arrêtées",
+     "fr": "Lundi : rapproché, sommations arrêtées",
      "it": "Lunedì: abbinato, solleciti fermati",
      "en": "Monday: matched, reminders stopped"
     }
@@ -189,7 +189,7 @@
    "paket": true,
    "titel": {
     "de": "Offene Rechnung: Erinnerung, Mahnung, Abgleich",
-    "fr": "Facture ouverte : rappel, relance, rapprochement",
+    "fr": "Facture ouverte : rappel, sommation, rapprochement",
     "it": "Fattura aperta: promemoria, sollecito, abbinamento",
     "en": "Open invoice: reminder, dunning, matching"
    },
@@ -214,14 +214,14 @@
     },
     {
      "de": "Zahlung aus dem E-Banking zugeordnet, Mahnlauf gestoppt",
-     "fr": "Paiement de l'e-banking rapproché, relances arrêtées",
+     "fr": "Paiement de l'e-banking rapproché, sommations arrêtées",
      "it": "Pagamento dall'e-banking abbinato, solleciti fermati",
      "en": "Payment from e-banking matched, reminders stopped"
     }
    ],
    "beispiel": {
     "de": "Rechnung 2026-131 an die Muster GmbH, CHF 1 280.00: nach 30 Tagen offen, Erinnerung freigegeben, Zahlung am Freitag abgeglichen.",
-    "fr": "Facture 2026-131 à Muster Sàrl, CHF 1 280.00 : ouverte après 30 jours, rappel validé, paiement rapproché vendredi.",
+    "fr": "Facture 2026-131 à Muster Sàrl, CHF 1 280.00 : encore ouverte après 30 jours, rappel validé, paiement rapproché vendredi.",
     "it": "Fattura 2026-131 alla Muster Sagl, CHF 1 280.00: aperta dopo 30 giorni, promemoria approvato, pagamento abbinato venerdì.",
     "en": "Invoice 2026-131 to Muster GmbH, CHF 1,280.00: open after 30 days, reminder approved, payment matched on Friday."
    }
@@ -265,7 +265,7 @@
     "de": "Objekt Beispielweg 7: Rechnung CHF 18 400 offen, letzte Arbeit am 02.09.",
     "fr": "Objet Beispielweg 7 : facture de CHF 18 400 ouverte, dernier travail le 02.09.",
     "it": "Oggetto Beispielweg 7: fattura di CHF 18 400 aperta, ultimo lavoro il 02.09.",
-    "en": "Site Beispielweg 7: invoice of CHF 18,400 open, last work on 2 Sept."
+    "en": "Site Beispielweg 7: invoice of CHF 18,400 open, last work on 2 Sep."
    },
    "nach_mass": true,
    "ersetzt_durch": "fristwaechter"
@@ -345,13 +345,13 @@
   {
    "titel": {
     "de": "Mahnstufen",
-    "fr": "Niveaux de relance",
+    "fr": "Niveaux de sommation",
     "it": "Livelli di sollecito",
     "en": "Dunning stages"
    },
    "text": {
     "de": "Mahnungen nach Ihren Fristen, auch die letzte Mahnung (in Vorbereitung), Verzugszins auf Wunsch.",
-    "fr": "Rappels selon vos délais, y compris le dernier rappel (en préparation), intérêts moratoires sur demande.",
+    "fr": "Sommations selon vos délais, y compris la dernière sommation (en préparation), intérêts moratoires sur demande.",
     "it": "Solleciti secondo i suoi termini, anche l'ultimo sollecito (in preparazione), interessi di mora su richiesta.",
     "en": "Reminders on your deadlines, including the final reminder (in preparation), late-payment interest on request."
    }
@@ -365,7 +365,7 @@
    },
    "text": {
     "de": "Zahlungen aus dem E-Banking werden zugeordnet, Bezahltes fällt aus dem Mahnlauf.",
-    "fr": "Les paiements de l'e-banking sont attribués, ce qui est payé sort des relances.",
+    "fr": "Les paiements de l'e-banking sont attribués, ce qui est payé sort de la procédure de sommation.",
     "it": "I pagamenti dall'e-banking vengono abbinati, ciò che è pagato esce dai solleciti.",
     "en": "Payments from e-banking are matched; paid invoices leave the reminder run."
    }
@@ -390,14 +390,14 @@
   "en": "See the package in detail (in German)"
  },
  "kurzantwort": {
-  "de_quelle": "Ein Elektrobetrieb kann mit Meyssens öffentliche Ausschreibungen auf simap.ch im Blick behalten, Anfragen mit Antwortentwürfen aus eigenen Vorlagen schneller beantworten und Büroarbeit automatisieren: eine Fälligkeitsliste für Kontrollen und Wartungen, Materiallisten aus Offerte oder Auftrag und den Zeitabgleich zwischen Rapporten und Arbeitszeit. Alles entsteht als Entwurf, Preise, Bestellungen und Versand gibt der Betrieb selbst frei.",
-  "fr": "Avec Meyssens, une entreprise d'électricité peut suivre les appels d'offres publics sur simap.ch, répondre plus vite aux demandes grâce à des brouillons issus de ses propres modèles, et automatiser le travail de bureau : une liste des échéances pour les contrôles et les maintenances, des listes de matériel à partir de l'offre ou de la commande et le rapprochement entre les rapports et le temps de travail. Tout est créé sous forme de brouillon ; l'entreprise valide elle-même les prix, les commandes et l'envoi.",
-  "it": "Con Meyssens un'impresa elettrica può tenere d'occhio i bandi pubblici su simap.ch, rispondere più rapidamente alle richieste con bozze dai propri modelli e automatizzare il lavoro d'ufficio: un elenco delle scadenze per controlli e manutenzioni, distinte materiali da offerta o ordine e il confronto tra rapporti e orario di lavoro. Tutto nasce come bozza; prezzi, ordinazioni e invio li approva l'impresa stessa.",
-  "en": "With Meyssens, an electrical business can keep an eye on public tenders on simap.ch, answer enquiries faster with drafts from its own templates, and automate office work: a due list for inspections and maintenance, material lists from quotes or orders, and a check of reports against working hours. Everything is created as a draft; the business approves prices, orders and sending itself."
+  "de_quelle": "Ein Elektrobetrieb kann mit Meyssens öffentliche Ausschreibungen auf simap.ch im Blick behalten, Anfragen mit Antwortentwürfen aus eigenen Vorlagen schneller beantworten und Büroarbeit als Abläufe nach Mass (Preis nach Aufwand) automatisieren: eine Fälligkeitsliste für Kontrollen und Wartungen, Materiallisten aus Offerte oder Auftrag und den Zeitabgleich zwischen Rapporten und Arbeitszeit. Alles entsteht als Entwurf, Preise, Bestellungen und Versand gibt der Betrieb selbst frei.",
+  "fr": "Avec Meyssens, une entreprise d'électricité peut suivre les appels d'offres publics sur simap.ch, répondre plus vite aux demandes grâce à des brouillons issus de ses propres modèles, et automatiser le travail de bureau avec des déroulements sur mesure (prix selon l’effort) : une liste des échéances pour les contrôles et les maintenances, des listes de matériel à partir de l'offre ou de la commande et le rapprochement entre les rapports et le temps de travail. Tout est créé sous forme de brouillon ; l'entreprise valide elle-même les prix, les commandes et l'envoi.",
+  "it": "Con Meyssens un'impresa elettrica può tenere d'occhio i bandi pubblici su simap.ch, rispondere più rapidamente alle richieste con bozze dai propri modelli e automatizzare il lavoro d'ufficio con flussi su misura (prezzo secondo l’impegno): un elenco delle scadenze per controlli e manutenzioni, distinte materiali da offerta o ordine e il confronto tra rapporti e orario di lavoro. Tutto nasce come bozza; prezzi, ordinazioni e invio li approva l'impresa stessa.",
+  "en": "With Meyssens, an electrical business can keep an eye on public tenders on simap.ch, answer enquiries faster with drafts from its own templates, and automate office work with custom workflows (priced by effort): a due list for inspections and maintenance, material lists from quotes or orders, and a check of reports against working hours. Everything is created as a draft; the business approves prices, orders and sending itself."
  },
  "preis_text": {
   "de_quelle": "Passendes Paket «Mahnwesen», persönliches Nachfassen statt nur Automatik: Jede Erinnerung und Mahnung liegt als Entwurf vor, Sie passen sie bei Bedarf an und geben sie frei; bezahlte Rechnungen fallen von selbst aus dem Mahnlauf. Ab %(monat)s pro Monat, monatlich kündbar.",
-  "fr": "Forfait adapté « Gestion des rappels », un suivi personnel plutôt que de l'automatisme seul : chaque rappel et chaque relance est disponible sous forme de brouillon, vous l'adaptez au besoin et le validez ; les factures payées sortent d'elles-mêmes des relances. Dès %(monat)s par mois, résiliable chaque mois.",
+  "fr": "Forfait adapté « Gestion des rappels », un suivi personnel plutôt que de l'automatisme seul : chaque rappel et chaque sommation est disponible sous forme de brouillon, vous l'adaptez au besoin et le validez ; les factures payées sortent d'elles-mêmes des relances. Dès %(monat)s par mois, résiliable chaque mois.",
   "it": "Pacchetto adatto «Gestione dei solleciti», un seguito personale invece della sola automazione: ogni promemoria e sollecito è disponibile come bozza, Lei lo adatta se necessario e lo approva; le fatture pagate escono da sole dai solleciti. Da %(monat)s al mese, disdicibile ogni mese.",
   "en": "Suitable package “Payment reminders”, personal follow-up rather than automation alone: every reminder and dunning letter is available as a draft, you adjust it if needed and approve it; paid invoices drop out of the reminder run on their own. From %(monat)s per month, cancellable monthly."
  },
@@ -417,7 +417,7 @@
    },
    "antwort": {
     "fr": "Sur simap.ch, la plateforme d'achats de la Confédération, des cantons et des communes. Pour les procédures ouvertes et sélectives, l'appel d'offres, l'adjudication et l'interruption doivent y être publiés (art. 48 al. 1 AIMP). Le Radar des appels d'offres doit réunir les résultats pertinents selon des mots-clés et la région ; nous clarifions avant le démarrage si simap.ch peut être interrogé de manière automatisée.",
-    "it": "Su simap.ch, la piattaforma degli acquisti di Confederazione, Cantoni e Comuni. Per le procedure libere e selettive, bando, aggiudicazione e interruzione devono essere pubblicati lì (art. 48 cpv. 1 CIAP). Il Radar degli appalti deve raccogliere i risultati pertinenti secondo parole chiave e regione; prima dell'avvio chiariamo se simap.ch può essere interrogato in modo automatizzato.",
+    "it": "Su simap.ch, la piattaforma degli acquisti di Confederazione, Cantoni e Comuni. Per le procedure libere e selettive, bando, aggiudicazione e interruzione devono essere pubblicati lì (art. 48 cpv. 1 CIAP). Il Radar dei bandi deve raccogliere i risultati pertinenti secondo parole chiave e regione; prima dell'avvio chiariamo se simap.ch può essere interrogato in modo automatizzato.",
     "en": "On simap.ch, the procurement platform of the Confederation, cantons and municipalities. For open and selective procedures, the tender, the award and any cancellation must be published there (Art. 48 para. 1 IPPA). The tender radar is meant to collect matching results by keyword and region; before starting we clarify whether simap.ch may be queried automatically."
    }
   },
@@ -455,7 +455,7 @@
     "en": "What does automation cost for an electrical business?"
    },
    "antwort": {
-    "fr": "Pour ce secteur, le forfait « Gestion des rappels » convient. Prix et durée : voir « Vos offres » plus haut. Un suivi personnel plutôt que de l'automatisme seul : chaque rappel et chaque relance est disponible sous forme de brouillon, vous l'adaptez au besoin et le validez. Tous les prix mensuels figurent sur la page Prix.",
+    "fr": "Pour ce secteur, le forfait « Gestion des rappels » convient. Prix et durée : voir « Vos offres » plus haut. Un suivi personnel plutôt que de l'automatisme seul : chaque rappel et chaque sommation est disponible sous forme de brouillon, vous l'adaptez au besoin et le validez. Tous les prix mensuels figurent sur la page Prix.",
     "it": "Per questo settore è adatto il pacchetto «Gestione dei solleciti». Prezzo e durata: vedi «Le sue offerte» più in alto. Un seguito personale invece della sola automazione: ogni promemoria e sollecito è disponibile come bozza, Lei lo adatta se necessario e lo approva. Tutti i prezzi mensili si trovano nella pagina Prezzi.",
     "en": "For this industry the “Payment reminders” package fits. Price and term: see “Your options” above. Personal follow-up rather than automation alone: every reminder and dunning letter is available as a draft, you adjust it if needed and approve it. All monthly prices are on the Prices page."
    }
@@ -498,7 +498,7 @@
   },
   "ausschreibungs-radar": {
    "fr": "Radar des appels d'offres",
-   "it": "Radar degli appalti",
+   "it": "Radar dei bandi",
    "en": "Tender radar"
   }
  },

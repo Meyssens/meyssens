@@ -1,0 +1,331 @@
+/* Info-Seiten im Pferd-Stil (a4, 30.12.2026): /hilfe/ (mit Unterseiten), /ueber-uns/, /ratgeber/ (Übersicht und Artikel), /gemeinden/.
+   Wird nach stil.css geladen und gilt nur unter body.seite-info. Baut auf assets/seiten-pferd.css auf (Variablen --pf-*),
+   ändert dort nichts. Ruhig: weiss, schwarze Titel, Linien statt Schatten, keine Bewegung, Blau nur Hauptaktion. */
+
+/* Kopf .pf-kopf: Brotkrumen links, Lead als Fliesstext */
+body.seite-info .pf-kopf nav.brotkrumen{margin:0 0 1.25rem}
+body.seite-info .pf-kopf .brotkrumen ol{justify-content:flex-start}
+body.seite-info .pf-kopf .brotkrumen a{color:var(--pf-leise)}
+body.seite-info .pf-sub-gross{font-size:clamp(1.1rem,1.7vw,1.35rem);line-height:1.5;max-width:60ch;margin-top:clamp(18px,3vw,28px)}
+body.seite-info .pf-kopf .kurzantwort{max-width:60ch;margin:24px 0 0;text-align:left}
+body.seite-info .pf-drei-abschnitt{padding-top:0}
+
+/* Abschnitte: gleiche Breite wie .pf-abschnitt, links ausgerichtet */
+body.stil.seite-info main > section:not(.pf-abschnitt){padding-left:max(var(--pf-rand),calc((100% - var(--pf-breite)) / 2 + 20px));padding-right:max(var(--pf-rand),calc((100% - var(--pf-breite)) / 2 + 20px));padding-top:clamp(3rem,6vw,5rem);padding-bottom:clamp(3rem,6vw,5rem)}
+body.stil.seite-info main > section:not(.flaeche):not(.pf-abschnitt) + section:not(.flaeche){border-top:1px solid var(--pf-linie)}
+body.stil.seite-info main h2{font-size:clamp(1.8rem,3.6vw,2.8rem);line-height:1.05;letter-spacing:-.04em;max-width:22ch}
+body.stil.seite-info .artikel-text h2{font-size:clamp(1.5rem,2.6vw,2rem);max-width:none}
+body.stil.seite-info .s-label{display:block;font:600 13px/1.3 var(--pf-schrift);letter-spacing:.06em;text-transform:uppercase;color:var(--pf-leise)}
+body.stil.seite-info .s-label::before{display:none}
+body.stil.seite-info .kopf-mitte{text-align:left;margin-left:0;max-width:none}
+body.stil.seite-info .kopf-mitte .s-lead{margin:0}
+
+/* Fliesstext: Inter, dunkel; Textlinks schwarz unterstrichen (Blau bleibt der Hauptaktion) */
+body.stil.seite-info .artikel-text > *{max-width:40em}
+body.stil.seite-info .artikel-text :is(p,li){font-family:var(--pf-schrift);color:var(--pf-text);font-size:1.05rem;line-height:1.7}
+body.stil.seite-info .artikel-text strong{color:var(--pf-ink);font-weight:600}
+body.stil.seite-info main :is(.artikel-text,.pf-drei,.s-lead) a:not(.btn-p):not(.btn-s):not(.pf-k):not(.pf-k-haupt){color:var(--pf-ink);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+body.stil.seite-info .note{background:var(--pf-flaeche);border:1px solid var(--pf-linie);color:var(--pf-text)}
+body.stil.seite-info .support-zusage li::marker{color:var(--pf-ink)}
+
+/* Karten (Themen, Ratgeber): Linie statt Schatten, keine Bewegung */
+body.stil.seite-info .feat-grid{gap:12px}
+body.stil.seite-info .feat{background:#fff;border:1px solid var(--pf-linie);border-radius:18px;box-shadow:none;transform:none;transition:border-color .2s}
+body.stil.seite-info .feat:hover,body.stil.seite-info .flaeche .feat:hover{background:#fff;border-color:var(--pf-ink);box-shadow:none;transform:none}
+body.stil.seite-info .feat h3{font:700 clamp(1.1rem,1.5vw,1.3rem)/1.2 var(--pf-display);letter-spacing:-.02em;color:var(--pf-ink)}
+body.stil.seite-info .feat p{font-family:var(--pf-schrift);color:var(--pf-text);font-size:.98rem;line-height:1.55}
+body.stil.seite-info .way-go{color:var(--pf-ink);font:600 15px/1.2 var(--pf-schrift)}
+body.stil.seite-info a.tile:hover .way-go svg{transform:none}
+body.stil.seite-info .status-chip{background:var(--pf-flaeche);border:1px solid var(--pf-linie);color:var(--pf-leise);border-radius:99px;padding:5px 9px}
+
+/* Keine Einblend-Bewegung: Inhalt sofort sichtbar */
+html.js body.seite-info .r{opacity:1;transform:none;transition:none}
+
+@media (max-width:760px){
+  body.stil.seite-info main > section:not(.pf-abschnitt){padding-left:var(--pf-rand);padding-right:var(--pf-rand)}
+  body.seite-info .pf-kopf h1{overflow-wrap:anywhere;hyphens:auto;-webkit-hyphens:auto}
+}
+
+/* ---------- Ratgeber-Artikel (vorlage_artikel.html, body.lang.seite-info) ---------- */
+body.seite-info.lang .pf-kopf h1{font-size:clamp(2.2rem,5vw,4rem);line-height:1.02;max-width:18em;hyphens:auto;-webkit-hyphens:auto}
+body.stil.seite-info .pf-kopf .artikel-meta{margin:16px 0 0;max-width:60ch;color:var(--pf-leise);font-size:14px}
+/* Kurz gesagt: Linie oben wie .pf-drei, keine blaue Fläche */
+body.stil.seite-info .pf-kopf .kurzantwort{max-width:46em;margin:clamp(20px,3vw,32px) 0 0;padding:18px 0 4px;border:0;border-top:1.5px solid var(--pf-ink);border-radius:0;background:none}
+body.stil.seite-info .kurzantwort .ka-titel{font:600 13px/1.3 var(--pf-schrift);letter-spacing:.06em;text-transform:uppercase;color:var(--pf-leise)}
+body.stil.seite-info .kurzantwort .ka-text{font:700 clamp(1.1rem,1.6vw,1.35rem)/1.3 var(--pf-display);letter-spacing:-.015em;color:var(--pf-ink)}
+body.stil.seite-info .kurzantwort .ka-preis{color:var(--pf-text);font-size:15px}
+body.stil.seite-info .kurzantwort .ka-preis a{color:var(--pf-ink);text-decoration:underline;text-underline-offset:3px}
+/* Lesebereich bündig mit dem Kopf */
+body.stil.seite-info .lese-raster{max-width:none;margin:0}
+body.stil.seite-info #quellen .artikel-text{margin:0}
+body.stil.seite-info .toc-titel{color:var(--pf-leise)}
+body.stil.seite-info .toc a{color:var(--pf-text)}
+body.stil.seite-info .toc a:hover,body.stil.seite-info .toc a.aktiv{color:var(--pf-ink);border-left-color:var(--pf-ink)}
+body.stil.seite-info .qa h3{font-family:var(--pf-display);font-weight:700;letter-spacing:-.02em;color:var(--pf-ink)}
+body.stil.seite-info .qa p{font-family:var(--pf-schrift);color:var(--pf-text)}
+body.stil.seite-info .qa-list{max-width:46em}
+body.stil.seite-info .quellen a{color:var(--pf-ink);text-underline-offset:3px}
+/* Angebot: hell statt dunkel, Karten mit Linie, ohne Schatten, Verlauf und Bewegung */
+body.stil.seite-info .angebot-raster{max-width:none;margin-left:0;margin-right:0}
+body.stil.seite-info .angebot-karte{border:1px solid var(--pf-linie);border-radius:18px;box-shadow:none;transform:none;transition:border-color .2s}
+body.stil.seite-info .angebot-karte:hover{border-color:var(--pf-ink);box-shadow:none;transform:none}
+body.stil.seite-info .angebot-vorschau::after{display:none}
+body.stil.seite-info .angebot-karte:hover .angebot-vorschau-flaeche{transform:none}
+body.stil.seite-info .angebot-inhalt h3{font-family:var(--pf-display);font-weight:700;letter-spacing:-.02em}
+body.stil.seite-info .angebot-inhalt h3 a{color:var(--pf-ink);text-decoration:none}
+body.stil.seite-info .angebot-karte .mehr{color:var(--pf-ink);font-weight:600}
+/* Anfrage: Karte mit Linie statt Schatten */
+body.stil.seite-info .ccard{border:1px solid var(--pf-linie);border-radius:20px;box-shadow:none}
+body.stil.seite-info .back-link{color:var(--pf-leise)}
+body.stil.seite-info .back-link:hover{color:var(--pf-ink)}
+@media (max-width:760px){
+  body.seite-info.lang .pf-kopf h1{font-size:clamp(1.85rem,8vw,2.6rem)}
+}
+
+/* ---------- /ueber-uns/ (Endtext 07, C3 30.12.2026): vier ruhige Abschnitte mit Linie, Knöpfe im letzten ---------- */
+body.stil.seite-info .ue-abschnitt{padding-top:clamp(2.25rem,4.5vw,3.75rem);padding-bottom:clamp(2.25rem,4.5vw,3.75rem)}
+body.stil.seite-info .ue-abschnitt + .ue-abschnitt{border-top:1px solid var(--pf-linie)}
+body.stil.seite-info .ue-abschnitt > h2{margin-bottom:.45em}
+body.stil.seite-info .ue-abschnitt .artikel-text p{margin:0}
+
+/* ---------- /gemeinden/ (body.stil.gemeinden, eigener Kopf mit Sprachwahl; Texte, Formular, Demo und Übersetzungen unverändert) ---------- */
+/* Kopf der Seite bleibt (Sprachwahl): Navigation wie bisher sichtbar, trotz der gemeinsamen Kopfregeln */
+body.stil.gemeinden #nav .nav-items{display:none}
+body.stil.gemeinden #nav .nav-items a.active{color:var(--pf-ink)}
+@media (min-width:1101px){body.stil.gemeinden #nav .nav-items{display:flex}body.stil.gemeinden #nav .hamburger{display:none}}
+@media (max-width:1100px){body.stil.gemeinden #nav .hamburger{display:flex}}
+body.stil.gemeinden .lang-btn.active{background:var(--pf-ink);color:#fff}
+
+/* Abschnitte: Breite und Ausrichtung wie .pf-abschnitt, links statt zentriert */
+body.stil.gemeinden main > section{padding-left:max(var(--pf-rand),calc((100% - var(--pf-breite)) / 2 + 20px));padding-right:max(var(--pf-rand),calc((100% - var(--pf-breite)) / 2 + 20px))}
+body.stil.gemeinden main > section:not(.flaeche):not(.hero):not(.kurz-oben) + section:not(.flaeche){border-top:1px solid var(--pf-linie)}
+body.stil.gemeinden .kopf-mitte{text-align:left;margin-left:0;max-width:none}
+body.stil.gemeinden .kopf-mitte .s-lead,body.stil.gemeinden .s-lead{margin-left:0;text-align:left;color:var(--pf-text);max-width:60ch}
+body.stil.gemeinden .s-label,body.stil.gemeinden .kopf-mitte .s-label{display:block;justify-content:flex-start;font:600 13px/1.3 var(--pf-schrift);letter-spacing:.06em;text-transform:uppercase;color:var(--pf-leise)}
+body.stil.gemeinden .s-label::before{display:none}
+body.stil.gemeinden main h2{font-size:clamp(2rem,4.4vw,3.4rem);line-height:1.02;letter-spacing:-.04em;max-width:22ch}
+body.stil.gemeinden main :is(h3,.feat h3){font-family:var(--pf-display);font-weight:700;letter-spacing:-.02em;color:var(--pf-ink)}
+html.js body.stil.gemeinden .r{opacity:1;transform:none;transition:none}
+
+/* Hero: links ausgerichtet wie die Startseite; Ortszeile statt blauem Chip */
+body.stil.gemeinden .hero{text-align:left}
+body.stil.gemeinden .hero-l{max-width:var(--pf-breite);margin:0 auto}
+body.stil.gemeinden .hero h1{font-size:clamp(2.6rem,7.4vw,6rem);line-height:.95;letter-spacing:-.05em;max-width:none;margin-left:-.04em}
+body.stil.gemeinden .hero .lead{margin:clamp(18px,3vw,28px) 0 0;max-width:46ch;color:var(--pf-text);font-size:clamp(1.1rem,1.7vw,1.35rem);line-height:1.5}
+body.stil.gemeinden .hero .btns{justify-content:flex-start;flex-direction:row;flex-wrap:wrap;align-items:center;gap:10px;margin:24px 0 0}
+body.stil.gemeinden .hero .chip{background:none;border:0;padding:0;margin:0 0 14px;font:500 15px/1.4 var(--pf-schrift);letter-spacing:0;color:var(--pf-leise)}
+body.stil.gemeinden .chip-dot{display:none}
+body.stil.gemeinden .hero .buehne-wrap{max-width:var(--pf-breite);margin:0 auto;background:none}
+body.stil.gemeinden .hero-r{max-width:var(--pf-breite);margin:clamp(2rem,4vw,3rem) auto 0}
+/* Kennzahlen-Karten: Linie statt Fläche/Blau, ohne Balken und Bewegung */
+body.stil.gemeinden .hcard,body.stil.gemeinden .hcard.blue{background:#fff;border:1px solid var(--pf-linie);border-radius:18px;color:var(--pf-text);box-shadow:none;transform:none}
+body.stil.gemeinden .hcard:hover{box-shadow:none;transform:none}
+body.stil.gemeinden .hcard .hcard-label,body.stil.gemeinden .hcard.blue .hcard-label{color:var(--pf-leise)}
+body.stil.gemeinden .hcard .hcard-val,body.stil.gemeinden .hcard.blue .hcard-val{color:var(--pf-ink);font-family:var(--pf-display)}
+body.stil.gemeinden .hcard .hcard-sub,body.stil.gemeinden .hcard.blue .hcard-sub{color:var(--pf-text)}
+body.stil.gemeinden .hcard-bar{display:none}
+body.stil.gemeinden .hero-cards [style*="color:var(--blue)"]{color:var(--pf-ink)!important;font-family:var(--pf-display)!important}
+
+/* Kurz gesagt: Linie oben, zwei Spalten, keine blaue Fläche */
+body.stil.gemeinden .kurz-oben{padding-top:0;padding-bottom:clamp(2rem,4vw,3rem)}
+body.stil.gemeinden .kurz-oben .kurzantwort{max-width:none;margin:0;padding:20px 0 0;border:0;border-top:1.5px solid var(--pf-ink);border-radius:0;background:none;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 32px}
+body.stil.gemeinden .kurz-oben .ka-titel{grid-column:1 / -1;font:600 13px/1.3 var(--pf-schrift);letter-spacing:.06em;text-transform:uppercase;color:var(--pf-leise)}
+body.stil.gemeinden .kurz-oben .ka-text{font:700 clamp(1.1rem,1.6vw,1.35rem)/1.3 var(--pf-display);letter-spacing:-.015em;color:var(--pf-ink)}
+body.stil.gemeinden .kurz-oben .ka-preis{color:var(--pf-text);font-size:15px;line-height:1.6}
+body.stil.gemeinden .kurz-oben .ka-stand{grid-column:2;color:var(--pf-leise)}
+@media (max-width:760px){body.stil.gemeinden .kurz-oben .kurzantwort{grid-template-columns:1fr}body.stil.gemeinden .kurz-oben .ka-stand{grid-column:1}}
+
+/* Karten und Symbole: Linie, schwarz statt blau, keine Bewegung */
+body.stil.gemeinden .feat{background:#fff;border:1px solid var(--pf-linie);border-radius:18px;box-shadow:none;transform:none}
+body.stil.gemeinden .feat:hover,body.stil.gemeinden .flaeche .feat:hover{background:#fff;box-shadow:none;transform:none}
+body.stil.gemeinden .feat p{color:var(--pf-text)}
+body.stil.gemeinden .feat-icon-box,body.stil.gemeinden .feat:hover .feat-icon-box,body.stil.gemeinden .cicon{background:var(--pf-flaeche);border:1px solid var(--pf-linie);color:var(--pf-ink);transform:none}
+body.stil.gemeinden :is(.step-tag,.tech-pill){background:var(--pf-flaeche);border:1px solid var(--pf-linie);color:var(--pf-leise);border-radius:99px}
+body.stil.gemeinden .schritt-nr{color:var(--pf-leise)}
+
+/* Ablauf: ruhig untereinander statt Scroll-Bühne */
+@media (min-width:901px){
+  body.stil.gemeinden .scrolly.an{display:block}
+  body.stil.gemeinden .scrolly.an .schritt{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:clamp(2rem,5vw,5rem);align-items:center;padding:clamp(1.5rem,3vw,2.5rem) 0;border-top:1px solid var(--pf-linie)}
+  body.stil.gemeinden .scrolly.an .schritt-text{position:static;opacity:1;transform:none;pointer-events:auto}
+  body.stil.gemeinden .scrolly.an .schritt-bild,body.stil.gemeinden .scrolly.an .schritt:last-child .schritt-bild{min-height:0;padding-top:0;opacity:1;filter:none;transform:none;grid-row:auto}
+}
+
+/* Preis: helle Fläche statt Nacht, Karte mit Linie */
+body.stil.gemeinden #pilot{background:var(--pf-flaeche);color:var(--pf-text)}
+body.stil.gemeinden #pilot h2{color:var(--pf-ink)}
+body.stil.gemeinden #pilot .s-label{color:var(--pf-leise)}
+body.stil.gemeinden #pilot .s-lead,body.stil.gemeinden #pilot .pilot-danach{color:var(--pf-text)}
+body.stil.gemeinden .pilot-karte{border:2px solid var(--pf-ink);border-radius:20px;box-shadow:none}
+body.stil.gemeinden .gp-titel{font-family:var(--pf-display);font-weight:700}
+
+/* Technologie, Fragen, Über uns, Kontakt: links, schwarz statt blau */
+body.stil.gemeinden #referenzen .r{text-align:left!important}
+body.stil.gemeinden #referenzen .r p{margin-left:0!important;color:var(--pf-text)!important}
+body.stil.gemeinden #waermeplanung .r[style*="text-align:center"]{text-align:left!important}
+body.stil.gemeinden #faq .s-lead{text-align:left!important;margin-left:0!important}
+body.stil.gemeinden .faq-list{max-width:none;margin-left:0}
+body.stil.gemeinden .faq-icon svg{stroke:var(--pf-ink)}
+body.stil.gemeinden .faq-q{font-family:var(--pf-schrift);font-weight:600;color:var(--pf-ink)}
+body.stil.gemeinden #ueber-uns [style*="background:var(--blue)"]{background:var(--pf-ink)!important}
+body.stil.gemeinden main [style*="color:var(--blue)"]{color:var(--pf-ink)!important}
+body.stil.gemeinden #ueber-uns svg[stroke="var(--blue)"]{stroke:var(--pf-ink)}
+body.stil.gemeinden .acard{border:1px solid var(--pf-linie);border-radius:20px;box-shadow:none}
+body.stil.gemeinden .acard-top{background:var(--pf-flaeche);border-bottom:1px solid var(--pf-linie)}
+body.stil.gemeinden .astat-label{color:var(--pf-leise)}
+body.stil.gemeinden .astat-val{color:var(--pf-ink);font-family:var(--pf-display)}
+body.stil.gemeinden .astat-sub{color:var(--pf-text)}
+body.stil.gemeinden .ccard{border:1px solid var(--pf-linie);border-radius:20px;box-shadow:none}
+@media (max-width:760px){
+  body.stil.gemeinden main > section{padding-left:var(--pf-rand);padding-right:var(--pf-rand)}
+  body.stil.gemeinden .hero h1{font-size:clamp(2.2rem,10vw,2.8rem);overflow-wrap:anywhere}
+  body.stil.gemeinden .hero .btns .btn-p{width:100%;justify-content:center}
+}
+
+/* ========== Gemeinsame Artikel-Vorlage Hilfe und Ratgeber (C4, 30.12.2026, Vorgabe Lionel) ==========
+   body.rg-artikel: Hilfe-Unterseiten und Ratgeber-Artikel; body.rg-uebersicht: /hilfe/ und /ratgeber/.
+   Kopf (h1, kurzer Satz, Zeile darunter), eine Lesespalte (rund 68 Zeichen), Inhaltsverzeichnis schlicht links (Computer)
+   bzw. als Liste über dem Text (Handy), Quellen schwarz unterstrichen, Schlusskasten «Gespräch anfragen» mit einem
+   Hauptknopf. Weiss, Linien statt Flächen und Schatten, Blau nur der Hauptknopf. Markup: seite_info.py (artikel, hilfe,
+   ratgeber, schluss), saas_seiten._hilfe_inhalt, vorlage_artikel.html. */
+body.rg-artikel,body.rg-uebersicht{--rg-spalte:36em;--rg-breit:46rem;--rg-toc:200px;--rg-luecke:4rem;--rg-versatz:0px}
+@media (min-width:1100px){body.rg-artikel:has(nav.toc){--rg-versatz:calc(var(--rg-toc) + var(--rg-luecke))}}  /* ohne Inhaltsverzeichnis (Hilfe): Spalte bündig mit dem Titel */
+
+/* Kopf: h1, Satz, Zeile (Autor/Prüfdatum bzw. Hinweis «noch nicht in Betrieb») */
+html body.stil.rg-artikel .pf-kopf h1,html body.stil.rg-uebersicht .pf-kopf h1{font-size:clamp(2.2rem,1rem + 3.6vw,3.8rem);line-height:1.02;max-width:20em}
+html body.stil.rg-artikel .pf-kopf .pf-sub-gross,html body.stil.rg-uebersicht .pf-kopf .pf-sub-gross{max-width:var(--rg-spalte);font-size:clamp(1.1rem,1rem + .4vw,1.3rem);line-height:1.5}
+html body.stil.rg-artikel .pf-kopf .artikel-meta,html body.stil.rg-uebersicht .pf-kopf .artikel-meta{max-width:var(--rg-spalte);margin:14px 0 0;font:500 14.5px/1.5 var(--pf-schrift);color:var(--pf-leise)}
+
+/* Abschnitte: weiss, ohne Wechsel von Flächen; ab 1100 px bündig mit der Lesespalte rechts des Inhaltsverzeichnisses */
+html body.stil:is(.rg-artikel,.rg-uebersicht) main > section.flaeche{background:#fff}
+html body.stil.seite-info:is(.rg-artikel,.rg-uebersicht) main > section + section:not(#rg-nie){border-top:0}  /* schlägt die Linie über volle Breite (oben); Linie steht in der Spalte */
+html body.stil.rg-artikel main > section:not(#inhalt){padding-left:calc(var(--pf-links) + var(--rg-versatz));padding-top:0;padding-bottom:clamp(2.5rem,5vw,4rem)}
+html body.stil.rg-artikel main > section#inhalt{padding-top:clamp(1rem,2vw,1.5rem);padding-bottom:clamp(2.5rem,5vw,4rem)}
+html body.stil.rg-artikel main > section:not(#inhalt):not(#anfrage) > :first-child{border-top:1px solid var(--pf-linie);padding-top:clamp(2rem,4vw,3rem)}
+html body.stil.rg-artikel main > section:not(#inhalt) > *{max-width:var(--rg-breit);margin-left:0;margin-right:0}
+html body.stil.rg-artikel main > section:not(#inhalt) h2,html body.stil.rg-uebersicht main > section h2{font-size:clamp(1.6rem,1.1rem + 1.6vw,2.3rem);line-height:1.08;letter-spacing:-.035em;max-width:22ch;margin:0 0 .7em}
+
+/* Lesespalte */
+body.stil.rg-artikel .lese-raster{max-width:none;margin:0}
+body.stil.rg-artikel #inhalt .artikel-text{margin:0}
+body.stil.rg-artikel .artikel-text > *{max-width:var(--rg-spalte)}
+body.stil.rg-artikel .artikel-text :is(p,li){font-size:1.05rem;line-height:1.7}
+body.stil.rg-artikel .artikel-text h2{font-size:clamp(1.45rem,1.1rem + 1.1vw,1.9rem);line-height:1.15;letter-spacing:-.03em;margin:3.25rem 0 .9rem;max-width:var(--rg-spalte)}
+body.stil.rg-artikel .artikel-text > h2:first-child,body.stil.rg-artikel .artikel-text > .note:first-child + h2{margin-top:1.5rem}
+body.stil.rg-artikel .artikel-text h3{font:700 1.15rem/1.3 var(--pf-display);letter-spacing:-.015em;color:var(--pf-ink);margin:2rem 0 .6rem}
+body.stil.rg-artikel .artikel-text :is(ul,ol):not(.checkliste){padding-left:1.25rem}
+body.stil.rg-artikel .artikel-text li{margin-bottom:.45rem}
+body.stil.rg-artikel .artikel-text li::marker{color:var(--pf-ink)}
+@media (min-width:1100px){
+  body.stil.rg-artikel .lese-raster:has(> nav.toc){display:grid;grid-template-columns:var(--rg-toc) minmax(0,1fr);column-gap:var(--rg-luecke);align-items:start}
+  body.stil.rg-artikel .lese-raster:not(:has(> nav.toc)){display:block}
+}
+
+/* Inhaltsverzeichnis: schlicht, schwarz, ohne Fläche */
+body.stil.rg-artikel nav.toc{background:none;border-radius:0;padding:16px 0 0;margin:0 0 2.5rem;border-top:1.5px solid var(--pf-ink);max-width:var(--rg-spalte)}
+body.stil.rg-artikel .toc-titel{font:600 13px/1.3 var(--pf-schrift);letter-spacing:.06em;text-transform:uppercase;color:var(--pf-leise);margin:0 0 6px}
+body.stil.rg-artikel .toc a{color:var(--pf-text);font:500 15px/1.4 var(--pf-schrift);padding:.4rem 0;border-left:0}
+body.stil.rg-artikel .toc a:hover,body.stil.rg-artikel .toc a.aktiv{color:var(--pf-ink);text-decoration:underline;text-underline-offset:3px}
+@media (min-width:1100px){
+  body.stil.rg-artikel nav.toc{position:sticky;top:100px;margin:0;padding-top:14px}
+  body.stil.rg-artikel .toc a{padding:.32rem 0;font-size:14px}
+  body.stil.rg-artikel .toc a.aktiv{border-left:0}
+  body.stil.rg-artikel .toc-mehr{border-top:1px solid var(--pf-linie)}
+  body.stil.rg-artikel .toc-mehr a{font-size:13.5px;color:var(--pf-leise)}
+}
+
+/* Textlinks und Quellen (Fedlex usw.): schwarz unterstrichen, Blau bleibt dem Hauptknopf */
+html body.stil:is(.rg-artikel,.rg-uebersicht) main :is(.artikel-text,.qa,.quellen,.note,.artikel-ehrlich,.angebot-inhalt p) a:not(.btn-p):not(.btn-s):not(.pf-k){color:var(--pf-ink);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+html body.stil:is(.rg-artikel,.rg-uebersicht) main :is(.artikel-text,.qa,.quellen) a:not(.btn-p):not(.btn-s):not(.pf-k):hover{text-decoration-thickness:2px}
+body.stil.rg-artikel .quellen{padding-left:1.25rem;margin-top:1.25rem}
+body.stil.rg-artikel .quellen li{font-size:15px;line-height:1.55;margin-bottom:.6rem;color:var(--pf-text)}
+
+/* Bausteine im Text: Hinweis, Checkliste, Vorlage, Tabelle neutral (vorher blaue Ränder und Nummern) */
+body.stil.rg-artikel .artikel-text .note{background:var(--pf-flaeche);border:0;border-radius:14px;color:var(--pf-text);font-size:15px;line-height:1.6;padding:16px 18px}
+body.stil.rg-artikel .artikel-text .checkliste{border:1px solid var(--pf-linie);border-radius:14px;background:#fff;padding:1.25rem 1.4rem}
+body.stil.rg-artikel .artikel-text .checkliste li::before{background:var(--pf-flaeche);color:var(--pf-ink);border:1px solid var(--pf-linie);font-family:var(--pf-schrift)}
+body.stil.rg-artikel .artikel-text .vorlage{border-left:2px solid var(--pf-ink);background:var(--pf-flaeche);border-radius:0 12px 12px 0}
+body.stil.rg-artikel .artikel-text .vorlage p{font-size:15px}
+body.stil.rg-artikel .vorlage-download{border:1px solid var(--pf-linie);border-radius:14px;max-width:var(--rg-spalte)}
+body.stil.rg-artikel .vorlage-download img{box-shadow:none;border:1px solid var(--pf-linie)}
+body.stil.rg-artikel .zeitstrahl-liste .zeit{color:var(--pf-leise)}
+body.stil.rg-artikel .artikel-text table{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums}
+body.stil.rg-artikel .artikel-text :is(th,td){padding:10px 12px 10px 0;border-bottom:1px solid var(--pf-linie);text-align:left;vertical-align:top}
+body.stil.rg-artikel .artikel-text th{font-weight:600;color:var(--pf-ink);border-bottom-color:var(--pf-ink)}
+
+/* Häufige Fragen: Linien, ruhig */
+body.stil.rg-artikel .qa-list{max-width:var(--rg-spalte)}
+body.stil.rg-artikel .qa{padding:1.1rem 0}
+body.stil.rg-artikel .qa h3{font:700 1.1rem/1.3 var(--pf-display);letter-spacing:-.015em;color:var(--pf-ink);margin:0 0 .4rem}
+body.stil.rg-artikel .qa p{font:500 1rem/1.65 var(--pf-schrift);color:var(--pf-text)}
+
+/* Listen statt Karten: Weiterlesen, Das könnte Sie auch interessieren, Übersichten /ratgeber/ und /hilfe/ */
+html body.stil:is(.rg-artikel,.rg-uebersicht) main .feat-grid{display:grid;grid-template-columns:1fr;gap:0;border-top:1.5px solid var(--pf-ink)}
+html body.stil.rg-uebersicht main .feat-grid{max-width:var(--pf-breite)}
+@media (min-width:900px){html body.stil.rg-uebersicht main .feat-grid{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(2rem,4vw,4rem)}}
+html body.stil:is(.rg-artikel,.rg-uebersicht) main .feat{display:block;background:none;border:0;border-bottom:1px solid var(--pf-linie);border-radius:0;padding:16px 0;box-shadow:none;transform:none}
+html body.stil:is(.rg-artikel,.rg-uebersicht) main .feat:hover{background:none;border-color:var(--pf-linie)}
+html body.stil:is(.rg-artikel,.rg-uebersicht) main .feat:hover h3{text-decoration:underline;text-underline-offset:3px}
+html body.stil:is(.rg-artikel,.rg-uebersicht) main .feat h3{font:700 1.1rem/1.3 var(--pf-display);letter-spacing:-.015em;margin:0 0 4px;color:var(--pf-ink)}
+html body.stil:is(.rg-artikel,.rg-uebersicht) main .feat p{font:500 15px/1.5 var(--pf-schrift);color:var(--pf-leise);margin:0;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden}
+html body.stil:is(.rg-artikel,.rg-uebersicht) main .feat .way-go{display:none}
+html body.stil:is(.rg-artikel,.rg-uebersicht) main .feat .status-chip{display:block;background:none;border:0;padding:0;margin:0 0 4px;font:600 12px/1.3 var(--pf-schrift);letter-spacing:.06em;text-transform:uppercase;color:var(--pf-leise)}
+html body.stil.rg-uebersicht #alle .feat .status-chip{display:none}  /* überall «Ratgeber»: auf der Übersicht ohne Aussage */
+
+/* Angebot: Karten flach in der Spalte */
+body.stil.rg-artikel .angebot-raster{max-width:var(--rg-breit);margin:1.25rem 0 0}
+body.stil.rg-artikel .artikel-ehrlich{max-width:var(--rg-spalte);color:var(--pf-text);font-size:1rem;line-height:1.6;margin:0}
+
+/* Schlusskasten «Gespräch anfragen» (seite_info.schluss): genau ein Hauptknopf */
+html body.stil:is(.rg-artikel,.rg-uebersicht) main > section.rg-schluss{padding-top:0;padding-bottom:clamp(3rem,6vw,5rem);border-top:0}
+html body.stil.rg-uebersicht main > section.rg-schluss{padding-left:var(--pf-links);padding-right:var(--pf-links)}
+body.stil .rg-kasten{max-width:var(--rg-breit);background:var(--pf-flaeche);border-radius:20px;padding:clamp(24px,4vw,40px)}
+html body.stil main .rg-kasten h2{margin:0 0 .35em}
+body.stil .rg-kasten .pf-sub{margin:0;max-width:var(--rg-spalte)}
+body.stil .rg-kasten .pf-knoepfe{margin-top:20px}
+
+/* Übersichten: Abschnitte bündig, Support als Text */
+html body.stil.rg-uebersicht main > section:not(.rg-schluss){padding-top:clamp(2rem,4vw,3rem);padding-bottom:clamp(2rem,4vw,3rem)}
+html body.stil.rg-uebersicht #support .artikel-text > *{max-width:var(--rg-spalte)}
+
+@media (max-width:760px){
+  html body.stil:is(.rg-artikel,.rg-uebersicht) .pf-kopf h1{font-size:clamp(1.45rem,7.2vw,2.4rem);line-height:1.05}
+  html body.stil.rg-artikel main > section:not(#inhalt){padding-bottom:40px}
+  html body.stil.rg-artikel main > section#inhalt{padding-top:8px;padding-bottom:40px}
+  html body.stil.rg-artikel main > section:not(#inhalt):not(#anfrage) > :first-child{padding-top:32px}
+  body.stil.rg-artikel .artikel-text h2{margin-top:2.5rem}
+  body.stil.rg-artikel .artikel-text :is(p,li){font-size:1rem;line-height:1.65}
+  body.stil.rg-artikel nav.toc{margin-bottom:1.75rem}
+  body.stil.rg-artikel .toc a{display:flex;align-items:center;min-height:48px;padding:4px 0}
+  html body.stil.rg-uebersicht main > section:not(.rg-schluss){padding-top:24px;padding-bottom:32px}
+  body.stil.rg-artikel .artikel-text .checkliste{padding:1rem}
+  /* Handy kürzer: Listen dichter */
+  html body.stil:is(.rg-artikel,.rg-uebersicht) main .feat{padding:12px 0}
+  html body.stil:is(.rg-artikel,.rg-uebersicht) main .feat h3{font-size:1.05rem}
+  html body.stil:is(.rg-artikel,.rg-uebersicht) main .feat p{font-size:14.5px}
+}
+
+/* ---------- /gemeinden/ nach Endtext 08 (C3, 30.12.2026): Kopfknöpfe, Zeile «In Einführung», kompakte Listen ---------- */
+body.stil.gemeinden .hero .pf-knoepfe{margin-top:24px}
+body.stil.gemeinden .hero h1{hyphens:manual;-webkit-hyphens:manual;overflow-wrap:normal;word-break:normal}
+body.stil.gemeinden .g-einf{margin:10px 0 0;font:600 15px/1.45 var(--pf-schrift);color:var(--pf-ink)}
+body.stil.gemeinden .g-einf-liste{max-width:46em;margin-top:clamp(1.5rem,3vw,2.25rem);border-top:1.5px solid var(--pf-ink)}
+body.stil.gemeinden .g-einf-item{padding:18px 0 4px}
+body.stil.gemeinden .g-einf-item h3{font-size:clamp(1.15rem,1.7vw,1.45rem);margin:0 0 6px}
+body.stil.gemeinden .g-einf-item p{margin:0;color:var(--pf-text)}
+body.stil.gemeinden .g-einf-item p.g-einf{margin-top:10px;color:var(--pf-ink)}
+body.stil.gemeinden #heute,body.stil.gemeinden #dabei{padding-top:clamp(2.5rem,5vw,4rem);padding-bottom:clamp(2.5rem,5vw,4rem)}
+body.stil.gemeinden .g-waerme{list-style:none;margin:clamp(1.25rem,3vw,2rem) 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 32px;border-top:1.5px solid var(--pf-ink)}
+body.stil.gemeinden .g-waerme li{padding:18px 0 0;min-width:0}
+body.stil.gemeinden .g-waerme h3{font-size:clamp(1.05rem,1.5vw,1.25rem);margin:0 0 6px}
+body.stil.gemeinden .g-waerme p{margin:0;color:var(--pf-text)}
+@media (max-width:760px){
+  body.stil.gemeinden .g-waerme{grid-template-columns:1fr}
+  body.stil.gemeinden .g-waerme li + li{border-top:1px solid var(--pf-linie);margin-top:16px}
+}
+
+
+/* zus 30.12.2026: Handy – Titel lag unter der Kopfzeile (h1 top 48 px); Abstand wie .page-hero der übrigen Seiten */
+@media (max-width:760px){
+  html body.stil.gemeinden main > section.hero{padding-top:calc(76px + clamp(2rem,5vw,4.5rem))}
+}

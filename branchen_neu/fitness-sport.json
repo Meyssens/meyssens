@@ -29,15 +29,15 @@
  "meta": {
   "fr": {
    "title": "Fitness et sport : cotisations et justificatifs | Meyssens",
-   "desc": "Cotisations ouvertes : rappels en brouillon, vous validez, paiements rapprochés. Justificatif tarif 595 en complément. Dès %(monat)s par mois."
+   "desc": "Cotisations ouvertes : rappels en brouillon, vous validez, paiements rapprochés. Dès %(monat)s par mois."
   },
   "it": {
    "title": "Fitness e sport: quote dei soci e attestati | Meyssens",
-   "desc": "Quote aperte: promemoria in bozza, Lei approva, i pagamenti vengono abbinati. In più l'attestato secondo la tariffa 595. Da %(monat)s al mese."
+   "desc": "Quote aperte: promemoria in bozza, Lei approva, i pagamenti vengono abbinati. Da %(monat)s al mese."
   },
   "en": {
    "title": "Fitness and sport: membership fees and receipts | Meyssens",
-   "desc": "Open membership fees followed up: reminders as drafts, you approve, payments are matched. Tariff 595 receipts as an add-on. From %(monat)s per month."
+   "desc": "Open membership fees followed up: reminders as drafts, you approve, payments are matched. From %(monat)s per month."
   }
  },
  "name": {
@@ -59,10 +59,10 @@
   "en": "Membership fees get paid without you chasing members by phone."
  },
  "nutzen": {
-  "de": "Offene Beiträge erhalten eine freundliche Erinnerung, die Sie vorher sehen und freigeben; Zahlungen werden zugeordnet. Auf Wunsch entsteht nach der Zahlung auch der Krankenkassenbeleg nach Tarif 595.",
-  "fr": "Les cotisations ouvertes reçoivent un rappel aimable que vous voyez et validez avant l'envoi ; les paiements sont rapprochés. Sur demande, le justificatif pour la caisse-maladie selon le tarif 595 est aussi établi après le paiement.",
-  "it": "Le quote aperte ricevono un promemoria cordiale che Lei vede e approva prima; i pagamenti vengono abbinati. Su richiesta, dopo il pagamento viene creato anche l'attestato per la cassa malati secondo la tariffa 595.",
-  "en": "Open fees get a friendly reminder that you see and approve first; payments are matched. If you wish, the health insurance receipt under tariff 595 is also created after payment."
+  "de": "Offene Beiträge erhalten eine freundliche Erinnerung, die Sie vorher sehen und freigeben; Zahlungen werden zugeordnet. Den Krankenkassenbeleg nach Tarif 595 richten wir als Ablauf nach Mass ein (Preis nach Aufwand).",
+  "fr": "Les cotisations ouvertes reçoivent un rappel aimable que vous voyez et validez avant l'envoi ; les paiements sont rapprochés. Le justificatif pour la caisse-maladie selon le tarif 595, nous le mettons en place comme processus sur mesure (prix selon le travail effectif).",
+  "it": "Le quote aperte ricevono un promemoria cordiale che Lei vede e approva prima; i pagamenti vengono abbinati. L'attestato per la cassa malati secondo la tariffa 595 lo impostiamo come processo su misura (prezzo secondo l'impegno).",
+  "en": "Open fees get a friendly reminder that you see and approve first; payments are matched. We set up the health insurance receipt under tariff 595 as a custom process (priced by effort)."
  },
  "fluss": {
   "aria": {
@@ -123,7 +123,7 @@
     },
     "text": {
      "de": "Mittwoch zugeordnet, Mahnlauf gestoppt",
-     "fr": "Rapproché mercredi, relances arrêtées",
+     "fr": "Rapproché mercredi, sommations arrêtées",
      "it": "Abbinato mercoledì, solleciti fermati",
      "en": "Matched on Wednesday, reminders stopped"
     }
@@ -159,10 +159,10 @@
     "en": "Health insurance receipt from 2027"
    },
    "text": {
-    "de": "Ab 1. Januar 2027 genügt die Abonnementsbestätigung auf Papier nicht mehr. Der neue Beleg entsteht aus Ihrer bestehenden Verwaltung oder bexio, ohne neue Studio-Software.",
-    "fr": "Dès le 1er janvier 2027, l'attestation d'abonnement sur papier ne suffit plus. Le nouveau justificatif est établi à partir de votre gestion actuelle ou de bexio, sans nouveau logiciel de studio.",
-    "it": "Dal 1° gennaio 2027 la conferma d'abbonamento su carta non basta più. Il nuovo attestato nasce dalla sua gestione attuale o da bexio, senza un nuovo software per lo studio.",
-    "en": "From 1 January 2027, the paper membership confirmation is no longer enough. The new receipt is created from your existing membership software or bexio, without new studio software."
+    "de": "Ab 1. Januar 2027 genügt die Abonnementsbestätigung auf Papier nicht mehr. Der neue Beleg entsteht aus einer Liste Ihrer bestehenden Verwaltung (CSV), ohne neue Studio-Software.",
+    "fr": "Dès le 1er janvier 2027, l'attestation d'abonnement sur papier ne suffit plus. Le nouveau justificatif est établi à partir d'une liste de votre gestion actuelle (CSV), sans nouveau logiciel de studio.",
+    "it": "Dal 1° gennaio 2027 la conferma d'abbonamento su carta non basta più. Il nuovo attestato nasce da un elenco della sua gestione attuale (CSV), senza un nuovo software per lo studio.",
+    "en": "From 1 January 2027, the paper membership confirmation is no longer enough. The new receipt is created from a list exported from your existing membership software (CSV), without new studio software."
    },
    "fachwort": {
     "de": "Tarif 595: die Vorgabe der Krankenversicherer für Belege zur Gesundheitsförderung, im Format XML 5.0.",
@@ -223,20 +223,21 @@
     },
     {
      "de": "Zahlung aus dem E-Banking zugeordnet, Mahnlauf gestoppt",
-     "fr": "Paiement de l'e-banking rapproché, relances arrêtées",
+     "fr": "Paiement de l'e-banking rapproché, sommations arrêtées",
      "it": "Pagamento dall'e-banking abbinato, solleciti fermati",
      "en": "Payment from e-banking matched, reminders stopped"
     }
    ],
    "beispiel": {
     "de": "Rechnung 2027-118 an Andrea Muster, 10er-Abo CHF 220: nach 30 Tagen offen, Erinnerung freigegeben, am Donnerstag bezahlt.",
-    "fr": "Facture 2027-118 à Andrea Muster, abonnement 10 entrées CHF 220 : ouverte après 30 jours, rappel validé, payée jeudi.",
+    "fr": "Facture 2027-118 à Andrea Muster, abonnement 10 entrées CHF 220 : encore ouverte après 30 jours, rappel validé, payée jeudi.",
     "it": "Fattura 2027-118 ad Andrea Muster, abbonamento 10 ingressi CHF 220: aperta dopo 30 giorni, promemoria approvato, pagata giovedì.",
     "en": "Invoice 2027-118 to Andrea Muster, 10-visit pass CHF 220: open after 30 days, reminder approved, paid on Thursday."
    }
   },
   {
    "id": "tarif595",
+   "nach_mass": true,
    "de_quelle": "Krankenkassenbelege nach Tarif 595",
    "titel": {
     "de": "Krankenkassenbeleg nach der Abo-Zahlung",
@@ -246,10 +247,10 @@
    },
    "schritte": [
     {
-     "de": "Bezahlte Abos aus Ihrer Verwaltung oder bexio",
-     "fr": "Abonnements payés tirés de votre gestion ou de bexio",
-     "it": "Abbonamenti pagati dalla sua gestione o da bexio",
-     "en": "Paid memberships from your software or bexio"
+     "de": "Bezahlte Abos als Liste aus Ihrer Verwaltung (CSV)",
+     "fr": "Abonnements payés, en liste tirée de votre gestion (CSV)",
+     "it": "Abbonamenti pagati come elenco dalla sua gestione (CSV)",
+     "en": "Paid memberships as a list from your software (CSV)"
     },
     {
      "de": "Tarifcode zugeordnet, Beleg im Format XML 5.0 erstellt",
@@ -351,13 +352,13 @@
   {
    "titel": {
     "de": "Mahnstufen",
-    "fr": "Niveaux de relance",
+    "fr": "Niveaux de sommation",
     "it": "Livelli di sollecito",
-    "en": "Dunning levels"
+    "en": "Dunning stages"
    },
    "text": {
     "de": "Mahnungen nach Ihren Fristen, auch die letzte Mahnung (in Vorbereitung), Verzugszins auf Wunsch.",
-    "fr": "Rappels selon vos délais, y compris le dernier rappel (en préparation), intérêts moratoires sur demande.",
+    "fr": "Sommations selon vos délais, y compris la dernière sommation (en préparation), intérêts moratoires sur demande.",
     "it": "Solleciti secondo i suoi termini, anche l'ultimo sollecito (in preparazione), interessi di mora su richiesta.",
     "en": "Reminders on your deadlines, including the final reminder (in preparation), late-payment interest on request."
    }
@@ -371,7 +372,7 @@
    },
    "text": {
     "de": "Zahlungen aus dem E-Banking werden zugeordnet, bezahlte Beiträge fallen aus dem Mahnlauf.",
-    "fr": "Les paiements de l'e-banking sont rapprochés, les cotisations payées sortent des relances.",
+    "fr": "Les paiements de l'e-banking sont rapprochés, les cotisations payées sortent de la procédure de sommation.",
     "it": "I pagamenti dall'e-banking vengono abbinati, le quote pagate escono dai solleciti.",
     "en": "Payments from e-banking are matched; paid fees drop out of the reminder run."
    }
@@ -396,10 +397,10 @@
   "en": "See the package in detail (in German)"
  },
  "kurzantwort": {
-  "de_quelle": "Fitnesscenter, Kurs- und Sportschulen können mit Meyssens Krankenkassenbelege nach Tarif 595 im Format XML 5.0 direkt aus der bestehenden Mitgliederverwaltung oder bexio erstellen, fehlende Angaben per Link einholen und Mitglieder per Newsletter und Umfragen erreichen. Die Zuordnung der Tarifcodes und den Versand der Belege geben Sie frei. Ab 1. Januar 2027 ist die Abonnementsbestätigung auf Papier nicht mehr zulässig.",
-  "fr": "Avec Meyssens, les centres de fitness, écoles de cours et de sport peuvent établir des justificatifs pour les caisses-maladie selon le tarif 595 au format XML 5.0 directement à partir de leur gestion des membres existante ou de bexio, demander les données manquantes par lien et atteindre leurs membres par newsletter et sondages. Vous validez l'attribution des codes tarifaires et l'envoi des justificatifs. Dès le 1er janvier 2027, l'attestation d'abonnement sur papier n'est plus admise.",
-  "it": "Con Meyssens centri fitness, scuole di corsi e di sport possono creare attestati per le casse malati secondo la tariffa 595 nel formato XML 5.0 direttamente dalla gestione dei soci esistente o da bexio, chiedere i dati mancanti tramite link e raggiungere i soci con newsletter e sondaggi. L'assegnazione dei codici tariffali e l'invio degli attestati li approva Lei. Dal 1° gennaio 2027 la conferma d'abbonamento su carta non è più ammessa.",
-  "en": "With Meyssens, gyms, course providers and sports schools can create health insurance receipts under tariff 595 in XML 5.0 format directly from their existing membership software or bexio, request missing details via a link and reach members by newsletter and surveys. You approve the assignment of tariff codes and the sending of receipts. From 1 January 2027, the paper membership confirmation is no longer accepted."
+  "de_quelle": "Fitnesscenter, Kurs- und Sportschulen können mit Meyssens Krankenkassenbelege nach Tarif 595 im Format XML 5.0 aus einer Liste der bestehenden Mitgliederverwaltung (CSV) erstellen, fehlende Angaben per Link einholen und Mitglieder per Newsletter (in Vorbereitung) und Umfragen (als Demo) erreichen. Die Zuordnung der Tarifcodes und den Versand der Belege geben Sie frei. Ab 1. Januar 2027 ist die Abonnementsbestätigung auf Papier nicht mehr zulässig.",
+  "fr": "Avec Meyssens, les centres de fitness, écoles de cours et de sport peuvent établir des justificatifs pour les caisses-maladie selon le tarif 595 au format XML 5.0 à partir d'une liste de leur gestion des membres existante (CSV), demander les données manquantes par lien et atteindre leurs membres par newsletter (en préparation) et sondages (en démonstration). Vous validez l'attribution des codes tarifaires et l'envoi des justificatifs. Dès le 1er janvier 2027, l'attestation d'abonnement sur papier n'est plus admise.",
+  "it": "Con Meyssens centri fitness, scuole di corsi e di sport possono creare attestati per le casse malati secondo la tariffa 595 nel formato XML 5.0 da un elenco della gestione dei soci esistente (CSV), chiedere i dati mancanti tramite link e raggiungere i soci con newsletter (in preparazione) e sondaggi (come demo). L'assegnazione dei codici tariffali e l'invio degli attestati li approva Lei. Dal 1° gennaio 2027 la conferma d'abbonamento su carta non è più ammessa.",
+  "en": "With Meyssens, gyms, course providers and sports schools can create health insurance receipts under tariff 595 in XML 5.0 format from a list exported from their existing membership software (CSV), request missing details via a link and reach members by newsletter (in preparation) and surveys (as a demo). You approve the assignment of tariff codes and the sending of receipts. From 1 January 2027, the paper membership confirmation is no longer accepted."
  },
  "preis_text": {
   "de_quelle": "Passendes Paket «Mahnwesen». Ab %(monat)s pro Monat, monatlich kündbar.",

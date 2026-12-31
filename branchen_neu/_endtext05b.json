@@ -1,0 +1,567 @@
+{
+ "_quelle": "Endtext 05b (mail, 30.12.2026), ENDTEXTE_hauptseiten_20261230/05b_branchen_saetze.md. DE wörtlich; FR/IT/EN von C2 übersetzt, gegenlesen. Entwurf: Wortlaut des Kundenkontos (kern offerten.py vorlage1/2, bausteine.py ERINNERUNG_TEXT und wartung, unterlagen.py, anfragen.py vorlage_entwurf), erfundene Daten, nur Deutsch. paket null = bisherige Paketzeile bleibt (05b: «Basis ohne Wartung», Rückfrage Lionel). Garagen und Gesundheitsberufe fehlen bewusst (unverändert).",
+ "branchen": {
+  "bauunternehmen": {
+   "paket": "paket_buero",
+   "nutzen": {
+    "de": "Offerten fassen nach, Rechnungen gehen mit QR-Zahlteil hinaus, und überfällige Beträge werden erinnert.",
+    "fr": "Les offres sont relancées, les factures partent avec section paiement QR, et les montants échus font l’objet d’un rappel.",
+    "it": "Si dà seguito alle offerte, le fatture partono con sezione di pagamento QR e gli importi scaduti ricevono un sollecito.",
+    "en": "Quotes are followed up, invoices go out with a QR payment part, and overdue amounts get a reminder."
+   },
+   "beispiel": {
+    "de": "Beispiel Bau AG: Offerte O-2027-014 «Umbau Garage», CHF 48'600 – erste Nachfrage nach 7 Tagen liegt als Entwurf bereit.",
+    "fr": "Beispiel Bau AG : offre O-2027-014 « Transformation du garage », CHF 48'600 – la première relance après 7 jours est prête sous forme de brouillon.",
+    "it": "Beispiel Bau AG: offerta O-2027-014 «Ristrutturazione garage», CHF 48'600 – il primo promemoria per l’offerta dopo 7 giorni è pronto come bozza.",
+    "en": "Beispiel Bau AG: quote O-2027-014 “Garage conversion”, CHF 48'600 – the first follow-up after 7 days is ready as a draft."
+   },
+   "entwurf": {
+    "art": "offerte",
+    "an": "Peter Muster",
+    "betreff": "Ihre Offerte O-2027-014: Umbau Garage",
+    "absaetze": [
+     "Guten Tag Peter Muster",
+     "Haben Sie unsere Offerte O-2027-014 (Umbau Garage) erhalten? Gerne beantworte ich Ihre Fragen.",
+     "Freundliche Grüsse\nBeispiel Bau AG"
+    ]
+   }
+  },
+  "elektro-handwerk": {
+   "paket": "paket_buero",
+   "nutzen": {
+    "de": "Offerten für Ladestationen und Umbauten fassen nach, und Rechnungen mit QR-Zahlteil liegen zum Freigeben bereit.",
+    "fr": "Les offres pour bornes de recharge et transformations sont relancées, et les factures avec section paiement QR sont prêtes à être validées.",
+    "it": "Si dà seguito alle offerte per stazioni di ricarica e ristrutturazioni, e le fatture con sezione di pagamento QR sono pronte da approvare.",
+    "en": "Quotes for charging stations and conversions are followed up, and invoices with a QR payment part are ready for approval."
+   },
+   "beispiel": {
+    "de": "Elektro Beispiel GmbH: Offerte «Ladestation in der Garage», CHF 3'450 – Nachfrage an Frau Muster als Entwurf.",
+    "fr": "Elektro Beispiel GmbH : offre « Borne de recharge dans le garage », CHF 3'450 – relance à Mme Muster sous forme de brouillon.",
+    "it": "Elektro Beispiel GmbH: offerta «Stazione di ricarica in garage», CHF 3'450 – promemoria per l’offerta alla signora Muster come bozza.",
+    "en": "Elektro Beispiel GmbH: quote “Charging station in the garage”, CHF 3'450 – follow-up to Ms Muster as a draft."
+   },
+   "entwurf": {
+    "art": "offerte",
+    "an": "Anna Muster",
+    "betreff": "Ihre Offerte O-2027-022: Ladestation in der Garage",
+    "absaetze": [
+     "Guten Tag Anna Muster",
+     "Haben Sie unsere Offerte O-2027-022 (Ladestation in der Garage) erhalten? Gerne beantworte ich Ihre Fragen.",
+     "Freundliche Grüsse\nElektro Beispiel GmbH"
+    ]
+   }
+  },
+  "treuhaender": {
+   "paket": "paket_buero",
+   "nutzen": {
+    "de": "Fehlende Belege fordert Meyssens mit einem persönlichen Hochlade-Link an und erinnert, bis alles da ist.",
+    "fr": "Meyssens demande les justificatifs manquants avec un lien de téléversement personnel et relance jusqu’à ce que tout soit là.",
+    "it": "Meyssens richiede i giustificativi mancanti con un link personale di caricamento e invia promemoria finché non è arrivato tutto.",
+    "en": "Meyssens requests missing receipts with a personal upload link and sends reminders until everything is in."
+   },
+   "beispiel": {
+    "de": "Treuhand Beispiel AG: Mandant Muster GmbH, Jahresabschluss – «Kontoauszüge Dezember fehlen», Erinnerung als Entwurf.",
+    "fr": "Treuhand Beispiel AG : mandant Muster GmbH, comptes annuels – « Relevés de décembre manquants », rappel sous forme de brouillon.",
+    "it": "Treuhand Beispiel AG: mandante Muster GmbH, chiusura annuale – «Mancano gli estratti conto di dicembre», promemoria come bozza.",
+    "en": "Treuhand Beispiel AG: client Muster GmbH, annual accounts – “December bank statements missing”, reminder as a draft."
+   },
+   "entwurf": {
+    "art": "unterlagen",
+    "an": "Muster GmbH",
+    "betreff": "Erinnerung: Unterlagen für «Jahresabschluss 2026»",
+    "absaetze": [
+     "Guten Tag Muster GmbH",
+     "Kurze Erinnerung zu «Jahresabschluss 2026» (Frist 15.02.2027).",
+     "Es fehlen noch:\n- Kontoauszüge Dezember",
+     "Hier können Sie sie hochladen:\n[persönlicher Hochlade-Link]",
+     "Freundliche Grüsse\nTreuhand Beispiel AG"
+    ]
+   }
+  },
+  "hotels-gastronomie": {
+   "paket": null,
+   "nutzen": {
+    "de": "Anfragen für Gruppen und Anlässe beantwortet Meyssens aus Ihren Vorlagen, offene Rechnungen werden erinnert.",
+    "fr": "Meyssens répond aux demandes de groupes et d’événements à partir de vos modèles, et les factures ouvertes font l’objet d’un rappel.",
+    "it": "Meyssens risponde alle richieste per gruppi ed eventi con i Suoi modelli, e le fatture aperte ricevono un sollecito.",
+    "en": "Meyssens answers enquiries for groups and events from your templates, and open invoices get a reminder."
+   },
+   "beispiel": {
+    "de": "Gasthof Beispiel: Anfrage «Firmenessen für 24 Personen» – Antwort aus der Vorlage «Bankett» als Entwurf.",
+    "fr": "Gasthof Beispiel : demande « Repas d’entreprise pour 24 personnes » – réponse tirée du modèle « Banquet » sous forme de brouillon.",
+    "it": "Gasthof Beispiel: richiesta «Cena aziendale per 24 persone» – risposta dal modello «Banchetto» come bozza.",
+    "en": "Gasthof Beispiel: enquiry “Company dinner for 24 people” – reply from the “Banquet” template as a draft."
+   },
+   "entwurf": {
+    "art": "anfrage",
+    "an": "Peter Muster",
+    "betreff": "Re: Firmenessen für 24 Personen",
+    "absaetze": [
+     "Guten Tag Peter Muster",
+     "Vielen Dank für Ihre Anfrage zu «Firmenessen für 24 Personen». [Text aus Ihrer Vorlage «Bankett»]",
+     "Freundliche Grüsse\nGasthof Beispiel"
+    ]
+   }
+  },
+  "sanitaer-heizung": {
+   "paket": "paket_buero",
+   "nutzen": {
+    "de": "Jeder Kunde mit Wartung hat einen nächsten Service-Termin, und Meyssens kündigt ihn rechtzeitig an.",
+    "fr": "Chaque client sous contrat d’entretien a sa prochaine date de service, et Meyssens l’annonce à temps.",
+    "it": "Ogni cliente con manutenzione ha una prossima data di servizio, e Meyssens la annuncia per tempo.",
+    "en": "Every customer with a maintenance plan has a next service date, and Meyssens announces it in good time."
+   },
+   "beispiel": {
+    "de": "Beispiel Haustechnik GmbH: Erinnerung «Service Heizung (Gas) fällig am 10.02.» an Familie Muster.",
+    "fr": "Beispiel Haustechnik GmbH : rappel « Service chauffage (gaz) dû le 10.02. » à la famille Muster.",
+    "it": "Beispiel Haustechnik GmbH: promemoria «Servizio riscaldamento (gas) in scadenza il 10.02.» alla famiglia Muster.",
+    "en": "Beispiel Haustechnik GmbH: reminder “Heating service (gas) due on 10.02.” to the Muster family."
+   },
+   "entwurf": {
+    "art": "service",
+    "an": "Familie Muster",
+    "betreff": "Heizungsservice: Termin vereinbaren",
+    "absaetze": [
+     "Guten Tag Familie Muster",
+     "Am 10.02.2027 steht der Service für die Heizung (Gas) an. Dabei prüfen wir Funktion und Dichtigkeit der Leitungen, kontrollieren Ventile und Pumpen und regulieren die Anlage neu ein.",
+     "Antworten Sie einfach auf diese Mail mit zwei, drei passenden Terminen.",
+     "Freundliche Grüsse\nBeispiel Haustechnik GmbH"
+    ]
+   }
+  },
+  "transport-logistik": {
+   "paket": "paket_basis",
+   "nutzen": {
+    "de": "Offene Rechnungen werden erinnert und Zahlungen über die Bankdatei abgeglichen.",
+    "fr": "Les factures ouvertes font l’objet d’un rappel et les paiements sont rapprochés via le fichier bancaire.",
+    "it": "Le fatture aperte ricevono un sollecito e i pagamenti vengono riconciliati tramite il file bancario.",
+    "en": "Open invoices get a reminder and payments are matched via the bank file."
+   },
+   "beispiel": {
+    "de": "Beispiel Transporte AG: Rechnung R-2027-031 «Umzugsfahrt», CHF 1'280 – Zahlungserinnerung 5 Tage nach Fälligkeit als Entwurf.",
+    "fr": "Beispiel Transporte AG : facture R-2027-031 « Transport de déménagement », CHF 1'280 – rappel de paiement 5 jours après l’échéance sous forme de brouillon.",
+    "it": "Beispiel Transporte AG: fattura R-2027-031 «Trasporto trasloco», CHF 1'280 – promemoria di pagamento 5 giorni dopo la scadenza come bozza.",
+    "en": "Beispiel Transporte AG: invoice R-2027-031 “Removal transport”, CHF 1'280 – payment reminder 5 days after the due date as a draft."
+   },
+   "entwurf": {
+    "art": "zahlung",
+    "an": "Muster GmbH",
+    "betreff": "Zahlungserinnerung zu Rechnung R-2027-031",
+    "absaetze": [
+     "Guten Tag Muster GmbH",
+     "Unsere Rechnung R-2027-031 vom 08.01.2027 über CHF 1'280.00 war am 07.02.2027 fällig und ist bei uns noch offen. Bitte überweisen Sie den Betrag bis 22.02.2027. Falls Sie bereits bezahlt haben, ist diese Nachricht gegenstandslos.",
+     "Freundliche Grüsse\nBeispiel Transporte AG"
+    ]
+   }
+  },
+  "detailhandel": {
+   "paket": "paket_basis",
+   "nutzen": {
+    "de": "Offene Rechnungen an Firmenkunden werden erinnert, Offerten für grössere Bestellungen fassen nach.",
+    "fr": "Les factures ouvertes des clients entreprises font l’objet d’un rappel, les offres pour les commandes importantes sont relancées.",
+    "it": "Le fatture aperte dei clienti aziendali ricevono un sollecito, si dà seguito alle offerte per ordini più grandi.",
+    "en": "Open invoices to business customers get a reminder, quotes for larger orders are followed up."
+   },
+   "beispiel": {
+    "de": "Beispiel Laden GmbH: Offerte «Einrichtung Sitzungszimmer», CHF 6'200 – Nachfrage als Entwurf.",
+    "fr": "Beispiel Laden GmbH : offre « Aménagement salle de réunion », CHF 6'200 – relance sous forme de brouillon.",
+    "it": "Beispiel Laden GmbH: offerta «Arredamento sala riunioni», CHF 6'200 – promemoria per l’offerta come bozza.",
+    "en": "Beispiel Laden GmbH: quote “Meeting room furnishing”, CHF 6'200 – follow-up as a draft."
+   },
+   "entwurf": {
+    "art": "offerte",
+    "an": "Sandra Muster",
+    "betreff": "Ihre Offerte O-2027-008: Einrichtung Sitzungszimmer",
+    "absaetze": [
+     "Guten Tag Sandra Muster",
+     "Haben Sie unsere Offerte O-2027-008 (Einrichtung Sitzungszimmer) erhalten? Gerne beantworte ich Ihre Fragen.",
+     "Freundliche Grüsse\nBeispiel Laden GmbH"
+    ]
+   }
+  },
+  "gartenbau": {
+   "paket": "paket_buero",
+   "nutzen": {
+    "de": "Gärten mit Unterhalt kommen regelmässig an die Reihe, und Meyssens fragt die Kundschaft rechtzeitig nach einem Termin.",
+    "fr": "Les jardins sous contrat d’entretien reviennent régulièrement au programme, et Meyssens demande à temps un rendez-vous à la clientèle.",
+    "it": "I giardini in manutenzione tornano regolarmente in programma, e Meyssens chiede per tempo un appuntamento alla clientela.",
+    "en": "Gardens with a maintenance plan come up regularly, and Meyssens asks customers for an appointment in good time."
+   },
+   "beispiel": {
+    "de": "Beispiel Gartenbau AG: Erinnerung «Frühlingspflege Ihres Gartens» an Herrn Beispiel mit der Bitte um zwei, drei passende Termine.",
+    "fr": "Beispiel Gartenbau AG : rappel « Entretien de printemps de votre jardin » à M. Beispiel, avec la demande de deux ou trois dates possibles.",
+    "it": "Beispiel Gartenbau AG: promemoria «Cura primaverile del suo giardino» al signor Beispiel, con la richiesta di due o tre date possibili.",
+    "en": "Beispiel Gartenbau AG: reminder “Spring care for your garden” to Mr Beispiel, asking for two or three suitable dates."
+   },
+   "entwurf": {
+    "art": "service",
+    "an": "Hans Beispiel",
+    "betreff": "Gartenpflege: Termin vereinbaren",
+    "absaetze": [
+     "Guten Tag Hans Beispiel",
+     "Am 16.03.2027 steht bei Ihnen die Gartenpflege an. Dabei schneiden wir Hecken und Sträucher, pflegen den Rasen und räumen die Beete.",
+     "Antworten Sie einfach auf diese Mail mit zwei, drei passenden Terminen.",
+     "Freundliche Grüsse\nBeispiel Gartenbau AG"
+    ]
+   }
+  },
+  "reinigung-hauswartung": {
+   "paket": "paket_buero",
+   "nutzen": {
+    "de": "Wiederkehrende Aufträge werden angekündigt, Offerten fassen nach, Rechnungen gehen mit QR-Zahlteil hinaus.",
+    "fr": "Les mandats récurrents sont annoncés, les offres relancées, les factures partent avec section paiement QR.",
+    "it": "Gli incarichi ricorrenti vengono annunciati, si dà seguito alle offerte, le fatture partono con sezione di pagamento QR.",
+    "en": "Recurring jobs are announced, quotes are followed up, invoices go out with a QR payment part."
+   },
+   "beispiel": {
+    "de": "Beispiel Reinigung GmbH: Offerte «Unterhaltsreinigung Treppenhaus», CHF 420 im Monat – Nachfrage als Entwurf.",
+    "fr": "Beispiel Reinigung GmbH : offre « Nettoyage d’entretien de la cage d’escalier », CHF 420 par mois – relance sous forme de brouillon.",
+    "it": "Beispiel Reinigung GmbH: offerta «Pulizia di manutenzione vano scale», CHF 420 al mese – promemoria per l’offerta come bozza.",
+    "en": "Beispiel Reinigung GmbH: quote “Regular stairwell cleaning”, CHF 420 per month – follow-up as a draft."
+   },
+   "entwurf": {
+    "art": "offerte",
+    "an": "Claudia Muster",
+    "betreff": "Ihre Offerte O-2027-019: Unterhaltsreinigung Treppenhaus",
+    "absaetze": [
+     "Guten Tag Claudia Muster",
+     "Haben Sie unsere Offerte O-2027-019 (Unterhaltsreinigung Treppenhaus) erhalten? Gerne beantworte ich Ihre Fragen.",
+     "Freundliche Grüsse\nBeispiel Reinigung GmbH"
+    ]
+   }
+  },
+  "schreinerei-holzbau": {
+   "paket": "paket_buero",
+   "nutzen": {
+    "de": "Offerten für Küchen, Fenster und Möbel fassen nach, Rechnungen liegen zum Freigeben bereit.",
+    "fr": "Les offres pour cuisines, fenêtres et meubles sont relancées, les factures sont prêtes à être validées.",
+    "it": "Si dà seguito alle offerte per cucine, finestre e mobili, le fatture sono pronte da approvare.",
+    "en": "Quotes for kitchens, windows and furniture are followed up, invoices are ready for approval."
+   },
+   "beispiel": {
+    "de": "Schreinerei Beispiel AG: Offerte «Einbauschrank Korridor», CHF 7'850 – zweite Nachfrage nach 14 Tagen als Entwurf.",
+    "fr": "Schreinerei Beispiel AG : offre « Armoire encastrée couloir », CHF 7'850 – deuxième relance après 14 jours sous forme de brouillon.",
+    "it": "Schreinerei Beispiel AG: offerta «Armadio a muro corridoio», CHF 7'850 – secondo promemoria per l’offerta dopo 14 giorni come bozza.",
+    "en": "Schreinerei Beispiel AG: quote “Built-in wardrobe, hallway”, CHF 7'850 – second follow-up after 14 days as a draft."
+   },
+   "entwurf": {
+    "art": "offerte",
+    "an": "Marco Muster",
+    "betreff": "Ihre Offerte O-2027-027: Einbauschrank Korridor",
+    "absaetze": [
+     "Guten Tag Marco Muster",
+     "Ich melde mich nochmals zu unserer Offerte O-2027-027 über CHF 7'850.00. Passt sie so für Sie, oder sollen wir etwas anpassen?",
+     "Freundliche Grüsse\nSchreinerei Beispiel AG"
+    ]
+   }
+  },
+  "fitness-sport": {
+   "paket": null,
+   "nutzen": {
+    "de": "Offene Mitgliederbeiträge werden erinnert, Anfragen für Probetrainings aus Ihren Vorlagen beantwortet.",
+    "fr": "Les cotisations ouvertes font l’objet d’un rappel, les demandes d’entraînement d’essai reçoivent une réponse tirée de vos modèles.",
+    "it": "Le quote associative aperte ricevono un sollecito, le richieste di allenamento di prova ricevono risposta con i Suoi modelli.",
+    "en": "Open membership fees get a reminder, enquiries about trial sessions are answered from your templates."
+   },
+   "beispiel": {
+    "de": "Beispiel Fitness GmbH: Erinnerung «Jahresbeitrag 2027, CHF 890» an Frau Muster als Entwurf.",
+    "fr": "Beispiel Fitness GmbH : rappel « Cotisation annuelle 2027, CHF 890 » à Mme Muster sous forme de brouillon.",
+    "it": "Beispiel Fitness GmbH: promemoria «Quota annuale 2027, CHF 890» alla signora Muster come bozza.",
+    "en": "Beispiel Fitness GmbH: reminder “Annual fee 2027, CHF 890” to Ms Muster as a draft."
+   },
+   "entwurf": {
+    "art": "zahlung",
+    "an": "Andrea Muster",
+    "betreff": "Zahlungserinnerung zu Rechnung R-2027-004",
+    "absaetze": [
+     "Guten Tag Andrea Muster",
+     "Unsere Rechnung R-2027-004 vom 08.01.2027 über CHF 890.00 war am 07.02.2027 fällig und ist bei uns noch offen. Bitte überweisen Sie den Betrag bis 22.02.2027. Falls Sie bereits bezahlt haben, ist diese Nachricht gegenstandslos.",
+     "Freundliche Grüsse\nBeispiel Fitness GmbH"
+    ]
+   }
+  },
+  "architekturbueros": {
+   "paket": "paket_buero",
+   "nutzen": {
+    "de": "Honorarofferten fassen nach, und fehlende Pläne fordert Meyssens mit einem Hochlade-Link an.",
+    "fr": "Les offres d’honoraires sont relancées, et Meyssens demande les plans manquants avec un lien de téléversement.",
+    "it": "Si dà seguito alle offerte di onorario, e Meyssens richiede i piani mancanti con un link di caricamento.",
+    "en": "Fee proposals are followed up, and Meyssens requests missing plans with an upload link."
+   },
+   "beispiel": {
+    "de": "Beispiel Architektur GmbH: Unterlagen «Grundbuchauszug und Situationsplan» für Bauherrschaft Muster, Erinnerung als Entwurf.",
+    "fr": "Beispiel Architektur GmbH : documents « Extrait du registre foncier et plan de situation » pour le maître d’ouvrage Muster, rappel sous forme de brouillon.",
+    "it": "Beispiel Architektur GmbH: documenti «Estratto del registro fondiario e planimetria» per il committente Muster, promemoria come bozza.",
+    "en": "Beispiel Architektur GmbH: documents “Land register extract and site plan” for client Muster, reminder as a draft."
+   },
+   "entwurf": {
+    "art": "unterlagen",
+    "an": "Familie Muster",
+    "betreff": "Erinnerung: Unterlagen für «Baugesuch Anbau»",
+    "absaetze": [
+     "Guten Tag Familie Muster",
+     "Kurze Erinnerung zu «Baugesuch Anbau» (Frist 15.02.2027).",
+     "Es fehlen noch:\n- Grundbuchauszug\n- Situationsplan",
+     "Hier können Sie sie hochladen:\n[persönlicher Hochlade-Link]",
+     "Freundliche Grüsse\nBeispiel Architektur GmbH"
+    ]
+   }
+  },
+  "dachdecker-spengler": {
+   "paket": "paket_buero",
+   "nutzen": {
+    "de": "Dachkontrollen kommen rechtzeitig in Erinnerung, Offerten für Reparaturen fassen nach.",
+    "fr": "Les contrôles de toiture sont rappelés à temps, les offres de réparation sont relancées.",
+    "it": "I controlli del tetto vengono ricordati per tempo, si dà seguito alle offerte per riparazioni.",
+    "en": "Roof inspections come up for reminders in good time, quotes for repairs are followed up."
+   },
+   "beispiel": {
+    "de": "Beispiel Bedachungen AG: Erinnerung «Dachkontrolle nach dem Winter» an die Verwaltung Muster AG.",
+    "fr": "Beispiel Bedachungen AG : rappel « Contrôle de toiture après l’hiver » à la gérance Muster AG.",
+    "it": "Beispiel Bedachungen AG: promemoria «Controllo del tetto dopo l’inverno» all’amministrazione Muster AG.",
+    "en": "Beispiel Bedachungen AG: reminder “Roof inspection after the winter” to the property manager Muster AG."
+   },
+   "entwurf": {
+    "art": "service",
+    "an": "Verwaltung Muster AG",
+    "betreff": "Dachkontrolle: Termin vereinbaren",
+    "absaetze": [
+     "Guten Tag Verwaltung Muster AG",
+     "Am 15.03.2027 steht der Service für Ihr Dach an. Wir prüfen Eindeckung, Spenglerarbeiten und Dachrinnen und reinigen die Abläufe, damit das Wasser sicher abfliesst.",
+     "Antworten Sie einfach auf diese Mail mit zwei, drei passenden Terminen.",
+     "Freundliche Grüsse\nBeispiel Bedachungen AG"
+    ]
+   }
+  },
+  "fotografie-eventtechnik": {
+   "paket": null,
+   "nutzen": {
+    "de": "Anfragen für Anlässe beantwortet Meyssens aus Ihren Vorlagen, Offerten fassen nach.",
+    "fr": "Meyssens répond aux demandes d’événements à partir de vos modèles, les offres sont relancées.",
+    "it": "Meyssens risponde alle richieste per eventi con i Suoi modelli, si dà seguito alle offerte.",
+    "en": "Meyssens answers event enquiries from your templates, quotes are followed up."
+   },
+   "beispiel": {
+    "de": "Beispiel Eventtechnik GmbH: Offerte «Ton und Licht Jubiläumsfeier», CHF 2'900 – Nachfrage als Entwurf.",
+    "fr": "Beispiel Eventtechnik GmbH : offre « Son et lumière fête d’anniversaire », CHF 2'900 – relance sous forme de brouillon.",
+    "it": "Beispiel Eventtechnik GmbH: offerta «Audio e luci festa di anniversario», CHF 2'900 – promemoria per l’offerta come bozza.",
+    "en": "Beispiel Eventtechnik GmbH: quote “Sound and lighting, anniversary party”, CHF 2'900 – follow-up as a draft."
+   },
+   "entwurf": {
+    "art": "offerte",
+    "an": "Nina Muster",
+    "betreff": "Ihre Offerte O-2027-011: Ton und Licht Jubiläumsfeier",
+    "absaetze": [
+     "Guten Tag Nina Muster",
+     "Haben Sie unsere Offerte O-2027-011 (Ton und Licht Jubiläumsfeier) erhalten? Gerne beantworte ich Ihre Fragen.",
+     "Freundliche Grüsse\nBeispiel Eventtechnik GmbH"
+    ]
+   }
+  },
+  "gebaeudetechnik": {
+   "paket": "paket_buero",
+   "nutzen": {
+    "de": "Anlagen mit Wartungsvertrag kommen rechtzeitig an die Reihe, und Offerten für Ersatz fassen nach.",
+    "fr": "Les installations sous contrat de maintenance reviennent à temps au programme, et les offres de remplacement sont relancées.",
+    "it": "Gli impianti con contratto di manutenzione tornano per tempo in programma, e si dà seguito alle offerte di sostituzione.",
+    "en": "Systems with a maintenance contract come up in good time, and quotes for replacements are followed up."
+   },
+   "beispiel": {
+    "de": "Beispiel Gebäudetechnik AG: Erinnerung «Wartung Lüftungsanlage fällig im April» an die Stiftung Musterhaus.",
+    "fr": "Beispiel Gebäudetechnik AG : rappel « Maintenance de la ventilation due en avril » à la fondation Musterhaus.",
+    "it": "Beispiel Gebäudetechnik AG: promemoria «Manutenzione impianto di ventilazione in scadenza ad aprile» alla fondazione Musterhaus.",
+    "en": "Beispiel Gebäudetechnik AG: reminder “Ventilation system maintenance due in April” to the Musterhaus foundation."
+   },
+   "entwurf": {
+    "art": "service",
+    "an": "Stiftung Musterhaus",
+    "betreff": "Anlagenservice: Termin vereinbaren",
+    "absaetze": [
+     "Guten Tag Stiftung Musterhaus",
+     "Am 01.04.2027 steht der Service für die Lüftungsanlage an. Wir prüfen Funktion und Einstellungen Ihrer Anlage und regulieren sie bei Bedarf neu ein.",
+     "Antworten Sie einfach auf diese Mail mit zwei, drei passenden Terminen.",
+     "Freundliche Grüsse\nBeispiel Gebäudetechnik AG"
+    ]
+   }
+  },
+  "immobilienverwaltungen": {
+   "paket": "paket_buero",
+   "nutzen": {
+    "de": "Fehlende Unterlagen von Mietern fordert Meyssens an, offene Rechnungen werden erinnert.",
+    "fr": "Meyssens demande les documents manquants des locataires, les factures ouvertes font l’objet d’un rappel.",
+    "it": "Meyssens richiede i documenti mancanti degli inquilini, le fatture aperte ricevono un sollecito.",
+    "en": "Meyssens requests missing documents from tenants, open invoices get a reminder."
+   },
+   "beispiel": {
+    "de": "Beispiel Verwaltung AG: Unterlagen «Betreibungsauszug und Lohnausweis» für Mietinteressentin Muster, Erinnerung als Entwurf.",
+    "fr": "Beispiel Verwaltung AG : documents « Extrait des poursuites et certificat de salaire » pour la candidate locataire Muster, rappel sous forme de brouillon.",
+    "it": "Beispiel Verwaltung AG: documenti «Estratto esecuzioni e certificato di salario» per la candidata inquilina Muster, promemoria come bozza.",
+    "en": "Beispiel Verwaltung AG: documents “Debt collection extract and salary certificate” for prospective tenant Muster, reminder as a draft."
+   },
+   "entwurf": {
+    "art": "unterlagen",
+    "an": "Laura Muster",
+    "betreff": "Erinnerung: Unterlagen für «Bewerbung Wohnung Beispielweg 7»",
+    "absaetze": [
+     "Guten Tag Laura Muster",
+     "Kurze Erinnerung zu «Bewerbung Wohnung Beispielweg 7» (Frist 15.02.2027).",
+     "Es fehlen noch:\n- Betreibungsauszug\n- Lohnausweis",
+     "Hier können Sie sie hochladen:\n[persönlicher Hochlade-Link]",
+     "Freundliche Grüsse\nBeispiel Verwaltung AG"
+    ]
+   }
+  },
+  "kindergaerten-schulen": {
+   "paket": null,
+   "nutzen": {
+    "de": "Fehlende Formulare von Eltern fordert Meyssens an und erinnert, bis alles da ist.",
+    "fr": "Meyssens demande aux parents les formulaires manquants et relance jusqu’à ce que tout soit là.",
+    "it": "Meyssens richiede ai genitori i moduli mancanti e invia promemoria finché non è arrivato tutto.",
+    "en": "Meyssens requests missing forms from parents and sends reminders until everything is in."
+   },
+   "beispiel": {
+    "de": "Beispiel Privatschule: Unterlagen «Anmeldeformular und Notfallkontakt» für Familie Muster, Erinnerung als Entwurf.",
+    "fr": "Beispiel Privatschule : documents « Formulaire d’inscription et contact d’urgence » pour la famille Muster, rappel sous forme de brouillon.",
+    "it": "Beispiel Privatschule: documenti «Modulo d’iscrizione e contatto d’emergenza» per la famiglia Muster, promemoria come bozza.",
+    "en": "Beispiel Privatschule: documents “Registration form and emergency contact” for the Muster family, reminder as a draft."
+   },
+   "entwurf": {
+    "art": "unterlagen",
+    "an": "Familie Muster",
+    "betreff": "Erinnerung: Unterlagen für «Anmeldung Schuljahr 2027/28»",
+    "absaetze": [
+     "Guten Tag Familie Muster",
+     "Kurze Erinnerung zu «Anmeldung Schuljahr 2027/28» (Frist 15.02.2027).",
+     "Es fehlen noch:\n- Anmeldeformular\n- Notfallkontakt",
+     "Hier können Sie sie hochladen:\n[persönlicher Hochlade-Link]",
+     "Freundliche Grüsse\nBeispiel Privatschule"
+    ]
+   }
+  },
+  "kuechenbau-moebelbau": {
+   "paket": "paket_buero",
+   "nutzen": {
+    "de": "Offerten für Küchen fassen nach, Rechnungen mit QR-Zahlteil liegen zum Freigeben bereit.",
+    "fr": "Les offres de cuisines sont relancées, les factures avec section paiement QR sont prêtes à être validées.",
+    "it": "Si dà seguito alle offerte per cucine, le fatture con sezione di pagamento QR sono pronte da approvare.",
+    "en": "Kitchen quotes are followed up, invoices with a QR payment part are ready for approval."
+   },
+   "beispiel": {
+    "de": "Beispiel Küchen AG: Offerte «Küche Einfamilienhaus», CHF 28'400 – erste Nachfrage nach 7 Tagen als Entwurf.",
+    "fr": "Beispiel Küchen AG : offre « Cuisine maison individuelle », CHF 28'400 – première relance après 7 jours sous forme de brouillon.",
+    "it": "Beispiel Küchen AG: offerta «Cucina casa unifamiliare», CHF 28'400 – primo promemoria per l’offerta dopo 7 giorni come bozza.",
+    "en": "Beispiel Küchen AG: quote “Kitchen, detached house”, CHF 28'400 – first follow-up after 7 days as a draft."
+   },
+   "entwurf": {
+    "art": "offerte",
+    "an": "Thomas Muster",
+    "betreff": "Ihre Offerte O-2027-016: Küche Einfamilienhaus",
+    "absaetze": [
+     "Guten Tag Thomas Muster",
+     "Haben Sie unsere Offerte O-2027-016 (Küche Einfamilienhaus) erhalten? Gerne beantworte ich Ihre Fragen.",
+     "Freundliche Grüsse\nBeispiel Küchen AG"
+    ]
+   }
+  },
+  "malerei-gipserei": {
+   "paket": "paket_buero",
+   "nutzen": {
+    "de": "Offerten für Renovationen fassen nach, und überfällige Rechnungen werden erinnert.",
+    "fr": "Les offres de rénovation sont relancées, et les factures échues font l’objet d’un rappel.",
+    "it": "Si dà seguito alle offerte per ristrutturazioni, e le fatture scadute ricevono un sollecito.",
+    "en": "Renovation quotes are followed up, and overdue invoices get a reminder."
+   },
+   "beispiel": {
+    "de": "Malerei Beispiel GmbH: Offerte «Fassade Mehrfamilienhaus», CHF 36'900 – Nachfrage als Entwurf.",
+    "fr": "Malerei Beispiel GmbH : offre « Façade immeuble locatif », CHF 36'900 – relance sous forme de brouillon.",
+    "it": "Malerei Beispiel GmbH: offerta «Facciata casa plurifamiliare», CHF 36'900 – promemoria per l’offerta come bozza.",
+    "en": "Malerei Beispiel GmbH: quote “Facade, apartment building”, CHF 36'900 – follow-up as a draft."
+   },
+   "entwurf": {
+    "art": "offerte",
+    "an": "Peter Muster",
+    "betreff": "Ihre Offerte O-2027-033: Fassade Mehrfamilienhaus",
+    "absaetze": [
+     "Guten Tag Peter Muster",
+     "Haben Sie unsere Offerte O-2027-033 (Fassade Mehrfamilienhaus) erhalten? Gerne beantworte ich Ihre Fragen.",
+     "Freundliche Grüsse\nMalerei Beispiel GmbH"
+    ]
+   }
+  },
+  "schlosserei-metallbau": {
+   "paket": "paket_buero",
+   "nutzen": {
+    "de": "Offerten für Geländer und Tore fassen nach, Unterhaltsaufträge kommen rechtzeitig in Erinnerung.",
+    "fr": "Les offres pour garde-corps et portails sont relancées, les travaux d’entretien sont rappelés à temps.",
+    "it": "Si dà seguito alle offerte per ringhiere e cancelli, i lavori di manutenzione vengono ricordati per tempo.",
+    "en": "Quotes for railings and gates are followed up, maintenance jobs come up for reminders in good time."
+   },
+   "beispiel": {
+    "de": "Beispiel Metallbau AG: Offerte «Balkongeländer», CHF 9'600 – Nachfrage als Entwurf.",
+    "fr": "Beispiel Metallbau AG : offre « Garde-corps de balcon », CHF 9'600 – relance sous forme de brouillon.",
+    "it": "Beispiel Metallbau AG: offerta «Ringhiera balcone», CHF 9'600 – promemoria per l’offerta come bozza.",
+    "en": "Beispiel Metallbau AG: quote “Balcony railing”, CHF 9'600 – follow-up as a draft."
+   },
+   "entwurf": {
+    "art": "offerte",
+    "an": "Susanne Muster",
+    "betreff": "Ihre Offerte O-2027-021: Balkongeländer",
+    "absaetze": [
+     "Guten Tag Susanne Muster",
+     "Haben Sie unsere Offerte O-2027-021 (Balkongeländer) erhalten? Gerne beantworte ich Ihre Fragen.",
+     "Freundliche Grüsse\nBeispiel Metallbau AG"
+    ]
+   }
+  },
+  "umzug-reinigung": {
+   "paket": null,
+   "nutzen": {
+    "de": "Anfragen für Umzüge beantwortet Meyssens aus Ihren Vorlagen, Offerten fassen nach.",
+    "fr": "Meyssens répond aux demandes de déménagement à partir de vos modèles, les offres sont relancées.",
+    "it": "Meyssens risponde alle richieste di trasloco con i Suoi modelli, si dà seguito alle offerte.",
+    "en": "Meyssens answers removal enquiries from your templates, quotes are followed up."
+   },
+   "beispiel": {
+    "de": "Beispiel Umzüge GmbH: Anfrage «Umzug 3½-Zimmer-Wohnung am 30.04.» – Antwort mit Besichtigungstermin als Entwurf.",
+    "fr": "Beispiel Umzüge GmbH : demande « Déménagement appartement de 3½ pièces le 30.04. » – réponse avec date de visite sous forme de brouillon.",
+    "it": "Beispiel Umzüge GmbH: richiesta «Trasloco appartamento di 3½ locali il 30.04.» – risposta con data di sopralluogo come bozza.",
+    "en": "Beispiel Umzüge GmbH: enquiry “Move, 3½-room flat on 30.04.” – reply with a viewing date as a draft."
+   },
+   "entwurf": {
+    "art": "anfrage",
+    "an": "Lea Muster",
+    "betreff": "Re: Umzug 3½-Zimmer-Wohnung am 30.04.",
+    "absaetze": [
+     "Guten Tag Lea Muster",
+     "Vielen Dank für Ihre Anfrage zu «Umzug 3½-Zimmer-Wohnung am 30.04.». [Text aus Ihrer Vorlage, mit Vorschlag für einen Besichtigungstermin]",
+     "Freundliche Grüsse\nBeispiel Umzüge GmbH"
+    ]
+   }
+  },
+  "vereine": {
+   "paket": null,
+   "nutzen": {
+    "de": "Offene Mitgliederbeiträge werden freundlich erinnert, mit QR-Zahlteil.",
+    "fr": "Les cotisations ouvertes font l’objet d’un rappel aimable, avec section paiement QR.",
+    "it": "Le quote sociali aperte ricevono un sollecito cortese, con sezione di pagamento QR.",
+    "en": "Open membership fees get a friendly reminder, with a QR payment part."
+   },
+   "beispiel": {
+    "de": "Beispiel Turnverein: Erinnerung «Mitgliederbeitrag 2027, CHF 120» an Herrn Muster als Entwurf.",
+    "fr": "Beispiel Turnverein : rappel « Cotisation 2027, CHF 120 » à M. Muster sous forme de brouillon.",
+    "it": "Beispiel Turnverein: promemoria «Quota sociale 2027, CHF 120» al signor Muster come bozza.",
+    "en": "Beispiel Turnverein: reminder “Membership fee 2027, CHF 120” to Mr Muster as a draft."
+   },
+   "entwurf": {
+    "art": "zahlung",
+    "an": "Daniel Muster",
+    "betreff": "Zahlungserinnerung zu Rechnung R-2027-057",
+    "absaetze": [
+     "Guten Tag Daniel Muster",
+     "Unsere Rechnung R-2027-057 vom 08.01.2027 über CHF 120.00 war am 07.02.2027 fällig und ist bei uns noch offen. Bitte überweisen Sie den Betrag bis 22.02.2027. Falls Sie bereits bezahlt haben, ist diese Nachricht gegenstandslos.",
+     "Freundliche Grüsse\nBeispiel Turnverein"
+    ]
+   }
+  }
+ }
+}

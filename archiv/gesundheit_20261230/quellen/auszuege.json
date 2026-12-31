@@ -1,0 +1,2558 @@
+{
+ "produkte.json": [
+  {
+   "slug": "online-terminanfrage-zahnarztpraxis",
+   "branche": "zahnarztpraxen",
+   "name": "Online-Terminanfrage für Zahnarztpraxen",
+   "kurzbeschreibung": "Patientinnen und Patienten fragen einen Termin über ein kurzes Formular auf Ihrer Website an, statt anzurufen. Das Formular fragt nur, was für die Terminplanung nötig ist, und legt einen Entwurf für die Bestätigung an. Gebucht wird nicht automatisch: Die MPA wählt den Termin und gibt die Antwort frei.",
+   "problem": "Terminwünsche kommen meist per Telefon, auch während die MPA am Behandlungsstuhl assistiert. Name, Anliegen und mögliche Zeiten werden auf einem Zettel oder direkt in der Praxissoftware notiert, bei Unklarheiten folgt ein Rückruf. Anfragen per E-Mail kommen oft unvollständig an und enthalten manchmal mehr Gesundheitsangaben, als für einen Termin nötig wären.",
+   "loesung": "Ein Formular mit festen Auswahlfeldern nimmt die Anfrage auf: Art des Termins wie Kontrolle oder Dentalhygiene, neu oder bereits in Behandlung, bevorzugte Tage und Zeiten, Kontakt. Ein Freitextfeld für Beschwerden gibt es bewusst nicht. Bei Schmerzen oder nach einem Unfall verweist das Formular auf die Telefonnummer der Praxis. Jede Anfrage erscheint geordnet in einer Liste, zusammen mit einem Entwurf für die Terminbestätigung.",
+   "mensch": "Die MPA entscheidet, welcher Termin passt, trägt ihn in die Praxissoftware ein und gibt die Bestätigung frei. Ohne Freigabe geht keine Nachricht hinaus. Ob die Praxis neue Patientinnen und Patienten aufnimmt, legt die Praxis fest, nicht das Formular.",
+   "fuer_wen": "Für Zahnarztpraxen, deren Telefon zu Stosszeiten besetzt ist. Für Praxen, die online erreichbar sein möchten, ohne eine Direktbuchung in die Praxissoftware einzurichten.",
+   "aufwand": "klein",
+   "personendaten": true,
+   "daten": "Schon eine Terminanfrage kann zeigen, dass jemand Patientin oder Patient einer Praxis ist. Das EDÖB empfiehlt dafür eine gesicherte Übermittlung oder eine Einwilligung nach vorheriger Information, und nur die nötigen Angaben. Arbeitet ein IT-Dienstleister mit, ist zu klären, wie die Geheimhaltung geregelt wird. Als Beispiel: In einem Schlussbericht von 2023 zu Covid-Testzentren hielt der EDÖB fest, dass sie dort vertraglich sicherzustellen war.",
+   "quellen": [
+    {
+     "titel": "EDÖB, Merkblatt zu Patientenformularen für ärztliche und therapeutische Konsultationen",
+     "url": "https://www.edoeb.admin.ch/dam/de/sd-web/aM0429bnFlib/Merkblatt_Erläuterungen%20Patientenformularen%20ärztliche%20und%20therapeutische%20Konsultationen_DE.pdf"
+    },
+    {
+     "titel": "EDÖB, Bekanntgabe von Patientendaten",
+     "url": "https://www.edoeb.admin.ch/de/bekanntgabe-von-patientendaten"
+    },
+    {
+     "titel": "EDÖB, Schlussbericht vom 16.03.2023 zu Covid-Testzentren (Einzelfall)",
+     "url": "https://www.newsd.admin.ch/newsd/message/attachments/77556.pdf"
+    }
+   ],
+   "status": "Individuell auf Anfrage",
+   "geprueft": "2026-11-08",
+   "seo_titel": "Online-Terminanfrage für Zahnarztpraxen | Meyssens",
+   "seo_beschreibung": "Patienten fragen Termine per Formular an, die MPA bestätigt. Ohne Symptomfeld, Datenminimierung, nDSG im Blick. Jetzt unverbindlich anfragen."
+  },
+  {
+   "slug": "laborauftrag-zahnarztpraxis",
+   "branche": "zahnarztpraxen",
+   "name": "Labor- und Materialbestellung",
+   "kurzbeschreibung": "Laboraufträge und Nachbestellungen von Verbrauchsmaterial entstehen aus einer festen Vorlage statt per Telefon oder freier E-Mail. Der Ablauf legt den Auftrag als Entwurf an, führt eine Liste offener Bestellungen und erinnert, wenn eine Arbeit kurz vor dem Termin noch fehlt. Abgeschickt wird erst nach Ihrer Freigabe.",
+   "problem": "Laboraufträge gehen je nach Labor per Formular, E-Mail oder Telefon hinaus, Material wird oft dann bestellt, wenn ein Fach leer ist. Wann eine Arbeit zurückkommt, steht auf einem Zettel oder ist nur einer Person bekannt. Fehlt eine Lieferung kurz vor dem Patiententermin, beginnt das Nachtelefonieren.",
+   "loesung": "Pro Labor gibt es eine Vorlage mit den Angaben, die dieses Labor braucht, und für das Material eine Liste mit der üblichen Bestellmenge. Der Ablauf füllt den Auftrag mit einer Fall-Nummer statt mit dem Namen, setzt das gewünschte Lieferdatum und legt einen Entwurf an. Offene Aufträge erscheinen in einer Übersicht, und einige Tage vor dem Patiententermin kommt eine Erinnerung an die Praxis, falls die Arbeit noch nicht eingetroffen ist.",
+   "mensch": "Den Inhalt des Laborauftrags bestimmt die Zahnärztin oder der Zahnarzt. Die MPA prüft jeden Entwurf und schickt ihn ab. Welche Mengen bestellt werden und bei welchem Lieferanten, bleibt Ihre Entscheidung.",
+   "fuer_wen": "Für Praxen, die mit einem oder mehreren Dentallabors zusammenarbeiten und offene Arbeiten im Blick behalten möchten. Für Praxen, in denen mehrere Personen Material nachbestellen.",
+   "aufwand": "klein",
+   "personendaten": true,
+   "daten": "Der Auftrag nennt eine Fall-Nummer statt des Namens. Die Zuordnung zur Person bleibt in der Praxissoftware. Auch eine Fall-Nummer mit Angaben zur Arbeit bleibt für die Praxis ein Personenbezug, deshalb gelten die Bedingungen unten.",
+   "quellen": [
+    {
+     "titel": "EDÖB, Bekanntgabe von Patientendaten",
+     "url": "https://www.edoeb.admin.ch/de/bekanntgabe-von-patientendaten"
+    }
+   ],
+   "status": "Individuell auf Anfrage",
+   "geprueft": "2026-11-08",
+   "seo_titel": "Laborauftrag Zahnarztpraxis digital vorbereiten | Meyssens",
+   "seo_beschreibung": "Laboraufträge und Materialbestellungen aus Vorlagen, mit Fall-Nummer statt Namen. Die MPA prüft und versendet. Jetzt unverbindlich anfragen."
+  },
+  {
+   "slug": "praxis-textbausteine",
+   "branche": "zahnarztpraxen",
+   "name": "Textbausteine für Praxistelefon und E-Mail",
+   "kurzbeschreibung": "Eine gemeinsame Sammlung geprüfter Antworten auf wiederkehrende Fragen am Praxistelefon und per E-Mail: Öffnungszeiten, Anfahrt, Notfalldienst, Ablauf einer Dentalhygiene, was zur ersten Konsultation mitzubringen ist. Das eigene Praxisteam findet die passende Antwort schnell und passt sie an. Meyssens ist kein externer Telefonservice und kein Callcenter; eine Sprach-KI, die Patientenanrufe entgegennimmt, gehört ausdrücklich nicht dazu.",
+   "problem": "Viele Anrufe und E-Mails drehen sich um dieselben Fragen. Jede Person im Team antwortet etwas anders, und Angaben wie die Nummer des Notfalldienstes oder die Ferienabwesenheit sind an mehreren Orten notiert und nicht immer aktuell. Neue Mitarbeitende fragen nach, bis sie die Antworten kennen, und das Telefon klingelt währenddessen weiter.",
+   "loesung": "Die Praxis hinterlegt ihre Antworten einmal, geordnet nach Thema, zum Beispiel: Öffnungszeiten und Ferien, Anfahrt und Parkplätze, Notfalldienst ausserhalb der Sprechstunde, Ablauf einer Dentalhygiene, Unterlagen für die erste Konsultation, Absage und Verschiebung eines Termins. Am Telefon dient die Sammlung als Nachschlagewerk, bei E-Mails entsteht aus dem passenden Textbaustein ein Antwortentwurf. Ändert sich eine Angabe, wird sie an einer Stelle angepasst und gilt danach in allen Textbausteinen.",
+   "mensch": "Die Praxis entscheidet, welche Antworten in die Sammlung kommen und wer sie ändern darf. Anrufe nimmt weiterhin das eigene Team entgegen. Jeder E-Mail-Entwurf wird gelesen und von einer Person abgeschickt. Fragen zur Behandlung beantwortet weiterhin die Zahnärztin oder der Zahnarzt.",
+   "fuer_wen": "Für Praxisteams mit mehreren MPA oder wechselnden Teilzeitpensen. Für Praxen, die einheitlich antworten und neue Mitarbeitende schneller einarbeiten möchten. Und für Praxen in der Planung oder bei einer Übernahme, die von Anfang an festlegen wollen, wie das Team am Telefon und per Mail antwortet.",
+   "aufwand": "klein",
+   "personendaten": true,
+   "daten": "Die Sammlung selbst enthält keine Patientendaten. Nach Art. 321 StGB unterstehen Zahnärztinnen und Zahnärzte sowie ihre Hilfspersonen dem Berufsgeheimnis; der EDÖB nennt als Beispiele für Hilfspersonen im Gesundheitswesen unter anderem Praxisassistenzen und IT-Dienstleister. Für Antwortentwürfe auf E-Mails von Patientinnen und Patienten gelten die Bedingungen unten.",
+   "quellen": [
+    {
+     "titel": "EDÖB, Bekanntgabe von Patientendaten",
+     "url": "https://www.edoeb.admin.ch/de/bekanntgabe-von-patientendaten"
+    },
+    {
+     "titel": "Schweizerisches Strafgesetzbuch, Art. 321 Verletzung des Berufsgeheimnisses (SR 311.0)",
+     "url": "https://www.fedlex.admin.ch/eli/cc/54/757_781_799/de#art_321"
+    },
+    {
+     "titel": "SSO, Notfälle: kantonale Notfalldienste",
+     "url": "https://www.sso.ch/de/notfaelle"
+    }
+   ],
+   "status": "Individuell auf Anfrage",
+   "geprueft": "2026-11-13",
+   "seo_titel": "Textbausteine für Praxistelefon und E-Mail | Meyssens",
+   "seo_beschreibung": "Kein Callcenter: geprüfte Antworten zu Öffnungszeiten, Notfalldienst und Dentalhygiene für Ihr Praxisteam am Telefon. Jetzt unverbindlich anfragen.",
+   "faq": [
+    {
+     "frage": "Ist das ein Telefonservice oder Callcenter für Arzt- und Zahnarztpraxen?",
+     "antwort": "Nein. Meyssens nimmt keine Anrufe für Praxen entgegen und betreibt kein Callcenter. Die Textbausteine sind ein Nachschlagewerk für das eigene Praxisteam am Telefon und eine Vorlage für E-Mail-Entwürfe, die eine Person aus der Praxis prüft und abschickt."
+    },
+    {
+     "frage": "Was gilt beim Berufsgeheimnis, wenn Dritte am Praxistelefon mithelfen?",
+     "antwort": "Nach Art. 321 StGB unterstehen Zahnärztinnen und Zahnärzte sowie ihre Hilfspersonen dem Berufsgeheimnis. Der EDÖB nennt als Beispiele für Hilfspersonen unter anderem medizinische Sekretariate, Praxisassistenzen und IT-Dienstleister und hält fest, dass nur Daten bekanntgegeben werden dürfen, die für die Aufgabe des Empfängers notwendig sind. Ob ein externer Dienst eingebunden werden kann, ist im Einzelfall zu klären."
+    },
+    {
+     "frage": "Welche Nummer gehört in den Textbaustein zum Notfalldienst?",
+     "antwort": "Die SSO schreibt, dass bei Zahnunfällen oder Zahnschmerzen die Notfalldienste der kantonalen SSO-Sektionen erreichbar sind, und führt die Nummern nach Kanton auf, in einzelnen Kantonen nach Region. Die Praxis hinterlegt die für sie geltende Nummer einmal; ändert sie sich, wird sie an einer Stelle angepasst."
+    },
+    {
+     "frage": "Dürfen Antworten mit Patientenangaben per E-Mail verschickt werden?",
+     "antwort": "Nach dem EDÖB muss die Bekanntgabe von Patientendaten per E-Mail durch Massnahmen wie Verschlüsselung gesichert werden, ausser die Patientin oder der Patient wurde über die Risiken aufgeklärt und hat eingewilligt. Der Ablauf erstellt deshalb nur Entwürfe; den Versand entscheidet die Praxis."
+    },
+    {
+     "frage": "Gehört eine Laboranbindung dazu?",
+     "antwort": "Nein. Eine technische Anbindung an ein Labor ist nicht Teil dieses Ablaufs. Laboraufträge und Materialbestellungen aus einer festen Vorlage beschreibt der Ablauf «Labor- und Materialbestellung» für Zahnarztpraxen."
+    }
+   ],
+   "weiterlesen": [
+    {
+     "url": "/ratgeber/patientenformular-datenschutz/",
+     "titel": "Patientenformulare und Datenschutz",
+     "grund": "Ratgeber: was beim Erfassen von Patientenangaben in der Praxis gilt."
+    },
+    {
+     "url": "/branchen/arztpraxen/",
+     "titel": "Arztpraxen",
+     "grund": "Allgemeine Fragen beantworten und das Praxisteam entlasten, ohne Patientendaten preiszugeben."
+    }
+   ]
+  },
+  {
+   "slug": "arbeitszeit-pflege",
+   "branche": "pflegeheime-spitex",
+   "name": "Arbeitszeiterfassung für Pflege und Spitex",
+   "kurzbeschreibung": "Mitarbeitende erfassen Arbeitszeiten und Pausen am Handy oder Terminal, auch bei Einsätzen unterwegs. Am Monatsende liegt der Abschluss pro Person als Entwurf bereit, mit Hinweisen auf fehlende Einträge und auf Abweichungen von Regeln, die Ihr Betrieb hinterlegt. Freigabe und Korrekturen bleiben bei der Leitung.",
+   "problem": "Zeiten werden in vielen Betrieben auf Papier, in Tabellen oder in mehreren Systemen erfasst. Zum Monatsende tragen Teamleitungen die Stunden zusammen, klären Lücken nach und geben sie an die Lohnbuchhaltung weiter. Dass die Arbeitszeit erfasst werden muss, ist vorgeschrieben, wie viel Handarbeit dabei anfällt, ist von Betrieb zu Betrieb verschieden.",
+   "loesung": "Beginn, Pausen und Ende werden direkt erfasst, bei der Spitex auch für Einsatztage unterwegs. Der Ablauf vergleicht die Einträge mit dem Dienstplan, markiert fehlende Pausen oder Lücken und prüft Regeln, die der Betrieb hinterlegt, etwa zu Ruhezeiten. Am Monatsende entsteht pro Person ein Abschluss als Entwurf für die Lohnbuchhaltung.",
+   "mensch": "Die Mitarbeitenden bestätigen ihre Zeiten. Die Teamleitung klärt Hinweise, korrigiert bei Bedarf und gibt den Abschluss frei. Welche Regeln gelten, legt der Betrieb fest, der Ablauf trifft keine arbeitsrechtliche Beurteilung.",
+   "fuer_wen": "Für Pflegeheime und Spitex-Organisationen mit Schichtdiensten und Teilzeitpensen. Für Betriebe, die Zeiten heute auf Papier oder in Tabellen zusammentragen.",
+   "aufwand": "klein",
+   "personendaten": true,
+   "daten": "Arbeitszeiten sind Personendaten der Mitarbeitenden. Pflegerische Inhalte werden in diesem Ablauf nicht erfasst.",
+   "quellen": [
+    {
+     "titel": "SECO, Arbeitszeiterfassung",
+     "url": "https://www.seco.admin.ch/de/arbeitszeiterfassung"
+    }
+   ],
+   "status": "Individuell auf Anfrage",
+   "geprueft": "2026-10-26",
+   "seo_titel": "Zeiterfassung-App für Pflegeheim und Spitex | Meyssens",
+   "seo_beschreibung": "Zeiten und Pausen am Handy erfassen, Abgleich mit dem Dienstplan, Monatsabschluss als Entwurf. Für Heime und Spitex in der Schweiz. Jetzt anfragen.",
+   "h1": "Zeiterfassung-App für Pflegeheim und Spitex: Monatsabschluss als Entwurf"
+  },
+  {
+   "slug": "besichtigung-pflegeheim",
+   "branche": "pflegeheime-spitex",
+   "name": "Besichtigungen und Informationsgespräche",
+   "kurzbeschreibung": "Angehörige und Interessierte wählen online einen Termin für eine Besichtigung oder ein Informationsgespräch. Bestätigung und Erinnerung enthalten nur neutrale Angaben wie Datum, Ort und Ansprechperson. Welche Termine angeboten werden und was besprochen wird, bestimmt der Betrieb.",
+   "problem": "Anfragen für Besichtigungen kommen per Telefon, oft dann, wenn die zuständige Person im Haus unterwegs ist. Termine werden mehrfach hin- und hergeschoben, Erinnerungen von Hand verschickt oder vergessen. Für Angehörige, die selbst berufstätig sind, ist das telefonische Abstimmen zusätzlich schwierig.",
+   "loesung": "Der Betrieb gibt Zeitfenster für Besichtigungen oder Informationsgespräche frei. Interessierte buchen über einen Link auf der Website mit Name und Kontakt, ohne Angaben zur Gesundheit. Bestätigung und Erinnerung am Vortag liegen als Entwürfe mit neutralem Inhalt bereit.",
+   "mensch": "Der Betrieb entscheidet, welche Termine angeboten werden, und führt das Gespräch. Die Buchung ist keine Anmeldung und kein Eintrag auf einer Warteliste. Wo die Vermittlung von Pflegeplätzen über eine Behörde läuft, wie in Basel-Stadt, verweist die Seite darauf.",
+   "fuer_wen": "Für Pflegeheime, die Besichtigungen planbarer machen möchten. Für Spitex-Organisationen, die Informationsgespräche für neue Klientinnen und Klienten anbieten.",
+   "aufwand": "klein",
+   "personendaten": true,
+   "daten": "Für die Buchung genügen Name und Kontakt. Gesundheitsangaben werden bewusst nicht abgefragt.",
+   "quellen": [
+    {
+     "titel": "Kanton Basel-Stadt, Merkblatt Pflegeplatzvermittlung (ab 1.1.2026)",
+     "url": "https://media.bs.ch/original_file/fbf29e2106c8e290be8a25851d07821081592536/merkblatt-pflegeplatzvermittlung-2026-01-01.pdf"
+    }
+   ],
+   "status": "Individuell auf Anfrage",
+   "geprueft": "2026-11-08",
+   "seo_titel": "Besichtigung im Pflegeheim online buchen | Meyssens",
+   "seo_beschreibung": "Angehörige buchen Besichtigungen und Informationsgespräche online, ohne Gesundheitsangaben, Bestätigung als Entwurf. Jetzt unverbindlich anfragen."
+  },
+  {
+   "slug": "abrechnung-vorpruefung",
+   "branche": "pflegeheime-spitex",
+   "name": "Vorprüfung der Leistungsabrechnung",
+   "kurzbeschreibung": "Bevor die Abrechnung hinausgeht, prüft der Ablauf den Export aus Ihrer Pflegesoftware auf fehlende Pflichtfelder und Unstimmigkeiten. Er erstellt eine Warnliste, kürzt nichts und ändert nichts. Freigabe und Versand über MediData oder H-Net bleiben beim Betrieb.",
+   "problem": "Leistungen werden in der Pflegesoftware erfasst und für die Abrechnung exportiert. Fehlende Angaben oder Widersprüche fallen oft erst auf, wenn eine Rechnung zurückkommt. Mit der elektronischen Abrechnung, die etwa in Basel-Stadt ab 2026 verbindlich wird, kommen neue Formate und Pflichtfelder dazu.",
+   "loesung": "Der Ablauf liest den Export aus der Pflegesoftware, prüft Pflichtfelder, Datumsangaben und offensichtliche Widersprüche, etwa Leistungen ausserhalb eines Einsatzzeitraums, und erstellt eine Warnliste. Bei CSV- oder XML-Dateien prüft er zusätzlich das Format, sobald die kantonalen Vorgaben feststehen. Die Datei selbst bleibt unverändert.",
+   "mensch": "Die Administration klärt jede Warnung, korrigiert in der Pflegesoftware und gibt die Abrechnung frei. Pflegerische und medizinische Einschätzungen trifft der Ablauf nie. Den Versand über MediData oder H-Net übernimmt der Betrieb.",
+   "fuer_wen": "Für Spitex-Organisationen und Pflegeheime, die ihre Abrechnung selbst erstellen und mit der elektronischen Abrechnung neue Formate erfüllen müssen.",
+   "aufwand": "klein bis mittel",
+   "personendaten": true,
+   "daten": "Abrechnungsdaten enthalten Gesundheitsdaten von Klientinnen und Klienten und unterstehen dem Berufsgeheimnis. Dieser Ablauf startet deshalb erst nach Vertrag und Rechtsprüfung.",
+   "quellen": [
+    {
+     "titel": "Kanton Basel-Stadt, Merkblatt elektronische Abrechnung Spitex (ab 1.1.2026)",
+     "url": "https://media.bs.ch/original_file/8be94ea464aba4d88e20696573c20cb3d190eecf/merkblatt-elektronische-abrechnung-spitex-2026-01-01.pdf"
+    },
+    {
+     "titel": "Kanton Solothurn, Informationsschreiben Projekt ePflege",
+     "url": "https://so.ch/fileadmin/internet/ddi/ddi-gesa/PDF/Behandlung_und_Pflege/APH/Restkostenfinanzierung/2025-11-19_Informationsschreiben_II_Projekt_ePflege--Kopie-20260105.pdf"
+    },
+    {
+     "titel": "EDÖB, Bekanntgabe von Patientendaten",
+     "url": "https://www.edoeb.admin.ch/de/bekanntgabe-von-patientendaten"
+    }
+   ],
+   "status": "Individuell auf Anfrage",
+   "geprueft": "2026-11-08",
+   "seo_titel": "Spitex-Abrechnung vor dem Versand prüfen | Meyssens",
+   "seo_beschreibung": "Prüft den Export der Pflegesoftware auf fehlende Pflichtfelder und Widersprüche, bevor Sie über MediData oder H-Net abrechnen. Jetzt anfragen."
+  },
+  {
+   "slug": "terminerinnerung-recall-zahnarztpraxis",
+   "branche": "zahnarztpraxen",
+   "name": "Terminerinnerung und Recall für Zahnarztpraxen",
+   "kurzbeschreibung": "Der Ablauf stellt fällige Terminerinnerungen und Recalls als Entwürfe zusammen, nur für Patientinnen und Patienten, die eingewilligt haben. Die MPA prüft die Liste und gibt jede Nachricht frei. Nichts geht automatisch hinaus.",
+   "problem": "Erinnerungen an Termine und an die nächste Kontrolle laufen in vielen Praxen von Hand: Die MPA telefoniert, schreibt Karten oder E-Mails, oft zwischen zwei Behandlungen. Vergessene Termine kosten Zeit am Stuhl, und wer keinen Recall erhält, meldet sich oft erst bei Beschwerden. Gleichzeitig ist schon ein Termin in der Zahnarztpraxis eine Gesundheitsangabe. Der EDÖB stuft auch den rein administrativen Austausch wie Terminvereinbarungen als besonders schützenswert ein (Merkblatt Patientenformulare, 30.09.2025).",
+   "loesung": "Der Ablauf liest aus einem Export der Praxissoftware die anstehenden Termine und die fälligen Kontrollen, aber nur bei Personen mit dokumentierter Einwilligung für den gewählten Kanal. Daraus entsteht eine Liste mit Entwürfen: Erinnerung am Vortag, Recall mit Hinweis auf die fällige Kontrolle und einem Weg zur Terminanfrage. Die Texte nennen weder Diagnose noch Behandlung. Wer keine Einwilligung gegeben hat, erscheint auf einer separaten Liste für den Anruf durch die MPA.",
+   "mensch": "Die MPA prüft jede Liste, streicht Einträge und gibt die Nachrichten frei. Ob und mit welchem Kanal eine Person erinnert wird, entscheidet die Praxis aufgrund der Einwilligung. Ob ein Recall rechtlich als Werbung gilt, ist nicht abschliessend geklärt; für Werbung per E-Mail oder SMS verlangt Art. 3 Abs. 1 lit. o UWG grundsätzlich eine Einwilligung (BAKOM). Wir planen deshalb immer mit Einwilligung.",
+   "fuer_wen": "Für Zahnarztpraxen, die Erinnerungen und Recalls heute von Hand verschicken oder telefonieren. Für Praxen, die einen festen Recall-Rhythmus pflegen und Lücken in der Agenda reduzieren möchten.",
+   "aufwand": "mittel",
+   "personendaten": true,
+   "daten": "Name, Kontaktangabe, Termin und Fälligkeit der Kontrolle sind Gesundheitsdaten im Sinne des Datenschutzgesetzes, weil sie eine Beziehung zur Praxis zeigen. Der Ablauf arbeitet nur mit Personen, die eingewilligt haben, und mit Texten ohne Behandlungsangaben. Der Versand braucht einen gesicherten Kanal oder eine informierte Einwilligung in einen ungesicherten Kanal, wie es der EDÖB beschreibt.",
+   "quellen": [
+    {
+     "titel": "EDÖB, Merkblatt zu Patientenformularen für ärztliche und therapeutische Konsultationen (30.09.2025)",
+     "url": "https://www.edoeb.admin.ch/dam/de/sd-web/aM0429bnFlib/Merkblatt_Erl%C3%A4uterungen%20Patientenformularen%20%C3%A4rztliche%20und%20therapeutische%20Konsultationen_DE.pdf"
+    },
+    {
+     "titel": "BAKOM, Wann ist der Massenversand erlaubt? (Art. 3 Abs. 1 lit. o UWG)",
+     "url": "https://www.bakom.admin.ch/de/wann-ist-der-massenversand-erlaubt"
+    },
+    {
+     "titel": "EDÖB, Bekanntgabe von Patientendaten",
+     "url": "https://www.edoeb.admin.ch/de/bekanntgabe-von-patientendaten"
+    }
+   ],
+   "status": "Individuell auf Anfrage",
+   "geprueft": "2026-11-08",
+   "seo_titel": "Terminerinnerung und Recall Zahnarztpraxis | Meyssens",
+   "seo_beschreibung": "Erinnerungen und Recalls als Entwürfe, nur mit Einwilligung und ohne Behandlungsangaben. Die MPA gibt jede Nachricht frei. Jetzt unverbindlich anfragen.",
+   "faq": [
+    {
+     "frage": "Darf eine Zahnarztpraxis Terminerinnerungen per SMS oder E-Mail verschicken?",
+     "antwort": "Nach dem Merkblatt des EDÖB vom 30.09.2025 gilt schon die Terminvereinbarung als besonders schützenswert und braucht eine sichere Übermittlung. Ein ungesicherter Kanal ist möglich, wenn die Patientin oder der Patient vorher über die Risiken informiert wurde und freiwillig zugestimmt hat, zum Beispiel mit einem Kästchen auf dem Formular."
+    },
+    {
+     "frage": "Ist ein Recall Werbung?",
+     "antwort": "Das ist nicht abschliessend geklärt. Werbung per E-Mail oder SMS braucht nach Art. 3 Abs. 1 lit. o UWG grundsätzlich eine Einwilligung, mit einer Ausnahme für bestehende Kundinnen und Kunden. Der Ablauf arbeitet deshalb nur mit Personen, die eingewilligt haben."
+    },
+    {
+     "frage": "Was steht in einer Erinnerung?",
+     "antwort": "Datum, Uhrzeit, Praxis und ein Hinweis, wie man absagt oder verschiebt. Keine Diagnose und keine Behandlung. Den Text legt die Praxis fest."
+    }
+   ],
+   "weiterlesen": [
+    {
+     "url": "/produkte/online-terminanfrage-zahnarztpraxis/",
+     "titel": "Online-Terminanfrage für Zahnarztpraxen",
+     "grund": "Der Recall führt zur Terminanfrage, die MPA bestätigt den Termin."
+    },
+    {
+     "url": "/branchen/zahnarztpraxen/",
+     "titel": "Zahnarztpraxen: Recht und Praxis",
+     "grund": "Berufsgeheimnis, nDSG und die ganze Patientenreise als Ablauf."
+    }
+   ]
+  },
+  {
+   "slug": "online-terminanfrage-arztpraxis",
+   "branche": "arztpraxen",
+   "name": "Online-Terminanfrage für Arztpraxen",
+   "kurzbeschreibung": "Mit der Online-Terminanfrage fragen Patientinnen und Patienten einen Termin über ein kurzes Formular an, ohne Feld für Beschwerden. Die Anfrage landet in einer geordneten Liste mit einem Entwurf für die Antwort. Das Praxisteam wählt den Termin und gibt die Antwort frei.",
+   "problem": "Viele Praxen sind am Telefon über Stunden besetzt, und Terminwünsche kommen zusätzlich per E-Mail, oft mit Beschwerden im Freitext. Solche E-Mails sind nicht verschlüsselt. Die FMH verlangt für den Austausch von Patientendaten per E-Mail eine Verschlüsselung (Minimalanforderungen IT-Grundschutz), und der EDÖB stuft schon Terminvereinbarungen als besonders schützenswert ein (Merkblatt Patientenformulare, 30.09.2025).",
+   "loesung": "Ein Formular auf der Praxiswebsite fragt nur, was für die Terminplanung nötig ist: Art des Termins, neu oder bereits in Behandlung, bevorzugte Zeiten und Kontakt. Ein Freitextfeld für Beschwerden gibt es bewusst nicht, bei dringenden Anliegen verweist das Formular auf die Telefonnummer und den Notfalldienst. Die Übermittlung ist verschlüsselt, die Anfragen liegen geordnet in einer Liste, zusammen mit einem Antwortentwurf. Für die Antwort per E-Mail fragt das Formular, ob die Person über die Risiken informiert ist und einen ungesicherten Kanal wünscht.",
+   "mensch": "Das Praxisteam entscheidet, welcher Termin passt, trägt ihn in die Praxissoftware ein und gibt die Antwort frei. Medizinische Fragen beantwortet die Ärztin oder der Arzt, nicht das Formular. Ob neue Patientinnen und Patienten aufgenommen werden, legt die Praxis fest.",
+   "fuer_wen": "Für Hausarzt- und Facharztpraxen mit vielen Terminanrufen. Für Praxen, die heute Terminwünsche per unverschlüsselter E-Mail erhalten und das ordnen möchten.",
+   "aufwand": "klein",
+   "personendaten": true,
+   "daten": "Die Anfrage enthält Name, Kontakt und Terminwunsch. Bei einer Arztpraxis lässt schon das Rückschlüsse auf die Gesundheit zu, besonders bei Fachärztinnen und Fachärzten (EDÖB). Deshalb gibt es kein Beschwerdefeld, die Übermittlung ist verschlüsselt, und es gelten die Bedingungen unten.",
+   "quellen": [
+    {
+     "titel": "EDÖB, Merkblatt zu Patientenformularen für ärztliche und therapeutische Konsultationen (30.09.2025)",
+     "url": "https://www.edoeb.admin.ch/dam/de/sd-web/aM0429bnFlib/Merkblatt_Erl%C3%A4uterungen%20Patientenformularen%20%C3%A4rztliche%20und%20therapeutische%20Konsultationen_DE.pdf"
+    },
+    {
+     "titel": "FMH, Minimalanforderungen IT-Grundschutz für Praxisärztinnen und Praxisärzte",
+     "url": "https://www.fmh.ch/files/pdf24/minimalanforderungen-it-grundschutz-praxisaerztinnen-praxisaerzte-d3.pdf"
+    },
+    {
+     "titel": "EDÖB, Bekanntgabe von Patientendaten",
+     "url": "https://www.edoeb.admin.ch/de/bekanntgabe-von-patientendaten"
+    }
+   ],
+   "status": "Individuell auf Anfrage",
+   "geprueft": "2026-11-08",
+   "aktualisiert": "2026-11-08",
+   "seo_titel": "Online-Terminanfrage Arztpraxis mit Datenschutz | Meyssens",
+   "seo_beschreibung": "Termine per Formular statt Telefon, ohne Beschwerdefeld, verschlüsselt übermittelt. Das Praxisteam bestätigt jeden Termin. Jetzt unverbindlich anfragen.",
+   "faq": [
+    {
+     "frage": "Warum gibt es kein Feld für Beschwerden?",
+     "antwort": "Weil es für die Terminplanung nicht nötig ist. Der EDÖB verlangt in seinem Merkblatt zu Patientenformularen, dass nur Angaben erhoben werden, die für die Behandlung erforderlich sind. Beschwerden bespricht die Praxis im Termin oder am Telefon."
+    },
+    {
+     "frage": "Darf die Praxis per E-Mail antworten?",
+     "antwort": "Patientendaten per E-Mail müssen nach den FMH-Minimalanforderungen verschlüsselt sein. Eine unverschlüsselte Antwort ist nach dem EDÖB nur möglich, wenn die Person über die Risiken informiert wurde und freiwillig eingewilligt hat. Das Formular fragt diese Wahl ab."
+    },
+    {
+     "frage": "Wird ein Termin automatisch gebucht?",
+     "antwort": "Nein. Das Praxisteam wählt den Termin und gibt die Antwort frei. Der Ablauf bereitet nur vor."
+    }
+   ],
+   "weiterlesen": [
+    {
+     "url": "/branchen/arztpraxen/",
+     "titel": "Arztpraxis digital entlasten",
+     "grund": "Schweigepflicht, nDSG und weitere Werkzeuge für Praxen in der Schweiz."
+    },
+    {
+     "url": "/ratgeber/website-chatbot-recht/",
+     "titel": "Website-Chatbot: was er darf",
+     "grund": "Wenn Patientinnen und Patienten Fragen auf der Website stellen."
+    },
+    {
+     "url": "/ratgeber/ndsg-kmu-checkliste/",
+     "titel": "nDSG für KMU: Checkliste",
+     "grund": "Datenschutzerklärung, Auftragsbearbeiter und Datensicherheit im Überblick."
+    },
+    {
+     "url": "/ratgeber/patientenformular-datenschutz/",
+     "titel": "Patientenformulare und Datenschutz",
+     "grund": "Was eine Praxis fragen darf und wann es eine Einwilligung braucht."
+    }
+   ]
+  },
+  {
+   "slug": "mahnentwurf-arztpraxis",
+   "branche": "arztpraxen",
+   "name": "Mahnentwurf für Arztpraxen",
+   "kurzbeschreibung": "Der Ablauf erkennt überfällige Rechnungen im System Tiers garant und schreibt sachliche Mahnentwürfe ohne Angaben zur Behandlung. Die Praxis entscheidet, ob gemahnt wird. Wir empfehlen ihn erst, wenn die Rechtslage zum Berufsgeheimnis für die Praxis geklärt ist.",
+   "problem": "Im System Tiers garant, das nach dem KVG die Regel ist, geht die Rechnung an die Patientin oder den Patienten (FMH-Leitfaden, Kapitel 4.8). Bleibt sie unbezahlt, sucht jemand im Praxisteam die offenen Posten heraus und schreibt Mahnungen einzeln. Dabei ist Vorsicht geboten: Schon das Bestehen einer Behandlungsbeziehung kann nach dem EDÖB Rückschlüsse auf die Gesundheit erlauben, und das Berufsgeheimnis nach Art. 321 StGB gilt auch für die Hilfspersonen der Ärztin oder des Arztes (FMH-Leitfaden, Kapitel 7.1). Wie externe Dienstleister dabei einzuordnen sind, beantwortet der Leitfaden nicht ausdrücklich.",
+   "loesung": "Der Ablauf liest eine Liste der offenen Rechnungen aus der Praxissoftware, mit Rechnungsnummer, Datum, Betrag und Fälligkeit. Ist eine Rechnung überfällig, erscheint sie in einer Liste, und der Ablauf schreibt einen sachlichen Mahnentwurf: Rechnungsnummer, Datum, Betrag, neue Zahlungsfrist, keine Diagnose, keine Leistungen. Die Praxis sieht die Entwürfe gesammelt, kann einzelne zurückstellen, etwa bei einer Ratenvereinbarung, und druckt oder versendet die freigegebenen selbst. Der Ablauf zeigt, wann eine zweite Mahnung fällig wäre, wiederum als Entwurf. Eine Weitergabe an ein Inkassobüro gehört nicht dazu.",
+   "mensch": "Ob und wann gemahnt wird, entscheidet die Praxis, auch bei Härtefällen und Ratenvereinbarungen. Jeder Entwurf wird geprüft und von der Praxis selbst versendet. Bevor echte Rechnungsdaten verarbeitet werden, klären wir mit der Praxis, wie ein externer Dienstleister unter dem Berufsgeheimnis eingebunden wird. Der EDÖB nennt IT-Dienstleister als Beispiel für Hilfspersonen. Als Beispiel: In einem Schlussbericht von 2023 zu Covid-Testzentren hielt er fest, dass die Geheimhaltung dort vertraglich sicherzustellen war.",
+   "fuer_wen": "Für Arztpraxen, die im System Tiers garant abrechnen und Mahnungen heute von Hand schreiben.",
+   "aufwand": "klein",
+   "personendaten": true,
+   "daten": "Name, Adresse, Rechnungsnummer, Betrag und Fälligkeit. Weil bei einer Arztpraxis schon die Behandlungsbeziehung sensibel ist, behandeln wir diese Daten als besonders schützenswert. Der Entwurf enthält keine Angaben zur Behandlung. Der Ablauf setzt eine Liste der offenen Rechnungen als Export voraus; ob die Praxissoftware einen solchen Export bietet, ist noch zu klären.",
+   "quellen": [
+    {
+     "titel": "FMH, Rechtlicher Leitfaden, Kapitel 4.8 Rechnungsstellung KVG",
+     "url": "https://leitfaden.fmh.ch/rechtlicher-leitfaden/4-leistungen-kvg/48-rechnungsstellung-kvg.pdf?c=24130"
+    },
+    {
+     "titel": "FMH, Rechtlicher Leitfaden, Kapitel 7.1 Berufsgeheimnis",
+     "url": "https://leitfaden.fmh.ch/rechtlicher-leitfaden/7-berufsgeheimnis-datenschutz/71-berufsgeheimnis-arzt.pdf?c=46545"
+    },
+    {
+     "titel": "EDÖB, Merkblatt zu Patientenformularen für ärztliche und therapeutische Konsultationen",
+     "url": "https://www.edoeb.admin.ch/dam/de/sd-web/aM0429bnFlib/Merkblatt_Erl%C3%A4uterungen%20Patientenformularen%20%C3%A4rztliche%20und%20therapeutische%20Konsultationen_DE.pdf"
+    },
+    {
+     "titel": "EDÖB, Bekanntgabe von Patientendaten",
+     "url": "https://www.edoeb.admin.ch/de/bekanntgabe-von-patientendaten"
+    },
+    {
+     "titel": "EDÖB, Schlussbericht vom 16.03.2023 zu Covid-Testzentren (Einzelfall)",
+     "url": "https://www.newsd.admin.ch/newsd/message/attachments/77556.pdf"
+    }
+   ],
+   "status": "Individuell auf Anfrage",
+   "geprueft": "2026-11-08",
+   "aktualisiert": "2026-11-08",
+   "seo_titel": "Mahnentwurf für Arztpraxen, Tiers garant | Meyssens",
+   "seo_beschreibung": "Überfällige Rechnungen erkennen, sachliche Mahnentwürfe ohne Behandlungsangaben, Freigabe durch die Praxis. Für Schweizer Arztpraxen. Jetzt anfragen.",
+   "faq": [
+    {
+     "frage": "Stehen Diagnosen oder Leistungen in der Mahnung?",
+     "antwort": "Nein. Der Entwurf nennt Rechnungsnummer, Datum, Betrag und Frist. Was über die Behandlung bekannt ist, bleibt in der Praxis."
+    },
+    {
+     "frage": "Darf die Praxis die Weitergabe an ein Inkassobüro im Voraus vereinbaren?",
+     "antwort": "Der EDÖB hält in seinem Merkblatt zu Patientenformularen fest, dass eine vorgängige Einwilligung in die Weitergabe eines allfälligen Inkassoverfahrens an ein Drittunternehmen unzulässig ist. Der Ablauf übernimmt keine Weitergabe an ein Inkassobüro."
+    },
+    {
+     "frage": "Warum empfehlen Sie den Ablauf nicht sofort?",
+     "antwort": "Weil er mit Rechnungsdaten arbeitet und das Berufsgeheimnis auch für Hilfspersonen gilt. Wie ein externer Dienstleister eingebunden wird, klären wir mit jeder Praxis vor dem Einsatz. Das ist keine Rechtsberatung."
+    }
+   ],
+   "weiterlesen": [
+    {
+     "url": "/ratgeber/patientenformular-datenschutz/",
+     "titel": "Patientenformulare und Datenschutz",
+     "grund": "Was eine Praxis fragen darf und wann es eine Einwilligung braucht."
+    }
+   ]
+  },
+  {
+   "slug": "dienstplan-material-arztpraxis",
+   "branche": "arztpraxen",
+   "name": "Dienstplan und Materialbestellung für Arztpraxen",
+   "kurzbeschreibung": "Der Ablauf schlägt Dienstpläne für das Praxisteam nach Pensum und Abwesenheiten vor und erstellt Bestelllisten, sobald Verbrauchsmaterial den Mindestbestand erreicht. Patientendaten braucht er keine. Die Praxis entscheidet über Einsätze und Bestellungen.",
+   "problem": "Neben der Sprechstunde organisiert das Praxisteam Präsenzen, Ferien und Bestellungen. Dienstpläne entstehen oft in Tabellen, Material wird bestellt, wenn jemand bemerkt, dass es fehlt. Das ist eine Einschätzung aus unserer Recherche. Das BAG schreibt, dass es in der Schweiz keine systematischen Datenerhebungen zum Umfang administrativer Tätigkeiten im Gesundheitswesen gibt; eine Erhebung bei Hausärztinnen und Hausärzten ist im Mai 2026 gestartet, der Schlussbericht soll im Januar 2027 vorliegen.",
+   "loesung": "Für den Dienstplan erfasst die Praxis Pensen, fixe Freitage, Ferien und die Mindestbesetzung pro Halbtag. Der Ablauf schlägt einen Plan für die nächsten Wochen vor und markiert Halbtage, an denen die Mindestbesetzung fehlt. Für das Material führt die Praxis eine Liste mit Artikel, Lieferant und Mindestbestand. Wer etwas entnimmt oder den Bestand zählt, trägt es kurz ein; ist der Mindestbestand erreicht, entsteht ein Bestellentwurf pro Lieferant. Beides läuft ohne Anbindung an die Praxissoftware und ohne Patientendaten.",
+   "mensch": "Den Dienstplan legt die Praxisleitung fest, der Vorschlag ist nur ein Entwurf. Bestellungen löst die Praxis selbst aus, nach Prüfung von Menge und Lieferant. Arbeitsrechtliche Fragen, etwa zu Ruhezeiten, beurteilt die Praxis; der Ablauf ersetzt diese Prüfung nicht.",
+   "fuer_wen": "Für Arzt- und Gruppenpraxen mit mehreren MPA und Teilzeitpensen. Für Praxen, in denen Material oft kurzfristig nachbestellt wird.",
+   "aufwand": "klein",
+   "personendaten": true,
+   "daten": "Für den Dienstplan braucht der Ablauf Namen, Pensen und Abwesenheiten der Mitarbeitenden, also Personendaten. Gründe für Abwesenheiten, etwa Krankheit, erfasst er nicht. Die Materialliste enthält weder Personendaten noch Patientendaten.",
+   "quellen": [
+    {
+     "titel": "BAG, Administrativer Aufwand im Gesundheitswesen",
+     "url": "https://www.bag.admin.ch/de/administrativer-aufwand-im-gesundheitswesen"
+    },
+    {
+     "titel": "EDÖB, Das neue Datenschutzgesetz aus Sicht des EDÖB",
+     "url": "https://www.edoeb.admin.ch/de/das-neue-datenschutzgesetz-aus-sicht-des-edob"
+    }
+   ],
+   "status": "Individuell auf Anfrage",
+   "geprueft": "2026-10-28",
+   "aktualisiert": "2026-11-01",
+   "seo_titel": "Dienstplan und Materialbestellung für Arztpraxen | Meyssens",
+   "seo_beschreibung": "Dienstplan-Vorschläge nach Pensum, Bestellentwürfe bei Mindestbestand, ohne Patientendaten. Für Schweizer Arztpraxen. Jetzt unverbindlich anfragen.",
+   "faq": [
+    {
+     "frage": "Braucht der Ablauf Zugriff auf die Praxissoftware?",
+     "antwort": "Nein. Dienstplan und Materialliste laufen getrennt von der Praxissoftware und ohne Patientendaten."
+    },
+    {
+     "frage": "Bestellt der Ablauf selbst?",
+     "antwort": "Nein. Er erstellt einen Bestellentwurf pro Lieferant. Die Praxis prüft Menge und Lieferant und bestellt selbst."
+    },
+    {
+     "frage": "Werden Gründe für Abwesenheiten erfasst?",
+     "antwort": "Nein. Für den Plan genügt, dass jemand abwesend ist. Gründe wie Krankheit gehören nicht in den Dienstplan."
+    }
+   ],
+   "weiterlesen": [
+    {
+     "url": "/ratgeber/patientenformular-datenschutz/",
+     "titel": "Patientenformulare und Datenschutz",
+     "grund": "Was eine Praxis fragen darf und wann es eine Einwilligung braucht."
+    },
+    {
+     "url": "/ratgeber/ndsg-kmu-checkliste/",
+     "titel": "nDSG für KMU: Checkliste",
+     "grund": "Informationspflicht, Auftragsbearbeitung und Datensicherheit."
+    }
+   ]
+  }
+ ],
+ "branchen.json": [
+  {
+   "slug": "arztpraxen",
+   "aktualisiert": "2026-12-07",
+   "name": "Arztpraxen",
+   "fuer": "Arztpraxen",
+   "kurz": "Allgemeine Fragen beantworten und das Praxisteam entlasten, ohne Patientendaten preiszugeben.",
+   "beschreibung": "Digitale Werkzeuge für Arztpraxen: allgemeine Fragen auf der Website beantworten und das Praxisteam entlasten, mit Rücksicht auf die Schweigepflicht.",
+   "intro": "In Arztpraxen ist das Telefon oft der Engpass. Das Praxisteam beantwortet zwischen Empfang, Terminen und Administration laufend dieselben allgemeinen Fragen. Digitale Werkzeuge können hier entlasten, aber nur dort, wo keine Gesundheitsdaten im Spiel sind. Wer digitale Helfer in der Praxis einsetzt, muss die Grenze zwischen allgemeiner Auskunft und medizinischer Beratung klar ziehen.",
+   "kurzantwort": "Eine Arztpraxis kann mit Meyssens organisatorische Anfragen als Entwurf aus eigenen Vorlagen beantworten und Abläufe ohne Krankengeschichte automatisieren: Online-Terminanfragen ohne medizinische Details, Dienstplan und Materialbestellung sowie Mahnentwürfe. Termine, Mahnungen und Bestellungen gibt immer das Praxisteam frei. Weil das Berufsgeheimnis nach Art. 321 StGB gilt, gelangen möglichst keine Patientendaten in die Werkzeuge.",
+   "probleme": [
+    {
+     "titel": "Das Telefon steht nicht still",
+     "text": "Viele Anrufe betreffen Allgemeines: Öffnungszeiten, Ferienabwesenheiten, Anfahrt oder welche Unterlagen zum ersten Termin mitzubringen sind. Währenddessen warten Patientinnen und Patienten am Empfang. Jeder Anruf unterbricht zudem die Arbeit am Empfang."
+    },
+    {
+     "titel": "Informationen werden übersehen",
+     "text": "Die Antworten stehen oft bereits auf der Website, werden aber nicht gefunden. Also wird doch angerufen. Gerade bei Ferienabwesenheiten oder geänderten Öffnungszeiten häufen sich solche Anrufe."
+    },
+    {
+     "titel": "Organisatorische E-Mails bleiben liegen",
+     "text": "Neben medizinischen Anliegen kommen auch organisatorische E-Mails, etwa Fragen zu Rechnungen oder Bescheinigungen. Diese bleiben im Praxisalltag leicht liegen. Bis eine Antwort kommt, fragen Patientinnen und Patienten oft telefonisch nach."
+    }
+   ],
+   "szenarien": [
+    {
+     "titel": "Ferienabwesenheit auf einen Blick",
+     "text": "Ein Patient fragt im Chat auf der Website, ob die Praxis über die Feiertage geöffnet ist. Der Chatbot antwortet mit der Information von der Website und nennt die Seite mit den Vertretungsregelungen. Fragen, die über allgemeine Informationen hinausgehen, beantwortet er nicht."
+    },
+    {
+     "titel": "Klare Grenze bei medizinischen Fragen",
+     "text": "Eine Besucherin beschreibt Beschwerden und fragt, was sie tun soll. Der Chatbot gibt keine medizinische Auskunft, sondern verweist auf die Telefonnummer der Praxis und im Notfall auf die Notrufnummer. Die Grenze ist für alle klar erkennbar."
+    },
+    {
+     "titel": "Organisatorische E-Mails vorbereitet",
+     "text": "Fragen zu Rechnungen oder Bescheinigungen werden als solche erkannt und mit einem Antwortentwurf versehen. Das Praxisteam prüft und versendet die Antwort selbst. Medizinische Anfragen bleiben dabei ausdrücklich ausgenommen."
+    }
+   ],
+   "besonderheit": {
+    "titel": "Schweigepflicht und Gesundheitsdaten",
+    "text": "Ärztinnen, Ärzte und ihr Praxisteam unterstehen dem Berufsgeheimnis, und Gesundheitsdaten gelten als besonders schützenswert. Digitale Helfer sollten deshalb so eingesetzt werden, dass keine Patientendaten an sie gelangen, oder nur nach sorgfältiger rechtlicher Prüfung. Ein Website-Chatbot eignet sich für allgemeine Praxisinformationen, nicht für medizinische Fragen oder Befunde. Im Zweifel sollte ein Werkzeug weniger können, dafür aber sicher eingesetzt werden."
+   },
+   "faq": [
+    {
+     "frage": "Gibt der Chatbot medizinische Auskünfte?",
+     "antwort": "Nein. Er ist für allgemeine Informationen gedacht, die ohnehin auf Ihrer Website stehen. Bei medizinischen Fragen verweist er auf die Praxis oder im Notfall auf die Notrufnummer."
+    },
+    {
+     "frage": "Eignet sich der Mail-Assistent für Patientenanfragen?",
+     "antwort": "Nur mit Vorsicht. E-Mails von Patientinnen und Patienten können Gesundheitsdaten enthalten. Ob ein solcher Einsatz mit der Schweigepflicht vereinbar ist, muss vorher geklärt werden. Für rein organisatorische Postfächer ist er eher geeignet."
+    },
+    {
+     "frage": "Können Patientinnen und Patienten über den Chatbot Termine buchen?",
+     "antwort": "Das ist nicht vorgesehen. Der Chatbot kann auf Ihr bestehendes Terminangebot oder Ihre Telefonnummer verweisen."
+    },
+    {
+     "frage": "Was kostet die Automatisierung für eine Arztpraxis?",
+     "antwort": "Für diese Branche passt das Paket «Anfragen». Preis und Laufzeit stehen oben unter «Ihre Angebote». Alle Monatspreise stehen auf der Seite Preise."
+    },
+    {
+     "frage": "Brauchen die Abläufe Zugriff auf die Krankengeschichte?",
+     "antwort": "Die empfohlenen ersten Abläufe nicht: Die Online-Terminanfrage erfasst Terminwunsch und Dringlichkeit ohne medizinische Details, Dienstplan und Material betreffen kaum Patientendaten. Der Mahnentwurf arbeitet mit Rechnungsdaten ohne Angaben zur Behandlung und ist erst zu empfehlen, wenn die Rechtslage zum Berufsgeheimnis geklärt ist."
+    }
+   ],
+   "produkte": [
+    "website-chatbot",
+    "mail-assistent"
+   ],
+   "seo_titel": "Arztpraxis: Terminwünsche geordnet beantwortet | Meyssens",
+   "seo_beschreibung": "Patienten fragen online einen Termin an, ein Antwortentwurf liegt bereit, das Praxisteam wählt den Termin und gibt frei. Paket Anfragen ab %(monat)s/Monat.",
+   "h1": "Arztpraxis automatisieren: Terminanfragen, Mahnungen und Telefon",
+   "schweiz": "Für Arztpraxen in der ganzen Schweiz gelten das Berufsgeheimnis nach Art. 321 StGB und das revidierte Datenschutzgesetz (nDSG). Für Personendaten gelten bei uns zwei Bedingungen: Vertrag zur Auftragsbearbeitung und Datenminimierung.",
+   "bausteine": [
+    "online-terminanfrage-arztpraxis",
+    "mahnentwurf-arztpraxis",
+    "dienstplan-material-arztpraxis"
+   ],
+   "automatisierungen": {
+    "intro": "In einer Arztpraxis berührt fast jeder Ablauf Gesundheitsdaten, und das Berufsgeheimnis gilt auch für die Hilfspersonen der Ärztin oder des Arztes. Seit dem 1. Januar 2026 wird nach TARDOC und ambulanten Pauschalen abgerechnet. Wir haben zehn Abläufe geplant und beginnen mit denen, die keine Krankengeschichte brauchen.",
+    "start": "Startempfehlung, Einschätzung: zuerst Ablauf 7 (Terminanfrage), 10 (Dienstplan und Material) und 6 (Mahnentwurf). Die Terminanfrage braucht keine Anbindung an die Krankengeschichte, Dienstplan und Material betreffen kaum Patientendaten. Der Mahnentwurf arbeitet mit Rechnungsdaten und ist der heikelste der drei: erst zu empfehlen, wenn die Rechtslage zu Dritten unter dem Berufsgeheimnis geklärt ist. Die Abläufe 4 und 5 sind wegen des Tarifwechsels interessant, brauchen aber Leistungsdaten und folgen in einer zweiten Stufe.",
+    "ketten_intro": "Die Ketten zeigen, wo ein Ablauf vorbereitet und wo ein Mensch entscheidet. Abläufe mit eigener Seite sind verlinkt, die übrigen führen zu ihrer Karte oben.",
+    "geprueft": "2026-10-28",
+    "ratgeber": "patientenformular-datenschutz",
+    "liste": [
+     {
+      "nr": 1,
+      "name": "Sammler für Rezeptanfragen",
+      "heute": "Rezeptwünsche kommen per Telefon und werden auf Zetteln weitergegeben.",
+      "auto": "Ein Formular erfasst Medikament, Dosis und Apotheke, ordnet die Anfrage der Patientin oder dem Patienten zu und führt eine Liste für die Ärztin oder den Arzt.",
+      "mensch": "Die Ärztin oder der Arzt stellt das Rezept aus und unterschreibt.",
+      "daten": "Gesundheitsdaten, besonders schützenswert.",
+      "aufwand": "mittel",
+      "offen": "der Zugriff auf den Patientenstamm der Praxissoftware."
+     },
+     {
+      "nr": 2,
+      "name": "Entwurf für Überweisungsschreiben",
+      "heute": "Überweisungen werden aus Stammdaten und Notizen von Hand zusammengestellt.",
+      "auto": "Füllt eine Vorlage mit Stammdaten, Fragestellung und der Liste der Anlagen.",
+      "mensch": "Die Ärztin oder der Arzt verantwortet Inhalt und Versand.",
+      "daten": "Gesundheitsdaten, besonders schützenswert.",
+      "aufwand": "mittel",
+      "offen": "der Export aus der Praxissoftware."
+     },
+     {
+      "nr": 3,
+      "name": "Laborauftrag und Zuordnung der Befunde",
+      "heute": "Ob zu jedem Laborauftrag ein Befund zurückkam, wird von Hand verfolgt.",
+      "auto": "Bereitet Zuweisungen vor, gleicht eingehende Befunde mit offenen Aufträgen ab und meldet, was fehlt.",
+      "mensch": "Die medizinische Bewertung bleibt bei der Ärztin oder beim Arzt.",
+      "daten": "Gesundheitsdaten, besonders schützenswert.",
+      "aufwand": "gross",
+      "offen": "die Schnittstelle zum Labor."
+     },
+     {
+      "nr": 4,
+      "name": "Plausibilitätsprüfung TARDOC und Pauschalen",
+      "heute": "Leistungen werden vor der Rechnung von Hand auf Tarifregeln geprüft.",
+      "auto": "Prüft erfasste Leistungen auf bekannte Regeln, etwa dass pro Behandlung entweder nach TARDOC oder nach Pauschale abgerechnet wird, und markiert Auffälligkeiten.",
+      "mensch": "Die Praxis entscheidet über die endgültige Erfassung.",
+      "daten": "Leistungs- und Gesundheitsdaten, besonders schützenswert.",
+      "aufwand": "mittel",
+      "offen": "der Regelkatalog, der sich je Fachgebiet unterscheidet."
+     },
+     {
+      "nr": 5,
+      "name": "Vorprüfung der Rechnung",
+      "heute": "Fehlende Pflichtangaben fallen oft erst auf, wenn eine Rechnung zurückkommt.",
+      "auto": "Prüft Versichertenkarten- und AHV-Nummer sowie die XML-Version und führt eine Fehlerliste.",
+      "mensch": "Die Praxis korrigiert und gibt die Rechnung frei.",
+      "daten": "Rechnungs- und Gesundheitsdaten, besonders schützenswert.",
+      "aufwand": "mittel"
+     },
+     {
+      "nr": 6,
+      "name": "Mahnentwurf für Arztpraxen",
+      "heute": "Überfällige Rechnungen werden von Hand gesucht und Mahnungen einzeln geschrieben.",
+      "auto": "Erkennt überfällige Rechnungen im System Tiers garant und schreibt sachliche Mahnentwürfe ohne Angaben zur Behandlung.",
+      "mensch": "Die Praxis entscheidet, ob gemahnt wird, und berücksichtigt Härtefälle.",
+      "daten": "Rechnungsdaten, besonders schützenswert.",
+      "aufwand": "klein",
+      "offen": "der Export der offenen Rechnungen und die Einbindung externer Dienstleister unter dem Berufsgeheimnis.",
+      "seite": "mahnentwurf-arztpraxis",
+      "start": true
+     },
+     {
+      "nr": 7,
+      "name": "Online-Terminanfrage für Arztpraxen",
+      "heute": "Terminwünsche kommen per Telefon und per E-Mail, oft mit Beschwerden im Freitext.",
+      "auto": "Ein Webformular erfasst Terminwunsch und Dringlichkeit ohne medizinische Details und zeigt die Absageregel der Praxis an.",
+      "mensch": "Das Praxisteam vergibt den Termin und gibt die Antwort frei.",
+      "daten": "Name, Kontakt und Terminwunsch; auch das ist bei einer Arztpraxis sensibel, darum ein gesicherter Kanal.",
+      "aufwand": "klein",
+      "seite": "online-terminanfrage-arztpraxis",
+      "start": true
+     },
+     {
+      "nr": 8,
+      "name": "Patientenformular mit Information nach EDÖB",
+      "heute": "Anmeldeformulare auf Papier fragen oft mehr ab, als die Behandlung braucht.",
+      "auto": "Fragt nur Notwendiges ab und trennt die Einwilligungen, etwa für Tiers payant, für Weitergaben und für E-Mail.",
+      "mensch": "Die Praxis wählt die Felder und übernimmt die Angaben in die Krankengeschichte.",
+      "daten": "Gesundheitsdaten, besonders schützenswert.",
+      "aufwand": "mittel",
+      "offen": "der Vertrag zur Auftragsbearbeitung und die Regelung zur Bearbeitung durch Dritte."
+     },
+     {
+      "nr": 9,
+      "name": "Recall für Vorsorge, Impfungen und Kontrollen",
+      "heute": "Wer zur Kontrolle oder Impfung fällig ist, wird aus Listen oder aus dem Gedächtnis zusammengesucht.",
+      "auto": "Schreibt Briefentwürfe aus Fälligkeitsdaten, ohne Diagnose im Text.",
+      "mensch": "Die Praxis entscheidet, wer angeschrieben wird, und versendet selbst.",
+      "daten": "Gesundheitsdaten, besonders schützenswert.",
+      "aufwand": "mittel"
+     },
+     {
+      "nr": 10,
+      "name": "Dienstplan und Materialbestellung für Arztpraxen",
+      "heute": "Dienstplan und Bestellungen entstehen in Tabellen und auf Zetteln.",
+      "auto": "Schlägt Dienstpläne nach Pensum und Abwesenheiten vor und erstellt Bestelllisten, sobald der Mindestbestand erreicht ist.",
+      "mensch": "Die Praxis entscheidet über Einsätze und löst Bestellungen selbst aus.",
+      "daten": "Personendaten der Mitarbeitenden, keine Patientendaten; Materiallisten sind nicht sensibel.",
+      "aufwand": "klein",
+      "seite": "dienstplan-material-arztpraxis",
+      "start": true
+     }
+    ],
+    "ketten": [
+     {
+      "titel": "Rezeptanfrage bis Rückmeldung",
+      "betrieb": "Praxis",
+      "text": "Wie eine Rezeptanfrage geordnet bei der Ärztin ankommen könnte, ohne dass medizinische Entscheide aus der Hand gegeben werden.",
+      "schritte": [
+       {
+        "titel": "Anfrage per Formular",
+        "art": "baustein",
+        "seite": null,
+        "beispiel": "Ein Patient bittet im Formular um ein Folgerezept und nennt seine Apotheke.",
+        "karte": 1
+       },
+       {
+        "titel": "Zuordnung und Einwilligung",
+        "art": "baustein",
+        "seite": null,
+        "beispiel": "Die Anfrage wird dem Patienten zugeordnet, und es ist sichtbar, ob eine Einwilligung zur Weitergabe an die Apotheke vorliegt.",
+        "karte": 8
+       },
+       {
+        "titel": "Ärztliche Prüfung",
+        "art": "mensch",
+        "seite": null,
+        "beispiel": "Die Ärztin prüft Krankengeschichte und mögliche Wechselwirkungen.",
+        "karte": 1,
+        "hinweis": "Medizinischer Entscheid."
+       },
+       {
+        "titel": "Rezeptentwurf",
+        "art": "baustein",
+        "seite": null,
+        "beispiel": "Ein Rezeptentwurf mit den Angaben aus der Anfrage liegt bereit.",
+        "karte": 1
+       },
+       {
+        "titel": "Unterschrift",
+        "art": "mensch",
+        "seite": null,
+        "beispiel": "Die Ärztin stellt das Rezept aus und unterschreibt.",
+        "karte": 1
+       },
+       {
+        "titel": "Rückmeldung",
+        "art": "mensch",
+        "seite": null,
+        "beispiel": "Das Praxisteam gibt die vorbereitete Rückmeldung an den Patienten frei.",
+        "karte": 1,
+        "hinweis": "Rückmeldung als Entwurf."
+       }
+      ],
+      "abschluss": "Ziel: Rezeptwünsche geordnet statt am Telefon. Ausgestellt und unterschrieben wird jedes Rezept von der Ärztin oder dem Arzt."
+     },
+     {
+      "titel": "Behandlung bis bezahlte Rechnung",
+      "betrieb": "Praxis",
+      "text": "Nach dem Tarifwechsel 2026: Prüfungen vor dem Versand und eine geordnete Mahnung, die Entscheide bleiben in der Praxis.",
+      "schritte": [
+       {
+        "titel": "Leistungen erfassen",
+        "art": "mensch",
+        "seite": null,
+        "beispiel": "Nach der Konsultation erfasst die Praxis die Leistungen wie bisher in der Praxissoftware.",
+        "karte": 4,
+        "hinweis": "In Ihrer Praxissoftware."
+       },
+       {
+        "titel": "Plausibilitätsprüfung",
+        "art": "baustein",
+        "seite": null,
+        "beispiel": "Der Ablauf markiert eine Behandlung, in der TARDOC-Positionen und eine Pauschale gemischt sind.",
+        "karte": 4
+       },
+       {
+        "titel": "Markiertes klären",
+        "art": "mensch",
+        "seite": null,
+        "beispiel": "Die MPA klärt die markierten Fälle mit der Ärztin.",
+        "karte": 4
+       },
+       {
+        "titel": "Vorprüfung der Rechnung",
+        "art": "baustein",
+        "seite": null,
+        "beispiel": "Vor dem Versand meldet die Vorprüfung eine fehlende AHV-Nummer.",
+        "karte": 5
+       },
+       {
+        "titel": "Freigabe und Versand",
+        "art": "mensch",
+        "seite": null,
+        "beispiel": "Die Praxis korrigiert, gibt frei und versendet die Rechnung selbst.",
+        "karte": 5
+       },
+       {
+        "titel": "Zahlungsfrist überwachen",
+        "art": "baustein",
+        "seite": "mahnentwurf-arztpraxis",
+        "beispiel": "Ist eine Rechnung im System Tiers garant überfällig, erscheint sie in der Liste offener Posten."
+       },
+       {
+        "titel": "Mahnung prüfen",
+        "art": "mensch",
+        "seite": "mahnentwurf-arztpraxis",
+        "beispiel": "Die Praxis prüft den Mahnentwurf, berücksichtigt Härtefälle und entscheidet, ob er verschickt wird.",
+        "hinweis": "Nur mit geklärter Rechtslage zum Berufsgeheimnis."
+       }
+      ],
+      "abschluss": "Ziel: weniger zurückgewiesene Rechnungen nach dem Tarifwechsel. Erfassung, Freigabe und Mahnung bleiben Sache der Praxis."
+     },
+     {
+      "titel": "Neue Patientin bis Recall",
+      "betrieb": "Praxis",
+      "text": "Vom ersten Kontakt bis zur nächsten Kontrolle, mit möglichst wenig Papier am Empfang.",
+      "schritte": [
+       {
+        "titel": "Terminanfrage",
+        "art": "baustein",
+        "seite": "online-terminanfrage-arztpraxis",
+        "beispiel": "Eine neue Patientin fragt online einen Termin an, ohne Beschwerden anzugeben."
+       },
+       {
+        "titel": "Termin bestätigen",
+        "art": "mensch",
+        "seite": "online-terminanfrage-arztpraxis",
+        "beispiel": "Die MPA wählt den Termin und gibt die Bestätigung frei."
+       },
+       {
+        "titel": "Formular-Paket",
+        "art": "mensch",
+        "seite": null,
+        "beispiel": "Die MPA gibt der Patientin das Formular mit getrennten Einwilligungen.",
+        "karte": 8
+       },
+       {
+        "titel": "Vollständigkeit prüfen",
+        "art": "baustein",
+        "seite": null,
+        "beispiel": "Der Ablauf zeigt, welche Angaben oder Einwilligungen noch fehlen.",
+        "karte": 8
+       },
+       {
+        "titel": "Übernahme",
+        "art": "mensch",
+        "seite": null,
+        "beispiel": "Die Praxis übernimmt die Angaben in die Praxissoftware.",
+        "karte": 8
+       },
+       {
+        "titel": "Fälligkeit erkennen",
+        "art": "baustein",
+        "seite": null,
+        "beispiel": "Ein Jahr später erkennt der Ablauf, dass eine Kontrolle fällig ist.",
+        "karte": 9
+       },
+       {
+        "titel": "Recall verschicken",
+        "art": "mensch",
+        "seite": null,
+        "beispiel": "Die Praxis prüft den Briefentwurf ohne Diagnose und verschickt ihn selbst.",
+        "karte": 9
+       }
+      ],
+      "abschluss": "Ziel: weniger Papier am Empfang und kein vergessener Recall. Jede Nachricht an Patientinnen und Patienten gibt die Praxis frei."
+     }
+    ]
+   }
+  },
+  {
+   "slug": "physiotherapie",
+   "aktualisiert": "2026-12-07",
+   "name": "Physiotherapie",
+   "fuer": "Physiotherapiepraxen",
+   "kurz": "Terminanfragen mit Antwortentwurf beantworten und offene Kostengutsprachen als Entwurf nachfassen.",
+   "beschreibung": "Digitale Abläufe für Physiotherapiepraxen: Antwortentwürfe für Terminanfragen und Nachfassen offener Kostengutsprachen.",
+   "intro": "In der Physiotherapie entsteht viel Arbeit, die nicht abgerechnet werden kann: Kostengutsprachen, Rechnungskontrolle, Kommunikation mit Versicherern und Terminplanung. Eine Leistungsdatenerhebung zeigt, dass Physiotherapeutinnen und Physiotherapeuten für rund 15 Prozent ihrer Arbeitszeit mit dem heutigen Tarif nicht entschädigt werden. Ab 2027 kommt für Präventions- und Trainingsangebote der neue Tarif 595 dazu.",
+   "kurzantwort": "Eine Physiotherapiepraxis kann mit Meyssens Terminanfragen mit Antwortentwürfen beantworten und offene Kostengutsprachen als Entwurf nachfassen; Fristen überwachen Sie selbst. Jede Anfrage gibt die Praxis frei. Gesundheitsdaten sind besonders schützenswert und unterstehen dem Berufsgeheimnis.",
+   "probleme": [
+    {
+     "titel": "Viel Arbeit ohne Vergütung",
+     "text": "Laut der Leistungsdatenerhebung LeDa gehören Kostengutsprachen, Rechnungsstellung und Kommunikation mit Versicherern zu den Tätigkeiten, die nicht abgerechnet werden können."
+    },
+    {
+     "titel": "Tarif 595 ab 2027",
+     "text": "Für Präventions- und Trainingsangebote ist die bisherige Abonnementsbestätigung ab 1. Januar 2027 nicht mehr zulässig. Verlangt wird ein Beleg nach Tarif 595 im Format XML 5.0."
+    },
+    {
+     "titel": "Fristen bei Verordnungen",
+     "text": "Eine Verordnung gilt für höchstens neun Sitzungen, ab der 37. Sitzung braucht es eine Kostengutsprache. Fehlt sie, kann der Versicherer die Zahlung verweigern."
+    }
+   ],
+   "szenarien": [
+    {
+     "titel": "Trainingsabo nach der Therapie",
+     "text": "Ein Patient trainiert nach der medizinischen Trainingstherapie als Selbstzahler weiter. Für sein Abo entsteht ein Beleg nach Tarif 595, fehlende Angaben werden per Link angefragt."
+    },
+    {
+     "titel": "Schwelle in Sicht",
+     "text": "Bei Sitzung 33 von 36 erscheint eine Aufgabe: Langzeitverordnung beim Arzt anfragen, Kostengutsprache nachverfolgen."
+    },
+    {
+     "titel": "Nachfrage bei der Kasse",
+     "text": "Drei Wochen nach dem Gesuch fehlt die Kostengutsprache noch. Eine Erinnerung zur Nachfrage liegt bereit."
+    }
+   ],
+   "besonderheit": {
+    "titel": "Patientendaten bleiben geschützt",
+    "text": "Gesundheitsdaten sind besonders schützenswert und unterstehen dem Berufsgeheimnis. Die Abläufe arbeiten nur mit Vertrag zur Auftragsbearbeitung, den Speicherort nennen wir vor dem Start. Tarifpositionen wählt die Praxis, nicht die Software."
+   },
+   "faq": [
+    {
+     "frage": "Wählt der Ablauf Tarifpositionen aus?",
+     "antwort": "Nein. Die Zuordnung der Tarifcodes für Ihre Angebote legen Sie einmal fest und geben sie frei. Den Inhalt der Behandlung und ihre Abrechnung verantwortet die Praxis."
+    },
+    {
+     "frage": "Funktioniert das mit meinem Praxisprogramm?",
+     "antwort": "Das hängt von den Exporten Ihres Programms ab. Wir prüfen das, bevor wir etwas zusagen."
+    },
+    {
+     "frage": "Wer stellt das Gesuch um Kostengutsprache?",
+     "antwort": "Die verordnende Ärztin oder der verordnende Arzt. Offene Kostengutsprachen fasst der Ablauf Anfragen als Entwurf zur Freigabe nach; die Fristen überwachen Sie selbst."
+    },
+    {
+     "frage": "Was kostet die Automatisierung für eine Physiotherapiepraxis?",
+     "antwort": "Für diese Branche passt das Paket «Anfragen». Preis und Laufzeit stehen oben unter «Ihre Angebote». Alle Monatspreise stehen auf der Seite Preise."
+    },
+    {
+     "frage": "Wo werden die Patientendaten gespeichert?",
+     "antwort": "Die Abläufe arbeiten nur mit Vertrag zur Auftragsbearbeitung, den Speicherort nennen wir Ihnen vor dem Start. Für Personendaten gilt bei uns zudem Datenminimierung."
+    }
+   ],
+   "produkte": [
+    "website-chatbot",
+    "mail-assistent"
+   ],
+   "seo_titel": "Physiopraxis: Anfragen und Verordnungen im Blick | Meyssens",
+   "seo_beschreibung": "Terminanfragen erhalten einen Antwortentwurf, offene Kostengutsprachen werden nachgefasst. Sie geben frei. Paket Anfragen ab %(monat)s.",
+   "h1": "Physiotherapie: Terminanfragen und Kostengutsprachen nachfassen",
+   "schweiz": "Gesundheitsdaten sind nach dem Datenschutzgesetz (DSG) besonders schützenswert und unterstehen dem Berufsgeheimnis. Für Personendaten gelten bei uns zwei Bedingungen: Vertrag zur Auftragsbearbeitung und Datenminimierung."
+  }
+ ],
+ "artikel.json": [
+  {
+   "slug": "zahnarztpraxen",
+   "art": "branche",
+   "name": "Zahnarztpraxen",
+   "kurz": "Berufsgeheimnis, nDSG und digitale Assistenz in der Zahnarztpraxis.",
+   "titel": "Zahnarztpraxis: Terminanfragen geordnet online | Meyssens",
+   "beschreibung": "Patienten fragen online einen Termin an, die MPA prüft den Antwortentwurf und gibt ihn frei. Paket Anfragen ab %(monat)s pro Monat. Jetzt anfragen.",
+   "h1": "Zahnarztpraxis automatisieren: Terminanfrage, Recall und Laborauftrag",
+   "lead": "Das Telefon klingelt, während am Stuhl behandelt wird. Im Postfach liegen Rechnungsfragen neben Laborpost und Werbung. Ein Chatbot oder ein Mail-Assistent klingt nach Entlastung, doch in der Zahnarztpraxis gelten Berufsgeheimnis und strenger Datenschutz. Dieser Text zeigt, was rechtlich gilt, wo digitale Abläufe sinnvoll sein könnten und wo ihre Grenzen liegen.",
+   "kurzantwort": "Ja: Eine Zahnarztpraxis kann Terminanfragen, Labor- und Materialbestellungen und Antworten auf Telefon und E-Mail digital vorbereiten lassen, wenn die Praxis jede Nachricht selbst freigibt und externe Dienstleister nur mit einem Vertrag nach Art. 9 DSG eingebunden sind, dem keine Geheimhaltungspflicht entgegensteht. Meyssens richtet dafür die Bearbeitung der Terminanfragen aus Ihrem Praxispostfach, die Bestellungen und Textbausteine ein, später auch Terminerinnerung und Recall mit Einwilligung; ohne Freigabe der Praxis geht nichts hinaus. Das Berufsgeheimnis nach Art. 321 StGB gilt dabei auch für die Praxisassistenz.",
+   "geprueft": "2026-10-25",
+   "veroeffentlicht": "2026-10-25",
+   "produkte": [
+    "website-chatbot",
+    "mail-assistent",
+    "newsletter",
+    "umfragen-abstimmungen"
+   ],
+   "faq": [
+    {
+     "frage": "Gilt das Berufsgeheimnis auch für die Praxisassistenz?",
+     "antwort": "Ja. Art. 321 StGB erfasst neben Zahnärztinnen und Zahnärzten auch ihre Hilfspersonen. Dazu gehören Dentalassistenz, Sekretariat und Buchhaltung, soweit sie bei ihrer Arbeit von Patientengeheimnissen erfahren."
+    },
+    {
+     "frage": "Darf ich externe Dienstleister mit Patientendaten beauftragen?",
+     "antwort": "Nur unter Bedingungen. Auftragsbearbeitung ist nach Art. 9 DSG nur zulässig, wenn keine Geheimhaltungspflicht entgegensteht. Der FMH-Leitfaden verlangt einen Vertrag, der Hauptleistung, Datenarten und technische Massnahmen konkret regelt. Eine blosse Geheimhaltungsvereinbarung genügt nicht. Ob das Berufsgeheimnis eine bestimmte Auslagerung zulässt, sollte juristisch geprüft werden."
+    },
+    {
+     "frage": "Muss ein Chatbot sagen, dass er eine Maschine ist?",
+     "antwort": "Nach Auffassung des EDÖB ja. Das Datenschutzgesetz gilt direkt für KI-Anwendungen, und Nutzende sollen wissen, dass sie mit einer Maschine kommunizieren."
+    },
+    {
+     "frage": "Dürfen Daten in die USA oder in eine ausländische Cloud?",
+     "antwort": "Datenschutzrechtlich verlangt Art. 16 DSG einen angemessenen Schutz im Zielstaat oder geeignete Garantien. Für die USA gilt seit dem 15. September 2024 ein angemessener Schutz für Unternehmen, die nach dem Swiss-US Data Privacy Framework zertifiziert sind. Ob das Berufsgeheimnis eine Auslagerung ins Ausland zulässt, ist damit nicht beantwortet und muss separat juristisch geprüft werden."
+    },
+    {
+     "frage": "Was droht bei Verstössen?",
+     "antwort": "Eine Verletzung des Berufsgeheimnisses kann mit Freiheitsstrafe bis zu drei Jahren oder Geldstrafe bestraft werden, verfolgt wird sie nur auf Antrag. Vorsätzliche Verstösse gegen die Pflichten bei der Auftragsbearbeitung sind nach Art. 61 lit. b DSG auf Antrag mit Busse bis CHF 250'000 strafbar."
+    }
+   ],
+   "weiterlesen": [
+    {
+     "url": "/produkte/website-chatbot/",
+     "titel": "Website-Chatbot",
+     "grund": "Wie ein Chatbot Allgemeinfragen zu Öffnungszeiten und Ablauf beantworten könnte, ohne Patientendaten zu berühren."
+    },
+    {
+     "url": "/produkte/mail-assistent/",
+     "titel": "Mail-Assistent",
+     "grund": "Antwortentwürfe für administrative Post, die ein Mensch prüft und selbst versendet."
+    },
+    {
+     "url": "/produkte/newsletter/",
+     "titel": "Newsletter",
+     "grund": "Praxisinformationen an Patientinnen und Patienten, die sich ausdrücklich angemeldet haben."
+    },
+    {
+     "url": "/ratgeber/ndsg-kmu-checkliste/",
+     "titel": "nDSG für KMU: Checkliste",
+     "grund": "Datenschutzerklärung, Auftragsbearbeitung und Datenpannen im Überblick, als Grundlage für jede Praxis."
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "FMH/SAMW, Rechtlicher Leitfaden, Kapitel 7.1 Berufsgeheimnis",
+     "url": "https://leitfaden.fmh.ch/rechtlicher-leitfaden/7-berufsgeheimnis-datenschutz/71-berufsgeheimnis-arzt.pdf?c=46545"
+    },
+    {
+     "titel": "Kanton Solothurn, Leitfaden Entbindung vom Berufsgeheimnis (2023)",
+     "url": "https://so.ch/fileadmin/internet/ddi/ddi-gesa/PDF/Aufsicht_und_Bewilligungen/Aufsicht/2023-10-19_Leitfaden_Entbindung-Berufsgeheimnis.pdf"
+    },
+    {
+     "titel": "Kanton Basel-Stadt, Leitfaden zur beruflichen Schweigepflicht (Stand März 2023)",
+     "url": "https://media.bs.ch/dynamic/noop/b7762bed8f875fe6c02fec0c776c70d546649515/leitfaden-zur-beruflichen-schweigepflicht-stand-maerz-2023.pdf"
+    },
+    {
+     "titel": "Lexaris, DSG mit Art. 61 (Sekundärquelle)",
+     "url": "https://www.lexaris.de/book/version/documentflat/head/9572398"
+    },
+    {
+     "titel": "FMH, Leitfaden Geheimhaltungs- und Auftragsbearbeitungsvereinbarung",
+     "url": "https://fmh.ch/files/pdf29/leitfaden-geheimhaltungs--und-auftragsbearbeitungsvereinbarung.pdf"
+    },
+    {
+     "titel": "Bundesamt für Justiz, Staatenliste angemessener Datenschutz",
+     "url": "https://www.bj.admin.ch/de/schweizerische-anerkennung-von-staaten-die-einen-angemessenen-datenschutz-gewaehrleisten"
+    },
+    {
+     "titel": "Bundesrat, Medienmitteilung zum Swiss-US Data Privacy Framework",
+     "url": "https://www.admin.ch/gov/de/start/dokumentation/medienmitteilungen/bundesrat.msg-id-102054.html"
+    },
+    {
+     "titel": "EDÖB, AI and data protection",
+     "url": "https://www.edoeb.admin.ch/en/ai-and-data-protection"
+    },
+    {
+     "titel": "SRF (2018), Termine online buchen: Schweizer Ärzte verpassen den Trend",
+     "url": "https://www.srf.ch/wissen/gesundheit/termine-online-buchen-schweizer-aerzte-verpassen-den-trend"
+    },
+    {
+     "titel": "Blick (2025), Fachleute warnen: Jede dritte Zahnarztrechnung ist überhöht",
+     "url": "https://www.blick.ch/wirtschaft/fachleute-warnen-jede-dritte-zahnarztrechnung-ist-ueberhoeht-id20723422.html"
+    }
+   ],
+   "automatisierung": {
+    "intro": "Fast jeder Ablauf in einer Praxis berührt Patientendaten. Wir beginnen deshalb mit drei Abläufen, die mit wenig Gesundheitsangaben auskommen: Terminanfrage, Laborauftrag und Textbausteine. Der vierte Ablauf, Terminerinnerung und Recall, kommt erst danach, mit Vertrag zur Auftragsbearbeitung und Einwilligung der Patientinnen und Patienten.",
+    "bausteine": [
+     "online-terminanfrage-zahnarztpraxis",
+     "laborauftrag-zahnarztpraxis",
+     "praxis-textbausteine",
+     "terminerinnerung-recall-zahnarztpraxis"
+    ],
+    "kette": {
+     "titel": "Patientenreise",
+     "text": "So könnten die Schritte vom ersten Kontakt bis zum nächsten Recall zusammenhängen. Nur der erste Schritt ist ein Ablauf dieser Seite, die übrigen zeigen, wo ein Mensch entscheidet oder was erst später dazukommt.",
+     "schritte": [
+      {
+       "titel": "Online-Anfrage",
+       "art": "baustein",
+       "seite": "online-terminanfrage-zahnarztpraxis",
+       "beispiel": "Eine Patientin wählt im Formular «Kontrolle» und «Dienstag vormittags», ein Feld für Beschwerden gibt es bewusst nicht."
+      },
+      {
+       "titel": "Bestätigung",
+       "art": "mensch",
+       "seite": "online-terminanfrage-zahnarztpraxis",
+       "beispiel": "Die MPA setzt im vorbereiteten Entwurf den freien Termin ein und schickt die Bestätigung selbst ab.",
+       "hinweis": "Die MPA wählt den Termin und gibt den Entwurf frei."
+      },
+      {
+       "titel": "Erinnerung",
+       "art": "spaeter",
+       "seite": "terminerinnerung-recall-zahnarztpraxis",
+       "beispiel": "Am Vortag liegt eine Erinnerung als Entwurf bereit, nur für Patientinnen und Patienten, die eingewilligt haben.",
+       "hinweis": "Nur mit Einwilligung."
+      },
+      {
+       "titel": "Absage und Warteliste",
+       "art": "spaeter",
+       "seite": null,
+       "beispiel": "Sagt jemand ab, schlägt die Liste Personen vor, die gern früher kämen, und die MPA meldet sich bei ihnen.",
+       "hinweis": "Mit Vertrag zur Auftragsbearbeitung."
+      },
+      {
+       "titel": "Termin",
+       "art": "mensch",
+       "seite": "laborauftrag-zahnarztpraxis",
+       "beispiel": "Fehlt einige Tage vorher noch die Arbeit aus dem Labor, erinnert der Laborauftrag die Praxis, die Behandlung selbst bleibt ganz bei Ihnen.",
+       "hinweis": "Behandlung in der Praxis."
+      },
+      {
+       "titel": "Recall",
+       "art": "spaeter",
+       "seite": "terminerinnerung-recall-zahnarztpraxis",
+       "beispiel": "Ist die nächste Kontrolle fällig, entsteht ein Recall-Entwurf mit Buchungslink, den die MPA freigibt.",
+       "hinweis": "Mit Vertrag und Opt-in."
+      },
+      {
+       "titel": "Bewertungsbitte",
+       "art": "mensch",
+       "seite": null,
+       "beispiel": "Ob eine Patientin um eine Bewertung gebeten wird, entscheidet die Praxis jedes Mal einzeln.",
+       "hinweis": "Nur mit Freigabe pro Patientin oder Patient."
+      }
+     ],
+     "betrieb": "Praxis",
+     "abschluss": "Ziel: weniger Anrufe während der Behandlung. Und keine Nachricht verlässt die Praxis, ohne dass die MPA sie freigegeben hat."
+    },
+    "demo": "online-terminanfrage-zahnarztpraxis",
+    "geprueft": "2026-10-26"
+   },
+   "aktualisiert": "2026-12-07"
+  },
+  {
+   "slug": "pflegeheime-spitex",
+   "art": "branche",
+   "name": "Pflegeheime und Spitex",
+   "kurz": "Berufsgeheimnis, Angehörigenauskunft und nDSG in Heim und Spitex.",
+   "titel": "Pflegeheim und Spitex: Anfragen rasch beantwortet | Meyssens",
+   "beschreibung": "Anfragen zu Besichtigung oder Aufnahme erhalten einen Antwortentwurf aus Ihren Vorlagen, Sie geben frei. Paket Anfragen ab %(monat)s pro Monat.",
+   "h1": "Pflegeheim und Spitex digitalisieren: Abrechnung, Zeiterfassung, Recht",
+   "lead": "Eine Tochter ruft an und möchte wissen, wie es ihrer Mutter nach dem Sturz geht. Gleichzeitig fragt jemand per E-Mail nach freien Plätzen, und die Spitex-Tour beginnt in zehn Minuten. In der Langzeitpflege ist Kommunikation Alltag, und fast jede Auskunft berührt das Berufsgeheimnis. Dieser Text zeigt, was gilt und wo digitale Abläufe entlasten könnten, ohne Grenzen zu überschreiten.",
+   "kurzantwort": "Pflegeheime und Spitex-Organisationen können mit Meyssens die Arbeitszeiterfassung, die Antworten auf Anfragen zu Besichtigungen und Informationsgesprächen und die Vorprüfung der Leistungsabrechnung digitalisieren; pflegerische Entscheide bleiben ausserhalb, und freigeben muss immer ein Mensch. Die wichtigste Grenze ist das Berufsgeheimnis nach Art. 321 StGB: Angehörige erhalten Auskunft nur mit ausdrücklicher Einwilligung, und kein Ablauf gibt Auskunft zu einzelnen Personen.",
+   "geprueft": "2026-10-25",
+   "veroeffentlicht": "2026-10-25",
+   "produkte": [
+    "website-chatbot",
+    "mail-assistent",
+    "umfragen-abstimmungen"
+   ],
+   "faq": [
+    {
+     "frage": "Dürfen wir Angehörigen Auskunft geben?",
+     "antwort": "Nur mit ausdrücklicher Einwilligung der Klientin oder des Klienten. Das halten das BAG und die Vorgaben des Kantons Aargau fest. Verwandtschaft allein berechtigt nicht zur Auskunft."
+    },
+    {
+     "frage": "Wer entscheidet, wenn eine Person nicht mehr urteilsfähig ist?",
+     "antwort": "Dann entscheidet die vertretungsberechtigte Person nach Art. 378 ZGB. Die Vertretung sollte dokumentiert sein, damit die Mitarbeitenden wissen, wer Auskunft erhalten darf."
+    },
+    {
+     "frage": "Gilt das Berufsgeheimnis auch für Betreuung und Administration?",
+     "antwort": "Art. 321 StGB erfasst Pflegefachpersonen und ihre Hilfspersonen. Dazu können auch Mitarbeitende in Betreuung und Administration gehören, die im Auftrag der Fachpersonen mit vertraulichen Informationen arbeiten. Im Kanton Aargau unterstehen Spitex-Mitarbeitende zudem einer besonderen beruflichen Schweigepflicht."
+    },
+    {
+     "frage": "Gilt für uns das Bundesrecht oder kantonales Datenschutzrecht?",
+     "antwort": "Das hängt von Kanton und Trägerschaft ab. Belegt ist für uns nur der Kanton Aargau: Dort gilt für Spitex-Organisationen mit öffentlicher Aufgabe das kantonale Gesetz neben dem DSG. Für andere Fälle klären Sie das mit der kantonalen Datenschutzstelle oder einer Fachperson."
+    },
+    {
+     "frage": "Wie lange müssen wir Unterlagen aufbewahren?",
+     "antwort": "Aufbewahrungsfristen sind kantonal geregelt und unterscheiden sich. Wir nennen deshalb bewusst keine allgemeine Frist. Massgeblich sind die Vorgaben Ihres Kantons."
+    }
+   ],
+   "weiterlesen": [
+    {
+     "url": "/produkte/website-chatbot/",
+     "titel": "Website-Chatbot",
+     "grund": "Allgemeine Fragen zu Besuchszeiten, Aufnahme und Angeboten beantworten, ohne Auskunft zu Personen."
+    },
+    {
+     "url": "/produkte/mail-assistent/",
+     "titel": "Mail-Assistent",
+     "grund": "Administrative Post ordnen und Entwürfe vorbereiten. Post zu Bewohnenden bleibt ausgeklammert."
+    },
+    {
+     "url": "/produkte/umfragen-abstimmungen/",
+     "titel": "Umfragen und Abstimmungen",
+     "grund": "Anonyme Rückmeldungen von Angehörigen einholen, etwa zur Erreichbarkeit."
+    },
+    {
+     "url": "/ratgeber/datenschutz-pflege/",
+     "titel": "Datenschutz in der Pflege",
+     "grund": "Was beim Umgang mit Gesundheitsdaten in Heim und Spitex gilt."
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "Kanton Basel-Stadt, Leitfaden zur beruflichen Schweigepflicht (Stand März 2023)",
+     "url": "https://media.bs.ch/dynamic/noop/b7762bed8f875fe6c02fec0c776c70d546649515/leitfaden-zur-beruflichen-schweigepflicht-stand-maerz-2023.pdf"
+    },
+    {
+     "titel": "Kanton Aargau, Merkblatt Datenschutz Klientinnen und Klienten Spitex (2026)",
+     "url": "https://www.ag.ch/media/kanton-aargau/dgs/dokumente/gesundheit/gesundheitsversorgung/pflegeheime-und-spitex/spitex/merkblatt-datenschutz-klienten-2026.pdf"
+    },
+    {
+     "titel": "BAG, Patientenwillen stärken: Vorgehen",
+     "url": "https://www.bag.admin.ch/de/patientenwillen-staerken-vorgehen"
+    },
+    {
+     "titel": "Kanton Aargau, Vorgaben Datenschutz Pflege (Archivkopie)",
+     "url": "https://web.archive.org/web/20250211120108/https://www.ag.ch/media/kanton-aargau/dgs/dokumente/gesundheit/gesundheitsversorgung/pflege/vorgaben-datenschutz.pdf"
+    },
+    {
+     "titel": "Obsan Bulletin 05/2021",
+     "url": "https://www.obsan.admin.ch/sites/default/files/2021-10/Obsan_BULLETIN_2021-05_d.pdf"
+    },
+    {
+     "titel": "SRF, Neuer Rekord: Spitex-Dienste leisteten 2024 so viele Pflegestunden wie noch nie",
+     "url": "https://www.srf.ch/news/schweiz/neuer-rekord-spitex-dienste-leisteten-2024-so-viele-pflegestunden-wie-noch-nie"
+    },
+    {
+     "titel": "EDÖB, AI and data protection",
+     "url": "https://www.edoeb.admin.ch/en/ai-and-data-protection"
+    }
+   ],
+   "automatisierung": {
+    "intro": "Diese Abläufe betreffen nur die Verwaltung, pflegerische und medizinische Entscheide bleiben ausserhalb. Wir beginnen mit Arbeitszeiten und Terminen, die kaum Gesundheitsdaten berühren. Die Vorprüfung der Abrechnung folgt, sobald das kantonale Format feststeht und Vertrag und Rechtsprüfung vorliegen.",
+    "bausteine": [
+     "arbeitszeit-pflege",
+     "besichtigung-pflegeheim",
+     "abrechnung-vorpruefung"
+    ],
+    "kette": {
+     "titel": "Einsatz bis Rechnung",
+     "text": "So könnte der Weg vom geplanten Einsatz bis zur elektronischen Abrechnung aussehen. Der Ablauf prüft nur, entscheiden und versenden bleibt Sache des Betriebs.",
+     "schritte": [
+      {
+       "titel": "Dienstplan",
+       "art": "vorhanden",
+       "seite": "arbeitszeit-pflege",
+       "beispiel": "Die Leitung plant die Einsätze wie heute, die Arbeitszeiterfassung gleicht die erfassten Zeiten später mit diesem Plan ab.",
+       "hinweis": "Plant die Leitung, eine Regelprüfung folgt später."
+      },
+      {
+       "titel": "Leistungserfassung",
+       "art": "vorhanden",
+       "seite": "abrechnung-vorpruefung",
+       "beispiel": "Die Pflegenden erfassen ihre Leistungen weiter in Ihrer Pflegesoftware, daran ändert der Ablauf nichts.",
+       "hinweis": "In Ihrer Pflegesoftware."
+      },
+      {
+       "titel": "Plausibilitätsprüfung",
+       "art": "baustein",
+       "seite": "abrechnung-vorpruefung",
+       "beispiel": "Der Ablauf findet etwa eine Leistung ausserhalb des Einsatzzeitraums und setzt sie auf die Warnliste."
+      },
+      {
+       "titel": "Rechnungsdatei",
+       "art": "vorhanden",
+       "seite": "abrechnung-vorpruefung",
+       "beispiel": "Die Abrechnungsdatei kommt aus der Pflegesoftware, ihr Format prüft der Ablauf, sobald die kantonalen Vorgaben feststehen.",
+       "hinweis": "Export aus der Pflegesoftware."
+      },
+      {
+       "titel": "Freigabe",
+       "art": "mensch",
+       "seite": "abrechnung-vorpruefung",
+       "beispiel": "Die Administration klärt jede Warnung, korrigiert in der Pflegesoftware und gibt die Abrechnung frei.",
+       "hinweis": "Die Administration klärt jede Warnung."
+      },
+      {
+       "titel": "Versand",
+       "art": "mensch",
+       "seite": "abrechnung-vorpruefung",
+       "beispiel": "Die Rechnung geht über MediData oder H-Net hinaus, ausgelöst vom Betrieb.",
+       "hinweis": "Über MediData oder H-Net."
+      }
+     ],
+     "betrieb": "Einrichtung",
+     "abschluss": "Ziel: Fehler fallen vor dem Versand auf, nicht erst bei einer Rückweisung. Pflegerische Entscheide trifft der Ablauf nie."
+    },
+    "demo": "arbeitszeit-pflege",
+    "geprueft": "2026-10-26"
+   },
+   "aktualisiert": "2026-12-07"
+  },
+  {
+   "slug": "spitex-abrechnung-2026",
+   "art": "ratgeber",
+   "name": "Spitex-Abrechnung ab 2026 nach Kanton",
+   "titel": "Elektronische Spitex-Abrechnung 2026 nach Kanton | Meyssens",
+   "beschreibung": "Restfinanzierung elektronisch: was Basel-Stadt, Solothurn und Nidwalden ab 2026 verlangen, XML, MediData, H-Net. Überblick und Checkliste lesen.",
+   "h1": "Elektronische Spitex-Abrechnung ab 2026: was in welchem Kanton gilt",
+   "lead": "Mehrere Kantone stellen die Abrechnung der Restfinanzierung auf elektronische XML-Rechnungen um, mit unterschiedlichen Stichtagen und Regeln. Dieser Überblick zeigt, was die Merkblätter von Basel-Stadt, Solothurn und Nidwalden verlangen und was der Bund beschlossen hat.",
+   "kurzantwort": "Eine einheitliche Pflicht zur elektronischen Spitex-Abrechnung für die ganze Schweiz gibt es ab 2026 nicht, denn die Restfinanzierung regelt jeder Kanton selbst, massgebend ist der Standortkanton der Spitex. Basel-Stadt verlangt die elektronische Abrechnung bereits, Solothurn hat auf ein digitales Verfahren umgestellt, und Nidwalden verlangt sie für Leistungen ab 1. Januar 2027, jeweils im XML-Standard des Forums Datenaustausch.",
+   "geprueft": "2026-11-08",
+   "veroeffentlicht": "2026-10-27",
+   "produkte": [
+    "abrechnung-vorpruefung",
+    "arbeitszeit-pflege"
+   ],
+   "faq": [
+    {
+     "frage": "Gilt ab 2026 in der ganzen Schweiz eine Pflicht zur elektronischen Spitex-Abrechnung?",
+     "antwort": "Nein, nicht einheitlich. Die Restfinanzierung regelt jeder Kanton selbst. Basel-Stadt verlangt die elektronische Abrechnung bereits, Solothurn hat auf ein digitales Verfahren umgestellt, Nidwalden verlangt sie für Leistungen ab 1. Januar 2027. Auf Bundesebene ist eine elektronische Rechnungspflicht gegenüber den Krankenversicherern beschlossen, das Datum des Inkrafttretens ist laut BAG noch nicht genannt."
+    },
+    {
+     "frage": "Welches Format wird verlangt?",
+     "antwort": "Die Merkblätter verweisen auf den XML-Standard des Forums Datenaustausch. Solothurn nennt die Versionen 4.5 oder 5.0 und die Übermittlung über MediData oder H-Net."
+    },
+    {
+     "frage": "Welcher Kanton ist für eine Spitex zuständig?",
+     "antwort": "Für die ambulante Pflege gelten die Regeln der Restfinanzierung des Standortkantons der Spitex, wie das Faktenblatt des BAG festhält."
+    },
+    {
+     "frage": "Gibt es Ausnahmen für kleine Anbieter?",
+     "antwort": "In Basel-Stadt kann sich entbinden lassen, wer weniger als 10 000 Franken Restfinanzierung pro Jahr abrechnet. Solothurn und Nidwalden bieten befristete Übergangslösungen mit Excel-Vorlagen."
+    }
+   ],
+   "weiterlesen": [
+    {
+     "url": "/branchen/pflegeheime-spitex/",
+     "titel": "Pflegeheim und Spitex digital",
+     "grund": "Berufsgeheimnis, nDSG und der Ablauf vom Einsatz bis zur Rechnung."
+    },
+    {
+     "url": "/produkte/abrechnung-vorpruefung/",
+     "titel": "Vorprüfung der Leistungsabrechnung",
+     "grund": "Fehlende Pflichtfelder und Widersprüche finden, bevor die Rechnung hinausgeht."
+    },
+    {
+     "url": "/produkte/arbeitszeit-pflege/",
+     "titel": "Arbeitszeiterfassung für Pflege und Spitex",
+     "grund": "Arbeitszeiten mit Dienstplan-Abgleich und Monatsabschluss."
+    },
+    {
+     "url": "/ratgeber/ndsg-kmu-checkliste/",
+     "titel": "nDSG für KMU: Checkliste",
+     "grund": "Auftragsbearbeiter und Datensicherheit bei Gesundheitsdaten."
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "Kanton Basel-Stadt, Merkblatt elektronische Abrechnung Restfinanzierung Spitex (gültig ab 1.1.2026)",
+     "url": "https://media.bs.ch/original_file/8be94ea464aba4d88e20696573c20cb3d190eecf/merkblatt-elektronische-abrechnung-spitex-2026-01-01.pdf"
+    },
+    {
+     "titel": "Kanton Basel-Stadt, Reglement elektronische Abrechnung (Stand 28.2.2025)",
+     "url": "https://media.bs.ch/original_file/a225e95382e2601ec70cb02497dd9b51ac9c0255/reglement-elektronische-abrechnung-spitex-2025-02-28.pdf"
+    },
+    {
+     "titel": "Kanton Solothurn, Merkblatt elektronische Abrechnung Restkosten Spitex (August 2026)",
+     "url": "https://so.ch/fileadmin/internet/ddi/ddi-gesa/PDF/Behandlung_und_Pflege/Spitex/2026-01-20_Elektronische_Abrechnung_Restkosten_Spitex_ab_2026.pdf"
+    },
+    {
+     "titel": "Kanton Nidwalden, Merkblatt elektronische Abrechnung Spitex (August 2026)",
+     "url": "https://www.nw.ch/_docn/456682/01_Merkblatt_zur_elektronischen_Abrechnung_Spitex.PDF"
+    },
+    {
+     "titel": "BAG, Faktenblatt Pflegefinanzierung (8. Mai 2024)",
+     "url": "https://www.bag.admin.ch/dam/de/sd-web/4Osw6p748w-R/fb-pflegefinanzierung.pdf"
+    },
+    {
+     "titel": "BAG, KVG-Änderung: Massnahmen zur Kostendämpfung, Paket 2",
+     "url": "https://www.bag.admin.ch/de/kvg-anderung-massnahmen-zur-kostendaempfung-paket-2"
+    },
+    {
+     "titel": "EDÖB, Elektronische Übermittlung von Arztrechnungskopien",
+     "url": "https://www.edoeb.admin.ch/de/arztrechnungskopien"
+    },
+    {
+     "titel": "EDÖB, Bekanntgabe von Patientendaten",
+     "url": "https://www.edoeb.admin.ch/de/bekanntgabe-von-patientendaten"
+    },
+    {
+     "titel": "EDÖB, Schlussbericht vom 16.03.2023 zu Covid-Testzentren (Einzelfall)",
+     "url": "https://www.newsd.admin.ch/newsd/message/attachments/77556.pdf"
+    }
+   ],
+   "aktualisiert": "2026-12-06"
+  },
+  {
+   "slug": "patientenformular-datenschutz",
+   "art": "ratgeber",
+   "name": "Patientenformulare und Datenschutz",
+   "titel": "Patientenformular und Datenschutz in der Praxis | Meyssens",
+   "beschreibung": "Information, Einwilligung, sichere Übermittlung und nur nötige Felder: was der EDÖB von Patientenformularen in Arztpraxen erwartet. Überblick lesen.",
+   "h1": "Patientenformulare und Datenschutz: Was darf die Praxis fragen?",
+   "lead": "Viele Arztpraxen verwenden Patientenformulare, die mehr abfragen als nötig oder pauschale Einwilligungen enthalten. Der Eidgenössische Datenschutz- und Öffentlichkeitsbeauftragte (EDÖB) hat in einem Merkblatt erklärt, was er erwartet. Dieser Ratgeber fasst es zusammen, mit Hinweisen der FMH zur Krankengeschichte und zum Berufsgeheimnis.",
+   "kurzantwort": "Eine Praxis muss ihre Patientinnen und Patienten nach Art. 19 DSG informieren, darf dafür aber keine Unterschrift als Voraussetzung verlangen, und sie soll im Formular nur erfragen, was nötig ist. Für die Behandlung selbst braucht es keine Einwilligung, wohl aber für eine Bekanntgabe an Dritte ohne gesetzliche Grundlage, und diese muss aufgeklärt, spezifisch und frei sein. Pauschale Vorab-Einwilligungen, etwa zur Weitergabe des Dossiers an Fachärzte, sind laut EDÖB ungültig.",
+   "geprueft": "2026-11-08",
+   "aktualisiert": "2026-12-06",
+   "veroeffentlicht": "2026-10-28",
+   "produkte": [
+    "online-terminanfrage-arztpraxis",
+    "mahnentwurf-arztpraxis"
+   ],
+   "faq": [
+    {
+     "frage": "Muss die Patientin unterschreiben, dass sie informiert wurde?",
+     "antwort": "Nein. Laut EDÖB ist die Bestätigung der Kenntnisnahme keine Gültigkeitsvoraussetzung. Er empfiehlt, keine Unterschrift zu verlangen, die Information aber zu dokumentieren."
+    },
+    {
+     "frage": "Braucht die Praxis für die Behandlung eine Einwilligung in die Datenbearbeitung?",
+     "antwort": "Nein. Daten, die im Rahmen der Behandlung bearbeitet werden, fallen unter den Behandlungsvertrag. Eine Einwilligung braucht es vor allem bei einer Bekanntgabe an Dritte, die nicht auf einem Gesetz beruht."
+    },
+    {
+     "frage": "Ist eine pauschale Einwilligung zur Weitergabe an andere Ärzte gültig?",
+     "antwort": "Nein. Der EDÖB nennt eine vorgängige Einwilligung in die Weitergabe des Dossiers an eine Fachärztin oder einen Facharzt ausdrücklich als ungültig. Die Einwilligung ist einzuholen, wenn sich die Frage konkret stellt."
+    },
+    {
+     "frage": "Darf die Praxis Termine per E-Mail bestätigen?",
+     "antwort": "Der EDÖB stuft auch Terminvereinbarungen als besonders schützenswert ein und verlangt eine sichere Übermittlung. Ungesichert geht es nur, wenn die Person über die Risiken informiert wurde und frei gewählt hat."
+    }
+   ],
+   "weiterlesen": [
+    {
+     "url": "/branchen/arztpraxen/",
+     "titel": "Arztpraxen digital",
+     "grund": "Zehn geplante Abläufe und drei Ablaufketten, zuerst ohne Krankengeschichte."
+    },
+    {
+     "url": "/produkte/online-terminanfrage-arztpraxis/",
+     "titel": "Online-Terminanfrage für Arztpraxen",
+     "grund": "Terminwünsche ohne Beschwerdefeld, verschlüsselt übermittelt."
+    },
+    {
+     "url": "/branchen/zahnarztpraxen/",
+     "titel": "Zahnarztpraxis digital",
+     "grund": "Berufsgeheimnis, Cloud und Patientenkommunikation in der Zahnarztpraxis."
+    },
+    {
+     "url": "/ratgeber/ndsg-kmu-checkliste/",
+     "titel": "nDSG für KMU: Checkliste",
+     "grund": "Informationspflicht, Auftragsbearbeitung und Datensicherheit."
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "EDÖB, Merkblatt zu Patientenformularen für ärztliche und therapeutische Konsultationen",
+     "url": "https://www.edoeb.admin.ch/dam/de/sd-web/aM0429bnFlib/Merkblatt_Erl%C3%A4uterungen%20Patientenformularen%20%C3%A4rztliche%20und%20therapeutische%20Konsultationen_DE.pdf"
+    },
+    {
+     "titel": "FMH, Rechtlicher Leitfaden, Kapitel 3.5 Krankengeschichte",
+     "url": "https://leitfaden.fmh.ch/rechtlicher-leitfaden/3-grundlagen-der-behandlung/35-krankengeschichte-arzt.pdf?c=56782"
+    },
+    {
+     "titel": "FMH, Rechtlicher Leitfaden, Kapitel 4.8 Rechnungsstellung KVG",
+     "url": "https://leitfaden.fmh.ch/rechtlicher-leitfaden/4-leistungen-kvg/48-rechnungsstellung-kvg.pdf?c=24130"
+    },
+    {
+     "titel": "FMH, Rechtlicher Leitfaden, Kapitel 7.1 Berufsgeheimnis",
+     "url": "https://leitfaden.fmh.ch/rechtlicher-leitfaden/7-berufsgeheimnis-datenschutz/71-berufsgeheimnis-arzt.pdf?c=46545"
+    },
+    {
+     "titel": "FMH, Minimalanforderungen IT-Grundschutz für Praxisärztinnen und Praxisärzte",
+     "url": "https://www.fmh.ch/files/pdf24/minimalanforderungen-it-grundschutz-praxisaerztinnen-praxisaerzte-d3.pdf"
+    },
+    {
+     "titel": "HIN, Empfehlungen für die E-Mail-Korrespondenz mit Patientinnen und Patienten (März 2025)",
+     "url": "https://www.hin.ch/files/pdf1/empfehlungen-mailkommunikation-patienten_de.pdf"
+    },
+    {
+     "titel": "Kanton Thurgau, Merkblatt zur Führung und Aufbewahrung der Patientendokumentationen",
+     "url": "https://gesundheit.tg.ch/public/upload/assets/162229/Merkblatt%20betreffend%20F%C3%BChrung%20und%20Aufbewahrung%20der%20Patientendokumentationen.pdf?fp=1"
+    },
+    {
+     "titel": "EDÖB, Bekanntgabe von Patientendaten",
+     "url": "https://www.edoeb.admin.ch/de/bekanntgabe-von-patientendaten"
+    },
+    {
+     "titel": "EDÖB, Schlussbericht vom 16.03.2023 zu Covid-Testzentren (Einzelfall)",
+     "url": "https://www.newsd.admin.ch/newsd/message/attachments/77556.pdf"
+    }
+   ]
+  },
+  {
+   "slug": "arbeitszeiterfassung-pflege",
+   "art": "ratgeber",
+   "name": "Arbeitszeiterfassung in Pflegeheim und Spitex",
+   "titel": "Arbeitszeiterfassung Pflege: Pflichten nach ArG | Meyssens",
+   "beschreibung": "Was Pflegeheime und Spitex nach Arbeitsgesetz erfassen müssen: Pausen, Sonderregeln, Wegzeit, mobile Erfassung, 5 Jahre Aufbewahrung. Jetzt lesen.",
+   "h1": "Arbeitszeiterfassung in Pflegeheim und Spitex: was verlangt das Arbeitsgesetz?",
+   "lead": "Pflegeheime und Spitex-Organisationen müssen die Arbeitszeit ihrer Mitarbeitenden so erfassen, dass Beginn, Pausen und Ende für jede Person nachvollziehbar sind. Dieser Ratgeber zeigt nach Arbeitsgesetz und den Wegleitungen des SECO, welche Angaben nötig sind, welche Sonderregeln für Heime und Spitex gelten und welche Formen der Zeiterfassung zulässig sind, auch mobil unterwegs.",
+   "kurzantwort": "Pflegeheime und Spitex-Organisationen, die dem Arbeitsgesetz unterstehen, müssen für jede Person die tägliche und wöchentliche Arbeitszeit mit ihrer Lage, Pausen ab einer halben Stunde, Ruhetage und Zuschläge erfassen (Art. 46 ArG, Art. 73 ArGV 1). Zulässig sind Papier, Tabellen, ein Schichtplan mit dokumentierten Abweichungen oder das Smartphone. Die Unterlagen sind mindestens fünf Jahre nach Ablauf ihrer Gültigkeit aufzubewahren.",
+   "geprueft": "2026-11-13",
+   "aktualisiert": "2026-12-06",
+   "veroeffentlicht": "2026-11-13",
+   "produkte": [
+    "arbeitszeit-pflege",
+    "abrechnung-vorpruefung"
+   ],
+   "faq": [
+    {
+     "frage": "Muss ein Pflegeheim die Arbeitszeit erfassen?",
+     "antwort": "Ja, wenn es dem Arbeitsgesetz untersteht. Nach Art. 46 ArG und Art. 73 ArGV 1 müssen unter anderem die tägliche und wöchentliche Arbeitszeit mit ihrer Lage, die Pausen ab einer halben Stunde sowie Ruhetage und Zuschläge ersichtlich sein. Nicht unterstellt sind etwa Verwaltungen von Bund, Kantonen und Gemeinden sowie Personen mit einer höheren leitenden Tätigkeit."
+    },
+    {
+     "frage": "Ist eine Zeiterfassung per Smartphone zulässig?",
+     "antwort": "Ja. Das SECO nennt die Erfassung per Smartphone ausdrücklich als ortsunabhängige Stempeluhr, die besonders für Mitarbeitende mit vielen Ausseneinsätzen sinnvoll sein kann. Auch Papier, Tabellen oder ein fixer Schichtplan mit dokumentierten Abweichungen sind möglich."
+    },
+    {
+     "frage": "Wie lange müssen Zeiterfassungen aufbewahrt werden?",
+     "antwort": "Mindestens fünf Jahre nach Ablauf ihrer Gültigkeit (Art. 73 Abs. 2 ArGV 1). Auch elektronisch geführte Angaben müssen während dieser Zeit den Behörden vorgelegt werden können."
+    },
+    {
+     "frage": "Zählt eine Pause als Arbeitszeit, wenn ich auf der Abteilung bleiben muss?",
+     "antwort": "Sie wird an die Arbeitszeit angerechnet. Pausen gelten als Arbeitszeit, wenn die Mitarbeitenden ihren Arbeitsplatz nicht verlassen dürfen (Art. 15 Abs. 2 ArG). Arbeitsplatz ist jeder Ort, an dem sie sich für die zugewiesene Arbeit aufhalten müssen (Art. 18 Abs. 5 ArGV 1)."
+    },
+    {
+     "frage": "Welche Sonderregeln gelten für Spitex-Betriebe?",
+     "antwort": "Spitex-Betriebe dürfen Nacht- und Sonntagsarbeit ohne Bewilligung anordnen, soweit sie für die Pflege und Betreuung zu Hause nötig ist (Art. 17 ArGV 2). Das gilt für das Personal in Pflege, Hauswirtschaft und Betreuung, nicht für die Administration. Die übrigen Vorschriften zu Nacht- und Sonntagsarbeit bleiben anwendbar."
+    }
+   ],
+   "weiterlesen": [
+    {
+     "url": "/branchen/pflegeheime-spitex/",
+     "titel": "Pflegeheim und Spitex digital",
+     "grund": "Berufsgeheimnis, nDSG und der Ablauf vom Einsatz bis zur Rechnung."
+    },
+    {
+     "url": "/produkte/arbeitszeit-pflege/",
+     "titel": "Arbeitszeiterfassung für Pflege und Spitex",
+     "grund": "Erfassung am Handy oder Terminal, Abgleich mit dem Dienstplan, Monatsabschluss als Entwurf."
+    },
+    {
+     "url": "/ratgeber/spitex-abrechnung-2026/",
+     "titel": "Elektronische Spitex-Abrechnung 2026",
+     "grund": "Was Basel-Stadt, Solothurn und Nidwalden bei der Restfinanzierung verlangen."
+    },
+    {
+     "url": "/ratgeber/ndsg-kmu-checkliste/",
+     "titel": "nDSG für KMU: Checkliste",
+     "grund": "Information der Mitarbeitenden und Datensicherheit bei Zeitdaten."
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "SECO, Arbeitszeiterfassung",
+     "url": "https://www.seco.admin.ch/seco/de/home/Arbeit/Arbeitsbedingungen/Arbeitnehmerschutz/Arbeits-und-Ruhezeiten/Arbeitszeiterfassung.html"
+    },
+    {
+     "titel": "SECO, Modalitäten der Arbeitszeiterfassung (Version 23.10.2018)",
+     "url": "https://www.seco.admin.ch/dam/de/sd-web/IsFAjEMHuYeX/Modalitaeten-arbeitszeiterfassung-SECO-AB-2019-DE.pdf"
+    },
+    {
+     "titel": "SECO, Wegleitung zu Art. 73 ArGV 1: Verzeichnisse und andere Unterlagen",
+     "url": "https://www.seco.admin.ch/dam/de/sd-web/KYcyETv05vIg/ArGV1_art73_de.pdf"
+    },
+    {
+     "titel": "SECO, Wegleitung zu Art. 73a ArGV 1: Verzicht auf die Arbeitszeiterfassung",
+     "url": "https://www.seco.admin.ch/dam/de/sd-web/tb2y04nc5qdU/ArGV1_art73a_de.pdf"
+    },
+    {
+     "titel": "SECO, Wegleitung zu Art. 73b ArGV 1: Vereinfachte Arbeitszeiterfassung",
+     "url": "https://www.seco.admin.ch/dam/de/sd-web/eusH7p61bF8V/ArGV1-Artikel-73b-SECO-AB-2016-DE.pdf"
+    },
+    {
+     "titel": "SECO, Wegleitung zu Art. 46 ArG: Verzeichnisse und andere Unterlagen",
+     "url": "https://www.seco.admin.ch/dam/de/sd-web/tnjpF1kR107p/ArG-Artikel-46-SECO-AB-2012-DE.pdf"
+    },
+    {
+     "titel": "SECO, Wegleitung zu Art. 15 ArG: Pausen (Oktober 2022)",
+     "url": "https://www.seco.admin.ch/dam/de/sd-web/G5Osf8QBls5l/ArG-Artikel-15-SECO-AB-2022-DE.pdf"
+    },
+    {
+     "titel": "SECO, Wegleitung zu Art. 18 ArGV 1: Pausen",
+     "url": "https://www.seco.admin.ch/dam/de/sd-web/jXQQUhVJHpN6/ArGV1_art18_de.pdf"
+    },
+    {
+     "titel": "SECO, Wegleitung zu Art. 13 ArGV 1: Begriff der Arbeitszeit",
+     "url": "https://www.seco.admin.ch/dam/de/sd-web/mHoYBtoivFLS/ArGV1_art13_de.pdf"
+    },
+    {
+     "titel": "SECO, Wegleitung zu Art. 16 ArGV 2: Heime und Internate (Juli 2023)",
+     "url": "https://www.seco.admin.ch/dam/de/sd-web/qwkuiH4Aw9Ke/ArGV2-Artikel-16-SECO-AB-2023-DE.pdf"
+    },
+    {
+     "titel": "SECO, Wegleitung zu Art. 17 ArGV 2: Spitex-Betriebe",
+     "url": "https://www.seco.admin.ch/dam/de/sd-web/P5wl8ltO3Rnm/ArGV2-Artikel-17-SECO-AB-2012-DE.pdf"
+    },
+    {
+     "titel": "SECO, Wegleitung zu Art. 2 ArG: Ausnahmen vom Geltungsbereich",
+     "url": "https://www.seco.admin.ch/dam/de/sd-web/BuCumN73qXZb/ArG-Artikel-02-SECO-AB-2025-DE.pdf"
+    },
+    {
+     "titel": "ARTISET, Merkblatt Unterstellung unter das Arbeitsgesetz (2024)",
+     "url": "https://artiset.ch/files/artiset/themen_03_betriebsfuehrung_und_recht_umsetzen/unterstellung_arbeitsgesetz_merkblatt_insos_youvita_2024.pdf"
+    }
+   ]
+  },
+  {
+   "slug": "datenschutz-pflege",
+   "art": "ratgeber",
+   "name": "Datenschutz in der Pflege",
+   "titel": "Datenschutz in der Pflege: Doku und Weitergabe | Meyssens",
+   "beschreibung": "Was Heim und Spitex bei Pflegedokumentation, Auskunft an Angehörige und Dokumentenversand nach DSG und Berufsgeheimnis beachten. Checkliste lesen.",
+   "h1": "Datenschutz in der Pflege: was gilt für Pflegedokumentation und die Weitergabe von Gesundheitsdaten?",
+   "lead": "Pflegeheime und Spitex-Organisationen bearbeiten Gesundheitsdaten, die das Datenschutzgesetz besonders schützt und die unter das Berufsgeheimnis fallen. Dieser Ratgeber zeigt nach DSG, Strafgesetzbuch, ZGB und Stellungnahmen von EDÖB und kantonalen Stellen, wer Einsicht erhält, was an Angehörige, Ärzte und Versicherer gehen darf und wie Dokumente sicher versendet werden.",
+   "kurzantwort": "Gesundheitsdaten in Pflegeheim und Spitex sind besonders schützenswert (Art. 5 Bst. c DSG) und unterstehen dem Berufsgeheimnis, das seit dem 1. Februar 2020 ausdrücklich auch Pflegefachpersonen erfasst (Art. 321 StGB). Eine Weitergabe an Angehörige, Ärzte oder Versicherer braucht einen Rechtfertigungsgrund, in der Regel die Einwilligung der betroffenen Person. Pflegeberichte per E-Mail verlangen laut EDÖB Sicherheitsvorkehrungen wie eine Verschlüsselung.",
+   "geprueft": "2026-11-13",
+   "aktualisiert": "2026-12-06",
+   "veroeffentlicht": "2026-11-13",
+   "produkte": [
+    "besichtigung-pflegeheim",
+    "abrechnung-vorpruefung"
+   ],
+   "faq": [
+    {
+     "frage": "Gilt das Berufsgeheimnis auch für Pflegefachpersonen?",
+     "antwort": "Ja. Seit dem 1. Februar 2020 nennt Art. 321 StGB ausdrücklich Pflegefachpersonen und ihre Hilfspersonen. Gesundheitsberufe, die nicht darunter fallen, unterstehen laut EDÖB der beruflichen Schweigepflicht nach Art. 62 DSG."
+    },
+    {
+     "frage": "Dürfen Angehörige die Pflegedokumentation einsehen?",
+     "antwort": "Nicht automatisch. Es braucht grundsätzlich die Zustimmung der betroffenen Person, im Kanton Aargau etwa ausdrücklich und schriftlich, auch für Ehepartner und Kinder. Ist die Person urteilsunfähig, bleibt das Einsichtsrecht laut Leitfaden der Zürcher Gesundheitsdirektion den Personen vorbehalten, die sie bei medizinischen Massnahmen vertreten dürfen (Art. 378 ZGB). Kantonale Regeln können abweichen."
+    },
+    {
+     "frage": "Dürfen Pflegeberichte per E-Mail verschickt werden?",
+     "antwort": "Laut EDÖB nur mit Sicherheitsvorkehrungen wie einer Verschlüsselung. Darauf verzichtet werden darf nur, wenn die Person umfassend über die Risiken informiert wurde und eingewilligt hat. Cloud-Dienste im Ausland sind laut EDÖB zu vermeiden."
+    },
+    {
+     "frage": "Darf eine externe Physiotherapie auf die Pflegesoftware zugreifen?",
+     "antwort": "Die Datenschutzbeauftragte des Kantons Zürich hielt 2025 für ein Pflegeheim fest, dass für einen umfassenden Zugang und eine gemeinsame Dokumentation die gesetzliche Grundlage fehlt. Möglich ist eine klar beschränkte Auskunft zu einzelnen Bewohnenden, nur mit den Daten, die die Therapie braucht."
+    },
+    {
+     "frage": "Wie lange muss eine Spitex die Klientendokumentation aufbewahren?",
+     "antwort": "Das regelt das kantonale Recht. Im Kanton Aargau sind es mindestens 10 Jahre, aus medizinischen Gründen höchstens 20 Jahre seit Erstellung. In anderen Kantonen kann das abweichen."
+    }
+   ],
+   "weiterlesen": [
+    {
+     "url": "/branchen/pflegeheime-spitex/",
+     "titel": "Pflegeheim und Spitex digital",
+     "grund": "Berufsgeheimnis, nDSG und der Ablauf vom Einsatz bis zur Rechnung."
+    },
+    {
+     "url": "/produkte/besichtigung-pflegeheim/",
+     "titel": "Besichtigungen und Informationsgespräche",
+     "grund": "Termine online buchen, Bestätigungen ohne Gesundheitsdaten."
+    },
+    {
+     "url": "/ratgeber/patientenformular-datenschutz/",
+     "titel": "Patientenformulare und Datenschutz",
+     "grund": "Was ein Formular fragen darf und wann es eine Einwilligung braucht."
+    },
+    {
+     "url": "/ratgeber/ndsg-kmu-checkliste/",
+     "titel": "nDSG für KMU: Checkliste",
+     "grund": "Bearbeitungsverzeichnis, Auftragsbearbeiter und Datenpannen."
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "Bundesgesetz über den Datenschutz (DSG), SR 235.1",
+     "url": "https://www.fedlex.admin.ch/eli/cc/2022/491/de"
+    },
+    {
+     "titel": "Schweizerisches Strafgesetzbuch, Art. 321 Verletzung des Berufsgeheimnisses, SR 311.0",
+     "url": "https://www.fedlex.admin.ch/eli/cc/54/757_781_799/de"
+    },
+    {
+     "titel": "Schweizerisches Zivilgesetzbuch, Art. 378 und 386, SR 210",
+     "url": "https://www.fedlex.admin.ch/eli/cc/24/233_245_233/de"
+    },
+    {
+     "titel": "EDÖB, Bekanntgabe von Patientendaten",
+     "url": "https://www.edoeb.admin.ch/de/bekanntgabe-von-patientendaten"
+    },
+    {
+     "titel": "Kanton Aargau, Merkblatt über den Datenschutz für Klientinnen und Klienten von Spitexorganisationen (9. Februar 2026)",
+     "url": "https://www.ag.ch/media/kanton-aargau/dgs/dokumente/gesundheit/gesundheitsversorgung/pflegeheime-und-spitex/spitex/merkblatt-datenschutz-klienten-2026.pdf"
+    },
+    {
+     "titel": "Datenschutzbeauftragte des Kantons Zürich, Tätigkeitsbericht 2023: Datenschutzprobleme in Alters- und Pflegezentren",
+     "url": "https://www.datenschutz.ch/tb/2023/datenschutzprobleme-in-alters-und-pflegezentren"
+    },
+    {
+     "titel": "Datenschutzbeauftragte des Kantons Zürich, Tätigkeitsbericht 2025: Externe Gesundheitsdienstleistungen im Pflegeheim",
+     "url": "https://www.datenschutz.ch/tb/2025/externe-gesundheitsdienstleistungen-im-pflegeheim"
+    },
+    {
+     "titel": "Kanton Zürich, Gesundheitsdirektion, Leitfaden neues Erwachsenenschutzrecht für Pflegeheime (November 2012)",
+     "url": "https://www.zh.ch/content/dam/zhweb/bilder-dokumente/themen/gesundheit/gesundheitsversorgung/heime_spitex/pflegefinanzierung/leitfaden_erwachsenenschutzrecht_pflegeheime.pdf"
+    }
+   ]
+  },
+  {
+   "slug": "pflegeheim-eintritt",
+   "art": "ratgeber",
+   "name": "Eintritt ins Pflegeheim",
+   "titel": "Eintritt ins Pflegeheim: Unterlagen und Kosten | Meyssens",
+   "beschreibung": "Pflegebedarf, Heimwahl, Patientenverfügung, Heimvertrag, Kosten, Ergänzungsleistungen: was vor dem Eintritt ins Pflegeheim zu klären ist. Checkliste lesen.",
+   "h1": "Eintritt ins Pflegeheim: welche Unterlagen, Abklärungen und Kosten sind zu klären?",
+   "lead": "Vor dem Eintritt ins Pflegeheim sind Pflegebedarf, Vertretung, Heimvertrag und Finanzierung zu klären, oft unter Zeitdruck. Dieser Ratgeber zeigt nach Bundesrecht und den Merkblättern von AHV/IV, BAG und den Kantonen Basel-Stadt und Zürich, wie der Ablauf aussieht, wer welche Kosten trägt und welche Unterlagen bereitliegen sollten.",
+   "kurzantwort": "Vor dem Eintritt ins Pflegeheim sind Pflegebedarf, Vertretung, Heimvertrag und Finanzierung zu klären. Die Krankenversicherung zahlt je nach Pflegestufe 9.60 bis 115.20 Franken pro Tag (Art. 7a Abs. 3 KLV), die Bewohnerin oder der Bewohner höchstens 20 Prozent des höchsten Beitrags und die öffentliche Hand den Rest der Pflegekosten, während Pension und Betreuung in der Regel selbst zu tragen sind. Ergänzungsleistungen sollten Sie früh anmelden.",
+   "geprueft": "2026-11-13",
+   "aktualisiert": "2026-12-06",
+   "veroeffentlicht": "2026-11-13",
+   "produkte": [
+    "besichtigung-pflegeheim"
+   ],
+   "faq": [
+    {
+     "frage": "Wer bezahlt die Pflege im Pflegeheim?",
+     "antwort": "Die Krankenversicherung zahlt einen Tagesbeitrag nach Pflegestufe, von 9.60 bis 115.20 Franken (Art. 7a Abs. 3 KLV). Die Bewohnerin oder der Bewohner zahlt höchstens 20 Prozent des höchsten Beitrags (Art. 25a Abs. 5 KVG), den Rest der Pflegekosten deckt die öffentliche Hand, je nach Kanton Kanton oder Gemeinden. Pension und Betreuung trägt in der Regel die Person selbst, im Kanton Zürich etwa nach § 12 Pflegegesetz."
+    },
+    {
+     "frage": "Kann ich mich direkt in einem Pflegeheim anmelden?",
+     "antwort": "Das ist je nach Kanton unterschiedlich. In Basel-Stadt etwa ist ein Beratungsgespräch mit der Abteilung Langzeitpflege obligatorisch (für Riehen und Bettingen mit der Fachstelle Alter Riehen), und die Anmeldung auf die Warteliste läuft über die behördliche Pflegeberatung. Wie es in Ihrem Kanton geregelt ist, klären Sie am besten bei der Gemeinde oder direkt beim Heim."
+    },
+    {
+     "frage": "Ab wann gibt es Ergänzungsleistungen?",
+     "antwort": "Der Anspruch besteht grundsätzlich ab dem Monat, in dem die Anmeldung eingereicht wurde und die Voraussetzungen erfüllt sind. Eine frühe Anmeldung bei der zuständigen EL-Stelle lohnt sich deshalb."
+    },
+    {
+     "frage": "Wer unterschreibt den Heimvertrag, wenn die Person urteilsunfähig ist?",
+     "antwort": "Die Person, die sie bei medizinischen Massnahmen vertreten darf, nach der Reihenfolge von Art. 378 ZGB (Art. 382 Abs. 3 ZGB). Der Betreuungsvertrag muss schriftlich die Leistungen und das Entgelt festlegen. Handelt ein Beistand, braucht es laut Zürcher Leitfaden zusätzlich die Zustimmung der KESB."
+    },
+    {
+     "frage": "Gibt es die Hilflosenentschädigung auch im Heim?",
+     "antwort": "Ja, bei mittlerem und schwerem Grad, mit 630 oder 1008 Franken pro Monat laut Merkblatt 3.01 (Stand 2026). Die Entschädigung leichten Grades der AHV gibt es nur bei einem Aufenthalt zu Hause."
+    }
+   ],
+   "weiterlesen": [
+    {
+     "url": "/branchen/pflegeheime-spitex/",
+     "titel": "Pflegeheim und Spitex digital",
+     "grund": "Berufsgeheimnis, nDSG und der Ablauf vom Einsatz bis zur Rechnung."
+    },
+    {
+     "url": "/produkte/besichtigung-pflegeheim/",
+     "titel": "Besichtigungen und Informationsgespräche",
+     "grund": "Angehörige wählen online einen Termin für eine Besichtigung."
+    },
+    {
+     "url": "/ratgeber/datenschutz-pflege/",
+     "titel": "Datenschutz in der Pflege",
+     "grund": "Wer beim Eintritt Auskunft erhält und welche Daten weitergegeben werden dürfen."
+    },
+    {
+     "url": "/ratgeber/spitex-abrechnung-2026/",
+     "titel": "Elektronische Spitex-Abrechnung 2026",
+     "grund": "Wie Pflegebeiträge, Eigenanteil und Restfinanzierung abgerechnet werden."
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "Kanton Basel-Stadt, Gesundheitsdepartement, Merkblatt Anmelde- und Vermittlungsprozess für Pflegeheimplätze (1. Januar 2026)",
+     "url": "https://media.bs.ch/original_file/fbf29e2106c8e290be8a25851d07821081592536/merkblatt-pflegeplatzvermittlung-2026-01-01.pdf"
+    },
+    {
+     "titel": "Kanton Basel-Stadt, Eintritt ins Pflegeheim vorbereiten",
+     "url": "https://www.bs.ch/themen/persoenliches-und-wohnen/wohnen/wohnen-im-alter/eintritt-ins-pflegeheim"
+    },
+    {
+     "titel": "BAG, Faktenblatt Pflegefinanzierung (8. Mai 2024)",
+     "url": "https://www.bag.admin.ch/dam/de/sd-web/4Osw6p748w-R/fb-pflegefinanzierung.pdf"
+    },
+    {
+     "titel": "Krankenpflege-Leistungsverordnung (KLV), Art. 7a und 8a, SR 832.112.31",
+     "url": "https://www.fedlex.admin.ch/eli/cc/1995/4964_4964_4964/de"
+    },
+    {
+     "titel": "Kanton Zürich, Gesundheitsdirektion, Kreisschreiben Normdefizite 2027 und Rechnungslegung (26. August 2026)",
+     "url": "https://www.zh.ch/content/dam/zhweb/bilder-dokumente/themen/gesundheit/gesundheitsversorgung/heime_spitex/pflegefinanzierung/Kreisschreiben%20Normdefizite%202027%20und%20Rechnungslegung.pdf"
+    },
+    {
+     "titel": "Kanton Zürich, Gesundheitsdirektion, Leitfaden neues Erwachsenenschutzrecht für Pflegeheime (November 2012)",
+     "url": "https://www.zh.ch/content/dam/zhweb/bilder-dokumente/themen/gesundheit/gesundheitsversorgung/heime_spitex/pflegefinanzierung/leitfaden_erwachsenenschutzrecht_pflegeheime.pdf"
+    },
+    {
+     "titel": "Schweizerisches Zivilgesetzbuch, Art. 360 bis 386, SR 210",
+     "url": "https://www.fedlex.admin.ch/eli/cc/24/233_245_233/de"
+    },
+    {
+     "titel": "Informationsstelle AHV/IV, Merkblatt 5.01 Ergänzungsleistungen zur AHV und IV (Stand 1. Januar 2025)",
+     "url": "https://www.ahv-iv.ch/p/5.01.d"
+    },
+    {
+     "titel": "Informationsstelle AHV/IV, Merkblatt 3.01 Altersrenten und Hilflosenentschädigungen der AHV (Stand 1. Januar 2026)",
+     "url": "https://www.ahv-iv.ch/p/3.01.d"
+    }
+   ]
+  },
+  {
+   "slug": "praxistelefon-entlasten",
+   "art": "ratgeber",
+   "name": "Praxistelefon entlasten",
+   "titel": "Praxistelefon entlasten: Telefonservice prüfen | Meyssens",
+   "beschreibung": "Welche Anrufe die Arztpraxis anders lösen kann und was für Telefonservice und Callcenter gilt: Berufsgeheimnis, nDSG. Checkliste lesen.",
+   "h1": "Praxistelefon entlasten: Welche Anliegen lassen sich anders lösen?",
+   "lead": "Das Praxistelefon entlasten, ohne Patientinnen und Patienten zu verlieren: Das gelingt, wenn allgemeine Fragen und Terminwünsche einen anderen Weg finden und dringende Anliegen sicher beim Praxisteam ankommen. Dieser Ratgeber zeigt, was sich verlagern lässt und was bei einem externen Telefonservice oder Callcenter für Arztpraxen nach Berufsgeheimnis und Datenschutzgesetz gilt.",
+   "kurzantwort": "Allgemeine Fragen zu Öffnungszeiten, Ferien und Anfahrt sowie Terminwünsche ohne Dringlichkeit lassen sich auf Website, Ansage und ein verschlüsselt übermitteltes Formular verlagern; dringende Anliegen und medizinische Fragen bleiben beim Praxisteam. Ansage und Website nennen immer den Notfalldienst und wann 144 zu wählen ist. Ein externer Telefonservice ist nur zulässig, wenn keine Geheimhaltungspflicht entgegensteht (Art. 9 DSG).",
+   "geprueft": "2026-11-13",
+   "aktualisiert": "2026-12-06",
+   "veroeffentlicht": "2026-11-13",
+   "produkte": [
+    "online-terminanfrage-arztpraxis",
+    "dienstplan-material-arztpraxis"
+   ],
+   "faq": [
+    {
+     "frage": "Darf eine Arztpraxis einen externen Telefonservice einsetzen?",
+     "antwort": "Grundsätzlich ja, wenn der Dienstleister die Daten nur so bearbeitet, wie die Praxis es selbst dürfte, und keine Geheimhaltungspflicht die Übertragung verbietet (Art. 9 DSG). Die FMH empfiehlt dafür eine Vereinbarung zur Auftragsbearbeitung und eine Geheimhaltungsvereinbarung. Wie das Berufsgeheimnis gewahrt wird, ist im Einzelfall zu prüfen."
+    },
+    {
+     "frage": "Gilt das Berufsgeheimnis auch für die MPA am Telefon?",
+     "antwort": "Ja. Art. 321 StGB gilt auch für die Hilfspersonen von Ärztinnen und Ärzten, etwa medizinische Praxisassistentinnen. Schon die Tatsache, dass jemand in Behandlung ist, fällt nach dem FMH-Leitfaden unter das Geheimnis."
+    },
+    {
+     "frage": "Dürfen am Telefon Auskünfte an Angehörige gegeben werden?",
+     "antwort": "Nur mit Einwilligung der Patientin oder des Patienten oder wenn eine andere Rechtfertigung besteht. Der FMH-Leitfaden hält fest, dass das Berufsgeheimnis auch gegenüber Angehörigen gilt und telefonische Auskünfte nur an auskunftsberechtigte Personen gehen dürfen."
+    },
+    {
+     "frage": "Dürfen Terminwünsche per E-Mail kommen?",
+     "antwort": "Der EDÖB stuft auch Terminvereinbarungen als besonders schützenswert ein und verlangt eine sichere Übermittlung. Ungesichert geht es nur, wenn die Person über die Risiken informiert wurde und frei gewählt hat. Die FMH verlangt für Patientendaten per E-Mail eine Verschlüsselung."
+    },
+    {
+     "frage": "Was muss die Praxis für Notfälle angeben?",
+     "antwort": "Ärztinnen und Ärzte leisten in dringenden Fällen Beistand und wirken nach kantonalen Vorschriften im Notfalldienst mit (Art. 40 MedBG). Ansage und Website sollten deshalb nennen, wie man die Praxis dringend erreicht, wo der Notfalldienst zu finden ist und wann 144 zu wählen ist."
+    }
+   ],
+   "weiterlesen": [
+    {
+     "url": "/branchen/arztpraxen/",
+     "titel": "Arztpraxen digital",
+     "grund": "Berufsgeheimnis, nDSG und die geplanten Abläufe für Praxen."
+    },
+    {
+     "url": "/produkte/online-terminanfrage-arztpraxis/",
+     "titel": "Online-Terminanfrage für Arztpraxen",
+     "grund": "Terminwünsche per Formular statt Telefon, ohne Beschwerdefeld."
+    },
+    {
+     "url": "/ratgeber/patientenformular-datenschutz/",
+     "titel": "Patientenformulare und Datenschutz",
+     "grund": "Was eine Praxis fragen darf und wann es eine Einwilligung braucht."
+    },
+    {
+     "url": "/ratgeber/website-chatbot-recht/",
+     "titel": "Website-Chatbot: was er darf",
+     "grund": "Wenn allgemeine Fragen auf der Website beantwortet werden sollen."
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "FMH/SAMW, Rechtlicher Leitfaden, Kapitel 7.1 Berufsgeheimnis (Stand 12.08.2026)",
+     "url": "https://leitfaden.fmh.ch/rechtlicher-leitfaden/7-berufsgeheimnis-datenschutz/71-berufsgeheimnis-arzt.pdf?c=46545"
+    },
+    {
+     "titel": "FMH, Minimalanforderungen IT-Grundschutz für Praxisärztinnen und Praxisärzte",
+     "url": "https://www.fmh.ch/files/pdf24/minimalanforderungen-it-grundschutz-praxisaerztinnen-praxisaerzte-d3.pdf"
+    },
+    {
+     "titel": "FMH, Leitfaden Geheimhaltungs- und Auftragsbearbeitungsvereinbarung (März 2023)",
+     "url": "https://fmh.ch/files/pdf29/leitfaden-geheimhaltungs--und-auftragsbearbeitungsvereinbarung.pdf"
+    },
+    {
+     "titel": "EDÖB, Merkblatt zu Patientenformularen für ärztliche und therapeutische Konsultationen (30.09.2025)",
+     "url": "https://www.edoeb.admin.ch/dam/de/sd-web/aM0429bnFlib/Merkblatt_Erl%C3%A4uterungen%20Patientenformularen%20%C3%A4rztliche%20und%20therapeutische%20Konsultationen_DE.pdf"
+    },
+    {
+     "titel": "EDÖB, Bekanntgabe von Patientendaten",
+     "url": "https://www.edoeb.admin.ch/de/bekanntgabe-von-patientendaten"
+    },
+    {
+     "titel": "Bundesgesetz über den Datenschutz (DSG, SR 235.1), Art. 5, 6, 9, 16, 19",
+     "url": "https://www.fedlex.admin.ch/eli/cc/2022/491/de"
+    },
+    {
+     "titel": "Schweizerisches Strafgesetzbuch (StGB, SR 311.0), Art. 321",
+     "url": "https://www.fedlex.admin.ch/eli/cc/54/757_781_799/de"
+    },
+    {
+     "titel": "Medizinalberufegesetz (MedBG, SR 811.11), Art. 40",
+     "url": "https://www.fedlex.admin.ch/eli/cc/2007/537/de"
+    },
+    {
+     "titel": "Kanton Schwyz, Ärztlicher Notfalldienst",
+     "url": "https://www.sz.ch/departement-des-innern/amt-fuer-gesundheit-und-soziales/gesundheit/notfall-und-rettung/aerztlicher-notfalldienst.html/8756-8758-8802-9316-9317-9443-9683-10426"
+    }
+   ]
+  },
+  {
+   "slug": "arztrechnung-mahnen",
+   "art": "ratgeber",
+   "name": "Unbezahlte Arztrechnung mahnen",
+   "titel": "Unbezahlte Arztrechnung mahnen: so geht es | Meyssens",
+   "beschreibung": "Tiers garant, Verzug, Verzugszins, Verjährung und Betreibung: wie eine Arztpraxis korrekt mahnt und wann das Berufsgeheimnis zählt. Jetzt lesen.",
+   "h1": "Unbezahlte Arztrechnung: Wie mahnt eine Praxis korrekt?",
+   "lead": "Bleibt eine Arztrechnung unbezahlt, gelten zuerst die Regeln des Obligationenrechts zu Mahnung, Verzug und Verjährung. Vor einer Betreibung kommt in der Arztpraxis ein Schritt dazu, den die meisten anderen Betriebe nicht kennen: das Berufsgeheimnis. Dieser Ratgeber zeigt den Weg von der Zahlungserinnerung bis zum Zahlungsbefehl.",
+   "kurzantwort": "Eine Praxis mahnt eine unbezahlte Arztrechnung mit Rechnungsnummer, Betrag und neuer Frist, aber ohne Angaben zur Behandlung; die Mahnung setzt in Verzug, der Verzugszins beträgt fünf Prozent pro Jahr (Art. 102 und 104 OR). Vor einer Betreibung braucht es wegen des Berufsgeheimnisses in der Regel die Einwilligung der Person oder eine Entbindung durch die kantonale Aufsichtsbehörde. Die Forderung verjährt nach fünf Jahren.",
+   "geprueft": "2026-11-13",
+   "aktualisiert": "2026-12-06",
+   "veroeffentlicht": "2026-11-13",
+   "produkte": [
+    "mahnentwurf-arztpraxis"
+   ],
+   "faq": [
+    {
+     "frage": "Ab wann ist eine Patientin mit der Zahlung in Verzug?",
+     "antwort": "Ist die Rechnung fällig, setzt die Mahnung die Schuldnerin in Verzug (Art. 102 Abs. 1 OR). Bei einem verabredeten Verfalltag tritt der Verzug schon mit Ablauf dieses Tages ein (Art. 102 Abs. 2 OR)."
+    },
+    {
+     "frage": "Wie hoch ist der Verzugszins?",
+     "antwort": "Das OR sieht fünf Prozent pro Jahr vor (Art. 104 Abs. 1 OR). Von Verzugszinsen dürfen keine Verzugszinsen berechnet werden (Art. 105 Abs. 3 OR)."
+    },
+    {
+     "frage": "Wann verjährt eine Arztrechnung?",
+     "antwort": "Forderungen aus ärztlicher Besorgung verjähren nach fünf Jahren (Art. 128 Ziff. 3 OR), gerechnet ab Fälligkeit. Unterbrochen wird die Verjährung etwa durch Anerkennung, zum Beispiel eine Abschlagszahlung, oder durch Betreibung (Art. 135 OR)."
+    },
+    {
+     "frage": "Darf die Praxis ohne Weiteres eine Betreibung einleiten?",
+     "antwort": "Nein, in der Regel nicht. Schon das Behandlungsverhältnis fällt unter das Berufsgeheimnis. Nach dem FMH-Leitfaden braucht es die Einwilligung der Person oder eine Entbindung durch die kantonale Aufsichtsbehörde. Einzelne Kantone, etwa Basel-Stadt und Schaffhausen, sehen eine Ausnahme vor."
+    },
+    {
+     "frage": "Kann die Praxis die Weitergabe an ein Inkassobüro im Anmeldeformular vereinbaren?",
+     "antwort": "Nein. Der EDÖB hält eine vorgängige Einwilligung in die Weitergabe eines allfälligen Inkassoverfahrens an ein Drittunternehmen für unzulässig."
+    }
+   ],
+   "weiterlesen": [
+    {
+     "url": "/branchen/arztpraxen/",
+     "titel": "Arztpraxen digital",
+     "grund": "Berufsgeheimnis, nDSG und die geplanten Abläufe für Praxen."
+    },
+    {
+     "url": "/produkte/mahnentwurf-arztpraxis/",
+     "titel": "Mahnentwurf für Arztpraxen",
+     "grund": "Sachliche Mahnentwürfe ohne Behandlungsangaben, Freigabe durch die Praxis."
+    },
+    {
+     "url": "/ratgeber/patientenformular-datenschutz/",
+     "titel": "Patientenformulare und Datenschutz",
+     "grund": "Warum eine Inkasso-Klausel im Formular nicht genügt."
+    },
+    {
+     "url": "/ratgeber/aufbewahrungsfristen-buchhaltung/",
+     "titel": "Aufbewahrungsfristen in der Buchhaltung",
+     "grund": "Wie lange Rechnungen und Belege aufzubewahren sind."
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "FMH/SAMW, Rechtlicher Leitfaden, Kapitel 4.8 Rechnungsstellung nach KVG (Stand 12.08.2026)",
+     "url": "https://leitfaden.fmh.ch/rechtlicher-leitfaden/4-leistungen-kvg/48-rechnungsstellung-kvg.pdf?c=24130"
+    },
+    {
+     "titel": "FMH/SAMW, Rechtlicher Leitfaden, Kapitel 7.1 Berufsgeheimnis (Stand 12.08.2026)",
+     "url": "https://leitfaden.fmh.ch/rechtlicher-leitfaden/7-berufsgeheimnis-datenschutz/71-berufsgeheimnis-arzt.pdf?c=46545"
+    },
+    {
+     "titel": "Bundesgesetz über die Krankenversicherung (KVG, SR 832.10), Art. 42",
+     "url": "https://www.fedlex.admin.ch/eli/cc/1995/1328_1328_1328/de"
+    },
+    {
+     "titel": "Obligationenrecht (OR, SR 220), Art. 102 bis 106, 128, 130 und 135",
+     "url": "https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de"
+    },
+    {
+     "titel": "Bundesgesetz über Schuldbetreibung und Konkurs (SchKG, SR 281.1), Art. 46, 67, 69, 74, 78, 79, 82, 88",
+     "url": "https://www.fedlex.admin.ch/eli/cc/11/529_488_529/de"
+    },
+    {
+     "titel": "Schweizerisches Strafgesetzbuch (StGB, SR 311.0), Art. 321",
+     "url": "https://www.fedlex.admin.ch/eli/cc/54/757_781_799/de"
+    },
+    {
+     "titel": "Datenschutzbeauftragte des Kantons Zürich, Einleitung einer Betreibung für eine Arztrechnung (Juni 2025)",
+     "url": "https://docs.datenschutz.ch/u/d/publikationen/webartikel/webartikel_einleitung_einer_betreibung_fuer_eine_arztrechnung.pdf"
+    },
+    {
+     "titel": "Kanton Zürich, Gesundheitsberufe: Entbindung von der Schweigepflicht",
+     "url": "https://www.zh.ch/de/gesundheit/gesundheitsberufe.html"
+    },
+    {
+     "titel": "EDÖB, Merkblatt zu Patientenformularen für ärztliche und therapeutische Konsultationen (30.09.2025)",
+     "url": "https://www.edoeb.admin.ch/dam/de/sd-web/aM0429bnFlib/Merkblatt_Erl%C3%A4uterungen%20Patientenformularen%20%C3%A4rztliche%20und%20therapeutische%20Konsultationen_DE.pdf"
+    },
+    {
+     "titel": "KMU-Portal des Bundes, Was tun bei Zahlungsverzug und Zahlungsausfällen?",
+     "url": "https://www.kmu.admin.ch/de/was-tun-bei-zahlungsverzug-und-zahlungsausfaellen"
+    }
+   ]
+  },
+  {
+   "slug": "terminerinnerung-sms-datenschutz",
+   "art": "ratgeber",
+   "name": "Terminerinnerung per SMS und Datenschutz",
+   "titel": "Terminerinnerung per SMS in der Arztpraxis | Meyssens",
+   "beschreibung": "SMS oder E-Mail zur Terminerinnerung, Recall-Verfahren und Self Check-in: was EDÖB, DSG und FMH für Arztpraxen verlangen. Checkliste lesen.",
+   "h1": "Terminerinnerung per SMS oder E-Mail: Was erlaubt der Datenschutz?",
+   "lead": "Eine Terminerinnerung per SMS oder E-Mail scheint harmlos, doch in der Arztpraxis kann schon ein Termin auf die Gesundheit schliessen lassen. Dieser Ratgeber zeigt, was der EDÖB, das Datenschutzgesetz und die FMH für Erinnerungen, das Recall-Verfahren in der Arztpraxis, den Self Check-in und die papierlose Praxis verlangen.",
+   "kurzantwort": "Eine Arztpraxis darf per SMS oder E-Mail an Termine erinnern, wenn der Kanal gesichert ist oder die Patientin über die Risiken informiert wurde und freiwillig zugestimmt hat, etwa mit einem eigenen Kästchen pro Kanal. Die Nachricht enthält nur Datum, Uhrzeit und einen Kontakt zum Verschieben, keine Diagnose oder Behandlung (Art. 6 Abs. 2 DSG). Die Einwilligung ist jederzeit ohne Begründung widerrufbar.",
+   "geprueft": "2026-11-13",
+   "aktualisiert": "2026-12-06",
+   "veroeffentlicht": "2026-11-13",
+   "produkte": [
+    "online-terminanfrage-arztpraxis",
+    "terminerinnerung-recall-zahnarztpraxis"
+   ],
+   "faq": [
+    {
+     "frage": "Darf eine Arztpraxis Termine per SMS bestätigen?",
+     "antwort": "Ja, wenn der Kanal gesichert ist oder die Patientin über die Risiken informiert wurde und freiwillig zugestimmt hat. Der EDÖB stuft auch Terminvereinbarungen als besonders schützenswert ein und verlangt eine echte Wahlmöglichkeit, etwa ein Kästchen zum Ankreuzen."
+    },
+    {
+     "frage": "Was darf in der Erinnerung stehen?",
+     "antwort": "Nur, was für die Erinnerung nötig ist: Datum, Uhrzeit und ein Kontakt zum Verschieben. Diagnose, Behandlung und Untersuchungsart gehören nicht hinein (Grundsatz der Verhältnismässigkeit, Art. 6 Abs. 2 DSG)."
+    },
+    {
+     "frage": "Ist ein Recall Werbung?",
+     "antwort": "Das ist nicht abschliessend geklärt. Für Massenwerbung per SMS oder E-Mail verlangt Art. 3 Abs. 1 Bst. o UWG eine Einwilligung und eine Abmeldemöglichkeit, wie das BAKOM erklärt. Sicher ist der Recall mit dokumentierter Einwilligung und Abmeldung in jeder Nachricht."
+    },
+    {
+     "frage": "Braucht es einen Vertrag mit dem SMS-Anbieter?",
+     "antwort": "Der Anbieter bearbeitet Personendaten im Auftrag der Praxis (Art. 9 DSG). Die FMH empfiehlt eine Vereinbarung zur Auftragsbearbeitung und eine Geheimhaltungsvereinbarung. Bei Daten im Ausland gilt zusätzlich Art. 16 DSG."
+    },
+    {
+     "frage": "Kann die Patientin die Einwilligung zurückziehen?",
+     "antwort": "Ja, jederzeit und ohne Begründung. Der EDÖB verlangt, dass die Praxis einfache Möglichkeiten zum Widerruf bietet."
+    }
+   ],
+   "weiterlesen": [
+    {
+     "url": "/branchen/arztpraxen/",
+     "titel": "Arztpraxen digital",
+     "grund": "Berufsgeheimnis, nDSG und die geplanten Abläufe für Praxen."
+    },
+    {
+     "url": "/produkte/terminerinnerung-recall-zahnarztpraxis/",
+     "titel": "Terminerinnerung und Recall",
+     "grund": "Erinnerungen als Entwürfe, nur mit Einwilligung, Freigabe durch die MPA."
+    },
+    {
+     "url": "/ratgeber/patientenformular-datenschutz/",
+     "titel": "Patientenformulare und Datenschutz",
+     "grund": "Einwilligung, Information und sichere Übermittlung nach dem EDÖB."
+    },
+    {
+     "url": "/ratgeber/ndsg-kmu-checkliste/",
+     "titel": "nDSG für KMU: Checkliste",
+     "grund": "Datenschutzerklärung, Auftragsbearbeiter und Datensicherheit."
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "EDÖB, Merkblatt zu Patientenformularen für ärztliche und therapeutische Konsultationen (30.09.2025)",
+     "url": "https://www.edoeb.admin.ch/dam/de/sd-web/aM0429bnFlib/Merkblatt_Erl%C3%A4uterungen%20Patientenformularen%20%C3%A4rztliche%20und%20therapeutische%20Konsultationen_DE.pdf"
+    },
+    {
+     "titel": "Bundesgesetz über den Datenschutz (DSG, SR 235.1), Art. 5, 6, 9, 16, 19",
+     "url": "https://www.fedlex.admin.ch/eli/cc/2022/491/de"
+    },
+    {
+     "titel": "FMH, Minimalanforderungen IT-Grundschutz für Praxisärztinnen und Praxisärzte",
+     "url": "https://www.fmh.ch/files/pdf24/minimalanforderungen-it-grundschutz-praxisaerztinnen-praxisaerzte-d3.pdf"
+    },
+    {
+     "titel": "FMH, Leitfaden Geheimhaltungs- und Auftragsbearbeitungsvereinbarung (März 2023)",
+     "url": "https://fmh.ch/files/pdf29/leitfaden-geheimhaltungs--und-auftragsbearbeitungsvereinbarung.pdf"
+    },
+    {
+     "titel": "FMH/SAMW, Rechtlicher Leitfaden, Kapitel 7.1 Berufsgeheimnis (Stand 12.08.2026)",
+     "url": "https://leitfaden.fmh.ch/rechtlicher-leitfaden/7-berufsgeheimnis-datenschutz/71-berufsgeheimnis-arzt.pdf?c=46545"
+    },
+    {
+     "titel": "FMH/SAMW, Rechtlicher Leitfaden, Kapitel 4.8 Rechnungsstellung nach KVG (Stand 12.08.2026)",
+     "url": "https://leitfaden.fmh.ch/rechtlicher-leitfaden/4-leistungen-kvg/48-rechnungsstellung-kvg.pdf?c=24130"
+    },
+    {
+     "titel": "BAKOM, Wann ist der Massenversand erlaubt?",
+     "url": "https://www.bakom.admin.ch/de/wann-ist-der-massenversand-erlaubt"
+    },
+    {
+     "titel": "Medizinalberufegesetz (MedBG, SR 811.11), Art. 40",
+     "url": "https://www.fedlex.admin.ch/eli/cc/2007/537/de"
+    },
+    {
+     "titel": "EDÖB, Bekanntgabe von Patientendaten",
+     "url": "https://www.edoeb.admin.ch/de/bekanntgabe-von-patientendaten"
+    },
+    {
+     "titel": "Kanton Thurgau, Merkblatt zur Führung und Aufbewahrung der Patientendokumentationen (1. Juli 2024)",
+     "url": "https://gesundheit.tg.ch/public/upload/assets/162229/Merkblatt%20betreffend%20F%C3%BChrung%20und%20Aufbewahrung%20der%20Patientendokumentationen.pdf?fp=1"
+    }
+   ]
+  },
+  {
+   "slug": "laborauftrag-zahnarzt",
+   "art": "ratgeber",
+   "name": "Laborauftrag in der Zahnarztpraxis",
+   "titel": "Laborauftrag Zahnarzt: Inhalt, digital erfassen | Meyssens",
+   "beschreibung": "Was gehört in den Laborauftrag, wer verantwortet was bei der Sonderanfertigung, und wie erfassen Sie ihn digital und sicher? Checkliste lesen.",
+   "h1": "Laborauftrag in der Zahnarztpraxis: was gehört hinein und wie erfassen Sie ihn digital?",
+   "lead": "Der Laborauftrag ist die schriftliche Verordnung, nach der das Dentallabor eine Sonderanfertigung herstellt. Dieser Ratgeber zeigt nach der Medizinprodukteverordnung und den Merkblättern von Swissmedic, welche Angaben in den Laborauftrag gehören, wer wofür verantwortlich ist und worauf Sie beim digitalen Laborauftrag achten.",
+   "kurzantwort": "In den Laborauftrag gehören verordnende Person und Praxis, ein eindeutiger Bezug zur Patientin oder zum Patienten wie eine Fall-Nummer, Art der Arbeit mit Zahnnummern, Material, Farbe, Beilagen, Termine und die Freigabe. Er ist die schriftliche Verordnung der Sonderanfertigung: Die Praxis verantwortet Auslegung und Zweckbestimmung, das Labor die Sicherheits- und Leistungsanforderungen. Digital übermitteln Sie ihn nur gesichert, etwa verschlüsselt.",
+   "geprueft": "2026-11-13",
+   "aktualisiert": "2026-12-06",
+   "veroeffentlicht": "2026-11-13",
+   "produkte": [
+    "laborauftrag-zahnarztpraxis"
+   ],
+   "faq": [
+    {
+     "frage": "Ist ein Laborauftrag Pflicht?",
+     "antwort": "Zahnersatz in der Zahntechnik nennt Swissmedic als typisches Beispiel einer Sonderanfertigung. Eine Sonderanfertigung wird laut Swissmedic speziell gemäss einer schriftlichen Verordnung einer dazu berechtigten Person angefertigt. In der Praxis übernimmt der Laborauftrag diese Rolle. Eine bestimmte Form schreiben die geprüften Quellen nicht vor."
+    },
+    {
+     "frage": "Wer ist für die Arbeit verantwortlich, Praxis oder Labor?",
+     "antwort": "Nach dem Merkblatt von Swissmedic trägt die verordnende Zahnärztin oder der verordnende Zahnarzt die Verantwortung für Auslegung und Zweckbestimmung, das Labor als Hersteller für die Einhaltung der grundlegenden Sicherheits- und Leistungsanforderungen."
+    },
+    {
+     "frage": "Darf ich den Laborauftrag per E-Mail schicken?",
+     "antwort": "Ein Laborauftrag enthält Gesundheitsdaten. Nach dem EDÖB muss die Bekanntgabe gesichert sein, etwa durch Verschlüsselung. Eine unverschlüsselte E-Mail mit Patientenangaben ist deshalb nicht der richtige Weg. Nutzen Sie den gesicherten Kanal Ihres Labors."
+    },
+    {
+     "frage": "Was muss mit der fertigen Arbeit zurückkommen?",
+     "antwort": "Der Sonderanfertigung ist beim Inverkehrbringen eine Erklärung des Herstellers beizufügen (Art. 10 Abs. 1 MepV). Ein Konformitätskennzeichen darf nicht angebracht werden (Art. 13 Abs. 2 MepV), und Swissmedic nennt die Aufschrift «Sonderanfertigung» bei der Kennzeichnung."
+    },
+    {
+     "frage": "Muss die Praxis Sonderanfertigungen bei Swissmedic melden?",
+     "antwort": "Die Meldepflicht nach Art. 19 MepV trifft, wer Sonderanfertigungen in der Schweiz auf dem Markt bereitstellt. Laut Swissmedic sind das Hersteller, Bevollmächtigte, Importeure oder Händler mit Sitz in der Schweiz oder in Liechtenstein, bei einem Schweizer Labor also in der Regel das Labor. Fertigt die Praxis selbst an, gelten je nach Fall Art. 9 und Art. 18 MepV für Produkte, die in einer Gesundheitseinrichtung hergestellt und nur dort verwendet werden. Das ist im Einzelfall zu prüfen."
+    }
+   ],
+   "weiterlesen": [
+    {
+     "url": "/branchen/zahnarztpraxen/",
+     "titel": "Zahnarztpraxen: Recht und Praxis",
+     "grund": "Berufsgeheimnis, nDSG und die ganze Patientenreise mit vier geplanten Abläufen."
+    },
+    {
+     "url": "/produkte/laborauftrag-zahnarztpraxis/",
+     "titel": "Labor- und Materialbestellung",
+     "grund": "Laboraufträge aus Vorlagen mit Fall-Nummer statt Namen, offene Arbeiten im Blick."
+    },
+    {
+     "url": "/ratgeber/kostenvoranschlag-zahnarzt/",
+     "titel": "Kostenvoranschlag beim Zahnarzt",
+     "grund": "Wie der Laboranteil in den Kostenvoranschlag kommt."
+    },
+    {
+     "url": "/ratgeber/patientenformular-datenschutz/",
+     "titel": "Patientenformular und Datenschutz",
+     "grund": "Einwilligung, Information und sichere Übermittlung in der Praxis."
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "Swissmedic, Merkblatt 3D Drucker Medizinprodukte (MU600_00_017, Version 1.2, gültig ab 26.03.2026)",
+     "url": "https://www.swissmedic.ch/dam/swissmedic/de/dokumente/medizinprodukte/mep_urr/mu600_00_017d_mb_3d-drucker_mep.pdf.download.pdf/MU600_00_017d_MB_3D_Drucker_Medizinprodukte.pdf"
+    },
+    {
+     "titel": "Swissmedic, Pflichten des Herstellers, Online-Veranstaltung zur Medizinprodukte-Regulierung (2. September 2021)",
+     "url": "https://www.swissmedic.ch/dam/swissmedic/de/dokumente/stab/veranstaltung/mep-2021/hersteller-pflichten.pdf.download.pdf/3_hersteller-pflichten_wirtschaftsakteure_ch.pdf"
+    },
+    {
+     "titel": "Swissmedic, Merkblatt FAQ Medizinprodukte Notifikationen (BW630_30_009)",
+     "url": "https://www.swissmedic.ch/dam/swissmedic/de/dokumente/medizinprodukte/mep_urr/bw630_30_009d_mb_faq_mep_notifikationen.pdf.download.pdf/BW630_30_009d_MB_FAQ_Notifikationen.pdf"
+    },
+    {
+     "titel": "Medizinprodukteverordnung (MepV, SR 812.213), Art. 9, 10, 13, 17, 18 und 19",
+     "url": "https://www.fedlex.admin.ch/eli/cc/2020/552/de"
+    },
+    {
+     "titel": "EDÖB, Bekanntgabe von Patientendaten",
+     "url": "https://www.edoeb.admin.ch/de/bekanntgabe-von-patientendaten"
+    },
+    {
+     "titel": "EDÖB, Merkblatt «Erläuterungen zu Patientenformularen für ärztliche und therapeutische Konsultationen»",
+     "url": "https://www.edoeb.admin.ch/dam/de/sd-web/aM0429bnFlib/Merkblatt_Erl%C3%A4uterungen%20Patientenformularen%20%C3%A4rztliche%20und%20therapeutische%20Konsultationen_DE.pdf"
+    },
+    {
+     "titel": "Bundesgesetz über den Datenschutz (DSG, SR 235.1), Art. 5, 6 und 8",
+     "url": "https://www.fedlex.admin.ch/eli/cc/2022/491/de"
+    },
+    {
+     "titel": "SSO, Zahnarzttarif Schweiz (Taxpunkte, Rechnung, zahntechnische Leistungen)",
+     "url": "https://www.sso.ch/de/zahnarzttarif"
+    }
+   ]
+  },
+  {
+   "slug": "recall-zahnarztpraxis",
+   "art": "ratgeber",
+   "name": "Recall in der Zahnarztpraxis",
+   "titel": "Recall Zahnarztpraxis: Intervall und Datenschutz | Meyssens",
+   "beschreibung": "Wie oft erinnern, welcher Kanal ist erlaubt und wann braucht es eine Einwilligung? Recall-Verfahren nach SSO, EDÖB und DSG Schritt für Schritt lesen.",
+   "h1": "Recall in der Zahnarztpraxis: wie oft erinnern und was gilt beim Datenschutz?",
+   "lead": "Ein gutes Recall-Verfahren holt Patientinnen und Patienten rechtzeitig zur Kontrolle zurück, ohne mehr über sie zu verraten als nötig. Dieser Ratgeber zeigt, welche Intervalle die Qualitätsleitlinien der SSO nennen, welche Kanäle der EDÖB zulässt und wann eine Einwilligung nötig ist.",
+   "kurzantwort": "Zum Recall lädt die Praxis in dem Intervall ein, das die behandelnde Zahnärztin oder der Zahnarzt festlegt: nach den Qualitätsleitlinien der SSO in der Parodontologie je nach Risiko alle drei bis zwölf Monate, bei Implantaten mindestens einmal im Jahr. Per gewöhnlicher SMS oder unverschlüsselter E-Mail ist der Recall nach dem EDÖB nur erlaubt, wenn die Person über die Risiken informiert wurde und freiwillig zugestimmt hat. In die Nachricht gehören nur Praxis, fällige Kontrolle und Weg zur Terminvereinbarung, keine Diagnose und keine Behandlung.",
+   "geprueft": "2026-11-13",
+   "aktualisiert": "2026-12-06",
+   "veroeffentlicht": "2026-11-13",
+   "produkte": [
+    "terminerinnerung-recall-zahnarztpraxis",
+    "online-terminanfrage-zahnarztpraxis"
+   ],
+   "faq": [
+    {
+     "frage": "Wie oft sollte eine Zahnarztpraxis zum Recall einladen?",
+     "antwort": "Einen einheitlichen Rhythmus gibt es nicht. Die Qualitätsleitlinien der SSO nennen für die Parodontologie Recall-Sitzungen je nach Risiko alle drei bis zwölf Monate, bei Implantaten als Minimum eine jährliche klinische Kontrolle. Das Intervall legt die behandelnde Person pro Patientin oder Patient fest."
+    },
+    {
+     "frage": "Darf ich den Recall per SMS oder E-Mail verschicken?",
+     "antwort": "Nach dem Merkblatt des EDÖB zu Patientenformularen ist schon der administrative Austausch wie eine Terminvereinbarung besonders schützenswert und braucht eine sichere Übermittlung. Ein ungesicherter Kanal ist möglich, wenn die Person vorher über die Risiken informiert wurde und freiwillig zugestimmt hat, etwa mit einem Kästchen auf dem Formular."
+    },
+    {
+     "frage": "Braucht es für den Recall eine Einwilligung?",
+     "antwort": "Für den ungesicherten Kanal ja, nach dem EDÖB. Ist eine Einwilligung nötig, muss sie nach Art. 6 DSG für bestimmte Bearbeitungen nach angemessener Information freiwillig und bei Gesundheitsdaten ausdrücklich erfolgen. Dokumentiert ist sie aus Beweisgründen vorzuziehen."
+    },
+    {
+     "frage": "Ist ein Recall Werbung nach UWG?",
+     "antwort": "Das ist nicht abschliessend geklärt. Massenwerbung per E-Mail oder SMS braucht nach Art. 3 Abs. 1 Bst. o UWG grundsätzlich eine vorherige Einwilligung, einen korrekten Absender und einen Hinweis auf eine unentgeltliche Ablehnungsmöglichkeit. Eine Ausnahme gilt für Werbung für eigene ähnliche Leistungen an Kundinnen und Kunden, deren Kontaktdaten beim Verkauf mit Hinweis auf die Ablehnungsmöglichkeit erhoben wurden. Mit Einwilligung und Abmeldemöglichkeit sind Sie auf der sicheren Seite."
+    },
+    {
+     "frage": "Was darf in der Recall-Nachricht stehen?",
+     "antwort": "Nur was nötig ist: Praxis als Absender, die fällige Kontrolle, ein Weg zur Terminvereinbarung und zur Abmeldung. Diagnose und Behandlung gehören nicht hinein, das folgt aus dem Grundsatz der Verhältnismässigkeit nach Art. 6 DSG."
+    }
+   ],
+   "weiterlesen": [
+    {
+     "url": "/branchen/zahnarztpraxen/",
+     "titel": "Zahnarztpraxen: Recht und Praxis",
+     "grund": "Berufsgeheimnis, nDSG und die ganze Patientenreise mit vier geplanten Abläufen."
+    },
+    {
+     "url": "/produkte/terminerinnerung-recall-zahnarztpraxis/",
+     "titel": "Terminerinnerung und Recall für Zahnarztpraxen",
+     "grund": "Erinnerungen als Entwürfe, nur mit Einwilligung, die MPA gibt jede Nachricht frei."
+    },
+    {
+     "url": "/produkte/online-terminanfrage-zahnarztpraxis/",
+     "titel": "Online-Terminanfrage für Zahnarztpraxen",
+     "grund": "Der Weg vom Recall zum Termin, ohne Freitext für Beschwerden."
+    },
+    {
+     "url": "/ratgeber/patientenformular-datenschutz/",
+     "titel": "Patientenformular und Datenschutz",
+     "grund": "Wie die Einwilligung in einen Kanal auf dem Formular aussehen kann."
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "SSO, Qualitätsleitlinien Parodontologie",
+     "url": "https://www.sso.ch/de/media/1532/download"
+    },
+    {
+     "titel": "SSO, Qualitätsleitlinien Restaurative Zahnmedizin",
+     "url": "https://www.sso.ch/de/media/1529/download"
+    },
+    {
+     "titel": "SSO, Qualitätsleitlinien Präventivzahnmedizin",
+     "url": "https://www.sso.ch/de/media/1534/download"
+    },
+    {
+     "titel": "SSO, Qualitätsleitlinien Orale Chirurgie, Implantologie, Stomatologie",
+     "url": "https://www.sso.ch/de/media/1542/download"
+    },
+    {
+     "titel": "SSO, Zahnarzttarif Schweiz (Taxpunkte, Rechnung, zahntechnische Leistungen)",
+     "url": "https://www.sso.ch/de/zahnarzttarif"
+    },
+    {
+     "titel": "EDÖB, Merkblatt «Erläuterungen zu Patientenformularen für ärztliche und therapeutische Konsultationen»",
+     "url": "https://www.edoeb.admin.ch/dam/de/sd-web/aM0429bnFlib/Merkblatt_Erl%C3%A4uterungen%20Patientenformularen%20%C3%A4rztliche%20und%20therapeutische%20Konsultationen_DE.pdf"
+    },
+    {
+     "titel": "EDÖB, Bekanntgabe von Patientendaten",
+     "url": "https://www.edoeb.admin.ch/de/bekanntgabe-von-patientendaten"
+    },
+    {
+     "titel": "Bundesgesetz über den Datenschutz (DSG, SR 235.1), Art. 5, 6 und 8",
+     "url": "https://www.fedlex.admin.ch/eli/cc/2022/491/de"
+    },
+    {
+     "titel": "Bundesgesetz gegen den unlauteren Wettbewerb (UWG, SR 241), Art. 3 Abs. 1 Bst. o",
+     "url": "https://www.fedlex.admin.ch/eli/cc/1988/223_223_223/de"
+    },
+    {
+     "titel": "BAKOM, Wann ist der Massenversand erlaubt?",
+     "url": "https://www.bakom.admin.ch/de/wann-ist-der-massenversand-erlaubt"
+    }
+   ]
+  },
+  {
+   "slug": "kostenvoranschlag-zahnarzt",
+   "art": "ratgeber",
+   "name": "Kostenvoranschlag beim Zahnarzt",
+   "titel": "Kostenvoranschlag Zahnarzt: Inhalt und wann nötig | Meyssens",
+   "beschreibung": "Was gehört in einen Kostenvoranschlag beim Zahnarzt, wann verlangen Krankenkasse, IV oder Sozialhilfe ihn vorher und was gilt bei Mehrkosten? Jetzt lesen.",
+   "h1": "Kostenvoranschlag beim Zahnarzt: was muss er enthalten und wann ist er nötig?",
+   "lead": "Ein Kostenvoranschlag zeigt vor der Behandlung, was sie voraussichtlich kostet, und ist für manche Kostenträger Voraussetzung für die Zahlung. Dieser Ratgeber zeigt nach Standesordnung und Tarif der SSO, dem Krankenversicherungsrecht und dem Beispiel des Kantons Zürich, was hineingehört und wann er vorher eingereicht werden muss.",
+   "kurzantwort": "Ein Kostenvoranschlag beim Zahnarzt enthält den Behandlungsplan, die Tarifpositionen mit Taxpunkten und Taxpunktwert, die Laborkosten als eigenen Posten und mögliche Alternativen. Vor der Behandlung einreichen muss man ihn, wenn je nach Fall Krankenkasse, IV, Ergänzungsleistungen oder Sozialhilfe zahlen sollen; eine allgemeine gesetzliche Pflicht nennen die geprüften Quellen nicht. SSO-Mitglieder müssen ausserdem über die Kosten informieren und sofort melden, wenn diese die Schätzung absehbar um mehr als 15 Prozent übersteigen (Art. 7 Standesordnung).",
+   "geprueft": "2026-11-13",
+   "aktualisiert": "2026-12-06",
+   "veroeffentlicht": "2026-11-13",
+   "produkte": [
+    "praxis-textbausteine",
+    "laborauftrag-zahnarztpraxis"
+   ],
+   "faq": [
+    {
+     "frage": "Muss der Zahnarzt einen Kostenvoranschlag machen?",
+     "antwort": "Eine allgemeine gesetzliche Pflicht nennen die geprüften Quellen nicht. Die Standesordnung der SSO verpflichtet ihre Mitglieder aber, in verständlicher Form über Befund, Diagnose, vorgesehene Behandlung und deren Kosten zu informieren (Art. 7). Je nach Fall verlangen Krankenkasse, IV, Ergänzungsleistungen oder Sozialhilfe vorher einen Behandlungsvorschlag, einen Kostenvoranschlag oder eine Gutsprache."
+    },
+    {
+     "frage": "Wie genau muss der Kostenvoranschlag stimmen?",
+     "antwort": "Nach Art. 7 der SSO-Standesordnung muss die Zahnärztin oder der Zahnarzt umgehend informieren, wenn absehbar wird, dass die Kosten die Kostenschätzung um mehr als 15 Prozent übersteigen."
+    },
+    {
+     "frage": "Sind die Laborkosten im Kostenvoranschlag enthalten?",
+     "antwort": "Sie gehören hinein, aber als eigener Posten. Der Zahnarzttarif enthält die zahntechnischen Arbeiten nicht, sie werden nach der SSO zusätzlich verrechnet. Für Gesuche in der Sozialhilfe verlangt etwa der Kanton Zürich gegebenenfalls den Kostenvoranschlag des Zahntechnikers."
+    },
+    {
+     "frage": "Zahlt die Krankenkasse, wenn ich einen Kostenvoranschlag einreiche?",
+     "antwort": "Die Grundversicherung zahlt zahnärztliche Behandlungen nur in den Fällen von Art. 31 KVG: bei schweren, nicht vermeidbaren Erkrankungen des Kausystems und schweren Allgemeinerkrankungen, die die KLV in Art. 17 bis 19 aufzählt, bei bestimmten Geburtsgebrechen (Art. 19a KLV) und bei Unfallschäden, soweit kein anderer Versicherer zuständig ist. Für Behandlungen nach Art. 18 KLV braucht es eine vorgängige besondere Gutsprache. Ein Kostenvoranschlag allein begründet keine Leistungspflicht."
+    },
+    {
+     "frage": "Was gilt bei Sozialhilfe oder Ergänzungsleistungen?",
+     "antwort": "Das regelt jeder Kanton. Bei den Ergänzungsleistungen muss nach der SSO ab einem kantonal unterschiedlichen Betrag vorher ein Kostenvoranschlag eingereicht werden, ausser für Jahreskontrollen. Im Kanton Zürich ist in der Sozialhilfe ausser in Notfällen vor jeder Behandlung ein Kostenvoranschlag zu verlangen."
+    }
+   ],
+   "weiterlesen": [
+    {
+     "url": "/branchen/zahnarztpraxen/",
+     "titel": "Zahnarztpraxen: Recht und Praxis",
+     "grund": "Berufsgeheimnis, nDSG und die ganze Patientenreise mit vier geplanten Abläufen."
+    },
+    {
+     "url": "/produkte/praxis-textbausteine/",
+     "titel": "Textbausteine für Telefon und Mail",
+     "grund": "Geprüfte Erläuterungen zu Kostenschätzung und Gutsprache, als Entwurf für das Team."
+    },
+    {
+     "url": "/ratgeber/laborauftrag-zahnarzt/",
+     "titel": "Laborauftrag in der Zahnarztpraxis",
+     "grund": "Was in den Auftrag ans Labor gehört und wer wofür verantwortlich ist."
+    },
+    {
+     "url": "/ratgeber/aufbewahrungsfristen-buchhaltung/",
+     "titel": "Aufbewahrungsfristen in der Buchhaltung",
+     "grund": "Wie lange Rechnungen und Geschäftsunterlagen aufzubewahren sind."
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "SSO, Standesordnung (Ausgabe 2016), Art. 7 bis 10 und 26",
+     "url": "https://www.sso.ch/de/media/154/download"
+    },
+    {
+     "titel": "SSO, Zahnarzttarif Schweiz (Taxpunkte, Rechnung, zahntechnische Leistungen)",
+     "url": "https://www.sso.ch/de/zahnarzttarif"
+    },
+    {
+     "titel": "SSO, Versicherungen und Zahngesundheit",
+     "url": "https://www.sso.ch/de/versicherungen"
+    },
+    {
+     "titel": "Bundesgesetz über die Krankenversicherung (KVG, SR 832.10), Art. 31",
+     "url": "https://www.fedlex.admin.ch/eli/cc/1995/1328_1328_1328/de"
+    },
+    {
+     "titel": "Krankenpflege-Leistungsverordnung (KLV, SR 832.112.31), Art. 17 bis 19a",
+     "url": "https://www.fedlex.admin.ch/eli/cc/1995/4964_4964_4964/de"
+    },
+    {
+     "titel": "Kanton Zürich, Sozialhilfehandbuch 10.1.02 Zahnbehandlungen: Kostengutsprache und Rechnungsstellung (Stand 04.01.2021)",
+     "url": "https://www.zh.ch/de/soziales/sozialhilfe/sozialhilfehandbuch/flexdata-definition/10-kostengutsprachegesuche/10-1-direkte-kostengutsprache/10-1-02-zahnbehandlungen--kostengutsprache-und-rechnungsstellung.html"
+    },
+    {
+     "titel": "Kanton Zürich, Sozialhilfehandbuch 7.3.04 Zahnbehandlungskosten (Stand 01.03.2021)",
+     "url": "https://www.zh.ch/de/soziales/sozialhilfe/sozialhilfehandbuch/flexdata-definition/7-materielle-grundsicherung-wsh/7-3-medizinische-grundversorgung/7-3-04-zahnbehandlungskosten.html"
+    }
+   ]
+  }
+ ],
+ "ablaeufe.json (branchen)": {
+  "arztpraxen": {
+   "titel": "Online-Terminanfrage",
+   "text": "Eine Patientin fragt über die Website einen Termin an. Ein passender freier Termin wird im Kalender vorgeschlagen, die Bestätigung liegt als Entwurf bereit.",
+   "mensch": "Die MPA prüft den Vorschlag und bestätigt",
+   "baustein": "online-terminanfrage-arztpraxis",
+   "schritte": [
+    {
+     "label": "Website",
+     "titel": "Terminanfrage",
+     "zeilen": [
+      [
+       "Grund",
+       "Kontrolle"
+      ],
+      [
+       "Wunsch",
+       "Vormittag"
+      ]
+     ]
+    },
+    {
+     "label": "Automatisch",
+     "titel": "Vorschlag im Kalender",
+     "zeilen": [
+      [
+       "Termin",
+       "Di, 09.15 Uhr"
+      ],
+      [
+       "Status",
+       "frei"
+      ]
+     ]
+    },
+    {
+     "label": "Entwurf",
+     "titel": "Bestätigung",
+     "zeilen": [
+      [
+       "An",
+       "Patientin"
+      ]
+     ]
+    }
+   ]
+  },
+  "zahnarztpraxen": {
+   "titel": "Recall-Erinnerung",
+   "text": "Fällige Kontrollen werden aus der Agenda erkannt und in einer Liste gesammelt. Für jede Patientin und jeden Patienten liegt eine Erinnerung per SMS als Entwurf bereit.",
+   "mensch": "Die Praxis prüft die Liste und gibt die Erinnerungen frei",
+   "baustein": "terminerinnerung-recall-zahnarztpraxis",
+   "schritte": [
+    {
+     "label": "Agenda",
+     "titel": "Recall fällig",
+     "zeilen": [
+      [
+       "Behandlung",
+       "Kontrolle"
+      ],
+      [
+       "Fällig",
+       "im Dezember"
+      ]
+     ]
+    },
+    {
+     "label": "Automatisch",
+     "titel": "Recall-Liste",
+     "zeilen": [
+      [
+       "Eintrag",
+       "neu"
+      ],
+      [
+       "Kanal",
+       "SMS"
+      ]
+     ]
+    },
+    {
+     "label": "Entwurf",
+     "titel": "SMS-Erinnerung",
+     "zeilen": [
+      [
+       "Text",
+       "Kontrolltermin vereinbaren"
+      ]
+     ]
+    }
+   ]
+  },
+  "pflegeheime-spitex": {
+   "titel": "Arbeitszeit im Monatsabschluss",
+   "text": "Einsätze und Dienste werden laufend erfasst. Zum Monatsende entsteht eine Übersicht pro Person, in der Abweichungen zum Dienstplan markiert sind.",
+   "mensch": "Die Teamleitung prüft die Abweichungen und gibt die Übersicht frei",
+   "baustein": "arbeitszeit-pflege",
+   "schritte": [
+    {
+     "label": "Erfasst",
+     "titel": "Dienst",
+     "zeilen": [
+      [
+       "Frühdienst",
+       "07.00 bis 15.30 Uhr"
+      ],
+      [
+       "Pause",
+       "30 Minuten"
+      ]
+     ]
+    },
+    {
+     "label": "Automatisch",
+     "titel": "Monatsübersicht",
+     "zeilen": [
+      [
+       "Abweichung",
+       "markiert"
+      ]
+     ]
+    },
+    {
+     "label": "Zur Freigabe",
+     "titel": "Übersicht pro Person",
+     "zeilen": [
+      [
+       "Status",
+       "bereit"
+      ]
+     ]
+    }
+   ]
+  },
+  "physiotherapie": {
+   "titel": "Beleg nach Tarif 595",
+   "text": "Für ein Trainingsabo entsteht der Beleg nach Tarif 595. Fehlende Angaben werden per Link angefragt.",
+   "mensch": "Die Praxis gibt den Beleg frei",
+   "baustein": "",
+   "schritte": [
+    {
+     "label": "Abo",
+     "titel": "Training",
+     "zeilen": [
+      [
+       "Preis",
+       "CHF 480"
+      ]
+     ]
+    },
+    {
+     "label": "Automatisch",
+     "titel": "Prüfung",
+     "zeilen": [
+      [
+       "Versichertennummer",
+       "angefragt"
+      ]
+     ]
+    },
+    {
+     "label": "Entwurf",
+     "titel": "Beleg",
+     "zeilen": [
+      [
+       "Format",
+       "XML 5.0 und PDF"
+      ]
+     ]
+    }
+   ]
+  }
+ },
+ "branchen_ablaeufe.json": {
+  "arztpraxen": {
+   "geprueft": "2026-11-20",
+   "ablaeufe": [
+    {
+     "titel": "Fristen für Verordnungen und Kostengutsprachen",
+     "schritte": [
+      "Verordnung als Scan oder PDF, Sitzungszähler",
+      "Pflichtangaben prüfen, Fristen und Schwellen überwachen",
+      "Pendenzenliste und Anfragen als Entwurf"
+     ],
+     "satz": "Für Physio- und Psychotherapie: Fehlende Angaben, auslaufende Fristen und nötige Gesuche erscheinen, bevor die Schwelle erreicht ist.",
+     "beispiel": "Patient 0412: Sitzung 33 von 36, Langzeitverordnung angefragt am 04.11., Kostengutsprache noch offen.",
+     "daten": "Sitzungsdaten aus Ihrem Praxisprogramm, sofern ein Export möglich ist; Verordnungen aus Scan oder E-Mail.",
+     "freigabe": "Das Gesuch stellt die Ärztin oder der Arzt, Berichte schreibt eine Fachperson. Jede Anfrage geben Sie frei.",
+     "datenschutz": "Gesundheitsdaten sind besonders schützenswert und unterstehen dem Berufsgeheimnis: Bearbeitung nur mit Vertrag zur Auftragsbearbeitung, Speicherort nennen wir vor dem Start.",
+     "id": "verordnungen",
+     "verkauf": "mittel"
+    }
+   ],
+   "quellen": [
+    {
+     "url": "https://physioswiss.ch/wp-content/uploads/sites/1/221028_d_haeufige-fragen-zur-verordnung-von-physiotherapie_update-okt-2022.pdf",
+     "titel": "physioswiss: Häufige Fragen zur Verordnung von Physiotherapie"
+    },
+    {
+     "url": "https://physioswiss.ch/wp-content/uploads/sites/1/240222_d_gut_zu_wissen_17_langzeitverordnung.pdf",
+     "titel": "physioswiss: Langzeitverordnung und Kostengutsprache"
+    },
+    {
+     "url": "https://www.bag.admin.ch/dam/fr/sd-web/KM-lniD3sYwX/20260624_Bericht%20BAG%20zur%20formativen%20Evaluation%20Neuregelung%20psych%20Psychotherapie.pdf",
+     "titel": "BAG: Evaluation der Neuregelung der psychologischen Psychotherapie (2026)"
+    },
+    {
+     "url": "https://www.bag.admin.ch/de/administrativer-aufwand-im-gesundheitswesen",
+     "titel": "BAG: Administrativer Aufwand im Gesundheitswesen"
+    },
+    {
+     "url": "https://www.zh.ch/de/wirtschaft-arbeit/wirtschaftsstandort/innovation-sandbox/phase-ii/medizinische-dokumentation/2-datenschutz-berufsgeheimnis-und-die-cloud.html",
+     "titel": "Kanton Zürich: Datenschutz, Berufsgeheimnis und die Cloud"
+    }
+   ]
+  },
+  "physiotherapie": {
+   "geprueft": "2026-11-20",
+   "ablaeufe": [
+    {
+     "id": "tarif595",
+     "verkauf": "mittel",
+     "titel": "Krankenkassenbelege nach Tarif 595",
+     "schritte": [
+      "Abos und Zahlungen aus Ihrer Verwaltung oder bexio",
+      "Tarifcode zuordnen, fehlende Angaben per Link einholen, Beleg im Format XML 5.0 erstellen",
+      "Beleg als PDF und XML an die Kundschaft"
+     ],
+     "satz": "Ab 1. Januar 2027 ersetzt der Beleg nach Tarif 595 die bisherige Abonnementsbestätigung; die Angaben dafür werden gesammelt und geprüft.",
+     "beispiel": "Abo Jahreskarte, CHF 890, Mitglied 1042: Versichertennummer fehlt, Anfrage per Link verschickt.",
+     "daten": "Export Ihrer bisherigen Software oder bexio; Versand an die Krankenkasse nur mit den dafür nötigen Verträgen.",
+     "freigabe": "Die Zuordnung der Tarifcodes geben Sie einmal frei, den Versand der Belege ebenso.",
+     "datenschutz": "Versichertennummer und Geburtsdatum nur für den Beleg; für den elektronischen Versand braucht es die Einwilligung der Kundin oder des Kunden."
+    },
+    {
+     "titel": "Verordnungen und Kostengutsprachen anfragen",
+     "schritte": [
+      "Verordnung als Scan oder PDF, Sitzungszähler",
+      "Pflichtangaben prüfen, Sitzungen zählen",
+      "Pendenzenliste und Anfragen als Entwurf"
+     ],
+     "satz": "Für Physio- und Psychotherapie: Fehlende Angaben und nötige Gesuche stehen auf der Pendenzenliste.",
+     "beispiel": "Patient 0412: Sitzung 33 von 36, Langzeitverordnung angefragt am 04.11., Kostengutsprache noch offen.",
+     "daten": "Sitzungsdaten aus Ihrem Praxisprogramm, sofern ein Export möglich ist; Verordnungen aus Scan oder E-Mail.",
+     "freigabe": "Das Gesuch stellt die Ärztin oder der Arzt, Berichte schreibt eine Fachperson. Jede Anfrage geben Sie frei.",
+     "datenschutz": "Gesundheitsdaten sind besonders schützenswert und unterstehen dem Berufsgeheimnis: Bearbeitung nur mit Vertrag zur Auftragsbearbeitung, Speicherort nennen wir vor dem Start.",
+     "id": "verordnungen",
+     "verkauf": "mittel",
+     "nach_mass": true
+    }
+   ],
+   "quellen": [
+    {
+     "url": "https://www.helsana.ch/de/helsana-gruppe/fuer-leistungserbringer/gesundheitsfoerderung.html",
+     "titel": "Helsana: Gesundheitsförderung und Tarif 595 ab 2027"
+    },
+    {
+     "url": "https://physioswiss.ch/wp-content/uploads/sites/1/251022_d_kurzbericht_leda.pdf",
+     "titel": "physioswiss: Kurzbericht Leistungsdatenerhebung (LeDa)"
+    },
+    {
+     "url": "https://physioswiss.ch/wp-content/uploads/sites/1/240222_d_gut_zu_wissen_17_langzeitverordnung.pdf",
+     "titel": "physioswiss: Langzeitverordnung und Kostengutsprache"
+    },
+    {
+     "url": "https://physioswiss.ch/wp-content/uploads/sites/1/260319_de_gut-zu-wissen_nichterscheinen-patienten_final.pdf",
+     "titel": "physioswiss: Nichterscheinen von Patientinnen und Patienten"
+    }
+   ]
+  }
+ }
+}

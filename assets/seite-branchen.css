@@ -1,0 +1,288 @@
+/* Branchenseiten im Pferd-Stil (Auftrag Lionel 30.12.2026, «ein Guss»; Agent a3). Baut auf assets/seiten-pferd.css auf
+   (gemeinsame Bausteine pf-kopf, pf-drei, pf-ansicht, pf-tabelle; Besitzer zus) und gleicht assets/branche.css an.
+   Weiss, Inter, grosse schwarze Titel, runde Knöpfe; #0054d1 nur für die Hauptaktion. Keine Verläufe, kein Glow, keine
+   Schatten, keine schwebenden Karten. Gilt für alle Branchenseiten im neuen Aufbau (Garagen: nur Stil). */
+
+/* ---------- Grundlage ---------- */
+body.stil.bn{background:#fff}
+.bn main h2{font:800 clamp(1.9rem,4vw,3.1rem)/1.04 var(--pf-display);letter-spacing:-.04em;color:var(--pf-ink);max-width:24ch;margin:0 0 .6em}
+.bn main h3{font-family:var(--pf-display);font-weight:700;letter-spacing:-.015em;color:var(--pf-ink)}
+.bn main p,.bn main li{color:var(--pf-text)}
+.bn .bn-label{font:600 13px/1.3 var(--pf-schrift);letter-spacing:.06em;text-transform:uppercase;color:var(--pf-leise);margin:0 0 14px}
+.bn .bn-lead{font:500 1.08rem/1.55 var(--pf-schrift);color:var(--pf-text);max-width:60ch}
+.bn .bn-klein{font-size:14.5px;color:var(--pf-leise)}
+.bn .bn-flaeche{background:var(--pf-flaeche)}
+.bn main section{padding-top:clamp(3rem,6vw,5.5rem);padding-bottom:clamp(3rem,6vw,5.5rem);
+  padding-left:max(var(--pf-rand),calc((100% - var(--pf-breite))/2 + 20px));padding-right:max(var(--pf-rand),calc((100% - var(--pf-breite))/2 + 20px))}
+/* Links: schwarz unterstrichen; Blau bleibt der Hauptaktion vorbehalten */
+.bn .bn-textlink,.bn .bn-weitere a,.bn .bn-quellen a,.bn .bn-weiterlesen a{color:var(--pf-ink);font-weight:600;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1.5px}
+.bn .bn-textlink:hover,.bn .bn-weitere a:hover,.bn .bn-quellen a:hover,.bn .bn-weiterlesen a:hover{color:var(--pf-text);text-decoration-thickness:2.5px}
+.bn .bn-marke{color:var(--pf-ink);background:#fff;border:1.5px solid var(--pf-ink);border-radius:99px;padding:.18rem .6rem;font:600 11.5px/1.2 var(--pf-schrift);letter-spacing:.06em}
+.bn .bn-marke-ablauf{box-shadow:none;border-color:var(--pf-linie);color:var(--pf-leise)}
+
+/* ---------- Erster Bildschirm (bn-pf): pf-kopf, eine h1, sofort pf-drei ---------- */
+.bn main section.bn-pf{padding:0;background:#fff}
+.bn .bn-pf-kopf{padding-top:calc(64px + clamp(1.5rem,4vw,3.5rem));padding-bottom:clamp(2rem,4vw,3rem)}
+.bn .bn-pf .bn-krumen{margin:0 0 18px}
+.bn .bn-pf .bn-krumen ol{justify-content:flex-start;font:500 14px/1.4 var(--pf-schrift);color:var(--pf-leise)}
+.bn .bn-pf .bn-krumen a{color:var(--pf-leise)}
+.bn .bn-pf h1{font:800 clamp(2.3rem,5.6vw,4.6rem)/1 var(--pf-display);letter-spacing:-.045em;color:var(--pf-ink);text-align:left;max-width:19ch;margin:0 0 0 -.03em;hyphens:manual;-webkit-hyphens:manual}
+.bn .bn-pf .pf-lead{max-width:40ch}
+.bn .bn-drei{margin-top:clamp(2rem,4vw,3rem)}
+.bn .bn-drei .pf-antwort strong{font-weight:800}
+.bn .bn-drei .bn-drei-liste{font-size:15px;line-height:1.55;color:var(--pf-text)}
+.bn .bn-drei .bn-klein{margin:8px 0 0}
+.bn .bn-groessen{font-size:14.5px;margin:4px 0 0}
+.bn .bn-groessen :is(th,td){padding:8px 0}
+.bn .bn-groessen th{width:2.2em;font-weight:600;color:var(--pf-ink)}
+.bn .bn-groessen td:nth-child(2){color:var(--pf-text);padding-right:10px}
+.bn .bn-groessen td:last-child{white-space:nowrap}
+.bn .bn-drei .bn-aktion{display:flex;flex-direction:column;align-items:stretch;gap:10px;margin:4px 0 0}
+.bn .bn-drei .bn-aktion :is(.btn-p,.btn-s){width:100%;justify-content:center;text-align:center}
+.bn .bn-pf .bn-sprung{display:flex;flex-wrap:wrap;gap:8px;margin-top:clamp(1.5rem,3vw,2.25rem)}
+.bn .bn-sprung a{min-height:44px;border:1.5px solid var(--pf-ink);border-radius:99px;padding:9px 16px;font:600 15px/1.2 var(--pf-schrift);color:var(--pf-ink);background:#fff}
+.bn .bn-sprung a:hover{background:#f2f4f7;border-color:var(--pf-ink);color:var(--pf-ink)}
+
+/* ---------- Produktansicht direkt nach dem Kopf ---------- */
+.bn main section.bn-ansicht{padding-top:clamp(2.5rem,5vw,4.5rem);padding-bottom:clamp(2.5rem,5vw,4.5rem)}
+.bn .bn-ansicht .pf-ansicht{max-width:760px}
+.bn .bn-ansicht .pf-bild-text{max-width:70ch}
+.bn .bn-ansicht .bn-anlass{margin:0 0 12px;display:flex;flex-direction:column;gap:2px}
+.bn .bn-ansicht .bn-anlass small{font:600 12.5px/1.3 var(--pf-schrift);letter-spacing:.06em;text-transform:uppercase;color:var(--pf-warn)}
+.bn .bn-ansicht .bn-anlass b{font-weight:600;color:var(--pf-ink)}
+.bn .bn-ansicht .pf-entwurf p{margin:0;color:var(--pf-text)}
+.bn .bn-ansicht .pf-entwurf .bn-betreff{margin:0 0 8px;color:var(--pf-ink)}
+.bn .bn-ansicht .bn-freigeben{margin:14px 0 0;display:flex;justify-content:flex-end}
+html:not([lang^="de"]) .bn .bn-nur-de,html[lang^="de"] .bn .bn-nicht-de{display:none}
+
+/* ---------- Abschnitte darunter angleichen ---------- */
+.bn :is(.bn-angebot,.bn-paket,.bn-karte){box-shadow:none;border:1px solid var(--pf-linie);border-radius:20px;background:#fff}
+.bn .bn-angebot-paket{border:2px solid var(--pf-ink)}
+.bn .bn-angebot-name{font-family:var(--pf-display);font-weight:700;letter-spacing:-.015em}
+.bn .bn-angebot-paket .bn-angebot-name{font-size:clamp(1.5rem,2.8vw,2rem)}
+.bn .bn-preis strong{font-weight:800;color:var(--pf-ink)}
+.bn-leistungen li{color:var(--pf-text)}
+.bn-leistungen li::before{background:none;border:solid var(--pf-ink);border-width:0 0 2px 2px;width:10px;height:5px;border-radius:0;transform:rotate(-45deg);left:3px;top:.55em}
+.bn-paket .kommt-naechstes,.bn .kommt-naechstes{color:var(--pf-leise);border-top-color:var(--pf-linie)}
+/* Abläufe: Stationen schwarz-weiss, ohne Lichtpunkt und Schatten */
+.bn .bn-fluss{box-shadow:none;border:1px solid var(--pf-linie);border-radius:18px}
+.bn .bn-beispiel{color:var(--pf-leise);background:#fff;border:1px solid var(--pf-linie);font:600 11px/1 var(--pf-schrift);letter-spacing:.06em;text-transform:uppercase;padding:5px 9px}
+.bn .bn-s-ic,.bn .bn-s-freigabe .bn-s-ic{background:var(--pf-flaeche);color:var(--pf-ink)}
+.bn .bn-s-ergebnis .bn-s-ic{background:#eaf6ee;color:var(--pf-gut)}
+.bn .bn-s:not(:last-child)::after{background:var(--pf-linie)}
+.js .bn .bn-fluss[data-fluss] .bn-s:not(:last-child)::before{background:var(--pf-ink)}
+.bn .bn-s-ic::after,.bn-impuls{display:none}
+.bn .bn-s-inhalt .bn-blase{background:var(--pf-flaeche)}
+.bn .bn-bsp-marke{color:var(--pf-leise)}
+/* Kein Glanz, kein Puls (DESIGN_STANDARD: eine Bewegung, kein Glow) */
+.bn .bn-paket-kurz::after,.bn .bn-paket::after,.bn .bn-haupt::after,.bn .bn-leiste-knopf::after{display:none}
+.bn .bn-glanz{animation:none}
+.bn .bn-paket-kurz{box-shadow:none;border-color:var(--pf-linie);border-radius:20px}
+.bn .bn-held:not(.bn-pf){background:#fff}
+.bn .bn-chip{background:#fff;color:var(--pf-leise);border:1px solid var(--pf-linie)}
+/* Rechner */
+.bn .bn-r-ergebnis{box-shadow:none;border:1px solid var(--pf-linie);border-radius:18px}
+.bn .bn-r-feld input{border:1.5px solid #c9ced6;border-radius:12px;min-height:48px;font:500 16px/1.3 var(--pf-schrift);color:var(--pf-ink)}
+.bn .bn-r-feld input:focus-visible{outline:3px solid rgba(0,84,209,.25);border-color:var(--pf-ink)}
+/* Kurz gesagt, Fragen */
+.bn .kurzantwort{background:var(--pf-flaeche);border:0;border-left:3px solid var(--pf-ink);border-radius:0 12px 12px 0}
+.bn .kurzantwort .ka-titel{color:var(--pf-leise)}
+.bn .bn-frage h3{font-size:1.08rem;line-height:1.3}
+.bn .bn-frage p{color:var(--pf-text)}
+/* Handy-Leiste: ohne Schatten */
+@media (max-width:759px){.bn-leiste{box-shadow:none;border-top:1px solid var(--pf-linie)}}
+
+/* Handy zuerst: 360 px ohne Querscrollen */
+@media (max-width:599px){
+  .bn .bn-pf h1{font-size:clamp(2rem,9vw,2.5rem)}
+  .bn .bn-sprung a{font-size:14px;padding:9px 13px}
+}
+@media (prefers-reduced-motion:reduce){.bn *{animation:none!important}}
+
+/* Rechner «Rechnen Sie mit Ihren Angaben» (Endtext 05): Felder leer, Ergebnis erst mit allen drei Angaben */
+.bn .bn-rechner2 .bn-r-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:1.25rem 1.5rem;margin:1.5rem 0;max-width:60rem}
+.bn .bn-rechner2 .bn-r-feld{display:flex;flex-direction:column;justify-content:space-between;gap:.5rem}
+.bn .bn-rechner2 .bn-r-feld label{font:600 15.5px/1.35 var(--pf-schrift);color:var(--pf-ink)}
+.bn .bn-r2-eingabe{display:flex;align-items:center;gap:.5rem}
+.bn .bn-rechner2 input{width:9rem;max-width:100%;min-height:48px;padding:12px 14px;border:1.5px solid #c9ced6;border-radius:12px;font:500 16px/1.3 var(--pf-schrift);color:var(--pf-ink);background:#fff}
+.bn .bn-rechner2 input:focus-visible{outline:3px solid rgba(0,84,209,.25);border-color:var(--pf-ink)}
+.bn .bn-r2-einheit{color:var(--pf-leise);font-size:15px}
+.bn .bn-r2-ergebnis{font:700 clamp(1.15rem,1.8vw,1.4rem)/1.3 var(--pf-display);color:var(--pf-ink);border-top:1.5px solid var(--pf-ink);padding-top:16px;max-width:60rem}
+.bn .bn-r2-ergebnis[hidden]{display:none}
+
+/* ---------- Übersicht /branchen/ (build.py branchen_uebersicht_pferd) ---------- */
+.bu-seite .page-hero .chip{background:none;border:0;padding:0;color:var(--pf-leise);font:500 15px/1.4 var(--pf-schrift)}
+.bu-seite .page-hero .chip-dot{display:none}
+.bu-seite .bu-drei{margin:clamp(1.75rem,3.5vw,2.75rem) auto 0;padding-right:0!important}
+.bu-seite .bu-drei .held-knoepfe{display:flex;flex-direction:column;gap:10px;margin:0;padding-right:0!important}
+.bu-seite .bu-drei .held-knoepfe :is(.btn-p,.btn-s){width:100%;justify-content:center}
+.bu-seite .bu-link{color:var(--pf-ink);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.bu-seite .page-hero .lead{margin-top:clamp(1.5rem,3vw,2.25rem)}
+.bu-seite .kurzantwort{background:var(--pf-flaeche);border:0;border-left:3px solid var(--pf-ink);border-radius:0 12px 12px 0;max-width:var(--pf-breite)}
+.bu-seite .kurzantwort .ka-titel{color:var(--pf-leise)}
+.bu-seite .kurzantwort a{color:var(--pf-ink);text-decoration:underline}
+.bu-seite section#alle > .r > h2{font:800 clamp(2rem,4.4vw,3.4rem)/1.02 var(--pf-display);letter-spacing:-.04em;color:var(--pf-ink)}
+.bu-seite .bliste-link{border-color:var(--pf-linie);border-radius:16px;box-shadow:none;min-height:56px}
+.bu-seite .bliste-link:hover,.bu-seite .bliste-link[aria-current],.bu-seite .bliste-link[aria-selected="true"]{background:#f2f4f7;border-color:var(--pf-ink);box-shadow:none}
+.bu-seite .bliste-icon,.bu-seite .bliste-link:hover .bliste-icon{background:var(--pf-flaeche);border-color:var(--pf-linie);color:var(--pf-ink)}
+.bu-seite .bliste-pfeil{color:var(--pf-ink)}
+.bu-seite .bpanel{box-shadow:none;border:1px solid var(--pf-linie);border-radius:20px}
+.bu-seite .bvor-label{color:var(--pf-leise)}
+.bu-seite .bvor-titel{color:var(--pf-ink)}
+.bu-seite .status-chip{background:#fff;color:var(--pf-leise);border:1px solid var(--pf-linie)}
+.bu-seite #bausteine.dunkel{background:var(--pf-flaeche);color:var(--pf-text)}
+.bu-seite #bausteine.dunkel :is(h2,h3){color:var(--pf-ink)}
+.bu-seite #bausteine.dunkel :is(p,.s-lead,.s-label){color:var(--pf-text)}
+.bu-seite #bausteine.dunkel a{color:var(--pf-ink)}
+.bu-seite :is(.bvor-schritt,.bvor-punkt){animation:none} /* ohne Einblend-Folge */
+
+/* ---------- Endtext 05b (C2, 30.12.2026): Entwurf wie im Konto, Beispielsatz und drei Schritte direkt darunter ---------- */
+.bn .bn-e5 .bn-e5-kopf{margin:0 0 12px;font-size:14.5px;line-height:1.6;color:var(--pf-ink)}
+.bn .bn-e5 .bn-e5-kopf span{display:inline-block;min-width:4.5em;color:var(--pf-leise);font-weight:600}
+.bn .bn-e5 .pf-entwurf p+p{margin-top:.75em}
+.bn .bn-e5 .bn-e5-platz{font-style:normal;color:var(--pf-leise);background:#fff;border:1px dashed var(--pf-linie);border-radius:6px;padding:0 .35em}
+.bn .bn-e5 h2.bn-e5-titel{font-size:clamp(1.35rem,2.4vw,1.75rem);margin:clamp(1.75rem,3.5vw,2.5rem) 0 .75rem}
+.bn .bn-e5-schritte{margin:0;padding-left:1.3em;max-width:70ch;display:grid;gap:.5rem}
+.bn .bn-e5-schritte li{color:var(--pf-text);padding-left:.2em}
+.bn .bn-e5-schritte li::marker{font-weight:700;color:var(--pf-ink)}
+.bn .bn-e5-bausteine{margin:6px 0 10px;color:var(--pf-text);font-size:15px;line-height:1.5}
+
+/* ---------- Handy kürzer (Lionel 30.12.2026: höchstens rund 7000 px; Agent F1). Nur bis 760 px, Garagen ausgenommen.
+   Schritte, Beispiel-Dokumente, Fragen und Quellen stehen hinter <details> (assets/handy-kurz.css); hier nur Abstände. ---------- */
+@media (max-width:760px){
+  .bn-seite:not([data-branche-neu="garagen"]) section{padding-top:2.25rem;padding-bottom:2.25rem}
+  .bn-seite:not([data-branche-neu="garagen"]) .bn-lead{margin-bottom:1rem}
+  /* Bald verfügbar und Abläufe im Paket: Titel, Nutzen, Preis, Knopf sichtbar; «Ablauf ansehen» und «Beispiel ansehen» darunter */
+  .bn-seite:not([data-branche-neu="garagen"]) .tb-bloecke{gap:.9rem}
+  .bn-seite:not([data-branche-neu="garagen"]) .tb-ablauf{gap:0;padding:1.1rem 1.1rem .35rem;align-items:stretch}
+  .bn-seite:not([data-branche-neu="garagen"]) .tb-text{display:flex;flex-direction:column}
+  .bn-seite:not([data-branche-neu="garagen"]) .tb-text>.hz{order:5;margin-top:.9rem}
+  .bn-seite:not([data-branche-neu="garagen"]) .tb-ablauf>.hz:last-child{margin-top:0}
+  .bn-seite:not([data-branche-neu="garagen"]) .tb-nutzen{margin-bottom:.6rem}
+  .bn-seite:not([data-branche-neu="garagen"]) .tb-ablauf .tb-preis{margin-bottom:.6rem}
+  .bn-seite:not([data-branche-neu="garagen"]) .tb-ablauf .hz[open]{padding-bottom:.75rem}
+  /* So läuft es im Alltag: Schritte als kompakte Liste (ohne Symbolspalte), Beispielsatz darunter */
+  .bn-seite:not([data-branche-neu="garagen"]) .bn-ablaeufe{gap:1rem}
+  .bn-seite:not([data-branche-neu="garagen"]) .bn-ablauf{gap:.4rem}
+  .bn-seite:not([data-branche-neu="garagen"]) .bn-fluss-klein{padding:.9rem 1rem .6rem}
+  .bn-seite:not([data-branche-neu="garagen"]) .bn-ablauf h3{margin-bottom:.35rem}
+  .bn-seite:not([data-branche-neu="garagen"]) .bn-fluss-klein .bn-s{display:block;padding:.2rem 0}
+  .bn-seite:not([data-branche-neu="garagen"]) .bn-fluss-klein .bn-s-ic,
+  .bn-seite:not([data-branche-neu="garagen"]) .bn-fluss-klein .bn-s::before,
+  .bn-seite:not([data-branche-neu="garagen"]) .bn-fluss-klein .bn-s::after{display:none}
+  .bn-seite:not([data-branche-neu="garagen"]) .bn-fluss-klein .bn-s-inhalt{display:block;line-height:1.4}
+  .bn-seite:not([data-branche-neu="garagen"]) .bn-fluss-klein .bn-s-inhalt i{display:inline;margin-right:.4em}
+  .bn-seite:not([data-branche-neu="garagen"]) .bn-fluss-klein .bn-s-inhalt>span{display:inline}
+  /* Fragen: zu, eine Linie je Frage */
+  .bn-seite:not([data-branche-neu="garagen"]) .bn-fragen{gap:0;margin-top:1rem}
+  .bn-seite:not([data-branche-neu="garagen"]) .bn-frage h3{font-size:1.02rem}
+  .bn-seite:not([data-branche-neu="garagen"]) .bn-quellen .hz{margin-top:.75rem}
+  .bn-seite:not([data-branche-neu="garagen"]) .bn-quellen .hz ul{margin-top:0}
+  /* Angebote: Leistungsliste hinter «Inhalt ansehen», Karten enger */
+  .bn-seite:not([data-branche-neu="garagen"]) .bn-paket{gap:.9rem;padding:1.2rem 1.2rem .6rem}
+  .bn-seite:not([data-branche-neu="garagen"]) .bn-paket .kommt-naechstes{margin:0 0 .6rem;padding-top:.6rem}
+  .bn-seite:not([data-branche-neu="garagen"]) .bn-paket .hz:not([open])+.kommt-naechstes{border-top:0;padding-top:0}
+  .bn-seite:not([data-branche-neu="garagen"]) .bn-angebote-raster{gap:.75rem}
+  .bn-seite:not([data-branche-neu="garagen"]) .bn-angebot{padding:1rem 1.1rem;gap:.3rem}
+  .bn-seite:not([data-branche-neu="garagen"]) .bn-angebot .bn-aktion{padding-top:.3rem}
+  .bn-seite:not([data-branche-neu="garagen"]) .bn-fluss-klein .hz>summary{min-height:44px;padding:6px 0}
+  .bn-seite:not([data-branche-neu="garagen"]) .bn-fluss-klein .hz[open]>summary{margin-bottom:4px}
+}
+
+/* ---------- Kürzer und klarer (Lionel 31.12.2026, Punkt 6): Angebot, Beispiel, Ablauf, Preis, Fragen, Gespräch.
+   «Bald verfügbar» als eine Zeile in «Ihre Angebote»; Quellen und Hintergrund klein unter den Fragen, Liste zu. ---------- */
+.bn .bn-bald{margin:1.25rem 0 0;padding-top:1rem;border-top:1px solid var(--pf-linie);font-size:15px;line-height:1.55;color:var(--pf-text);max-width:72ch}
+.bn .bn-bald strong{color:var(--pf-ink);font-weight:700}
+.bn main section.bn-zusatz{padding-top:0;padding-bottom:clamp(1.5rem,3vw,2.25rem);background:#fff}
+.bn .bn-zusatz h2{font:700 1.15rem/1.3 var(--pf-display);letter-spacing:-.01em;margin:0 0 .25rem;max-width:none}
+.bn .bn-zusatz>.bn-klein{margin:0 0 .25rem}
+.bn details.bn-zu{border-top:1px solid var(--pf-linie)}
+.bn details.bn-zu>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;padding:10px 0;
+  font:600 15.5px/1.3 var(--pf-schrift);color:var(--pf-ink);max-width:46rem}
+.bn details.bn-zu>summary::-webkit-details-marker{display:none}
+.bn details.bn-zu>summary::after{content:"+";flex:none;font:500 22px/1 var(--pf-schrift);color:var(--pf-ink)}
+.bn details.bn-zu[open]>summary::after{content:"\2212"}
+.bn details.bn-zu>summary:focus-visible{outline:3px solid var(--pf-ink);outline-offset:3px;border-radius:8px}
+.bn .bn-quellen ul{margin:.25rem 0 1rem}
+.bn .bn-zusatz .bn-weiterlesen{margin:.75rem 0 0;font-size:15px}
+/* Feste Preisleiste am Handy: Platz unten reservieren, damit sie am Seitenende keinen Knopf verdeckt (das Skript blendet sie
+   zusätzlich aus, sobald der Abschnitt Gespräch oder der Fuss im Bild ist) */
+@media (max-width:759px){
+  .bn footer{padding-bottom:calc(6rem + env(safe-area-inset-bottom))}
+}
+/* Abschnitte weiss, durch feine Linien getrennt; nur das Beispiel steht auf der Fläche */
+.bn main section#ablaeufe.bn-flaeche{background:#fff}
+.bn main :is(section#ablaeufe,section#rechner,section#fragen,section#anfrage-abschnitt){border-top:1px solid var(--pf-linie)}
+/* Beispiel am Computer: Entwurf links, «So läuft es» und Beschreibung rechts (Seite kürzer) */
+@media (min-width:900px){
+  .bn main section.bn-e5{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);grid-template-rows:auto auto auto 1fr;column-gap:clamp(2rem,4vw,3.5rem);align-items:start}
+  .bn .bn-e5>.pf-ansicht{grid-column:1;grid-row:1/span 4;max-width:none}
+  .bn .bn-e5>h2.bn-e5-titel{grid-column:2;grid-row:1;margin-top:0}
+  .bn .bn-e5>.bn-e5-schritte{grid-column:2;grid-row:2}
+  .bn .bn-e5>.pf-bild-text{grid-column:2;grid-row:3;margin-top:1.25rem}
+}
+/* Computer: Abschnitte etwas enger (Ziel Lionel: höchstens 5500 px bei 1280 px Breite) */
+@media (min-width:761px){
+  .bn main section:not(.bn-pf):not(.bn-zusatz){padding-top:clamp(2rem,3vw,2.5rem);padding-bottom:clamp(2rem,3vw,2.5rem)}
+  .bn main section#fragen{padding-bottom:1.5rem}
+}
+/* Gespräch am Computer: Text oben, Formular darunter in voller Breite, Betrieb, Name und E-Mail nebeneinander */
+@media (min-width:900px){
+  .bn main section.bn-anfrage{grid-template-columns:1fr;gap:1rem}
+  .bn .bn-anfrage .anfrage{max-width:62rem}
+  .bn .bn-anfrage .anfrage-form{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:1.25rem}
+  .bn .bn-anfrage .anfrage-form>*{grid-column:1/-1}
+  .bn .bn-anfrage .anfrage-form>.fgrp:is(:has(#anf-organisation),:has(#anf-name),:has(#anf-email)){grid-column:auto}
+  .bn .bn-anfrage .anfrage-form .ftextarea{min-height:5.5rem}
+  .bn .bn-anfrage .quelle-feld{display:grid;grid-template-columns:1fr 1fr;column-gap:1.25rem;align-items:end}
+  .bn .bn-anfrage .quelle-feld>label[for="quelle-1"]{grid-column:1;grid-row:1}
+  .bn .bn-anfrage .quelle-feld>select{grid-column:1;grid-row:2}
+  .bn .bn-anfrage .quelle-feld>.quelle-detail-label{grid-column:2;grid-row:1;margin-top:0}
+  .bn .bn-anfrage .quelle-feld>.quelle-detail{grid-column:2;grid-row:2}
+  .bn .bn-anfrage .anfrage-form button[type=submit],.bn .bn-anfrage .anfrage-form .btn-p{justify-self:start;width:auto;min-width:16rem}
+}
+.bn .tb-bald-kurz{margin-top:.5rem}
+.bn .tb-ablaeufe .tb-weitere-titel{margin-top:2rem}
+/* Titel am Computer etwas kleiner und breiter (eine Zeile statt zwei) */
+@media (min-width:900px){html body.stil.bn main h2{font-size:clamp(1.9rem,3.4vw,2.6rem);max-width:32ch}}  /* gegen seiten-pferd.css «html body.stil:not(.start) main h2» */
+html body.stil.bn main .bn-zusatz h2{font:700 1.15rem/1.3 var(--pf-display);letter-spacing:-.01em;margin:0 0 .25rem;max-width:none}
+@media (min-width:900px){
+  .bn .bn-anfrage .quelle-feld>:is(label,select,input){margin-top:0;margin-bottom:0}
+  .bn .bn-anfrage .quelle-feld>label{margin-bottom:.4rem}
+}
+/* Abläufe unter dem Paket am Computer als Zeilen mit feiner Linie statt Karten: Art, Name und Satz, Preis, Knopf */
+@media (min-width:900px){
+  .bn .bn-angebote-raster{grid-template-columns:1fr;gap:0}
+  .bn .bn-angebote-raster>.bn-paket{margin-bottom:1rem}
+  .bn .bn-angebote-raster>.bn-angebot:not(.bn-paket){display:grid;grid-template-columns:5.5rem minmax(0,1fr) 15rem auto;column-gap:1.25rem;row-gap:.15rem;align-items:center;
+    border:0;border-top:1px solid var(--pf-linie);border-radius:0;padding:.85rem 0;background:none}
+  .bn .bn-angebote-raster>.bn-angebot:not(.bn-paket):last-child{border-bottom:1px solid var(--pf-linie)}
+  .bn .bn-angebote-raster>.bn-angebot:not(.bn-paket)>*{grid-column:2;margin:0}
+  .bn .bn-angebote-raster>.bn-angebot:not(.bn-paket)>.bn-angebot-art{grid-column:1;grid-row:1/span 3;align-self:center}
+  .bn .bn-angebote-raster>.bn-angebot:not(.bn-paket)>:is(.bn-angebot-preis,.bn-preis){grid-column:3;grid-row:1/span 3;font-size:14.5px}
+  .bn .bn-angebote-raster>.bn-angebot:not(.bn-paket)>.bn-aktion{grid-column:4;grid-row:1/span 3;padding:0}
+  .bn .bn-angebote-raster>.bn-angebot:not(.bn-paket) .bn-angebot-name{font-size:1.05rem}
+  .bn .bn-angebote-raster>.bn-angebot:not(.bn-paket) .bn-nach-mass{font-size:13.5px}
+}
+/* Computer: Kopf etwas knapper, Fragen in drei Spalten, «In der Schweiz» breiter */
+@media (min-width:1100px){
+  .bn .bn-pf-kopf{padding-top:calc(64px + clamp(1.5rem,3vw,2.25rem))}
+  .bn .bn-drei{margin-top:2rem}
+  .bn .bn-pf .bn-sprung{margin-top:1.5rem}
+  .bn .bn-fragen{grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem 2rem}
+  .bn #fragen .bn-schweiz{max-width:90ch}
+}
+/* Handy: lange Wörter im Titel (z. B. «Immobilienverwaltung:») ohne seitliches Scrollen */
+@media (max-width:599px){
+  .bn .bn-pf h1{font-size:clamp(1.75rem,7.6vw,2.5rem);overflow-wrap:break-word}
+}
+/* Computer: Schritte der Abläufe mit Bezeichnung in derselben Zeile; «Kommt als Nächstes» links über die ganze Breite */
+@media (min-width:761px){
+  .bn .bn-fluss-klein .bn-s-inhalt{display:block;line-height:1.45}
+  .bn .bn-fluss-klein .bn-s-inhalt i{display:inline;margin-right:.4em}
+  .bn .bn-angebot-paket>.kommt-naechstes,.bn .tb-paket>.kommt-naechstes{grid-column:1/-1;text-align:left;max-width:none;margin:0}
+}
+/* Handy: Abläufe unter dem Paket ebenfalls ohne Kartenrahmen, nur feine Linie oben */
+@media (max-width:899px){
+  .bn .bn-angebote-raster>.bn-angebot:not(.bn-paket){border:0;border-top:1px solid var(--pf-linie);border-radius:0;padding:1rem 0;background:none}
+}
