@@ -216,3 +216,17 @@ html body.stil.start section.sprung a{display:inline;min-height:0;padding:0;bord
   .hp-sub{margin:8px 0 14px}
   .hp-preis{margin-top:10px}
 }
+
+/* Lionel 31.12.2026 (Befund /fr/ 390 px): In FR/IT/EN bricht die Unterzeile auf zwei Zeilen um und wuchs in den unteren Titelteil
+   (Unterlänge «g» von «Réglé.» über «décharge»). Unterzeile fest zwei Zeilen hoch, unterer Titelteil um genau eine Zeile höher. DE unverändert. */
+@media (max-width:520px){
+  html:not([lang^="de"]) .held-pferd .hp-lead{min-height:2.4em}
+  html:not([lang^="de"]) .held-pferd h1 .u{bottom:calc(132px + 1.2 * clamp(15px,4.35cqw,19px))}
+}
+/* Lionel 31.12.2026 (480–767 px): Pferd unten hart abgeschnitten, grosse Lücke bis «erledigt.», «g» an der Zeile darunter.
+   Ab 400 px: unterer Titel höchstens 118 px, Unterlänge eingerechnet (+20 % des Zuwachses), weisser Unterteil läuft oben weich aus. 390 px unverändert. */
+@media (min-width:400px) and (max-width:760px){
+  .held-pferd{--tu:min(25.6cqw,118px)}
+  .held-pferd h1 .u{font-size:var(--tu);bottom:calc(132px + .2 * (var(--tu) - 100px))}
+  .hp-unten{padding-top:calc(var(--tu) + 23px + .2 * (var(--tu) - 100px));background:linear-gradient(rgba(255,255,255,0),#fff calc(var(--tu) * .6))}
+}
