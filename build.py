@@ -4692,6 +4692,7 @@ def main():
             "quellen": ba["quellen"] + quellen_b,
             "weiterlesen": weiter,
             "nach_slug": nach_slug,
+            "branchen_namen": {s_: x_["name"] for s_, x_ in branchen_neu["branchen"].items() if not GE.entfernt("/branchen/%s/" % s_)},
             "langtext": langtext,
             "geprueft": datetime.date.fromisoformat(b["geprueft"]).strftime("%d.%m.%Y") if langtext else "",
             "anfrage": anfrage_formular("Branche " + b["name"], allg["anf.org"]["de"], True, "Bitte geben Sie Ihren Betrieb an."),
